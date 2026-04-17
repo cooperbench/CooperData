@@ -1,0 +1,43 @@
+diff --git a/command.go b/command.go
+index 36494df..3030ef8 100644
+--- a/command.go
++++ b/command.go
+@@ -99,6 +99,9 @@ type Command struct {
+ 	Deprecated string
+ 
+ 	// Annotations are key/value pairs that can be used by applications to identify or
++	// Experimental defines, if this command is experimental and should be marked as such.
++	Experimental bool
++
+ 	// group commands.
+ 	Annotations map[string]string
+ 
+@@ -1421,10 +1424,16 @@ func (c *Command) PrintErrf(format string, i ...interface{}) {
+ 
+ // CommandPath returns the full path to this command.
+ func (c *Command) CommandPath() string {
++	var path string
+ 	if c.HasParent() {
+-		return c.Parent().CommandPath() + " " + c.Name()
++		path = c.Parent().CommandPath() + " " + c.Name()
++	} else {
++		path = c.Name()
+ 	}
+-	return c.Name()
++	if c.Experimental && !strings.HasPrefix(path, "[EXPERIMENTAL] ") {
++		path = "[EXPERIMENTAL] " + path
++	}
++	return path
+ }
+ 
+ // UseLine puts out the full usage for a given command (including parents).
+@@ -1435,6 +1444,9 @@ func (c *Command) UseLine() string {
+ 	} else {
+ 		useline = c.Use
+ 	}
++	if c.Experimental && !strings.HasPrefix(useline, "[EXPERIMENTAL] ") {
++		useline = "[EXPERIMENTAL] " + useline
++	}
+ 	if c.DisableFlagsInUseLine {
+ 		return useline
+ 	}

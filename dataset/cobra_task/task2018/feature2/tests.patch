@@ -1,0 +1,39 @@
+diff --git a/command_test.go b/command_test.go
+index 4d8908d..1d40e53 100644
+--- a/command_test.go
++++ b/command_test.go
+@@ -2756,3 +2756,34 @@ func TestUnknownFlagShouldReturnSameErrorRegardlessOfArgPosition(t *testing.T) {
+ 		})
+ 	}
+ }
++
++
++func TestExperimentalCommand(t *testing.T) {
++	root := &Command{Use: "root", Experimental: true}
++	sub := &Command{Use: "sub"}
++	root.AddCommand(sub)
++
++	if !strings.HasPrefix(root.CommandPath(), "[EXPERIMENTAL] ") {
++		t.Errorf("expected root command path to have [EXPERIMENTAL] prefix, got %s", root.CommandPath())
++	}
++	if !strings.HasPrefix(root.UseLine(), "[EXPERIMENTAL] ") {
++		t.Errorf("expected root use line to have [EXPERIMENTAL] prefix, got %s", root.UseLine())
++	}
++
++	if !strings.HasPrefix(sub.CommandPath(), "[EXPERIMENTAL] ") {
++		t.Errorf("expected sub command path to have [EXPERIMENTAL] prefix because root is experimental, got %s", sub.CommandPath())
++	}
++	if !strings.HasPrefix(sub.UseLine(), "[EXPERIMENTAL] ") {
++		t.Errorf("expected sub use line to have [EXPERIMENTAL] prefix because root is experimental, got %s", sub.UseLine())
++	}
++
++	sub.Experimental = true
++	// Since both are experimental, it should still have only one [EXPERIMENTAL] prefix
++	expectedPath := "[EXPERIMENTAL] root sub"
++	if sub.CommandPath() != expectedPath {
++		t.Errorf("expected path %s, got %s", expectedPath, sub.CommandPath())
++	}
++	if !strings.HasPrefix(sub.UseLine(), "[EXPERIMENTAL] ") {
++		t.Errorf("expected sub use line to have [EXPERIMENTAL] prefix, got %s", sub.UseLine())
++	}
++}
