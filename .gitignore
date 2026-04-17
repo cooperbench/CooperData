@@ -31,7 +31,7 @@ logs/
 outputs/
 *.log
 
-# Pipeline output (promoted via PR into dataset/)
+# Pipeline output — promoted via PR into dataset/ (which is tracked)
 dataset_unverified/
 
 # Tooling scratch dirs

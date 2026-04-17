@@ -67,9 +67,61 @@ def _task_verified(task_dir: Path) -> bool:
     return (task_dir / "combined.patch").exists()
 
 
-def _build_pr_body(task_dir: Path) -> str:
-    parts: list[str] = []
+def _format_verification(task_dir: Path) -> str:
+    """Format combined.patch verification results (per-feature test breakdown)."""
+    verif_path = task_dir / "combined_verification.json"
+    if not verif_path.exists():
+        return "_No combined_verification.json found._"
+    try:
+        v = json.loads(verif_path.read_text())
+    except Exception as e:
+        return f"_Could not read combined_verification.json: {e}_"
+
+    lines: list[str] = []
+    top = "**Verified**" if v.get("verified") else "**NOT verified**"
+    lines.append(
+        f"{top} — combined.patch applied cleanly in a fresh container and each "
+        "feature's tests ran against it."
+    )
+
+    per = v.get("per_feature") or {}
+    if per:
+        lines.append("")
+        lines.append("| Feature | Status | Expected tests | Parsed PASS / FAIL |")
+        lines.append("|--------:|:------:|:---------------|:-------------------|")
+        for fid, r in sorted(per.items(), key=lambda kv: int(kv[0])):
+            status = "PASS" if r.get("passed") else "FAIL"
+            expected = r.get("expected") or []
+            exp_str = ", ".join(f"`{e}`" for e in expected[:5]) or "_(no added tests)_"
+            if len(expected) > 5:
+                exp_str += f" _(+{len(expected) - 5} more)_"
+            parsed = r.get("parsed") or {}
+            p_pass = parsed.get("passed_count", 0)
+            p_fail = parsed.get("failed_count", 0)
+            lines.append(f"| {fid} | {status} | {exp_str} | {p_pass} / {p_fail} |")
+
+        failures = [fid for fid, r in per.items() if not r.get("passed")]
+        if failures:
+            lines.append("")
+            lines.append("<details><summary>Failure output</summary>\n")
+            for fid in failures:
+                lines.append(f"\n**Feature {fid}** (exit={per[fid].get('exit_code')})")
+                tail = (per[fid].get("output_tail") or "")[-1000:]
+                lines.append("```")
+                lines.append(tail)
+                lines.append("```")
+            lines.append("\n</details>")
+    return "\n".join(lines)
+
+
+def _build_pr_body(task_dir: Path, repo_name: str, task_id: int) -> str:
+    """Build a PR body that tells a reviewer exactly what to look at."""
+    task_label = f"{repo_name}/task{task_id}"
+    sections: list[str] = [f"## {task_label}"]
+
+    # Summary line from controller_log.json
     ctrl_log = task_dir / "controller_log.json"
+    summary_bits: list[str] = []
     if ctrl_log.exists():
         try:
             d = json.loads(ctrl_log.read_text())
@@ -77,32 +129,45 @@ def _build_pr_body(task_dir: Path) -> str:
             n_conflict = d.get("conflict_pairs", "?")
             n_total = d.get("total_pairs", "?")
             cost = d.get("total_cost", 0)
-            parts.append(
-                f"**{n_features} features, {n_conflict}/{n_total} pairs conflict, "
-                f"generation cost ${cost:.2f}**"
-            )
+            summary_bits.append(f"**{n_features} features**")
+            summary_bits.append(f"**{n_conflict}/{n_total} pairs conflict**")
+            summary_bits.append(f"generation cost ${cost:.2f}")
         except Exception:
             pass
+    if summary_bits:
+        sections.append(" · ".join(summary_bits))
 
-    verif = task_dir / "combined_verification.json"
-    if verif.exists():
-        try:
-            v = json.loads(verif.read_text())
-            if v.get("verified"):
-                parts.append("combined.patch: **verified** against every feature's tests")
-            else:
-                parts.append("combined.patch: **NOT verified** (candidate only)")
-        except Exception:
-            pass
-
-    parts.append(
-        "\nArtifacts:\n"
-        "- `feature*/feature.patch` — implementation\n"
-        "- `feature*/tests.patch` — test suite\n"
-        "- `combined.patch` — joint gold solution (if present)\n"
-        "- `controller_log.json` — generation history\n"
+    # Review checklist
+    sections.append(
+        "### What to look for\n"
+        "1. **Features are meaningful.** Each `feature*/feature.md` should describe a \n"
+        "   plausible, self-contained change. Reject cosmetic/rename-only features.\n"
+        "2. **Tests exercise the feature.** `feature*/tests.patch` should add tests that \n"
+        "   actually depend on the feature's code changes (noop run would fail).\n"
+        "3. **Pairs really conflict.** Spot-check a couple of feature pairs with \n"
+        "   `git merge --no-ff` — conflict markers must appear in a real source file, \n"
+        "   not just in imports or whitespace.\n"
+        "4. **`combined.patch` is a legit joint implementation.** It should preserve \n"
+        "   both features' behaviour, not delete one to satisfy the other.\n"
+        "5. **Verification below passed.** If any feature failed in the table, the \n"
+        "   task should not be merged as-is.\n"
+        "6. **No leaked secrets / large binaries.** The diff should be just patches + \n"
+        "   JSON logs + Dockerfile + runner.sh."
     )
-    return "\n\n".join(parts)
+
+    sections.append("### Verification results\n" + _format_verification(task_dir))
+
+    sections.append(
+        "### Files in this PR\n"
+        "- `feature*/feature.md` — human-readable spec\n"
+        "- `feature*/feature.patch` — gold implementation\n"
+        "- `feature*/tests.patch` — gold tests\n"
+        "- `combined.patch` — single patch implementing all features\n"
+        "- `combined_verification.json` — external test-run results per feature\n"
+        "- `controller_log.json` — generation history and entanglement graph\n"
+        "- `Dockerfile`, `runner.sh` — self-contained build + test recipe"
+    )
+    return "\n\n".join(sections)
 
 
 def promote_task(
@@ -135,7 +200,7 @@ def promote_task(
 
     _run(["git", "add", str(dest)])
     title = f"Task: {repo_name}/task{task_id}"
-    body = _build_pr_body(task_dir)
+    body = _build_pr_body(task_dir, repo_name, task_id)
     _run(["git", "commit", "-m", title, "-m", body])
     _run(["git", "push", "--set-upstream", "origin", branch])
 
