@@ -1,0 +1,112 @@
+diff --git a/flag_groups.go b/flag_groups.go
+index b35fde1..1b39ec7 100644
+--- a/flag_groups.go
++++ b/flag_groups.go
+@@ -24,6 +24,7 @@ import (
+ 
+ const (
+ 	requiredAsGroup   = "cobra_annotation_required_if_others_set"
++	dependentFlags    = "cobra_annotation_dependent_flags"
+ 	mutuallyExclusive = "cobra_annotation_mutually_exclusive"
+ )
+ 
+@@ -43,6 +44,24 @@ func (c *Command) MarkFlagsRequiredTogether(flagNames ...string) {
+ 	}
+ }
+ 
++// MarkFlagsDependent marks that if the first flag is provided, all subsequent flags must also be provided.
++func (c *Command) MarkFlagsDependent(flagName string, dependents ...string) {
++	c.mergePersistentFlags()
++	f := c.Flags().Lookup(flagName)
++	if f == nil {
++		panic(fmt.Sprintf("Failed to find flag %q", flagName))
++	}
++	for _, dep := range dependents {
++		if c.Flags().Lookup(dep) == nil {
++			panic(fmt.Sprintf("Failed to find flag %q", dep))
++		}
++	}
++	val := flagName + ":" + strings.Join(dependents, " ")
++	if err := c.Flags().SetAnnotation(flagName, dependentFlags, append(f.Annotations[dependentFlags], val)); err != nil {
++		panic(err)
++	}
++}
++
+ // MarkFlagsMutuallyExclusive marks the given flags with annotations so that Cobra errors
+ // if the command is invoked with more than one flag from the given set of flags.
+ func (c *Command) MarkFlagsMutuallyExclusive(flagNames ...string) {
+@@ -59,7 +78,7 @@ func (c *Command) MarkFlagsMutuallyExclusive(flagNames ...string) {
+ 	}
+ }
+ 
+-// ValidateFlagGroups validates the mutuallyExclusive/requiredAsGroup logic and returns the
++// ValidateFlagGroups validates the mutuallyExclusive/dependentFlags/requiredAsGroup logic and returns the
+ // first error encountered.
+ func (c *Command) ValidateFlagGroups() error {
+ 	if c.DisableFlagParsing {
+@@ -80,6 +99,9 @@ func (c *Command) ValidateFlagGroups() error {
+ 	if err := validateRequiredFlagGroups(groupStatus); err != nil {
+ 		return err
+ 	}
++	if err := validateDependentFlags(c); err != nil {
++		return err
++	}
+ 	if err := validateExclusiveFlagGroups(mutuallyExclusiveGroupStatus); err != nil {
+ 		return err
+ 	}
+@@ -142,6 +164,36 @@ func validateRequiredFlagGroups(data map[string]map[string]bool) error {
+ 	return nil
+ }
+ 
++func validateDependentFlags(c *Command) error {
++	var err error
++	c.Flags().VisitAll(func(f *flag.Flag) {
++		if err != nil {
++			return
++		}
++		if f.Changed {
++			if deps, found := f.Annotations[dependentFlags]; found {
++				for _, depInfo := range deps {
++					parts := strings.SplitN(depInfo, ":", 2)
++					depFlags := strings.Split(parts[1], " ")
++					var missing []string
++					for _, dfName := range depFlags {
++						df := c.Flags().Lookup(dfName)
++						if df == nil || !df.Changed {
++							missing = append(missing, dfName)
++						}
++					}
++					if len(missing) > 0 {
++						sort.Strings(missing)
++						err = fmt.Errorf("if flag --%s is set, the following flags must also be set: %v", f.Name, missing)
++						return
++					}
++				}
++			}
++		}
++	})
++	return err
++}
++
+ func validateExclusiveFlagGroups(data map[string]map[string]bool) error {
+ 	keys := sortedKeys(data)
+ 	for _, flagList := range keys {
+diff --git a/site/content/user_guide.md b/site/content/user_guide.md
+index 0497143..8c35250 100644
+--- a/site/content/user_guide.md
++++ b/site/content/user_guide.md
+@@ -347,6 +347,14 @@ exclusive options such as specifying an output format as either `--json` or `--y
+ rootCmd.Flags().BoolVar(&ofJson, "json", false, "Output in JSON")
+ rootCmd.Flags().BoolVar(&ofYaml, "yaml", false, "Output in YAML")
+ rootCmd.MarkFlagsMutuallyExclusive("json", "yaml")
++
++If you want to require that certain flags are provided whenever another flag is set, you can use `MarkFlagsDependent`:
++```go
++rootCmd.Flags().StringVar(&id, "id", "", "ID")
++rootCmd.Flags().StringVar(&name, "name", "", "Name")
++rootCmd.Flags().StringVar(&group, "group", "", "Group")
++rootCmd.MarkFlagsDependent("id", "name", "group")
++```
+ ```
+ 
+ In both of these cases:

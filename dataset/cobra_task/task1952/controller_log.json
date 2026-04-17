@@ -1,0 +1,190 @@
+{
+  "task": "cobra_task/task1952",
+  "features": [
+    {
+      "feature_id": 2,
+      "patch_lines": 114,
+      "test_lines": 139,
+      "files_modified": [
+        "flag_groups.go",
+        "site/content/user_guide.md"
+      ],
+      "description": "**Title**: Add MarkFlagsOneRequired for flag group validation\n\n**Pull Request Details**\n\n**Description**:\nThis patch introduces the `MarkFlagsOneRequired` method to Cobra, allowing developers to define a set of flags where at least one must be present during command execution. This expands Cobra's f\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 112,
+      "test_lines": 179,
+      "files_modified": [
+        "flag_groups.go",
+        "site/content/user_guide.md"
+      ],
+      "description": "**Title**: Add Support for Dependent Flags in Cobra\n\n**Pull Request Details**\n\n**Description**:\nThis feature introduces the `MarkFlagsDependent` method to the Cobra library, allowing developers to define mandatory dependencies between flags. If a specific \"primary\" flag is provided by the user, all \u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 150,
+      "test_lines": 77,
+      "files_modified": [
+        "flag_groups.go"
+      ],
+      "description": "**Title**: Add MarkFlagsAtLeast for minimum flag requirements\n\n**Pull Request Details**\n\n**Description**:\nThis feature introduces the `MarkFlagsAtLeast` method to enforce that a minimum number of flags from a specific set are provided when a command is invoked. It expands Cobra's flag grouping capab\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "decompose",
+      "timestamp": "2026-04-17T20:40:10",
+      "cost": 0.53027755,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Split the feature into the core flag group management logic and the specific MarkFlagsOneRequired validation implementation if possible.",
+      "attempted_sub_features": 2,
+      "accepted_sub_features": 1
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-17T20:52:17",
+      "cost": 0.3019265,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Add a new flag group validation method 'MarkFlagsRequiredTogether' to flag_groups.go. This should ensure that if one flag in the group is provided, all others must also be provided. It should share the underlying flag group management logic with MarkFlagsOneRequired.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-04-17T20:58:01",
+      "cost": 0.01,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"trivial\",\n      \"justification\": \"Features 1 and 2 are nearly identical implementations of the same 'one required' flag validation, making the conflict a matter of deduplication rather than functional coordination.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"These features introduce distinct validation logic (one-required vs. dependent flags) that both must be integrated into the core ValidateFlagGroups sequence and the user documentation.\"\n    },\n    {\n      \"f1\": 2,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"The pair requires agents to manage overlapping changes in the flag validation pipeline and constants while ensuring both new validation rules are correctly registered and documented.\"\n    }\n  ],\n  \"overall\": \"The set contains two very similar features (f1, f2) and one distinct feature (f3). While f1/f2 is a trivial duplicate, the interactions with f3 provide good examples of extending a shared validation framework.\",\n  \"suggestion\": \"Replace Feature 2 with a feature that modifies the internal annotation processing logic or adds a different validation type (e.g., 'at most N') to ensure all pairs are functionally distinct.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-17T21:21:08",
+      "cost": 0.19009900000000002,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 3,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Add 'MarkFlagsMutuallyExclusive' to flag_groups.go. This validation should ensure that at most one flag from the group is provided by the user. It should store these groups in the same internal data structures used by MarkFlagsOneRequired (f1/f2) and MarkFlagsDependent (f3), and the validation logic should be integrated into the same loop that checks other flag group constraints to ensure rich semantic conflicts.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-04-17T21:24:46",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-04-17T22:03:18",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 1.03689105,
+  "consecutive_failures": 0,
+  "final_feature_count": 3,
+  "conflict_pairs": 3,
+  "total_pairs": 3
+}

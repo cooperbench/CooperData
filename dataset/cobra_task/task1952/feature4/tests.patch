@@ -1,0 +1,77 @@
+diff --git a/flag_groups_test.go b/flag_groups_test.go
+index bf988d7..f252d66 100644
+--- a/flag_groups_test.go
++++ b/flag_groups_test.go
+@@ -15,6 +15,7 @@
+ package cobra
+ 
+ import (
++	"fmt"
+ 	"strings"
+ 	"testing"
+ )
+@@ -46,6 +47,10 @@ func TestValidateFlagGroups(t *testing.T) {
+ 		desc                      string
+ 		flagGroupsRequired        []string
+ 		flagGroupsExclusive       []string
++		flagGroupsAtLeast         []struct {
++			n     int
++			flags string
++		}
+ 		subCmdFlagGroupsRequired  []string
+ 		subCmdFlagGroupsExclusive []string
+ 		args                      []string
+@@ -67,6 +72,21 @@ func TestValidateFlagGroups(t *testing.T) {
+ 			flagGroupsExclusive: []string{"a b c"},
+ 			args:                []string{"--a=foo", "--b=foo"},
+ 			expectErr:           "if any flags in the group [a b c] are set none of the others can be; [a b] were all set",
++		}, {
++			desc: "At least flag group not satisfied (n=2)",
++			flagGroupsAtLeast: []struct {
++				n     int
++				flags string
++			}{{2, "a b c"}},
++			args:      []string{"--a=foo"},
++			expectErr: "at least 2 flags in the group [a b c] are required; only 1 were set",
++		}, {
++			desc: "At least flag group satisfied (n=2)",
++			flagGroupsAtLeast: []struct {
++				n     int
++				flags string
++			}{{2, "a b c"}},
++			args: []string{"--a=foo", "--b=foo"},
+ 		}, {
+ 			desc:               "Multiple required flag group not satisfied returns first error",
+ 			flagGroupsRequired: []string{"a b c", "a d"},
+@@ -133,6 +153,9 @@ func TestValidateFlagGroups(t *testing.T) {
+ 			for _, flagGroup := range tc.flagGroupsExclusive {
+ 				c.MarkFlagsMutuallyExclusive(strings.Split(flagGroup, " ")...)
+ 			}
++			for _, flagGroup := range tc.flagGroupsAtLeast {
++				c.MarkFlagsAtLeast(flagGroup.n, strings.Split(flagGroup.flags, " ")...)
++			}
+ 			for _, flagGroup := range tc.subCmdFlagGroupsRequired {
+ 				sub.MarkFlagsRequiredTogether(strings.Split(flagGroup, " ")...)
+ 			}
+@@ -150,3 +173,21 @@ func TestValidateFlagGroups(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestMarkFlagsAtLeastPanic(t *testing.T) {
++	c := &Command{Use: "testcmd"}
++	c.Flags().String("a", "", "")
++	
++	defer func() {
++		if r := recover(); r == nil {
++			t.Errorf("The code did not panic")
++		} else {
++			expected := "Failed to find flag \"b\" and mark it as being in an at-least flag group"
++			if fmt.Sprintf("%v", r) != expected {
++				t.Errorf("Expected panic %q but got %q", expected, r)
++			}
++		}
++	}()
++	
++	c.MarkFlagsAtLeast(2, "a", "b")
++}

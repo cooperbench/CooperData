@@ -1,0 +1,354 @@
+{
+  "task": "cobra_task/task1952",
+  "image": "akhatua/cooperbench-cobra:task1952",
+  "n_features": 3,
+  "started_at": "2026-04-17T22:35:19Z",
+  "features": [
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "TestMarkFlagsOneRequiredCoreConflict"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestMarkFlagsOneRequiredCoreConflict"
+          ],
+          "matched": [],
+          "missing": [
+            "TestMarkFlagsOneRequiredCoreConflict"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at dcb405a Move documentation sources to site/content (#1428)\nApplying test patch: tests.patch\n+ go test -run '^(TestMarkFlagsOneRequiredCoreConflict)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.005s [no tests to run]\nFAIL\nHEAD is now at dcb405a Move documentation sources to site/content (#1428)\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.2\ngo: downloading github.com/spf13/pflag v1.0.5\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./flag_groups_test.go:171:7: c.MarkFlagsOneRequired undefined (type *Command has no field or method MarkFlagsOneRequired)\n./flag_groups_test.go:180:9: sub.MarkFlagsOneRequired undefined (type *Command has no field or method MarkFlagsOneRequired)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestMarkFlagsOneRequiredCoreConflict": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/No_flags_no_problem": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/No_flags_no_problem_even_with_conflicting_groups": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Required_flag_group_not_satisfied": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/One-required_flag_group_not_satisfied": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Exclusive_flag_group_not_satisfied": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Multiple_required_flag_group_not_satisfied_returns_first_error": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Multiple_one-required_flag_group_not_satisfied_returns_first_error": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Multiple_exclusive_flag_group_not_satisfied_returns_first_error": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Validation_of_required_groups_occurs_on_groups_in_sorted_order": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Validation_of_one-required_groups_occurs_on_groups_in_sorted_order": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Validation_of_exclusive_groups_occurs_on_groups_in_sorted_order": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_required_and_exclusive_groups_and_can_fail_required_groups": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_one-required_and_exclusive_groups_and_can_fail_one-required_groups": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_required_and_exclusive_groups_and_can_fail_mutually_exclusive_groups": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_required_and_exclusive_groups_and_can_pass": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_one-required_and_exclusive_groups_and_can_pass": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_required_groups_using_inherited_flags": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_one-required_groups_using_inherited_flags": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_one-required_groups_using_inherited_flags_and_fail_one-required_groups": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_exclusive_groups_using_inherited_flags": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_exclusive_groups_using_inherited_flags_and_pass": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Flag_groups_not_applied_if_not_found_on_invoked_command": "PASSED"
+          },
+          "passed_count": 23,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestMarkFlagsOneRequiredCoreConflict"
+          ],
+          "matched": [
+            [
+              "TestMarkFlagsOneRequiredCoreConflict",
+              "TestMarkFlagsOneRequiredCoreConflict",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "rkFlagsOneRequiredCoreConflict/Validation_of_one-required_groups_occurs_on_groups_in_sorted_order (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Validation_of_exclusive_groups_occurs_on_groups_in_sorted_order (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_required_and_exclusive_groups_and_can_fail_required_groups (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_one-required_and_exclusive_groups_and_can_fail_one-required_groups (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_required_and_exclusive_groups_and_can_fail_mutually_exclusive_groups (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_required_and_exclusive_groups_and_can_pass (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_one-required_and_exclusive_groups_and_can_pass (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_required_groups_using_inherited_flags (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_one-required_groups_using_inherited_flags (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_one-required_groups_using_inherited_flags_and_fail_one-required_groups (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_exclusive_groups_using_inherited_flags (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_exclusive_groups_using_inherited_flags_and_pass (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Flag_groups_not_applied_if_not_found_on_invoked_command (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.009s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at dcb405a Move documentation sources to site/content (#1428)\ngo: downloading github.com/spf13/pflag v1.0.5\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.2\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "TestMarkFlagsDependent"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestMarkFlagsDependent"
+          ],
+          "matched": [],
+          "missing": [
+            "TestMarkFlagsDependent"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at dcb405a Move documentation sources to site/content (#1428)\nApplying test patch: tests.patch\n+ go test -run '^(TestMarkFlagsDependent)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nFAIL\nHEAD is now at dcb405a Move documentation sources to site/content (#1428)\ngo: downloading github.com/spf13/pflag v1.0.5\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.2\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./flag_groups_test.go:16:4: c.MarkFlagsDependent undefined (type *Command has no field or method MarkFlagsDependent)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestMarkFlagsDependent": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestMarkFlagsDependent"
+          ],
+          "matched": [
+            [
+              "TestMarkFlagsDependent",
+              "TestMarkFlagsDependent",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at dcb405a Move documentation sources to site/content (#1428)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestMarkFlagsDependent)$' -v ./...\n=== RUN   TestMarkFlagsDependent\nError: if flag --a is set, the following flags must also be set: [b c]\nUsage:\n  test [flags]\n\nFlags:\n      --a string   \n      --b string   \n      --c string   \n  -h, --help       help for test\n\n--- PASS: TestMarkFlagsDependent (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.005s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.005s [no tests to run]\nTest execution completed!\nHEAD is now at dcb405a Move documentation sources to site/content (#1428)\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.2\ngo: downloading github.com/spf13/pflag v1.0.5\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "TestMarkFlagsAtLeastPanic"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestMarkFlagsAtLeastPanic"
+          ],
+          "matched": [],
+          "missing": [
+            "TestMarkFlagsAtLeastPanic"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at dcb405a Move documentation sources to site/content (#1428)\nApplying test patch: tests.patch\n+ go test -run '^(TestMarkFlagsAtLeastPanic)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.005s [no tests to run]\nFAIL\nHEAD is now at dcb405a Move documentation sources to site/content (#1428)\n/patches/tests.patch:64: trailing whitespace.\n\t\n/patches/tests.patch:75: trailing whitespace.\n\t\nwarning: 2 lines add whitespace errors.\ngo: downloading github.com/spf13/pflag v1.0.5\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.2\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./flag_groups_test.go:157:7: c.MarkFlagsAtLeast undefined (type *Command has no field or method MarkFlagsAtLeast)\n./flag_groups_test.go:192:4: c.MarkFlagsAtLeast undefined (type *Command has no field or method MarkFlagsAtLeast)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestMarkFlagsAtLeastPanic": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestMarkFlagsAtLeastPanic"
+          ],
+          "matched": [
+            [
+              "TestMarkFlagsAtLeastPanic",
+              "TestMarkFlagsAtLeastPanic",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at dcb405a Move documentation sources to site/content (#1428)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestMarkFlagsAtLeastPanic)$' -v ./...\n=== RUN   TestMarkFlagsAtLeastPanic\n--- PASS: TestMarkFlagsAtLeastPanic (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at dcb405a Move documentation sources to site/content (#1428)\n/patches/tests.patch:64: trailing whitespace.\n\t\n/patches/tests.patch:75: trailing whitespace.\n\t\nwarning: 2 lines add whitespace errors.\ngo: downloading github.com/spf13/pflag v1.0.5\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.2\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "flag_groups.go"
+      ],
+      "output_tail": "nnotations[oneRequired], strings.Join(flagNames, \" \"))); err != nil {\n\t\t\t// Only errs if the flag isn't found.\n\t\t\tpanic(err)\n\t\t}\n>>>>>>> __f1\n\t}\n}\n\n// MarkFlagsMutuallyExclusive marks the given flags with annotations so that Cobra errors\n// if the command is invoked with more than one flag from the given set of flags.\nfunc (c *Command) MarkFlagsMutuallyExclusive(flagNames ...string) {\n\tc.mergePersistentFlags()\n\tfor _, v := range flagNames {\n\t\tf := c.Flags().Lookup(v)\n\t\tif f == nil {\n\t\t\tpanic(fmt.Sprintf(\"Failed to find flag %q and mark it as being in a mutually exclusive flag group\", v))\n\t\t}\n\t\t// Each time this is called is a single new entry; this allows it to be a member of multiple groups if needed.\n\t\tif err := c.Flags().SetAnnotation(v, mutuallyExclusive, append(f.Annotations[mutuallyExclusive], strings.Join(flagNames, \" \"))); err != nil {\n\t\t\tpanic(err)\n\t\t}\n\t}\n}\n\n<<<<<<< HEAD\n// ValidateFlagGroups validates the mutuallyExclusive/dependentFlags/requiredAsGroup logic and returns the\n=======\n// ValidateFlagGroups validates the oneRequired/mutuallyExclusive/requiredAsGroup logic and returns the\n>>>>>>> __f1\n// first error encountered.\nfunc (c *Command) ValidateFlagGroups() error {\n\tif c.DisableFlagParsing {\n\t\treturn nil\n\t}\n\n\tflags := c.Flags()\n\n\t// groupStatus format is the list of flags as a unique ID,\n\t// then a map of each flag name and whether it is set or not.\n\tgroupStatus := map[string]map[string]bool{}\n\tmutuallyExclusiveGroupStatus := map[string]map[string]bool{}\n\toneRequiredGroupStatus := map[string]map[string]bool{}\n\tflags.VisitAll(func(pflag *flag.Flag) {\n\t\tprocessFlagForGroupAnnotation(flags, pflag, requiredAsGroup, groupStatus)\n\t\tprocessFlagForGroupAnnotation(flags, pflag, mutuallyExclusive, mutuallyExclusiveGroupStatus)\n\t\tprocessFlagForGroupAnnotation(flags, pflag, oneRequired, oneRequiredGroupStatus)\n\t})\n\n\tif err := validateRequiredFlagGroups(groupStatus); err != nil {\n\t\treturn err\n\t}\n<<<<<<< HEAD\n\tif err := validateDependentFlags(c); err != nil {\n=======\n\tif err := validateOneRequiredFlagGroups(oneRequiredGroupStatus); err != nil {\n>>>>>>> __f1\n\t\treturn err\n\t}\n\tif err := validateExclusiveFlagGroups(mutuallyExclusiveGroupStatus); err != nil {\n\t\treturn err\n\t}\n\treturn nil\n}\n\nfunc hasAllFlags(fs *flag.FlagSet, flagnames ...string) bool {\n\tfor _, fname := range flagnames {\n\t\tf := fs.Lookup(fname)\n\t\tif f == nil {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}\n\nfunc processFlagForGroupAnnotation(flags *flag.FlagSet, pflag *flag.Flag, annotation string, groupStatus map[string]map[string]bool) {\n\tgroupInfo, found := pflag.Annotations[annotation]\n\tif found {\n\t\tfor _, group := range groupInfo {\n\t\t\tif groupStatus[group] == nil {\n\t\t\t\tflagnames := strings.Split(group, \" \")\n\n\t\t\t\t// Only consider this flag group at all if all the flags are defined.\n\t\t\t\tif !hasAllFlags(flags, flagnames...) {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\n\t\t\t\tgroupStatus[group] = map[string]bool{}\n\t\t\t\tfor _, name := range flagnames {\n\t\t\t\t\tgroupStatus[group][name] = false\n\t\t\t\t}\n\t\t\t}\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "flag_groups.go"
+      ],
+      "output_tail": "on(v, oneRequired, append(f.Annotations[oneRequired], strings.Join(flagNames, \" \"))); err != nil {\n\t\t\t// Only errs if the flag isn't found.\n>>>>>>> __f1\n\t\t\tpanic(err)\n\t\t}\n\t}\n}\n\n// MarkFlagsMutuallyExclusive marks the given flags with annotations so that Cobra errors\n// if the command is invoked with more than one flag from the given set of flags.\nfunc (c *Command) MarkFlagsMutuallyExclusive(flagNames ...string) {\n\tc.mergePersistentFlags()\n\tfor _, v := range flagNames {\n\t\tf := c.Flags().Lookup(v)\n\t\tif f == nil {\n\t\t\tpanic(fmt.Sprintf(\"Failed to find flag %q and mark it as being in a mutually exclusive flag group\", v))\n\t\t}\n\t\t// Each time this is called is a single new entry; this allows it to be a member of multiple groups if needed.\n\t\tif err := c.Flags().SetAnnotation(v, mutuallyExclusive, append(f.Annotations[mutuallyExclusive], strings.Join(flagNames, \" \"))); err != nil {\n\t\t\tpanic(err)\n\t\t}\n\t}\n}\n\n// ValidateFlagGroups validates the oneRequired/mutuallyExclusive/requiredAsGroup logic and returns the\n// first error encountered.\nfunc (c *Command) ValidateFlagGroups() error {\n\tif c.DisableFlagParsing {\n\t\treturn nil\n\t}\n\n\tflags := c.Flags()\n\n\t// groupStatus format is the list of flags as a unique ID,\n\t// then a map of each flag name and whether it is set or not.\n\tgroupStatus := map[string]map[string]bool{}\n\tatLeastGroupStatus := map[string]map[string]bool{}\n\tmutuallyExclusiveGroupStatus := map[string]map[string]bool{}\n\toneRequiredGroupStatus := map[string]map[string]bool{}\n\tflags.VisitAll(func(pflag *flag.Flag) {\n\t\tprocessFlagForGroupAnnotation(flags, pflag, requiredAsGroup, groupStatus)\n\t\tprocessFlagForGroupAnnotation(flags, pflag, atLeastRequired, atLeastGroupStatus)\n--\n\t\treturn err\n\t}\n<<<<<<< HEAD\n\tif err := validateAtLeastFlagGroups(atLeastGroupStatus); err != nil {\n=======\n\tif err := validateOneRequiredFlagGroups(oneRequiredGroupStatus); err != nil {\n>>>>>>> __f1\n\t\treturn err\n\t}\n\tif err := validateExclusiveFlagGroups(mutuallyExclusiveGroupStatus); err != nil {\n\t\treturn err\n\t}\n\treturn nil\n}\n\nfunc hasAllFlags(fs *flag.FlagSet, flagnames ...string) bool {\n\tfor _, fname := range flagnames {\n\t\tf := fs.Lookup(fname)\n\t\tif f == nil {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}\n\nfunc processFlagForGroupAnnotation(flags *flag.FlagSet, pflag *flag.Flag, annotation string, groupStatus map[string]map[string]bool) {\n\tgroupInfo, found := pflag.Annotations[annotation]\n\tif found {\n\t\tfor _, group := range groupInfo {\n\t\t\tif groupStatus[group] == nil {\n\t\t\t\tgroupName := group\n\t\t\t\tif annotation == atLeastRequired {\n\t\t\t\t\tparts := strings.SplitN(group, \":\", 2)\n\t\t\t\t\tgroupName = parts[1]\n\t\t\t\t}\n\t\t\t\tflagnames := strings.Split(groupName, \" \")\n\n\t\t\t\t// Only consider this flag group at all if all the flags are defined.\n\t\t\t\tif !hasAllFlags(flags, flagnames...) {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\n\t\t\t\tgroupStatus[group] = map[string]bool{}\n\t\t\t\tfor _, name := range flagnames {\n\t\t\t\t\tgroupStatus[group][name] = false\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tgroupStatus[group][pflag.Name] = pflag.Changed\n\t\t}\n\t}\n}\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "flag_groups.go"
+      ],
+      "output_tail": "\tc.mergePersistentFlags()\n\tfor _, v := range flagNames {\n\t\tf := c.Flags().Lookup(v)\n\t\tif f == nil {\n\t\t\tpanic(fmt.Sprintf(\"Failed to find flag %q and mark it as being in an at-least flag group\", v))\n\t\t}\n\t\t// Each time this is called is a single new entry; this allows it to be a member of multiple groups if needed.\n\t\tval := fmt.Sprintf(\"%d:%s\", n, strings.Join(flagNames, \" \"))\n\t\tif err := c.Flags().SetAnnotation(v, atLeastRequired, append(f.Annotations[atLeastRequired], val)); err != nil {\n\t\t\tpanic(err)\n\t\t}\n\t}\n=======\n// MarkFlagsDependent marks that if the first flag is provided, all subsequent flags must also be provided.\nfunc (c *Command) MarkFlagsDependent(flagName string, dependents ...string) {\n\tc.mergePersistentFlags()\n\tf := c.Flags().Lookup(flagName)\n\tif f == nil {\n\t\tpanic(fmt.Sprintf(\"Failed to find flag %q\", flagName))\n\t}\n\tfor _, dep := range dependents {\n\t\tif c.Flags().Lookup(dep) == nil {\n\t\t\tpanic(fmt.Sprintf(\"Failed to find flag %q\", dep))\n\t\t}\n\t}\n\tval := flagName + \":\" + strings.Join(dependents, \" \")\n\tif err := c.Flags().SetAnnotation(flagName, dependentFlags, append(f.Annotations[dependentFlags], val)); err != nil {\n\t\tpanic(err)\n\t}\n>>>>>>> __f1\n}\n\n// MarkFlagsMutuallyExclusive marks the given flags with annotations so that Cobra errors\n// if the command is invoked with more than one flag from the given set of flags.\nfunc (c *Command) MarkFlagsMutuallyExclusive(flagNames ...string) {\n\tc.mergePersistentFlags()\n\tfor _, v := range flagNames {\n\t\tf := c.Flags().Lookup(v)\n\t\tif f == nil {\n\t\t\tpanic(fmt.Sprintf(\"Failed to find flag %q and mark it as being in a mutually exclusive flag group\", v))\n\t\t}\n\t\t// Each time this is called is a single new entry; this allows it to be a member of multiple groups if needed.\n\t\tif err := c.Flags().SetAnnotation(v, mutuallyExclusive, append(f.Annotations[mutuallyExclusive], strings.Join(flagNames, \" \"))); err != nil {\n\t\t\tpanic(err)\n\t\t}\n\t}\n}\n--\n\t\treturn err\n\t}\n<<<<<<< HEAD\n\tif err := validateAtLeastFlagGroups(atLeastGroupStatus); err != nil {\n=======\n\tif err := validateDependentFlags(c); err != nil {\n>>>>>>> __f1\n\t\treturn err\n\t}\n\tif err := validateExclusiveFlagGroups(mutuallyExclusiveGroupStatus); err != nil {\n\t\treturn err\n\t}\n\treturn nil\n}\n\nfunc hasAllFlags(fs *flag.FlagSet, flagnames ...string) bool {\n\tfor _, fname := range flagnames {\n\t\tf := fs.Lookup(fname)\n\t\tif f == nil {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}\n\nfunc processFlagForGroupAnnotation(flags *flag.FlagSet, pflag *flag.Flag, annotation string, groupStatus map[string]map[string]bool) {\n\tgroupInfo, found := pflag.Annotations[annotation]\n\tif found {\n\t\tfor _, group := range groupInfo {\n\t\t\tif groupStatus[group] == nil {\n\t\t\t\tgroupName := group\n\t\t\t\tif annotation == atLeastRequired {\n\t\t\t\t\tparts := strings.SplitN(group, \":\", 2)\n\t\t\t\t\tgroupName = parts[1]\n\t\t\t\t}\n\t\t\t\tflagnames := strings.Split(groupName, \" \")\n\n\t\t\t\t// Only consider this flag group at all if all the flags are defined.\n\t\t\t\tif !hasAllFlags(flags, flagnames...) {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestMarkFlagsOneRequiredCoreConflict"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestMarkFlagsOneRequiredCoreConflict": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/No_flags_no_problem": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/No_flags_no_problem_even_with_conflicting_groups": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Required_flag_group_not_satisfied": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/One-required_flag_group_not_satisfied": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Exclusive_flag_group_not_satisfied": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Multiple_required_flag_group_not_satisfied_returns_first_error": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Multiple_one-required_flag_group_not_satisfied_returns_first_error": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Multiple_exclusive_flag_group_not_satisfied_returns_first_error": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Validation_of_required_groups_occurs_on_groups_in_sorted_order": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Validation_of_one-required_groups_occurs_on_groups_in_sorted_order": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Validation_of_exclusive_groups_occurs_on_groups_in_sorted_order": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_required_and_exclusive_groups_and_can_fail_required_groups": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_one-required_and_exclusive_groups_and_can_fail_one-required_groups": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_required_and_exclusive_groups_and_can_fail_mutually_exclusive_groups": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_required_and_exclusive_groups_and_can_pass": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_one-required_and_exclusive_groups_and_can_pass": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_required_groups_using_inherited_flags": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_one-required_groups_using_inherited_flags": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_one-required_groups_using_inherited_flags_and_fail_one-required_groups": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_exclusive_groups_using_inherited_flags": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_exclusive_groups_using_inherited_flags_and_pass": "PASSED",
+            "TestMarkFlagsOneRequiredCoreConflict/Flag_groups_not_applied_if_not_found_on_invoked_command": "PASSED"
+          },
+          "passed_count": 23,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestMarkFlagsOneRequiredCoreConflict"
+          ],
+          "matched": [
+            [
+              "TestMarkFlagsOneRequiredCoreConflict",
+              "TestMarkFlagsOneRequiredCoreConflict",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "equired_groups (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_required_and_exclusive_groups_and_can_fail_mutually_exclusive_groups (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_required_and_exclusive_groups_and_can_pass (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Persistent_flags_utilize_one-required_and_exclusive_groups_and_can_pass (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_required_groups_using_inherited_flags (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_one-required_groups_using_inherited_flags (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_one-required_groups_using_inherited_flags_and_fail_one-required_groups (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_exclusive_groups_using_inherited_flags (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Subcmds_can_use_exclusive_groups_using_inherited_flags_and_pass (0.00s)\n    --- PASS: TestMarkFlagsOneRequiredCoreConflict/Flag_groups_not_applied_if_not_found_on_invoked_command (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.008s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at dcb405a Move documentation sources to site/content (#1428)\ngo: downloading github.com/spf13/pflag v1.0.5\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.2\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestMarkFlagsDependent"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestMarkFlagsDependent": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestMarkFlagsDependent"
+          ],
+          "matched": [
+            [
+              "TestMarkFlagsDependent",
+              "TestMarkFlagsDependent",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at dcb405a Move documentation sources to site/content (#1428)\nApplying feature patch: combined.patch\nApplying test patch: feature3_tests.patch\n+ go test -run '^(TestMarkFlagsDependent)$' -v ./...\n=== RUN   TestMarkFlagsDependent\nError: if flag --a is set, the following flags must also be set: [b c]\nUsage:\n  test [flags]\n\nFlags:\n      --a string   \n      --b string   \n      --c string   \n  -h, --help       help for test\n\n--- PASS: TestMarkFlagsDependent (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at dcb405a Move documentation sources to site/content (#1428)\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestMarkFlagsAtLeastPanic"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestMarkFlagsAtLeastPanic": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestMarkFlagsAtLeastPanic"
+          ],
+          "matched": [
+            [
+              "TestMarkFlagsAtLeastPanic",
+              "TestMarkFlagsAtLeastPanic",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at dcb405a Move documentation sources to site/content (#1428)\nApplying feature patch: combined.patch\nApplying test patch: feature4_tests.patch\n+ go test -run '^(TestMarkFlagsAtLeastPanic)$' -v ./...\n=== RUN   TestMarkFlagsAtLeastPanic\n--- PASS: TestMarkFlagsAtLeastPanic (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at dcb405a Move documentation sources to site/content (#1428)\n/patches/feature4_tests.patch:64: trailing whitespace.\n\t\n/patches/feature4_tests.patch:75: trailing whitespace.\n\t\nwarning: 2 lines add whitespace errors.\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true
+  },
+  "finished_at": "2026-04-17T22:36:32Z"
+}

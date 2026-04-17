@@ -1,0 +1,150 @@
+diff --git a/flag_groups.go b/flag_groups.go
+index b35fde1..4cb0a53 100644
+--- a/flag_groups.go
++++ b/flag_groups.go
+@@ -17,6 +17,7 @@ package cobra
+ import (
+ 	"fmt"
+ 	"sort"
++	"strconv"
+ 	"strings"
+ 
+ 	flag "github.com/spf13/pflag"
+@@ -24,6 +25,7 @@ import (
+ 
+ const (
+ 	requiredAsGroup   = "cobra_annotation_required_if_others_set"
++	atLeastRequired   = "cobra_annotation_at_least_required"
+ 	mutuallyExclusive = "cobra_annotation_mutually_exclusive"
+ )
+ 
+@@ -43,6 +45,23 @@ func (c *Command) MarkFlagsRequiredTogether(flagNames ...string) {
+ 	}
+ }
+ 
++// MarkFlagsAtLeast marks the given flags with annotations so that Cobra errors
++// if the command is invoked with fewer than n flags from the given set.
++func (c *Command) MarkFlagsAtLeast(n int, flagNames ...string) {
++	c.mergePersistentFlags()
++	for _, v := range flagNames {
++		f := c.Flags().Lookup(v)
++		if f == nil {
++			panic(fmt.Sprintf("Failed to find flag %q and mark it as being in an at-least flag group", v))
++		}
++		// Each time this is called is a single new entry; this allows it to be a member of multiple groups if needed.
++		val := fmt.Sprintf("%d:%s", n, strings.Join(flagNames, " "))
++		if err := c.Flags().SetAnnotation(v, atLeastRequired, append(f.Annotations[atLeastRequired], val)); err != nil {
++			panic(err)
++		}
++	}
++}
++
+ // MarkFlagsMutuallyExclusive marks the given flags with annotations so that Cobra errors
+ // if the command is invoked with more than one flag from the given set of flags.
+ func (c *Command) MarkFlagsMutuallyExclusive(flagNames ...string) {
+@@ -71,15 +90,20 @@ func (c *Command) ValidateFlagGroups() error {
+ 	// groupStatus format is the list of flags as a unique ID,
+ 	// then a map of each flag name and whether it is set or not.
+ 	groupStatus := map[string]map[string]bool{}
++	atLeastGroupStatus := map[string]map[string]bool{}
+ 	mutuallyExclusiveGroupStatus := map[string]map[string]bool{}
+ 	flags.VisitAll(func(pflag *flag.Flag) {
+ 		processFlagForGroupAnnotation(flags, pflag, requiredAsGroup, groupStatus)
++		processFlagForGroupAnnotation(flags, pflag, atLeastRequired, atLeastGroupStatus)
+ 		processFlagForGroupAnnotation(flags, pflag, mutuallyExclusive, mutuallyExclusiveGroupStatus)
+ 	})
+ 
+ 	if err := validateRequiredFlagGroups(groupStatus); err != nil {
+ 		return err
+ 	}
++	if err := validateAtLeastFlagGroups(atLeastGroupStatus); err != nil {
++		return err
++	}
+ 	if err := validateExclusiveFlagGroups(mutuallyExclusiveGroupStatus); err != nil {
+ 		return err
+ 	}
+@@ -101,7 +125,12 @@ func processFlagForGroupAnnotation(flags *flag.FlagSet, pflag *flag.Flag, annota
+ 	if found {
+ 		for _, group := range groupInfo {
+ 			if groupStatus[group] == nil {
+-				flagnames := strings.Split(group, " ")
++				groupName := group
++				if annotation == atLeastRequired {
++					parts := strings.SplitN(group, ":", 2)
++					groupName = parts[1]
++				}
++				flagnames := strings.Split(groupName, " ")
+ 
+ 				// Only consider this flag group at all if all the flags are defined.
+ 				if !hasAllFlags(flags, flagnames...) {
+@@ -142,6 +171,32 @@ func validateRequiredFlagGroups(data map[string]map[string]bool) error {
+ 	return nil
+ }
+ 
++func validateAtLeastFlagGroups(data map[string]map[string]bool) error {
++	keys := sortedKeys(data)
++	for _, groupKey := range keys {
++		flagnameAndStatus := data[groupKey]
++
++		parts := strings.SplitN(groupKey, ":", 2)
++		n, _ := strconv.Atoi(parts[0])
++		flagList := parts[1]
++
++		var set []string
++		for flagname, isSet := range flagnameAndStatus {
++			if isSet {
++				set = append(set, flagname)
++			}
++		}
++		if len(set) >= n {
++			continue
++		}
++
++		// Sort values, so they can be tested/scripted against consistently.
++		sort.Strings(set)
++		return fmt.Errorf("at least %d flags in the group [%v] are required; only %d were set", n, flagList, len(set))
++	}
++	return nil
++}
++
+ func validateExclusiveFlagGroups(data map[string]map[string]bool) error {
+ 	keys := sortedKeys(data)
+ 	for _, flagList := range keys {
+@@ -185,9 +240,11 @@ func (c *Command) enforceFlagGroupsForCompletion() {
+ 
+ 	flags := c.Flags()
+ 	groupStatus := map[string]map[string]bool{}
++	atLeastGroupStatus := map[string]map[string]bool{}
+ 	mutuallyExclusiveGroupStatus := map[string]map[string]bool{}
+ 	c.Flags().VisitAll(func(pflag *flag.Flag) {
+ 		processFlagForGroupAnnotation(flags, pflag, requiredAsGroup, groupStatus)
++		processFlagForGroupAnnotation(flags, pflag, atLeastRequired, atLeastGroupStatus)
+ 		processFlagForGroupAnnotation(flags, pflag, mutuallyExclusive, mutuallyExclusiveGroupStatus)
+ 	})
+ 
+@@ -204,6 +261,25 @@ func (c *Command) enforceFlagGroupsForCompletion() {
+ 		}
+ 	}
+ 
++	// If a flag that is part of an at-least group is not enough, mark all as required
++	for groupKey, flagnameAndStatus := range atLeastGroupStatus {
++		parts := strings.SplitN(groupKey, ":", 2)
++		n, _ := strconv.Atoi(parts[0])
++		flagList := parts[1]
++
++		count := 0
++		for _, isSet := range flagnameAndStatus {
++			if isSet {
++				count++
++			}
++		}
++		if count < n {
++			for _, fName := range strings.Split(flagList, " ") {
++				_ = c.MarkFlagRequired(fName)
++			}
++		}
++	}
++
+ 	// If a flag that is mutually exclusive to others is present, we hide the other
+ 	// flags of that group so the shell completion does not suggest them
+ 	for flagList, flagnameAndStatus := range mutuallyExclusiveGroupStatus {

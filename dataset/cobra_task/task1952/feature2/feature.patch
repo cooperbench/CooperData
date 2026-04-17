@@ -1,0 +1,114 @@
+diff --git a/flag_groups.go b/flag_groups.go
+index b35fde1..5115baa 100644
+--- a/flag_groups.go
++++ b/flag_groups.go
+@@ -25,6 +25,7 @@ import (
+ const (
+ 	requiredAsGroup   = "cobra_annotation_required_if_others_set"
+ 	mutuallyExclusive = "cobra_annotation_mutually_exclusive"
++	oneRequired       = "cobra_annotation_one_required"
+ )
+ 
+ // MarkFlagsRequiredTogether marks the given flags with annotations so that Cobra errors
+@@ -43,6 +44,22 @@ func (c *Command) MarkFlagsRequiredTogether(flagNames ...string) {
+ 	}
+ }
+ 
++// MarkFlagsOneRequired marks the given flags with annotations so that Cobra errors
++// if the command is invoked without at least one flag from the given set of flags.
++func (c *Command) MarkFlagsOneRequired(flagNames ...string) {
++	c.mergePersistentFlags()
++	for _, v := range flagNames {
++		f := c.Flags().Lookup(v)
++		if f == nil {
++			panic(fmt.Sprintf("Failed to find flag %q and mark it as being in a one-required flag group", v))
++		}
++		if err := c.Flags().SetAnnotation(v, oneRequired, append(f.Annotations[oneRequired], strings.Join(flagNames, " "))); err != nil {
++			// Only errs if the flag isn't found.
++			panic(err)
++		}
++	}
++}
++
+ // MarkFlagsMutuallyExclusive marks the given flags with annotations so that Cobra errors
+ // if the command is invoked with more than one flag from the given set of flags.
+ func (c *Command) MarkFlagsMutuallyExclusive(flagNames ...string) {
+@@ -59,7 +76,7 @@ func (c *Command) MarkFlagsMutuallyExclusive(flagNames ...string) {
+ 	}
+ }
+ 
+-// ValidateFlagGroups validates the mutuallyExclusive/requiredAsGroup logic and returns the
++// ValidateFlagGroups validates the oneRequired/mutuallyExclusive/requiredAsGroup logic and returns the
+ // first error encountered.
+ func (c *Command) ValidateFlagGroups() error {
+ 	if c.DisableFlagParsing {
+@@ -72,14 +89,19 @@ func (c *Command) ValidateFlagGroups() error {
+ 	// then a map of each flag name and whether it is set or not.
+ 	groupStatus := map[string]map[string]bool{}
+ 	mutuallyExclusiveGroupStatus := map[string]map[string]bool{}
++	oneRequiredGroupStatus := map[string]map[string]bool{}
+ 	flags.VisitAll(func(pflag *flag.Flag) {
+ 		processFlagForGroupAnnotation(flags, pflag, requiredAsGroup, groupStatus)
+ 		processFlagForGroupAnnotation(flags, pflag, mutuallyExclusive, mutuallyExclusiveGroupStatus)
++		processFlagForGroupAnnotation(flags, pflag, oneRequired, oneRequiredGroupStatus)
+ 	})
+ 
+ 	if err := validateRequiredFlagGroups(groupStatus); err != nil {
+ 		return err
+ 	}
++	if err := validateOneRequiredFlagGroups(oneRequiredGroupStatus); err != nil {
++		return err
++	}
+ 	if err := validateExclusiveFlagGroups(mutuallyExclusiveGroupStatus); err != nil {
+ 		return err
+ 	}
+@@ -142,6 +164,27 @@ func validateRequiredFlagGroups(data map[string]map[string]bool) error {
+ 	return nil
+ }
+ 
++func validateOneRequiredFlagGroups(data map[string]map[string]bool) error {
++	keys := sortedKeys(data)
++	for _, flagList := range keys {
++		flagnameAndStatus := data[flagList]
++		var set []string
++		for flagname, isSet := range flagnameAndStatus {
++			if isSet {
++				set = append(set, flagname)
++			}
++		}
++		if len(set) >= 1 {
++			continue
++		}
++
++		// Sort values, so they can be tested/scripted against consistently.
++		sort.Strings(set)
++		return fmt.Errorf("at least one of the flags in the group [%v] is required", flagList)
++	}
++	return nil
++}
++
+ func validateExclusiveFlagGroups(data map[string]map[string]bool) error {
+ 	keys := sortedKeys(data)
+ 	for _, flagList := range keys {
+diff --git a/site/content/user_guide.md b/site/content/user_guide.md
+index 0497143..56e8e44 100644
+--- a/site/content/user_guide.md
++++ b/site/content/user_guide.md
+@@ -349,7 +349,16 @@ rootCmd.Flags().BoolVar(&ofYaml, "yaml", false, "Output in YAML")
+ rootCmd.MarkFlagsMutuallyExclusive("json", "yaml")
+ ```
+ 
+-In both of these cases:
++If you want to require at least one flag from a group to be present, you can use `MarkFlagsOneRequired`.
++This can be combined with `MarkFlagsMutuallyExclusive` to enforce exactly one flag from a given group:
++```go
++rootCmd.Flags().BoolVar(&ofJson, "json", false, "Output in JSON")
++rootCmd.Flags().BoolVar(&ofYaml, "yaml", false, "Output in YAML")
++rootCmd.MarkFlagsOneRequired("json", "yaml")
++rootCmd.MarkFlagsMutuallyExclusive("json", "yaml")
++```
++
++In these cases:
+   - both local and persistent flags can be used
+     - **NOTE:** the group is only enforced on commands where every flag is defined
+   - a flag may appear in multiple groups
