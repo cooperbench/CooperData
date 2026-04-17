@@ -184,6 +184,9 @@ def generate_combined_patch(
             agent.run(task=_build_prompt(patches))
             result.agent_cost = getattr(agent, "cost", 0.0)
 
+            traj_path = task_dir / "combined_traj.json"
+            agent.save(traj_path, {"meta": {"model": model_name, "task": result.task}})
+
             if env.container_id:
                 combined_content = copy_file_from_container(
                     env.container_id, "/patches/combined.patch",
