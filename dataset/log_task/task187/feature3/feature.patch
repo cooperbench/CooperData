@@ -1,0 +1,120 @@
+diff --git a/env/src/lib.rs b/env/src/lib.rs
+index 5561bb5..57f23c3 100644
+--- a/env/src/lib.rs
++++ b/env/src/lib.rs
+@@ -20,7 +20,7 @@
+ //! use log::Level;
+ //!
+ //! fn main() {
+-//!     env_logger::init().unwrap();
++//!     env_logger::init();
+ //!
+ //!     debug!("this is a debug {}", "message");
+ //!     error!("this is printed by default");
+@@ -194,7 +194,7 @@ pub struct Logger {
+ ///        builder.parse(&env::var("RUST_LOG").unwrap());
+ ///     }
+ ///
+-///     builder.init().unwrap();
++///     builder.try_init();
+ ///
+ ///     error!("error message");
+ ///     info!("info message");
+@@ -274,12 +274,19 @@ impl Builder {
+     /// This should be called early in the execution of a Rust program, and the
+     /// global logger may only be initialized once. Future initialization
+     /// attempts will return an error.
+-    pub fn init(&mut self) -> Result<(), SetLoggerError> {
+-        log::set_logger(|max_level| {
++    pub fn try_init(&mut self) -> Result<(), SetLoggerError> {
++        log::try_set_logger(|max_level| {
+             let logger = self.build();
+             max_level.set(logger.filter());
+             Box::new(logger)
+-        })
++        }
++
++    pub fn init(&mut self) {
++        let logger = self.build();
++        let filter = logger.filter();
++        log::set_logger(Box.new(logger), filter);
++    }
++)
+     }
+ 
+     /// Build an env logger.
+@@ -375,14 +382,23 @@ struct Directive {
+ /// This should be called early in the execution of a Rust program, and the
+ /// global logger may only be initialized once. Future initialization attempts
+ /// will return an error.
+-pub fn init() -> Result<(), SetLoggerError> {
++pub fn try_init() -> Result<(), SetLoggerError> {
+     let mut builder = Builder::new();
+ 
+     if let Ok(s) = env::var("RUST_LOG") {
+         builder.parse(&s);
+     }
+ 
+-    builder.init()
++pub fn init() {
++    let mut builder = Builder::new();
++    if let Ok(s) = env::var("RUST_LOG") {
++        builder.parse(&s);
++    }
++    builder.init();
++}
++
++
++    builder.try_init()
+ }
+ 
+ /// Parse a logging specification string (e.g: "crate1,crate2::mod3,crate3::x=error/foo")
+diff --git a/src/lib.rs b/src/lib.rs
+index 1f468b4..a64ba0a 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -83,7 +83,7 @@
+ //! fn main() {
+ //!     // Select env_logger, one possible logger implementation
+ //!     // (see https://doc.rust-lang.org/log/env_logger/index.html)
+-//!     env_logger::init().unwrap();
++//!     env_logger::init();
+ //!
+ //!     info!("starting up");
+ //!     error!("error: {}", 404);
+@@ -163,7 +163,7 @@
+ //! # fn main() {}
+ //! # #[cfg(feature = "use_std")]
+ //! pub fn init() -> Result<(), SetLoggerError> {
+-//!     log::set_logger(|max_level| {
++//!     log::try_set_logger(|max_level| {
+ //!         max_level.set(LevelFilter::Info);
+ //!         Box::new(SimpleLogger)
+ //!     })
+@@ -896,7 +896,7 @@ pub fn max_level() -> LevelFilter {
+ /// }
+ ///
+ /// fn init() -> Result<(), SetLoggerError> {
+-///     log::set_logger(|max_log_level| {
++///     log::try_set_logger(|max_log_level| {
+ ///                         max_log_level.set(LevelFilter::Info);
+ ///                         Box::new(ConsoleLogger)
+ ///                     })?;
+@@ -911,8 +911,16 @@ pub fn max_level() -> LevelFilter {
+ /// ```
+ ///
+ /// [`Log`]: trait.Log.html
++
++#[cfg(feature = "use_std")]
++pub fn set_logger(logger: Box<Log>, filter: LevelFilter) {
++    if let Err(_) = try_set_logger(|max| { max.set(filter); logger }) {
++        panic!("log: attempted to set a logger after the logging system was already initialized");
++    }
++}
++
+ #[cfg(feature = "use_std")]
+-pub fn set_logger<M>(make_logger: M) -> Result<(), SetLoggerError>
++pub fn try_set_logger<M>(make_logger: M) -> Result<(), SetLoggerError>
+     where M: FnOnce(MaxLevelFilter) -> Box<Log>
+ {
+     unsafe { set_logger_raw(|max_level| mem::transmute(make_logger(max_level))) }

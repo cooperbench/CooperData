@@ -1,0 +1,13 @@
+diff --git a/env/tests/regexp_filter.rs b/env/tests/regexp_filter.rs
+index 5036fb8e3..d23e9223e 100644
+--- a/env/tests/regexp_filter.rs
++++ b/env/tests/regexp_filter.rs
+@@ -14,7 +14,7 @@ fn main() {
+ }
+ 
+ fn child_main() {
+-    env_logger::init().unwrap();
++    env_logger::init();
+     info!("XYZ Message");
+ }
+ 

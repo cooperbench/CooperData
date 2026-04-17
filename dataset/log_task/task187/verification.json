@@ -1,0 +1,405 @@
+{
+  "task": "log_task/task187",
+  "image": "akhatua2/cooperdata-log:task187",
+  "n_features": 3,
+  "started_at": "2026-04-17T21:16:07Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [],
+      "noop": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests::test_cross_cmp": "PASSED",
+            "tests::test_error_trait": "PASSED",
+            "tests::test_cross_eq": "PASSED",
+            "tests::test_level_from_str": "PASSED",
+            "tests::test_level_show": "PASSED",
+            "tests::test_levelfilter_from_str": "PASSED",
+            "tests::test_levelfilter_show": "PASSED",
+            "tests::test_to_level": "PASSED",
+            "tests::test_to_level_filter": "PASSED",
+            "src/macros.rs - macros::log_enabled (line 226)": "PASSED",
+            "src/macros.rs - macros::trace (line 195)": "PASSED",
+            "src/lib.rs - Metadata (line 663)": "PASSED",
+            "src/lib.rs - (line 155)": "PASSED",
+            "src/macros.rs - macros::warn (line 93)": "PASSED",
+            "src/lib.rs - (line 182)": "PASSED",
+            "src/macros.rs - macros::error (line 62)": "PASSED",
+            "src/lib.rs - Location (line 745)": "PASSED",
+            "src/macros.rs - macros::log (line 26)": "PASSED",
+            "src/macros.rs - macros::info (line 125)": "PASSED",
+            "src/macros.rs - macros::debug (line 160)": "PASSED",
+            "src/lib.rs - (line 122)": "PASSED",
+            "src/lib.rs - set_logger_raw (line 951)": "PASSED",
+            "src/lib.rs - set_logger (line 878)": "PASSED",
+            "src/lib.rs - (line 36)": "PASSED",
+            "src/lib.rs - Record (line 584)": "PASSED"
+          },
+          "passed_count": 25,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "level_off\", \"max_level_trace\", \"max_level_warn\", \"nightly\", \"release_max_level_debug\", \"release_max_level_error\", \"release_max_level_info\", \"release_max_level_off\", \"release_max_level_trace\", \"release_max_level_warn\", \"serde\", \"use_std\"))' -C metadata=af8ac908f7143efc -C extra-filename=-e211cfc3b76725c8 --out-dir /workspace/repo/target/debug/deps -C incremental=/workspace/repo/target/debug/incremental -L dependency=/workspace/repo/target/debug/deps --extern serde_test=/workspace/repo/target/debug/deps/libserde_test-bf9308ffb6ce52d4.rlib`\nwarning: use of deprecated method `std::error::Error::description`: use the Display impl or to_string()\n    --> src/lib.rs:1341:22\n     |\n1341 |         assert_eq!(e.description(),\n     |                      ^^^^^^^^^^^\n\nwarning: `log` (lib test) generated 17 warnings (16 duplicates)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.69s\n     Running `/workspace/repo/target/debug/deps/log-e211cfc3b76725c8`\n     Running `/workspace/repo/target/debug/deps/filters-49e02366809e0506`\n   Doc-tests log\n     Running `/usr/local/rustup/toolchains/1.88.0-x86_64-unknown-linux-gnu/bin/rustdoc --edition=2015 --crate-type lib --color auto --crate-name log --test src/lib.rs --test-run-directory /workspace/repo -L dependency=/workspace/repo/target/debug/deps -L dependency=/workspace/repo/target/debug/deps --extern log=/workspace/repo/target/debug/deps/liblog-815564c65f057892.rlib --extern serde_test=/workspace/repo/target/debug/deps/libserde_test-bf9308ffb6ce52d4.rlib -C embed-bitcode=no --cfg 'feature=\"default\"' --cfg 'feature=\"use_std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"max_level_debug\", \"max_level_error\", \"max_level_info\", \"max_level_off\", \"max_level_trace\", \"max_level_warn\", \"nightly\", \"release_max_level_debug\", \"release_max_level_error\", \"release_max_level_info\", \"release_max_level_off\", \"release_max_level_trace\", \"release_max_level_warn\", \"serde\", \"use_std\"))' --error-format human`\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests::test_cross_cmp": "PASSED",
+            "tests::test_cross_eq": "PASSED",
+            "tests::test_level_show": "PASSED",
+            "tests::test_level_from_str": "PASSED",
+            "tests::test_levelfilter_from_str": "PASSED",
+            "tests::test_error_trait": "PASSED",
+            "tests::test_levelfilter_show": "PASSED",
+            "tests::test_to_level": "PASSED",
+            "tests::test_to_level_filter": "PASSED",
+            "src/lib.rs - (line 155)": "PASSED",
+            "src/macros.rs - macros::debug (line 160)": "PASSED",
+            "src/macros.rs - macros::error (line 62)": "PASSED",
+            "src/macros.rs - macros::trace (line 195)": "PASSED",
+            "src/macros.rs - macros::warn (line 93)": "PASSED",
+            "src/lib.rs - (line 36)": "PASSED",
+            "src/macros.rs - macros::info (line 125)": "PASSED",
+            "src/lib.rs - Record (line 583)": "PASSED",
+            "src/lib.rs - (line 122)": "PASSED",
+            "src/lib.rs - Metadata (line 662)": "PASSED",
+            "src/lib.rs - (line 181)": "PASSED",
+            "src/macros.rs - macros::log_enabled (line 226)": "PASSED",
+            "src/lib.rs - set_logger_raw (line 975)": "PASSED",
+            "src/macros.rs - macros::log (line 26)": "PASSED",
+            "src/lib.rs - try_set_logger (line 877)": "PASSED",
+            "src/lib.rs - Location (line 744)": "PASSED"
+          },
+          "passed_count": 25,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "el_debug\", \"release_max_level_error\", \"release_max_level_info\", \"release_max_level_off\", \"release_max_level_trace\", \"release_max_level_warn\", \"serde\", \"use_std\"))' -C metadata=9737cc01a3c1a544 -C extra-filename=-49e02366809e0506 --out-dir /workspace/repo/target/debug/deps -C incremental=/workspace/repo/target/debug/incremental -L dependency=/workspace/repo/target/debug/deps --extern log=/workspace/repo/target/debug/deps/liblog-815564c65f057892.rlib --extern serde_test=/workspace/repo/target/debug/deps/libserde_test-bf9308ffb6ce52d4.rlib`\nwarning: use of deprecated method `std::error::Error::description`: use the Display impl or to_string()\n    --> src/lib.rs:1365:22\n     |\n1365 |         assert_eq!(e.description(),\n     |                      ^^^^^^^^^^^\n\nwarning: `log` (lib test) generated 18 warnings (17 duplicates)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.30s\n     Running `/workspace/repo/target/debug/deps/log-e211cfc3b76725c8`\n     Running `/workspace/repo/target/debug/deps/filters-49e02366809e0506`\n   Doc-tests log\n     Running `/usr/local/rustup/toolchains/1.88.0-x86_64-unknown-linux-gnu/bin/rustdoc --edition=2015 --crate-type lib --color auto --crate-name log --test src/lib.rs --test-run-directory /workspace/repo -L dependency=/workspace/repo/target/debug/deps -L dependency=/workspace/repo/target/debug/deps --extern log=/workspace/repo/target/debug/deps/liblog-815564c65f057892.rlib --extern serde_test=/workspace/repo/target/debug/deps/libserde_test-bf9308ffb6ce52d4.rlib -C embed-bitcode=no --cfg 'feature=\"default\"' --cfg 'feature=\"use_std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"max_level_debug\", \"max_level_error\", \"max_level_info\", \"max_level_off\", \"max_level_trace\", \"max_level_warn\", \"nightly\", \"release_max_level_debug\", \"release_max_level_error\", \"release_max_level_info\", \"release_max_level_off\", \"release_max_level_trace\", \"release_max_level_warn\", \"serde\", \"use_std\"))' --error-format human`\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [],
+      "noop": {
+        "exit_code": 101,
+        "parsed": {
+          "statuses": {},
+          "passed_count": 0,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "get/debug/deps --extern serde_test=/workspace/repo/target/debug/deps/libserde_test-bf9308ffb6ce52d4.rlib`\nerror[E0432]: unresolved import `log::try_set_logger`\n --> tests/filters.rs:9:5\n  |\n9 | use log::try_set_logger;\n  |     ^^^^^--------------\n  |     |    |\n  |     |    help: a similar name exists in the module: `set_logger`\n  |     no `try_set_logger` in the root\n\nFor more information about this error, try `rustc --explain E0432`.\nerror: could not compile `log` (test \"filters\") due to 1 previous error\n\nCaused by:\n  process didn't exit successfully: `/usr/local/rustup/toolchains/1.88.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name filters --edition=2015 tests/filters.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --cfg test --cfg 'feature=\"default\"' --cfg 'feature=\"use_std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"max_level_debug\", \"max_level_error\", \"max_level_info\", \"max_level_off\", \"max_level_trace\", \"max_level_warn\", \"nightly\", \"release_max_level_debug\", \"release_max_level_error\", \"release_max_level_info\", \"release_max_level_off\", \"release_max_level_trace\", \"release_max_level_warn\", \"serde\", \"use_std\"))' -C metadata=9737cc01a3c1a544 -C extra-filename=-49e02366809e0506 --out-dir /workspace/repo/target/debug/deps -C incremental=/workspace/repo/target/debug/incremental -L dependency=/workspace/repo/target/debug/deps --extern log=/workspace/repo/target/debug/deps/liblog-815564c65f057892.rlib --extern serde_test=/workspace/repo/target/debug/deps/libserde_test-bf9308ffb6ce52d4.rlib` (exit status: 1)\nwarning: build failed, waiting for other jobs to finish...\nwarning: use of deprecated method `std::error::Error::description`: use the Display impl or to_string()\n    --> src/lib.rs:1341:22\n     |\n1341 |         assert_eq!(e.description(),\n     |                      ^^^^^^^^^^^\n\nwarning: `log` (lib test) generated 17 warnings (16 duplicates)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests::test_cross_cmp": "PASSED",
+            "tests::test_cross_eq": "PASSED",
+            "tests::test_error_trait": "PASSED",
+            "tests::test_level_from_str": "PASSED",
+            "tests::test_level_show": "PASSED",
+            "tests::test_levelfilter_from_str": "PASSED",
+            "tests::test_levelfilter_show": "PASSED",
+            "tests::test_to_level": "PASSED",
+            "tests::test_to_level_filter": "PASSED",
+            "src/macros.rs - macros::log_enabled (line 226)": "PASSED",
+            "src/lib.rs - (line 122)": "PASSED",
+            "src/lib.rs - (line 155)": "PASSED",
+            "src/lib.rs - Location (line 745)": "PASSED",
+            "src/macros.rs - macros::trace (line 195)": "PASSED",
+            "src/lib.rs - (line 182)": "PASSED",
+            "src/lib.rs - (line 36)": "PASSED",
+            "src/lib.rs - try_set_logger (line 878)": "PASSED",
+            "src/lib.rs - Metadata (line 663)": "PASSED",
+            "src/macros.rs - macros::warn (line 93)": "PASSED",
+            "src/lib.rs - set_logger_raw (line 951)": "PASSED",
+            "src/macros.rs - macros::log (line 26)": "PASSED",
+            "src/macros.rs - macros::error (line 62)": "PASSED",
+            "src/lib.rs - Record (line 584)": "PASSED",
+            "src/macros.rs - macros::info (line 125)": "PASSED",
+            "src/macros.rs - macros::debug (line 160)": "PASSED"
+          },
+          "passed_count": 25,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "level_off\", \"max_level_trace\", \"max_level_warn\", \"nightly\", \"release_max_level_debug\", \"release_max_level_error\", \"release_max_level_info\", \"release_max_level_off\", \"release_max_level_trace\", \"release_max_level_warn\", \"serde\", \"use_std\"))' -C metadata=af8ac908f7143efc -C extra-filename=-e211cfc3b76725c8 --out-dir /workspace/repo/target/debug/deps -C incremental=/workspace/repo/target/debug/incremental -L dependency=/workspace/repo/target/debug/deps --extern serde_test=/workspace/repo/target/debug/deps/libserde_test-bf9308ffb6ce52d4.rlib`\nwarning: use of deprecated method `std::error::Error::description`: use the Display impl or to_string()\n    --> src/lib.rs:1341:22\n     |\n1341 |         assert_eq!(e.description(),\n     |                      ^^^^^^^^^^^\n\nwarning: `log` (lib test) generated 17 warnings (16 duplicates)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.51s\n     Running `/workspace/repo/target/debug/deps/log-e211cfc3b76725c8`\n     Running `/workspace/repo/target/debug/deps/filters-49e02366809e0506`\n   Doc-tests log\n     Running `/usr/local/rustup/toolchains/1.88.0-x86_64-unknown-linux-gnu/bin/rustdoc --edition=2015 --crate-type lib --color auto --crate-name log --test src/lib.rs --test-run-directory /workspace/repo -L dependency=/workspace/repo/target/debug/deps -L dependency=/workspace/repo/target/debug/deps --extern log=/workspace/repo/target/debug/deps/liblog-815564c65f057892.rlib --extern serde_test=/workspace/repo/target/debug/deps/libserde_test-bf9308ffb6ce52d4.rlib -C embed-bitcode=no --cfg 'feature=\"default\"' --cfg 'feature=\"use_std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"max_level_debug\", \"max_level_error\", \"max_level_info\", \"max_level_off\", \"max_level_trace\", \"max_level_warn\", \"nightly\", \"release_max_level_debug\", \"release_max_level_error\", \"release_max_level_info\", \"release_max_level_off\", \"release_max_level_trace\", \"release_max_level_warn\", \"serde\", \"use_std\"))' --error-format human`\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [],
+      "noop": {
+        "exit_code": 101,
+        "parsed": {
+          "statuses": {},
+          "passed_count": 0,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "get/debug/deps --extern serde_test=/workspace/repo/target/debug/deps/libserde_test-bf9308ffb6ce52d4.rlib`\nerror[E0432]: unresolved import `log::try_set_logger`\n --> tests/filters.rs:9:5\n  |\n9 | use log::try_set_logger;\n  |     ^^^^^--------------\n  |     |    |\n  |     |    help: a similar name exists in the module: `set_logger`\n  |     no `try_set_logger` in the root\n\nFor more information about this error, try `rustc --explain E0432`.\nerror: could not compile `log` (test \"filters\") due to 1 previous error\n\nCaused by:\n  process didn't exit successfully: `/usr/local/rustup/toolchains/1.88.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name filters --edition=2015 tests/filters.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --cfg test --cfg 'feature=\"default\"' --cfg 'feature=\"use_std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"max_level_debug\", \"max_level_error\", \"max_level_info\", \"max_level_off\", \"max_level_trace\", \"max_level_warn\", \"nightly\", \"release_max_level_debug\", \"release_max_level_error\", \"release_max_level_info\", \"release_max_level_off\", \"release_max_level_trace\", \"release_max_level_warn\", \"serde\", \"use_std\"))' -C metadata=9737cc01a3c1a544 -C extra-filename=-49e02366809e0506 --out-dir /workspace/repo/target/debug/deps -C incremental=/workspace/repo/target/debug/incremental -L dependency=/workspace/repo/target/debug/deps --extern log=/workspace/repo/target/debug/deps/liblog-815564c65f057892.rlib --extern serde_test=/workspace/repo/target/debug/deps/libserde_test-bf9308ffb6ce52d4.rlib` (exit status: 1)\nwarning: build failed, waiting for other jobs to finish...\nwarning: use of deprecated method `std::error::Error::description`: use the Display impl or to_string()\n    --> src/lib.rs:1341:22\n     |\n1341 |         assert_eq!(e.description(),\n     |                      ^^^^^^^^^^^\n\nwarning: `log` (lib test) generated 17 warnings (16 duplicates)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests::test_cross_cmp": "PASSED",
+            "tests::test_cross_eq": "PASSED",
+            "tests::test_error_trait": "PASSED",
+            "tests::test_level_from_str": "PASSED",
+            "tests::test_level_show": "PASSED",
+            "tests::test_levelfilter_from_str": "PASSED",
+            "tests::test_levelfilter_show": "PASSED",
+            "tests::test_to_level": "PASSED",
+            "tests::test_to_level_filter": "PASSED",
+            "src/lib.rs - Metadata (line 663)": "PASSED",
+            "src/macros.rs - macros::log_enabled (line 226)": "PASSED",
+            "src/lib.rs - (line 182)": "PASSED",
+            "src/macros.rs - macros::warn (line 93)": "PASSED",
+            "src/macros.rs - macros::trace (line 195)": "PASSED",
+            "src/macros.rs - macros::info (line 125)": "PASSED",
+            "src/lib.rs - set_logger (line 878)": "PASSED",
+            "src/macros.rs - macros::log (line 26)": "PASSED",
+            "src/macros.rs - macros::error (line 62)": "PASSED",
+            "src/lib.rs - (line 122)": "PASSED",
+            "src/lib.rs - Location (line 745)": "PASSED",
+            "src/lib.rs - Record (line 584)": "PASSED",
+            "src/macros.rs - macros::debug (line 160)": "PASSED",
+            "src/lib.rs - (line 155)": "PASSED",
+            "src/lib.rs - (line 36)": "PASSED",
+            "src/lib.rs - set_logger_raw (line 959)": "PASSED"
+          },
+          "passed_count": 25,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "el_debug\", \"release_max_level_error\", \"release_max_level_info\", \"release_max_level_off\", \"release_max_level_trace\", \"release_max_level_warn\", \"serde\", \"use_std\"))' -C metadata=9737cc01a3c1a544 -C extra-filename=-49e02366809e0506 --out-dir /workspace/repo/target/debug/deps -C incremental=/workspace/repo/target/debug/incremental -L dependency=/workspace/repo/target/debug/deps --extern log=/workspace/repo/target/debug/deps/liblog-815564c65f057892.rlib --extern serde_test=/workspace/repo/target/debug/deps/libserde_test-bf9308ffb6ce52d4.rlib`\nwarning: use of deprecated method `std::error::Error::description`: use the Display impl or to_string()\n    --> src/lib.rs:1349:22\n     |\n1349 |         assert_eq!(e.description(),\n     |                      ^^^^^^^^^^^\n\nwarning: `log` (lib test) generated 19 warnings (18 duplicates)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.04s\n     Running `/workspace/repo/target/debug/deps/log-e211cfc3b76725c8`\n     Running `/workspace/repo/target/debug/deps/filters-49e02366809e0506`\n   Doc-tests log\n     Running `/usr/local/rustup/toolchains/1.88.0-x86_64-unknown-linux-gnu/bin/rustdoc --edition=2015 --crate-type lib --color auto --crate-name log --test src/lib.rs --test-run-directory /workspace/repo -L dependency=/workspace/repo/target/debug/deps -L dependency=/workspace/repo/target/debug/deps --extern log=/workspace/repo/target/debug/deps/liblog-815564c65f057892.rlib --extern serde_test=/workspace/repo/target/debug/deps/libserde_test-bf9308ffb6ce52d4.rlib -C embed-bitcode=no --cfg 'feature=\"default\"' --cfg 'feature=\"use_std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"max_level_debug\", \"max_level_error\", \"max_level_info\", \"max_level_off\", \"max_level_trace\", \"max_level_warn\", \"nightly\", \"release_max_level_debug\", \"release_max_level_error\", \"release_max_level_info\", \"release_max_level_off\", \"release_max_level_trace\", \"release_max_level_warn\", \"serde\", \"use_std\"))' --error-format human`\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "env/src/lib.rs",
+        "src/lib.rs"
+      ],
+      "output_tail": "/!     error!(\"error: {}\", 404);\n//!\n//!     // ...\n//! }\n//! ```\n//!\n//! # Available logging implementations\n//!\n//! In order to produce log output executables have to use\n//! a logger implementation compatible with the facade.\n//! There are many available implementations to chose from,\n//! here are some of the most popular ones:\n//!\n//! * Simple minimal loggers:\n//!     * [env_logger]\n//!     * [simple_logger]\n//!     * [simplelog]\n//!     * [pretty_env_logger]\n//!     * [stderrlog]\n//!     * [flexi_logger]\n//! * Complex configurable frameworks:\n//!     * [log4rs]\n//!     * [fern]\n//! * Adaptors for other facilities:\n//!     * [syslog]\n//!     * [slog-stdlog]\n//!\n//! # Implementing a Logger\n//!\n//! Loggers implement the [`Log`] trait. Here's a very basic example that simply\n//! logs all messages at the [`Error`][level_link], [`Warn`][level_link] or\n//! [`Info`][level_link] levels to stdout:\n//!\n//! ```rust\n//! extern crate log;\n//!\n//! use log::{Record, Level, Metadata};\n//!\n//! struct SimpleLogger;\n//!\n//! impl log::Log for SimpleLogger {\n//!     fn enabled(&self, metadata: &Metadata) -> bool {\n//!         metadata.level() <= Level::Info\n//!     }\n--\n//! # fn main() {}\n//! # #[cfg(feature = \"use_std\")]\n<<<<<<< HEAD\n//! pub fn try_init() -> Result<(), SetLoggerError> {\n//!     log::try_set_logger(|max_level| {\n//!         max_level.set(LevelFilter::Info);\n//!         Box::new(SimpleLogger)\n//!     })\n=======\n//! pub fn init() {\n//!     let filter = LevelFilter::Info;\n//!     let logger = Box::new(SimpleLogger);\n//!     log::set_logger(logger, filter);\n>>>>>>> __f1\n//! }\n//! ```\n//!\n//! # Use with `no_std`\n//!\n//! To use the `log` crate without depending on `libstd`, you need to specify\n//! `default-features = false` when specifying the dependency in `Cargo.toml`.\n//! This makes no difference to libraries using `log` since the logging API\n//! remains the same. However executables will need to use the [`set_logger_raw`]\n//! function to initialize a logger and the [`shutdown_logger_raw`] function to\n//! shut down the global logger before exiting:\n//!\n//! ```rust\n//! # extern crate log;\n//! # use log::{Level, LevelFilter, SetLoggerError, ShutdownLoggerError,\n//! #           Metadata};\n//! # struct SimpleLogger;\n//! # impl log::Log for SimpleLogger {\n//! #   fn enabled(&self, _: &Metadata) -> bool { false }\n//! #   fn log(&self, _: &log::Record) {}\n//! # }\n//! # impl SimpleLogger {\n//! #   fn flush(&self) {}\n//! # }\n//! # fn main() {}\n//! pub fn try_init() -> Result<(), SetLoggerError> {\n//!     unsafe {\n//!         log::set_logger_raw(|max_level| {\n//!             static LOGGER: SimpleLogger = SimpleLogger;\n//!             max_level.set(LevelFilter::Info);\n//!             &SimpleLogger\n//!         })\n//!     }\n//! }\n//! pub fn shutdown() -> Result<(), ShutdownLoggerError> {\n//!     log::shutdown_logger_raw().map(|logger| {\n//!         let logger = unsafe { &*(logger as *const SimpleLogger) };\n//!         logger.flush();\n//!     })\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "env/src/lib.rs",
+        "src/lib.rs"
+      ],
+      "output_tail": " will need to use the [`set_logger_raw`]\n//! function to initialize a logger and the [`shutdown_logger_raw`] function to\n//! shut down the global logger before exiting:\n//!\n//! ```rust\n//! # extern crate log;\n//! # use log::{Level, LevelFilter, SetLoggerError, ShutdownLoggerError,\n//! #           Metadata};\n//! # struct SimpleLogger;\n//! # impl log::Log for SimpleLogger {\n//! #   fn enabled(&self, _: &Metadata) -> bool { false }\n//! #   fn log(&self, _: &log::Record) {}\n//! # }\n//! # impl SimpleLogger {\n//! #   fn flush(&self) {}\n//! # }\n//! # fn main() {}\n//! pub fn try_init() -> Result<(), SetLoggerError> {\n//!     unsafe {\n//!         log::set_logger_raw(|max_level| {\n//!             static LOGGER: SimpleLogger = SimpleLogger;\n//!             max_level.set(LevelFilter::Info);\n//!             &SimpleLogger\n//!         })\n//!     }\n//! }\n//! pub fn shutdown() -> Result<(), ShutdownLoggerError> {\n//!     log::shutdown_logger_raw().map(|logger| {\n//!         let logger = unsafe { &*(logger as *const SimpleLogger) };\n//!         logger.flush();\n//!     })\n--\n/// }\n///\n<<<<<<< HEAD\n/// fn init() -> Result<(), SetLoggerError> {\n=======\n/// fn try_init() -> Result<(), SetLoggerError> {\n>>>>>>> __f1\n///     log::try_set_logger(|max_log_level| {\n///                         max_log_level.set(LevelFilter::Info);\n///                         Box::new(ConsoleLogger)\n///                     });\n///\n///     info!(\"hello log\");\n///     warn!(\"warning\");\n///     error!(\"oops\");\n///     Ok(())\n/// }\n/// #\n/// # fn main(){}\n/// ```\n///\n/// [`Log`]: trait.Log.html\n\n#[cfg(feature = \"use_std\")]\n<<<<<<< HEAD\npub fn set_logger(logger: Box<Log>, filter: LevelFilter) {\n    if let Err(_) = try_set_logger(|max| { max.set(filter); logger }) {\n        panic!(\"log: attempted to set a logger after the logging system was already initialized\");\n    }\n}\n\n#[cfg(feature = \"use_std\")]\n=======\n>>>>>>> __f1\npub fn try_set_logger<M>(make_logger: M) -> Result<(), SetLoggerError>\n    where M: FnOnce(MaxLevelFilter) -> Box<Log>\n{\n    unsafe { set_logger_raw(|max_level| mem::transmute(make_logger(max_level))) }\n}\n\n/// Sets the global logger.\n///\n/// This function may only be called once in the lifetime of a program. Any log\n/// events that occur before the call to `set_logger` completes will be\n/// ignored.\n///\n/// This function will panic on future initialization attempts.\n///\n/// This function does not typically need to be called manually. Logger\n/// implementations should provide an initialization method that calls\n/// `set_logger` internally.\n///\n/// Requires the `use_std` feature (enabled by default).\n///\n/// # Panics\n///\n/// The function will panic if it is called more than once.\n#[cfg(feature = \"use_std\")]\npub fn set_logger(logger: Box<Log>, filter: LevelFilter) {\n    match try_set_logger(|max| { max.set(filter); logger }) {\n        Ok(()) => {}\n        Err(_) => panic!(\"global logger is already initialized\"),\n    }\n}\n\n/// Sets the global logger from a raw pointer.\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "env/src/lib.rs",
+        "src/lib.rs"
+      ],
+      "output_tail": "ementations to chose from,\n//! here are some of the most popular ones:\n//!\n//! * Simple minimal loggers:\n//!     * [env_logger]\n//!     * [simple_logger]\n//!     * [simplelog]\n//!     * [pretty_env_logger]\n//!     * [stderrlog]\n//!     * [flexi_logger]\n//! * Complex configurable frameworks:\n//!     * [log4rs]\n//!     * [fern]\n//! * Adaptors for other facilities:\n//!     * [syslog]\n//!     * [slog-stdlog]\n//!\n//! # Implementing a Logger\n//!\n//! Loggers implement the [`Log`] trait. Here's a very basic example that simply\n//! logs all messages at the [`Error`][level_link], [`Warn`][level_link] or\n//! [`Info`][level_link] levels to stdout:\n//!\n//! ```rust\n//! extern crate log;\n//!\n//! use log::{Record, Level, Metadata};\n//!\n//! struct SimpleLogger;\n//!\n//! impl log::Log for SimpleLogger {\n//!     fn enabled(&self, metadata: &Metadata) -> bool {\n//!         metadata.level() <= Level::Info\n//!     }\n--\n//! # fn main() {}\n//! # #[cfg(feature = \"use_std\")]\n<<<<<<< HEAD\n//! pub fn init() -> Result<(), SetLoggerError> {\n=======\n//! pub fn try_init() -> Result<(), SetLoggerError> {\n>>>>>>> __f1\n//!     log::try_set_logger(|max_level| {\n//!         max_level.set(LevelFilter::Info);\n//!         Box::new(SimpleLogger)\n//!     })\n//! }\n//! ```\n//!\n//! # Use with `no_std`\n//!\n//! To use the `log` crate without depending on `libstd`, you need to specify\n//! `default-features = false` when specifying the dependency in `Cargo.toml`.\n//! This makes no difference to libraries using `log` since the logging API\n//! remains the same. However executables will need to use the [`set_logger_raw`]\n//! function to initialize a logger and the [`shutdown_logger_raw`] function to\n//! shut down the global logger before exiting:\n//!\n//! ```rust\n//! # extern crate log;\n//! # use log::{Level, LevelFilter, SetLoggerError, ShutdownLoggerError,\n//! #           Metadata};\n//! # struct SimpleLogger;\n//! # impl log::Log for SimpleLogger {\n//! #   fn enabled(&self, _: &Metadata) -> bool { false }\n//! #   fn log(&self, _: &log::Record) {}\n//! # }\n//! # impl SimpleLogger {\n//! #   fn flush(&self) {}\n//! # }\n//! # fn main() {}\n//! pub fn try_init() -> Result<(), SetLoggerError> {\n//!     unsafe {\n//!         log::set_logger_raw(|max_level| {\n//!             static LOGGER: SimpleLogger = SimpleLogger;\n//!             max_level.set(LevelFilter::Info);\n//!             &SimpleLogger\n//!         })\n//!     }\n//! }\n//! pub fn shutdown() -> Result<(), ShutdownLoggerError> {\n//!     log::shutdown_logger_raw().map(|logger| {\n//!         let logger = unsafe { &*(logger as *const SimpleLogger) };\n//!         logger.flush();\n//!     })\n//! }\n//! ```\n//!\n--\n/// }\n///\n<<<<<<< HEAD\n/// fn init() -> Result<(), SetLoggerError> {\n=======\n/// fn try_init() -> Result<(), SetLoggerError> {\n>>>>>>> __f1\n///     log::try_set_logger(|max_log_level| {\n///                         max_log_level.set(LevelFilter::Info);\n///                         Box::new(ConsoleLogger)\n///                     })?;\n///\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [],
+        "parsed": {
+          "statuses": {
+            "tests::test_cross_cmp": "PASSED",
+            "tests::test_cross_eq": "PASSED",
+            "tests::test_error_trait": "PASSED",
+            "tests::test_level_from_str": "PASSED",
+            "tests::test_level_show": "PASSED",
+            "tests::test_levelfilter_from_str": "PASSED",
+            "tests::test_levelfilter_show": "PASSED",
+            "tests::test_to_level": "PASSED",
+            "tests::test_to_level_filter": "PASSED",
+            "src/lib.rs - Metadata (line 663)": "PASSED",
+            "src/lib.rs - (line 155)": "PASSED",
+            "src/macros.rs - macros::trace (line 195)": "PASSED",
+            "src/lib.rs - Record (line 584)": "PASSED",
+            "src/macros.rs - macros::error (line 62)": "PASSED",
+            "src/lib.rs - (line 182)": "PASSED",
+            "src/macros.rs - macros::warn (line 93)": "PASSED",
+            "src/lib.rs - (line 122)": "PASSED",
+            "src/lib.rs - try_set_logger (line 878)": "PASSED",
+            "src/lib.rs - Location (line 745)": "PASSED",
+            "src/lib.rs - (line 36)": "PASSED",
+            "src/macros.rs - macros::debug (line 160)": "PASSED",
+            "src/macros.rs - macros::info (line 125)": "PASSED",
+            "src/macros.rs - macros::log_enabled (line 226)": "PASSED",
+            "src/macros.rs - macros::log (line 26)": "PASSED",
+            "src/lib.rs - set_logger_raw (line 951)": "PASSED"
+          },
+          "passed_count": 25,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "g/deps/libserde_test-bf9308ffb6ce52d4.rlib`\nwarning: use of deprecated method `std::error::Error::description`: use the Display impl or to_string()\n    --> src/lib.rs:1341:22\n     |\n1341 |         assert_eq!(e.description(),\n     |                      ^^^^^^^^^^^\n\nwarning: `log` (lib test) generated 19 warnings (18 duplicates)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.52s\n     Running `/workspace/repo/target/debug/deps/log-e211cfc3b76725c8`\n     Running `/workspace/repo/target/debug/deps/filters-49e02366809e0506`\n   Doc-tests log\n     Running `/usr/local/rustup/toolchains/1.88.0-x86_64-unknown-linux-gnu/bin/rustdoc --edition=2015 --crate-type lib --color auto --crate-name log --test src/lib.rs --test-run-directory /workspace/repo -L dependency=/workspace/repo/target/debug/deps -L dependency=/workspace/repo/target/debug/deps --extern log=/workspace/repo/target/debug/deps/liblog-815564c65f057892.rlib --extern serde_test=/workspace/repo/target/debug/deps/libserde_test-bf9308ffb6ce52d4.rlib -C embed-bitcode=no --cfg 'feature=\"default\"' --cfg 'feature=\"use_std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"max_level_debug\", \"max_level_error\", \"max_level_info\", \"max_level_off\", \"max_level_trace\", \"max_level_warn\", \"nightly\", \"release_max_level_debug\", \"release_max_level_error\", \"release_max_level_info\", \"release_max_level_off\", \"release_max_level_trace\", \"release_max_level_warn\", \"serde\", \"use_std\"))' --error-format human`\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [],
+        "parsed": {
+          "statuses": {
+            "tests::test_cross_cmp": "PASSED",
+            "tests::test_cross_eq": "PASSED",
+            "tests::test_error_trait": "PASSED",
+            "tests::test_level_from_str": "PASSED",
+            "tests::test_level_show": "PASSED",
+            "tests::test_levelfilter_from_str": "PASSED",
+            "tests::test_levelfilter_show": "PASSED",
+            "tests::test_to_level": "PASSED",
+            "tests::test_to_level_filter": "PASSED",
+            "src/lib.rs - (line 122)": "PASSED",
+            "src/lib.rs - (line 155)": "PASSED",
+            "src/macros.rs - macros::log (line 26)": "PASSED",
+            "src/macros.rs - macros::log_enabled (line 226)": "PASSED",
+            "src/lib.rs - Record (line 584)": "PASSED",
+            "src/lib.rs - Metadata (line 663)": "PASSED",
+            "src/macros.rs - macros::error (line 62)": "PASSED",
+            "src/lib.rs - try_set_logger (line 878)": "PASSED",
+            "src/macros.rs - macros::trace (line 195)": "PASSED",
+            "src/lib.rs - Location (line 745)": "PASSED",
+            "src/lib.rs - set_logger_raw (line 951)": "PASSED",
+            "src/lib.rs - (line 182)": "PASSED",
+            "src/macros.rs - macros::warn (line 93)": "PASSED",
+            "src/lib.rs - (line 36)": "PASSED",
+            "src/macros.rs - macros::debug (line 160)": "PASSED",
+            "src/macros.rs - macros::info (line 125)": "PASSED"
+          },
+          "passed_count": 25,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "g/deps/libserde_test-bf9308ffb6ce52d4.rlib`\nwarning: use of deprecated method `std::error::Error::description`: use the Display impl or to_string()\n    --> src/lib.rs:1341:22\n     |\n1341 |         assert_eq!(e.description(),\n     |                      ^^^^^^^^^^^\n\nwarning: `log` (lib test) generated 19 warnings (18 duplicates)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.97s\n     Running `/workspace/repo/target/debug/deps/log-e211cfc3b76725c8`\n     Running `/workspace/repo/target/debug/deps/filters-49e02366809e0506`\n   Doc-tests log\n     Running `/usr/local/rustup/toolchains/1.88.0-x86_64-unknown-linux-gnu/bin/rustdoc --edition=2015 --crate-type lib --color auto --crate-name log --test src/lib.rs --test-run-directory /workspace/repo -L dependency=/workspace/repo/target/debug/deps -L dependency=/workspace/repo/target/debug/deps --extern log=/workspace/repo/target/debug/deps/liblog-815564c65f057892.rlib --extern serde_test=/workspace/repo/target/debug/deps/libserde_test-bf9308ffb6ce52d4.rlib -C embed-bitcode=no --cfg 'feature=\"default\"' --cfg 'feature=\"use_std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"max_level_debug\", \"max_level_error\", \"max_level_info\", \"max_level_off\", \"max_level_trace\", \"max_level_warn\", \"nightly\", \"release_max_level_debug\", \"release_max_level_error\", \"release_max_level_info\", \"release_max_level_off\", \"release_max_level_trace\", \"release_max_level_warn\", \"serde\", \"use_std\"))' --error-format human`\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [],
+        "parsed": {
+          "statuses": {
+            "tests::test_cross_cmp": "PASSED",
+            "tests::test_cross_eq": "PASSED",
+            "tests::test_level_from_str": "PASSED",
+            "tests::test_error_trait": "PASSED",
+            "tests::test_level_show": "PASSED",
+            "tests::test_levelfilter_show": "PASSED",
+            "tests::test_levelfilter_from_str": "PASSED",
+            "tests::test_to_level": "PASSED",
+            "tests::test_to_level_filter": "PASSED",
+            "src/lib.rs - (line 182)": "PASSED",
+            "src/macros.rs - macros::log_enabled (line 226)": "PASSED",
+            "src/lib.rs - (line 155)": "PASSED",
+            "src/macros.rs - macros::debug (line 160)": "PASSED",
+            "src/lib.rs - Metadata (line 663)": "PASSED",
+            "src/lib.rs - Record (line 584)": "PASSED",
+            "src/lib.rs - Location (line 745)": "PASSED",
+            "src/lib.rs - try_set_logger (line 878)": "PASSED",
+            "src/macros.rs - macros::info (line 125)": "PASSED",
+            "src/macros.rs - macros::warn (line 93)": "PASSED",
+            "src/macros.rs - macros::error (line 62)": "PASSED",
+            "src/lib.rs - set_logger_raw (line 951)": "PASSED",
+            "src/lib.rs - (line 36)": "PASSED",
+            "src/macros.rs - macros::trace (line 195)": "PASSED",
+            "src/lib.rs - (line 122)": "PASSED",
+            "src/macros.rs - macros::log (line 26)": "PASSED"
+          },
+          "passed_count": 25,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "g/deps/libserde_test-bf9308ffb6ce52d4.rlib`\nwarning: use of deprecated method `std::error::Error::description`: use the Display impl or to_string()\n    --> src/lib.rs:1341:22\n     |\n1341 |         assert_eq!(e.description(),\n     |                      ^^^^^^^^^^^\n\nwarning: `log` (lib test) generated 19 warnings (18 duplicates)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.00s\n     Running `/workspace/repo/target/debug/deps/log-e211cfc3b76725c8`\n     Running `/workspace/repo/target/debug/deps/filters-49e02366809e0506`\n   Doc-tests log\n     Running `/usr/local/rustup/toolchains/1.88.0-x86_64-unknown-linux-gnu/bin/rustdoc --edition=2015 --crate-type lib --color auto --crate-name log --test src/lib.rs --test-run-directory /workspace/repo -L dependency=/workspace/repo/target/debug/deps -L dependency=/workspace/repo/target/debug/deps --extern log=/workspace/repo/target/debug/deps/liblog-815564c65f057892.rlib --extern serde_test=/workspace/repo/target/debug/deps/libserde_test-bf9308ffb6ce52d4.rlib -C embed-bitcode=no --cfg 'feature=\"default\"' --cfg 'feature=\"use_std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"default\", \"max_level_debug\", \"max_level_error\", \"max_level_info\", \"max_level_off\", \"max_level_trace\", \"max_level_warn\", \"nightly\", \"release_max_level_debug\", \"release_max_level_error\", \"release_max_level_info\", \"release_max_level_off\", \"release_max_level_trace\", \"release_max_level_warn\", \"serde\", \"use_std\"))' --error-format human`\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true
+  },
+  "finished_at": "2026-04-17T21:17:36Z"
+}

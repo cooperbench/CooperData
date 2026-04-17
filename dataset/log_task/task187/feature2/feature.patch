@@ -1,0 +1,199 @@
+diff --git a/env/src/lib.rs b/env/src/lib.rs
+index 5561bb5..32e0089 100644
+--- a/env/src/lib.rs
++++ b/env/src/lib.rs
+@@ -20,7 +20,7 @@
+ //! use log::Level;
+ //!
+ //! fn main() {
+-//!     env_logger::init().unwrap();
++//!     env_logger::try_init().unwrap();
+ //!
+ //!     debug!("this is a debug {}", "message");
+ //!     error!("this is printed by default");
+@@ -194,7 +194,7 @@ pub struct Logger {
+ ///        builder.parse(&env::var("RUST_LOG").unwrap());
+ ///     }
+ ///
+-///     builder.init().unwrap();
++///     builder.try_init().unwrap();
+ ///
+ ///     error!("error message");
+ ///     info!("info message");
+@@ -274,8 +274,8 @@ impl Builder {
+     /// This should be called early in the execution of a Rust program, and the
+     /// global logger may only be initialized once. Future initialization
+     /// attempts will return an error.
+-    pub fn init(&mut self) -> Result<(), SetLoggerError> {
+-        log::set_logger(|max_level| {
++    pub fn try_init(&mut self) -> Result<(), SetLoggerError> {
++        log::try_set_logger(|max_level| {
+             let logger = self.build();
+             max_level.set(logger.filter());
+             Box::new(logger)
+@@ -375,7 +375,7 @@ struct Directive {
+ /// This should be called early in the execution of a Rust program, and the
+ /// global logger may only be initialized once. Future initialization attempts
+ /// will return an error.
+-pub fn init() -> Result<(), SetLoggerError> {
++pub fn try_init() -> Result<(), SetLoggerError> {
+     let mut builder = Builder::new();
+ 
+     if let Ok(s) = env::var("RUST_LOG") {
+diff --git a/src/lib.rs b/src/lib.rs
+index 1f468b4..0374716 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -83,7 +83,7 @@
+ //! fn main() {
+ //!     // Select env_logger, one possible logger implementation
+ //!     // (see https://doc.rust-lang.org/log/env_logger/index.html)
+-//!     env_logger::init().unwrap();
++//!     env_logger::try_init().unwrap();
+ //!
+ //!     info!("starting up");
+ //!     error!("error: {}", 404);
+@@ -141,7 +141,7 @@
+ //! # fn main() {}
+ //! ```
+ //!
+-//! Loggers are installed by calling the [`set_logger`] function. It takes a
++//! Loggers are installed by calling the [`try_set_logger`] function. It takes a
+ //! closure which is provided a [`MaxLevelFilter`] token and returns a
+ //! [`Log`] trait object. The [`MaxLevelFilter`] token controls the global
+ //! maximum log level. The logging facade uses this as an optimization to
+@@ -149,7 +149,7 @@
+ //! case of our example logger, we'll want to set the maximum log level to
+ //! [`Info`][level_link], since we ignore any [`Debug`][level_link] or
+ //! [`Trace`][level_link] level log messages. A logging implementation
+-//! should provide a function that wraps a call to [`set_logger`], handling
++//! should provide a function that wraps a call to [`try_set_logger`], handling
+ //! initialization of the logger:
+ //!
+ //! ```rust
+@@ -162,8 +162,8 @@
+ //! # }
+ //! # fn main() {}
+ //! # #[cfg(feature = "use_std")]
+-//! pub fn init() -> Result<(), SetLoggerError> {
+-//!     log::set_logger(|max_level| {
++//! pub fn try_init() -> Result<(), SetLoggerError> {
++//!     log::try_set_logger(|max_level| {
+ //!         max_level.set(LevelFilter::Info);
+ //!         Box::new(SimpleLogger)
+ //!     })
+@@ -192,7 +192,7 @@
+ //! #   fn flush(&self) {}
+ //! # }
+ //! # fn main() {}
+-//! pub fn init() -> Result<(), SetLoggerError> {
++//! pub fn try_init() -> Result<(), SetLoggerError> {
+ //!     unsafe {
+ //!         log::set_logger_raw(|max_level| {
+ //!             static LOGGER: SimpleLogger = SimpleLogger;
+@@ -225,7 +225,7 @@
+ //!
+ //! [`Log`]: trait.Log.html
+ //! [level_link]: enum.Level.html
+-//! [`set_logger`]: fn.set_logger.html
++//! [`try_set_logger`]: fn.try_set_logger.html
+ //! [`MaxLevelFilter`]: struct.MaxLevelFilter.html
+ //! [`set_logger_raw`]: fn.set_logger_raw.html
+ //! [`shutdown_logger_raw`]: fn.shutdown_logger_raw.html
+@@ -855,12 +855,12 @@ pub fn max_level() -> LevelFilter {
+ /// highest log level that the logger will not ignore.
+ ///
+ /// This function may only be called once in the lifetime of a program. Any log
+-/// events that occur before the call to `set_logger` completes will be
++/// events that occur before the call to `try_set_logger` completes will be
+ /// ignored.
+ ///
+ /// This function does not typically need to be called manually. Logger
+ /// implementations should provide an initialization method that calls
+-/// `set_logger` internally.
++/// `try_set_logger` internally.
+ ///
+ /// Requires the `use_std` feature (enabled by default).
+ ///
+@@ -873,7 +873,7 @@ pub fn max_level() -> LevelFilter {
+ ///
+ /// Implements a custom logger `ConsoleLogger` which prints to stdout.
+ /// In order to use the logging macros, `ConsoleLogger` implements
+-/// the [`Log`] trait and has to be installed via `set_logger`.
++/// the [`Log`] trait and has to be installed via `try_set_logger`.
+ ///
+ /// ```rust
+ /// # #[macro_use]
+@@ -895,8 +895,8 @@ pub fn max_level() -> LevelFilter {
+ ///     }
+ /// }
+ ///
+-/// fn init() -> Result<(), SetLoggerError> {
+-///     log::set_logger(|max_log_level| {
++/// fn try_init() -> Result<(), SetLoggerError> {
++///     log::try_set_logger(|max_log_level| {
+ ///                         max_log_level.set(LevelFilter::Info);
+ ///                         Box::new(ConsoleLogger)
+ ///                     })?;
+@@ -912,7 +912,7 @@ pub fn max_level() -> LevelFilter {
+ ///
+ /// [`Log`]: trait.Log.html
+ #[cfg(feature = "use_std")]
+-pub fn set_logger<M>(make_logger: M) -> Result<(), SetLoggerError>
++pub fn try_set_logger<M>(make_logger: M) -> Result<(), SetLoggerError>
+     where M: FnOnce(MaxLevelFilter) -> Box<Log>
+ {
+     unsafe { set_logger_raw(|max_level| mem::transmute(make_logger(max_level))) }
+@@ -920,7 +920,7 @@ pub fn set_logger<M>(make_logger: M) -> Result<(), SetLoggerError>
+ 
+ /// Sets the global logger from a raw pointer.
+ ///
+-/// This function is similar to [`set_logger`] except that it is usable in
++/// This function is similar to [`try_set_logger`] except that it is usable in
+ /// `no_std` code.
+ ///
+ /// The `make_logger` closure is passed a `MaxLevel` object, which the
+@@ -937,7 +937,7 @@ pub fn set_logger<M>(make_logger: M) -> Result<(), SetLoggerError>
+ ///
+ /// # Errors
+ ///
+-/// This function fails to set the global logger if [`set_logger`]
++/// This function fails to set the global logger if [`try_set_logger`]
+ /// has already been called.
+ ///
+ /// # Safety
+@@ -984,7 +984,7 @@ pub fn set_logger<M>(make_logger: M) -> Result<(), SetLoggerError>
+ /// # }
+ /// ```
+ ///
+-/// [`set_logger`]: fn.set_logger.html
++/// [`try_set_logger`]: fn.try_set_logger.html
+ /// [`shutdown_logger`]: fn.shutdown_logger.html
+ /// [`shutdown_logger_raw`]: fn.shutdown_logger_raw.html
+ pub unsafe fn set_logger_raw<M>(make_logger: M) -> Result<(), SetLoggerError>
+@@ -1002,11 +1002,11 @@ pub unsafe fn set_logger_raw<M>(make_logger: M) -> Result<(), SetLoggerError>
+ /// Shuts down the global logger.
+ ///
+ /// This function may only be called once in the lifetime of a program, and may
+-/// not be called before `set_logger`. Once the global logger has been shut
+-/// down, it can no longer be re-initialized by `set_logger`. Any log events
++/// not be called before `try_set_logger`. Once the global logger has been shut
++/// down, it can no longer be re-initialized by `try_set_logger`. Any log events
+ /// that occur after the call to `shutdown_logger` completes will be ignored.
+ ///
+-/// The logger that was originally created by the call to to `set_logger` is
++/// The logger that was originally created by the call to to `try_set_logger` is
+ /// returned on success. At that point it is guaranteed that no other threads
+ /// are concurrently accessing the logger object.
+ #[cfg(feature = "use_std")]
+@@ -1048,8 +1048,8 @@ pub fn shutdown_logger_raw() -> Result<*const Log, ShutdownLoggerError> {
+     }
+ }
+ 
+-/// The type returned by [`set_logger`] if [`set_logger`] has already been called.
+-/// [`set_logger`]: fn.set_logger.html
++/// The type returned by [`try_set_logger`] if [`try_set_logger`] has already been called.
++/// [`try_set_logger`]: fn.try_set_logger.html
+ #[allow(missing_copy_implementations)]
+ #[derive(Debug)]
+ pub struct SetLoggerError(());
