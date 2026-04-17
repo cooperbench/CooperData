@@ -561,7 +561,11 @@ def decompose_feature(
 
     next_feature_id = max(all_existing) + 1
 
-    output_dir = Path("outputs") / "decompose" / f"{repo_name}_task{task_id}_f{feature_id}"
+    output_dir = (
+        Path("logs") / "pipeline_runs" / repo_name
+        / "stage4_generate" / f"task{task_id}"
+        / f"decompose_f{feature_id}"
+    )
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # Save the plan

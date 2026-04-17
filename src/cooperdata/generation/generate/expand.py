@@ -687,8 +687,12 @@ def expand_task(
         len(feature_patch), len(tests_patch),
     )
 
-    # Save raw patches for inspection
-    output_dir = Path("outputs") / "expand" / f"{repo_name}_task{task_id}"
+    # Save raw patches + trajectory next to the run's generate-stage output.
+    # Falls back to a per-repo cache dir if no run dir is in scope (ad-hoc CLI use).
+    output_dir = (
+        Path("logs") / "pipeline_runs" / repo_name
+        / "stage4_generate" / f"task{task_id}" / "agent_artifacts"
+    )
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "candidate_feature.patch").write_text(feature_patch)
     (output_dir / "candidate_tests.patch").write_text(tests_patch)

@@ -26,9 +26,8 @@ venv/
 .ruff_cache/
 .cache/
 
-# Logs and runtime artifacts
+# Logs and runtime artifacts (includes agent trajectories + run artifacts)
 logs/
-outputs/
 *.log
 
 # Pipeline output — promoted via PR into dataset/ (which is tracked)

@@ -21,12 +21,14 @@ Usage::
 
     # Full pipeline — everything after --repo is auto-derived from the
     # SWE-smith profile (repo_name, repo_url, install_cmd, swesmith_image).
-    python -m cooperdata.generation.pipeline --repo pallets/flask --use-swesmith
+    python -m cooperdata.generation.pipeline --repo pallets/flask
 
-    # Single stage, forking earlier stages from a previous run
-    python -m cooperdata.generation.pipeline \\
-        --repo pallets/flask --use-swesmith \\
-        --stage generate --from-run logs/pipeline_runs/flask_task_20260409_134500
+    # Re-run one stage on the same repo; earlier stages' artifacts are
+    # picked up from the stable run dir automatically.
+    python -m cooperdata.generation.pipeline --repo pallets/flask --stage generate
+
+    # Wipe and start fresh.
+    python -m cooperdata.generation.pipeline --repo pallets/flask --fresh
 """
 
 from __future__ import annotations
@@ -37,7 +39,6 @@ import logging
 import shutil
 import sys
 import time
-from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -52,8 +53,15 @@ STAGES = ["collect", "filter", "seed", "generate", "combine"]
 
 
 def _run_dir(repo_name: str) -> Path:
-    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    return Path("logs") / "pipeline_runs" / f"{repo_name}_{ts}"
+    """One stable dir per repo: ``logs/pipeline_runs/<repo_name>/``.
+
+    Re-invoking the pipeline on the same repo reuses this directory so that
+    each stage's built-in idempotency kicks in (collect skips if prs.jsonl
+    exists, build_instances resumes from `seen`, seed skips tasks whose
+    image already exists, etc.).  Use ``--fresh`` or remove the dir to
+    start over from scratch.
+    """
+    return Path("logs") / "pipeline_runs" / repo_name
 
 
 def _save_config(run_dir: Path, config: dict) -> None:
@@ -63,18 +71,6 @@ def _save_config(run_dir: Path, config: dict) -> None:
     )
 
 
-def _fork_stages(from_dir: Path, to_dir: Path, up_to_stage: str) -> None:
-    """Copy stage outputs from a previous run up to (not including) the given stage."""
-    stage_idx = STAGES.index(up_to_stage)
-    for i in range(stage_idx):
-        stage_name = STAGES[i]
-        src = from_dir / f"stage{i + 1}_{stage_name}"
-        dst = to_dir / f"stage{i + 1}_{stage_name}"
-        if src.exists():
-            logger.info("Forking stage %d (%s) from %s", i + 1, stage_name, from_dir)
-            shutil.copytree(src, dst)
-        else:
-            logger.warning("Stage %d (%s) not found in %s", i + 1, stage_name, from_dir)
 
 
 # ---------------------------------------------------------------------------
@@ -590,23 +586,25 @@ STAGE_FUNCS = {
 def run_pipeline(
     config: dict,
     stages: list[str] | None = None,
-    from_run: str | None = None,
+    fresh: bool = False,
 ) -> Path:
     """Run the pipeline (or a subset of stages).
 
-    Returns the run directory.
+    Uses one stable run dir per repo (``logs/pipeline_runs/<repo_name>/``).
+    Stages re-run are idempotent: collect skips if ``prs.jsonl`` exists,
+    build_instances resumes from `seen`, seed skips tasks whose image is
+    already built.  Pass ``fresh=True`` to wipe the dir and start over.
     """
     stages = stages or STAGES
     repo_name = config["repo_name"]
-
     run_dir = _run_dir(repo_name)
+
+    if fresh and run_dir.exists():
+        logger.info("--fresh: removing existing %s", run_dir)
+        shutil.rmtree(run_dir)
+
     run_dir.mkdir(parents=True, exist_ok=True)
     _save_config(run_dir, config)
-
-    # Fork previous stages if starting mid-pipeline
-    if from_run:
-        first_stage = stages[0]
-        _fork_stages(Path(from_run), run_dir, first_stage)
 
     logger.info("Pipeline run dir: %s", run_dir)
     logger.info("Stages to run: %s", stages)
@@ -617,7 +615,7 @@ def run_pipeline(
         logger.info("=" * 60)
         t0 = time.time()
 
-        result = STAGE_FUNCS[stage_name](run_dir, config)
+        STAGE_FUNCS[stage_name](run_dir, config)
 
         elapsed = time.time() - t0
         logger.info("Stage %s completed in %.1fs", stage_name, elapsed)
@@ -646,9 +644,11 @@ def main() -> None:
                              "(https://github.com/<repo>.git)")
 
     parser.add_argument("--stage", choices=STAGES,
-                        help="Run only this stage (default: all stages)")
-    parser.add_argument("--from-run",
-                        help="Fork earlier stages from this run directory")
+                        help="Run only this stage (default: all stages). "
+                             "Earlier stages' artifacts are read from the "
+                             "same run dir.")
+    parser.add_argument("--fresh", action="store_true",
+                        help="Wipe the run dir and start over from scratch.")
 
     parser.add_argument("--max-pulls", type=int, default=2000)
     parser.add_argument("--model", default="gemini/gemini-3-flash-preview")
@@ -740,7 +740,7 @@ def main() -> None:
     else:
         stages = STAGES
 
-    run_dir = run_pipeline(config, stages=stages, from_run=args.from_run)
+    run_dir = run_pipeline(config, stages=stages, fresh=args.fresh)
 
     # Print final summary
     print(f"\nRun directory: {run_dir}")
