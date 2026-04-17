@@ -63,47 +63,158 @@ def _pr_exists(branch: str) -> bool:
 
 
 def _task_verified(task_dir: Path) -> bool:
-    """True if the task has a combined.patch (success-path artifact)."""
-    return (task_dir / "combined.patch").exists()
+    """True if the task is viable: has combined.patch and its verification
+    (noop/oracle per feature, 3-way merge per pair, combined check) all passed."""
+    if not (task_dir / "combined.patch").exists():
+        return False
+    verif_path = task_dir / "verification.json"
+    if not verif_path.exists():
+        return False
+    try:
+        summary = (json.loads(verif_path.read_text()).get("summary") or {})
+    except Exception:
+        return False
+    return (
+        summary.get("all_features_valid", False)
+        and summary.get("all_pairs_conflict", False)
+        and summary.get("combined_verified", False)
+    )
+
+
+def _bool(ok: bool | None) -> str:
+    return "PASS" if ok else "FAIL"
 
 
 def _format_verification(task_dir: Path) -> str:
-    """Format combined.patch verification results (per-feature test breakdown)."""
-    verif_path = task_dir / "combined_verification.json"
+    """Render the task's verification.json into a reviewer-friendly block.
+
+    verification.json contains (from eval.verify.verify_task):
+      * noop/oracle per feature (tests must fail without patch, pass with it)
+      * 3-way merge per pair (conflict markers must appear)
+      * combined.patch external verification (every feature's tests pass)
+    """
+    verif_path = task_dir / "verification.json"
     if not verif_path.exists():
-        return "_No combined_verification.json found._"
+        return "_No verification.json found — task was not run through verify._"
     try:
         v = json.loads(verif_path.read_text())
     except Exception as e:
-        return f"_Could not read combined_verification.json: {e}_"
+        return f"_Could not read verification.json: {e}_"
 
+    summary = v.get("summary") or {}
     lines: list[str] = []
-    top = "**Verified**" if v.get("verified") else "**NOT verified**"
+
+    overall_ok = (
+        summary.get("all_features_valid", False)
+        and summary.get("all_pairs_conflict", False)
+        and summary.get("combined_verified", False)
+    )
+    lines.append(f"**Overall: {_bool(overall_ok)}**")
     lines.append(
-        f"{top} — combined.patch applied cleanly in a fresh container and each "
-        "feature's tests ran against it."
+        f"- Features (noop fails + oracle passes): "
+        f"{summary.get('features_valid', 0)}/{summary.get('features_total', 0)}"
+    )
+    lines.append(
+        f"- Pairs (git merge --no-ff produces conflict markers): "
+        f"{summary.get('pairs_with_conflict', 0)}/{summary.get('pairs_total', 0)}"
+    )
+    lines.append(
+        f"- combined.patch (all feature tests pass against it): "
+        f"{_bool(summary.get('combined_verified', False))}"
     )
 
-    per = v.get("per_feature") or {}
+    # Per-feature noop/oracle table
+    features = v.get("features") or []
+    if features:
+        lines.append("")
+        lines.append("#### Per-feature: noop (no patch) / oracle (with patch)")
+        lines.append("| Feature | Noop fails | Oracle passes | Added tests |")
+        lines.append("|--------:|:----------:|:-------------:|:------------|")
+        for f in features:
+            fid = f.get("feature_id")
+            noop_valid = (f.get("noop") or {}).get("noop_is_valid", False)
+            oracle_valid = (f.get("oracle") or {}).get("oracle_is_valid", False)
+            expected = f.get("expected_tests") or []
+            exp_str = ", ".join(f"`{e}`" for e in expected[:5]) or "_(none added)_"
+            if len(expected) > 5:
+                exp_str += f" _(+{len(expected) - 5})_"
+            lines.append(f"| {fid} | {_bool(noop_valid)} | {_bool(oracle_valid)} | {exp_str} |")
+
+    # Pair conflict matrix: upper triangle; diagonal blank; lower mirrored
+    pairs = v.get("pairs") or []
+    if pairs:
+        # Collect feature IDs seen in pairs (preserve numerical order)
+        fids = sorted({fid for p in pairs for fid in (p.get("pair") or [])})
+        # Flatten pair results into a dict for lookup
+        status_by_pair: dict[tuple[int, int], str] = {}
+        for p in pairs:
+            fp = p.get("pair") or []
+            if len(fp) != 2:
+                continue
+            a, b = sorted(fp)
+            if p.get("apply_failed"):
+                status_by_pair[(a, b)] = "err"
+            else:
+                status_by_pair[(a, b)] = "C" if p.get("has_conflict") else "."
+
+        lines.append("")
+        lines.append("#### Pair conflict matrix")
+        lines.append("Legend: `C` = `git merge --no-ff` produced conflict markers; "
+                     "`.` = clean merge (task INVALID); `err` = patch failed to apply.")
+        # Header row
+        header = "|     | " + " | ".join(f"f{f}" for f in fids) + " |"
+        sep = "|:----|" + "|".join([":--:"] * len(fids)) + "|"
+        lines.append(header)
+        lines.append(sep)
+        for i, a in enumerate(fids):
+            cells: list[str] = []
+            for j, b in enumerate(fids):
+                if a == b:
+                    cells.append("-")
+                elif a < b:
+                    cells.append(status_by_pair.get((a, b), "?"))
+                else:
+                    cells.append(status_by_pair.get((b, a), "?"))
+            lines.append(f"| f{a} | " + " | ".join(cells) + " |")
+
+        # Conflicted files per pair, listed once below the matrix
+        detail_lines = []
+        for p in pairs:
+            fp = p.get("pair") or []
+            if len(fp) != 2 or not p.get("has_conflict"):
+                continue
+            a, b = sorted(fp)
+            files = p.get("conflicted_files") or []
+            if not files:
+                continue
+            files_str = ", ".join(f"`{f}`" for f in files[:4])
+            if len(files) > 4:
+                files_str += f" _(+{len(files) - 4})_"
+            detail_lines.append(f"- f{a} vs f{b}: {files_str}")
+        if detail_lines:
+            lines.append("")
+            lines.append("Conflicted files per pair:")
+            lines.extend(detail_lines)
+
+    # Combined patch per-feature run
+    combined = v.get("combined") or {}
+    per = combined.get("per_feature") or {}
     if per:
         lines.append("")
-        lines.append("| Feature | Status | Expected tests | Parsed PASS / FAIL |")
-        lines.append("|--------:|:------:|:---------------|:-------------------|")
+        lines.append("#### combined.patch: per-feature test run")
+        lines.append("| Feature | Status | Parsed PASS / FAIL |")
+        lines.append("|--------:|:------:|:-------------------|")
         for fid, r in sorted(per.items(), key=lambda kv: int(kv[0])):
-            status = "PASS" if r.get("passed") else "FAIL"
-            expected = r.get("expected") or []
-            exp_str = ", ".join(f"`{e}`" for e in expected[:5]) or "_(no added tests)_"
-            if len(expected) > 5:
-                exp_str += f" _(+{len(expected) - 5} more)_"
             parsed = r.get("parsed") or {}
-            p_pass = parsed.get("passed_count", 0)
-            p_fail = parsed.get("failed_count", 0)
-            lines.append(f"| {fid} | {status} | {exp_str} | {p_pass} / {p_fail} |")
+            lines.append(
+                f"| {fid} | {_bool(r.get('passed'))} | "
+                f"{parsed.get('passed_count', 0)} / {parsed.get('failed_count', 0)} |"
+            )
 
         failures = [fid for fid, r in per.items() if not r.get("passed")]
         if failures:
             lines.append("")
-            lines.append("<details><summary>Failure output</summary>\n")
+            lines.append("<details><summary>Failing output tails</summary>\n")
             for fid in failures:
                 lines.append(f"\n**Feature {fid}** (exit={per[fid].get('exit_code')})")
                 tail = (per[fid].get("output_tail") or "")[-1000:]
@@ -111,6 +222,7 @@ def _format_verification(task_dir: Path) -> str:
                 lines.append(tail)
                 lines.append("```")
             lines.append("\n</details>")
+
     return "\n".join(lines)
 
 
@@ -137,22 +249,20 @@ def _build_pr_body(task_dir: Path, repo_name: str, task_id: int) -> str:
     if summary_bits:
         sections.append(" · ".join(summary_bits))
 
-    # Review checklist
+    # Review checklist — only things a human must judge.  Tests/conflicts are
+    # already run automatically (see the Verification results table below).
     sections.append(
-        "### What to look for\n"
-        "1. **Features are meaningful.** Each `feature*/feature.md` should describe a \n"
-        "   plausible, self-contained change. Reject cosmetic/rename-only features.\n"
-        "2. **Tests exercise the feature.** `feature*/tests.patch` should add tests that \n"
-        "   actually depend on the feature's code changes (noop run would fail).\n"
-        "3. **Pairs really conflict.** Spot-check a couple of feature pairs with \n"
-        "   `git merge --no-ff` — conflict markers must appear in a real source file, \n"
-        "   not just in imports or whitespace.\n"
-        "4. **`combined.patch` is a legit joint implementation.** It should preserve \n"
-        "   both features' behaviour, not delete one to satisfy the other.\n"
-        "5. **Verification below passed.** If any feature failed in the table, the \n"
-        "   task should not be merged as-is.\n"
-        "6. **No leaked secrets / large binaries.** The diff should be just patches + \n"
-        "   JSON logs + Dockerfile + runner.sh."
+        "### Review checklist (human judgment only)\n"
+        "1. **Each feature is meaningful.** Read `feature*/feature.md` and skim the \n"
+        "   patch — is this a plausible, self-contained behavioural change? Reject \n"
+        "   rename-only / cosmetic / pure-refactor features.\n"
+        "2. **`feature.md` matches the patch.** The spec should not overstate or \n"
+        "   misdescribe what the code does.\n"
+        "3. **`combined.patch` is a legitimate joint implementation.** It must \n"
+        "   preserve every feature's behaviour — it is *not* acceptable to delete \n"
+        "   or stub one feature to make another's tests pass.\n"
+        "4. **Nothing unsafe in the diff.** Scan for secrets, hard-coded paths, \n"
+        "   large binaries, or network calls to external services."
     )
 
     sections.append("### Verification results\n" + _format_verification(task_dir))
@@ -163,7 +273,7 @@ def _build_pr_body(task_dir: Path, repo_name: str, task_id: int) -> str:
         "- `feature*/feature.patch` — gold implementation\n"
         "- `feature*/tests.patch` — gold tests\n"
         "- `combined.patch` — single patch implementing all features\n"
-        "- `combined_verification.json` — external test-run results per feature\n"
+        "- `verification.json` — noop/oracle per feature, pair conflicts, combined test results\n"
         "- `controller_log.json` — generation history and entanglement graph\n"
         "- `Dockerfile`, `runner.sh` — self-contained build + test recipe"
     )

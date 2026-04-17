@@ -25,7 +25,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from cooperdata.eval.container import copy_file_from_container
-from cooperdata.eval.verify import verify_combined
 from cooperdata.utils import get_image_name
 
 logger = logging.getLogger(__name__)
@@ -191,30 +190,48 @@ def generate_combined_patch(
 
     result.bytes = len(combined_content)
 
-    # --- External verification -------------------------------------------
-    logger.info("%s: verifying combined.patch externally …", result.task)
-    verification = verify_combined(
-        repo_name, task_id, combined_content,
-        [(fid, tp) for fid, _, tp in patches],
-        image=image, test_timeout=timeout,
-    )
-    (task_dir / "combined_verification.json").write_text(
-        json.dumps(verification, indent=2, default=str)
-    )
+    # Decide provisionally so we can place the file where full verify_task
+    # expects it; if verification fails we rename to combined.candidate.patch.
+    combined_path = task_dir / "combined.patch"
+    combined_path.write_text(combined_content)
 
-    if verification.get("verified"):
-        (task_dir / "combined.patch").write_text(combined_content)
+    # --- External verification -------------------------------------------
+    # Run the full task-level verification: noop/oracle per feature,
+    # 3-way merge per pair, combined-patch check.  Writes verification.json
+    # next to the task.  Reviewers read this from the PR body.
+    logger.info("%s: running full task verification …", result.task)
+    from cooperdata.eval.verify import verify_task as _verify_task
+
+    report = _verify_task(task_dir, test_timeout=timeout)
+
+    combined_ok = (report.get("combined") or {}).get("verified", False)
+    all_features_ok = report.get("summary", {}).get("all_features_valid", False)
+    all_pairs_conflict = report.get("summary", {}).get("all_pairs_conflict", False)
+
+    if combined_ok and all_features_ok and all_pairs_conflict:
         result.verified = True
-        logger.info("%s: combined.patch VERIFIED (%d bytes)",
-                    result.task, len(combined_content))
+        logger.info("%s: task fully VERIFIED", result.task)
     else:
-        (task_dir / "combined.candidate.patch").write_text(combined_content)
-        failing = [fid for fid, r in (verification.get("per_feature") or {}).items()
-                   if not r.get("passed")]
-        result.failure_reason = "external_verification_failed"
+        # Demote combined.patch -> combined.candidate.patch; do not leave a
+        # half-verified patch claiming success.
+        combined_path.rename(task_dir / "combined.candidate.patch")
+        failing = sorted(
+            fid for fid, r in (
+                (report.get("combined") or {}).get("per_feature") or {}
+            ).items()
+            if not r.get("passed")
+        )
+        result.failure_reason = (
+            "verification_failed"
+            if not combined_ok else
+            "some_feature_invalid" if not all_features_ok else
+            "some_pair_merges_cleanly"
+        )
         result.failing_features = failing
-        logger.warning("%s: combined.patch FAILED verification (failing features: %s)",
-                       result.task, failing)
+        logger.warning(
+            "%s: task verification FAILED (combined=%s, features=%s, pairs=%s)",
+            result.task, combined_ok, all_features_ok, all_pairs_conflict,
+        )
 
     return result
 
