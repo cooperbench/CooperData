@@ -9,6 +9,7 @@ authors = [
     {name = "CooperBench team"},
 ]
 dependencies = [
+    "cooperbench>=0.0.9",
     "docker>=7.0",
     "litellm>=1.0",
     "mini-swe-agent>=2.0",
