@@ -1,0 +1,65 @@
+diff --git a/src/flask/app.py b/src/flask/app.py
+index 7e332ed5..8074ed4d 100644
+--- a/src/flask/app.py
++++ b/src/flask/app.py
+@@ -192,6 +192,8 @@ class Flask(App):
+             "SESSION_COOKIE_SAMESITE": None,
+             "SESSION_REFRESH_EACH_REQUEST": True,
+             "MAX_CONTENT_LENGTH": None,
++            "MAX_FORM_MEMORY_SIZE": 500_000,
++            "MAX_FORM_PARTS": 1_000,
+             "SEND_FILE_MAX_AGE_DEFAULT": None,
+             "TRAP_BAD_REQUEST_ERRORS": None,
+             "TRAP_HTTP_EXCEPTIONS": False,
+diff --git a/src/flask/wrappers.py b/src/flask/wrappers.py
+index 8be015c6..11561b3d 100644
+--- a/src/flask/wrappers.py
++++ b/src/flask/wrappers.py
+@@ -52,6 +52,12 @@ class Request(RequestBase):
+     #: something similar.
+     routing_exception: HTTPException | None = None
+ 
++    _max_form_memory_size: int | None = None
++    _max_form_parts: int | None = None
++
++
++
++
+     @property
+     def max_content_length(self) -> int | None:  # type: ignore[override]
+         """Read-only view of the ``MAX_CONTENT_LENGTH`` config key."""
+@@ -59,6 +65,34 @@ class Request(RequestBase):
+             return current_app.config["MAX_CONTENT_LENGTH"]  # type: ignore[no-any-return]
+         else:
+             return None
++    @property
++    def max_form_memory_size(self) -> int | None:
++        if self._max_form_memory_size is not None:
++            return self._max_form_memory_size
++
++        if not current_app:
++            return super().max_form_memory_size
++
++        return current_app.config["MAX_FORM_MEMORY_SIZE"]  # type: ignore[no-any-return]
++
++    @max_form_memory_size.setter
++    def max_form_memory_size(self, value: int | None) -> None:
++        self._max_form_memory_size = value
++
++    @property  # type: ignore[override]
++    def max_form_parts(self) -> int | None:
++        if self._max_form_parts is not None:
++            return self._max_form_parts
++
++        if not current_app:
++            return super().max_form_parts
++
++        return current_app.config["MAX_FORM_PARTS"]  # type: ignore[no-any-return]
++
++    @max_form_parts.setter
++    def max_form_parts(self, value: int | None) -> None:
++        self._max_form_parts = value
++
+ 
+     @property
+     def endpoint(self) -> str | None:

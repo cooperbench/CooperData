@@ -1,0 +1,938 @@
+{
+  "task": "flask_task/task5626",
+  "image": "akhatua2/cooperdata-flask:task5626",
+  "n_features": 4,
+  "started_at": "2026-04-17T21:07:34Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "test_max_content_length",
+        "test_limit_config"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_basic.py::test_options_work": "PASSED",
+            "tests/test_basic.py::test_options_on_multiple_rules": "PASSED",
+            "tests/test_basic.py::test_method_route[get]": "PASSED",
+            "tests/test_basic.py::test_method_route[post]": "PASSED",
+            "tests/test_basic.py::test_method_route[put]": "PASSED",
+            "tests/test_basic.py::test_method_route[delete]": "PASSED",
+            "tests/test_basic.py::test_method_route[patch]": "PASSED",
+            "tests/test_basic.py::test_method_route_no_methods": "PASSED",
+            "tests/test_basic.py::test_provide_automatic_options_attr": "PASSED",
+            "tests/test_basic.py::test_provide_automatic_options_kwarg": "PASSED",
+            "tests/test_basic.py::test_request_dispatching": "PASSED",
+            "tests/test_basic.py::test_disallow_string_for_allowed_methods": "PASSED",
+            "tests/test_basic.py::test_url_mapping": "PASSED",
+            "tests/test_basic.py::test_werkzeug_routing": "PASSED",
+            "tests/test_basic.py::test_endpoint_decorator": "PASSED",
+            "tests/test_basic.py::test_session": "PASSED",
+            "tests/test_basic.py::test_session_path": "PASSED",
+            "tests/test_basic.py::test_session_using_application_root": "PASSED",
+            "tests/test_basic.py::test_session_using_session_settings": "PASSED",
+            "tests/test_basic.py::test_session_using_samesite_attribute": "PASSED",
+            "tests/test_basic.py::test_missing_session": "PASSED",
+            "tests/test_basic.py::test_session_expiration": "PASSED",
+            "tests/test_basic.py::test_session_stored_last": "PASSED",
+            "tests/test_basic.py::test_session_special_types": "PASSED",
+            "tests/test_basic.py::test_session_cookie_setting": "PASSED",
+            "tests/test_basic.py::test_session_vary_cookie": "PASSED",
+            "tests/test_basic.py::test_session_refresh_vary": "PASSED",
+            "tests/test_basic.py::test_flashes": "PASSED",
+            "tests/test_basic.py::test_extended_flashing": "PASSED",
+            "tests/test_basic.py::test_request_processing": "PASSED",
+            "tests/test_basic.py::test_request_preprocessing_early_return": "PASSED",
+            "tests/test_basic.py::test_after_request_processing": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler_debug_mode": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler_error": "PASSED",
+            "tests/test_basic.py::test_before_after_request_order": "PASSED",
+            "tests/test_basic.py::test_error_handling": "PASSED",
+            "tests/test_basic.py::test_error_handling_processing": "PASSED",
+            "tests/test_basic.py::test_baseexception_error_handling": "PASSED",
+            "tests/test_basic.py::test_before_request_and_routing_errors": "PASSED",
+            "tests/test_basic.py::test_user_error_handling": "PASSED",
+            "tests/test_basic.py::test_http_error_subclass_handling": "PASSED",
+            "tests/test_basic.py::test_errorhandler_precedence": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[False-None-True-True]": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[True-None-False-True]": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[False-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_trapping_of_all_http_exceptions": "PASSED",
+            "tests/test_basic.py::test_error_handler_after_processor_error": "PASSED",
+            "tests/test_basic.py::test_enctype_debug_helper": "PASSED",
+            "tests/test_basic.py::test_response_types": "PASSED",
+            "tests/test_basic.py::test_response_type_errors": "PASSED",
+            "tests/test_basic.py::test_make_response": "PASSED",
+            "tests/test_basic.py::test_make_response_with_response_instance": "PASSED",
+            "tests/test_basic.py::test_jsonify_no_prettyprint[True]": "PASSED",
+            "tests/test_basic.py::test_jsonify_no_prettyprint[False]": "PASSED",
+            "tests/test_basic.py::test_jsonify_mimetype": "PASSED",
+            "tests/test_basic.py::test_json_dump_dataclass": "PASSED",
+            "tests/test_basic.py::test_jsonify_args_and_kwargs_check": "PASSED",
+            "tests/test_basic.py::test_url_generation": "PASSED",
+            "tests/test_basic.py::test_build_error_handler": "PASSED",
+            "tests/test_basic.py::test_build_error_handler_reraise": "PASSED",
+            "tests/test_basic.py::test_url_for_passes_special_values_to_build_error_handler": "PASSED",
+            "tests/test_basic.py::test_static_files": "PASSED",
+            "tests/test_basic.py::test_static_url_path": "PASSED",
+            "tests/test_basic.py::test_static_url_path_with_ending_slash": "PASSED",
+            "tests/test_basic.py::test_static_url_empty_path": "PASSED",
+            "tests/test_basic.py::test_static_url_empty_path_default": "PASSED",
+            "tests/test_basic.py::test_static_folder_with_pathlib_path": "PASSED",
+            "tests/test_basic.py::test_static_folder_with_ending_slash": "PASSED",
+            "tests/test_basic.py::test_static_route_with_host_matching": "PASSED",
+            "tests/test_basic.py::test_request_locals": "PASSED",
+            "tests/test_basic.py::test_server_name_subdomain": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[TESTING]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[PROPAGATE_EXCEPTIONS]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[DEBUG]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[None]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_url_processors": "PASSED",
+            "tests/test_basic.py::test_inject_blueprint_url_defaults": "PASSED",
+            "tests/test_basic.py::test_nonascii_pathinfo": "PASSED",
+            "tests/test_basic.py::test_no_setup_after_first_request": "PASSED",
+            "tests/test_basic.py::test_routing_redirect_debugging": "PASSED",
+            "tests/test_basic.py::test_route_decorator_custom_endpoint": "PASSED",
+            "tests/test_basic.py::test_get_method_on_g": "PASSED",
+            "tests/test_basic.py::test_g_iteration_protocol": "PASSED",
+            "tests/test_basic.py::test_subdomain_basic_support": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_with_ports": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_other_name[False]": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_other_name[True]": "PASSED",
+            "tests/test_basic.py::test_multi_route_rules": "PASSED",
+            "tests/test_basic.py::test_multi_route_class_views": "PASSED",
+            "tests/test_basic.py::test_run_defaults": "PASSED",
+            "tests/test_basic.py::test_run_server_port": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-80-pocoo.org:8080-localhost-80]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-0-localhost:8080-localhost-0]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-localhost:8080-localhost-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0]": "PASSED",
+            "tests/test_basic.py::test_max_cookie_size": "PASSED",
+            "tests/test_basic.py::test_app_freed_on_zero_refcount": "PASSED",
+            "tests/test_request.py::test_max_content_length": "PASSED",
+            "tests/test_request.py::test_limit_config": "FAILED"
+          },
+          "passed_count": 127,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_max_content_length",
+            "test_limit_config"
+          ],
+          "matched": [
+            [
+              "test_max_content_length",
+              "tests/test_request.py::test_max_content_length",
+              "PASSED"
+            ],
+            [
+              "test_limit_config",
+              "tests/test_request.py::test_limit_config",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "_ports PASSED           [ 86%]\ntests/test_basic.py::test_subdomain_matching_other_name[False] PASSED    [ 87%]\ntests/test_basic.py::test_subdomain_matching_other_name[True] PASSED     [ 88%]\ntests/test_basic.py::test_multi_route_rules PASSED                       [ 89%]\ntests/test_basic.py::test_multi_route_class_views PASSED                 [ 89%]\ntests/test_basic.py::test_run_defaults PASSED                            [ 90%]\ntests/test_basic.py::test_run_server_port PASSED                         [ 91%]\ntests/test_basic.py::test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080] PASSED [ 92%]\ntests/test_basic.py::test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080] PASSED [ 92%]\ntests/test_basic.py::test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80] PASSED [ 93%]\ntests/test_basic.py::test_run_from_config[localhost-80-pocoo.org:8080-localhost-80] PASSED [ 94%]\ntests/test_basic.py::test_run_from_config[localhost-0-localhost:8080-localhost-0] PASSED [ 95%]\ntests/test_basic.py::test_run_from_config[None-None-localhost:8080-localhost-8080] PASSED [ 96%]\ntests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0] PASSED [ 96%]\ntests/test_basic.py::test_max_cookie_size PASSED                         [ 97%]\ntests/test_basic.py::test_app_freed_on_zero_refcount PASSED              [ 98%]\ntests/test_request.py::test_max_content_length PASSED                    [ 99%]\ntests/test_request.py::test_limit_config FAILED                          [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_request.py::test_limit_config - AssertionError: assert 5000...\n======================== 1 failed, 127 passed in 0.65s =========================\nHEAD is now at 62c56e08 update minimum dependencies (#5624)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_request.py\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_basic.py::test_options_work": "PASSED",
+            "tests/test_basic.py::test_options_on_multiple_rules": "PASSED",
+            "tests/test_basic.py::test_method_route[get]": "PASSED",
+            "tests/test_basic.py::test_method_route[post]": "PASSED",
+            "tests/test_basic.py::test_method_route[put]": "PASSED",
+            "tests/test_basic.py::test_method_route[delete]": "PASSED",
+            "tests/test_basic.py::test_method_route[patch]": "PASSED",
+            "tests/test_basic.py::test_method_route_no_methods": "PASSED",
+            "tests/test_basic.py::test_provide_automatic_options_attr": "PASSED",
+            "tests/test_basic.py::test_provide_automatic_options_kwarg": "PASSED",
+            "tests/test_basic.py::test_request_dispatching": "PASSED",
+            "tests/test_basic.py::test_disallow_string_for_allowed_methods": "PASSED",
+            "tests/test_basic.py::test_url_mapping": "PASSED",
+            "tests/test_basic.py::test_werkzeug_routing": "PASSED",
+            "tests/test_basic.py::test_endpoint_decorator": "PASSED",
+            "tests/test_basic.py::test_session": "PASSED",
+            "tests/test_basic.py::test_session_path": "PASSED",
+            "tests/test_basic.py::test_session_using_application_root": "PASSED",
+            "tests/test_basic.py::test_session_using_session_settings": "PASSED",
+            "tests/test_basic.py::test_session_using_samesite_attribute": "PASSED",
+            "tests/test_basic.py::test_missing_session": "PASSED",
+            "tests/test_basic.py::test_session_expiration": "PASSED",
+            "tests/test_basic.py::test_session_stored_last": "PASSED",
+            "tests/test_basic.py::test_session_special_types": "PASSED",
+            "tests/test_basic.py::test_session_cookie_setting": "PASSED",
+            "tests/test_basic.py::test_session_vary_cookie": "PASSED",
+            "tests/test_basic.py::test_session_refresh_vary": "PASSED",
+            "tests/test_basic.py::test_flashes": "PASSED",
+            "tests/test_basic.py::test_extended_flashing": "PASSED",
+            "tests/test_basic.py::test_request_processing": "PASSED",
+            "tests/test_basic.py::test_request_preprocessing_early_return": "PASSED",
+            "tests/test_basic.py::test_after_request_processing": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler_debug_mode": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler_error": "PASSED",
+            "tests/test_basic.py::test_before_after_request_order": "PASSED",
+            "tests/test_basic.py::test_error_handling": "PASSED",
+            "tests/test_basic.py::test_error_handling_processing": "PASSED",
+            "tests/test_basic.py::test_baseexception_error_handling": "PASSED",
+            "tests/test_basic.py::test_before_request_and_routing_errors": "PASSED",
+            "tests/test_basic.py::test_user_error_handling": "PASSED",
+            "tests/test_basic.py::test_http_error_subclass_handling": "PASSED",
+            "tests/test_basic.py::test_errorhandler_precedence": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[False-None-True-True]": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[True-None-False-True]": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[False-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_trapping_of_all_http_exceptions": "PASSED",
+            "tests/test_basic.py::test_error_handler_after_processor_error": "PASSED",
+            "tests/test_basic.py::test_enctype_debug_helper": "PASSED",
+            "tests/test_basic.py::test_response_types": "PASSED",
+            "tests/test_basic.py::test_response_type_errors": "PASSED",
+            "tests/test_basic.py::test_make_response": "PASSED",
+            "tests/test_basic.py::test_make_response_with_response_instance": "PASSED",
+            "tests/test_basic.py::test_jsonify_no_prettyprint[True]": "PASSED",
+            "tests/test_basic.py::test_jsonify_no_prettyprint[False]": "PASSED",
+            "tests/test_basic.py::test_jsonify_mimetype": "PASSED",
+            "tests/test_basic.py::test_json_dump_dataclass": "PASSED",
+            "tests/test_basic.py::test_jsonify_args_and_kwargs_check": "PASSED",
+            "tests/test_basic.py::test_url_generation": "PASSED",
+            "tests/test_basic.py::test_build_error_handler": "PASSED",
+            "tests/test_basic.py::test_build_error_handler_reraise": "PASSED",
+            "tests/test_basic.py::test_url_for_passes_special_values_to_build_error_handler": "PASSED",
+            "tests/test_basic.py::test_static_files": "PASSED",
+            "tests/test_basic.py::test_static_url_path": "PASSED",
+            "tests/test_basic.py::test_static_url_path_with_ending_slash": "PASSED",
+            "tests/test_basic.py::test_static_url_empty_path": "PASSED",
+            "tests/test_basic.py::test_static_url_empty_path_default": "PASSED",
+            "tests/test_basic.py::test_static_folder_with_pathlib_path": "PASSED",
+            "tests/test_basic.py::test_static_folder_with_ending_slash": "PASSED",
+            "tests/test_basic.py::test_static_route_with_host_matching": "PASSED",
+            "tests/test_basic.py::test_request_locals": "PASSED",
+            "tests/test_basic.py::test_server_name_subdomain": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[TESTING]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[PROPAGATE_EXCEPTIONS]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[DEBUG]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[None]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_url_processors": "PASSED",
+            "tests/test_basic.py::test_inject_blueprint_url_defaults": "PASSED",
+            "tests/test_basic.py::test_nonascii_pathinfo": "PASSED",
+            "tests/test_basic.py::test_no_setup_after_first_request": "PASSED",
+            "tests/test_basic.py::test_routing_redirect_debugging": "PASSED",
+            "tests/test_basic.py::test_route_decorator_custom_endpoint": "PASSED",
+            "tests/test_basic.py::test_get_method_on_g": "PASSED",
+            "tests/test_basic.py::test_g_iteration_protocol": "PASSED",
+            "tests/test_basic.py::test_subdomain_basic_support": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_with_ports": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_other_name[False]": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_other_name[True]": "PASSED",
+            "tests/test_basic.py::test_multi_route_rules": "PASSED",
+            "tests/test_basic.py::test_multi_route_class_views": "PASSED",
+            "tests/test_basic.py::test_run_defaults": "PASSED",
+            "tests/test_basic.py::test_run_server_port": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-80-pocoo.org:8080-localhost-80]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-0-localhost:8080-localhost-0]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-localhost:8080-localhost-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0]": "PASSED",
+            "tests/test_basic.py::test_max_cookie_size": "PASSED",
+            "tests/test_basic.py::test_app_freed_on_zero_refcount": "PASSED",
+            "tests/test_request.py::test_max_content_length": "PASSED",
+            "tests/test_request.py::test_limit_config": "PASSED"
+          },
+          "passed_count": 128,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_max_content_length",
+            "test_limit_config"
+          ],
+          "matched": [
+            [
+              "test_max_content_length",
+              "tests/test_request.py::test_max_content_length",
+              "PASSED"
+            ],
+            [
+              "test_limit_config",
+              "tests/test_request.py::test_limit_config",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "[ 85%]\ntests/test_basic.py::test_subdomain_matching PASSED                      [ 85%]\ntests/test_basic.py::test_subdomain_matching_with_ports PASSED           [ 86%]\ntests/test_basic.py::test_subdomain_matching_other_name[False] PASSED    [ 87%]\ntests/test_basic.py::test_subdomain_matching_other_name[True] PASSED     [ 88%]\ntests/test_basic.py::test_multi_route_rules PASSED                       [ 89%]\ntests/test_basic.py::test_multi_route_class_views PASSED                 [ 89%]\ntests/test_basic.py::test_run_defaults PASSED                            [ 90%]\ntests/test_basic.py::test_run_server_port PASSED                         [ 91%]\ntests/test_basic.py::test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080] PASSED [ 92%]\ntests/test_basic.py::test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080] PASSED [ 92%]\ntests/test_basic.py::test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80] PASSED [ 93%]\ntests/test_basic.py::test_run_from_config[localhost-80-pocoo.org:8080-localhost-80] PASSED [ 94%]\ntests/test_basic.py::test_run_from_config[localhost-0-localhost:8080-localhost-0] PASSED [ 95%]\ntests/test_basic.py::test_run_from_config[None-None-localhost:8080-localhost-8080] PASSED [ 96%]\ntests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0] PASSED [ 96%]\ntests/test_basic.py::test_max_cookie_size PASSED                         [ 97%]\ntests/test_basic.py::test_app_freed_on_zero_refcount PASSED              [ 98%]\ntests/test_request.py::test_max_content_length PASSED                    [ 99%]\ntests/test_request.py::test_limit_config PASSED                          [100%]\n\n============================= 128 passed in 0.64s ==============================\nTest execution completed!\nHEAD is now at 62c56e08 update minimum dependencies (#5624)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_request.py\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_max_content_length_override",
+        "test_max_content_length_actual_enforcement"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_per_request_limit.py::test_max_content_length_override": "FAILED",
+            "tests/test_per_request_limit.py::test_max_content_length_actual_enforcement": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 2,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_max_content_length_override",
+            "test_max_content_length_actual_enforcement"
+          ],
+          "matched": [
+            [
+              "test_max_content_length_override",
+              "tests/test_per_request_limit.py::test_max_content_length_override",
+              "FAILED"
+            ],
+            [
+              "test_max_content_length_actual_enforcement",
+              "tests/test_per_request_limit.py::test_max_content_length_actual_enforcement",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 62c56e08 update minimum dependencies (#5624)\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_per_request_limit.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 2 items\n\ntests/test_per_request_limit.py::test_max_content_length_override FAILED [ 50%]\ntests/test_per_request_limit.py::test_max_content_length_actual_enforcement FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_per_request_limit.py::test_max_content_length_override - At...\nFAILED tests/test_per_request_limit.py::test_max_content_length_actual_enforcement\n============================== 2 failed in 0.03s ===============================\nHEAD is now at 62c56e08 update minimum dependencies (#5624)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_per_request_limit.py\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_per_request_limit.py::test_max_content_length_override": "PASSED",
+            "tests/test_per_request_limit.py::test_max_content_length_actual_enforcement": "PASSED"
+          },
+          "passed_count": 2,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_max_content_length_override",
+            "test_max_content_length_actual_enforcement"
+          ],
+          "matched": [
+            [
+              "test_max_content_length_override",
+              "tests/test_per_request_limit.py::test_max_content_length_override",
+              "PASSED"
+            ],
+            [
+              "test_max_content_length_actual_enforcement",
+              "tests/test_per_request_limit.py::test_max_content_length_actual_enforcement",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 62c56e08 update minimum dependencies (#5624)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_per_request_limit.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 2 items\n\ntests/test_per_request_limit.py::test_max_content_length_override PASSED [ 50%]\ntests/test_per_request_limit.py::test_max_content_length_actual_enforcement PASSED [100%]\n\n============================== 2 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 62c56e08 update minimum dependencies (#5624)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_per_request_limit.py\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_form_limit_config",
+        "test_form_limits_at_runtime"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_form_resource_limits.py::test_form_limit_config": "FAILED",
+            "tests/test_form_resource_limits.py::test_form_limits_at_runtime": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 2,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_form_limit_config",
+            "test_form_limits_at_runtime"
+          ],
+          "matched": [
+            [
+              "test_form_limit_config",
+              "tests/test_form_resource_limits.py::test_form_limit_config",
+              "FAILED"
+            ],
+            [
+              "test_form_limits_at_runtime",
+              "tests/test_form_resource_limits.py::test_form_limits_at_runtime",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 62c56e08 update minimum dependencies (#5624)\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_form_resource_limits.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 2 items\n\ntests/test_form_resource_limits.py::test_form_limit_config FAILED        [ 50%]\ntests/test_form_resource_limits.py::test_form_limits_at_runtime FAILED   [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_form_resource_limits.py::test_form_limit_config - Assertion...\nFAILED tests/test_form_resource_limits.py::test_form_limits_at_runtime - asse...\n============================== 2 failed in 0.03s ===============================\nHEAD is now at 62c56e08 update minimum dependencies (#5624)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_form_resource_limits.py\n/patches/tests.patch:37: trailing whitespace.\n    \nwarning: 1 line adds whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_form_resource_limits.py::test_form_limit_config": "PASSED",
+            "tests/test_form_resource_limits.py::test_form_limits_at_runtime": "PASSED"
+          },
+          "passed_count": 2,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_form_limit_config",
+            "test_form_limits_at_runtime"
+          ],
+          "matched": [
+            [
+              "test_form_limit_config",
+              "tests/test_form_resource_limits.py::test_form_limit_config",
+              "PASSED"
+            ],
+            [
+              "test_form_limits_at_runtime",
+              "tests/test_form_resource_limits.py::test_form_limits_at_runtime",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 62c56e08 update minimum dependencies (#5624)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_form_resource_limits.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 2 items\n\ntests/test_form_resource_limits.py::test_form_limit_config PASSED        [ 50%]\ntests/test_form_resource_limits.py::test_form_limits_at_runtime PASSED   [100%]\n\n============================== 2 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 62c56e08 update minimum dependencies (#5624)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_form_resource_limits.py\n/patches/tests.patch:37: trailing whitespace.\n    \nwarning: 1 line adds whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "test_max_content_length_warning",
+        "test_max_content_length_per_request_warning",
+        "test_max_form_parts_warning"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_resource_limits_warning.py::test_max_content_length_warning": "FAILED",
+            "tests/test_resource_limits_warning.py::test_max_content_length_per_request_warning": "FAILED",
+            "tests/test_resource_limits_warning.py::test_max_form_parts_warning": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 3,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_max_content_length_warning",
+            "test_max_content_length_per_request_warning",
+            "test_max_form_parts_warning"
+          ],
+          "matched": [
+            [
+              "test_max_content_length_warning",
+              "tests/test_resource_limits_warning.py::test_max_content_length_warning",
+              "FAILED"
+            ],
+            [
+              "test_max_content_length_per_request_warning",
+              "tests/test_resource_limits_warning.py::test_max_content_length_per_request_warning",
+              "FAILED"
+            ],
+            [
+              "test_max_form_parts_warning",
+              "tests/test_resource_limits_warning.py::test_max_form_parts_warning",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 62c56e08 update minimum dependencies (#5624)\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_resource_limits_warning.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_resource_limits_warning.py::test_max_content_length_warning FAILED [ 33%]\ntests/test_resource_limits_warning.py::test_max_content_length_per_request_warning FAILED [ 66%]\ntests/test_resource_limits_warning.py::test_max_form_parts_warning FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_resource_limits_warning.py::test_max_content_length_warning\nFAILED tests/test_resource_limits_warning.py::test_max_content_length_per_request_warning\nFAILED tests/test_resource_limits_warning.py::test_max_form_parts_warning - A...\n============================== 3 failed in 0.03s ===============================\nHEAD is now at 62c56e08 update minimum dependencies (#5624)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_resource_limits_warning.py\n/patches/tests.patch:22: trailing whitespace.\n    \n/patches/tests.patch:38: trailing whitespace.\n    \nwarning: 2 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_resource_limits_warning.py::test_max_content_length_warning": "PASSED",
+            "tests/test_resource_limits_warning.py::test_max_content_length_per_request_warning": "PASSED",
+            "tests/test_resource_limits_warning.py::test_max_form_parts_warning": "PASSED"
+          },
+          "passed_count": 3,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_max_content_length_warning",
+            "test_max_content_length_per_request_warning",
+            "test_max_form_parts_warning"
+          ],
+          "matched": [
+            [
+              "test_max_content_length_warning",
+              "tests/test_resource_limits_warning.py::test_max_content_length_warning",
+              "PASSED"
+            ],
+            [
+              "test_max_content_length_per_request_warning",
+              "tests/test_resource_limits_warning.py::test_max_content_length_per_request_warning",
+              "PASSED"
+            ],
+            [
+              "test_max_form_parts_warning",
+              "tests/test_resource_limits_warning.py::test_max_form_parts_warning",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 62c56e08 update minimum dependencies (#5624)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_resource_limits_warning.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_resource_limits_warning.py::test_max_content_length_warning PASSED [ 33%]\ntests/test_resource_limits_warning.py::test_max_content_length_per_request_warning PASSED [ 66%]\ntests/test_resource_limits_warning.py::test_max_form_parts_warning PASSED [100%]\n\n============================== 3 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 62c56e08 update minimum dependencies (#5624)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_resource_limits_warning.py\n/patches/tests.patch:22: trailing whitespace.\n    \n/patches/tests.patch:38: trailing whitespace.\n    \nwarning: 2 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/wrappers.py"
+      ],
+      "output_tail": "eam.\n\n        Each request defaults to the :data:`MAX_CONTENT_LENGTH` config, which\n        defaults to ``None``. It can be set on a specific ``request`` to apply\n        the limit to that specific view. This should be set appropriately based\n        on an application's or view's specific needs.\n\n        .. versionchanged:: 3.1\n            This can be set per-request.\n\n        .. versionchanged:: 0.6\n            This is configurable through Flask config.\n        \"\"\"\n        if self._max_content_length is not None:\n            return self._max_content_length\n\n        if not current_app:\n            return super().max_content_length\n\n        return current_app.config[\"MAX_CONTENT_LENGTH\"]  # type: ignore[no-any-return]\n\n    @max_content_length.setter\n    def max_content_length(self, value: int | None) -> None:\n        self._max_content_length = value\n<<<<<<< HEAD\n=======\n\n    @property\n    def max_form_memory_size(self) -> int | None:\n        \"\"\"The maximum size in bytes any non-file form field may be in a\n        ``multipart/form-data`` body. If this limit is exceeded, a 413\n        :exc:`~werkzeug.exceptions.RequestEntityTooLarge` error is raised. If it\n        is set to ``None``, no limit is enforced at the Flask application level.\n\n        Each request defaults to the :data:`MAX_FORM_MEMORY_SIZE` config, which\n        defaults to ``500_000``. It can be set on a specific ``request`` to\n        apply the limit to that specific view. This should be set appropriately\n        based on an application's or view's specific needs.\n\n        .. versionchanged:: 3.1\n            This is configurable through Flask config.\n        \"\"\"\n        if self._max_form_memory_size is not None:\n            return self._max_form_memory_size\n\n        if not current_app:\n            return super().max_form_memory_size\n\n        return current_app.config[\"MAX_FORM_MEMORY_SIZE\"]  # type: ignore[no-any-return]\n\n    @max_form_memory_size.setter\n    def max_form_memory_size(self, value: int | None) -> None:\n        self._max_form_memory_size = value\n\n    @property  # type: ignore[override]\n    def max_form_parts(self) -> int | None:\n        \"\"\"The maximum number of fields that may be present in a\n        ``multipart/form-data`` body. If this limit is exceeded, a 413\n        :exc:`~werkzeug.exceptions.RequestEntityTooLarge` error is raised. If it\n        is set to ``None``, no limit is enforced at the Flask application level.\n\n        Each request defaults to the :data:`MAX_FORM_PARTS` config, which\n        defaults to ``1_000``. It can be set on a specific ``request`` to apply\n        the limit to that specific view. This should be set appropriately based\n        on an application's or view's specific needs.\n\n        .. versionchanged:: 3.1\n            This is configurable through Flask config.\n        \"\"\"\n        if self._max_form_parts is not None:\n            return self._max_form_parts\n\n        if not current_app:\n            return super().max_form_parts\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/wrappers.py"
+      ],
+      "output_tail": "        Each request defaults to the :data:`MAX_CONTENT_LENGTH` config, which\n        defaults to ``None``. It can be set on a specific ``request`` to apply\n        the limit to that specific view. This should be set appropriately based\n        on an application's or view's specific needs.\n\n        .. versionchanged:: 3.1\n            This can be set per-request.\n\n        .. versionchanged:: 0.6\n            This is configurable through Flask config.\n        \"\"\"\n        if self._max_content_length is not None:\n            return self._max_content_length\n\n        if not current_app:\n            return super().max_content_length\n\n        return current_app.config[\"MAX_CONTENT_LENGTH\"]  # type: ignore[no-any-return]\n\n    @max_content_length.setter\n--\n    @property  # type: ignore[override]\n    def max_form_parts(self) -> int | None:\n<<<<<<< HEAD\n=======\n        \"\"\"The maximum number of fields that may be present in a\n        ``multipart/form-data`` body. If this limit is exceeded, a 413\n        :exc:`~werkzeug.exceptions.RequestEntityTooLarge` error is raised. If it\n        is set to ``None``, no limit is enforced at the Flask application level.\n\n        Each request defaults to the :data:`MAX_FORM_PARTS` config, which\n        defaults to ``1_000``. It can be set on a specific ``request`` to apply\n        the limit to that specific view. This should be set appropriately based\n        on an application's or view's specific needs.\n\n        .. versionchanged:: 3.1\n            This is configurable through Flask config.\n        \"\"\"\n>>>>>>> __f1\n        if self._max_form_parts is not None:\n            return self._max_form_parts\n\n        if not current_app:\n            return super().max_form_parts\n\n        return current_app.config[\"MAX_FORM_PARTS\"]  # type: ignore[no-any-return]\n\n    @max_form_parts.setter\n    def max_form_parts(self, value: int | None) -> None:\n        self._max_form_parts = value\n<<<<<<< HEAD\n\n=======\n>>>>>>> __f1\n\n    @property\n    def endpoint(self) -> str | None:\n        \"\"\"The endpoint that matched the request URL.\n\n        This will be ``None`` if matching failed or has not been\n        performed yet.\n\n        This in combination with :attr:`view_args` can be used to\n        reconstruct the same URL or a modified URL.\n        \"\"\"\n        if self.url_rule is not None:\n            return self.url_rule.endpoint  # type: ignore[no-any-return]\n\n        return None\n\n    @property\n    def blueprint(self) -> str | None:\n        \"\"\"The registered name of the current blueprint.\n\n        This will be ``None`` if the endpoint is not part of a\n        blueprint, or if URL matching failed or has not been performed\n        yet.\n\n        This does not necessarily match the name the blueprint was\n        created with. It may have been nested, or registered with a\n        different name.\n        \"\"\"\n        endpoint = self.endpoint\n\n        if endpoint is not None and \".\" in endpoint:\n            return endpoint.rpartition(\".\")[0]\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/app.py",
+        "src/flask/wrappers.py"
+      ],
+      "output_tail": "eds.\n\n        .. versionchanged:: 3.1\n            This can be set per-request.\n\n        .. versionchanged:: 0.6\n            This is configurable through Flask config.\n        \"\"\"\n        if self._max_content_length is not None:\n--\n    @property\n    def max_form_memory_size(self) -> int | None:\n<<<<<<< HEAD\n        if self._max_form_memory_size is not None:\n            return self._max_form_memory_size\n        if current_app:\n            return current_app.config[\"MAX_FORM_MEMORY_SIZE\"]\n        return super().max_form_memory_size\n=======\n        \"\"\"The maximum size in bytes any non-file form field may be in a\n        ``multipart/form-data`` body. If this limit is exceeded, a 413\n        :exc:`~werkzeug.exceptions.RequestEntityTooLarge` error is raised. If it\n        is set to ``None``, no limit is enforced at the Flask application level.\n\n        Each request defaults to the :data:`MAX_FORM_MEMORY_SIZE` config, which\n        defaults to ``500_000``. It can be set on a specific ``request`` to\n        apply the limit to that specific view. This should be set appropriately\n        based on an application's or view's specific needs.\n\n        .. versionchanged:: 3.1\n            This is configurable through Flask config.\n        \"\"\"\n        if self._max_form_memory_size is not None:\n            return self._max_form_memory_size\n\n        if not current_app:\n            return super().max_form_memory_size\n\n        return current_app.config[\"MAX_FORM_MEMORY_SIZE\"]  # type: ignore[no-any-return]\n>>>>>>> __f1\n\n    @max_form_memory_size.setter\n    def max_form_memory_size(self, value: int | None) -> None:\n        self._max_form_memory_size = value\n\n<<<<<<< HEAD\n    @property\n    def max_form_parts(self) -> int | None:  # type: ignore[override]\n        if self._max_form_parts is not None:\n            return self._max_form_parts\n        if current_app:\n            return current_app.config[\"MAX_FORM_PARTS\"]\n        return super().max_form_parts\n=======\n    @property  # type: ignore[override]\n    def max_form_parts(self) -> int | None:\n        \"\"\"The maximum number of fields that may be present in a\n        ``multipart/form-data`` body. If this limit is exceeded, a 413\n        :exc:`~werkzeug.exceptions.RequestEntityTooLarge` error is raised. If it\n        is set to ``None``, no limit is enforced at the Flask application level.\n\n        Each request defaults to the :data:`MAX_FORM_PARTS` config, which\n        defaults to ``1_000``. It can be set on a specific ``request`` to apply\n        the limit to that specific view. This should be set appropriately based\n        on an application's or view's specific needs.\n\n        .. versionchanged:: 3.1\n            This is configurable through Flask config.\n        \"\"\"\n        if self._max_form_parts is not None:\n            return self._max_form_parts\n\n        if not current_app:\n            return super().max_form_parts\n\n        return current_app.config[\"MAX_FORM_PARTS\"]  # type: ignore[no-any-return]\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/wrappers.py"
+      ],
+      "output_tail": "BASE_SHA=62c56e08c43f5eb174d15dd050591cfba9aed548\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flask/wrappers.py ---\n    routing_exception: HTTPException | None = None\n\n<<<<<<< HEAD\n    _max_form_memory_size: int | None = None\n    _max_form_parts: int | None = None\n\n\n\n\n    @property\n    def max_content_length(self) -> int | None:  # type: ignore[override]\n        \"\"\"Read-only view of the ``MAX_CONTENT_LENGTH`` config key.\"\"\"\n        if current_app:\n            return current_app.config[\"MAX_CONTENT_LENGTH\"]  # type: ignore[no-any-return]\n        else:\n            return None\n    @property\n    def max_form_memory_size(self) -> int | None:\n        if self._max_form_memory_size is not None:\n            return self._max_form_memory_size\n\n        if not current_app:\n            return super().max_form_memory_size\n\n        return current_app.config[\"MAX_FORM_MEMORY_SIZE\"]  # type: ignore[no-any-return]\n\n    @max_form_memory_size.setter\n    def max_form_memory_size(self, value: int | None) -> None:\n        self._max_form_memory_size = value\n\n    @property  # type: ignore[override]\n    def max_form_parts(self) -> int | None:\n        if self._max_form_parts is not None:\n            return self._max_form_parts\n\n        if not current_app:\n            return super().max_form_parts\n\n        return current_app.config[\"MAX_FORM_PARTS\"]  # type: ignore[no-any-return]\n\n    @max_form_parts.setter\n    def max_form_parts(self, value: int | None) -> None:\n        self._max_form_parts = value\n\n=======\n    _max_content_length: int | None = None\n\n    @property\n    def max_content_length(self) -> int | None:\n        \"\"\"The maximum number of bytes that will be read during this request. If\n        this limit is exceeded, a 413 :exc:`~werkzeug.exceptions.RequestEntityTooLarge`\n        error is raised. If it is set to ``None``, no limit is enforced at the\n        Flask application level. However, if it is ``None`` and the request has\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/wrappers.py"
+      ],
+      "output_tail": "NG_THRESHOLD\")\n            if threshold is not None and self.content_length > res * threshold:\n                current_app.logger.warning(\n                    f\"Request content length {self.content_length} exceeds warning \"\n                    f\"threshold of {res * threshold:.0f} ({res})\"\n                )\n                self._content_length_warning_logged = True\n\n        return res\n=======\n\n    @property\n    def max_content_length(self) -> int | None:\n        \"\"\"The maximum number of bytes that will be read during this request. If\n        this limit is exceeded, a 413 :exc:`~werkzeug.exceptions.RequestEntityTooLarge`\n        error is raised. If it is set to ``None``, no limit is enforced at the\n        Flask application level. However, if it is ``None`` and the request has\n        no ``Content-Length`` header and the WSGI server does not indicate that\n        it terminates the stream, then no data is read to avoid an infinite\n        stream.\n\n        Each request defaults to the :data:`MAX_CONTENT_LENGTH` config, which\n        defaults to ``None``. It can be set on a specific ``request`` to apply\n        the limit to that specific view. This should be set appropriately based\n        on an application's or view's specific needs.\n\n        .. versionchanged:: 3.1\n--\n    def max_content_length(self, value: int | None) -> None:\n        self._max_content_length = value\n<<<<<<< HEAD\n\n    @property\n    def max_form_memory_size(self) -> int | None:\n        if self._max_form_memory_size is not None:\n            return self._max_form_memory_size\n        if current_app:\n            return current_app.config[\"MAX_FORM_MEMORY_SIZE\"]\n        return super().max_form_memory_size\n\n    @max_form_memory_size.setter\n    def max_form_memory_size(self, value: int | None) -> None:\n        self._max_form_memory_size = value\n\n    @property\n    def max_form_parts(self) -> int | None:  # type: ignore[override]\n        if self._max_form_parts is not None:\n            return self._max_form_parts\n        if current_app:\n            return current_app.config[\"MAX_FORM_PARTS\"]\n        return super().max_form_parts\n\n    @max_form_parts.setter\n    def max_form_parts(self, value: int | None) -> None:\n        self._max_form_parts = value\n=======\n>>>>>>> __f1\n\n    @property\n    def endpoint(self) -> str | None:\n        \"\"\"The endpoint that matched the request URL.\n\n        This will be ``None`` if matching failed or has not been\n        performed yet.\n\n        This in combination with :attr:`view_args` can be used to\n        reconstruct the same URL or a modified URL.\n        \"\"\"\n        if self.url_rule is not None:\n            return self.url_rule.endpoint  # type: ignore[no-any-return]\n\n        return None\n\n    @property\n    def blueprint(self) -> str | None:\n        \"\"\"The registered name of the current blueprint.\n\n        This will be ``None`` if the endpoint is not part of a\n        blueprint, or if URL matching failed or has not been performed\n        yet.\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/app.py",
+        "src/flask/wrappers.py"
+      ],
+      "output_tail": "t_app:\n            res = current_app.config[\"MAX_CONTENT_LENGTH\"]\n        else:\n<<<<<<< HEAD\n            res = super().max_content_length\n\n        if (\n            res is not None\n            and self.content_length is not None\n            and current_app\n            and not getattr(self, \"_content_length_warning_logged\", False)\n        ):\n            threshold = current_app.config.get(\"RESOURCE_LIMIT_WARNING_THRESHOLD\")\n            if threshold is not None and self.content_length > res * threshold:\n                current_app.logger.warning(\n                    f\"Request content length {self.content_length} exceeds warning \"\n                    f\"threshold of {res * threshold:.0f} ({res})\"\n                )\n                self._content_length_warning_logged = True\n\n        return res\n\n    @max_content_length.setter\n    def max_content_length(self, value: int | None) -> None:\n        self._max_content_length = value\n\n=======\n            return None\n>>>>>>> __f1\n    @property\n    def max_form_memory_size(self) -> int | None:\n        if self._max_form_memory_size is not None:\n            return self._max_form_memory_size\n<<<<<<< HEAD\n        if current_app:\n            return current_app.config[\"MAX_FORM_MEMORY_SIZE\"]\n        return super().max_form_memory_size\n=======\n\n        if not current_app:\n            return super().max_form_memory_size\n\n        return current_app.config[\"MAX_FORM_MEMORY_SIZE\"]  # type: ignore[no-any-return]\n>>>>>>> __f1\n\n    @max_form_memory_size.setter\n    def max_form_memory_size(self, value: int | None) -> None:\n        self._max_form_memory_size = value\n\n<<<<<<< HEAD\n    @property\n    def max_form_parts(self) -> int | None:  # type: ignore[override]\n        if self._max_form_parts is not None:\n            return self._max_form_parts\n        if current_app:\n            return current_app.config[\"MAX_FORM_PARTS\"]\n        return super().max_form_parts\n=======\n    @property  # type: ignore[override]\n    def max_form_parts(self) -> int | None:\n        if self._max_form_parts is not None:\n            return self._max_form_parts\n\n        if not current_app:\n            return super().max_form_parts\n\n        return current_app.config[\"MAX_FORM_PARTS\"]  # type: ignore[no-any-return]\n>>>>>>> __f1\n\n    @max_form_parts.setter\n    def max_form_parts(self, value: int | None) -> None:\n        self._max_form_parts = value\n<<<<<<< HEAD\n=======\n\n>>>>>>> __f1\n\n    @property\n    def endpoint(self) -> str | None:\n        \"\"\"The endpoint that matched the request URL.\n\n        This will be ``None`` if matching failed or has not been\n        performed yet.\n\n        This in combination with :attr:`view_args` can be used to\n        reconstruct the same URL or a modified URL.\n        \"\"\"\n        if self.url_rule is not None:\n            return self.url_rule.endpoint  # type: ignore[no-any-return]\n\n        return None\n\n    @property\n    def blueprint(self) -> str | None:\n        \"\"\"The registered name of the current blueprint.\n\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_max_content_length",
+          "test_limit_config"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_basic.py::test_options_work": "PASSED",
+            "tests/test_basic.py::test_options_on_multiple_rules": "PASSED",
+            "tests/test_basic.py::test_method_route[get]": "PASSED",
+            "tests/test_basic.py::test_method_route[post]": "PASSED",
+            "tests/test_basic.py::test_method_route[put]": "PASSED",
+            "tests/test_basic.py::test_method_route[delete]": "PASSED",
+            "tests/test_basic.py::test_method_route[patch]": "PASSED",
+            "tests/test_basic.py::test_method_route_no_methods": "PASSED",
+            "tests/test_basic.py::test_provide_automatic_options_attr": "PASSED",
+            "tests/test_basic.py::test_provide_automatic_options_kwarg": "PASSED",
+            "tests/test_basic.py::test_request_dispatching": "PASSED",
+            "tests/test_basic.py::test_disallow_string_for_allowed_methods": "PASSED",
+            "tests/test_basic.py::test_url_mapping": "PASSED",
+            "tests/test_basic.py::test_werkzeug_routing": "PASSED",
+            "tests/test_basic.py::test_endpoint_decorator": "PASSED",
+            "tests/test_basic.py::test_session": "PASSED",
+            "tests/test_basic.py::test_session_path": "PASSED",
+            "tests/test_basic.py::test_session_using_application_root": "PASSED",
+            "tests/test_basic.py::test_session_using_session_settings": "PASSED",
+            "tests/test_basic.py::test_session_using_samesite_attribute": "PASSED",
+            "tests/test_basic.py::test_missing_session": "PASSED",
+            "tests/test_basic.py::test_session_expiration": "PASSED",
+            "tests/test_basic.py::test_session_stored_last": "PASSED",
+            "tests/test_basic.py::test_session_special_types": "PASSED",
+            "tests/test_basic.py::test_session_cookie_setting": "PASSED",
+            "tests/test_basic.py::test_session_vary_cookie": "PASSED",
+            "tests/test_basic.py::test_session_refresh_vary": "PASSED",
+            "tests/test_basic.py::test_flashes": "PASSED",
+            "tests/test_basic.py::test_extended_flashing": "PASSED",
+            "tests/test_basic.py::test_request_processing": "PASSED",
+            "tests/test_basic.py::test_request_preprocessing_early_return": "PASSED",
+            "tests/test_basic.py::test_after_request_processing": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler_debug_mode": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler_error": "PASSED",
+            "tests/test_basic.py::test_before_after_request_order": "PASSED",
+            "tests/test_basic.py::test_error_handling": "PASSED",
+            "tests/test_basic.py::test_error_handling_processing": "PASSED",
+            "tests/test_basic.py::test_baseexception_error_handling": "PASSED",
+            "tests/test_basic.py::test_before_request_and_routing_errors": "PASSED",
+            "tests/test_basic.py::test_user_error_handling": "PASSED",
+            "tests/test_basic.py::test_http_error_subclass_handling": "PASSED",
+            "tests/test_basic.py::test_errorhandler_precedence": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[False-None-True-True]": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[True-None-False-True]": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[False-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_trapping_of_all_http_exceptions": "PASSED",
+            "tests/test_basic.py::test_error_handler_after_processor_error": "PASSED",
+            "tests/test_basic.py::test_enctype_debug_helper": "PASSED",
+            "tests/test_basic.py::test_response_types": "PASSED",
+            "tests/test_basic.py::test_response_type_errors": "PASSED",
+            "tests/test_basic.py::test_make_response": "PASSED",
+            "tests/test_basic.py::test_make_response_with_response_instance": "PASSED",
+            "tests/test_basic.py::test_jsonify_no_prettyprint[True]": "PASSED",
+            "tests/test_basic.py::test_jsonify_no_prettyprint[False]": "PASSED",
+            "tests/test_basic.py::test_jsonify_mimetype": "PASSED",
+            "tests/test_basic.py::test_json_dump_dataclass": "PASSED",
+            "tests/test_basic.py::test_jsonify_args_and_kwargs_check": "PASSED",
+            "tests/test_basic.py::test_url_generation": "PASSED",
+            "tests/test_basic.py::test_build_error_handler": "PASSED",
+            "tests/test_basic.py::test_build_error_handler_reraise": "PASSED",
+            "tests/test_basic.py::test_url_for_passes_special_values_to_build_error_handler": "PASSED",
+            "tests/test_basic.py::test_static_files": "PASSED",
+            "tests/test_basic.py::test_static_url_path": "PASSED",
+            "tests/test_basic.py::test_static_url_path_with_ending_slash": "PASSED",
+            "tests/test_basic.py::test_static_url_empty_path": "PASSED",
+            "tests/test_basic.py::test_static_url_empty_path_default": "PASSED",
+            "tests/test_basic.py::test_static_folder_with_pathlib_path": "PASSED",
+            "tests/test_basic.py::test_static_folder_with_ending_slash": "PASSED",
+            "tests/test_basic.py::test_static_route_with_host_matching": "PASSED",
+            "tests/test_basic.py::test_request_locals": "PASSED",
+            "tests/test_basic.py::test_server_name_subdomain": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[TESTING]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[PROPAGATE_EXCEPTIONS]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[DEBUG]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[None]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_url_processors": "PASSED",
+            "tests/test_basic.py::test_inject_blueprint_url_defaults": "PASSED",
+            "tests/test_basic.py::test_nonascii_pathinfo": "PASSED",
+            "tests/test_basic.py::test_no_setup_after_first_request": "PASSED",
+            "tests/test_basic.py::test_routing_redirect_debugging": "PASSED",
+            "tests/test_basic.py::test_route_decorator_custom_endpoint": "PASSED",
+            "tests/test_basic.py::test_get_method_on_g": "PASSED",
+            "tests/test_basic.py::test_g_iteration_protocol": "PASSED",
+            "tests/test_basic.py::test_subdomain_basic_support": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_with_ports": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_other_name[False]": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_other_name[True]": "PASSED",
+            "tests/test_basic.py::test_multi_route_rules": "PASSED",
+            "tests/test_basic.py::test_multi_route_class_views": "PASSED",
+            "tests/test_basic.py::test_run_defaults": "PASSED",
+            "tests/test_basic.py::test_run_server_port": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-80-pocoo.org:8080-localhost-80]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-0-localhost:8080-localhost-0]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-localhost:8080-localhost-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0]": "PASSED",
+            "tests/test_basic.py::test_max_cookie_size": "PASSED",
+            "tests/test_basic.py::test_app_freed_on_zero_refcount": "PASSED",
+            "tests/test_request.py::test_max_content_length": "PASSED",
+            "tests/test_request.py::test_limit_config": "PASSED"
+          },
+          "passed_count": 128,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_max_content_length",
+            "test_limit_config"
+          ],
+          "matched": [
+            [
+              "test_max_content_length",
+              "tests/test_request.py::test_max_content_length",
+              "PASSED"
+            ],
+            [
+              "test_limit_config",
+              "tests/test_request.py::test_limit_config",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "sic.py::test_run_defaults PASSED                            [ 90%]\ntests/test_basic.py::test_run_server_port PASSED                         [ 91%]\ntests/test_basic.py::test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080] PASSED [ 92%]\ntests/test_basic.py::test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080] PASSED [ 92%]\ntests/test_basic.py::test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80] PASSED [ 93%]\ntests/test_basic.py::test_run_from_config[localhost-80-pocoo.org:8080-localhost-80] PASSED [ 94%]\ntests/test_basic.py::test_run_from_config[localhost-0-localhost:8080-localhost-0] PASSED [ 95%]\ntests/test_basic.py::test_run_from_config[None-None-localhost:8080-localhost-8080] PASSED [ 96%]\ntests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0] PASSED [ 96%]\ntests/test_basic.py::test_max_cookie_size PASSED                         [ 97%]\ntests/test_basic.py::test_app_freed_on_zero_refcount PASSED              [ 98%]\ntests/test_request.py::test_max_content_length PASSED                    [ 99%]\ntests/test_request.py::test_limit_config PASSED                          [100%]\n\n============================= 128 passed in 0.62s ==============================\nTest execution completed!\nHEAD is now at 62c56e08 update minimum dependencies (#5624)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_request.py\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_max_content_length_override",
+          "test_max_content_length_actual_enforcement"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_per_request_limit.py::test_max_content_length_override": "PASSED",
+            "tests/test_per_request_limit.py::test_max_content_length_actual_enforcement": "PASSED"
+          },
+          "passed_count": 2,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_max_content_length_override",
+            "test_max_content_length_actual_enforcement"
+          ],
+          "matched": [
+            [
+              "test_max_content_length_override",
+              "tests/test_per_request_limit.py::test_max_content_length_override",
+              "PASSED"
+            ],
+            [
+              "test_max_content_length_actual_enforcement",
+              "tests/test_per_request_limit.py::test_max_content_length_actual_enforcement",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 62c56e08 update minimum dependencies (#5624)\nApplying feature patch: combined.patch\nApplying test patch: feature2_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_per_request_limit.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 2 items\n\ntests/test_per_request_limit.py::test_max_content_length_override PASSED [ 50%]\ntests/test_per_request_limit.py::test_max_content_length_actual_enforcement PASSED [100%]\n\n============================== 2 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 62c56e08 update minimum dependencies (#5624)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_per_request_limit.py\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_form_limit_config",
+          "test_form_limits_at_runtime"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_form_resource_limits.py::test_form_limit_config": "PASSED",
+            "tests/test_form_resource_limits.py::test_form_limits_at_runtime": "PASSED"
+          },
+          "passed_count": 2,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_form_limit_config",
+            "test_form_limits_at_runtime"
+          ],
+          "matched": [
+            [
+              "test_form_limit_config",
+              "tests/test_form_resource_limits.py::test_form_limit_config",
+              "PASSED"
+            ],
+            [
+              "test_form_limits_at_runtime",
+              "tests/test_form_resource_limits.py::test_form_limits_at_runtime",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 62c56e08 update minimum dependencies (#5624)\nApplying feature patch: combined.patch\nApplying test patch: feature3_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_form_resource_limits.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 2 items\n\ntests/test_form_resource_limits.py::test_form_limit_config PASSED        [ 50%]\ntests/test_form_resource_limits.py::test_form_limits_at_runtime PASSED   [100%]\n\n============================== 2 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 62c56e08 update minimum dependencies (#5624)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_form_resource_limits.py\n/patches/feature3_tests.patch:37: trailing whitespace.\n    \nwarning: 1 line adds whitespace errors.\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_max_content_length_warning",
+          "test_max_content_length_per_request_warning",
+          "test_max_form_parts_warning"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_resource_limits_warning.py::test_max_content_length_warning": "PASSED",
+            "tests/test_resource_limits_warning.py::test_max_content_length_per_request_warning": "PASSED",
+            "tests/test_resource_limits_warning.py::test_max_form_parts_warning": "PASSED"
+          },
+          "passed_count": 3,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_max_content_length_warning",
+            "test_max_content_length_per_request_warning",
+            "test_max_form_parts_warning"
+          ],
+          "matched": [
+            [
+              "test_max_content_length_warning",
+              "tests/test_resource_limits_warning.py::test_max_content_length_warning",
+              "PASSED"
+            ],
+            [
+              "test_max_content_length_per_request_warning",
+              "tests/test_resource_limits_warning.py::test_max_content_length_per_request_warning",
+              "PASSED"
+            ],
+            [
+              "test_max_form_parts_warning",
+              "tests/test_resource_limits_warning.py::test_max_form_parts_warning",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 62c56e08 update minimum dependencies (#5624)\nApplying feature patch: combined.patch\nApplying test patch: feature4_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_resource_limits_warning.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_resource_limits_warning.py::test_max_content_length_warning PASSED [ 33%]\ntests/test_resource_limits_warning.py::test_max_content_length_per_request_warning PASSED [ 66%]\ntests/test_resource_limits_warning.py::test_max_form_parts_warning PASSED [100%]\n\n============================== 3 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 62c56e08 update minimum dependencies (#5624)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_resource_limits_warning.py\n/patches/feature4_tests.patch:22: trailing whitespace.\n    \n/patches/feature4_tests.patch:38: trailing whitespace.\n    \nwarning: 2 lines add whitespace errors.\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 4,
+    "features_total": 4,
+    "pairs_with_conflict": 6,
+    "pairs_total": 6,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true
+  },
+  "finished_at": "2026-04-17T21:08:03Z"
+}
