@@ -1,0 +1,61 @@
+diff --git a/tests/test_automatic_methods.py b/tests/test_automatic_methods.py
+new file mode 100644
+index 00000000..15d4eec6
+--- /dev/null
++++ b/tests/test_automatic_methods.py
+@@ -0,0 +1,55 @@
++import pytest
++from flask import Flask
++
++def test_automatic_methods_config():
++    app = Flask(__name__)
++    app.config["AUTOMATIC_METHODS"] = ["HEAD", "PATCH"]
++    
++    @app.route("/", methods=["GET"])
++    def index():
++        return "Hello"
++    
++    rule = app.url_map._rules_by_endpoint["index"][0]
++    assert "GET" in rule.methods
++    assert "HEAD" in rule.methods
++    assert "PATCH" in rule.methods
++
++def test_automatic_methods_override_param():
++    app = Flask(__name__)
++    app.config["AUTOMATIC_METHODS"] = ["PATCH"]
++    
++    @app.route("/", methods=["GET"], provide_automatic_methods=["PUT"])
++    def index():
++        return "Hello"
++    
++    rule = app.url_map._rules_by_endpoint["index"][0]
++    assert "GET" in rule.methods
++    assert "PUT" in rule.methods
++    assert "PATCH" not in rule.methods
++
++def test_automatic_methods_override_attr():
++    app = Flask(__name__)
++    app.config["AUTOMATIC_METHODS"] = ["PATCH"]
++    
++    def index():
++        return "Hello"
++    index.provide_automatic_methods = ["DELETE"]
++    
++    app.add_url_rule("/", view_func=index, methods=["GET"])
++    
++    rule = app.url_map._rules_by_endpoint["index"][0]
++    assert "GET" in rule.methods
++    assert "DELETE" in rule.methods
++    assert "PATCH" not in rule.methods
++
++def test_automatic_methods_disabled():
++    app = Flask(__name__)
++    app.config["AUTOMATIC_METHODS"] = ["PATCH"]
++    
++    @app.route("/", methods=["GET"], provide_automatic_methods=[])
++    def index():
++        return "Hello"
++    
++    rule = app.url_map._rules_by_endpoint["index"][0]
++    assert "GET" in rule.methods
++    assert "PATCH" not in rule.methods
