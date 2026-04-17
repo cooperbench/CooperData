@@ -1,0 +1,15 @@
+diff --git a/test_max_level_features/main.rs b/test_max_level_features/main.rs
+index ba5ce1138..bfbf2b247 100644
+--- a/test_max_level_features/main.rs
++++ b/test_max_level_features/main.rs
+@@ -8,9 +8,7 @@ use log::{Level, LevelFilter, Log, Record, Metadata};
+ use log::set_boxed_logger;
+ #[cfg(not(feature = "std"))]
+ fn set_boxed_logger(logger: Box<Log>) -> Result<(), log::SetLoggerError> {
+-    unsafe {
+-        log::set_logger(&*Box::into_raw(logger))
+-    }
++    log::set_logger(Box::leak(logger))
+ }
+ 
+ struct State {

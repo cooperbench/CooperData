@@ -1,0 +1,210 @@
+{
+  "task": "log_task/task367",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 404,
+      "test_lines": 15,
+      "files_modified": [
+        "src/kv/error.rs",
+        "src/kv/source.rs",
+        "src/kv/value/internal.rs",
+        "src/kv/value/mod.rs",
+        "src/kv/value/test.rs",
+        "src/lib.rs",
+        "tests/filters.rs"
+      ],
+      "description": "**Title**: Modernize codebase and refactor unsafe Box usage\n\n**Pull Request Details**\n\n**Description**:\nThis cleanup PR modernizes the codebase following a bump in the minimum supported rustc version (MSRV). It replaces manual unsafe memory management with standard library alternatives and updates t\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 371,
+      "test_lines": 13,
+      "files_modified": [
+        "src/kv/error.rs",
+        "src/kv/source.rs",
+        "src/kv/value/internal.rs",
+        "src/kv/value/mod.rs",
+        "src/kv/value/test.rs",
+        "src/lib.rs"
+      ],
+      "description": "**Title**: Migrate to dyn syntax for trait objects\n\n**Pull Request Details**\n\n**Description**:\nThis patch updates the codebase to use the `dyn` keyword for all trait objects, replacing the deprecated bare trait syntax. This change ensures compliance with modern Rust idioms and prepares the crate for\u2026",
+      "provenance": "decomposed_from:1"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 28,
+      "test_lines": 13,
+      "files_modified": [
+        "src/lib.rs",
+        "test_max_level_features/main.rs"
+      ],
+      "description": "**Title**: Use Box::leak to simplify global logger initialization\n\n**Pull Request Details**\n\n**Description**:\nThis change replaces manual raw pointer manipulation with the `Box::leak` method when setting a boxed global logger. This refactor simplifies the implementation and removes unnecessary `unsa\u2026",
+      "provenance": "decomposed_from:1"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "decompose",
+      "timestamp": "2026-04-17T20:07:04",
+      "cost": 0.29893459999999994,
+      "succeeded": true,
+      "accepted_features": [
+        2,
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        },
+        {
+          "f1": 1,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 3,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Split the modernization PR into logical components: \n1. Error handling improvements (src/kv/error.rs).\n2. Internal value representation and unsafe reduction (src/kv/value/internal.rs, src/kv/value/mod.rs).\n3. Source trait and filter improvements (src/kv/source.rs, tests/filters.rs).",
+      "attempted_sub_features": 3,
+      "accepted_sub_features": 2
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-04-17T20:12:56",
+      "cost": 0.01,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"trivial\",\n      \"justification\": \"Feature 2 is a direct subset of Feature 1's syntax modernization, resulting in identical changes to the same trait objects across multiple files.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 4,\n      \"verdict\": \"trivial\",\n      \"justification\": \"Feature 4 is a direct subset of Feature 1's logic refactoring, resulting in identical changes to the logger initialization code in 'src/lib.rs'.\"\n    },\n    {\n      \"f1\": 2,\n      \"f2\": 4,\n      \"verdict\": \"trivial\",\n      \"justification\": \"The features overlap on the same function in 'src/lib.rs' but address independent concerns (syntax vs. logic) that do not require semantic coordination.\"\n    }\n  ],\n  \"overall\": \"The features are mechanical decompositions of a single modernization PR, leading to either redundant changes or independent refactors that lack the functional interdependency required for rich coordination.\",\n  \"suggestion\": \"Stop using this set for coordination testing; the decomposition is too granular and the resulting conflicts are superficial syntax or logic overlaps.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-17T20:13:26",
+      "cost": 0.23541125,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Add a new 'Visit' trait or method to 'src/kv/value/mod.rs' and 'src/kv/source.rs' to allow for structured inspection of key-value pairs. This should involve changing the 'Source' trait and how 'Value' is processed, which will conflict with the 'dyn' syntax changes in feature 2 and the general modernization in feature 1.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-17T20:17:10",
+      "cost": 0.14566894999999994,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Add a 'Metadata' struct and a 'metadata(&self) -> Metadata' method to the 'Source' trait in 'src/kv/source.rs'. Implement this method for existing types that implement 'Source'. This change should require updating the trait definition and its implementations, which will conflict with the 'dyn' syntax updates in feature 2 and the general modernization in feature 1. Ensure that the new method has a default implementation to minimize breakage, but override it in at least one place.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-17T20:19:24",
+      "cost": 0.17540424999999998,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Add a new 'Error' variant 'InvalidKey' to 'src/kv/error.rs' and use it in a new validation function in 'src/kv/source.rs' that checks if keys are non-empty. This will conflict with the modernization of error handling in feature 1 and the trait object changes in feature 2.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-04-17T20:22:08",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "too many consecutive failures (3 >= 3)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-04-17T20:32:54",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "too many consecutive failures (3 >= 3)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-04-17T21:09:02",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "too many consecutive failures (3 >= 3)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.8654190499999999,
+  "consecutive_failures": 3,
+  "final_feature_count": 3,
+  "conflict_pairs": 3,
+  "total_pairs": 3
+}

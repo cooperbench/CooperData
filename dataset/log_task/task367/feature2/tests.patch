@@ -1,0 +1,13 @@
+diff --git a/tests/filters.rs b/tests/filters.rs
+index e4d21a8..247c30a 100644
+--- a/tests/filters.rs
++++ b/tests/filters.rs
+@@ -8,7 +8,7 @@ use std::sync::{Arc, Mutex};
+ use log::set_boxed_logger;
+ 
+ #[cfg(not(feature = "std"))]
+-fn set_boxed_logger(logger: Box<Log>) -> Result<(), log::SetLoggerError> {
++fn set_boxed_logger(logger: Box<dyn Log>) -> Result<(), log::SetLoggerError> {
+     log::set_logger(unsafe { &*Box::into_raw(logger) })
+ }
+ 

@@ -1,0 +1,13 @@
+diff --git a/tests/filters.rs b/tests/filters.rs
+index e4d21a8..11761b9 100644
+--- a/tests/filters.rs
++++ b/tests/filters.rs
+@@ -9,7 +9,7 @@ use log::set_boxed_logger;
+ 
+ #[cfg(not(feature = "std"))]
+ fn set_boxed_logger(logger: Box<Log>) -> Result<(), log::SetLoggerError> {
+-    log::set_logger(unsafe { &*Box::into_raw(logger) })
++    log::set_logger(Box::leak(logger))
+ }
+ 
+ struct State {
