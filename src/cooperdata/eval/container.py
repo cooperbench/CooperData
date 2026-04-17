@@ -35,10 +35,13 @@ def start_container(image: str, timeout: int = 120) -> str | None:
 
 def stop_container(container_id: str) -> None:
     """Force-remove the container.  Never raises."""
-    subprocess.run(
-        ["docker", "rm", "-f", container_id],
-        capture_output=True, timeout=30,
-    )
+    try:
+        subprocess.run(
+            ["docker", "rm", "-f", container_id],
+            capture_output=True, timeout=60,
+        )
+    except Exception:
+        pass
 
 
 def exec_in_container(

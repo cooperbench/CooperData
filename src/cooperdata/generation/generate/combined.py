@@ -139,49 +139,62 @@ def generate_combined_patch(
         return result
 
     image = get_image_name(repo_name, task_id)
-    logger.info("%s: generating combined.patch (%d features) …",
-                result.task, len(patches))
 
-    # --- Agent run: produce candidate patch ------------------------------
-    combined_content: str | None = None
+    # If a candidate patch already exists (e.g. from a previous run that
+    # crashed during verification), skip the agent and re-verify it.
+    existing_combined = task_dir / "combined.patch"
+    if existing_combined.exists() and existing_combined.stat().st_size > 0:
+        logger.info("%s: combined.patch already exists — re-verifying …", result.task)
+        combined_content: str | None = existing_combined.read_text()
+    else:
+        combined_content = None
+
+    if combined_content is None:
+        logger.info("%s: generating combined.patch (%d features) …",
+                    result.task, len(patches))
+
+    # --- Agent run: produce candidate patch (skip if already have content) ------
     env = None
-    try:
-        env = DockerEnvironment(
-            image=image,
-            cwd="/workspace/repo",
-            run_args=["--rm", "--entrypoint", ""],
-            forward_env=["GEMINI_API_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY"],
-        )
-        for fid, fp, tp in patches:
-            for name, content in [(f"feature{fid}_feature.patch", fp),
-                                   (f"feature{fid}_tests.patch", tp)]:
-                encoded = base64.b64encode(content.encode()).decode()
-                env.execute({
-                    "command": f"mkdir -p /patches && "
-                               f"echo '{encoded}' | base64 -d > /patches/{name}",
-                })
-
-        agent = DefaultAgent(
-            LitellmModel(model_name=model_name),
-            env,
-            step_limit=step_limit,
-            cost_limit=cost_limit,
-        )
-        agent.run(task=_build_prompt(patches))
-
-        if env.container_id:
-            combined_content = copy_file_from_container(
-                env.container_id, "/patches/combined.patch",
+    if combined_content is None:
+        try:
+            env = DockerEnvironment(
+                image=image,
+                cwd="/workspace/repo",
+                run_args=["--rm", "--entrypoint", ""],
+                forward_env=["GEMINI_API_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY"],
             )
-    except Exception:
-        logger.exception("%s: agent run failed", result.task)
-        result.failure_reason = "agent_exception"
-    finally:
-        if env is not None:
-            try:
-                env.cleanup()
-            except Exception:
-                pass
+            for fid, fp, tp in patches:
+                for name, content in [(f"feature{fid}_feature.patch", fp),
+                                       (f"feature{fid}_tests.patch", tp)]:
+                    encoded = base64.b64encode(content.encode()).decode()
+                    env.execute({
+                        "command": f"mkdir -p /patches && "
+                                   f"echo '{encoded}' | base64 -d > /patches/{name}",
+                    })
+
+            agent = DefaultAgent(
+                LitellmModel(model_name=model_name),
+                env,
+                step_limit=step_limit,
+                cost_limit=cost_limit,
+                system_template="You are a helpful assistant.",
+                instance_template="{{task}}",
+            )
+            agent.run(task=_build_prompt(patches))
+
+            if env.container_id:
+                combined_content = copy_file_from_container(
+                    env.container_id, "/patches/combined.patch",
+                )
+        except Exception:
+            logger.exception("%s: agent run failed", result.task)
+            result.failure_reason = "agent_exception"
+        finally:
+            if env is not None:
+                try:
+                    env.cleanup()
+                except Exception:
+                    pass
 
     if not combined_content or not combined_content.strip():
         result.failure_reason = result.failure_reason or "empty_patch"
