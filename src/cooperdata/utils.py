@@ -216,18 +216,7 @@ def resolve_repo_config(
         install_cmd = " && ".join(profile_icmd) if profile_icmd else ""
 
     if swesmith_image is None:
-        # Profile's repo_name is "owner__repo.hash"; the published docker
-        # image uses "owner_1776_repo.hash".
-        mirror = (getattr(profile, "mirror_name", None)
-                  or getattr(profile, "repo_name", None))
-        if mirror:
-            key = mirror.removeprefix("swesmith/")
-            owner_repo, _, sha = key.partition(".")
-            if "__" in owner_repo and sha:
-                owner, _, repo_short = owner_repo.partition("__")
-                swesmith_image = (
-                    f"jyangballin/swesmith.x86_64.{owner}_1776_{repo_short}.{sha}"
-                )
+        swesmith_image = getattr(profile, "image_name", None)
 
     return RepoConfig(
         repo=repo,
