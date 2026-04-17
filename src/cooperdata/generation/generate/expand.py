@@ -324,25 +324,15 @@ class _LoggingAgent:
 # ---------------------------------------------------------------------------
 
 def _test_file_regex(repo_name: str) -> str:
-    """Build the shell regex that classifies test files for this repo.
+    """Shell regex that classifies test files for this repo.
 
-    Combines path conventions (``/tests/``, ``/test/``, ``__tests__/``) with
-    language-specific filename patterns so Go (``_test.go``), TypeScript
-    (``.test.ts``/``.spec.ts``), Rust (under ``tests/``), etc. all hit.
+    Delegates to :mod:`cooperdata.eval.languages` so file conventions live
+    next to the runner.sh of the language that owns them.
     """
-    from cooperdata.eval.runners import runner_type_for as _rt
+    from cooperdata.eval.languages import test_file_regex_for
+    from cooperdata.eval.runners import runner_type_for
 
-    runner = _rt(repo_name)
-    # NOTE: single backslash — the regex ends up in a single-quoted shell var
-    # and is consumed by ``grep -qE``, where ``\.`` is "literal dot".
-    lang_specific = {
-        "python": r"_test\.py$|^test_|/test_",
-        "go":     r"_test\.go$",
-        "js":     r"\.(test|spec)\.(js|jsx|ts|tsx)$|_test\.(js|ts)$",
-        "rust":   r"_test\.rs$",
-    }[runner]
-    common = r"(^tests?/|/tests?/|__tests__/)"
-    return f"({common}|{lang_specific})"
+    return test_file_regex_for(runner_type_for(repo_name))
 
 
 def _preseed_generation_container(

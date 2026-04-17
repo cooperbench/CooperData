@@ -147,41 +147,21 @@ def find_swesmith_profile(*, repo: str | None = None, repo_name: str | None = No
     return None
 
 
-# Profile class name -> our internal runner_type key.  Covers the four
-# languages CooperBench currently targets (Python, Go, TypeScript, Rust)
-# plus the JavaScript family.
-_PROFILE_LANG_MAP = {
-    "PythonProfile": "python",
-    "GoProfile": "go",
-    "JavaScriptProfile": "js",
-    "TypeScriptProfile": "js",  # TS also served by the js runner (npm test, etc.)
-    "RustProfile": "rust",
-}
-
-
 def _runner_type_from_profile(profile) -> str:
     """Infer runner kind from the profile's class hierarchy."""
-    for cls in type(profile).__mro__:
-        mapped = _PROFILE_LANG_MAP.get(cls.__name__)
-        if mapped is not None:
-            return mapped
-    return "python"  # safe default
+    # Late import: cooperdata.eval.languages imports from this module via
+    # runner_type_for_repo elsewhere, so keep the reverse dep lazy.
+    from cooperdata.eval.languages import runner_type_from_profile
+    return runner_type_from_profile(profile)
 
 
 def runner_type_for_repo(*, repo: str | None = None, repo_name: str | None = None) -> str:
     """Resolve runner kind for a repo without going through resolve_repo_config."""
     profile = find_swesmith_profile(repo=repo, repo_name=repo_name)
     if profile is None:
-        return "python"
+        from cooperdata.eval.languages import LANGUAGES
+        return LANGUAGES[0].KEY  # python fallback
     return _runner_type_from_profile(profile)
-
-
-_INSTALL_CMD_DEFAULTS = {
-    "python": 'pip install -e . 2>/dev/null || true',
-    "go": "",       # go test compiles on demand
-    "js": "",       # npm install already happens in the swesmith image
-    "rust": "",     # cargo test builds on demand
-}
 
 
 def resolve_repo_config(
@@ -202,6 +182,8 @@ def resolve_repo_config(
     resolved_name = repo_name or _default_repo_name(repo)
     resolved_url = repo_url or _default_repo_url(repo)
 
+    from cooperdata.eval.languages import INSTALL_CMD_BY_TYPE, LANGUAGES
+
     if profile is not None:
         runner_type = _runner_type_from_profile(profile)
         # Prefer the profile's own install_cmds when the user didn't override
@@ -210,7 +192,7 @@ def resolve_repo_config(
             if profile_icmd:
                 install_cmd = " && ".join(profile_icmd)
             else:
-                install_cmd = _INSTALL_CMD_DEFAULTS.get(runner_type, "")
+                install_cmd = INSTALL_CMD_BY_TYPE.get(runner_type, "")
         if swesmith_image is None:
             # Profile's repo_name is "owner__repo.hash"; the published docker
             # image uses "owner_1776_repo.hash".
@@ -225,12 +207,14 @@ def resolve_repo_config(
                         f"jyangballin/swesmith.x86_64.{owner}_1776_{repo_short}.{sha}"
                     )
     else:
-        runner_type = "python"
+        default_lang = LANGUAGES[0]  # python
+        runner_type = default_lang.KEY
         if install_cmd is None:
-            install_cmd = _INSTALL_CMD_DEFAULTS["python"]
+            install_cmd = INSTALL_CMD_BY_TYPE[default_lang.KEY]
         logger.warning(
-            "No SWE-smith profile for %s — defaulting to runner_type=python. "
-            "Pass --install-cmd / --runner-type to override.", repo,
+            "No SWE-smith profile for %s — defaulting to runner_type=%s. "
+            "Pass --install-cmd / --runner-type to override.",
+            repo, default_lang.KEY,
         )
 
     return RepoConfig(
