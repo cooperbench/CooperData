@@ -13,8 +13,8 @@ from rich.console import Console
 console = Console()
 logger = logging.getLogger(__name__)
 
-REGISTRY = os.environ.get("COOPERDATA_REGISTRY", "akhatua2")
-IMAGE_PREFIX = "cooperdata"
+REGISTRY = os.environ.get("COOPERDATA_REGISTRY", "akhatua")
+IMAGE_PREFIX = "cooperbench"
 
 # Where the pipeline writes new tasks.  A manual review step promotes verified
 # tasks from here into ``dataset/`` via a PR.
