@@ -30,11 +30,22 @@ from cooperdata.eval.container import (
     stop_container,
     write_file_to_container,
 )
-from cooperdata.eval.runners import install_runner
+from cooperdata.eval.runners import install_runner_bundle
 from cooperdata.eval.test_parsers import check_tests, extract_expected_tests
-from cooperdata.utils import get_image_name
+from cooperdata.utils import get_image_name, runner_type_for_repo, test_cmd_for_repo
 
 logger = logging.getLogger(__name__)
+
+
+def _refresh_runner(cid: str, repo_name: str) -> None:
+    """Overwrite the baked runner + env + test_cmd in a live container with
+    the current versions (useful when verifying tasks whose base image was
+    built before a runner update)."""
+    install_runner_bundle(
+        cid,
+        runner_type_for_repo(repo_name=repo_name),
+        test_cmd_for_repo(repo_name=repo_name),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -70,7 +81,7 @@ def verify_noop_oracle(
         if not cid:
             return {"error": "container start failed"}
         try:
-            install_runner(cid, repo_name)
+            _refresh_runner(cid, repo_name)
             write_file_to_container(cid, "/patches/tests.patch", tests_patch)
             if feature_patch_opt is not None:
                 write_file_to_container(cid, "/patches/feature.patch", feature_patch_opt)
@@ -240,7 +251,7 @@ def verify_combined(
     if not cid:
         return {"error": "container start failed", "verified": False}
     try:
-        install_runner(cid, repo_name)
+        _refresh_runner(cid, repo_name)
         write_file_to_container(cid, "/patches/combined.patch", combined_patch)
         for fid, tp in features:
             write_file_to_container(cid, f"/patches/feature{fid}_tests.patch", tp)

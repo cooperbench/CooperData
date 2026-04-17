@@ -156,12 +156,31 @@ def _runner_type_from_profile(profile) -> str:
 
 
 def runner_type_for_repo(*, repo: str | None = None, repo_name: str | None = None) -> str:
-    """Resolve runner kind for a repo without going through resolve_repo_config."""
+    """Resolve runner kind for a repo.
+
+    Raises :class:`LookupError` if no SWE-smith profile is found — we refuse
+    to silently fall back and run the wrong test framework.
+    """
     profile = find_swesmith_profile(repo=repo, repo_name=repo_name)
     if profile is None:
-        from cooperdata.eval.languages import LANGUAGES
-        return LANGUAGES[0].KEY  # python fallback
+        raise LookupError(
+            f"No SWE-smith profile for {repo or repo_name}. "
+            "Add the repo to SWE-smith or pass --runner-type explicitly."
+        )
     return _runner_type_from_profile(profile)
+
+
+def test_cmd_for_repo(*, repo: str | None = None, repo_name: str | None = None) -> str:
+    """The exact test command for a repo, from its SWE-smith profile."""
+    profile = find_swesmith_profile(repo=repo, repo_name=repo_name)
+    if profile is None:
+        raise LookupError(
+            f"No SWE-smith profile for {repo or repo_name}. Cannot resolve test_cmd."
+        )
+    cmd = getattr(profile, "test_cmd", None)
+    if not cmd:
+        raise LookupError(f"SWE-smith profile for {repo or repo_name} has no test_cmd.")
+    return cmd
 
 
 def resolve_repo_config(
@@ -182,40 +201,33 @@ def resolve_repo_config(
     resolved_name = repo_name or _default_repo_name(repo)
     resolved_url = repo_url or _default_repo_url(repo)
 
-    from cooperdata.eval.languages import INSTALL_CMD_BY_TYPE, LANGUAGES
-
-    if profile is not None:
-        runner_type = _runner_type_from_profile(profile)
-        # Prefer the profile's own install_cmds when the user didn't override
-        if install_cmd is None:
-            profile_icmd = getattr(profile, "install_cmds", None)
-            if profile_icmd:
-                install_cmd = " && ".join(profile_icmd)
-            else:
-                install_cmd = INSTALL_CMD_BY_TYPE.get(runner_type, "")
-        if swesmith_image is None:
-            # Profile's repo_name is "owner__repo.hash"; the published docker
-            # image uses "owner_1776_repo.hash".
-            mirror = (getattr(profile, "mirror_name", None)
-                      or getattr(profile, "repo_name", None))
-            if mirror:
-                key = mirror.removeprefix("swesmith/")
-                owner_repo, _, sha = key.partition(".")
-                if "__" in owner_repo and sha:
-                    owner, _, repo_short = owner_repo.partition("__")
-                    swesmith_image = (
-                        f"jyangballin/swesmith.x86_64.{owner}_1776_{repo_short}.{sha}"
-                    )
-    else:
-        default_lang = LANGUAGES[0]  # python
-        runner_type = default_lang.KEY
-        if install_cmd is None:
-            install_cmd = INSTALL_CMD_BY_TYPE[default_lang.KEY]
-        logger.warning(
-            "No SWE-smith profile for %s — defaulting to runner_type=%s. "
-            "Pass --install-cmd / --runner-type to override.",
-            repo, default_lang.KEY,
+    if profile is None:
+        raise LookupError(
+            f"No SWE-smith profile for {repo}. "
+            "Add a profile to SWE-smith or pass --swesmith-image/--runner-type explicitly."
         )
+
+    runner_type = _runner_type_from_profile(profile)
+    # Always take install_cmds from the SWE-smith profile when the caller
+    # didn't pass one explicitly.  No language-level fallback — if the
+    # profile says "no install needed" (install_cmds=None), we honour that.
+    if install_cmd is None:
+        profile_icmd = getattr(profile, "install_cmds", None)
+        install_cmd = " && ".join(profile_icmd) if profile_icmd else ""
+
+    if swesmith_image is None:
+        # Profile's repo_name is "owner__repo.hash"; the published docker
+        # image uses "owner_1776_repo.hash".
+        mirror = (getattr(profile, "mirror_name", None)
+                  or getattr(profile, "repo_name", None))
+        if mirror:
+            key = mirror.removeprefix("swesmith/")
+            owner_repo, _, sha = key.partition(".")
+            if "__" in owner_repo and sha:
+                owner, _, repo_short = owner_repo.partition("__")
+                swesmith_image = (
+                    f"jyangballin/swesmith.x86_64.{owner}_1776_{repo_short}.{sha}"
+                )
 
     return RepoConfig(
         repo=repo,
@@ -240,4 +252,5 @@ __all__ = [
     "load_swesmith_registry",
     "find_swesmith_profile",
     "runner_type_for_repo",
+    "test_cmd_for_repo",
 ]

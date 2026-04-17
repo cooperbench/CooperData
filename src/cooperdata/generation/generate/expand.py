@@ -330,9 +330,9 @@ def _test_file_regex(repo_name: str) -> str:
     next to the runner.sh of the language that owns them.
     """
     from cooperdata.eval.languages import test_file_regex_for
-    from cooperdata.eval.runners import runner_type_for
+    from cooperdata.utils import runner_type_for_repo
 
-    return test_file_regex_for(runner_type_for(repo_name))
+    return test_file_regex_for(runner_type_for_repo(repo_name=repo_name))
 
 
 def _preseed_generation_container(

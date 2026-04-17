@@ -1,41 +1,34 @@
-"""Python language support for CooperData.
+"""Python language support.
 
 SWE-smith Python images ship a conda env named ``testbed`` at
-``/opt/miniconda3/envs/testbed`` with pytest + the repo's deps
-pre-installed.  We activate it rather than fighting PATH.
+``/opt/miniconda3/envs/testbed`` with pytest + the repo's deps.  The
+profile's ``test_cmd`` already activates that env, so our env.sh only
+handles the conda activation step redundantly (harmless if the test_cmd
+already does it).
 """
-from cooperdata.eval.languages._common import build_runner
-
 KEY = "python"
 SWESMITH_PROFILE_CLASSES = ("PythonProfile",)
 
-# stage-3 install: re-install the package editable so the agent's code is picked up
-INSTALL_CMD_DEFAULT = 'pip install -e . 2>/dev/null || true'
-
-# Matches pytest conventions: files like test_foo.py, dir tests/, /test/ subdir
+# Pytest convention: test_foo.py, tests/ dir, /test/ subdir
 TEST_FILE_REGEX = r"_test\.py$|^test_|/test_"
 
-RUNNER_SH = build_runner(
-    path_exports="""
-# conda activate handles PATH for us — it prepends testbed/bin.
+# Sourced into the runner's shell before the test_cmd is executed
+ENV_SETUP = r"""
+# Activate conda testbed so pytest + the repo's deps resolve correctly.
 source /opt/miniconda3/etc/profile.d/conda.sh
 conda activate testbed
-""",
-    body="""
-# Re-install package (editable) so code changes are picked up
-pip install -e . 2>/dev/null || true
 
-# Auto-detect test files from the test patch
-TEST_FILES=$(grep '^diff --git a/' "/patches/$TEST_PATCH" 2>/dev/null \\
-    | sed 's|diff --git a/\\([^ ]*\\) b/.*|\\1|')
-if [[ -z "$TEST_FILES" ]]; then
-    echo "Warning: could not detect test files; falling back to tests/"
-    TEST_FILES="tests/"
-fi
-
-echo "Running pytest: $TEST_FILES"
-python -m pytest -v $TEST_FILES
-
-echo "Test execution completed!"
-""",
-)
+# __scoped_test_cmd scopes the baked test_cmd to the files added by the
+# test patch so we don't rerun the entire suite on every iteration.
+# pytest accepts file paths as trailing args; we just append them.
+__scoped_test_cmd() {
+    local test_cmd="$1" test_patch="$2"
+    local files=$(grep '^+++ b/' "/patches/$test_patch" 2>/dev/null \
+        | sed 's|^+++ b/||' | tr '\n' ' ')
+    if [ -n "$files" ]; then
+        echo "$test_cmd $files"
+    else
+        echo "$test_cmd"
+    fi
+}
+"""

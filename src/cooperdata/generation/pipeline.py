@@ -522,17 +522,19 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
         if td.is_dir()
         and sum(1 for p in td.iterdir() if p.is_dir() and p.name.startswith("feature")) >= 2
     )
+    concurrency = config.get("concurrency", 1)
     logger.info(
-        "=== Stage 5: COMBINE — combined.patch for %d tasks in %s (model=%s) ===",
-        len(task_dirs), repo_name, model,
+        "=== Stage 5: COMBINE — combined.patch for %d tasks in %s "
+        "(model=%s, concurrency=%d) ===",
+        len(task_dirs), repo_name, model, concurrency,
     )
 
-    results: list[dict] = []
-    for td in task_dirs:
+    def _run_one(td: Path) -> dict:
         try:
             task_id = int(td.name.removeprefix("task"))
         except ValueError:
-            continue
+            return {"task_id": -1, "verified": False,
+                    "failure_reason": "bad_task_dir", "task_dir": str(td)}
         try:
             r = generate_combined_patch(
                 td, repo_name, task_id,
@@ -555,7 +557,21 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
         (stage_dir / f"task{task_id}_result.json").write_text(
             json.dumps(entry, indent=2, default=str)
         )
-        results.append(entry)
+        return entry
+
+    if concurrency <= 1:
+        results: list[dict] = [_run_one(td) for td in task_dirs]
+    else:
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+        results = []
+        with ThreadPoolExecutor(max_workers=concurrency) as pool:
+            futures = {pool.submit(_run_one, td): td for td in task_dirs}
+            for f in as_completed(futures):
+                try:
+                    results.append(f.result())
+                except Exception as e:
+                    logger.error("Combined worker for %s crashed: %s",
+                                 futures[f], e)
 
     n_verified = sum(1 for r in results if r.get("verified"))
     summary = {

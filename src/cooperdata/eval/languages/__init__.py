@@ -1,26 +1,28 @@
-"""Per-language support modules for CooperData.
+"""Per-language data for CooperData.
 
-Each submodule (``python``, ``go``, ``js``, ``rust``) owns everything
-language-specific: runner.sh text, the stage-3 install default, the
-test-file regex, and the SWE-smith profile class names that map here.
+Each submodule is pure data:
 
-Users of this package should go through the helpers below so the
-language dispatch stays in one place.
+    KEY                       # "python"/"go"/"js"/"rust"
+    SWESMITH_PROFILE_CLASSES  # profile classes that map here
+    ENV_SETUP                 # shell snippet that restores PATH / activates env
+    TEST_FILE_REGEX           # shell regex to classify test files
+    FALLBACK_TEST_CMD         # used when no SWE-smith profile is available
+
+The test execution command is NOT owned here — it comes from the repo's
+SWE-smith profile (``profile.test_cmd``), baked into the Docker image at
+``/etc/cooperdata/test_cmd`` by ``convert_swesmith``.  Language modules
+only contribute env setup + filename classification.
 """
 from __future__ import annotations
 
 from cooperdata.eval.languages import go, js, python, rust
 
-# Ordered so that ``LANGUAGES[0]`` is Python — the fallback when a repo
-# has no SWE-smith profile (most CooperBench repos are Python).
+# First element is the fallback when no SWE-smith profile matches.
 LANGUAGES = (python, go, js, rust)
 
-RUNNERS_BY_TYPE: dict[str, str] = {mod.KEY: mod.RUNNER_SH for mod in LANGUAGES}
-INSTALL_CMD_BY_TYPE: dict[str, str] = {mod.KEY: mod.INSTALL_CMD_DEFAULT for mod in LANGUAGES}
-TEST_FILE_REGEX_BY_TYPE: dict[str, str] = {mod.KEY: mod.TEST_FILE_REGEX for mod in LANGUAGES}
+ENV_SETUP_BY_TYPE: dict[str, str] = {m.KEY: m.ENV_SETUP for m in LANGUAGES}
+TEST_FILE_REGEX_BY_TYPE: dict[str, str] = {m.KEY: m.TEST_FILE_REGEX for m in LANGUAGES}
 
-# SWE-smith profile class name -> our language key.  Flattened for
-# O(1) lookup when we walk a profile's MRO.
 _PROFILE_CLASS_TO_KEY: dict[str, str] = {
     cls: mod.KEY
     for mod in LANGUAGES
@@ -29,36 +31,28 @@ _PROFILE_CLASS_TO_KEY: dict[str, str] = {
 
 
 def runner_type_from_profile(profile) -> str:
-    """Infer runner kind from a SWE-smith profile's class hierarchy.
-
-    Falls back to ``python`` when no SWE-smith language profile is in the
-    MRO (covers repos not in the registry).
-    """
+    """Infer language from a SWE-smith profile's class MRO."""
     for cls in type(profile).__mro__:
         key = _PROFILE_CLASS_TO_KEY.get(cls.__name__)
         if key is not None:
             return key
-    return LANGUAGES[0].KEY
+    return LANGUAGES[0].KEY  # python fallback
 
 
-# Common test-file path prefixes (shared by every language; combined with
-# each language's filename regex in :func:`test_file_regex_for`).
 _COMMON_PATH_REGEX = r"(^tests?/|/tests?/|__tests__/)"
 
 
 def test_file_regex_for(runner_type: str) -> str:
-    """Shell regex (for ``grep -qE``) that classifies test files for a given
-    language.  Combines path conventions with the language's filename pattern.
-    """
-    lang_pattern = TEST_FILE_REGEX_BY_TYPE.get(runner_type,
-                                               TEST_FILE_REGEX_BY_TYPE[LANGUAGES[0].KEY])
-    return f"({_COMMON_PATH_REGEX}|{lang_pattern})"
+    """Shell regex (for ``grep -qE``) that classifies test files."""
+    lang_regex = TEST_FILE_REGEX_BY_TYPE.get(
+        runner_type, TEST_FILE_REGEX_BY_TYPE[LANGUAGES[0].KEY],
+    )
+    return f"({_COMMON_PATH_REGEX}|{lang_regex})"
 
 
 __all__ = [
     "LANGUAGES",
-    "RUNNERS_BY_TYPE",
-    "INSTALL_CMD_BY_TYPE",
+    "ENV_SETUP_BY_TYPE",
     "TEST_FILE_REGEX_BY_TYPE",
     "runner_type_from_profile",
     "test_file_regex_for",

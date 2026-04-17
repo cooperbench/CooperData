@@ -43,7 +43,6 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from cooperdata.eval.runners import RUNNERS_BY_TYPE
 
 load_dotenv()
 
@@ -84,34 +83,41 @@ def convert_repo_base(
     swesmith_image: str,
     github_url: str,
     repo_name: str,
+    runner_type: str,
+    test_cmd: str,
     *,
+    install_cmd: str = "",
     push: bool = False,
     registry: str | None = None,
-    runner_type: str = "python",
 ) -> str:
     """Create a CooperBench base image from a SWE-smith image (Tier 1).
 
     Steps:
-      1. Pull the SWE-smith image
-      2. Start a container
-      3. Clone the real GitHub repo to /workspace/repo (full history)
-      4. Inject the conda-aware runner.sh
-      5. docker commit as <registry>/cooperdata-<repo>:base
-      6. Optionally push
-
-    Returns the base image name.
+      1. Pull the SWE-smith image.
+      2. Start a container.
+      3. Clone the real GitHub repo to /workspace/repo (full history).
+      4. Re-run ``install_cmd`` from /workspace/repo so any editable
+         installs resolve to our working tree (the SWE-smith image's
+         existing install points at /testbed, which we don't use).
+      5. Bake ``/etc/cooperdata/env.sh``, ``/etc/cooperdata/test_cmd``,
+         and the universal ``/usr/local/bin/runner.sh``.
+      6. ``docker commit`` as ``<registry>/cooperdata-<repo>:base``.
+      7. Optionally push.
     """
+    from cooperdata.eval.languages import ENV_SETUP_BY_TYPE
+    from cooperdata.eval.runners import install_runner_bundle
     from cooperdata.utils import get_base_image_name
 
     base_image = get_base_image_name(repo_name, registry=registry)
-    logger.info("Converting %s → %s", swesmith_image, base_image)
+    logger.info(
+        "Converting %s → %s (runner_type=%s, test_cmd=%r)",
+        swesmith_image, base_image, runner_type, test_cmd[:80],
+    )
 
-    # Pull SWE-smith image if not present
     if not _image_exists(swesmith_image):
         logger.info("Pulling %s …", swesmith_image)
         _docker("pull", swesmith_image, timeout=1200)
 
-    # Start container
     r = _docker(
         "run", "-d",
         "--entrypoint", "/bin/bash",
@@ -122,7 +128,6 @@ def convert_repo_base(
     logger.info("Container started: %s", container_id)
 
     try:
-        # Clone the real repo with full history
         logger.info("Cloning %s into /workspace/repo …", github_url)
         result = _exec_in_container(
             container_id,
@@ -132,14 +137,29 @@ def convert_repo_base(
         if result.returncode != 0:
             raise RuntimeError(f"git clone failed: {result.stderr}")
 
-        # Inject runner.sh
-        logger.info("Injecting runner.sh (type=%s) …", runner_type)
-        _inject_runner_sh(container_id, runner_type=runner_type)
+        # Re-run install_cmd from our working tree so editable installs
+        # (and any other setup) point at /workspace/repo rather than the
+        # SWE-smith image's default /testbed checkout.
+        if install_cmd.strip():
+            logger.info("Re-running install_cmd in /workspace/repo …")
+            # Source the language env so conda activate / PATH are set up.
+            env_sh = ENV_SETUP_BY_TYPE.get(runner_type, "")
+            cmd = (
+                f"set -e; cd /workspace/repo; {env_sh}\n{install_cmd}"
+            )
+            r = _exec_in_container(container_id, cmd, timeout=600)
+            if r.returncode != 0:
+                logger.warning(
+                    "install_cmd returned %d; tail:\n%s",
+                    r.returncode, (r.stdout + r.stderr)[-800:],
+                )
 
-        # Create /patches directory
+        # Bake the env + test_cmd + runner.sh.
+        logger.info("Baking runner bundle (env.sh + test_cmd + runner.sh) …")
+        install_runner_bundle(container_id, runner_type, test_cmd)
+
         _exec_in_container(container_id, "mkdir -p /patches")
 
-        # Commit with correct entrypoint + label tracking the source swesmith image
         logger.info("Committing as %s …", base_image)
         _docker(
             "commit",
@@ -147,6 +167,7 @@ def convert_repo_base(
             "--change", "WORKDIR /workspace/repo",
             "--change", f'LABEL swesmith.source="{swesmith_image}"',
             "--change", f'LABEL cooperdata.repo_url="{github_url}"',
+            "--change", f'LABEL cooperdata.runner_type="{runner_type}"',
             container_id, base_image,
         )
 
@@ -160,16 +181,6 @@ def convert_repo_base(
 
     logger.info("Base image ready: %s", base_image)
     return base_image
-
-
-def _inject_runner_sh(container_id: str, runner_type: str = "python") -> None:
-    """Write runner.sh into a running container."""
-    template = RUNNERS_BY_TYPE.get(runner_type, RUNNERS_BY_TYPE["python"])
-    encoded = base64.b64encode(template.encode()).decode()
-    _exec_in_container(
-        container_id,
-        f"echo '{encoded}' | base64 -d > /usr/local/bin/runner.sh && chmod +x /usr/local/bin/runner.sh",
-    )
 
 
 # ---------------------------------------------------------------------------
@@ -265,29 +276,42 @@ def convert_batch_repos(
 ) -> list[dict]:
     """Convert multiple repos in parallel (Tier 1 batch).
 
-    Each entry in *repo_configs* should have:
-      - swesmith_image: str
-      - github_url: str
-      - repo_name: str
+    Each entry in *repo_configs* needs ``repo`` (``owner/repo``).  Everything
+    else (swesmith_image, repo_name, runner_type, test_cmd, github_url) is
+    resolved from the SWE-smith profile.
 
     Returns a list of result dicts.
     """
+    from cooperdata.utils import resolve_repo_config, test_cmd_for_repo
+
     results = []
 
     def _do_one(cfg: dict) -> dict:
+        repo = cfg["repo"]
         try:
+            rc = resolve_repo_config(
+                repo,
+                repo_name=cfg.get("repo_name"),
+                repo_url=cfg.get("github_url"),
+                swesmith_image=cfg.get("swesmith_image"),
+            )
+            if not rc.swesmith_image:
+                raise RuntimeError(f"no SWE-smith image for {repo}")
+            test_cmd = cfg.get("test_cmd") or test_cmd_for_repo(repo=repo)
             img = convert_repo_base(
-                swesmith_image=cfg["swesmith_image"],
-                github_url=cfg["github_url"],
-                repo_name=cfg["repo_name"],
+                swesmith_image=rc.swesmith_image,
+                github_url=rc.repo_url,
+                repo_name=rc.repo_name,
+                runner_type=rc.runner_type,
+                test_cmd=test_cmd,
+                install_cmd=rc.install_cmd,
                 push=push,
                 registry=registry,
-                runner_type=cfg.get("runner_type", "python"),
             )
-            return {"repo_name": cfg["repo_name"], "status": "ok", "image": img}
+            return {"repo": repo, "status": "ok", "image": img}
         except Exception as e:
-            logger.error("Failed to convert %s: %s", cfg["repo_name"], e)
-            return {"repo_name": cfg["repo_name"], "status": "failed", "error": str(e)}
+            logger.error("Failed to convert %s: %s", repo, e)
+            return {"repo": repo, "status": "failed", "error": str(e)}
 
     if concurrency <= 1:
         for cfg in repo_configs:
@@ -362,7 +386,7 @@ def main() -> None:
         logging.getLogger(name).setLevel(logging.WARNING)
 
     if args.command == "base":
-        from cooperdata.utils import resolve_repo_config
+        from cooperdata.utils import resolve_repo_config, test_cmd_for_repo
         rc = resolve_repo_config(
             args.repo,
             repo_name=args.repo_name,
@@ -374,13 +398,19 @@ def main() -> None:
                 f"Could not resolve a SWE-smith image for {args.repo}. "
                 f"Pass --swesmith-image explicitly."
             )
+        try:
+            test_cmd = test_cmd_for_repo(repo=args.repo)
+        except LookupError as e:
+            raise SystemExit(str(e))
         convert_repo_base(
             swesmith_image=rc.swesmith_image,
             github_url=rc.repo_url,
             repo_name=rc.repo_name,
+            runner_type=args.runner_type or rc.runner_type,
+            test_cmd=test_cmd,
+            install_cmd=rc.install_cmd,
             push=args.push,
             registry=args.registry,
-            runner_type=args.runner_type or rc.runner_type,
         )
     elif args.command == "task":
         convert_task(
@@ -401,7 +431,7 @@ def main() -> None:
         print(f"\nBatch complete: {ok}/{len(results)} repos converted")
         for r in results:
             status = "OK" if r["status"] == "ok" else f"FAILED: {r.get('error', '')[:80]}"
-            print(f"  {r['repo_name']}: {status}")
+            print(f"  {r['repo']}: {status}")
 
 
 if __name__ == "__main__":
