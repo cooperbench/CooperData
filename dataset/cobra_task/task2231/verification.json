@@ -1,0 +1,314 @@
+{
+  "task": "cobra_task/task2231",
+  "image": "akhatua/cooperbench-cobra:task2231",
+  "n_features": 3,
+  "started_at": "2026-04-17T22:34:45Z",
+  "features": [
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "TestCompletionTypeAliasSimple"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestCompletionTypeAliasSimple"
+          ],
+          "matched": [],
+          "missing": [
+            "TestCompletionTypeAliasSimple"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 17b6dca doc: add Conduit (#2230)\nApplying test patch: tests.patch\n+ go test -run '^(TestCompletionTypeAliasSimple)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nFAIL\nHEAD is now at 17b6dca doc: add Conduit (#2230)\ngo: downloading github.com/spf13/pflag v1.0.5\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./completions_test.go:3747:8: undefined: Completion\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestCompletionTypeAliasSimple": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestCompletionTypeAliasSimple"
+          ],
+          "matched": [
+            [
+              "TestCompletionTypeAliasSimple",
+              "TestCompletionTypeAliasSimple",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 17b6dca doc: add Conduit (#2230)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestCompletionTypeAliasSimple)$' -v ./...\n=== RUN   TestCompletionTypeAliasSimple\n--- PASS: TestCompletionTypeAliasSimple (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.004s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 17b6dca doc: add Conduit (#2230)\ngo: downloading github.com/spf13/pflag v1.0.5\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "TestCompletionTypeAlias"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestCompletionTypeAlias"
+          ],
+          "matched": [],
+          "missing": [
+            "TestCompletionTypeAlias"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 17b6dca doc: add Conduit (#2230)\nApplying test patch: tests.patch\n+ go test -run '^(TestCompletionTypeAlias)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nFAIL\nHEAD is now at 17b6dca doc: add Conduit (#2230)\ngo: downloading github.com/spf13/pflag v1.0.5\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./completions_test.go:27:71: undefined: Completion\n./completions_test.go:41:72: undefined: Completion\n./active_help_test.go:35:76: undefined: Completion\n./active_help_test.go:98:87: undefined: Completion\n./active_help_test.go:121:87: undefined: Completion\n./active_help_test.go:145:87: undefined: Completion\n./active_help_test.go:183:87: undefined: Completion\n./active_help_test.go:205:87: undefined: Completion\n./active_help_test.go:240:107: undefined: Completion\n./active_help_test.go:283:87: undefined: Completion\n./active_help_test.go:283:87: too many errors\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestCompletionTypeAlias": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestCompletionTypeAlias"
+          ],
+          "matched": [
+            [
+              "TestCompletionTypeAlias",
+              "TestCompletionTypeAlias",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 17b6dca doc: add Conduit (#2230)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestCompletionTypeAlias)$' -v ./...\n=== RUN   TestCompletionTypeAlias\n--- PASS: TestCompletionTypeAlias (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.006s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.012s [no tests to run]\nTest execution completed!\nHEAD is now at 17b6dca doc: add Conduit (#2230)\ngo: downloading github.com/spf13/pflag v1.0.5\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "TestFixedCompletionsWithCompletionHelpers"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestFixedCompletionsWithCompletionHelpers"
+          ],
+          "matched": [],
+          "missing": [
+            "TestFixedCompletionsWithCompletionHelpers"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 17b6dca doc: add Conduit (#2230)\nApplying test patch: tests.patch\n+ go test -run '^(TestFixedCompletionsWithCompletionHelpers)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.003s [no tests to run]\nFAIL\nHEAD is now at 17b6dca doc: add Conduit (#2230)\ngo: downloading github.com/spf13/pflag v1.0.5\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./completions_test.go:3749:31: undefined: Completion\n./completions_test.go:3749:53: undefined: CompletionWithDesc\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestFixedCompletionsWithCompletionHelpers": "PASSED",
+            "TestFixedCompletionsWithCompletionHelpers/completion_with_description": "PASSED",
+            "TestFixedCompletionsWithCompletionHelpers/completion_with_no_description": "PASSED"
+          },
+          "passed_count": 3,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestFixedCompletionsWithCompletionHelpers"
+          ],
+          "matched": [
+            [
+              "TestFixedCompletionsWithCompletionHelpers",
+              "TestFixedCompletionsWithCompletionHelpers",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 17b6dca doc: add Conduit (#2230)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestFixedCompletionsWithCompletionHelpers)$' -v ./...\n=== RUN   TestFixedCompletionsWithCompletionHelpers\n=== RUN   TestFixedCompletionsWithCompletionHelpers/completion_with_description\n=== RUN   TestFixedCompletionsWithCompletionHelpers/completion_with_no_description\n--- PASS: TestFixedCompletionsWithCompletionHelpers (0.00s)\n    --- PASS: TestFixedCompletionsWithCompletionHelpers/completion_with_description (0.00s)\n    --- PASS: TestFixedCompletionsWithCompletionHelpers/completion_with_no_description (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.004s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 17b6dca doc: add Conduit (#2230)\ngo: downloading github.com/spf13/pflag v1.0.5\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "completions.go"
+      ],
+      "output_tail": "BASE_SHA=17b6dca2ffaf6113cbd1cf433ec988fa7d63c6f3\nMERGE_CONFLICT\n--- CONFLICT_FILE: completions.go ---\n}\n\n<<<<<<< HEAD\n// Completion is a string that can be used for completions\n=======\n// Completion is a string that can be used for shell completions\n>>>>>>> __f1\n//\n// two formats are supported:\n//   - the completion choice\n//   - the completion choice with a textual description (separated by a TAB).\n//\n// [CompletionWithDesc] can be used to create a completion string with a textual description.\n//\n// Note: Go type alias is used to provide a more descriptive name in the documentation, but any string can be used.\ntype Completion = string\n\n// CompletionFunc is a function that provides completion results.\ntype CompletionFunc func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective)\n<<<<<<< HEAD\n=======\n\n// CompletionWithDesc returns a [Completion] with a description by using the TAB delimited format.\nfunc CompletionWithDesc(choice string, description string) Completion {\n\treturn choice + \"\\t\" + description\n}\n>>>>>>> __f1\n\n// NoFileCompletions can be used to disable file completion for commands that should\n// not trigger file completions.\n//\n// This method satisfies [CompletionFunc].\n// It can be used with [Command.RegisterFlagCompletionFunc] and for [Command.ValidArgsFunction].\nfunc NoFileCompletions(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {\n\treturn nil, ShellCompDirectiveNoFileComp\n}\n\n// FixedCompletions can be used to create a completion function which always\n// returns the same results.\n//\n// This method returns a function that satisfies [CompletionFunc]\n// It can be used with [Command.RegisterFlagCompletionFunc] and for [Command.ValidArgsFunction].\nfunc FixedCompletions(choices []Completion, directive ShellCompDirective) CompletionFunc {\n\treturn func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {\n\t\treturn choices, directive\n\t}\n}\n\n// RegisterFlagCompletionFunc should be called to register a function to provide completion for a flag.\n//\n// You can use pre-defined completion functions such as [FixedCompletions] or [NoFileCompletions],\n// or you can define your own.\nfunc (c *Command) RegisterFlagCompletionFunc(flagName string, f CompletionFunc) error {\n\tflag := c.Flag(flagName)\n\tif flag == nil {\n\t\treturn fmt.Errorf(\"RegisterFlagCompletionFunc: flag '%s' does not exist\", flagName)\n\t}\n\tflagCompletionMutex.Lock()\n\tdefer flagCompletionMutex.Unlock()\n\n\tif _, exists := flagCompletionFunctions[flag]; exists {\n\t\treturn fmt.Errorf(\"RegisterFlagCompletionFunc: flag '%s' already registered\", flagName)\n\t}\n\tflagCompletionFunctions[flag] = f\n\treturn nil\n}\n\n// GetFlagCompletionFunc returns the completion function for the given flag of the command, if available.\nfunc (c *Command) GetFlagCompletionFunc(flagName string) (CompletionFunc, bool) {\n\tflag := c.Flag(flagName)\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "completions.go"
+      ],
+      "output_tail": "BASE_SHA=17b6dca2ffaf6113cbd1cf433ec988fa7d63c6f3\nMERGE_CONFLICT\n--- CONFLICT_FILE: completions.go ---\n}\n\n<<<<<<< HEAD\n// Completion is a string that can be used for completions\n//\n// Supported formats are:\n=======\n// Completion is a string that can be used for shell completions\n//\n// two formats are supported:\n>>>>>>> __f1\n//   - the completion choice\n//   - the completion choice with a textual description (separated by a TAB).\n//\n// [CompletionWithDesc] can be used to create a completion string with a textual description.\n//\n// Note: Go type alias is used to provide a more descriptive name in the documentation, but any string can be used.\ntype Completion = string\n\n// CompletionFunc is a function that provides completion results.\ntype CompletionFunc func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective)\n\n// CompletionWithDesc returns a [Completion] with a description by using the TAB delimited format.\nfunc CompletionWithDesc(choice string, description string) Completion {\n\treturn choice + \"\\t\" + description\n}\n\n// NoFileCompletions can be used to disable file completion for commands that should\n// not trigger file completions.\n//\n// This method satisfies [CompletionFunc].\n// It can be used with [Command.RegisterFlagCompletionFunc] and for [Command.ValidArgsFunction].\nfunc NoFileCompletions(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {\n\treturn nil, ShellCompDirectiveNoFileComp\n}\n\n// FixedCompletions can be used to create a completion function which always\n// returns the same results.\n//\n// This method returns a function that satisfies [CompletionFunc]\n// It can be used with [Command.RegisterFlagCompletionFunc] and for [Command.ValidArgsFunction].\nfunc FixedCompletions(choices []Completion, directive ShellCompDirective) CompletionFunc {\n\treturn func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {\n\t\treturn choices, directive\n\t}\n}\n\n// RegisterFlagCompletionFunc should be called to register a function to provide completion for a flag.\n//\n// You can use pre-defined completion functions such as [FixedCompletions] or [NoFileCompletions],\n// or you can define your own.\nfunc (c *Command) RegisterFlagCompletionFunc(flagName string, f CompletionFunc) error {\n\tflag := c.Flag(flagName)\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "completions.go"
+      ],
+      "output_tail": "BASE_SHA=17b6dca2ffaf6113cbd1cf433ec988fa7d63c6f3\nMERGE_CONFLICT\n--- CONFLICT_FILE: completions.go ---\n// Completion is a string that can be used for completions\n//\n<<<<<<< HEAD\n// Supported formats are:\n=======\n// two formats are supported:\n>>>>>>> __f1\n//   - the completion choice\n//   - the completion choice with a textual description (separated by a TAB).\n//\n// [CompletionWithDesc] can be used to create a completion string with a textual description.\n//\n// Note: Go type alias is used to provide a more descriptive name in the documentation, but any string can be used.\ntype Completion = string\n\n// CompletionFunc is a function that provides completion results.\ntype CompletionFunc func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective)\n<<<<<<< HEAD\n\n// CompletionWithDesc returns a [Completion] with a description by using the TAB delimited format.\nfunc CompletionWithDesc(choice string, description string) Completion {\n\treturn choice + \"\\t\" + description\n}\n=======\n>>>>>>> __f1\n\n// NoFileCompletions can be used to disable file completion for commands that should\n// not trigger file completions.\n//\n// This method satisfies [CompletionFunc].\n// It can be used with [Command.RegisterFlagCompletionFunc] and for [Command.ValidArgsFunction].\nfunc NoFileCompletions(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {\n\treturn nil, ShellCompDirectiveNoFileComp\n}\n\n// FixedCompletions can be used to create a completion function which always\n// returns the same results.\n//\n// This method returns a function that satisfies [CompletionFunc]\n// It can be used with [Command.RegisterFlagCompletionFunc] and for [Command.ValidArgsFunction].\nfunc FixedCompletions(choices []Completion, directive ShellCompDirective) CompletionFunc {\n\treturn func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {\n\t\treturn choices, directive\n\t}\n}\n\n// RegisterFlagCompletionFunc should be called to register a function to provide completion for a flag.\n//\n// You can use pre-defined completion functions such as [FixedCompletions] or [NoFileCompletions],\n// or you can define your own.\nfunc (c *Command) RegisterFlagCompletionFunc(flagName string, f CompletionFunc) error {\n\tflag := c.Flag(flagName)\n\tif flag == nil {\n\t\treturn fmt.Errorf(\"RegisterFlagCompletionFunc: flag '%s' does not exist\", flagName)\n\t}\n\tflagCompletionMutex.Lock()\n\tdefer flagCompletionMutex.Unlock()\n\n\tif _, exists := flagCompletionFunctions[flag]; exists {\n\t\treturn fmt.Errorf(\"RegisterFlagCompletionFunc: flag '%s' already registered\", flagName)\n\t}\n\tflagCompletionFunctions[flag] = f\n\treturn nil\n}\n\n// GetFlagCompletionFunc returns the completion function for the given flag of the command, if available.\nfunc (c *Command) GetFlagCompletionFunc(flagName string) (CompletionFunc, bool) {\n\tflag := c.Flag(flagName)\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestCompletionTypeAliasSimple"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestCompletionTypeAliasSimple": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestCompletionTypeAliasSimple"
+          ],
+          "matched": [
+            [
+              "TestCompletionTypeAliasSimple",
+              "TestCompletionTypeAliasSimple",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 17b6dca doc: add Conduit (#2230)\nApplying feature patch: combined.patch\nApplying test patch: feature2_tests.patch\n+ go test -run '^(TestCompletionTypeAliasSimple)$' -v ./...\n=== RUN   TestCompletionTypeAliasSimple\n--- PASS: TestCompletionTypeAliasSimple (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 17b6dca doc: add Conduit (#2230)\ngo: downloading github.com/spf13/pflag v1.0.5\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestCompletionTypeAlias"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestCompletionTypeAlias": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestCompletionTypeAlias"
+          ],
+          "matched": [
+            [
+              "TestCompletionTypeAlias",
+              "TestCompletionTypeAlias",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 17b6dca doc: add Conduit (#2230)\nApplying feature patch: combined.patch\nApplying test patch: feature3_tests.patch\n+ go test -run '^(TestCompletionTypeAlias)$' -v ./...\n=== RUN   TestCompletionTypeAlias\n--- PASS: TestCompletionTypeAlias (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 17b6dca doc: add Conduit (#2230)\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestFixedCompletionsWithCompletionHelpers"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestFixedCompletionsWithCompletionHelpers": "PASSED",
+            "TestFixedCompletionsWithCompletionHelpers/completion_with_description": "PASSED",
+            "TestFixedCompletionsWithCompletionHelpers/completion_with_no_description": "PASSED"
+          },
+          "passed_count": 3,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestFixedCompletionsWithCompletionHelpers"
+          ],
+          "matched": [
+            [
+              "TestFixedCompletionsWithCompletionHelpers",
+              "TestFixedCompletionsWithCompletionHelpers",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 17b6dca doc: add Conduit (#2230)\nApplying feature patch: combined.patch\nApplying test patch: feature4_tests.patch\n+ go test -run '^(TestFixedCompletionsWithCompletionHelpers)$' -v ./...\n=== RUN   TestFixedCompletionsWithCompletionHelpers\n=== RUN   TestFixedCompletionsWithCompletionHelpers/completion_with_description\n=== RUN   TestFixedCompletionsWithCompletionHelpers/completion_with_no_description\n--- PASS: TestFixedCompletionsWithCompletionHelpers (0.00s)\n    --- PASS: TestFixedCompletionsWithCompletionHelpers/completion_with_description (0.00s)\n    --- PASS: TestFixedCompletionsWithCompletionHelpers/completion_with_no_description (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 17b6dca doc: add Conduit (#2230)\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true
+  },
+  "finished_at": "2026-04-17T22:36:14Z"
+}
