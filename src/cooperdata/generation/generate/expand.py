@@ -94,18 +94,16 @@ echo "SETUP COMPLETE -- you can now start writing your feature."
 # In-container validation script
 # ---------------------------------------------------------------------------
 
-VALIDATE_FEATURE_SH = r"""#!/bin/bash
+VALIDATE_FEATURE_SH_TEMPLATE = r"""#!/bin/bash
 # validate_feature.sh -- Generation agent MUST run this before submitting.
 # Exits 0 only when:
-#   1. Code changes exist (both feature + test files)
-#   2. Tests pass (via runner.sh)
-#   3. At least one merge conflict with an existing feature
-# Non-zero exit blocks submission.
+#   1. Code changes exist (both feature + test files).
+#   2. Tests pass (via the language-aware /usr/local/bin/runner.sh).
+#   3. At least one merge conflict with every existing feature.
 #
-# Verbose test output is saved to /patches/.test_output.log (read it to
-# debug failures).  Only compact pass/fail summaries are printed to stdout
-# so that the output stays short enough for the agent to see the final
-# submission instruction.
+# Verbose test output is saved to /patches/.test_output.log.  Only compact
+# pass/fail summaries are printed to stdout so the output stays short
+# enough for the agent to see the submission instruction.
 
 set -e
 cd /workspace/repo
@@ -130,10 +128,14 @@ if [ -z "$CHANGED" ]; then
     exit 1
 fi
 
+# Test-file classification is language-specific; the regex is injected at
+# prompt-build time from the SWE-smith profile's file conventions.
+TEST_FILE_REGEX='{TEST_FILE_REGEX}'
+
 TEST_FILES=""
 FEATURE_FILES=""
 for f in $CHANGED; do
-    if echo "$f" | grep -qE '(^tests/|/tests/|^test_|/test_|_test\.py$|/test/)'; then
+    if echo "$f" | grep -qE "$TEST_FILE_REGEX"; then
         TEST_FILES="$TEST_FILES $f"
     else
         FEATURE_FILES="$FEATURE_FILES $f"
@@ -145,7 +147,7 @@ if [ -z "$FEATURE_FILES" ]; then
     exit 1
 fi
 if [ -z "$TEST_FILES" ]; then
-    echo "ERROR: No test files changed. Your feature must include tests."
+    echo "ERROR: No test files changed (matched regex: $TEST_FILE_REGEX). Add test files named per this repo's convention."
     exit 1
 fi
 
@@ -157,9 +159,9 @@ echo "Test files:$TEST_FILES"
 echo "Feature patch: $(wc -l < /patches/candidate_feature.patch) lines"
 echo "Tests patch: $(wc -l < /patches/candidate_tests.patch) lines"
 
-# ── Step 2: Run tests ─────────────────────────────────────────────────────
+# ── Step 2: Run tests via the language-aware runner ─────────────────────────
 echo ""
-echo "=== Step 2: Running tests (verbose output in /patches/.test_output.log) ==="
+echo "=== Step 2: Running tests via runner.sh (full output in $LOG) ==="
 
 git checkout "$BASE_SHA" --force 2>/dev/null
 git reset --hard 2>/dev/null
@@ -167,30 +169,12 @@ git clean -fdx 2>/dev/null
 
 echo "--- runner.sh output ---" >> "$LOG"
 if ! bash /usr/local/bin/runner.sh candidate_tests.patch candidate_feature.patch >> "$LOG" 2>&1; then
-    echo "FAIL: Base tests did not pass. See /patches/.test_output.log for details."
+    echo "FAIL: tests did not pass. See /patches/.test_output.log for details."
     echo "Last 30 lines:"
     tail -30 "$LOG"
     exit 1
 fi
-echo "Base tests: PASSED"
-
-git checkout "$BASE_SHA" --force 2>/dev/null
-git reset --hard 2>/dev/null
-git clean -fdx 2>/dev/null
-git apply /patches/candidate_feature.patch 2>/dev/null || git apply --3way /patches/candidate_feature.patch 2>/dev/null
-git apply /patches/candidate_tests.patch 2>/dev/null || git apply --3way /patches/candidate_tests.patch 2>/dev/null
-pip install -e ".[test]" >> "$LOG" 2>&1 || pip install -e . >> "$LOG" 2>&1
-pip install pytest pytest-xdist pytest_mock >> "$LOG" 2>&1
-
-NEW_TEST_FILES=$(echo "$TEST_FILES" | tr ' ' '\n' | head -5)
-echo "--- pytest new test files ---" >> "$LOG"
-if ! python -m pytest $NEW_TEST_FILES -v >> "$LOG" 2>&1; then
-    echo "FAIL: New tests did not pass. See /patches/.test_output.log for details."
-    echo "Last 30 lines:"
-    tail -30 "$LOG"
-    exit 1
-fi
-echo "New tests ($NEW_TEST_FILES): PASSED"
+echo "Tests: PASSED"
 
 # ── Step 3: Check merge conflicts with existing features ──────────────────
 echo ""
@@ -339,10 +323,33 @@ class _LoggingAgent:
 # Pre-seeding the container
 # ---------------------------------------------------------------------------
 
+def _test_file_regex(repo_name: str) -> str:
+    """Build the shell regex that classifies test files for this repo.
+
+    Combines path conventions (``/tests/``, ``/test/``, ``__tests__/``) with
+    language-specific filename patterns so Go (``_test.go``), TypeScript
+    (``.test.ts``/``.spec.ts``), Rust (under ``tests/``), etc. all hit.
+    """
+    from cooperdata.eval.runners import runner_type_for as _rt
+
+    runner = _rt(repo_name)
+    # NOTE: single backslash — the regex ends up in a single-quoted shell var
+    # and is consumed by ``grep -qE``, where ``\.`` is "literal dot".
+    lang_specific = {
+        "python": r"_test\.py$|^test_|/test_",
+        "go":     r"_test\.go$",
+        "js":     r"\.(test|spec)\.(js|jsx|ts|tsx)$|_test\.(js|ts)$",
+        "rust":   r"_test\.rs$",
+    }[runner]
+    common = r"(^tests?/|/tests?/|__tests__/)"
+    return f"({common}|{lang_specific})"
+
+
 def _preseed_generation_container(
     env,
     task_dir: Path,
     existing_feature_ids: list[int],
+    repo_name: str,
 ) -> None:
     """Copy validation script, setup script, and existing feature data into the
     MSA container before the agent starts.
@@ -358,11 +365,15 @@ def _preseed_generation_container(
     docker = env.config.executable
     cid = env.container_id
 
+    validate_sh = VALIDATE_FEATURE_SH_TEMPLATE.replace(
+        "{TEST_FILE_REGEX}", _test_file_regex(repo_name),
+    )
+
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
 
         (tmp / "setup.sh").write_text(SETUP_SCRIPT)
-        (tmp / "validate_feature.sh").write_text(VALIDATE_FEATURE_SH)
+        (tmp / "validate_feature.sh").write_text(validate_sh)
 
         for fid in existing_feature_ids:
             fdir = task_dir / f"feature{fid}"
@@ -631,7 +642,7 @@ def expand_task(
             )},
         )
         logger.info("Pre-seeding container %s …", env.container_id[:12])
-        _preseed_generation_container(env, task_dir, existing_ids)
+        _preseed_generation_container(env, task_dir, existing_ids, repo_name)
 
         raw_agent = DefaultAgent(
             model, env,

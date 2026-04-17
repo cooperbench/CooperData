@@ -74,8 +74,15 @@ def _default_repo_url(repo: str) -> str:
     return f"https://github.com/{repo}.git"
 
 
-def _load_swesmith_registry():
-    """Return swesmith.profiles.registry or None if unavailable."""
+_REGISTRY_CACHE = None
+_PROFILE_CACHE: dict[str, object] = {}
+
+
+def load_swesmith_registry():
+    """Return swesmith.profiles.registry or None if unavailable.  Cached."""
+    global _REGISTRY_CACHE
+    if _REGISTRY_CACHE is not None:
+        return _REGISTRY_CACHE
     try:
         for candidate in [
             "/home/arpan/SWE-smith",
@@ -84,45 +91,89 @@ def _load_swesmith_registry():
             if candidate and candidate not in sys.path and Path(candidate).exists():
                 sys.path.insert(0, candidate)
         from swesmith.profiles import registry  # type: ignore
+        _REGISTRY_CACHE = registry
         return registry
-    except Exception:
+    except Exception as e:
+        logger.debug("swesmith registry unavailable: %s", e)
+        _REGISTRY_CACHE = False  # sentinel: tried and failed
         return None
 
 
-def _find_swesmith_profile(registry, repo: str):
-    """Look up the SWE-smith profile matching ``owner/repo``.
+def find_swesmith_profile(*, repo: str | None = None, repo_name: str | None = None):
+    """Look up the SWE-smith profile, keyed by either ``owner/repo`` slug or
+    our internal ``repo_name`` (e.g. ``cobra_task``).  Result is cached.
 
-    The registry indexes by ``owner__repo.hash``; we scan for any entry whose
-    prefix matches ``owner__repo.``.
+    Returns the profile instance or None if no match is found.
     """
+    key = repo or repo_name or ""
+    if key in _PROFILE_CACHE:
+        return _PROFILE_CACHE[key]
+
+    registry = load_swesmith_registry()
     if registry is None:
+        _PROFILE_CACHE[key] = None
         return None
-    owner, _, name = repo.partition("/")
-    prefix = f"{owner}__{name}."
-    for key in registry.keys():
-        if key.startswith(prefix):
-            try:
-                return registry.get(key)
-            except Exception:
-                return None
+
+    if repo:
+        owner, _, name = repo.partition("/")
+        prefix = f"{owner}__{name}."
+        for k in registry.keys():
+            if k.startswith(prefix) and not k.startswith("swesmith/"):
+                try:
+                    profile = registry.get(k)
+                    _PROFILE_CACHE[key] = profile
+                    return profile
+                except Exception:
+                    pass
+    elif repo_name:
+        # repo_name -> profile by matching the profile's own `repo` attribute
+        stem = repo_name.removesuffix("_task").replace("_", "-")
+        for k in registry.keys():
+            if k.startswith("swesmith/"):
+                continue
+            owner_repo, _, _ = k.partition(".")
+            if "__" not in owner_repo:
+                continue
+            _, _, repo_short = owner_repo.partition("__")
+            if repo_short == stem:
+                try:
+                    profile = registry.get(k)
+                    _PROFILE_CACHE[key] = profile
+                    return profile
+                except Exception:
+                    pass
+
+    _PROFILE_CACHE[key] = None
     return None
+
+
+# Profile class name -> our internal runner_type key.  Covers the four
+# languages CooperBench currently targets (Python, Go, TypeScript, Rust)
+# plus the JavaScript family.
+_PROFILE_LANG_MAP = {
+    "PythonProfile": "python",
+    "GoProfile": "go",
+    "JavaScriptProfile": "js",
+    "TypeScriptProfile": "js",  # TS also served by the js runner (npm test, etc.)
+    "RustProfile": "rust",
+}
 
 
 def _runner_type_from_profile(profile) -> str:
     """Infer runner kind from the profile's class hierarchy."""
     for cls in type(profile).__mro__:
-        name = cls.__name__
-        if name == "PythonProfile":
-            return "python"
-        if name == "GoProfile":
-            return "go"
-        if name == "JavaScriptProfile":
-            return "js"
-        if name == "TypeScriptProfile":
-            return "js"
-        if name == "RustProfile":
-            return "rust"
+        mapped = _PROFILE_LANG_MAP.get(cls.__name__)
+        if mapped is not None:
+            return mapped
     return "python"  # safe default
+
+
+def runner_type_for_repo(*, repo: str | None = None, repo_name: str | None = None) -> str:
+    """Resolve runner kind for a repo without going through resolve_repo_config."""
+    profile = find_swesmith_profile(repo=repo, repo_name=repo_name)
+    if profile is None:
+        return "python"
+    return _runner_type_from_profile(profile)
 
 
 _INSTALL_CMD_DEFAULTS = {
@@ -146,8 +197,7 @@ def resolve_repo_config(
     Explicit overrides (non-None args) win; anything else is derived from the
     SWE-smith profile for that repo, falling back to sensible defaults.
     """
-    registry = _load_swesmith_registry()
-    profile = _find_swesmith_profile(registry, repo)
+    profile = find_swesmith_profile(repo=repo)
 
     resolved_name = repo_name or _default_repo_name(repo)
     resolved_url = repo_url or _default_repo_url(repo)
@@ -203,4 +253,7 @@ __all__ = [
     "get_base_image_name",
     "clean_model_name",
     "resolve_repo_config",
+    "load_swesmith_registry",
+    "find_swesmith_profile",
+    "runner_type_for_repo",
 ]

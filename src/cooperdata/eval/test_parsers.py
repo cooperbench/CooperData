@@ -11,11 +11,10 @@ test passes, not just "some tests passed".
 from __future__ import annotations
 
 import logging
-import os
 import re
-import sys
 from enum import Enum
-from pathlib import Path
+
+from cooperdata.utils import find_swesmith_profile
 
 logger = logging.getLogger(__name__)
 
@@ -26,74 +25,6 @@ class Status(str, Enum):
     SKIPPED = "SKIPPED"
     ERROR = "ERROR"
     UNKNOWN = "UNKNOWN"
-
-
-# The registry key format is ``owner__repo.hash``.  We find the right profile
-# for a given ``repo_name`` (our dataset dir convention, e.g. ``cobra_task``)
-# by stripping the ``_task`` suffix, turning underscores back into hyphens,
-# and scanning the registry for a matching profile.  This replaces the
-# previous hand-maintained map so any new repo "just works".
-
-
-def _load_swesmith_registry():
-    """Try to import swesmith's profile registry. Returns None if unavailable."""
-    try:
-        # Allow SWE-smith to be checked out alongside CooperData
-        for candidate in [
-            "/home/arpan/SWE-smith",
-            os.environ.get("SWESMITH_PATH", ""),
-        ]:
-            if candidate and candidate not in sys.path and Path(candidate).exists():
-                sys.path.insert(0, candidate)
-        from swesmith.profiles import registry  # type: ignore
-        return registry
-    except Exception as e:
-        logger.debug("swesmith registry unavailable: %s", e)
-        return None
-
-
-_REGISTRY = None
-
-
-_PROFILE_CACHE: dict[str, object] = {}
-
-
-def _get_profile(repo_name: str):
-    """Get the SWE-smith profile for a ``repo_name`` like ``cobra_task``.
-
-    Strips the ``_task`` suffix, turns underscores back into hyphens, and
-    scans the registry for a profile whose ``repo`` attribute matches.  No
-    hardcoded mapping — any repo with a SWE-smith profile works.
-    """
-    global _REGISTRY
-    if repo_name in _PROFILE_CACHE:
-        return _PROFILE_CACHE[repo_name]
-    if _REGISTRY is None:
-        _REGISTRY = _load_swesmith_registry()
-    if _REGISTRY is None:
-        _PROFILE_CACHE[repo_name] = None
-        return None
-
-    stem = repo_name.removesuffix("_task").replace("_", "-")
-    try:
-        for key in _REGISTRY.keys():
-            # Registry keys look like "owner__repo.hash" or
-            # "swesmith/owner__repo.hash"; only pick one canonical form.
-            if key.startswith("swesmith/"):
-                continue
-            owner_repo, _, _ = key.partition(".")
-            if "__" not in owner_repo:
-                continue
-            _, _, repo_short = owner_repo.partition("__")
-            if repo_short == stem:
-                profile = _REGISTRY.get(key)
-                _PROFILE_CACHE[repo_name] = profile
-                return profile
-    except Exception as e:
-        logger.debug("registry scan failed for %s: %s", repo_name, e)
-
-    _PROFILE_CACHE[repo_name] = None
-    return None
 
 
 # ---------------------------------------------------------------------------
@@ -162,7 +93,7 @@ def parse_test_output(repo_name: str, output: str) -> dict[str, Status]:
 
     Uses SWE-smith's per-repo parser when available, falls back to regex.
     """
-    profile = _get_profile(repo_name)
+    profile = find_swesmith_profile(repo_name=repo_name)
     if profile is not None:
         try:
             raw = profile.log_parser(output)

@@ -37,10 +37,11 @@ import litellm
 
 from cooperdata.generation.generate.expand import (
     SETUP_SCRIPT,
-    VALIDATE_FEATURE_SH,
+    VALIDATE_FEATURE_SH_TEMPLATE,
     ExpansionResult,
     _LoggingAgent,
     _extract_patches_from_container,
+    _test_file_regex,
 )
 from cooperdata.generation.ingest.onboard import generate_feature_md
 from cooperdata.generation.validate.validator import _get_existing_feature_ids
@@ -246,6 +247,7 @@ def _preseed_decomposition_container(
     existing_feature_ids: list[int],
     original_feature_id: int,
     plan_json: str,
+    repo_name: str,
 ) -> None:
     """Copy validation script, setup, original feature, plan, and existing
     feature data into the MSA container before the agent starts.
@@ -253,12 +255,16 @@ def _preseed_decomposition_container(
     docker = env.config.executable
     cid = env.container_id
 
+    validate_sh = VALIDATE_FEATURE_SH_TEMPLATE.replace(
+        "{TEST_FILE_REGEX}", _test_file_regex(repo_name),
+    )
+
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)
 
         # Scripts
         (tmp_path / "setup.sh").write_text(SETUP_SCRIPT)
-        (tmp_path / "validate_feature.sh").write_text(VALIDATE_FEATURE_SH)
+        (tmp_path / "validate_feature.sh").write_text(validate_sh)
 
         # Decomposition plan
         (tmp_path / "decomposition_plan.json").write_text(plan_json)
@@ -609,7 +615,7 @@ def decompose_feature(
             )
             logger.info("Pre-seeding container %s …", env.container_id[:12])
             _preseed_decomposition_container(
-                env, task_dir, existing_ids, feature_id, plan_json,
+                env, task_dir, existing_ids, feature_id, plan_json, repo_name,
             )
 
             raw_agent = DefaultAgent(
