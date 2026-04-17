@@ -508,6 +508,7 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
     repo_dir = dataset_dir / repo_name
 
     model = config.get("model", "gemini/gemini-3-flash-preview")
+    strong_model = config.get("strong_model", "claude-opus-4-6")
     cost_limit = config.get("combined_cost_limit",
                             config.get("resolve_cost_limit", 1.00))
     step_limit = config.get("combined_step_limit", 80)
@@ -543,6 +544,21 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
                 step_limit=step_limit,
                 timeout=timeout,
             )
+            if not r.verified and strong_model and strong_model != model:
+                candidate = td / "combined.candidate.patch"
+                if candidate.exists():
+                    candidate.unlink()
+                logger.info(
+                    "task%d: default model failed, retrying with %s …",
+                    task_id, strong_model,
+                )
+                r = generate_combined_patch(
+                    td, repo_name, task_id,
+                    model_name=strong_model,
+                    cost_limit=cost_limit * 3,
+                    step_limit=step_limit,
+                    timeout=timeout,
+                )
             entry = {
                 "task_id": task_id,
                 "verified": r.verified,
@@ -671,6 +687,8 @@ def main() -> None:
 
     parser.add_argument("--max-pulls", type=int, default=2000)
     parser.add_argument("--model", default="gemini/gemini-3-flash-preview")
+    parser.add_argument("--strong-model", default="claude-opus-4-6",
+                        help="Fallback model for combine stage when default model fails.")
     parser.add_argument("--skip-validate", action="store_true",
                         help="Skip Docker validation of seeded tasks")
     parser.add_argument("--clear-dataset", action="store_true",
@@ -743,6 +761,7 @@ def main() -> None:
         "runner_type": rc.runner_type,
         "max_pulls": args.max_pulls,
         "model": args.model,
+        "strong_model": args.strong_model,
         "skip_validate": args.skip_validate,
         "max_tasks": args.max_tasks,
         "clear_dataset": args.clear_dataset,
