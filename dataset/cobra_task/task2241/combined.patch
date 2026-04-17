@@ -1,0 +1,57 @@
+diff --git a/command.go b/command.go
+index dbb2c29..a5c3d76 100644
+--- a/command.go
++++ b/command.go
+@@ -232,6 +232,10 @@ type Command struct {
+ 	// Hidden defines, if this command is hidden and should NOT show up in the list of available commands.
+ 	Hidden bool
+ 
++	// IsAvailableFilter is a function that returns true if the command is available
++	// in the given context. It can be used to dynamically hide commands.
++	IsAvailableFilter func(context.Context) bool
++
+ 	// SilenceErrors is an option to quiet errors down stream.
+ 	SilenceErrors bool
+ 
+@@ -267,7 +271,13 @@ type Command struct {
+ // a command with a context.Background, so a background context will be
+ // returned by Context after one of these functions has been called.
+ func (c *Command) Context() context.Context {
+-	return c.ctx
++	if c.ctx != nil {
++		return c.ctx
++	}
++	if c.HasParent() {
++		return c.Parent().Context()
++	}
++	return context.Background()
+ }
+ 
+ // SetContext sets context for the command. This context will be overwritten by
+@@ -1296,6 +1306,16 @@ Simply type ` + c.DisplayName() + ` help [path to command] for full details.`,
+ 					c.Printf("Unknown help topic %#q\n", args)
+ 					CheckErr(c.Root().Usage())
+ 				} else {
++					// Propagate context so IsAvailableFilter and Help can use it
++					if cmd.ctx == nil {
++						cmd.ctx = c.ctx
++					}
++					if !cmd.IsAvailableCommand() {
++						c.Printf("Unknown help topic %#q\n", args)
++						CheckErr(c.Root().Usage())
++						return
++					}
++
+ 					cmd.InitDefaultHelpFlag()    // make possible 'help' flag to be shown
+ 					cmd.InitDefaultVersionFlag() // make possible 'version' flag to be shown
+ 					CheckErr(cmd.Help())
+@@ -1600,6 +1620,9 @@ func (c *Command) HasSubCommands() bool {
+ // IsAvailableCommand determines if a command is available as a non-help command
+ // (this includes all non deprecated/hidden commands).
+ func (c *Command) IsAvailableCommand() bool {
++	if c.IsAvailableFilter != nil && !c.IsAvailableFilter(c.Context()) {
++		return false
++	}
+ 	if len(c.Deprecated) != 0 || c.Hidden {
+ 		return false
+ 	}

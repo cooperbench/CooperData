@@ -1,0 +1,209 @@
+{
+  "task": "cobra_task/task2241",
+  "image": "akhatua2/cooperdata-cobra:task2241",
+  "n_features": 2,
+  "started_at": "2026-04-17T19:27:45Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "TestHelpFuncExecuted"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "TestHelpFuncExecuted": "FAILED",
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 2,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestHelpFuncExecuted"
+          ],
+          "matched": [
+            [
+              "TestHelpFuncExecuted",
+              "TestHelpFuncExecuted",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at f98cf42 Remove traling curlybrace (#2237)\nApplying test patch: tests.patch\n+ go test -run '^(TestHelpFuncExecuted)$' -v ./...\n=== RUN   TestHelpFuncExecuted\n    command_test.go:2941: Context doesn't equal the execution context\n--- FAIL: TestHelpFuncExecuted (0.00s)\nFAIL\nFAIL\tgithub.com/spf13/cobra\t0.004s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.005s [no tests to run]\nFAIL\nHEAD is now at f98cf42 Remove traling curlybrace (#2237)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestHelpFuncExecuted": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestHelpFuncExecuted"
+          ],
+          "matched": [
+            [
+              "TestHelpFuncExecuted",
+              "TestHelpFuncExecuted",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at f98cf42 Remove traling curlybrace (#2237)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestHelpFuncExecuted)$' -v ./...\n=== RUN   TestHelpFuncExecuted\n--- PASS: TestHelpFuncExecuted (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.004s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at f98cf42 Remove traling curlybrace (#2237)\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "TestIsAvailableFilter"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestIsAvailableFilter"
+          ],
+          "matched": [],
+          "missing": [
+            "TestIsAvailableFilter"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at f98cf42 Remove traling curlybrace (#2237)\nApplying test patch: tests.patch\n+ go test -run '^(TestIsAvailableFilter)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nFAIL\nHEAD is now at f98cf42 Remove traling curlybrace (#2237)\nRemoving is_available_filter_test.go\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./is_available_filter_test.go:18:3: unknown field IsAvailableFilter in struct literal of type Command\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestIsAvailableFilter": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestIsAvailableFilter"
+          ],
+          "matched": [
+            [
+              "TestIsAvailableFilter",
+              "TestIsAvailableFilter",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at f98cf42 Remove traling curlybrace (#2237)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestIsAvailableFilter)$' -v ./...\n=== RUN   TestIsAvailableFilter\n--- PASS: TestIsAvailableFilter (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.004s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at f98cf42 Remove traling curlybrace (#2237)\nRemoving is_available_filter_test.go\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "command.go"
+      ],
+      "output_tail": "BASE_SHA=f98cf4216d3cb5235e6e0cd00ee00959deb1dc65\nMERGE_CONFLICT\n--- CONFLICT_FILE: command.go ---\n\t\t\t\t\tCheckErr(c.Root().Usage())\n\t\t\t\t} else {\n<<<<<<< HEAD\n\t\t\t\t\t// Propagate context so IsAvailableFilter and Help can use it\n\t\t\t\t\tif cmd.ctx == nil {\n\t\t\t\t\t\tcmd.ctx = c.ctx\n\t\t\t\t\t}\n\t\t\t\t\tif !cmd.IsAvailableCommand() {\n\t\t\t\t\t\tc.Printf(\"Unknown help topic %#q\\n\", args)\n\t\t\t\t\t\tCheckErr(c.Root().Usage())\n\t\t\t\t\t\treturn\n\t\t\t\t\t}\n=======\n\t\t\t\t\t// FLow the context down to be used in help text\n\t\t\t\t\tif cmd.ctx == nil {\n\t\t\t\t\t\tcmd.ctx = c.ctx\n\t\t\t\t\t}\n>>>>>>> __f1\n\n\t\t\t\t\tcmd.InitDefaultHelpFlag()    // make possible 'help' flag to be shown\n\t\t\t\t\tcmd.InitDefaultVersionFlag() // make possible 'version' flag to be shown\n\t\t\t\t\tCheckErr(cmd.Help())\n\t\t\t\t}\n\t\t\t},\n\t\t\tGroupID: c.helpCommandGroupID,\n\t\t}\n\t}\n\tc.RemoveCommand(c.helpCommand)\n\tc.AddCommand(c.helpCommand)\n}\n\n// ResetCommands delete parent, subcommand and help command from c.\nfunc (c *Command) ResetCommands() {\n\tc.parent = nil\n\tc.commands = nil\n\tc.helpCommand = nil\n\tc.parentsPflags = nil\n}\n\n// Sorts commands by their names.\ntype commandSorterByName []*Command\n\nfunc (c commandSorterByName) Len() int           { return len(c) }\nfunc (c commandSorterByName) Swap(i, j int)      { c[i], c[j] = c[j], c[i] }\nfunc (c commandSorterByName) Less(i, j int) bool { return c[i].Name() < c[j].Name() }\n\n// Commands returns a sorted slice of child commands.\nfunc (c *Command) Commands() []*Command {\n\t// do not sort commands if it already sorted or sorting was disabled\n\tif EnableCommandSorting && !c.commandsAreSorted {\n\t\tsort.Sort(commandSorterByName(c.commands))\n\t\tc.commandsAreSorted = true\n\t}\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestHelpFuncExecuted"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestHelpFuncExecuted": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestHelpFuncExecuted"
+          ],
+          "matched": [
+            [
+              "TestHelpFuncExecuted",
+              "TestHelpFuncExecuted",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at f98cf42 Remove traling curlybrace (#2237)\nApplying feature patch: combined.patch\nApplying test patch: feature1_tests.patch\n+ go test -run '^(TestHelpFuncExecuted)$' -v ./...\n=== RUN   TestHelpFuncExecuted\n--- PASS: TestHelpFuncExecuted (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.004s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at f98cf42 Remove traling curlybrace (#2237)\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestIsAvailableFilter"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestIsAvailableFilter": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestIsAvailableFilter"
+          ],
+          "matched": [
+            [
+              "TestIsAvailableFilter",
+              "TestIsAvailableFilter",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at f98cf42 Remove traling curlybrace (#2237)\nApplying feature patch: combined.patch\nApplying test patch: feature2_tests.patch\n+ go test -run '^(TestIsAvailableFilter)$' -v ./...\n=== RUN   TestIsAvailableFilter\n--- PASS: TestIsAvailableFilter (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.003s [no tests to run]\nTest execution completed!\nHEAD is now at f98cf42 Remove traling curlybrace (#2237)\nRemoving is_available_filter_test.go\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 2,
+    "features_total": 2,
+    "pairs_with_conflict": 1,
+    "pairs_total": 1,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true
+  },
+  "finished_at": "2026-04-17T19:29:55Z"
+}

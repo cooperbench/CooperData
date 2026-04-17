@@ -1,0 +1,83 @@
+diff --git a/is_available_filter_test.go b/is_available_filter_test.go
+new file mode 100644
+index 0000000..7e0a015
+--- /dev/null
++++ b/is_available_filter_test.go
+@@ -0,0 +1,77 @@
++package cobra
++
++import (
++	"bytes"
++	"context"
++	"strings"
++	"testing"
++)
++
++func TestIsAvailableFilter(t *testing.T) {
++	type ctxKey string
++	const visibilityKey ctxKey = "visible"
++
++	root := &Command{Use: "root"}
++	sub := &Command{
++		Use: "sub",
++		Run: func(cmd *Command, args []string) {},
++		IsAvailableFilter: func(ctx context.Context) bool {
++			val, _ := ctx.Value(visibilityKey).(bool)
++			return val
++		},
++	}
++	root.AddCommand(sub)
++
++	// Test 1: Command should be hidden when filter returns false
++	ctx := context.WithValue(context.Background(), visibilityKey, false)
++	root.SetContext(ctx)
++	if sub.IsAvailableCommand() {
++		t.Errorf("Expected subcommand to be unavailable when filter returns false")
++	}
++
++	// Test 2: Command should be visible when filter returns true
++	ctx = context.WithValue(context.Background(), visibilityKey, true)
++	root.SetContext(ctx)
++	if !sub.IsAvailableCommand() {
++		t.Errorf("Expected subcommand to be available when filter returns true")
++	}
++
++	// Test 3: Help output should not include the subcommand when it's filtered out
++	ctx = context.WithValue(context.Background(), visibilityKey, false)
++	root.SetContext(ctx)
++	buf := new(bytes.Buffer)
++	root.SetOut(buf)
++	root.SetArgs([]string{"help"})
++	if err := root.ExecuteContext(ctx); err != nil {
++		t.Fatalf("ExecuteContext failed: %v", err)
++	}
++	if strings.Contains(buf.String(), "sub") {
++		// Use a more thorough check to see if it's in the Available Commands section
++		lines := strings.Split(buf.String(), "\n")
++		inAvailableCommands := false
++		found := false
++		for _, line := range lines {
++			if strings.Contains(line, "Available Commands:") {
++				inAvailableCommands = true
++				continue
++			}
++			if inAvailableCommands && strings.HasPrefix(strings.TrimSpace(line), "sub") {
++				found = true
++				break
++			}
++		}
++		if found {
++			t.Errorf("Expected help output to not contain 'sub' in available commands list, but got:\n%s", buf.String())
++		}
++	}
++
++	// Test 4: Accessing help for the filtered command directly should fail
++	buf.Reset()
++	root.SetArgs([]string{"help", "sub"})
++	if err := root.ExecuteContext(ctx); err != nil {
++		t.Fatalf("ExecuteContext failed: %v", err)
++	}
++	if !strings.Contains(buf.String(), "Unknown help topic") {
++		t.Errorf("Expected 'Unknown help topic' for filtered command, but got:\n%s", buf.String())
++	}
++}

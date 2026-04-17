@@ -1,0 +1,107 @@
+{
+  "task": "cobra_task/task2241",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 16,
+      "test_lines": 39,
+      "files_modified": [
+        "command.go"
+      ],
+      "description": "**Title**: Propagate Context to Subcommands in Help Function\n\n**Pull Request Details**\n\n**Description**:\nThis change ensures that the execution context is correctly passed down to subcommands when the `help` command is invoked. This allows custom help functions to access context-specific data during\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 57,
+      "test_lines": 83,
+      "files_modified": [
+        "command.go"
+      ],
+      "description": "**Title**: Add dynamic command availability filtering via context\n\n**Pull Request Details**\n\n**Description**:\nThis change introduces the `IsAvailableFilter` field to the `Command` struct, allowing developers to dynamically hide or show commands based on the execution context. It also improves contex\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-04-17T17:56:47",
+      "cost": 0.17381475000000005,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target the help-related functions in command.go, specifically where subcommands are processed or where the context is used. Consider adding a feature that filters subcommands in the help output based on a new property or context-aware logic.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-04-17T18:01:47",
+      "cost": 0.01,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": \"f1\",\n      \"f2\": \"f2\",\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the same block in the help command to propagate context, but Feature 2 also introduces a recursive context lookup and a visibility filter that depends on that context, requiring agents to reconcile the propagation strategy.\"\n    }\n  ],\n  \"overall\": \"The pair presents a strong coordination challenge because Feature 2's architectural change to context retrieval (recursive lookup) potentially renders Feature 1's implementation redundant or requires a shared strategy for the help command's logic.\",\n  \"suggestion\": \"Expand the benchmark by adding features that interact with the new IsAvailableFilter in other parts of the lifecycle, such as shell completion or usage generation.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-17T18:01:55",
+      "cost": 0.22208290000000003,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "no_feature_patch",
+      "failure_detail": "No feature patch found in container (agent may not have passed validation)",
+      "hints_given": "Modify the usage generation logic (e.g., UsageFunc or the default usage template) to also respect the context-aware filtering introduced in feature 2. This should ensure that hidden/unavailable commands are also filtered out from the usage output, similar to how they are filtered from the help output. Target the usage-related methods in command.go.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-17T18:05:32",
+      "cost": 0.1555722,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "no_feature_patch",
+      "failure_detail": "No feature patch found in container (agent may not have passed validation)",
+      "hints_given": "Implement runtime enforcement of the `IsAvailableFilter` introduced in feature 2. Modify `ExecuteContext` (or the internal execution logic) to check the filter before running a command. If the filter returns false for the given context, the command should return an error instead of executing. This will require coordination on the definition and usage of `IsAvailableFilter`.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.5614698500000002,
+  "consecutive_failures": 2,
+  "final_feature_count": 2,
+  "conflict_pairs": 1,
+  "total_pairs": 1
+}
