@@ -537,12 +537,14 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
             return {"task_id": -1, "verified": False,
                     "failure_reason": "bad_task_dir", "task_dir": str(td)}
         try:
+            traj_dir = stage_dir / f"task{task_id}" / "agent_artifacts"
             r = generate_combined_patch(
                 td, repo_name, task_id,
                 model_name=model,
                 cost_limit=cost_limit,
                 step_limit=step_limit,
                 timeout=timeout,
+                traj_dir=traj_dir,
             )
             if not r.verified and strong_model and strong_model != model:
                 candidate = td / "combined.candidate.patch"
@@ -558,6 +560,7 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
                     cost_limit=cost_limit * 3,
                     step_limit=step_limit,
                     timeout=timeout,
+                    traj_dir=traj_dir / "strong_model_retry",
                 )
             entry = {
                 "task_id": task_id,

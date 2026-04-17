@@ -118,6 +118,7 @@ def generate_combined_patch(
     cost_limit: float = 1.00,
     step_limit: int = 80,
     timeout: int = 600,
+    traj_dir: Path | None = None,
 ) -> CombinedResult:
     """Produce combined.patch for one task, with external verification.
 
@@ -184,8 +185,9 @@ def generate_combined_patch(
             agent.run(task=_build_prompt(patches))
             result.agent_cost = getattr(agent, "cost", 0.0)
 
-            traj_path = task_dir / "combined_traj.json"
-            agent.save(traj_path, {"meta": {"model": model_name, "task": result.task}})
+            traj_out = traj_dir or task_dir
+            traj_out.mkdir(parents=True, exist_ok=True)
+            agent.save(traj_out / "trajectory.json", {"meta": {"model": model_name, "task": result.task}})
 
             if env.container_id:
                 combined_content = copy_file_from_container(
