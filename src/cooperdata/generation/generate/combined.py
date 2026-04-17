@@ -37,6 +37,7 @@ class CombinedResult:
     task: str
     verified: bool = False
     bytes: int = 0
+    agent_cost: float = 0.0
     failure_reason: str | None = None
     failing_features: list[int] | None = None
 
@@ -181,6 +182,7 @@ def generate_combined_patch(
                 instance_template="{{task}}",
             )
             agent.run(task=_build_prompt(patches))
+            result.agent_cost = getattr(agent, "cost", 0.0)
 
             if env.container_id:
                 combined_content = copy_file_from_container(

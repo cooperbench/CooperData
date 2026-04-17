@@ -212,7 +212,7 @@ def verify_3way_merge(
         for line in output.split("\n"):
             if line.startswith("--- CONFLICT_FILE: "):
                 conflicted_files.append(
-                    line.removeprefix("--- CONFLICT_FILE: ").rstrip(" ---")
+                    line.removeprefix("--- CONFLICT_FILE: ").removesuffix(" ---")
                 )
         return {
             "pair": [f1_id, f2_id],

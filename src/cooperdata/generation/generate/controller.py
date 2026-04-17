@@ -474,7 +474,7 @@ Respond with JSON:
 def _assess_quality(
     state: TaskState,
     model_name: str = "gemini/gemini-3-flash-preview",
-) -> dict:
+) -> tuple[dict, float]:
     """Run quality assessment on the current feature set.
 
     Returns parsed JSON dict from the LLM, or an error dict.
@@ -534,11 +534,15 @@ def _assess_quality(
             response_format={"type": "json_object"},
             temperature=0.3,
         )
+        try:
+            cost = litellm.completion_cost(completion_response=resp)
+        except Exception:
+            cost = 0.0
         text = resp.choices[0].message.content or "{}"
-        return json.loads(text)
+        return json.loads(text), cost
     except Exception as e:
         logger.warning("Quality assessment failed: %s", e)
-        return {"error": str(e)}
+        return {"error": str(e)}, 0.0
 
 
 # ---------------------------------------------------------------------------
@@ -843,9 +847,9 @@ def _execute_tool(
 
     elif tool_name == "assess_quality":
         logger.info("=== Controller: ASSESS_QUALITY ===")
-        assessment = _assess_quality(state, model_name=config.model_name)
+        assessment, assess_cost = _assess_quality(state, model_name=config.model_name)
         record.succeeded = True
-        record.cost = 0.01  # negligible LLM cost for assessment
+        record.cost = assess_cost
         # Store the assessment in failure_detail (reuse the field for assessment text)
         record.failure_detail = json.dumps(assessment, indent=2)
 
@@ -993,6 +997,11 @@ def run_controller(
             logger.error("Controller LLM call failed: %s", e)
             stop_reason = f"LLM error: {e}"
             break
+
+        try:
+            state.total_cost += litellm.completion_cost(completion_response=response)
+        except Exception:
+            pass
 
         choice = response.choices[0]
         assistant_msg = choice.message

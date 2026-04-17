@@ -132,10 +132,17 @@ fi
 # prompt-build time from the SWE-smith profile's file conventions.
 TEST_FILE_REGEX='{TEST_FILE_REGEX}'
 
+# Documentation/changelog files are excluded from both patches.  They create
+# trivial merge conflicts (e.g. two features both prepend to CHANGES.rst) that
+# require no semantic cooperation to resolve and inflate conflict counts.
+DOC_FILE_REGEX='(^|/)CHANGES\.(rst|md|txt)$|(^|/)CHANGELOG\.(rst|md|txt)$|(^|/)HISTORY\.(rst|md)$|(^|/)NEWS\.(rst|md)$|(^|/)docs/|(^|/)doc/|(^|/)README\.(rst|md)$'
+
 TEST_FILES=""
 FEATURE_FILES=""
 for f in $CHANGED; do
-    if echo "$f" | grep -qE "$TEST_FILE_REGEX"; then
+    if echo "$f" | grep -qE "$DOC_FILE_REGEX"; then
+        : # skip changelog/docs files entirely
+    elif echo "$f" | grep -qE "$TEST_FILE_REGEX"; then
         TEST_FILES="$TEST_FILES $f"
     else
         FEATURE_FILES="$FEATURE_FILES $f"
@@ -144,6 +151,7 @@ done
 
 if [ -z "$FEATURE_FILES" ]; then
     echo "ERROR: No source files changed. Your feature must modify source code, not just tests."
+    echo "Note: changelog/docs files (CHANGES.rst, docs/) are excluded — do not rely on them for your feature."
     exit 1
 fi
 if [ -z "$TEST_FILES" ]; then
@@ -504,6 +512,9 @@ Do NOT cat any files or add anything else to this command.
 5. Each command runs in a fresh shell. Use `cd /workspace/repo && ...` for every command.
 6. Do NOT create entirely new source files just to force conflicts. Modify existing
    source files that the other features also modify.
+7. Do NOT modify changelog or documentation files (CHANGES.rst, CHANGELOG.md, docs/,
+   README.md, etc.). The validation script ignores these files, so editing them wastes
+   effort and will not help pass validation.
 """ + (f"\n\n## Additional Guidance\n\n{hints}\n" if hints else "")
 
 

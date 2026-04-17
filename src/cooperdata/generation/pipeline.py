@@ -547,6 +547,7 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
                 "task_id": task_id,
                 "verified": r.verified,
                 "bytes": r.bytes,
+                "agent_cost": r.agent_cost,
                 "failure_reason": r.failure_reason,
                 "failing_features": r.failing_features,
             }
@@ -574,10 +575,12 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
                                  futures[f], e)
 
     n_verified = sum(1 for r in results if r.get("verified"))
+    total_cost = sum(r.get("agent_cost", 0.0) for r in results)
     summary = {
         "tasks": len(task_dirs),
         "verified": n_verified,
         "failed": len(task_dirs) - n_verified,
+        "total_cost": total_cost,
     }
     (stage_dir / "result.json").write_text(
         json.dumps({"tasks": results, "summary": summary}, indent=2, default=str)
