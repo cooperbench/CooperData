@@ -277,6 +277,22 @@ def _build_pr_body(task_dir: Path, repo_name: str, task_id: int) -> str:
         "- `controller_log.json` — generation history and entanglement graph\n"
         "- `Dockerfile`, `runner.sh` — self-contained build + test recipe"
     )
+
+    sections.append(
+        "### Try it yourself\n"
+        "After checking out this branch, run a solo baseline with "
+        "[`cooperbench`](https://pypi.org/project/cooperbench/):\n"
+        "```bash\n"
+        f"TOGETHERAI_API_KEY=... uv run cooperbench run \\\n"
+        f"    -r {repo_name} -t {task_id} \\\n"
+        "    --setting solo --backend docker \\\n"
+        "    -a mini_swe_agent_v2 \\\n"
+        "    -m together_ai/Qwen/Qwen3.5-9B \\\n"
+        f"    -n solo-qwen-{task_id}\n"
+        "```\n"
+        f"Results land in `logs/solo-qwen-{task_id}/solo/{repo_name}/{task_id}/`."
+    )
+
     return "\n\n".join(sections)
 
 

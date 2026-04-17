@@ -150,6 +150,40 @@ python scripts/verify_task.py --all dataset/ --concurrency 2
 
 Each task gets a `verification.json` written to its directory.
 
+## Running an agent on a task
+
+Once a task has been merged into `dataset/` (or you've checked out the PR
+branch for an unmerged one), you can run an agent baseline against it using
+[`cooperbench`](https://pypi.org/project/cooperbench/).  The solo setting
+gives one agent all of the task's features and asks it to produce a single
+patch; the coop setting splits them across two agents that must collaborate.
+
+```bash
+# Solo baseline on one task with Qwen3.5-9B via Together AI.
+TOGETHERAI_API_KEY=$TOGETHER_API_KEY uv run cooperbench run \
+    -r cobra_task -t 2231 \
+    --setting solo \
+    --backend docker \
+    -a mini_swe_agent_v2 \
+    -m together_ai/Qwen/Qwen3.5-9B \
+    -n solo-qwen-2231
+```
+
+- `-r/-t` pick the repo and task (`dataset/<repo>/task<id>/` must exist).
+- `-f 2,3` optionally restricts to one feature pair; by default all
+  `N choose 2` pairs run.
+- `-a mini_swe_agent_v2` selects the tool-calling agent framework;
+  `mini_swe_agent` (default) uses the action-parsing v1.
+- `-m` is any LiteLLM model string — Gemini, Anthropic, OpenAI,
+  Together, etc.
+- `--backend docker` runs containers locally; `modal` and `gcp` are also
+  supported.
+
+Results land under `logs/<experiment>/solo/<repo>/<task>/<features>/`:
+`result.json` (metrics), `solo.patch` (agent output), `solo_traj.json`
+(full trajectory + messages), plus the per-feature eval in
+`evaluation.json`.
+
 ## Module layout
 
 ```
