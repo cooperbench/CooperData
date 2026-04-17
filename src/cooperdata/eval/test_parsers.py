@@ -28,25 +28,11 @@ class Status(str, Enum):
     UNKNOWN = "UNKNOWN"
 
 
-# Map our repo_name -> swesmith registry key. This lets us reuse SWE-smith's
-# tested framework parsers (pytest / go test / mocha / jest / etc.).
-#
-# Keys are {owner}__{repo}.{hash} as used by SWE-smith's profile registry.
-# When a repo's language-level parser is generic enough, a mismatched hash
-# still gives the correct parser (e.g. Python repos all use PythonProfile's
-# pytest parser regardless of commit).
-REPO_NAME_TO_SWESMITH_KEY = {
-    "flask_task":       "pallets__flask.bc098406",
-    "click_task":       "pallets__click.fde47b4b",
-    "marshmallow_task": "marshmallow-code__marshmallow.9716fc62",
-    "pydantic_task":    "pydantic__pydantic.acb0f10f",  # our image is .a0de2302, parser is pytest-generic
-    "scrapy_task":      "scrapy__scrapy.35212ec5",
-    "gin_task":         "gin-gonic__gin.3c12d2a8",
-    "cobra_task":       "spf13__cobra.6dec1ae2",
-    "echo_task":        "labstack__echo.98ca08e7",
-    "express_task":     "expressjs__express.ef5f2e13",
-    "axios_task":       "axios__axios.ef36347f",
-}
+# The registry key format is ``owner__repo.hash``.  We find the right profile
+# for a given ``repo_name`` (our dataset dir convention, e.g. ``cobra_task``)
+# by stripping the ``_task`` suffix, turning underscores back into hyphens,
+# and scanning the registry for a matching profile.  This replaces the
+# previous hand-maintained map so any new repo "just works".
 
 
 def _load_swesmith_registry():
@@ -69,20 +55,45 @@ def _load_swesmith_registry():
 _REGISTRY = None
 
 
+_PROFILE_CACHE: dict[str, object] = {}
+
+
 def _get_profile(repo_name: str):
-    """Get the SWE-smith profile for a repo_name (e.g. 'cobra_task')."""
+    """Get the SWE-smith profile for a ``repo_name`` like ``cobra_task``.
+
+    Strips the ``_task`` suffix, turns underscores back into hyphens, and
+    scans the registry for a profile whose ``repo`` attribute matches.  No
+    hardcoded mapping — any repo with a SWE-smith profile works.
+    """
     global _REGISTRY
+    if repo_name in _PROFILE_CACHE:
+        return _PROFILE_CACHE[repo_name]
     if _REGISTRY is None:
         _REGISTRY = _load_swesmith_registry()
     if _REGISTRY is None:
+        _PROFILE_CACHE[repo_name] = None
         return None
-    key = REPO_NAME_TO_SWESMITH_KEY.get(repo_name)
-    if not key:
-        return None
+
+    stem = repo_name.removesuffix("_task").replace("_", "-")
     try:
-        return _REGISTRY.get(key)
-    except Exception:
-        return None
+        for key in _REGISTRY.keys():
+            # Registry keys look like "owner__repo.hash" or
+            # "swesmith/owner__repo.hash"; only pick one canonical form.
+            if key.startswith("swesmith/"):
+                continue
+            owner_repo, _, _ = key.partition(".")
+            if "__" not in owner_repo:
+                continue
+            _, _, repo_short = owner_repo.partition("__")
+            if repo_short == stem:
+                profile = _REGISTRY.get(key)
+                _PROFILE_CACHE[repo_name] = profile
+                return profile
+    except Exception as e:
+        logger.debug("registry scan failed for %s: %s", repo_name, e)
+
+    _PROFILE_CACHE[repo_name] = None
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -275,5 +286,4 @@ __all__ = [
     "parse_test_output",
     "extract_expected_tests",
     "check_tests",
-    "REPO_NAME_TO_SWESMITH_KEY",
 ]

@@ -624,31 +624,24 @@ def convert_pr_to_task(
     repo_name: str,
     repo_url: str,
     dataset_dir: Path | None = None,
-    install_cmd: str = 'pip install -e ".[test]" || pip install -e . && pip install pytest',
-    reinstall_cmd: str = 'pip install -e ".[test]" || pip install -e .\npip install pytest pytest-xdist pytest_mock',
-    system_deps: str = "git curl build-essential",
-    base_image: str = "python:3.11-slim",
+    install_cmd: str = "",
     model_name: str = "gemini/gemini-3-flash-preview",
-    use_swesmith: bool = False,
     swesmith_image: str | None = None,
 ) -> Path:
-    """Create a full CooperBench task directory from an SWE-smith instance.
+    """Create a task directory from one SWE-smith instance and build its image.
 
-    When *use_swesmith* is True, skips Dockerfile generation (the Docker image
-    is created via :func:`convert_swesmith.convert_task` instead) and uses
-    the conda-aware runner.sh template.
+    Writes::
 
-    Directory layout::
-
-        dataset/{repo_name}/task{pull_number}/
-            Dockerfile          # only when use_swesmith=False
-            runner.sh
+        dataset_unverified/{repo_name}/task{pull_number}/
+            Dockerfile          # self-contained recipe pinned to the PR's base commit
+            runner.sh           # conda-aware, language-aware test runner
             feature1/
                 feature.md
                 feature.patch
                 tests.patch
 
-    Returns the path to the created task directory.
+    and calls :func:`convert_swesmith.convert_task` to materialise the
+    per-task Docker image from the repo's SWE-smith base.
     """
     dataset_dir = dataset_dir or Path(DEFAULT_DATASET_DIR)
     task_id = instance["pull_number"]
@@ -660,53 +653,38 @@ def convert_pr_to_task(
     (feature_dir / "tests.patch").write_text(instance["test_patch"])
     logger.info("Wrote patches for PR #%d", task_id)
 
-    if use_swesmith:
-        # SWE-smith path: write Dockerfile + conda-aware runner, build per-task image
-        runner_sh = generate_runner_sh_conda()
-        (task_dir / "runner.sh").write_text(runner_sh)
-        os.chmod(task_dir / "runner.sh", 0o755)
+    runner_sh = generate_runner_sh_conda()
+    (task_dir / "runner.sh").write_text(runner_sh)
+    os.chmod(task_dir / "runner.sh", 0o755)
 
-        # Resolve the swesmith source image name from label if not provided
-        _sm_image = swesmith_image
-        if not _sm_image:
-            import subprocess as _sp
-            from cooperdata.utils import get_base_image_name
-            _base = get_base_image_name(repo_name)
-            r = _sp.run(
-                ["docker", "inspect", "--format",
-                 "{{index .Config.Labels \"swesmith.source\"}}", _base],
-                capture_output=True, text=True,
-            )
-            _sm_image = r.stdout.strip() or _base
-
-        dockerfile = DOCKERFILE_SWESMITH_TEMPLATE.format(
-            swesmith_image=_sm_image,
-            repo_url=repo_url,
-            commit_sha=instance["base_commit"],
+    # Resolve the swesmith source image — explicit arg wins; otherwise look
+    # it up from the base image's label (set at build time by convert_swesmith).
+    _sm_image = swesmith_image
+    if not _sm_image:
+        import subprocess as _sp
+        from cooperdata.utils import get_base_image_name
+        _base = get_base_image_name(repo_name)
+        r = _sp.run(
+            ["docker", "inspect", "--format",
+             "{{index .Config.Labels \"swesmith.source\"}}", _base],
+            capture_output=True, text=True,
         )
-        (task_dir / "Dockerfile").write_text(dockerfile)
+        _sm_image = r.stdout.strip() or _base
 
-        from cooperdata.generation.ingest.convert_swesmith import convert_task
-        convert_task(
-            repo_name=repo_name,
-            task_id=task_id,
-            base_commit=instance["base_commit"],
-        )
-    else:
-        # Standard path: generate Dockerfile + standard runner.sh
-        dockerfile = generate_dockerfile(
-            repo_url=repo_url,
-            commit_sha=instance["base_commit"],
-            install_cmd=install_cmd,
-            system_deps=system_deps,
-            base_image=base_image,
-        )
-        (task_dir / "Dockerfile").write_text(dockerfile)
+    dockerfile = DOCKERFILE_SWESMITH_TEMPLATE.format(
+        swesmith_image=_sm_image,
+        repo_url=repo_url,
+        commit_sha=instance["base_commit"],
+    )
+    (task_dir / "Dockerfile").write_text(dockerfile)
 
-        test_files = extract_test_files(instance["test_patch"])
-        runner_sh = generate_runner_sh(test_files, reinstall_cmd=reinstall_cmd)
-        (task_dir / "runner.sh").write_text(runner_sh)
-        os.chmod(task_dir / "runner.sh", 0o755)
+    from cooperdata.generation.ingest.convert_swesmith import convert_task
+    convert_task(
+        repo_name=repo_name,
+        task_id=task_id,
+        base_commit=instance["base_commit"],
+        install_cmd=install_cmd,
+    )
 
     logger.info("Generating feature.md for PR #%d via %s …", task_id, model_name)
     feature_md = generate_feature_md(

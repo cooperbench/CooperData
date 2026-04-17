@@ -313,14 +313,24 @@ def main() -> None:
     sub = parser.add_subparsers(dest="command", required=True)
 
     # --- base ---
-    base_p = sub.add_parser("base", help="Tier 1: create a per-repo base image")
-    base_p.add_argument("--swesmith-image", required=True)
-    base_p.add_argument("--github-url", required=True)
-    base_p.add_argument("--repo-name", required=True)
+    base_p = sub.add_parser(
+        "base",
+        help="Tier 1: create a per-repo base image. All inputs except --repo "
+             "are auto-resolved from the SWE-smith profile; explicit flags override.",
+    )
+    base_p.add_argument("--repo", required=True,
+                        help="GitHub owner/repo, e.g. spf13/cobra")
+    base_p.add_argument("--swesmith-image",
+                        help="Override the auto-resolved source image.")
+    base_p.add_argument("--github-url",
+                        help="Override the auto-resolved clone URL.")
+    base_p.add_argument("--repo-name",
+                        help="Override the auto-resolved dataset name.")
+    base_p.add_argument("--runner-type",
+                        choices=["python", "go", "js", "rust"],
+                        help="Override the auto-resolved runner kind.")
     base_p.add_argument("--push", action="store_true")
     base_p.add_argument("--registry")
-    base_p.add_argument("--runner-type", default="python", choices=["python", "go", "js", "rust"],
-                        help="Language runner template (default: python)")
 
     # --- task ---
     task_p = sub.add_parser("task", help="Tier 2: create a per-task image from base")
@@ -352,13 +362,25 @@ def main() -> None:
         logging.getLogger(name).setLevel(logging.WARNING)
 
     if args.command == "base":
-        convert_repo_base(
-            swesmith_image=args.swesmith_image,
-            github_url=args.github_url,
+        from cooperdata.utils import resolve_repo_config
+        rc = resolve_repo_config(
+            args.repo,
             repo_name=args.repo_name,
+            repo_url=args.github_url,
+            swesmith_image=args.swesmith_image,
+        )
+        if not rc.swesmith_image:
+            raise SystemExit(
+                f"Could not resolve a SWE-smith image for {args.repo}. "
+                f"Pass --swesmith-image explicitly."
+            )
+        convert_repo_base(
+            swesmith_image=rc.swesmith_image,
+            github_url=rc.repo_url,
+            repo_name=rc.repo_name,
             push=args.push,
             registry=args.registry,
-            runner_type=args.runner_type,
+            runner_type=args.runner_type or rc.runner_type,
         )
     elif args.command == "task":
         convert_task(

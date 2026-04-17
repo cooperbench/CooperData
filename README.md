@@ -33,41 +33,27 @@ Copy `.env.example` → `.env` and fill in the keys you need.
 
 ## Step 1: Build the base image
 
-Pick a SWE-smith image for your target repo (naming convention: `jyangballin/swesmith.x86_64.<org>_1776_<repo>.<hash>`), then:
+Everything past `--repo` is auto-resolved from the SWE-smith profile (image
+hash, clone URL, runner kind, install command).  You only need the
+`owner/repo` slug:
 
 ```bash
-python -m cooperdata.generation.ingest.convert_swesmith base \
-    --swesmith-image jyangballin/swesmith.x86_64.pallets_1776_flask.bc098406 \
-    --github-url https://github.com/pallets/flask.git \
-    --repo-name flask_task \
-    --runner-type python
+python -m cooperdata.generation.ingest.convert_swesmith base --repo spf13/cobra
 ```
 
-`--runner-type` is `python`, `go`, `js`, or `rust`. The runner template baked into the image is specialised for that language's test framework.
-
-Add `--push` to upload the base image to Docker Hub.
-
-### Batch
-
-```bash
-python -m cooperdata.generation.ingest.convert_swesmith batch --config repos.json --concurrency 2
-```
-
-where `repos.json` is a list of `{swesmith_image, github_url, repo_name, runner_type}` entries.
+Add `--push` to upload to Docker Hub.  Explicit overrides
+(`--swesmith-image`, `--runner-type`, `--repo-name`, `--github-url`) are
+available for repos that don't have a SWE-smith profile.
 
 ## Step 2: Run the pipeline
 
 ```bash
 python -m cooperdata.generation.pipeline \
-    --repo pallets/flask \
-    --repo-name flask_task \
-    --repo-url https://github.com/pallets/flask.git \
-    --use-swesmith \
+    --repo spf13/cobra \
     --max-pulls 1000 \
     --max-tasks 3 \
     --target-features 3 \
-    --max-features 4 \
-    --model gemini/gemini-3-flash-preview
+    --max-features 4
 ```
 
 ### Stages

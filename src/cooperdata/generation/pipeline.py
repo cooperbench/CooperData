@@ -1,28 +1,32 @@
 """End-to-end pipeline for CooperBench data generation.
 
-Runs the full PR-to-features pipeline in stages, saving outputs to a
-timestamped run directory.  Each stage can be run independently; when
-starting from stage N, outputs from stages 1..(N-1) are forked from a
-previous run.
+Runs the full pipeline in stages, saving outputs to a timestamped run
+directory under ``logs/pipeline_runs/``.  Each stage can be run on its own;
+when starting mid-pipeline, outputs from earlier stages are forked from a
+previous run directory.
 
 Stages:
-  1. collect   – Fetch merged PRs from GitHub and build SWE-bench instances
-  2. filter    – Apply seed-quality filters to instances
-  3. onboard   – Convert PRs to task dirs, optionally build/validate Docker images
-  4. controller – Run the LLM controller to expand/decompose features per task
+  1. collect  – Fetch merged PRs from GitHub and build SWE-bench instances.
+  2. filter   – Drop PRs without usable test patches / oversize diffs.
+  3. seed     – For each candidate: create ``dataset_unverified/<repo>_task/
+                task<N>/feature1/`` with the PR's gold patches, build the
+                per-task Docker image, and run feature1's tests.
+  4. generate – LLM controller adds features 2..N to each task, each
+                verified to conflict with every existing feature.
+  5. combine  – Generate a single ``combined.patch`` implementing every
+                feature, then independently verify (noop / oracle / pair
+                merge / combined) and write ``verification.json``.
 
 Usage::
 
-    # Full pipeline
-    python -m cooperdata.generation.pipeline \\
-        --repo pallets/flask --repo-name flask_task \\
-        --repo-url https://github.com/pallets/flask.git
+    # Full pipeline — everything after --repo is auto-derived from the
+    # SWE-smith profile (repo_name, repo_url, install_cmd, swesmith_image).
+    python -m cooperdata.generation.pipeline --repo pallets/flask --use-swesmith
 
-    # Single stage, forking from a previous run
+    # Single stage, forking earlier stages from a previous run
     python -m cooperdata.generation.pipeline \\
-        --repo pallets/flask --repo-name flask_task \\
-        --repo-url https://github.com/pallets/flask.git \\
-        --stage controller --from-run logs/pipeline_runs/flask_task_20260409_134500
+        --repo pallets/flask --use-swesmith \\
+        --stage generate --from-run logs/pipeline_runs/flask_task_20260409_134500
 """
 
 from __future__ import annotations
@@ -200,29 +204,23 @@ def _check_image_exists(image_name: str) -> bool:
 
 
 def stage_seed(run_dir: Path, config: dict) -> dict:
-    """Convert filtered PRs to task directories and optionally validate.
+    """Convert filtered PRs to task directories backed by SWE-smith images.
 
-    When ``use_swesmith`` is set in *config*, Tier 2 image conversion is
-    used instead of building from a Dockerfile, and the separate Docker
-    build step is skipped.
-
-    Processing order: candidates with existing Docker images first, then
-    the rest (building images as needed).  Stops after *max_tasks* validated
-    tasks if the option is set.
+    For each candidate PR: create ``dataset_unverified/<repo>_task/task<N>/
+    feature1/`` with the PR's gold patches, call ``convert_swesmith.convert_task``
+    to build the per-task Docker image from the repo's SWE-smith base, and
+    validate feature1's tests pass.  Stops after *max_tasks* validated tasks.
     """
     from cooperdata.generation.ingest.onboard import (
-        build_task_image,
         convert_pr_to_task,
         validate_task,
     )
-    from cooperdata.utils import get_image_name
+    from cooperdata.utils import get_base_image_name, get_image_name
 
     stage_dir = run_dir / "stage3_seed"
     stage_dir.mkdir(parents=True, exist_ok=True)
 
     filter_dir = run_dir / "stage2_filter"
-    use_swesmith = config.get("use_swesmith", False)
-    skip_build = config.get("skip_build", False) or use_swesmith
     skip_validate = config.get("skip_validate", False)
     max_tasks = config.get("max_tasks", 0)  # 0 = unlimited
     repo_name = config["repo_name"]
@@ -230,14 +228,13 @@ def stage_seed(run_dir: Path, config: dict) -> dict:
     model = config.get("model", "gemini/gemini-3-flash-preview")
     dataset_dir = Path(config.get("dataset_dir", DEFAULT_DATASET_DIR))
 
-    if use_swesmith:
-        from cooperdata.utils import get_base_image_name
-        base_img = get_base_image_name(repo_name)
-        if not _check_image_exists(base_img):
-            raise RuntimeError(
-                f"SWE-smith base image not found: {base_img}\n"
-                f"Run 'python -m cooperdata.generation.convert_swesmith base' first."
-            )
+    base_img = get_base_image_name(repo_name)
+    if not _check_image_exists(base_img):
+        raise RuntimeError(
+            f"SWE-smith base image not found: {base_img}\n"
+            f"Run 'python -m cooperdata.generation.ingest.convert_swesmith "
+            f"base --repo {config['repo']}' first."
+        )
 
     cand_path = filter_dir / "candidates.jsonl"
     if not cand_path.exists():
@@ -250,7 +247,7 @@ def stage_seed(run_dir: Path, config: dict) -> dict:
             if line:
                 candidates.append(json.loads(line))
 
-    # Sort: candidates with existing images first
+    # Process candidates whose per-task image already exists first
     def _has_image(c: dict) -> bool:
         img = get_image_name(repo_name, c.get("pull_number", 0))
         return _check_image_exists(img)
@@ -261,7 +258,7 @@ def stage_seed(run_dir: Path, config: dict) -> dict:
 
     logger.info(
         "=== Stage 3: SEED %d candidates as %s "
-        "(%d with existing images, max_tasks=%s) ===",
+        "(%d have existing per-task images, max_tasks=%s) ===",
         len(candidates), repo_name, len(with_img),
         max_tasks or "unlimited",
     )
@@ -271,20 +268,20 @@ def stage_seed(run_dir: Path, config: dict) -> dict:
         logger.info("Clearing existing dataset dir: %s", repo_dir)
         shutil.rmtree(repo_dir)
 
-    results = []
+    results: list[dict] = []
     n_validated = 0
 
     for i, inst in enumerate(ordered):
         if max_tasks and n_validated >= max_tasks:
-            logger.info("Reached max_tasks=%d, stopping onboarding", max_tasks)
+            logger.info("Reached max_tasks=%d, stopping seed stage", max_tasks)
             break
 
         pull_num = inst.get("pull_number", 0)
         has_existing_image = inst in with_img
         logger.info(
-            "--- Onboarding PR #%d (%d/%d) [image=%s] ---",
+            "--- Seeding PR #%d (%d/%d) [image=%s] ---",
             pull_num, i + 1, len(ordered),
-            "exists" if has_existing_image else "needs build",
+            "cached" if has_existing_image else "will build",
         )
 
         try:
@@ -292,33 +289,17 @@ def stage_seed(run_dir: Path, config: dict) -> dict:
                 inst, repo_name, repo_url,
                 dataset_dir=dataset_dir,
                 model_name=model,
-                install_cmd=config.get("install_cmd",
-                    'pip install -e ".[test]" || pip install -e . && pip install pytest'),
-                reinstall_cmd=config.get("reinstall_cmd",
-                    'pip install -e ".[test]" || pip install -e .\npip install pytest pytest-xdist pytest_mock'),
-                base_image=config.get("base_image", "python:3.11-slim"),
-                system_deps=config.get("system_deps", "git curl build-essential"),
-                use_swesmith=use_swesmith,
+                install_cmd=config.get("install_cmd", ""),
                 swesmith_image=config.get("swesmith_image"),
             )
         except Exception as e:
-            logger.error("Convert failed for PR #%d: %s", pull_num, e)
+            logger.error("Seed failed for PR #%d: %s", pull_num, e)
             results.append({"pull_number": pull_num, "status": "convert_failed",
                             "error": str(e)})
             continue
 
         entry = {"pull_number": pull_num, "task_dir": str(task_dir),
                  "had_existing_image": has_existing_image}
-
-        need_build = not skip_build and not has_existing_image and not use_swesmith
-        if need_build:
-            ok, err = build_task_image(repo_name, pull_num, dataset_dir)
-            if not ok:
-                logger.error("Build failed for PR #%d: %s", pull_num, err)
-                entry["status"] = "build_failed"
-                entry["error"] = err
-                results.append(entry)
-                continue
 
         if not skip_validate:
             val = validate_task(repo_name, pull_num, dataset_dir,
@@ -657,10 +638,12 @@ def main() -> None:
     )
     parser.add_argument("--repo", required=True,
                         help="GitHub owner/repo (e.g. pallets/flask)")
-    parser.add_argument("--repo-name", required=True,
-                        help="CooperBench dataset name (e.g. flask_task)")
-    parser.add_argument("--repo-url", required=True,
-                        help="Git clone URL")
+    parser.add_argument("--repo-name",
+                        help="Dataset dir name; default derived from --repo "
+                             "(e.g. pallets/flask -> flask_task)")
+    parser.add_argument("--repo-url",
+                        help="Git clone URL; default derived from --repo "
+                             "(https://github.com/<repo>.git)")
 
     parser.add_argument("--stage", choices=STAGES,
                         help="Run only this stage (default: all stages)")
@@ -669,16 +652,12 @@ def main() -> None:
 
     parser.add_argument("--max-pulls", type=int, default=2000)
     parser.add_argument("--model", default="gemini/gemini-3-flash-preview")
-    parser.add_argument("--skip-build", action="store_true",
-                        help="Skip Docker image building (use existing images)")
     parser.add_argument("--skip-validate", action="store_true",
-                        help="Skip Docker validation of onboarded tasks")
+                        help="Skip Docker validation of seeded tasks")
     parser.add_argument("--clear-dataset", action="store_true",
-                        help="Clear existing dataset dir before onboarding")
+                        help="Clear existing dataset dir before seeding")
     parser.add_argument("--max-tasks", type=int, default=0,
-                        help="Stop onboarding after this many validated tasks (0=unlimited)")
-    parser.add_argument("--available-images", type=int, nargs="*",
-                        help="Task IDs (PR numbers) with existing Docker images (deprecated, auto-detected)")
+                        help="Stop seeding after this many validated tasks (0=unlimited)")
 
     parser.add_argument("--target-features", type=int, default=8)
     parser.add_argument("--max-features", type=int, default=12)
@@ -688,17 +667,13 @@ def main() -> None:
                         help="Number of tasks to run in parallel in controller stage")
     parser.add_argument("--timeout", type=int, default=600)
 
-    # SWE-smith integration
-    parser.add_argument("--use-swesmith", action="store_true",
-                        help="Use SWE-smith converted base images (Tier 2) instead of building from Dockerfile")
+    # SWE-smith integration (always on — the pipeline only supports
+    # SWE-smith-backed images)
     parser.add_argument("--swesmith-image",
-                        help="SWE-smith source image name (for 'convert base' reference only, "
-                             "not used at pipeline runtime)")
-
-    parser.add_argument("--install-cmd")
-    parser.add_argument("--reinstall-cmd")
-    parser.add_argument("--base-image", default="python:3.11-slim")
-    parser.add_argument("--system-deps", default="git curl build-essential")
+                        help="Override the auto-resolved SWE-smith source image.")
+    parser.add_argument("--install-cmd",
+                        help="Per-task install command run once in stage 3.  "
+                             "Default is derived from the repo's SWE-smith profile.")
 
     parser.add_argument("--verbose", "-v", action="store_true")
 
@@ -724,33 +699,41 @@ def main() -> None:
                  "httpx", "openai", "google", "grpc"):
         logging.getLogger(name).setLevel(logging.WARNING)
 
+    # Resolve per-repo defaults (repo_name, repo_url, runner_type, install_cmd,
+    # swesmith_image) from the SWE-smith profile.  Explicit flags still win.
+    from cooperdata.utils import resolve_repo_config
+    rc = resolve_repo_config(
+        args.repo,
+        repo_name=args.repo_name,
+        repo_url=args.repo_url,
+        install_cmd=args.install_cmd,
+        swesmith_image=args.swesmith_image,
+    )
+    logger.info(
+        "Resolved: %s -> repo_name=%s, runner=%s, swesmith=%s, install_cmd=%r",
+        args.repo, rc.repo_name, rc.runner_type,
+        rc.swesmith_image or "(none)", rc.install_cmd,
+    )
+
     config = {
-        "repo": args.repo,
-        "repo_name": args.repo_name,
-        "repo_url": args.repo_url,
+        "repo": rc.repo,
+        "repo_name": rc.repo_name,
+        "repo_url": rc.repo_url,
+        "install_cmd": rc.install_cmd,
+        "swesmith_image": rc.swesmith_image,
+        "runner_type": rc.runner_type,
         "max_pulls": args.max_pulls,
         "model": args.model,
-        "skip_build": args.skip_build,
         "skip_validate": args.skip_validate,
         "max_tasks": args.max_tasks,
         "clear_dataset": args.clear_dataset,
-        "available_images": args.available_images or [],
-        "use_swesmith": args.use_swesmith,
-        "swesmith_image": args.swesmith_image,
         "target_features": args.target_features,
         "max_features": args.max_features,
         "max_cost": args.max_cost,
         "max_failures": args.max_failures,
         "concurrency": args.concurrency,
         "timeout": args.timeout,
-
-        "base_image": args.base_image,
-        "system_deps": args.system_deps,
     }
-    if args.install_cmd:
-        config["install_cmd"] = args.install_cmd
-    if args.reinstall_cmd:
-        config["reinstall_cmd"] = args.reinstall_cmd
 
     if args.stage:
         stages = [args.stage]
