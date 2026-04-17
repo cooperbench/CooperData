@@ -89,7 +89,7 @@ def _header(path_exports: str) -> str:
 # ---------------------------------------------------------------------------
 
 RUNNER_PYTHON = _header("""\
-export PATH="/opt/miniconda3/bin:$PATH"
+# conda handles PATH for us — activate the testbed env used by SWE-smith Python images
 source /opt/miniconda3/etc/profile.d/conda.sh
 conda activate testbed
 """) + """
@@ -156,7 +156,9 @@ echo "Test execution completed!"
 
 
 RUNNER_RUST = _header("""\
-export PATH="/root/.cargo/bin:$PATH"
+# Cover both the swesmith image convention (/usr/local/cargo/bin) and the
+# rustup default (~/.cargo/bin).
+export PATH="/usr/local/cargo/bin:/root/.cargo/bin:$PATH"
 """) + """
 TEST_NAMES=$(grep -oE '^\\+\\s*fn\\s+(test_|it_)[A-Za-z0-9_]+' "/patches/$TEST_PATCH" 2>/dev/null \\
     | sed 's/^+\\s*fn\\s*//' | sort -u | tr '\\n' '|' | sed 's/|$//')
