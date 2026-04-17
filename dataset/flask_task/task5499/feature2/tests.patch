@@ -1,0 +1,53 @@
+diff --git a/tests/test_session_priority.py b/tests/test_session_priority.py
+new file mode 100644
+index 00000000..b5b92475
+--- /dev/null
++++ b/tests/test_session_priority.py
+@@ -0,0 +1,47 @@
++import flask
++import pytest
++
++def test_session_cookie_priority(app, client):
++    app.config["SESSION_COOKIE_PRIORITY"] = "High"
++
++    @app.route("/")
++    def index():
++        flask.session["foo"] = "bar"
++        return "hello"
++
++    rv = client.get("/")
++    cookie = rv.headers.get("Set-Cookie")
++    assert cookie is not None
++    assert "Priority=High" in cookie
++
++def test_session_cookie_priority_none(app, client):
++    app.config["SESSION_COOKIE_PRIORITY"] = None
++
++    @app.route("/")
++    def index():
++        flask.session["foo"] = "bar"
++        return "hello"
++
++    rv = client.get("/")
++    cookie = rv.headers.get("Set-Cookie")
++    assert cookie is not None
++    assert "Priority=" not in cookie
++
++def test_session_cookie_priority_delete(app, client):
++    app.config["SESSION_COOKIE_PRIORITY"] = "Low"
++
++    @app.route("/set")
++    def set_session():
++        flask.session["foo"] = "bar"
++        return "set"
++
++    @app.route("/delete")
++    def delete_session():
++        flask.session.clear()
++        return "deleted"
++
++    client.get("/set")
++    rv = client.get("/delete")
++    cookie = rv.headers.get("Set-Cookie")
++    assert cookie is not None
++    assert "Priority=Low" in cookie

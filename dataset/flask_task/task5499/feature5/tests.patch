@@ -1,0 +1,56 @@
+diff --git a/tests/test_sameparty_cookie.py b/tests/test_sameparty_cookie.py
+new file mode 100644
+index 00000000..263212e7
+--- /dev/null
++++ b/tests/test_sameparty_cookie.py
+@@ -0,0 +1,50 @@
++import pytest
++from flask import Flask, session
++
++def test_sameparty_cookie_config(app, client):
++    app.config["SESSION_COOKIE_SAMEPARTY"] = True
++    app.secret_key = "test"
++
++    @app.route("/")
++    def index():
++        session["foo"] = "bar"
++        return "hello"
++
++    response = client.get("/")
++    cookie = response.headers.get("Set-Cookie")
++    assert "SameParty" in cookie
++
++def test_sameparty_cookie_manual(app, client):
++    @app.route("/")
++    def index():
++        resp = app.make_response("hello")
++        resp.set_cookie("foo", "bar", sameparty=True)
++        return resp
++
++    response = client.get("/")
++    cookie = response.headers.get("Set-Cookie")
++    assert "SameParty" in cookie
++
++def test_sameparty_cookie_default_off(app, client):
++    app.secret_key = "test"
++
++    @app.route("/")
++    def index():
++        session["foo"] = "bar"
++        return "hello"
++
++    response = client.get("/")
++    cookie = response.headers.get("Set-Cookie")
++    assert "SameParty" not in cookie
++
++def test_delete_cookie_sameparty(app, client):
++    @app.route("/")
++    def index():
++        resp = app.make_response("hello")
++        resp.delete_cookie("foo", sameparty=True)
++        return resp
++
++    response = client.get("/")
++    cookie = response.headers.get("Set-Cookie")
++    assert "SameParty" in cookie
++    assert "foo=; Expires=" in cookie or "foo=; Max-Age=0" in cookie

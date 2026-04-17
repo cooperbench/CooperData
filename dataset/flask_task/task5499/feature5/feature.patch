@@ -1,0 +1,119 @@
+diff --git a/src/flask/app.py b/src/flask/app.py
+index 8074ed4d..bfa03edd 100644
+--- a/src/flask/app.py
++++ b/src/flask/app.py
+@@ -189,6 +189,7 @@ class Flask(App):
+             "SESSION_COOKIE_PATH": None,
+             "SESSION_COOKIE_HTTPONLY": True,
+             "SESSION_COOKIE_SECURE": False,
++            "SESSION_COOKIE_SAMEPARTY": False,
+             "SESSION_COOKIE_SAMESITE": None,
+             "SESSION_REFRESH_EACH_REQUEST": True,
+             "MAX_CONTENT_LENGTH": None,
+diff --git a/src/flask/sessions.py b/src/flask/sessions.py
+index 05b367a2..33ec6335 100644
+--- a/src/flask/sessions.py
++++ b/src/flask/sessions.py
+@@ -211,6 +211,13 @@ class SessionInterface:
+         """
+         return app.config["SESSION_COOKIE_HTTPONLY"]  # type: ignore[no-any-return]
+ 
++    def get_cookie_sameparty(self, app: Flask) -> bool:
++        """Returns the value of the ``SESSION_COOKIE_SAMEPARTY`` setting.
++
++        .. versionadded:: 3.1
++        """
++        return app.config["SESSION_COOKIE_SAMEPARTY"]  # type: ignore[no-any-return]
++
+     def get_cookie_secure(self, app: Flask) -> bool:
+         """Returns True if the cookie should be secure.  This currently
+         just returns the value of the ``SESSION_COOKIE_SECURE`` setting.
+@@ -338,6 +345,7 @@ class SecureCookieSessionInterface(SessionInterface):
+         domain = self.get_cookie_domain(app)
+         path = self.get_cookie_path(app)
+         secure = self.get_cookie_secure(app)
++        sameparty = self.get_cookie_sameparty(app)
+         samesite = self.get_cookie_samesite(app)
+         httponly = self.get_cookie_httponly(app)
+ 
+@@ -356,6 +364,7 @@ class SecureCookieSessionInterface(SessionInterface):
+                     secure=secure,
+                     samesite=samesite,
+                     httponly=httponly,
++                    sameparty=sameparty,
+                 )
+                 response.vary.add("Cookie")
+ 
+@@ -375,5 +384,6 @@ class SecureCookieSessionInterface(SessionInterface):
+             path=path,
+             secure=secure,
+             samesite=samesite,
++            sameparty=sameparty,
+         )
+         response.vary.add("Cookie")
+diff --git a/src/flask/wrappers.py b/src/flask/wrappers.py
+index bab61029..799b6d46 100644
+--- a/src/flask/wrappers.py
++++ b/src/flask/wrappers.py
+@@ -255,3 +255,61 @@ class Response(ResponseBase):
+ 
+         # return Werkzeug's default when not in an app context
+         return super().max_cookie_size
++
++    def set_cookie(
++        self,
++        key: str,
++        value: str = "",
++        max_age: t.Any | None = None,
++        expires: t.Any | None = None,
++        path: str | None = "/",
++        domain: str | None = None,
++        secure: bool = False,
++        httponly: bool = False,
++        samesite: str | None = None,
++        sameparty: bool = False,
++        **kwargs: t.Any,
++    ) -> None:
++        super().set_cookie(
++            key,
++            value,
++            max_age=max_age,
++            expires=expires,
++            path=path,
++            domain=domain,
++            secure=secure,
++            httponly=httponly,
++            samesite=samesite,
++            **kwargs,
++        )
++        if sameparty:
++            headers = self.headers.getlist("Set-Cookie")
++            if headers:
++                headers[-1] = f"{headers[-1]}; SameParty"
++                self.headers.setlist("Set-Cookie", headers)
++
++    def delete_cookie(
++        self,
++        key: str,
++        path: str = "/",
++        domain: str | None = None,
++        secure: bool = False,
++        httponly: bool = False,
++        samesite: str | None = None,
++        sameparty: bool = False,
++        **kwargs: t.Any,
++    ) -> None:
++        super().delete_cookie(
++            key,
++            path=path,
++            domain=domain,
++            secure=secure,
++            httponly=httponly,
++            samesite=samesite,
++            **kwargs,
++        )
++        if sameparty:
++            headers = self.headers.getlist("Set-Cookie")
++            if headers:
++                headers[-1] = f"{headers[-1]}; SameParty"
++                self.headers.setlist("Set-Cookie", headers)

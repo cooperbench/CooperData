@@ -1,0 +1,52 @@
+diff --git a/tests/test_cookie_comment.py b/tests/test_cookie_comment.py
+new file mode 100644
+index 00000000..fee3f9f7
+--- /dev/null
++++ b/tests/test_cookie_comment.py
+@@ -0,0 +1,46 @@
++import pytest
++from flask import Flask
++
++def test_session_cookie_comment():
++    app = Flask(__name__)
++    app.config["SECRET_KEY"] = "test"
++    app.config["SESSION_COOKIE_COMMENT"] = "SessionCookieComment"
++
++    @app.route("/set")
++    def set_session():
++        from flask import session
++        session["foo"] = "bar"
++        return "set"
++
++    client = app.test_client()
++    resp = client.get("/set")
++    cookie = resp.headers.get("Set-Cookie")
++    assert "Comment=SessionCookieComment" in cookie
++
++def test_response_set_cookie_comment():
++    app = Flask(__name__)
++
++    @app.route("/set")
++    def set_cookie():
++        resp = app.make_response("set")
++        resp.set_cookie("foo", "bar", comment="CustomComment")
++        return resp
++
++    client = app.test_client()
++    resp = client.get("/set")
++    cookie = resp.headers.get("Set-Cookie")
++    assert "Comment=CustomComment" in cookie
++
++def test_response_delete_cookie_comment():
++    app = Flask(__name__)
++
++    @app.route("/delete")
++    def delete_cookie():
++        resp = app.make_response("delete")
++        resp.delete_cookie("foo", comment="DeleteComment")
++        return resp
++
++    client = app.test_client()
++    resp = client.get("/delete")
++    cookie = resp.headers.get("Set-Cookie")
++    assert "Comment=DeleteComment" in cookie
