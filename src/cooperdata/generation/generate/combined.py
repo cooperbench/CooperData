@@ -1,0 +1,222 @@
+"""Combined-patch stage — produce one patch that implements every feature.
+
+Runs after the controller finishes generating the feature set.  Flow:
+
+1. Pre-seed every feature/test patch into /patches/ in the task's image.
+2. Run ``mini-swe-agent`` to apply all feature patches, resolve conflicts,
+   and write ``/patches/combined.patch`` once it has verified (inside its
+   own sandbox) that every feature's tests pass.
+3. Extract ``/patches/combined.patch``.
+4. **External verification**: in a fresh container, apply the extracted
+   patch + each feature's ``tests.patch`` and run the tests via the
+   language-aware verbose runner.  Every feature's expected tests must
+   pass.  Only then is the patch saved as ``combined.patch``.
+
+If external verification fails, the candidate patch is saved as
+``combined.candidate.patch`` for audit and the task is left without a
+validated joint solution.
+"""
+from __future__ import annotations
+
+import base64
+import json
+import logging
+from dataclasses import dataclass
+from pathlib import Path
+
+from cooperdata.eval.container import copy_file_from_container
+from cooperdata.eval.verify import verify_combined
+from cooperdata.utils import get_image_name
+
+logger = logging.getLogger(__name__)
+
+
+@dataclass
+class CombinedResult:
+    """Outcome of combined-patch generation + verification."""
+
+    task: str
+    verified: bool = False
+    bytes: int = 0
+    failure_reason: str | None = None
+    failing_features: list[int] | None = None
+
+
+def _load_feature_patches(task_dir: Path) -> list[tuple[int, str, str]]:
+    out: list[tuple[int, str, str]] = []
+    for fdir in sorted(p for p in task_dir.iterdir()
+                       if p.is_dir() and p.name.startswith("feature")):
+        fp = fdir / "feature.patch"
+        tp = fdir / "tests.patch"
+        if not (fp.exists() and tp.exists()):
+            continue
+        try:
+            fid = int(fdir.name.removeprefix("feature"))
+        except ValueError:
+            continue
+        out.append((fid, fp.read_text(), tp.read_text()))
+    return out
+
+
+def _build_prompt(patches: list[tuple[int, str, str]]) -> str:
+    feature_patches_block = "\n".join(
+        f"# Feature {fid}\n```diff\n{fp[:3000]}\n```" for fid, fp, _ in patches
+    )
+    apply_lines = "\n".join(
+        f"     git apply /patches/feature{fid}_feature.patch"
+        for fid, _, _ in patches
+    )
+    runner_lines = "\n".join(
+        f"     bash /usr/local/bin/runner.sh feature{fid}_tests.patch combined.patch"
+        for fid, _, _ in patches
+    )
+    files_lines = "\n".join(
+        f"  /patches/feature{fid}_feature.patch  /patches/feature{fid}_tests.patch"
+        for fid, _, _ in patches
+    )
+    return f"""\
+You are resolving merge conflicts between {len(patches)} features applied simultaneously.
+
+Your goal: produce a single combined feature patch (code changes only, no test
+changes) such that when applied alongside each feature's test patch, ALL tests
+from ALL features pass.
+
+## Feature patches to merge
+
+{feature_patches_block}
+
+## Pre-seeded files (already at /patches/)
+
+{files_lines}
+
+## Steps
+
+1. Apply every feature patch to /workspace/repo, resolving conflicts by hand
+   so the merged code implements every feature correctly:
+{apply_lines}
+
+2. Save the combined feature-only diff:
+     git diff HEAD > /patches/combined.patch
+
+3. Verify EVERY feature's tests pass against that combined patch:
+{runner_lines}
+   Every command must exit 0.
+
+4. Once every test passes, print the exact marker on its own line:
+     echo "COMBINED_DONE"
+
+Do NOT stop until every runner.sh call has exited 0 and you have printed COMBINED_DONE.
+"""
+
+
+def generate_combined_patch(
+    task_dir: Path,
+    repo_name: str,
+    task_id: int,
+    *,
+    model_name: str = "gemini/gemini-3-flash-preview",
+    cost_limit: float = 1.00,
+    step_limit: int = 80,
+    timeout: int = 600,
+) -> CombinedResult:
+    """Produce combined.patch for one task, with external verification.
+
+    Writes into *task_dir*:
+      * ``combined.patch`` — the validated joint patch (only on success).
+      * ``combined.candidate.patch`` — the agent's unverified output (only on failure).
+      * ``combined_verification.json`` — per-feature test results.
+    """
+    from minisweagent.agents.default import DefaultAgent
+    from minisweagent.environments.docker import DockerEnvironment
+    from minisweagent.models.litellm_model import LitellmModel
+
+    result = CombinedResult(task=f"{repo_name}/task{task_id}")
+
+    patches = _load_feature_patches(task_dir)
+    if len(patches) < 2:
+        result.failure_reason = "too_few_features"
+        logger.warning("%s: only %d feature(s), skipping combined stage",
+                       result.task, len(patches))
+        return result
+
+    image = get_image_name(repo_name, task_id)
+    logger.info("%s: generating combined.patch (%d features) …",
+                result.task, len(patches))
+
+    # --- Agent run: produce candidate patch ------------------------------
+    combined_content: str | None = None
+    env = None
+    try:
+        env = DockerEnvironment(
+            image=image,
+            cwd="/workspace/repo",
+            run_args=["--rm", "--entrypoint", ""],
+            forward_env=["GEMINI_API_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY"],
+        )
+        for fid, fp, tp in patches:
+            for name, content in [(f"feature{fid}_feature.patch", fp),
+                                   (f"feature{fid}_tests.patch", tp)]:
+                encoded = base64.b64encode(content.encode()).decode()
+                env.execute({
+                    "command": f"mkdir -p /patches && "
+                               f"echo '{encoded}' | base64 -d > /patches/{name}",
+                })
+
+        agent = DefaultAgent(
+            LitellmModel(model_name=model_name),
+            env,
+            step_limit=step_limit,
+            cost_limit=cost_limit,
+        )
+        agent.run(task=_build_prompt(patches))
+
+        if env.container_id:
+            combined_content = copy_file_from_container(
+                env.container_id, "/patches/combined.patch",
+            )
+    except Exception:
+        logger.exception("%s: agent run failed", result.task)
+        result.failure_reason = "agent_exception"
+    finally:
+        if env is not None:
+            try:
+                env.cleanup()
+            except Exception:
+                pass
+
+    if not combined_content or not combined_content.strip():
+        result.failure_reason = result.failure_reason or "empty_patch"
+        logger.warning("%s: agent produced no patch", result.task)
+        return result
+
+    result.bytes = len(combined_content)
+
+    # --- External verification -------------------------------------------
+    logger.info("%s: verifying combined.patch externally …", result.task)
+    verification = verify_combined(
+        repo_name, task_id, combined_content,
+        [(fid, tp) for fid, _, tp in patches],
+        image=image, test_timeout=timeout,
+    )
+    (task_dir / "combined_verification.json").write_text(
+        json.dumps(verification, indent=2, default=str)
+    )
+
+    if verification.get("verified"):
+        (task_dir / "combined.patch").write_text(combined_content)
+        result.verified = True
+        logger.info("%s: combined.patch VERIFIED (%d bytes)",
+                    result.task, len(combined_content))
+    else:
+        (task_dir / "combined.candidate.patch").write_text(combined_content)
+        failing = [fid for fid, r in (verification.get("per_feature") or {}).items()
+                   if not r.get("passed")]
+        result.failure_reason = "external_verification_failed"
+        result.failing_features = failing
+        logger.warning("%s: combined.patch FAILED verification (failing features: %s)",
+                       result.task, failing)
+
+    return result
+
+
+__all__ = ["CombinedResult", "generate_combined_patch"]

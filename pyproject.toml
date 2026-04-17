@@ -1,0 +1,45 @@
+[project]
+name = "cooperdata"
+description = "Data generation pipeline for CooperBench benchmark tasks"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dynamic = ["version"]
+authors = [
+    {name = "CooperBench team"},
+]
+dependencies = [
+    "docker>=7.0",
+    "litellm>=1.0",
+    "mini-swe-agent>=2.0",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/cooperdata/__about__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cooperdata"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["cooperdata"]
