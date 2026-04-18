@@ -1,16 +1,23 @@
 """Serve Qwen3.5-9B on Modal with vLLM (32K context, single H100).
 
 Used as the CooperBench baseline model for task validation runs: each
-candidate task is scored with `cooperbench run --setting solo|coop` against
-this endpoint before promotion.
+candidate task is scored with ``cooperbench run --setting solo|coop``
+against this endpoint before promotion.
 
-Usage:
-    modal deploy scripts/serve_qwen_modal.py       # long-running endpoint
-    modal run scripts/serve_qwen_modal.py          # one-shot smoke test
+Deploy (long-running persistent endpoint)::
 
-Endpoint is OpenAI-compatible at ``{serve.web_url}/v1``.
-Set ``OPENAI_API_KEY=<anything>`` and
-``OPENAI_API_BASE=<serve.web_url>/v1`` in the client.
+    modal deploy src/cooperdata/eval/serve/qwen_modal.py
+
+Smoke-test the serve function::
+
+    modal run src/cooperdata/eval/serve/qwen_modal.py
+
+Endpoint is OpenAI-compatible at ``{serve.web_url}/v1``.  To point
+LiteLLM / cooperbench at it::
+
+    MSWEA_MODEL_API_BASE=<serve.web_url>/v1 \\
+    OPENAI_API_KEY=any-non-empty-string \\
+    cooperbench run -m openai/Qwen/Qwen3.5-9B ...
 """
 
 import modal
