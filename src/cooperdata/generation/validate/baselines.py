@@ -166,6 +166,7 @@ def _run_cooperbench(
     model: str,
     agent_config: Path,
     dataset_root: Path,
+    logs_root: Path,
     timeout: int,
 ) -> subprocess.CompletedProcess:
     """Invoke ``cooperbench run`` for one (setting, pair) and return the result."""
@@ -180,6 +181,7 @@ def _run_cooperbench(
         "-m", model,
         "--agent-config", str(agent_config),
         "--dataset-dir", str(dataset_root),
+        "--log-dir", str(logs_root),
         "-n", run_name,
         "--force",
     ]
@@ -189,13 +191,13 @@ def _run_cooperbench(
     return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
 
 
-def _parse_trial_result(run_name: str) -> tuple[bool, float, str | None]:
-    """Read ``logs/<run_name>/.../eval.json`` and ``result.json``.
+def _parse_trial_result(logs_root: Path, run_name: str) -> tuple[bool, float, str | None]:
+    """Read ``<logs_root>/<run_name>/.../eval.json`` and ``result.json``.
 
     Single (pair, setting, trial) invocation, so there is exactly one
     eval.json somewhere in the run's subtree.
     """
-    log_dir = Path("logs") / run_name
+    log_dir = logs_root / run_name
     if not log_dir.exists():
         return False, 0.0, f"{log_dir} missing"
 
@@ -264,6 +266,12 @@ def validate_task(
     # dirs); we derive it by going up two levels.
     dataset_root = task_dir.resolve().parent.parent
 
+    # Where cooperbench should write run logs.  Default to logs/validate/
+    # so every trial for every task lands in one flat place — easy to
+    # harvest later as SFT data.
+    logs_root = stage_dir if stage_dir is not None else Path("logs/validate")
+    logs_root.mkdir(parents=True, exist_ok=True)
+
     # Transient agent-config YAML points at the baseline endpoint.
     tmp = Path(tempfile.mkdtemp(prefix="cooperdata-validate-"))
     cfg_path = tmp / "baseline_agent.yaml"
@@ -304,28 +312,16 @@ def validate_task(
                     model=model,
                     agent_config=cfg_path,
                     dataset_root=dataset_root,
+                    logs_root=logs_root,
                     timeout=timeout,
                 )
-                passed, cost, err = _parse_trial_result(run_name)
+                passed, cost, err = _parse_trial_result(logs_root, run_name)
                 if not passed and err is None and r.returncode != 0:
                     err = (r.stderr or r.stdout or "")[-500:].strip() or f"exit={r.returncode}"
             except subprocess.TimeoutExpired:
                 passed, cost, err = False, 0.0, "timeout"
             except Exception as e:
                 passed, cost, err = False, 0.0, f"exception: {e}"
-
-            # Move cooperbench's output from logs/<run_name> (its default)
-            # into stage_dir/<run_name> so every baseline trajectory for
-            # every task sits under a single top-level folder — easy to
-            # grab later for SFT data extraction.
-            if stage_dir is not None:
-                src = Path("logs") / run_name
-                if src.exists():
-                    stage_dir.mkdir(parents=True, exist_ok=True)
-                    dest = stage_dir / run_name
-                    if dest.exists():
-                        shutil.rmtree(dest)
-                    shutil.move(str(src), str(dest))
 
             return TrialResult(
                 setting=setting, pair=pair, trial=trial,

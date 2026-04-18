@@ -71,8 +71,11 @@ def serve():
         "bfloat16",
         "--language-model-only",
         "--enable-auto-tool-choice",
+        # Qwen3.5-9B is a standard chat model and emits Hermes-style
+        # <tool_call>{...}</tool_call> blocks (the qwen3_coder parser
+        # only matches the Coder-family XML-ish wrapper).
         "--tool-call-parser",
-        "qwen3_coder",
+        "hermes",
         "--reasoning-parser",
         "qwen3",
         "--enable-prefix-caching",
