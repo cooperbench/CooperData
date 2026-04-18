@@ -1,8 +1,7 @@
 """Serve Qwen3.5-9B on Modal with vLLM (32K context, single H100).
 
-Used as the CooperBench baseline model for task validation runs: each
-candidate task is scored with ``cooperbench run --setting solo|coop``
-against this endpoint before promotion.
+Used as the baseline model for task validation runs: each candidate task
+is scored against this endpoint before promotion.
 
 Deploy (long-running persistent endpoint)::
 
@@ -12,12 +11,12 @@ Smoke-test the serve function::
 
     modal run src/cooperdata/eval/serve/qwen_modal.py
 
-Endpoint is OpenAI-compatible at ``{serve.web_url}/v1``.  To point
-LiteLLM / cooperbench at it::
+Endpoint is OpenAI-compatible at ``{serve.web_url}/v1``.  Point any
+LiteLLM-backed client at it with::
 
-    MSWEA_MODEL_API_BASE=<serve.web_url>/v1 \\
+    OPENAI_API_BASE=<serve.web_url>/v1 \\
     OPENAI_API_KEY=any-non-empty-string \\
-    cooperbench run -m openai/Qwen/Qwen3.5-9B ...
+    ... -m openai/Qwen/Qwen3.5-9B ...
 """
 
 import modal
@@ -35,7 +34,7 @@ vllm_image = (
     .env({"HF_XET_HIGH_PERFORMANCE": "1"})
 )
 
-app = modal.App("cooperbench-qwen35-9b-32k")
+app = modal.App("qwen35-9b-32k")
 
 hf_cache_vol = modal.Volume.from_name("huggingface-cache", create_if_missing=True)
 vllm_cache_vol = modal.Volume.from_name("vllm-cache", create_if_missing=True)
