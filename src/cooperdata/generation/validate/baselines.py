@@ -142,6 +142,11 @@ def _write_agent_config(dest: Path) -> None:
                 "api_key": os.environ.get("BASELINE_API_KEY", "EMPTY"),
                 "drop_params": True,
                 "allowed_openai_params": ["tools", "tool_choice"],
+                # mini_swe_agent_v2 requires every turn to emit a tool
+                # call (its error template literally says so).  Force it
+                # — with tool_choice=auto the small Qwen sometimes
+                # answers in prose and we'd retry until context blows.
+                "tool_choice": "required",
                 "chat_template_kwargs": {"enable_thinking": False},
             }
         }
