@@ -124,6 +124,12 @@ def _write_agent_config(dest: Path) -> None:
             "/v1 suffix)."
         )
     cfg = {
+        # Trigger context compaction well before the 32K server ceiling so
+        # a single large observation (e.g. a recursive `ls` dump) can't
+        # push us past the limit between turns.  Default is 28000.
+        "agent": {
+            "compaction_token_trigger": 26000,
+        },
         "model": {
             "model_kwargs": {
                 "api_base": api_base,
