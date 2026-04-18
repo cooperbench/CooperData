@@ -64,7 +64,12 @@ def _pr_exists(branch: str) -> bool:
 
 def _task_verified(task_dir: Path) -> bool:
     """True if the task is viable: has combined.patch and its verification
-    (noop/oracle per feature, 3-way merge per pair, combined check) all passed."""
+    (noop/oracle per feature, 3-way merge per pair, combined check) all passed.
+
+    ``baseline.json`` (stage 6 pass@N) is rendered into the PR body when
+    present but is **not** a promotion gate — even all-zero baseline
+    results are valid to review.
+    """
     if not (task_dir / "combined.patch").exists():
         return False
     verif_path = task_dir / "verification.json"
@@ -226,6 +231,45 @@ def _format_verification(task_dir: Path) -> str:
     return "\n".join(lines)
 
 
+def _format_baseline(task_dir: Path) -> str:
+    """Render baseline.json (stage 6 agent-run validation) into a markdown block."""
+    path = task_dir / "baseline.json"
+    if not path.exists():
+        return ""
+    try:
+        b = json.loads(path.read_text())
+    except Exception as e:
+        return f"_Could not read baseline.json: {e}_"
+
+    lines: list[str] = []
+    lines.append(
+        f"**Model:** `{b.get('model','?')}` · "
+        f"pass@{b.get('n_trials','?')} · "
+        f"cost ${b.get('total_cost',0):.2f}"
+    )
+    lines.append(
+        f"- Solo: any pair solved ≥1×? **{_bool(b.get('solo_any_pass'))}**"
+    )
+    lines.append(
+        f"- Coop (with git collaboration): any pair solved ≥1×? **{_bool(b.get('coop_any_pass'))}**"
+    )
+
+    pairs = b.get("pairs") or []
+    if pairs:
+        n = b.get("n_trials", 0)
+        solo = b.get("solo_pass_at_k") or {}
+        coop = b.get("coop_pass_at_k") or {}
+        lines.append("")
+        lines.append(f"#### Per-pair pass@{n}")
+        lines.append(f"| Pair | Solo | Coop |")
+        lines.append("|:----:|:----:|:----:|")
+        for p in pairs:
+            a, bb = p
+            key = f"{a},{bb}"
+            lines.append(f"| f{a} vs f{bb} | {solo.get(key, 0)}/{n} | {coop.get(key, 0)}/{n} |")
+    return "\n".join(lines)
+
+
 def _build_pr_body(task_dir: Path, repo_name: str, task_id: int) -> str:
     """Build a PR body that tells a reviewer exactly what to look at."""
     task_label = f"{repo_name}/task{task_id}"
@@ -267,6 +311,10 @@ def _build_pr_body(task_dir: Path, repo_name: str, task_id: int) -> str:
 
     sections.append("### Verification results\n" + _format_verification(task_dir))
 
+    baseline_block = _format_baseline(task_dir)
+    if baseline_block:
+        sections.append("### Agent baseline (pass@N)\n" + baseline_block)
+
     sections.append(
         "### Files in this PR\n"
         "- `feature*/feature.md` — human-readable spec\n"
@@ -274,6 +322,7 @@ def _build_pr_body(task_dir: Path, repo_name: str, task_id: int) -> str:
         "- `feature*/tests.patch` — gold tests\n"
         "- `combined.patch` — single patch implementing all features\n"
         "- `verification.json` — noop/oracle per feature, pair conflicts, combined test results\n"
+        "- `baseline.json` — pass@N results from agent-run validation\n"
         "- `controller_log.json` — generation history and entanglement graph\n"
         "- `Dockerfile`, `runner.sh` — self-contained build + test recipe"
     )

@@ -65,6 +65,7 @@ python -m cooperdata.generation.pipeline \
 | 3 | `seed` | For every candidate PR: create `dataset/<repo>_task/task<N>/feature1/` with the PR's gold patches, build the per-task Docker image, and validate that the feature's tests pass. |
 | 4 | `generate` | LLM controller loop per task. `expand` writes a new feature that must (a) have its own tests pass alone and (b) `git merge --no-ff` into conflict markers against **every** existing feature. `decompose` splits a feature into sub-features under the same rule. Runs until `max_features` or the model can't produce more. |
 | 5 | `combine` | For each surviving task, runs `mini-swe-agent` to produce one `combined.patch` that applies every feature's code changes together, then **externally** verifies (in a fresh container) that each feature's `tests.patch` still passes against it. Only saves `combined.patch` if that independent check succeeds. |
+| 6 | `validate` | For every task with a verified `combined.patch`, runs pass@N solo + coop via [`cooperbench`](https://pypi.org/project/cooperbench/) `mini_swe_agent_v2` against a baseline endpoint (defaults to a Modal-served Qwen3.5-9B — see `src/cooperdata/eval/serve/qwen_modal.py`). Writes `baseline.json` to the task dir and stashes full trajectories under `logs/pipeline_runs/<repo>/stage6_validate/task<id>/<setting>/f<a>_<b>/trial<N>/`. A task only gets promoted by `scripts/promote_tasks.py` if at least one of its pairs was solved at least once in either solo or coop — the PR body includes the per-pair pass@N table. |
 
 ### Common flags
 
@@ -77,7 +78,10 @@ python -m cooperdata.generation.pipeline \
 | `--max-features N` | Hard cap. | 12 |
 | `--model MODEL` | LiteLLM-compatible model string. | `gemini/gemini-3-flash-preview` |
 | `--install-cmd CMD` | Per-task reinstall command. E.g. `go build ./...`, `npm install`, `pip install -e .`. | pip install |
-| `--stage NAME` | Run only one stage (`collect`, `filter`, `seed`, `generate`, `combine`). | all |
+| `--stage NAME` | Run only one stage (`collect`, `filter`, `seed`, `generate`, `combine`, `validate`). | all |
+| `--baseline-trials N` | pass@N trials per setting (solo, coop) in `validate`. | 3 |
+| `--baseline-concurrency N` | Parallel cooperbench runs per task in `validate`. | 6 |
+| `--baseline-timeout S` | Per-trial timeout (seconds) in `validate`. | 1800 |
 | `--from-run DIR` | Reuse earlier stages' outputs from a previous run dir. | - |
 | `--concurrency N` | Parallel tasks in `generate`. | 1 |
 
@@ -113,10 +117,22 @@ dataset/<repo>_task/task<N>/                # promoted via PR, tracked in git
 
 ## Promoting tasks to `dataset/`
 
-A task is **viable** only if it has a verified `combined.patch`.
-`scripts/promote_tasks.py` opens one PR per viable task that doesn't already
-have one.  Non-viable tasks stay in `dataset_unverified/` so they can be
-retried or hand-fixed later.
+A task is **viable** only if it has a verified `combined.patch` —
+`verification.json` must report `all_features_valid`, `all_pairs_conflict`,
+and `combined_verified`.  Baseline agent scores (`baseline.json`) are
+rendered into the PR body when present but **do not gate promotion** —
+even all-zero baselines can be opened as PRs so a reviewer can inspect
+hard cases.
+
+Before opening PRs, run the validate stage so `baseline.json` exists and
+the PR body includes the pass@N table:
+
+```bash
+# Runs stage 6 only, against every task already produced by earlier stages.
+uv run python -m cooperdata.generation.pipeline --repo spf13/cobra --stage validate
+```
+
+Then open PRs:
 
 ```bash
 # Preview
@@ -126,10 +142,10 @@ uv run python scripts/promote_tasks.py --dry-run
 uv run python scripts/promote_tasks.py
 ```
 
-Requires the `gh` CLI and a clean working tree.  A reviewer inspects the
-PR's diff (feature patches + combined patch + `verification.json`) and
-merges if the task looks correct.  Merged tasks live in `dataset/` and are
-loaded by the benchmark.
+Requires the `gh` CLI and a clean working tree.  The PR body shows
+`verification.json` results plus the per-pair pass@N table from
+`baseline.json` when available.  A reviewer merges if the task looks
+correct; merged tasks live in `dataset/` and are loaded by the benchmark.
 
 ## Verifying a task
 

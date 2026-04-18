@@ -49,7 +49,7 @@ load_dotenv()
 
 logger = logging.getLogger(__name__)
 
-STAGES = ["collect", "filter", "seed", "generate", "combine"]
+STAGES = ["collect", "filter", "seed", "generate", "combine", "validate"]
 
 
 def _run_dir(repo_name: str) -> Path:
@@ -609,6 +609,96 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Stage 6: Agent-run validation (pass@N solo + coop)
+# ---------------------------------------------------------------------------
+
+def stage_validate(run_dir: Path, config: dict) -> dict:
+    """Run pass@N solo + coop against the baseline endpoint per viable task.
+
+    Only tasks that passed the combine stage (have a verified ``combined.patch``
+    and ``all_features_valid`` / ``all_pairs_conflict`` in their
+    ``verification.json``) are validated.  Writes ``baseline.json`` to each
+    task dir and stashes trajectories under ``stage6_validate/task<id>/``.
+    """
+    from cooperdata.generation.validate import validate_task
+
+    stage_dir = run_dir / "stage6_validate"
+    stage_dir.mkdir(parents=True, exist_ok=True)
+
+    repo_name = config["repo_name"]
+    dataset_dir = Path(config.get("dataset_dir", DEFAULT_DATASET_DIR))
+    repo_dir = dataset_dir / repo_name
+    n_trials = config.get("baseline_trials", 3)
+    timeout = config.get("baseline_timeout", 1800)
+    concurrency = config.get("baseline_concurrency", 6)
+
+    if not repo_dir.exists():
+        logger.warning("No repo dir %s, skipping validate stage", repo_dir)
+        return {"summary": {"tasks": 0, "solo_any": 0, "coop_any": 0}}
+
+    def _viable(td: Path) -> bool:
+        v = td / "verification.json"
+        if not (td / "combined.patch").exists() or not v.exists():
+            return False
+        try:
+            s = json.loads(v.read_text()).get("summary") or {}
+        except Exception:
+            return False
+        return bool(
+            s.get("all_features_valid")
+            and s.get("all_pairs_conflict")
+            and s.get("combined_verified")
+        )
+
+    task_dirs = sorted(td for td in repo_dir.glob("task*") if td.is_dir() and _viable(td))
+    logger.info(
+        "=== Stage 6: VALIDATE — pass@%d solo+coop for %d tasks in %s ===",
+        n_trials, len(task_dirs), repo_name,
+    )
+
+    results: list[dict] = []
+    for td in task_dirs:
+        try:
+            task_id = int(td.name.removeprefix("task"))
+        except ValueError:
+            continue
+        try:
+            baseline = validate_task(
+                td, repo_name, task_id,
+                n_trials=n_trials,
+                timeout=timeout,
+                stage_dir=stage_dir,
+                concurrency=concurrency,
+            )
+            results.append({
+                "task_id": task_id,
+                "solo_any_pass": baseline.any_pass("solo"),
+                "coop_any_pass": baseline.any_pass("coop"),
+                "total_cost": baseline.total_cost,
+                "n_trials": baseline.n_trials,
+            })
+        except Exception as e:
+            logger.exception("Validate failed for task %d", task_id)
+            results.append({"task_id": task_id, "error": str(e)})
+
+    summary = {
+        "tasks": len(results),
+        "solo_any": sum(1 for r in results if r.get("solo_any_pass")),
+        "coop_any": sum(1 for r in results if r.get("coop_any_pass")),
+        "total_cost": sum(r.get("total_cost", 0.0) or 0.0 for r in results),
+    }
+    (stage_dir / "result.json").write_text(
+        json.dumps({"tasks": results, "summary": summary}, indent=2, default=str)
+    )
+    logger.info(
+        "Validate done: %d tasks, solo_any=%d coop_any=%d cost=$%.2f",
+        summary["tasks"], summary["solo_any"], summary["coop_any"],
+        summary["total_cost"],
+    )
+    return {"tasks": results, "summary": summary}
+
+
+# ---------------------------------------------------------------------------
 # Orchestrator
 # ---------------------------------------------------------------------------
 
@@ -618,6 +708,7 @@ STAGE_FUNCS = {
     "seed": stage_seed,
     "generate": stage_generate,
     "combine": stage_combine,
+    "validate": stage_validate,
 }
 
 
@@ -692,6 +783,12 @@ def main() -> None:
     parser.add_argument("--model", default="gemini/gemini-3-flash-preview")
     parser.add_argument("--strong-model", default="claude-opus-4-6",
                         help="Fallback model for combine stage when default model fails.")
+    parser.add_argument("--baseline-trials", type=int, default=3,
+                        help="pass@N trials per setting in stage validate.")
+    parser.add_argument("--baseline-timeout", type=int, default=1800,
+                        help="Per-trial timeout (seconds) in stage validate.")
+    parser.add_argument("--baseline-concurrency", type=int, default=6,
+                        help="Parallel cooperbench runs per task in stage validate.")
     parser.add_argument("--skip-validate", action="store_true",
                         help="Skip Docker validation of seeded tasks")
     parser.add_argument("--clear-dataset", action="store_true",
@@ -765,6 +862,9 @@ def main() -> None:
         "max_pulls": args.max_pulls,
         "model": args.model,
         "strong_model": args.strong_model,
+        "baseline_trials": args.baseline_trials,
+        "baseline_timeout": args.baseline_timeout,
+        "baseline_concurrency": args.baseline_concurrency,
         "skip_validate": args.skip_validate,
         "max_tasks": args.max_tasks,
         "clear_dataset": args.clear_dataset,
