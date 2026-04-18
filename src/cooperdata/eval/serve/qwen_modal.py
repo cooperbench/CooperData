@@ -1,17 +1,13 @@
 """Serve Qwen3.5-9B on Modal with vLLM (32K context, single H100).
 
-Used as the baseline model for task validation runs: each candidate task
-is scored against this endpoint before promotion.
+Used as the baseline model for task validation runs.  The container
+warms on first request and scales down after 15 min of no traffic.
 
-Deploy (long-running persistent endpoint)::
+Deploy::
 
     modal deploy src/cooperdata/eval/serve/qwen_modal.py
 
-Smoke-test the serve function::
-
-    modal run src/cooperdata/eval/serve/qwen_modal.py
-
-Endpoint is OpenAI-compatible at ``{serve.web_url}/v1``.  Point any
+Endpoint is OpenAI-compatible at ``<serve.web_url>/v1``.  Point any
 LiteLLM-backed client at it with::
 
     OPENAI_API_BASE=<serve.web_url>/v1 \\
@@ -85,21 +81,3 @@ def serve():
         "fp8_e4m3",
     ]
     subprocess.Popen(cmd)
-
-
-@app.local_entrypoint()
-def main():
-    import requests
-
-    base_url = serve.web_url
-    print(f"Endpoint: {base_url}")
-
-    data = {
-        "model": MODEL_NAME,
-        "messages": [{"role": "user", "content": "What is 2+2? Answer in one word."}],
-        "max_tokens": 32,
-        "temperature": 0.6,
-    }
-    resp = requests.post(f"{base_url}/v1/chat/completions", json=data)
-    print(f"Response: {resp.json()['choices'][0]['message']['content']}")
-    print(f"\nEndpoint ready: {base_url}/v1")
