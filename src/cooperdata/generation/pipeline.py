@@ -618,12 +618,15 @@ def stage_validate(run_dir: Path, config: dict) -> dict:
     Only tasks that passed the combine stage (have a verified ``combined.patch``
     and ``all_features_valid`` / ``all_pairs_conflict`` in their
     ``verification.json``) are validated.  Writes ``baseline.json`` to each
-    task dir and stashes trajectories under ``stage6_validate/task<id>/``.
+    task dir and stashes every trial's trajectory in a single flat tree at
+    ``logs/validate/<run_name>/`` for easy SFT-data extraction across runs.
+    Writes this stage's own summary to ``run_dir/stage6_validate/result.json``.
     """
     from cooperdata.generation.validate import validate_task
 
     stage_dir = run_dir / "stage6_validate"
     stage_dir.mkdir(parents=True, exist_ok=True)
+    trajectories_dir = Path("logs/validate")
 
     repo_name = config["repo_name"]
     dataset_dir = Path(config.get("dataset_dir", DEFAULT_DATASET_DIR))
@@ -667,7 +670,7 @@ def stage_validate(run_dir: Path, config: dict) -> dict:
                 td, repo_name, task_id,
                 n_trials=n_trials,
                 timeout=timeout,
-                stage_dir=stage_dir,
+                stage_dir=trajectories_dir,
                 concurrency=concurrency,
             )
             results.append({

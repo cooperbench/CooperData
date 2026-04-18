@@ -5,6 +5,13 @@ For each task that has a verified ``combined.patch``, run the cooperbench
 pass@N rates for both the solo and coop settings.  Results are aggregated
 into a per-task ``baseline.json`` and rendered into the promotion PR body.
 
+Every trial's full cooperbench log tree (``result.json``, ``solo.patch``,
+``solo_traj.json`` or the coop equivalents, plus ``eval.json``) is moved
+into ``stage_dir/<run_name>/`` after the run finishes.  The default in
+``pipeline.py`` points this at ``logs/validate/``, so all trajectories
+from every task land under one flat tree — easy to harvest later as SFT
+data.
+
 Env vars (picked up via ``load_dotenv`` in ``pipeline.py``):
 
   * ``BASELINE_URL`` — OpenAI-compatible endpoint, e.g. the Modal
@@ -282,7 +289,7 @@ def validate_task(
         def _run_one(job: tuple[str, tuple[int, int], int]) -> TrialResult:
             setting, pair, trial = job
             run_name = (
-                f"validate-{repo_name}-t{task_id}-{setting}"
+                f"{repo_name}-t{task_id}-{setting}"
                 f"-f{pair[0]}_{pair[1]}-trial{trial}"
             )
             logger.info("%s: %s pair=%s trial=%d …",
@@ -307,14 +314,15 @@ def validate_task(
             except Exception as e:
                 passed, cost, err = False, 0.0, f"exception: {e}"
 
+            # Move cooperbench's output from logs/<run_name> (its default)
+            # into stage_dir/<run_name> so every baseline trajectory for
+            # every task sits under a single top-level folder — easy to
+            # grab later for SFT data extraction.
             if stage_dir is not None:
                 src = Path("logs") / run_name
                 if src.exists():
-                    dest = (
-                        stage_dir / f"task{task_id}" / setting
-                        / f"f{pair[0]}_{pair[1]}" / f"trial{trial}"
-                    )
-                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    stage_dir.mkdir(parents=True, exist_ok=True)
+                    dest = stage_dir / run_name
                     if dest.exists():
                         shutil.rmtree(dest)
                     shutil.move(str(src), str(dest))
