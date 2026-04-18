@@ -160,6 +160,15 @@ def convert_repo_base(
 
         _exec_in_container(container_id, "mkdir -p /patches")
 
+        # Remove SWE-smith's /testbed checkout. Our pipeline and eval agents
+        # both operate on /workspace/repo, and a stale duplicate checkout at
+        # /testbed confuses agents into working in the wrong directory
+        # (they `cd /testbed`, see tests pass against swesmith's pre-baked
+        # state, and submit empty patches). Package installs were already
+        # redone in /workspace/repo above, so nothing depends on /testbed.
+        logger.info("Removing leftover /testbed checkout …")
+        _exec_in_container(container_id, "rm -rf /testbed")
+
         logger.info("Committing as %s …", base_image)
         _docker(
             "commit",
