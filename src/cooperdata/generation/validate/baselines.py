@@ -141,8 +141,6 @@ def _write_agent_config(dest: Path) -> None:
                 "api_base": api_base,
                 "api_key": os.environ.get("BASELINE_API_KEY", "EMPTY"),
                 "drop_params": True,
-                "allowed_openai_params": ["tools", "tool_choice"],
-                "chat_template_kwargs": {"enable_thinking": False},
             }
         }
     }
