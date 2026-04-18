@@ -44,3 +44,10 @@ ignore = ["E501"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["cooperdata"]
+
+# While we iterate on cooperbench features required by the validation
+# stage, pin to the local source checkout in editable mode.  Swap back
+# to a normal PyPI constraint once everything stabilises and we publish
+# a new cooperbench release.
+[tool.uv.sources]
+cooperbench = { path = "/home/arpan/CooperBench", editable = true }

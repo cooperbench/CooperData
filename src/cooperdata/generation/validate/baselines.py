@@ -130,6 +130,25 @@ def _write_agent_config(dest: Path) -> None:
     dest.write_text(yaml.safe_dump(cfg, sort_keys=False))
 
 
+def _cooperbench_binary() -> str:
+    """Resolve the ``cooperbench`` entrypoint from the current venv.
+
+    We call the script directly (instead of ``uv run cooperbench``) so
+    the subprocess doesn't need a pyproject in its CWD — we run it from
+    a scratch directory with a ``dataset/`` symlink.
+    """
+    # sys.executable is python inside the active venv; the script sits
+    # next to it in bin/.
+    import sys
+    bindir = Path(sys.executable).parent
+    candidate = bindir / "cooperbench"
+    if not candidate.exists():
+        raise RuntimeError(
+            f"cooperbench binary not found at {candidate} — is the package installed?"
+        )
+    return str(candidate)
+
+
 def _run_cooperbench(
     *,
     repo_name: str,
@@ -139,12 +158,12 @@ def _run_cooperbench(
     run_name: str,
     model: str,
     agent_config: Path,
+    dataset_root: Path,
     timeout: int,
 ) -> subprocess.CompletedProcess:
     """Invoke ``cooperbench run`` for one (setting, pair) and return the result."""
     cmd = [
-        "uv", "run", "--frozen",
-        "cooperbench", "run",
+        _cooperbench_binary(), "run",
         "-r", repo_name,
         "-t", str(task_id),
         "-f", f"{features[0]},{features[1]}",
@@ -153,6 +172,7 @@ def _run_cooperbench(
         "-a", "mini_swe_agent_v2",
         "-m", model,
         "--agent-config", str(agent_config),
+        "--dataset-dir", str(dataset_root),
         "-n", run_name,
         "--force",
     ]
@@ -170,7 +190,7 @@ def _parse_trial_result(run_name: str) -> tuple[bool, float, str | None]:
     """
     log_dir = Path("logs") / run_name
     if not log_dir.exists():
-        return False, 0.0, f"logs/{run_name} missing"
+        return False, 0.0, f"{log_dir} missing"
 
     eval_path = next(log_dir.rglob("eval.json"), None)
     if eval_path is None:
@@ -232,7 +252,12 @@ def validate_task(
         )
         return baseline
 
-    # Write a transient agent-config YAML routing to the baseline endpoint.
+    # ``task_dir`` is expected to be ``<dataset_root>/<repo_name>/task<id>``.
+    # cooperbench's --dataset-dir flag wants the *root* (parent of per-repo
+    # dirs); we derive it by going up two levels.
+    dataset_root = task_dir.resolve().parent.parent
+
+    # Transient agent-config YAML points at the baseline endpoint.
     tmp = Path(tempfile.mkdtemp(prefix="cooperdata-validate-"))
     cfg_path = tmp / "baseline_agent.yaml"
     lock = Lock()
@@ -271,6 +296,7 @@ def validate_task(
                     run_name=run_name,
                     model=model,
                     agent_config=cfg_path,
+                    dataset_root=dataset_root,
                     timeout=timeout,
                 )
                 passed, cost, err = _parse_trial_result(run_name)
