@@ -131,6 +131,12 @@ def _write_agent_config(dest: Path) -> None:
             "compaction_token_trigger": 26000,
         },
         "model": {
+            # LiteLLM has no pricing entry for ``openai/Qwen/Qwen3.5-9B``
+            # (our self-hosted vLLM endpoint), so mini_swe_agent_v2's cost
+            # calculator raises a RuntimeError every turn and kills the run.
+            # We don't care about $$ for a self-hosted model — suppress the
+            # error so the agent loop actually processes responses.
+            "cost_tracking": "ignore_errors",
             "model_kwargs": {
                 "api_base": api_base,
                 "api_key": os.environ.get("BASELINE_API_KEY", "EMPTY"),

@@ -71,11 +71,12 @@ def serve():
         "bfloat16",
         "--language-model-only",
         "--enable-auto-tool-choice",
-        # Qwen3.5-9B is a standard chat model and emits Hermes-style
-        # <tool_call>{...}</tool_call> blocks (the qwen3_coder parser
-        # only matches the Coder-family XML-ish wrapper).
+        # Empirically Qwen3.5-9B's chat template emits Qwen3-Coder-style
+        # XML (<tool_call><function=...><parameter=...>) and the hermes
+        # parser cannot extract it — vLLM's docs list hermes as the Qwen3
+        # parser but the 9B variant needs qwen3_coder/qwen3_xml.
         "--tool-call-parser",
-        "hermes",
+        "qwen3_coder",
         "--reasoning-parser",
         "qwen3",
         "--enable-prefix-caching",
