@@ -1,0 +1,56 @@
+diff --git a/tests/test_automatic_methods.py b/tests/test_automatic_methods.py
+new file mode 100644
+index 00000000..f434a322
+--- /dev/null
++++ b/tests/test_automatic_methods.py
+@@ -0,0 +1,50 @@
++import flask
++import pytest
++
++def test_automatic_methods_param(app, client):
++    @app.route("/", methods=["GET"], automatic_methods=["POST"])
++    def index():
++        return "Hello World"
++
++    rv = client.get("/")
++    assert rv.data == b"Hello World"
++    
++    rv = client.post("/")
++    assert rv.data == b"Hello World"
++    
++    rv = client.open("/", method="OPTIONS")
++    assert "POST" in rv.allow
++    assert "GET" in rv.allow
++
++def test_automatic_methods_attr(app, client):
++    def index():
++        return "Hello World"
++    index.automatic_methods = ["PUT"]
++    app.add_url_rule("/", view_func=index)
++
++    rv = client.put("/")
++    assert rv.data == b"Hello World"
++
++def test_automatic_methods_options_override(app, client):
++    app.config["PROVIDE_AUTOMATIC_OPTIONS"] = False
++    
++    @app.route("/", methods=["GET"], automatic_methods=["OPTIONS"])
++    def index():
++        return "Hello World"
++
++    rv = client.open("/", method="OPTIONS")
++    assert rv.status_code == 200
++    assert "GET" in rv.allow
++    assert "OPTIONS" in rv.allow
++
++def test_automatic_methods_no_options(app, client):
++    app.config["PROVIDE_AUTOMATIC_OPTIONS"] = False
++    
++    @app.route("/", methods=["GET"], automatic_methods=["POST"])
++    def index():
++        return "Hello World"
++
++    rv = client.open("/", method="OPTIONS")
++    # OPTIONS should not be handled automatically because provide_automatic_options remains False
++    # and automatic_methods did not contain OPTIONS
++    assert rv.status_code == 405

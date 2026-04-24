@@ -1,0 +1,70 @@
+diff --git a/src/flask/sansio/app.py b/src/flask/sansio/app.py
+index e069b908..350fee3f 100644
+--- a/src/flask/sansio/app.py
++++ b/src/flask/sansio/app.py
+@@ -604,7 +604,9 @@ class App(Scaffold):
+         rule: str,
+         endpoint: str | None = None,
+         view_func: ft.RouteCallable | None = None,
+-        provide_automatic_options: bool | None = None,
++        provide_automatic_options: bool | t.Callable[[t.Any, t.Collection[str]], bool] | None = None,
++        provide_automatic_methods: t.Iterable[str] | None = None,
++        automatic_methods: t.Iterable[str] | None = None,
+         **options: t.Any,
+     ) -> None:
+         if endpoint is None:
+@@ -627,19 +629,39 @@ class App(Scaffold):
+         # Methods that should always be added
+         required_methods: set[str] = set(getattr(view_func, "required_methods", ()))
+ 
+-        # starting with Flask 0.8 the view_func object can disable and
+-        # force-enable the automatic options handling.
++        if provide_automatic_methods is None:
++            provide_automatic_methods = getattr(
++                view_func, "provide_automatic_methods", self.config.get("AUTOMATIC_METHODS")
++            )
++
++        if provide_automatic_methods is not None:
++            required_methods.update(m.upper() for m in provide_automatic_methods)
++
++        if automatic_methods is None:
++            automatic_methods = getattr(view_func, "automatic_methods", None)
++
++        if automatic_methods is not None:
++            required_methods.update(m.upper() for m in automatic_methods)
++
+         if provide_automatic_options is None:
+             provide_automatic_options = getattr(
+                 view_func, "provide_automatic_options", None
+             )
+ 
++            if provide_automatic_options is None and automatic_methods is not None:
++                if "OPTIONS" in {m.upper() for m in automatic_methods}:
++                    provide_automatic_options = True
++
++        if callable(provide_automatic_options):
++            provide_automatic_options = provide_automatic_options(self, methods)
++
+         if provide_automatic_options is None:
+-            if "OPTIONS" not in methods and self.config["PROVIDE_AUTOMATIC_OPTIONS"]:
+-                provide_automatic_options = True
+-                required_methods.add("OPTIONS")
+-            else:
+-                provide_automatic_options = False
++            provide_automatic_options = (
++                "OPTIONS" not in methods and self.config["PROVIDE_AUTOMATIC_OPTIONS"]
++            )
++
++        if provide_automatic_options:
++            required_methods.add("OPTIONS")
+ 
+         # Add the required methods now.
+         methods |= required_methods
+@@ -656,7 +678,6 @@ class App(Scaffold):
+                     f" endpoint function: {endpoint}"
+                 )
+             self.view_functions[endpoint] = view_func
+-
+     @t.overload
+     def template_filter(self, name: T_template_filter) -> T_template_filter: ...
+     @t.overload

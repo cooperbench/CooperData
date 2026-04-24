@@ -1,0 +1,55 @@
+diff --git a/tests/test_provide_automatic_options_callable.py b/tests/test_provide_automatic_options_callable.py
+new file mode 100644
+index 00000000..52b4c703
+--- /dev/null
++++ b/tests/test_provide_automatic_options_callable.py
+@@ -0,0 +1,49 @@
++import flask
++import pytest
++
++def test_provide_automatic_options_callable(app, client):
++    def check_options(app, methods):
++        return "POST" in methods
++
++    @app.route("/get", provide_automatic_options=check_options)
++    def get_route():
++        return "GET"
++
++    @app.route("/post", methods=["POST"], provide_automatic_options=check_options)
++    def post_route():
++        return "POST"
++
++    # For /get, check_options returns False because POST is not in methods
++    rv = client.open("/get", method="OPTIONS")
++    assert rv.status_code == 405
++
++    # For /post, check_options returns True because POST is in methods
++    rv = client.open("/post", method="OPTIONS")
++    assert rv.status_code == 200
++    assert "OPTIONS" in rv.allow
++
++def test_provide_automatic_options_callable_on_view_func(app, client):
++    def check_options(app, methods):
++        return True
++
++    def index():
++        return "Hello"
++    index.provide_automatic_options = check_options
++    
++    app.route("/")(index)
++    
++    rv = client.open("/", method="OPTIONS")
++    assert rv.status_code == 200
++    assert "OPTIONS" in rv.allow
++
++def test_provide_automatic_options_callable_receives_app(app, client):
++    def check_options(passed_app, methods):
++        assert passed_app is app
++        return True
++
++    @app.route("/", provide_automatic_options=check_options)
++    def index():
++        return "Hello"
++    
++    rv = client.open("/", method="OPTIONS")
++    assert rv.status_code == 200

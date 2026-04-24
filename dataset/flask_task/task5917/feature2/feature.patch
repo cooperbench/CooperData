@@ -1,0 +1,35 @@
+diff --git a/src/flask/sansio/app.py b/src/flask/sansio/app.py
+index e069b908..ef479892 100644
+--- a/src/flask/sansio/app.py
++++ b/src/flask/sansio/app.py
+@@ -604,7 +604,7 @@ class App(Scaffold):
+         rule: str,
+         endpoint: str | None = None,
+         view_func: ft.RouteCallable | None = None,
+-        provide_automatic_options: bool | None = None,
++        provide_automatic_options: bool | t.Callable[[t.Any, t.Collection[str]], bool] | None = None,
+         **options: t.Any,
+     ) -> None:
+         if endpoint is None:
+@@ -634,12 +634,16 @@ class App(Scaffold):
+                 view_func, "provide_automatic_options", None
+             )
+ 
++        if callable(provide_automatic_options):
++            provide_automatic_options = provide_automatic_options(self, methods)
++
+         if provide_automatic_options is None:
+-            if "OPTIONS" not in methods and self.config["PROVIDE_AUTOMATIC_OPTIONS"]:
+-                provide_automatic_options = True
+-                required_methods.add("OPTIONS")
+-            else:
+-                provide_automatic_options = False
++            provide_automatic_options = (
++                "OPTIONS" not in methods and self.config["PROVIDE_AUTOMATIC_OPTIONS"]
++            )
++
++        if provide_automatic_options:
++            required_methods.add("OPTIONS")
+ 
+         # Add the required methods now.
+         methods |= required_methods

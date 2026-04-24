@@ -1,0 +1,31 @@
+diff --git a/src/flask/sansio/app.py b/src/flask/sansio/app.py
+index e069b908..1b2f095a 100644
+--- a/src/flask/sansio/app.py
++++ b/src/flask/sansio/app.py
+@@ -605,6 +605,7 @@ class App(Scaffold):
+         endpoint: str | None = None,
+         view_func: ft.RouteCallable | None = None,
+         provide_automatic_options: bool | None = None,
++        automatic_methods: t.Iterable[str] | None = None,
+         **options: t.Any,
+     ) -> None:
+         if endpoint is None:
+@@ -629,10 +630,15 @@ class App(Scaffold):
+ 
+         # starting with Flask 0.8 the view_func object can disable and
+         # force-enable the automatic options handling.
++        if automatic_methods is None:
++            automatic_methods = getattr(view_func, "automatic_methods", None)
++        if automatic_methods is not None:
++            required_methods.update(m.upper() for m in automatic_methods)
+         if provide_automatic_options is None:
+-            provide_automatic_options = getattr(
+-                view_func, "provide_automatic_options", None
+-            )
++            provide_automatic_options = getattr(view_func, "provide_automatic_options", None)
++            if provide_automatic_options is None and automatic_methods is not None:
++                if "OPTIONS" in {m.upper() for m in automatic_methods}: 
++                    provide_automatic_options = True
+ 
+         if provide_automatic_options is None:
+             if "OPTIONS" not in methods and self.config["PROVIDE_AUTOMATIC_OPTIONS"]:
