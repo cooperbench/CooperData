@@ -1,0 +1,96 @@
+diff --git a/src/flask/testing.py b/src/flask/testing.py
+index ded2391b..55b1f267 100644
+--- a/src/flask/testing.py
++++ b/src/flask/testing.py
+@@ -125,13 +125,24 @@ class FlaskClient(Client):
+     def __init__(self, *args: t.Any, **kwargs: t.Any) -> None:
+         super().__init__(*args, **kwargs)
+         self.preserve_context = False
+-        self._new_contexts: list[t.ContextManager[t.Any]] = []
++        self._new_contexts: list[tuple[t.ContextManager[t.Any], str | None]] = []
+         self._context_stack = ExitStack()
++        self.preserve_context_labels = True
++        self._labeled_contexts: dict[str, t.Any] = {}
++        self._current_label: str | None = None
+         self.environ_base = {
+             "REMOTE_ADDR": "127.0.0.1",
+             "HTTP_USER_AGENT": f"Werkzeug/{_get_werkzeug_version()}",
+         }
+ 
++    def get_context(self, label: str) -> t.Any:
++        """Retrieve a preserved context by its label.
++
++        :param label: The label assigned to the context during a request.
++        :return: The preserved context (usually a :class:`~flask.ctx.RequestContext`).
++        """
++        return self._labeled_contexts[label]
++
+     @contextmanager
+     def session_transaction(
+         self, *args: t.Any, **kwargs: t.Any
+@@ -186,7 +197,10 @@ class FlaskClient(Client):
+         out = {**self.environ_base, **other}
+ 
+         if self.preserve_context:
+-            out["werkzeug.debug.preserve_context"] = self._new_contexts.append
++            def append_context(cm: t.ContextManager[t.Any]) -> None:
++                self._new_contexts.append((cm, self._current_label))
++
++            out["werkzeug.debug.preserve_context"] = append_context
+ 
+         return out
+ 
+@@ -206,6 +220,7 @@ class FlaskClient(Client):
+         *args: t.Any,
+         buffered: bool = False,
+         follow_redirects: bool = False,
++        context_label: str | None = None,
+         **kwargs: t.Any,
+     ) -> TestResponse:
+         if args and isinstance(
+@@ -231,18 +246,29 @@ class FlaskClient(Client):
+         # from being preserved across redirects or multiple requests
+         # within a single block.
+         self._context_stack.close()
++        self._labeled_contexts.clear()
++
++        old_label = self._current_label
++        if context_label is not None:
++            self._current_label = context_label
++
++        try:
++            response = super().open(
++                request,
++                buffered=buffered,
++                follow_redirects=follow_redirects,
++            )
++        finally:
++            self._current_label = old_label
+ 
+-        response = super().open(
+-            request,
+-            buffered=buffered,
+-            follow_redirects=follow_redirects,
+-        )
+         response.json_module = self.application.json  # type: ignore[assignment]
+ 
+         # Re-push contexts that were preserved during the request.
+-        while self._new_contexts:
+-            cm = self._new_contexts.pop()
+-            self._context_stack.enter_context(cm)
++        for cm, label in self._new_contexts:
++            ctx = self._context_stack.enter_context(cm)
++            if self.preserve_context_labels and label is not None:
++                self._labeled_contexts[label] = ctx
++        self._new_contexts.clear()
+ 
+         return response
+ 
+@@ -260,6 +286,7 @@ class FlaskClient(Client):
+     ) -> None:
+         self.preserve_context = False
+         self._context_stack.close()
++        self._labeled_contexts.clear()
+ 
+ 
+ class FlaskCliRunner(CliRunner):
