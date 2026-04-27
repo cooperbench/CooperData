@@ -106,6 +106,13 @@ from ALL features pass.
      echo "COMBINED_DONE"
 
 Do NOT stop until every runner.sh call has exited 0 and you have printed COMBINED_DONE.
+
+## Forbidden outcomes
+
+If your /patches/combined.patch ends up byte-equal to any single feature's
+patch, the task is degenerate (one feature subsumes the others). Do NOT
+submit. Exit without printing COMBINED_DONE -- the pipeline will drop the
+task on the next external check.
 """
 
 
@@ -226,9 +233,31 @@ def generate_combined_patch(
 
     combined_ok = (report.get("combined") or {}).get("verified", False)
     all_features_ok = report.get("summary", {}).get("all_features_valid", False)
-    all_pairs_conflict = report.get("summary", {}).get("all_pairs_conflict", False)
+    any_pair_conflict = report.get("summary", {}).get("any_pair_conflict", False)
 
-    if combined_ok and all_features_ok and all_pairs_conflict:
+    # --- Subset / equivalence reject (post-verify) -----------------------
+    # Even when verification passes, the task is degenerate if combined.patch
+    # equals any single feature's patch (one feature subsumed the others) or
+    # any feature.patch is a strict subset of another feature.patch.
+    subset_reason: str | None = None
+    subset_detail: dict | None = None
+    if combined_ok and all_features_ok and any_pair_conflict:
+        from cooperdata.generation.validate.subset import (
+            combined_equals_feature,
+            find_subset_pairs,
+        )
+        feature_patches = [(fid, fp) for fid, fp, _ in patches]
+        eq_fid = combined_equals_feature(combined_content, feature_patches)
+        if eq_fid is not None:
+            subset_reason = "combined_equals_feature"
+            subset_detail = {"matched_feature_id": eq_fid}
+        else:
+            sub_pairs = find_subset_pairs(feature_patches)
+            if sub_pairs:
+                subset_reason = "feature_subset_of_feature"
+                subset_detail = {"subset_pairs": sub_pairs}
+
+    if combined_ok and all_features_ok and any_pair_conflict and subset_reason is None:
         result.verified = True
         logger.info("%s: task fully VERIFIED", result.task)
     else:
@@ -241,17 +270,28 @@ def generate_combined_patch(
             ).items()
             if not r.get("passed")
         )
-        result.failure_reason = (
-            "verification_failed"
-            if not combined_ok else
-            "some_feature_invalid" if not all_features_ok else
-            "some_pair_merges_cleanly"
-        )
+        if subset_reason is not None:
+            result.failure_reason = subset_reason
+            (task_dir / "subset_reject.json").write_text(
+                json.dumps({"reason": subset_reason, **(subset_detail or {})},
+                           indent=2)
+            )
+            logger.warning(
+                "%s: task REJECTED post-verify: %s (%s)",
+                result.task, subset_reason, subset_detail,
+            )
+        else:
+            result.failure_reason = (
+                "verification_failed"
+                if not combined_ok else
+                "some_feature_invalid" if not all_features_ok else
+                "no_pair_conflicts"
+            )
+            logger.warning(
+                "%s: task verification FAILED (combined=%s, features=%s, any_pair_conflict=%s)",
+                result.task, combined_ok, all_features_ok, any_pair_conflict,
+            )
         result.failing_features = failing
-        logger.warning(
-            "%s: task verification FAILED (combined=%s, features=%s, pairs=%s)",
-            result.task, combined_ok, all_features_ok, all_pairs_conflict,
-        )
 
     return result
 

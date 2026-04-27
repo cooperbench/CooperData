@@ -27,6 +27,7 @@ import argparse
 import json
 import logging
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -39,8 +40,8 @@ from cooperdata.generation.generate.expand import (
     SETUP_SCRIPT,
     VALIDATE_FEATURE_SH_TEMPLATE,
     ExpansionResult,
-    _LoggingAgent,
     _extract_patches_from_container,
+    _LoggingAgent,
     _test_file_regex,
 )
 from cooperdata.generation.ingest.onboard import generate_feature_md
@@ -49,7 +50,7 @@ from cooperdata.generation.validate.verify import (
     check_conflicts,
     check_tests,
 )
-from cooperdata.utils import get_image_name, DEFAULT_DATASET_DIR
+from cooperdata.utils import DEFAULT_DATASET_DIR, get_image_name
 
 logger = logging.getLogger(__name__)
 
@@ -66,6 +67,7 @@ class SubFeaturePlan:
     description: str = ""
     target_files: list[str] = field(default_factory=list)
     overlap_with: list[int] = field(default_factory=list)
+    testable_distinction: str = ""
 
 
 @dataclass
@@ -159,13 +161,18 @@ Return ONLY valid JSON matching this schema (no markdown fences):
       "title": "Short title for the sub-feature",
       "description": "Detailed description of what this sub-feature does and how to implement it. Must be specific enough for a developer to implement it independently.",
       "target_files": ["src/foo.py", "src/bar.py"],
-      "overlap_with": [1]
+      "overlap_with": [1],
+      "testable_distinction": "One sentence describing the observable behaviour that distinguishes this sub-feature from every other sub-feature in the plan, such that a test could tell them apart. If you cannot articulate one, this sub-feature should not exist."
     }
   ]
 }
 
 The "overlap_with" field is a list of 0-indexed indices of other sub-features
 that share target files with this one (i.e. will create merge conflicts).
+
+The "testable_distinction" field is REQUIRED. If any two sub-features have
+indistinguishable behaviour (one is a subset of another, or they differ
+only by signature/rename), set "decomposable": false instead.
 """
 
 
@@ -232,6 +239,7 @@ Analyse this patch and return the JSON decomposition plan."""
             description=sf.get("description", ""),
             target_files=sf.get("target_files", []),
             overlap_with=sf.get("overlap_with", []),
+            testable_distinction=sf.get("testable_distinction", ""),
         ))
 
     return plan, cost
@@ -408,7 +416,10 @@ Edit source files AND add/modify test files. Your sub-feature should:
 - Implement ONLY the functionality described in your assignment above
 - Do NOT implement the entire original feature -- only your subset
 - You may use similar code patterns from the original patch for reference
-- Include thorough tests that verify YOUR sub-feature works correctly
+- Include rigorous tests that fully pin YOUR sub-feature's behaviour
+  (see "Test Contract" below -- every test must FAIL against a no-op stub
+  AND must FAIL when applied against any sibling sub-feature's patch
+  instead of yours)
 - Not break any existing functionality in the base codebase
 - Modify some of the same files as at least one existing feature (to create
   merge conflicts)
@@ -433,6 +444,42 @@ echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
 ```
 Your patches are automatically saved by the validation script.
 Do NOT cat any files or add anything else to this command.
+
+## Test Contract
+
+Your tests must satisfy ALL of:
+
+1. **Identifier coverage.** Every new public identifier you add (function,
+   method, type, exception, config key) appears as a CALL SITE in your
+   tests -- not just a type annotation.
+2. **Discrimination.** Each test must FAIL against a no-op stub of your
+   sub-feature (functions returning zero values, types as bare aliases,
+   config keys accepted-but-ignored, branches replaced by the prior path).
+3. **Sub-feature distinctness.** Each test must FAIL when applied against
+   any sibling sub-feature's feature.patch instead of yours. This is what
+   makes your sub-feature a distinct datapoint rather than a renamed copy.
+4. **Default vs non-default.** For each new config knob: one test on the
+   default AND one on a non-default value where the observable output
+   differs.
+5. **Edge / error paths.** For every new branch you add: one test that
+   hits it and asserts on its observable effect.
+
+Allowed and encouraged:
+- Adding cases to existing table-driven tests.
+- Adding assertions inside an existing test function.
+  (The grader runs any test function whose body your tests.patch touches.)
+
+Forbidden:
+- Type-only assertions, default-config round-trips, trivially-true
+  assertions, wrapper-shim tests.
+- Deleting existing tests, stripping license headers, whole-file
+  rewriting test files.
+
+Declaring which tests to grade:
+- Before running validate_feature.sh, write `/patches/expected_tests.txt`
+  with one test name per line -- every test the grader should run to
+  verify your sub-feature, including any existing tests you only modified.
+- validate_feature.sh will reject submission if the file is missing or empty.
 
 ## Important Rules
 
@@ -640,7 +687,7 @@ def decompose_feature(
 
             # Extract patches from container
             logger.info("Extracting patches from container …")
-            sf_feature_patch, sf_tests_patch = _extract_patches_from_container(env)
+            sf_feature_patch, sf_tests_patch, sf_expected_tests_txt = _extract_patches_from_container(env)
 
         except Exception as e:
             logger.error("MSA agent failed for sub-feature %d: %s", sf_idx + 1, e, exc_info=True)
@@ -710,7 +757,9 @@ def decompose_feature(
             continue
         logger.info("External tests PASSED")
 
-        # -- External verification: conflicts with ALL existing features -----
+        # -- External verification: at least one merge conflict ---------------
+        # Match validate_feature.sh: require >= 1 conflict.  Full pairwise
+        # conflicts preferred but not required.
         logger.info("External verification: check_conflicts …")
         c = check_conflicts(
             repo_name, task_id, sf_feature_patch,
@@ -718,17 +767,27 @@ def decompose_feature(
             timeout=timeout,
         )
         sf_result.conflicts = c.get("conflicts", [])
-        if set(sf_result.conflicts) != set(existing_ids):
-            missing = sorted(set(existing_ids) - set(sf_result.conflicts))
-            sf_result.failure_reason = "ext_missing_conflicts"
+        if len(sf_result.conflicts) < 1:
+            sf_result.failure_reason = "ext_no_conflicts"
             logger.info(
-                "External conflict check FAILED: conflicts with %d/%d features (missing: %s)",
-                len(sf_result.conflicts), len(existing_ids), missing,
+                "External conflict check FAILED: sub-feature does not conflict "
+                "with any of the %d existing feature(s)",
+                len(existing_ids),
             )
             result.sub_feature_results.append(sf_result)
             continue
-        logger.info("External conflicts confirmed with all %d existing features",
-                    len(existing_ids))
+        if len(sf_result.conflicts) < len(existing_ids):
+            missing = sorted(set(existing_ids) - set(sf_result.conflicts))
+            logger.info(
+                "External conflicts: %d/%d existing features (missing: %s) -- "
+                "accepting since >= 1 pair conflicts",
+                len(sf_result.conflicts), len(existing_ids), missing,
+            )
+        else:
+            logger.info(
+                "External conflicts confirmed with all %d existing features",
+                len(existing_ids),
+            )
 
         # -- Generate feature.md ---------------------------------------------
         logger.info("Generating feature.md …")
@@ -751,6 +810,103 @@ def decompose_feature(
         (feature_dir / "feature.patch").write_text(sf_feature_patch)
         (feature_dir / "tests.patch").write_text(sf_tests_patch)
         (feature_dir / "feature.md").write_text(sf_result.feature_md)
+        if sf_expected_tests_txt:
+            (feature_dir / "expected_tests.txt").write_text(sf_expected_tests_txt)
+
+        # Test-rigor critic + refinement (mirrors expand.py:Step 7+8).
+        critic_report = None
+        final_unpinned: int | None = None
+        final_total: int | None = None
+        try:
+            from cooperdata.generation.validate.critic import critique_tests
+            critic_report = critique_tests(
+                sf_result.feature_md, sf_feature_patch, sf_tests_patch,
+                model_name=model_name,
+            )
+            (feature_dir / "test_rigor.json").write_text(
+                json.dumps(critic_report.to_dict(), indent=2, default=str)
+            )
+            if critic_report.error:
+                logger.warning(
+                    "test-rigor critic errored for feature%d: %s",
+                    fid_for_this, critic_report.error,
+                )
+            elif critic_report.has_unpinned:
+                logger.warning(
+                    "test-rigor critic: feature%d has %d/%d UNPINNED claims — "
+                    "running refinement MSA …",
+                    fid_for_this,
+                    critic_report.claims_unpinned, critic_report.claims_total,
+                )
+                try:
+                    from cooperdata.generation.generate.refine import refine_feature_tests
+                    gaps = [
+                        {"claim_from_md": c.claim_from_md, "missing_test": c.missing_test}
+                        for c in critic_report.claims if not c.is_pinned
+                    ]
+                    rr = refine_feature_tests(
+                        feature_dir, repo_name, task_id, fid_for_this,
+                        sf_feature_patch, sf_tests_patch, sf_result.feature_md, gaps,
+                        model_name=model_name,
+                    )
+                    (feature_dir / "refine_log.json").write_text(
+                        json.dumps(rr.to_dict(), indent=2, default=str)
+                    )
+                    if rr.success and rr.refined_tests_patch:
+                        sf_tests_patch = rr.refined_tests_patch
+                        sf_result.tests_patch = sf_tests_patch
+                        (feature_dir / "tests.patch").write_text(sf_tests_patch)
+                        if rr.final_report:
+                            (feature_dir / "test_rigor.json").write_text(
+                                json.dumps(rr.final_report, indent=2, default=str)
+                            )
+                        final_unpinned = rr.refined_unpinned
+                        final_total = (rr.final_report or {}).get(
+                            "claims_total", critic_report.claims_total
+                        )
+                        logger.info(
+                            "Refinement landed: feature%d unpinned %d → %d",
+                            fid_for_this, rr.original_unpinned, rr.refined_unpinned,
+                        )
+                    else:
+                        logger.warning(
+                            "Refinement did not improve feature%d (reason=%s); keeping original",
+                            fid_for_this, rr.failure_reason,
+                        )
+                        final_unpinned = critic_report.claims_unpinned
+                        final_total = critic_report.claims_total
+                except Exception:
+                    logger.warning("Refinement step crashed (non-fatal)", exc_info=True)
+                    final_unpinned = critic_report.claims_unpinned
+                    final_total = critic_report.claims_total
+            else:
+                logger.info(
+                    "test-rigor critic: feature%d %d/%d claims pinned",
+                    fid_for_this,
+                    critic_report.claims_pinned, critic_report.claims_total,
+                )
+                final_unpinned = critic_report.claims_unpinned
+                final_total = critic_report.claims_total
+        except Exception:
+            logger.warning("test-rigor critic step crashed (non-fatal)", exc_info=True)
+
+        # Final acceptance gate: reject sub-features whose tests still don't
+        # pin the spec after refinement.
+        if final_total is not None and final_total > 0 and final_unpinned is not None:
+            too_weak = (
+                final_unpinned == final_total
+                or (final_unpinned / final_total) > 0.5
+            )
+            if too_weak:
+                logger.warning(
+                    "Sub-feature %d (feature%d) REJECTED after refinement: %d/%d unpinned",
+                    sf_idx + 1, fid_for_this, final_unpinned, final_total,
+                )
+                if feature_dir.exists():
+                    shutil.rmtree(feature_dir)
+                sf_result.failure_reason = "weak_tests_after_refinement"
+                result.sub_feature_results.append(sf_result)
+                continue
 
         sf_result.success = True
         sf_result.failure_reason = None

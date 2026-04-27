@@ -37,7 +37,6 @@ import argparse
 import json
 import logging
 import shutil
-import sys
 import time
 from pathlib import Path
 
@@ -369,6 +368,7 @@ def _run_single_task(
             "conflict_pairs": conflict_pairs,
             "total_pairs": total_pairs,
             "all_pairs_conflict": (total_pairs > 0 and conflict_pairs == total_pairs),
+            "any_pair_conflict": conflict_pairs >= 1,
             "total_cost": state.total_cost,
             "actions": len(state.history),
         }
@@ -448,14 +448,17 @@ def stage_generate(run_dir: Path, config: dict) -> dict:
 
     # Remove tasks that are not useful benchmark data:
     # - fewer than 2 features, OR
-    # - at least one feature pair merges cleanly (task requires all pairs to conflict)
+    # - no pair conflicts at all (the task fails to exhibit any coordination
+    #   between features)
+    # Tasks where SOME pairs conflict and others merge cleanly are kept --
+    # we try for full pairwise conflicts but do not require it.
     pruned = 0
     for r in results:
         task_dir = dataset_dir / repo_name / f"task{r['task_id']}"
         if r.get("features", 0) < 2:
             reason = "single-feature"
-        elif not r.get("all_pairs_conflict"):
-            reason = "some-pair-merges-cleanly"
+        elif r.get("conflict_pairs", 0) < 1:
+            reason = "no-pair-conflicts"
         else:
             continue
         if task_dir.exists():
@@ -616,7 +619,7 @@ def stage_validate(run_dir: Path, config: dict) -> dict:
     """Run pass@N solo + coop against the baseline endpoint per viable task.
 
     Only tasks that passed the combine stage (have a verified ``combined.patch``
-    and ``all_features_valid`` / ``all_pairs_conflict`` in their
+    and ``all_features_valid`` / ``any_pair_conflict`` in their
     ``verification.json``) are validated.  Writes ``baseline.json`` to each
     task dir and stashes every trial's trajectory in a single flat tree at
     ``logs/validate/<run_name>/`` for easy SFT-data extraction across runs.
@@ -649,7 +652,7 @@ def stage_validate(run_dir: Path, config: dict) -> dict:
             return False
         return bool(
             s.get("all_features_valid")
-            and s.get("all_pairs_conflict")
+            and s.get("any_pair_conflict")
             and s.get("combined_verified")
         )
 
@@ -794,6 +797,10 @@ def main() -> None:
                         help="Parallel cooperbench runs per task in stage validate.")
     parser.add_argument("--skip-validate", action="store_true",
                         help="Skip Docker validation of seeded tasks")
+    parser.add_argument("--skip-baseline", action="store_true",
+                        help="Skip stage 6 (baseline pass@N solo+coop trials). "
+                             "Use this when you don't have a deployed baseline "
+                             "endpoint or just want to stop after combine.")
     parser.add_argument("--clear-dataset", action="store_true",
                         help="Clear existing dataset dir before seeding")
     parser.add_argument("--max-tasks", type=int, default=0,
@@ -882,7 +889,9 @@ def main() -> None:
     if args.stage:
         stages = [args.stage]
     else:
-        stages = STAGES
+        stages = list(STAGES)
+        if args.skip_baseline:
+            stages = [s for s in stages if s != "validate"]
 
     run_dir = run_pipeline(config, stages=stages, fresh=args.fresh)
 

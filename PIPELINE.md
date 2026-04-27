@@ -1,0 +1,441 @@
+# CooperData generation pipeline
+
+Versioned design log. Ship a version → generate tasks → review PRs →
+flagged failures become the cons of `v_N` and the goals of `v_{N+1}`.
+
+## Design principles
+
+1. **Test rigor.** `tests.patch` must fail against a no-op stub of `feature.patch`.
+2. **Spec-test equivalence.** A coding agent given only `feature.md` must re-derive a *correct* implementation that passes `tests.patch`. No correct solution to `feature.md` should fail any test; no incorrect solution should pass every test.
+3. **Easy features are fine** as long as the pair still conflicts. We optimise for spec/test pinning, not feature difficulty.
+
+```
+              ┌──────────────────────┐
+              │      feature.md      │   ◄── single source of truth
+              └──────┬───────────────┘
+                     │
+     ┌───────────────┴────────────────┐
+     ▼                                ▼
+  feature.patch ──── must pass ─── tests.patch
+     ▲                                ▲
+     │                                │
+  any agent's        AND      must FAIL against any
+  correct re-                  incorrect attempt
+  derivation                   (incl. no-op stub)
+  must pass
+```
+
+| Broken direction | Symptom | Example from open PRs |
+|---|---|---|
+| Tests too loose | stub passes tests | PR #13 f2: `var _ Completion = "abc"` |
+| Spec too loose | re-derivation fails tests | tests pin a function name feature.md never names |
+| Tests too tight | re-derivation fails tests for wrong reason | tests assert exact error string when feature.md only requires "raises" |
+
+---
+
+## v1.0 — current pipeline (deployed 2026-04-26)
+
+```
+                                ┌────────────────────────────────────────────────────────────────┐
+                                │ ENV: GITHUB_TOKEN, *_API_KEY, BASELINE_*; SWE-smith base image  │
+                                │ run dir: logs/pipeline_runs/<repo_name>/                       │
+                                └────────────────────────────────────────────────────────────────┘
+
+╔════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ STAGE 1 collect    GitHub PRs → SWE-bench instances (gold patch + tests + problem statement)       ║
+║                    out: prs.jsonl, <repo>-insts.jsonl                                              ║
+╠════════════════════════════════════════════════════════════════════════════════════════════════════╣
+║ STAGE 2 filter     keep iff: ≥5 test lines, ≤500 patch lines, ≤10 patch files                      ║
+║                    out: candidates.jsonl                                                           ║
+╠════════════════════════════════════════════════════════════════════════════════════════════════════╣
+║ STAGE 3 seed       per PR → dataset/.../taskN/feature1/{feature,tests}.patch + feature.md (LLM)    ║
+║                    docker build per-task image; validate noop fails / oracle passes                ║
+║                    fail → rmtree; stop after max_tasks                                             ║
+╠════════════════════════════════════════════════════════════════════════════════════════════════════╣
+║ STAGE 4 generate   controller (litellm tool-calling) per task in parallel                          ║
+║                                                                                                    ║
+║       ┌──────────────────────────────────────────────────────────────────────────┐                 ║
+║       │ LOOP: expand(hints?) | decompose(fid) | assess_quality() | stop()        │                 ║
+║       └────────────────┬───────────────────────────┬──────────────────┬─────────┘                  ║
+║                        ▼                           ▼                  ▼                           ║
+║          ┌────────────────────────┐  ┌────────────────────────┐  ┌─────────────────────────┐      ║
+║          │ EXPAND                 │  │ DECOMPOSE              │  │ ASSESS_QUALITY          │      ║
+║          │  MSA in container      │  │  plan (LLM) →          │  │  LLM rates pairs:       │      ║
+║          │  iter validate_feature │  │  per-sub MSA in cntr   │  │  rich | trivial         │      ║
+║          │  → extract patches     │  │  → extract patches     │  │  verdict logged but     │      ║
+║          │  → external verify.py  │  │  → external verify.py  │  │  NOT acted on (PR #5)   │      ║
+║          │     (oracle/noop +     │  │                        │  │                         │      ║
+║          │      git-merge --no-ff │  │                        │  │                         │      ║
+║          │      vs every prior)   │  │                        │  │                         │      ║
+║          │  → write feature.md    │  │                        │  │                         │      ║
+║          └─────────┬──────────────┘  └──────────┬─────────────┘  └─────────────────────────┘      ║
+║                    └─────────────┬──────────────┘                                                  ║
+║                                  ▼                                                                 ║
+║              update entanglement; loop until guards trip or stop()                                 ║
+║              PRUNE: <2 features → drop | any clean pair → drop                                     ║
+╠════════════════════════════════════════════════════════════════════════════════════════════════════╣
+║ STAGE 5 combine    MSA writes combined.patch resolving all conflicts → external verify             ║
+║                    on fail: retry once with --strong-model at 3× cost                              ║
+╠════════════════════════════════════════════════════════════════════════════════════════════════════╣
+║ STAGE 6 validate   pass@N solo + coop trials (informational, not a gate)                           ║
+╚════════════════════════════════════════════════════════════════════════════════════════════════════╝
+                                          │
+                                          ▼
+                            scripts/promote_tasks.py → PRs
+```
+
+### Pros
+- All-pairs-conflict gate works (PRs #1, #3, #6 ship rich conflict matrices).
+- In-container `validate_feature.sh` + external `verify.py` keeps agent self-reports honest.
+- Strong-model retry rescues most combined.patch failures.
+- `assess_quality` already produces useful "trivial" verdicts — pipeline just ignores them.
+
+### Cons (sourced from open PRs)
+
+| Class | PRs | Slipped through because |
+|---|---|---|
+| Test compiles, doesn't exercise feature | #13 (f2,f3), #5 (f1) | identifier-only / signature-only assertions pass oracle |
+| Test passes against default config | #6 (f2,f4) | non-default knob round-trips identically; tautological assertions |
+| Feature N ⊂ feature M | #5 (f3⊂f1), #2 (f1⊂f2), #4 (f1..3 ⊂ f4) | combined.patch byte-equal to one feature; never checked |
+| `assess_quality` flagged "trivial", shipped anyway | #5 | controller logs verdict but doesn't prune on it |
+| Scratchpad / unrelated files in feature.patch | #6 (.txt files; typing→type_check rename) | no hygiene check |
+| Destructive tests.patch (strips license / existing tests) | #12 (f3) | whole-file replacement passes ≥5-lines check |
+| Wrapper-shim test functions | #12 (f2) | shim is a real-named function — *workaround for the next row* |
+| **Grader misses modifications to existing tests** | #12 (f2 shim, f4 table extension) | `expected_tests` extractor picks only NEW test functions; additions to existing tests / new table entries get dropped → agents invent renamed shims to satisfy it |
+| No tests added | #8 | empty tests.patch + rename-only feature → oracle passes |
+| Missing branch / nil / negative case | #11 (f4), #10 (f2) | not deterministically catchable |
+
+### Root cause
+
+Pipeline enforces only half the contract:
+
+- ✅ tests fail without feature
+- ✅ pairs conflict
+- ❌ tests fail against a stub of the feature
+- ❌ agent given only feature.md re-derives a passing patch
+- ❌ features mutually distinct
+
+Plus: controller has no `test_rigor` signal in `TaskState`, and every agent-facing prompt says only "include thorough tests".
+
+### Prompt issues
+
+| Prompt | Issue |
+|---|---|
+| `expand._build_generation_prompt` | "Include thorough tests" — no forbidden patterns, no required coverage, no discrimination |
+| `decompose._build_subfeature_prompt` | Same + no requirement that sub-feature tests *distinguish* this from siblings |
+| `decompose._PLAN_SYSTEM_PROMPT` | No "testable_distinction" field per sub-feature |
+| `controller._SYSTEM_PROMPT_TEMPLATE` | Optimises for conflict richness only; no test-rigor signal |
+| `controller._QUALITY_SYSTEM` | Rates pair coordination, not per-feature test rigor |
+| `combined._build_prompt` | Doesn't reject `combined.patch == featureK.patch` |
+| `onboard.FEATURE_MD_SYSTEM_PROMPT` | Free-form prose; no structured contract for downstream checks |
+
+---
+
+## v1.1 — proposed
+
+### Goals
+
+| # | Goal | Closes | Mechanism |
+|---|---|---|---|
+| 1 | Tests pin feature.md | tautological / signature-only tests | 4.5 refine: id-cov + branch-cov + **discrimination probe** + critic + refinement MSA |
+| 2 | feature.md pins behaviour | under-spec / over-pinned tests | 4.5g **re-derivation probe** |
+| 3 | Features mutually distinct | subset / duplicate features | 5a subset reject + 4-prune on `verdict=="trivial"` |
+| 4 | Patch hygiene | scratchpad files, destructive tests, unrelated renames | 3a + 4b linters |
+| 5 | Structured spec | gives every other check something to check | rewritten feature.md format |
+| 6 | Grader recognises modified tests | wrapper-shim workarounds, missed table additions | extractor includes any test fn touched by tests.patch (added OR modified lines, incl. new table entries) — see §5.9 |
+
+### Diagram (NEW boxes shown with **bold borders**)
+
+```
+   STAGE 1 collect ─── STAGE 2 filter ─── STAGE 3 seed
+                                                 │
+                          ┏━━━━━━━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+                          ┃ 3a hygiene linter (NEW, host)                   ┃
+                          ┃   reject if tests.patch deletes existing tests, ┃
+                          ┃   strips license, or feature.patch adds non-    ┃
+                          ┃   source files / unrelated renames              ┃
+                          ┗━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+                                                 ▼
+       ╔══════════════════════════════════════════════════════════════════════╗
+       ║ STAGE 4 generate (existing) + ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓   ║
+       ║                               ┃ NEW prune: assess_quality.       ┃   ║
+       ║                               ┃ verdict=="trivial" → drop feat   ┃   ║
+       ║                               ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛   ║
+       ╚════════════════════════════════════════╦═════════════════════════════╝
+                                                ▼ per accepted feature
+       ╔══════════════════════════════════════════════════════════════════════╗
+       ║ STAGE 4.5 refine (NEW) — enforces spec-test equivalence              ║
+       ║                                                                      ║
+       ║   ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓   ║
+       ║   ┃ 4.5a spec extraction (1 LLM call)                          ┃   ║
+       ║   ┃   feature.md + feature.patch → test_spec.json:             ┃   ║
+       ║   ┃     new_identifiers, new_branches, config_knobs, claims    ┃   ║
+       ║   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛   ║
+       ║                                                                      ║
+       ║   ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓   ║
+       ║   ┃ 4.5b id-coverage  (host, static)  every new id in tests    ┃   ║
+       ║   ┃ 4.5c branch-cov   (Docker)        every new line hit       ┃   ║
+       ║   ┃ 4.5d DISCRIMINATION (Docker)      stub feature.patch →     ┃   ║
+       ║   ┃                                   any test still passing?  ┃   ║
+       ║   ┃                                   would catch PR #13 f2,   ┃   ║
+       ║   ┃                                   #5 f1, #6 f2/f4, #8      ┃   ║
+       ║   ┃ 4.5e critic LLM   prompt §5.5     per claim: pinned?       ┃   ║
+       ║   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛   ║
+       ║                       │                                              ║
+       ║                  any gaps?                                           ║
+       ║                no │     │ yes                                        ║
+       ║                   ▼     ▼                                            ║
+       ║              accept   ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓   ║
+       ║                       ┃ 4.5f refinement MSA  prompt §5.6       ┃   ║
+       ║                       ┃   ADD tests only — no feature.patch    ┃   ║
+       ║                       ┃   edits, no test deletions             ┃   ║
+       ║                       ┃   re-run 4.5b–e; loop ≤ N (default 2)  ┃   ║
+       ║                       ┃   gaps remain → DROP feature           ┃   ║
+       ║                       ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛   ║
+       ║                                                                      ║
+       ║   ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓   ║
+       ║   ┃ 4.5g RE-DERIVATION PROBE (Docker, MSA)  prompt §5.9         ┃   ║
+       ║   ┃   fresh agent, ONLY feature.md (no feature.patch)           ┃   ║
+       ║   ┃   implement → run tests.patch                               ┃   ║
+       ║   ┃   pass: spec-test equivalence verified                      ┃   ║
+       ║   ┃   fail: diagnosis LLM classifies                            ┃   ║
+       ║   ┃     (a) over-pinned tests   → loosen / spec the incidental  ┃   ║
+       ║   ┃     (b) under-spec md       → tighten feature.md            ┃   ║
+       ║   ┃   v1.1 ships this MEASUREMENT-ONLY (no enforcement yet)     ┃   ║
+       ║   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛   ║
+       ║                                                                      ║
+       ║   write taskN/featureK/{test_spec,test_rigor}.json                  ║
+       ╚════════════════════════════════════════╦═════════════════════════════╝
+                                                ▼
+       ╔══════════════════════════════════════════════════════════════════════╗
+       ║ STAGE 5 combine (existing) + ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  ║
+       ║                              ┃ 5a subset / byte-equality reject  ┃  ║
+       ║                              ┃   combined ≡ any featureK?        ┃  ║
+       ║                              ┃   featureA ⊂ featureB?            ┃  ║
+       ║                              ┃   would catch PR #2, PR #4        ┃  ║
+       ║                              ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  ║
+       ╚══════════════════════════════════════════════════════════════════════╝
+                                                │
+                                                ▼
+                        STAGE 6 validate ─── promote_tasks.py
+```
+
+### Pros (predicted)
+
+- Closes 7-9 of 11 open-PR failure classes with **deterministic** checks alone (3a + 4-prune + 4.5b + 5a). LLM/Docker checks earn cost only on what static checks miss.
+- `test_rigor` becomes a first-class signal the controller can react to.
+- 4.5 is idempotent — can retrofit on existing v1.0 tasks before re-running expand.
+- 4.5g surfaces the spec-test equivalence dimension we don't currently measure.
+- Structured feature.md (§5.8) gives 4.5b/c/e something to parse instead of free prose.
+
+### Cons / risks
+
+- +1 container run/feature for 4.5d (~30% stage-4.5 cost).
+- +1 full agent run/feature for 4.5g (~50% on tasks that reach it).
+- AST stub (4.5d) is language-aware — start with Python; Go/Rust/JS later.
+- Critic (4.5e) qualitative — false-positive rate must be measured.
+- 4.5g k=1 is noisy — must distinguish agent error from spec error.
+- Stricter gates may reject features v1.0 would ship — throughput drops. Acceptable since "easy but pinned" beats "hard but ambiguous".
+
+### Empirical review plan
+
+1. Run v1.1 on flask + cobra + one Rust repo, `--max-tasks 10`, `--target-features 3`.
+2. Open PRs tagged `pipeline:v1.1`. Same reviewer checklist as v1.0.
+3. Track: discrimination-probe rejection rate, refinement convergence (iters), 4.5g pass rate, cost per shipped task.
+4. New flagged classes → cons of v1.1, goals of v1.2.
+
+---
+
+## v1.2 — sketch (decide after v1.1 review)
+
+- **Multi-implementation gold** — N≥3 paraphrases of feature.patch; tests pass on all.
+- **Spec linter on feature.md** — deterministic check that "New public surface" / "Branches" cover the diff.
+- **Per-language stub generators** — Go, Rust, JS, TS for 4.5d.
+- **Cross-feature test isolation** — featureK's tests must not pass on featureJ's patch alone.
+- **Cooperative-mode rigor** — pass@N against the discrimination stub should be 0.
+
+---
+
+## §5 Prompt redesigns for v1.1
+
+### 5.1 `expand._build_generation_prompt` — Test Contract
+
+Replace "Include thorough tests..." with:
+
+```
+## Test Contract
+
+Tests MUST satisfy:
+  1. Identifier coverage. Every new public identifier in feature.patch
+     (function/method/type/exception/config-key) appears as a CALL SITE
+     in tests.patch.
+  2. Discrimination. Each test FAILS against a no-op stub of the
+     feature (functions return zero, types are bare aliases, config
+     accepted-but-ignored, branches replaced by prior path).
+  3. Default vs non-default. Every new config knob: one test on default
+     AND one on non-default with observably different output.
+  4. Edge / error paths. Every new branch (if/else, error return,
+     panic, exception) has a test that hits it.
+
+## Allowed and encouraged
+
+  - Adding cases to existing table-driven tests
+  - Adding assertions inside an existing test function
+  (the grader will run any test function whose body tests.patch
+  touches — you do NOT need a uniquely-named new function)
+
+## Forbidden
+
+  - Type-only assertions (`var _ T = "x"`, `isinstance(x, NewAlias)`)
+  - Default-config round-trips
+  - Trivially-true assertions (`assert b"foo" not in b"set"`)
+  - Wrapper-shim tests that just call another test (you do NOT need
+    these — modify the existing test directly)
+  - Deleting existing tests, stripping license headers, or whole-file
+    rewriting tests.patch must be additive in the "no removals" sense
+
+## Self-check before submit
+
+  ∀ new identifier in feature.patch: grep tests.patch for call site → MUST find
+  ∀ test in tests.patch: would it pass against a stub? → MUST be NO
+```
+
+### 5.2 `decompose._build_subfeature_prompt` — add to §5.1
+
+```
+## Sub-feature distinctness
+
+Your tests MUST FAIL when applied against any sibling sub-feature's
+feature.patch instead of yours.
+```
+
+### 5.3 `decompose._PLAN_SYSTEM_PROMPT` — add field
+
+```
+"testable_distinction": "<one sentence: observable behaviour that
+                         differentiates this sub-feature from every
+                         sibling, such that a test could tell them apart>"
+```
+
+### 5.4 `controller._SYSTEM_PROMPT_TEMPLATE` — new tool + state
+
+```
+Tools (add): refine_tests(feature_id) — re-run refinement on a feature
+                                        with unresolved gaps.
+
+State (per feature): test_rigor: {id_cov, branch_cov, discrimination,
+                                  critic, re_derivation, refine_iters}
+```
+
+### 5.5 NEW `_TEST_CRITIC_SYSTEM` (4.5e)
+
+```
+You are a test-rigor critic. Given feature.md, feature.patch, tests.patch,
+find every claim in feature.md NOT pinned by a test. A claim is pinned
+iff some test would FAIL if the claim were silently violated AND would
+NOT pass against a no-op stub. Be strict: type-only / tautological /
+default round-trip tests do NOT pin.
+
+Output JSON:
+{"claims": [{"claim_from_md": "...", "is_pinned": bool,
+             "evidence": "test:line | none", "missing_test": "..."}],
+ "summary": {"claims_total": N, "pinned": N, "unpinned": N}}
+```
+
+### 5.6 NEW `_REFINE_TESTS_PROMPT` (4.5f)
+
+```
+Strengthen the test suite. ADD tests that close the listed gaps.
+DO NOT modify feature.patch. DO NOT delete or rewrite existing tests.
+
+Each new test must (a) exercise the gap's identifier/branch/claim,
+(b) FAIL against a no-op stub of feature.patch, (c) be additive.
+
+/patches/validate_refine.sh exits 0 only when all gaps are closed.
+Loop until exit 0, then submit.
+```
+
+### 5.7 `combined._build_prompt` — reject degenerate combined
+
+```
+## Forbidden
+
+If your /patches/combined.patch is byte-equal to any single feature's
+patch, the task is degenerate. Do NOT submit; exit without writing
+combined.patch.
+```
+
+### 5.8 `onboard.FEATURE_MD_SYSTEM_PROMPT` — structured contract
+
+```
+Add three required sections to feature.md:
+
+**Behavioural contract**:
+- <one bullet per observable behaviour, phrased as a testable claim>
+
+**New public surface**:
+- `<identifier>` — <one-line purpose>
+
+**Branches and edge cases**:
+- <new branch / error path / nil case / default vs non-default>
+```
+
+### 5.9 Grader fix — `expected_tests` extraction (code, not prompt)
+
+Current bug (PR #12): the extractor scans tests.patch for newly-*defined*
+test functions only. Modifications to existing tests, additions to
+table-driven tests, and new assertions inside existing functions are
+dropped — so the validator never runs them, even though they exist in
+tests.patch and are the actual proof of the feature.
+
+Fix: `expected_tests` should include any test function whose body
+tests.patch touches. Pseudocode:
+
+```
+expected_tests = set()
+for hunk in tests.patch:
+    for line in hunk.added_or_modified_lines:
+        fn = enclosing_test_function(line)   # walk up AST/braces
+        if fn and looks_like_test(fn):       # naming convention per lang
+            expected_tests.add(fn.qualified_name)
+        # table-driven (Go): if line adds an entry to a tests-slice
+        # literal, expected_tests includes the parent test function
+```
+
+Also: if tests.patch adds a new test function, include that. Union of
+both sets. This removes the agent's incentive to invent shim wrappers.
+
+Lives in: wherever `expected_tests` is currently extracted (likely the
+runner-script generator or onboard.generate_*). Pure deterministic fix,
+no LLM.
+
+### 5.10 NEW `_REDERIVE_PROMPT` (4.5g)
+
+```
+Implement a feature given ONLY its specification. You will NOT see the
+reference implementation or the hidden test suite.
+
+[feature.md]
+
+Pre-loaded:
+  /workspace/repo       — clean checkout
+  /patches/setup.sh
+  /patches/validate.sh  — runs the hidden tests; PASS/FAIL only
+
+Iterate validate.sh until exit 0, then submit. If validate.sh keeps
+failing, the spec may be ambiguous OR your impl may differ from intent.
+Submit your best attempt with a final note on what you'd want clarified.
+```
+
+---
+
+## §6 Implementation order
+
+1. Prompt rewrites §5.1, 5.2, 5.7, 5.8. Zero code; ship behind `--prompt-version v1.1` for A/B.
+2. Deterministic fixes: 4.5b id-coverage, 5a subset, 3a hygiene, 4-prune on "trivial", **§5.9 grader extraction fix**. Pure Python — would catch 8/11 open-PR classes at zero extra cost.
+3. Branch coverage 4.5c. One container run/feature.
+4. Discrimination probe 4.5d. Language-aware AST stub; start with Python.
+5. Critic 4.5e + refinement MSA 4.5f. Cost on top of 4.5d gaps only.
+6. Re-derivation probe 4.5g. Ship **measurement-only** in v1.1; gate on it in v1.2 if the data warrants.
+
+Ship 1 + 2 + 3-prune as the minimum viable v1.1.

@@ -130,7 +130,7 @@ _JS_TEST_FN = re.compile(
 
 
 def extract_expected_tests(tests_patch: str) -> list[str]:
-    """Return the list of test names added by a tests.patch.
+    """Return the list of test names added by a tests.patch (regex fallback).
 
     For Python, these are function names like ``test_foo``.
     For Go, these are ``TestFoo``.  For JS/TS, these are the string labels
@@ -138,6 +138,14 @@ def extract_expected_tests(tests_patch: str) -> list[str]:
 
     The returned names are what ``parse_test_output`` is expected to report,
     allowing callers to assert each specific added test passed.
+
+    NOTE: only matches NEWLY-DEFINED test functions (lines starting with
+    ``+``).  When the patch only modifies an existing test (adds a case to
+    a table-driven test, adds an assertion to an existing function), the
+    enclosing test name is NOT extracted -- in that case the agent should
+    write an explicit ``expected_tests.txt`` in the feature dir.  Use
+    :func:`load_expected_tests` to prefer that declaration over this
+    regex.
     """
     names: list[str] = []
     names.extend(m.group(1) for m in _PY_TEST_FN.finditer(tests_patch))
@@ -153,6 +161,31 @@ def extract_expected_tests(tests_patch: str) -> list[str]:
             seen.add(n)
             out.append(n)
     return out
+
+
+def load_expected_tests(feature_dir, tests_patch: str) -> list[str]:
+    """Read the agent's ``expected_tests.txt`` if present, else regex-extract.
+
+    The agent (in expand / decompose) writes ``/patches/expected_tests.txt``
+    with one test name per line before submitting; ``expand`` saves it next
+    to ``feature.patch``.  Authoritative when present, since the agent
+    knows which tests it added or modified.  For seed PRs (no agent), the
+    file won't exist and we fall back to the regex extractor.
+
+    *feature_dir* is a ``pathlib.Path`` to the feature directory (e.g.
+    ``dataset_unverified/flask_task/task5917/feature1``).
+    """
+    from pathlib import Path
+    p = Path(feature_dir) / "expected_tests.txt"
+    if p.exists():
+        names = [
+            line.strip()
+            for line in p.read_text().splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+        if names:
+            return names
+    return extract_expected_tests(tests_patch)
 
 
 def check_tests(

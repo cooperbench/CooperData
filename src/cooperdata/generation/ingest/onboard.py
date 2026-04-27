@@ -38,7 +38,7 @@ import re
 import subprocess
 import textwrap
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -387,73 +387,82 @@ def generate_runner_sh_conda() -> str:
 # ---------------------------------------------------------------------------
 
 FEATURE_MD_SYSTEM_PROMPT = (
-    "You are a technical writer creating feature specifications for a software "
-    "engineering benchmark. Given information about a code change (patch diff and "
-    "optionally a problem statement), produce a concise feature.md document.\n\n"
-    "Follow this exact format:\n\n"
-    "**Title**: <descriptive title>\n\n"
-    "**Pull Request Details**\n\n"
-    "**Description**:\n<2-3 sentences>\n\n"
-    "**Technical Background**:\n<context about the codebase and why this change matters>\n\n"
-    "**Solution**:\n<what was changed and how, key implementation details>\n\n"
-    "**Files Modified**\n- <list of files>\n"
+    "You are writing a feature spec for a coding agent.  The agent will "
+    "read this spec and implement the feature.  They have the codebase "
+    "but not the original patch and not the tests (tests are hidden; "
+    "the agent's implementation is graded against them).\n\n"
+    "Format:\n"
+    "- **Title**: one line.\n"
+    "- Body: free-form prose describing what the agent needs to build. "
+    "Use code blocks for example calls or short repros when they make "
+    "the contract clearer.  No fixed sub-headings.\n"
+    "- **Files to modify**: comma-separated source paths as a hint to "
+    "where the agent should start.  Skip changelog files (CHANGES.rst, "
+    "CHANGELOG.md, etc.), documentation paths (docs/, README.*), and "
+    "any other non-code files.\n\n"
+    "Describe observable behaviour, not implementation.  Name new public "
+    "API (functions, parameters, config keys, exceptions); do not name "
+    "private fields, internal helpers, or specific algorithms -- those "
+    "are the agent's choice.  Describe what's NEW or CHANGED; unchanged "
+    "behaviour is inferable from the codebase.  Be tight.\n\n"
+    "Use \"should\" / \"currently\" / \"previously\" voice.  Avoid PR-merged "
+    "phrases (\"now does X\", \"the updated behavior\", \"this change adds Y\") "
+    "-- the change has not happened yet from the reader's perspective.\n"
 )
 
 FEW_SHOT_EXAMPLES = [
     {
         "role": "user",
         "content": (
-            "Patch adds a `case_sensitive` parameter to the `groupby()` filter "
-            "in Jinja2 so grouping can be case-insensitive, matching sort() behavior.\n\n"
-            "Files changed: src/jinja2/filters.py"
+            "Reference change: the `groupby()` filter in Jinja2 needs a "
+            "`case_sensitive` keyword so grouping can be case-insensitive, "
+            "matching sort() behaviour.\n\n"
+            "Source files touched: src/jinja2/filters.py"
         ),
     },
     {
         "role": "assistant",
         "content": textwrap.dedent("""\
-            **Title**: Add case_sensitive parameter to groupby() filter
+            **Title**: groupby() filter is case-sensitive but sort() defaults to case-insensitive
 
-            **Pull Request Details**
+            When `groupby()` and `sort()` are applied to the same dataset, they produce different orderings: `sort()` is case-insensitive by default but `groupby()` is always case-sensitive.  Templates that use both filters on the same field break in surprising ways.
 
-            **Description**:
-            This pull request adds a `case_sensitive` parameter to the `groupby()` filter to enable case-insensitive grouping, bringing consistency with the `sort()` filter behavior.
+            `groupby()` (and its async variant `groupby_async()`) should accept a `case_sensitive` keyword, defaulting to `False`, matching `sort()`.  When `False`, mixed-case keys group together using the case of the first occurrence; when `True`, the legacy case-sensitive behaviour is preserved.  Within a resulting group the items keep their original casing -- the case-fold only affects the grouping key.
 
-            **Technical Background**:
-            The `groupby()` filter in Jinja2 performs automatic sorting under the hood before grouping items, but it only supported case-sensitive sorting. This created inconsistency with the `sort()` filter, which defaults to case-insensitive sorting. When both filters were used on the same dataset in a template, they would produce different sort orders for the same fields.
+            ```jinja
+            {# items = [{"x": "A"}, {"x": "a"}, {"x": "B"}] #}
+            {% for k, g in items|groupby("x") %}{{ k }}: {{ g }}{% endfor %}
+            {# default (case_sensitive=False) -> "A: [{x:A}, {x:a}]  B: [{x:B}]" #}
 
-            **Solution**:
-            The implementation adds a `case_sensitive` parameter (defaulting to `False` for case-insensitive behavior) to both the synchronous and asynchronous versions of the `groupby()` filter. When `case_sensitive=False`, the sorting key uses the `ignore_case` postprocessor to normalize case during comparison, items are grouped by their case-normalized keys, and the final output preserves the original case from the first item in each group.
+            {% for k, g in items|groupby("x", case_sensitive=true) %}...{% endfor %}
+            {# case_sensitive=True -> separate "A" and "a" groups (legacy) #}
+            ```
 
-            **Files Modified**
-            - `src/jinja2/filters.py`"""),
+            **Files to modify**: src/jinja2/filters.py"""),
     },
     {
         "role": "user",
         "content": (
-            "Patch modifies click.edit() to accept an iterable of filenames so "
-            "multiple files can be opened in the editor at once.\n\n"
-            "Files changed: src/click/_termui_impl.py, src/click/termui.py"
+            "Reference change: `click.edit()` needs to accept an iterable of "
+            "filenames so multiple files can be opened in the editor at once.\n\n"
+            "Source files touched: src/click/_termui_impl.py, src/click/termui.py"
         ),
     },
     {
         "role": "assistant",
         "content": textwrap.dedent("""\
-            **Title**: Add Support for Editing Multiple Files with click.edit
+            **Title**: click.edit() should accept multiple filenames
 
-            **Pull Request Details**
+            `click.edit()` only takes a single filename today.  Opening several files in one editor session (e.g. multiple buffers in vim, multiple tabs in vscode) requires either calling `edit()` repeatedly or reaching into private Click APIs.
 
-            **Description**:
-            This enhancement extends the `click.edit()` function to support editing multiple files simultaneously in editors that support multiple tabs or buffers (such as vim, nano, vscode, etc.).
+            `click.edit()` should accept either a single filename string OR an iterable of filename strings for its `filename` parameter.  When an iterable is given, every filename is passed as a separate argument to the editor command.  Behaviour with a single string is unchanged.
 
-            **Technical Background**:
-            Previously, the `click.edit()` function only supported editing a single file at a time through its `filename` parameter. Users who wanted to edit multiple files had to either call `click.edit()` multiple times or implement custom workarounds using internal Click APIs.
+            ```python
+            click.edit(filename="a.txt")               # unchanged: one file
+            click.edit(filename=["a.txt", "b.txt"])    # new: multiple buffers
+            ```
 
-            **Solution**:
-            The implementation modifies the `click.edit()` function to accept either a single filename string or an iterable of filename strings for the `filename` parameter. When multiple filenames are provided, they are passed as separate arguments to the editor command. The change maintains full backward compatibility.
-
-            **Files Modified**
-            - `src/click/_termui_impl.py`
-            - `src/click/termui.py`"""),
+            **Files to modify**: src/click/_termui_impl.py, src/click/termui.py"""),
     },
 ]
 
@@ -468,22 +477,41 @@ def generate_feature_md(
     import litellm
 
     parts: list[str] = []
+    parts.append(
+        "Below is reference material for the feature you must describe.  "
+        "Do NOT describe it as already shipped or merged -- the implementing "
+        "agent has not made these changes yet; you are writing the spec they "
+        "will read to implement it.  Write in issue voice (\"currently...\", "
+        "\"should...\", \"previously...\")."
+    )
+
     if problem_statement and problem_statement.strip():
-        parts.append(f"Problem statement / PR description:\n{problem_statement.strip()}")
+        parts.append(
+            f"Original issue context (the user-visible problem):\n"
+            f"{problem_statement.strip()}"
+        )
 
     patch_files = re.findall(r"^\+\+\+ b/(.+)$", patch, re.MULTILINE)
-    parts.append(f"Files changed: {', '.join(patch_files)}")
+    parts.append(f"Source files touched by the reference change: {', '.join(patch_files)}")
 
     patch_lines = patch.splitlines()
     if len(patch_lines) > 200:
         snippet = "\n".join(patch_lines[:150]) + "\n\n... (truncated) ...\n\n" + "\n".join(patch_lines[-30:])
     else:
         snippet = patch
-    parts.append(f"Patch diff:\n```diff\n{snippet}\n```")
+    parts.append(
+        f"Reference implementation (for your context, NOT for verbatim "
+        f"description -- the implementing agent will write their own version):\n"
+        f"```diff\n{snippet}\n```"
+    )
 
     if test_patch and test_patch.strip():
         test_snippet = test_patch if len(test_patch.splitlines()) <= 80 else "\n".join(test_patch.splitlines()[:60])
-        parts.append(f"Test patch:\n```diff\n{test_snippet}\n```")
+        parts.append(
+            f"Reference tests (for context only -- tests are HIDDEN from the "
+            f"implementing agent, but feature.md must cover behaviours these "
+            f"tests check):\n```diff\n{test_snippet}\n```"
+        )
 
     user_msg = "\n\n".join(parts)
 
@@ -493,11 +521,14 @@ def generate_feature_md(
         {"role": "user", "content": user_msg},
     ]
 
+    # max_tokens=4000: the v1.1 feature.md format has more sections
+    # (Behavioural contract, New public surface, Branches and edge cases)
+    # so the typical response is longer than the original 1500-token cap.
     response = litellm.completion(
         model=model_name,
         messages=messages,
         temperature=0.3,
-        max_tokens=1500,
+        max_tokens=4000,
     )
     return response.choices[0].message.content.strip()
 
@@ -662,6 +693,7 @@ def convert_pr_to_task(
     _sm_image = swesmith_image
     if not _sm_image:
         import subprocess as _sp
+
         from cooperdata.utils import get_base_image_name
         _base = get_base_image_name(repo_name)
         r = _sp.run(

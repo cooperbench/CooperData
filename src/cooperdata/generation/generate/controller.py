@@ -31,7 +31,6 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-import re
 import sys
 import time
 from dataclasses import asdict, dataclass, field
@@ -41,7 +40,7 @@ import litellm
 
 from cooperdata.generation.validate.validator import _get_existing_feature_ids
 from cooperdata.generation.validate.verify import check_conflicts
-from cooperdata.utils import get_image_name, DEFAULT_DATASET_DIR
+from cooperdata.utils import DEFAULT_DATASET_DIR
 
 logger = logging.getLogger(__name__)
 
@@ -517,7 +516,8 @@ def _assess_quality(
         + "\n\n".join(sections)
         + "\n\n## Feature Pairs\n\n"
         + f"{len(conflict_pairs)}/{len(state.entanglement)} pairs conflict "
-        + "(a valid task requires every pair to conflict)\n\n"
+        + "(aim for every pair to conflict — pairs that merge cleanly do "
+        + "not count as datapoints)\n\n"
         + "### Conflicting pairs\n\n"
         + ("\n".join(pair_lines) if pair_lines else "(none yet)")
         + "\n\n### Cleanly mergeable pairs\n\n"
@@ -679,7 +679,12 @@ def _build_state_message(state: TaskState, config: ControllerConfig) -> str:
     for e in conflict_pairs:
         lines.append(f"  f{e.f1} <-> f{e.f2}")
     if clean_pairs:
-        lines.append(f"Cleanly mergeable pairs ({len(clean_pairs)}) — task invalid if any remain:")
+        lines.append(
+            f"Cleanly mergeable pairs ({len(clean_pairs)}) — these don't "
+            f"count as datapoints. Aim to convert them to conflicting pairs "
+            f"by tightening the new feature's overlap with the cleanly-merging "
+            f"feature:"
+        )
         for e in clean_pairs:
             lines.append(f"  f{e.f1} <-> f{e.f2}")
 

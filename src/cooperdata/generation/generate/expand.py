@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -41,7 +42,7 @@ from cooperdata.generation.validate.verify import (
     check_conflicts,
     check_tests,
 )
-from cooperdata.utils import get_image_name, DEFAULT_DATASET_DIR
+from cooperdata.utils import DEFAULT_DATASET_DIR, get_image_name
 
 logger = logging.getLogger(__name__)
 
@@ -99,7 +100,9 @@ VALIDATE_FEATURE_SH_TEMPLATE = r"""#!/bin/bash
 # Exits 0 only when:
 #   1. Code changes exist (both feature + test files).
 #   2. Tests pass (via the language-aware /usr/local/bin/runner.sh).
-#   3. At least one merge conflict with every existing feature.
+#   3. At least one merge conflict with at least one existing feature.
+#      (Conflicts with EVERY existing feature is preferred but not required;
+#      validate_feature.sh prints a note when not all pairs conflict.)
 #
 # Verbose test output is saved to /patches/.test_output.log.  Only compact
 # pass/fail summaries are printed to stdout so the output stays short
@@ -237,11 +240,37 @@ done
 
 echo "Checked $TOTAL_CHECKED features. Conflicts: $CONFLICT_COUNT ($CONFLICT_LIST)"
 
-if [ "$CONFLICT_COUNT" -ne "$TOTAL_CHECKED" ]; then
-    echo "ERROR: Must conflict with ALL existing features. Got $CONFLICT_COUNT/$TOTAL_CHECKED conflicts."
-    echo "Modify your feature to touch the same code regions as every existing feature."
+if [ "$CONFLICT_COUNT" -lt 1 ]; then
+    echo "ERROR: Must conflict with at least one existing feature. Got 0/$TOTAL_CHECKED conflicts."
+    echo "Modify your feature to touch code regions that some existing feature also modifies."
     exit 1
 fi
+if [ "$CONFLICT_COUNT" -lt "$TOTAL_CHECKED" ]; then
+    echo "NOTE: only $CONFLICT_COUNT/$TOTAL_CHECKED existing features conflict with yours."
+    echo "Full pairwise conflicts are preferred; consider tightening overlap if you can."
+fi
+
+# ── Step 4: Verify expected_tests.txt declaration ─────────────────────────
+echo ""
+echo "=== Step 4: expected_tests.txt declaration ==="
+
+if [ ! -f /patches/expected_tests.txt ]; then
+    echo "ERROR: /patches/expected_tests.txt is missing."
+    echo "Write the file with one test name per line -- exactly the tests"
+    echo "the grader should run to verify your feature.  Include both newly"
+    echo "added test functions AND any existing test functions you modified"
+    echo "(added cases, added assertions).  Lines starting with # are ignored."
+    exit 1
+fi
+
+DECLARED_COUNT=$(grep -cE '^[[:space:]]*[^#[:space:]]' /patches/expected_tests.txt 2>/dev/null || echo 0)
+if [ "$DECLARED_COUNT" -lt 1 ]; then
+    echo "ERROR: /patches/expected_tests.txt has no test names (only blanks/comments)."
+    exit 1
+fi
+
+echo "Declared $DECLARED_COUNT test(s):"
+grep -E '^[[:space:]]*[^#[:space:]]' /patches/expected_tests.txt | sed 's/^/  /'
 
 # ── Mark validation as passed ─────────────────────────────────────────────
 echo "PASSED" > /patches/.validation_status
@@ -478,7 +507,9 @@ Write your feature by editing source files AND adding/modifying test files.
 Your feature should:
 - Be a genuine, useful enhancement (not artificial or trivial)
 - Modify some of the same functions/methods as at least one existing feature
-- Include thorough tests that verify your feature works correctly
+- Include rigorous tests that fully pin your feature's behaviour
+  (see "Test Contract" below -- every test must FAIL against a no-op stub
+  of your feature)
 - Not break any existing functionality in the base codebase
 
 ### Step 4: Validate
@@ -503,6 +534,60 @@ echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
 Your patches are automatically saved by the validation script.
 Do NOT cat any files or add anything else to this command.
 
+## Test Contract
+
+Your tests must satisfy ALL of:
+
+1. **Identifier coverage.** Every new public identifier you add (function,
+   method, type, exception, config key) appears as a CALL SITE in your
+   tests -- not just a type annotation, not just an import.
+2. **Discrimination.** Each test must FAIL against a no-op stub of your
+   feature: new functions returning zero values, new types as bare aliases,
+   new config keys accepted-but-ignored, new branches replaced by the
+   prior unchanged path. If a test would still pass against that stub, it
+   is not earning its keep.
+3. **Default vs non-default.** For each new config knob, write one test on
+   the default value AND one on a non-default value where the observable
+   output differs.
+4. **Edge / error paths.** For every new branch (if/else, error return,
+   panic, exception) introduced by your feature, write at least one test
+   that hits the branch and asserts on its observable effect.
+
+Allowed and encouraged:
+- Adding cases to existing table-driven tests.
+- Adding assertions inside an existing test function.
+  (The grader runs any test function whose body your tests.patch touches
+  -- you do NOT need a uniquely-named new function.)
+
+Forbidden:
+- Type-only assertions (`var _ T = "x"`, `isinstance(x, NewAlias)` where
+  NewAlias is a freshly-added alias of a primitive).
+- Default-config round-trips that would also pass against a stub.
+- Trivially-true assertions (e.g. `assert b"foo" not in rv.data` where
+  `rv.data` is `b"set"` and would never have contained `b"foo"`).
+- Wrapper-shim tests that just call another test by a different name.
+- Deleting existing tests, stripping license headers, or whole-file
+  rewriting test files -- tests.patch must be additive (no removals).
+
+Declaring which tests to grade:
+- Before running validate_feature.sh, write `/patches/expected_tests.txt`
+  with one test name per line. Include EVERY test the grader should run
+  to verify your feature -- both newly added test functions AND existing
+  test functions you modified (added cases to a table, added assertions).
+- Use the test name the framework reports (e.g. `test_foo` for pytest,
+  `TestFoo` for Go, the it/test label for JS). Lines starting with `#`
+  are ignored.
+- validate_feature.sh will reject submission if this file is missing or
+  empty.
+
+Self-check before you submit:
+- For each new identifier in your feature.patch: grep your tests for a
+  call site -- must find one.
+- For each test in your tests.patch: would it still pass if your
+  feature.patch was a no-op stub? -- must be NO.
+- /patches/expected_tests.txt lists every test that should be checked
+  -- including ones you only modified.
+
 ## Important rules
 
 1. Run the setup script FIRST before doing anything else.
@@ -522,11 +607,12 @@ Do NOT cat any files or add anything else to this command.
 # Container file extraction
 # ---------------------------------------------------------------------------
 
-def _extract_patches_from_container(env) -> tuple[str, str]:
+def _extract_patches_from_container(env) -> tuple[str, str, str]:
     """Read candidate patches from the container's /patches/ directory.
 
-    Returns (feature_patch, tests_patch).  Either may be empty if files
-    don't exist (agent didn't reach validation).
+    Returns (feature_patch, tests_patch, expected_tests_txt).  Any may be
+    empty if the corresponding file doesn't exist (agent didn't reach
+    validation, or for older runs that didn't require expected_tests.txt).
     """
     docker = env.config.executable
     cid = env.container_id
@@ -544,13 +630,16 @@ def _extract_patches_from_container(env) -> tuple[str, str]:
 
     feature_patch = _read_file("/patches/candidate_feature.patch")
     tests_patch = _read_file("/patches/candidate_tests.patch")
+    expected_tests_txt = _read_file("/patches/expected_tests.txt")
 
     if feature_patch and not feature_patch.endswith("\n"):
         feature_patch += "\n"
     if tests_patch and not tests_patch.endswith("\n"):
         tests_patch += "\n"
+    if expected_tests_txt and not expected_tests_txt.endswith("\n"):
+        expected_tests_txt += "\n"
 
-    return feature_patch, tests_patch
+    return feature_patch, tests_patch, expected_tests_txt
 
 
 # ---------------------------------------------------------------------------
@@ -668,7 +757,7 @@ def expand_task(
         # We extract them directly instead of parsing the submission text,
         # which avoids format errors from MSA's output truncation.
         logger.info("Extracting patches from container …")
-        feature_patch, tests_patch = _extract_patches_from_container(env)
+        feature_patch, tests_patch, expected_tests_txt = _extract_patches_from_container(env)
 
     except Exception as e:
         logger.error("MSA generation agent failed: %s", e, exc_info=True)
@@ -743,15 +832,30 @@ def expand_task(
         timeout=timeout,
     )
     result.conflicts = c.get("conflicts", [])
-    if set(result.conflicts) != set(existing_ids):
-        missing = sorted(set(existing_ids) - set(result.conflicts))
-        result.failure_reason = "ext_missing_conflicts"
+    # Match validate_feature.sh: require at least ONE conflict, not all.
+    # Full pairwise conflicts are preferred (and the in-container script
+    # prints a NOTE when not all pairs conflict) but not required, so the
+    # external gate must agree.
+    if len(result.conflicts) < 1:
+        result.failure_reason = "ext_no_conflicts"
         logger.info(
-            "External conflict check FAILED: conflicts with %d/%d features (missing: %s)",
-            len(result.conflicts), len(existing_ids), missing,
+            "External conflict check FAILED: feature does not conflict with "
+            "any of the %d existing feature(s)",
+            len(existing_ids),
         )
         return result
-    logger.info("External conflicts confirmed with all %d existing features", len(existing_ids))
+    if len(result.conflicts) < len(existing_ids):
+        missing = sorted(set(existing_ids) - set(result.conflicts))
+        logger.info(
+            "External conflicts: %d/%d existing features (missing: %s) -- "
+            "accepting since >= 1 pair conflicts",
+            len(result.conflicts), len(existing_ids), missing,
+        )
+    else:
+        logger.info(
+            "External conflicts confirmed with all %d existing features",
+            len(existing_ids),
+        )
 
     # -- Step 6: Generate feature.md via LLM --------------------------------
     logger.info("Generating feature.md …")
@@ -774,11 +878,113 @@ def expand_task(
     (feature_dir / "feature.patch").write_text(feature_patch)
     (feature_dir / "tests.patch").write_text(tests_patch)
     (feature_dir / "feature.md").write_text(result.feature_md)
+    if expected_tests_txt:
+        (feature_dir / "expected_tests.txt").write_text(expected_tests_txt)
 
     logger.info(
         "Saved feature%d to %s (conflicts with: %s)",
         next_feature_id, feature_dir, result.conflicts,
     )
+
+    # -- Step 7: Test-rigor critic + refinement ------------------------------
+    # Critic grades the feature.md claims against tests.patch.  When it
+    # finds gaps, the refinement MSA gets one shot to add tests that close
+    # them.  After refinement, if the feature still has too many unpinned
+    # claims, we REJECT it (rmtree feature_dir).
+    critic_report = None
+    final_unpinned: int | None = None
+    final_total: int | None = None
+    try:
+        from cooperdata.generation.validate.critic import critique_tests
+        critic_report = critique_tests(
+            result.feature_md, feature_patch, tests_patch,
+            model_name=model_name,
+        )
+        (feature_dir / "test_rigor.json").write_text(
+            json.dumps(critic_report.to_dict(), indent=2, default=str)
+        )
+        if critic_report.error:
+            logger.warning(
+                "test-rigor critic errored for feature%d: %s",
+                next_feature_id, critic_report.error,
+            )
+        elif critic_report.has_unpinned:
+            logger.warning(
+                "test-rigor critic: feature%d has %d/%d UNPINNED claims — "
+                "running refinement MSA …",
+                next_feature_id,
+                critic_report.claims_unpinned, critic_report.claims_total,
+            )
+            try:
+                from cooperdata.generation.generate.refine import refine_feature_tests
+                gaps = [
+                    {"claim_from_md": c.claim_from_md, "missing_test": c.missing_test}
+                    for c in critic_report.claims if not c.is_pinned
+                ]
+                rr = refine_feature_tests(
+                    feature_dir, repo_name, task_id, next_feature_id,
+                    feature_patch, tests_patch, result.feature_md, gaps,
+                    model_name=model_name,
+                )
+                (feature_dir / "refine_log.json").write_text(
+                    json.dumps(rr.to_dict(), indent=2, default=str)
+                )
+                if rr.success and rr.refined_tests_patch:
+                    # Replace tests.patch + test_rigor.json with the refined versions.
+                    tests_patch = rr.refined_tests_patch
+                    result.tests_patch = tests_patch
+                    (feature_dir / "tests.patch").write_text(tests_patch)
+                    if rr.final_report:
+                        (feature_dir / "test_rigor.json").write_text(
+                            json.dumps(rr.final_report, indent=2, default=str)
+                        )
+                    final_unpinned = rr.refined_unpinned
+                    final_total = (rr.final_report or {}).get(
+                        "claims_total", critic_report.claims_total
+                    )
+                    logger.info(
+                        "Refinement landed: feature%d unpinned %d → %d",
+                        next_feature_id, rr.original_unpinned, rr.refined_unpinned,
+                    )
+                else:
+                    logger.warning(
+                        "Refinement did not improve feature%d (reason=%s); keeping original",
+                        next_feature_id, rr.failure_reason,
+                    )
+                    final_unpinned = critic_report.claims_unpinned
+                    final_total = critic_report.claims_total
+            except Exception:
+                logger.warning("Refinement step crashed (non-fatal)", exc_info=True)
+                final_unpinned = critic_report.claims_unpinned
+                final_total = critic_report.claims_total
+        else:
+            logger.info(
+                "test-rigor critic: feature%d %d/%d claims pinned",
+                next_feature_id,
+                critic_report.claims_pinned, critic_report.claims_total,
+            )
+            final_unpinned = critic_report.claims_unpinned
+            final_total = critic_report.claims_total
+    except Exception:
+        logger.warning("test-rigor critic step crashed (non-fatal)", exc_info=True)
+
+    # -- Step 8: Final acceptance gate ---------------------------------------
+    # After refinement, if the feature STILL has every claim unpinned or
+    # >50% claims unpinned, reject it -- the tests aren't pinning the spec.
+    if final_total is not None and final_total > 0 and final_unpinned is not None:
+        too_weak = (
+            final_unpinned == final_total
+            or (final_unpinned / final_total) > 0.5
+        )
+        if too_weak:
+            logger.warning(
+                "Feature%d REJECTED after refinement: %d/%d claims unpinned",
+                next_feature_id, final_unpinned, final_total,
+            )
+            if feature_dir.exists():
+                shutil.rmtree(feature_dir)
+            result.failure_reason = "weak_tests_after_refinement"
+            return result
 
     result.success = True
     result.failure_reason = None

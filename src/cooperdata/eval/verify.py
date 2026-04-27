@@ -21,8 +21,8 @@ All checks return plain dicts suitable for JSON serialization.
 from __future__ import annotations
 
 import logging
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable
 
 from cooperdata.eval.container import (
     exec_in_container,
@@ -31,7 +31,7 @@ from cooperdata.eval.container import (
     write_file_to_container,
 )
 from cooperdata.eval.runners import install_runner_bundle
-from cooperdata.eval.test_parsers import check_tests, extract_expected_tests
+from cooperdata.eval.test_parsers import check_tests, extract_expected_tests, load_expected_tests
 from cooperdata.utils import get_image_name, runner_type_for_repo, test_cmd_for_repo
 
 logger = logging.getLogger(__name__)
@@ -61,6 +61,7 @@ def verify_noop_oracle(
     *,
     image: str | None = None,
     test_timeout: int = 300,
+    expected_tests: list[str] | None = None,
 ) -> dict:
     """Run NOOP then ORACLE for a single feature.
 
@@ -70,11 +71,17 @@ def verify_noop_oracle(
     ORACLE: apply feature.patch then tests.patch → every added test should
             PASS and the process should exit 0.
 
+    *expected_tests* is the authoritative list of tests to grade.  When
+    None, falls back to regex extraction (legacy behaviour).  Callers that
+    have a feature directory on disk should use
+    :func:`cooperdata.eval.test_parsers.load_expected_tests` to prefer the
+    agent's ``expected_tests.txt`` declaration.
+
     Returns a dict with keys: ``feature_id``, ``expected_tests``, ``noop``,
     ``oracle``, and a boolean ``verdict``.
     """
     image = image or get_image_name(repo_name, task_id)
-    expected = extract_expected_tests(tests_patch)
+    expected = expected_tests if expected_tests is not None else extract_expected_tests(tests_patch)
 
     def _run_once(feature_patch_opt: str | None) -> dict:
         cid = start_container(image)
@@ -232,12 +239,17 @@ def verify_combined(
     repo_name: str,
     task_id: int,
     combined_patch: str,
-    features: Iterable[tuple[int, str]],  # (feature_id, tests_patch)
+    features: Iterable[tuple[int, str] | tuple[int, str, list[str]]],
     *,
     image: str | None = None,
     test_timeout: int = 600,
 ) -> dict:
     """Apply ``combined.patch`` and run every feature's tests against it.
+
+    *features* is an iterable of ``(feature_id, tests_patch)`` or
+    ``(feature_id, tests_patch, expected_tests)`` tuples.  When the third
+    element is provided it is the authoritative test list (preferred);
+    otherwise we fall back to regex extraction from tests_patch.
 
     Returns ``{verified: bool, per_feature: {fid: {...}}}``.  The combined
     patch passes only if every feature's expected tests pass AND each run
@@ -245,7 +257,13 @@ def verify_combined(
     runner resets git state via its EXIT trap so runs are isolated.
     """
     image = image or get_image_name(repo_name, task_id)
-    features = list(features)
+    # Normalise to (fid, tp, expected) — expected may be None for fallback.
+    features_norm: list[tuple[int, str, list[str] | None]] = []
+    for item in features:
+        if len(item) == 3:
+            features_norm.append((item[0], item[1], item[2]))
+        else:
+            features_norm.append((item[0], item[1], None))
 
     cid = start_container(image)
     if not cid:
@@ -253,13 +271,13 @@ def verify_combined(
     try:
         _refresh_runner(cid, repo_name)
         write_file_to_container(cid, "/patches/combined.patch", combined_patch)
-        for fid, tp in features:
+        for fid, tp, _ in features_norm:
             write_file_to_container(cid, f"/patches/feature{fid}_tests.patch", tp)
 
         per_feature: dict[int, dict] = {}
         all_passed = True
-        for fid, tp in features:
-            expected = extract_expected_tests(tp)
+        for fid, tp, declared in features_norm:
+            expected = declared if declared is not None else extract_expected_tests(tp)
             r = exec_in_container(
                 cid,
                 f"bash /usr/local/bin/runner.sh feature{fid}_tests.patch combined.patch",
@@ -293,8 +311,14 @@ def verify_combined(
 # Full task verification
 # ---------------------------------------------------------------------------
 
-def _load_features(task_dir: Path) -> list[tuple[int, str, str]]:
-    out: list[tuple[int, str, str]] = []
+def _load_features(task_dir: Path) -> list[tuple[int, str, str, list[str]]]:
+    """Return ``(feature_id, feature_patch, tests_patch, expected_tests)`` tuples.
+
+    ``expected_tests`` prefers ``feature_dir/expected_tests.txt`` (written
+    by the agent at submission time), falling back to regex-extraction
+    from tests.patch for seed PRs.
+    """
+    out: list[tuple[int, str, str, list[str]]] = []
     for fdir in sorted(p for p in task_dir.iterdir()
                        if p.is_dir() and p.name.startswith("feature")):
         fp = fdir / "feature.patch"
@@ -305,7 +329,8 @@ def _load_features(task_dir: Path) -> list[tuple[int, str, str]]:
             fid = int(fdir.name.removeprefix("feature"))
         except ValueError:
             continue
-        out.append((fid, fp.read_text(), tp.read_text()))
+        tp_text = tp.read_text()
+        out.append((fid, fp.read_text(), tp_text, load_expected_tests(fdir, tp_text)))
     return out
 
 
@@ -340,17 +365,18 @@ def verify_task(task_dir: Path, *, test_timeout: int = 300) -> dict:
     }
 
     logger.info("[%s] noop+oracle for %d features …", report["task"], len(features))
-    for fid, fp, tp in features:
+    for fid, fp, tp, expected in features:
         logger.info("[%s] feature %d …", report["task"], fid)
         report["features"].append(
             verify_noop_oracle(repo_name, task_id, fid, fp, tp,
-                               image=image, test_timeout=test_timeout)
+                               image=image, test_timeout=test_timeout,
+                               expected_tests=expected)
         )
 
     n_pairs = len(features) * (len(features) - 1) // 2
     logger.info("[%s] 3-way merge for %d pairs …", report["task"], n_pairs)
-    for i, (f1_id, f1_p, _) in enumerate(features):
-        for f2_id, f2_p, _ in features[i + 1:]:
+    for i, (f1_id, f1_p, _, _) in enumerate(features):
+        for f2_id, f2_p, _, _ in features[i + 1:]:
             logger.info("[%s] pair %d vs %d …", report["task"], f1_id, f2_id)
             report["pairs"].append(
                 verify_3way_merge(repo_name, task_id, f1_id, f1_p, f2_id, f2_p,
@@ -362,7 +388,7 @@ def verify_task(task_dir: Path, *, test_timeout: int = 300) -> dict:
         logger.info("[%s] combined.patch …", report["task"])
         report["combined"] = verify_combined(
             repo_name, task_id, combined_path.read_text(),
-            [(fid, tp) for fid, _, tp in features],
+            [(fid, tp, expected) for fid, _, tp, expected in features],
             image=image, test_timeout=test_timeout,
         )
     else:
@@ -379,7 +405,9 @@ def verify_task(task_dir: Path, *, test_timeout: int = 300) -> dict:
         "pairs_total": len(report["pairs"]),
         "combined_verified": combined_ok,
         "all_features_valid": features_valid == len(report["features"]),
+        # Reported for visibility; gates downstream use any_pair_conflict.
         "all_pairs_conflict": pairs_with_conflict == len(report["pairs"]),
+        "any_pair_conflict": pairs_with_conflict >= 1,
     }
     report["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 

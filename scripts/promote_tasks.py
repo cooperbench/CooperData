@@ -81,7 +81,7 @@ def _task_verified(task_dir: Path) -> bool:
         return False
     return (
         summary.get("all_features_valid", False)
-        and summary.get("all_pairs_conflict", False)
+        and summary.get("any_pair_conflict", False)
         and summary.get("combined_verified", False)
     )
 
@@ -111,7 +111,7 @@ def _format_verification(task_dir: Path) -> str:
 
     overall_ok = (
         summary.get("all_features_valid", False)
-        and summary.get("all_pairs_conflict", False)
+        and summary.get("any_pair_conflict", False)
         and summary.get("combined_verified", False)
     )
     lines.append(f"**Overall: {_bool(overall_ok)}**")
@@ -261,7 +261,7 @@ def _format_baseline(task_dir: Path) -> str:
         coop = b.get("coop_pass_at_k") or {}
         lines.append("")
         lines.append(f"#### Per-pair pass@{n}")
-        lines.append(f"| Pair | Solo | Coop |")
+        lines.append("| Pair | Solo | Coop |")
         lines.append("|:----:|:----:|:----:|")
         for p in pairs:
             a, bb = p
