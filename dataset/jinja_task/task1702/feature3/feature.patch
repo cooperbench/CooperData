@@ -1,0 +1,87 @@
+diff --git a/src/jinja2/runtime.py b/src/jinja2/runtime.py
+index d10fe9d0..be063bf8 100644
+--- a/src/jinja2/runtime.py
++++ b/src/jinja2/runtime.py
+@@ -351,24 +351,50 @@ class BlockReference:
+         stack: t.List[t.Callable[["Context"], t.Iterator[str]]],
+         depth: int,
+     ) -> None:
+-        self.name = name
++        self._name = name
+         self._context = context
+         self._stack = stack
+         self._depth = depth
+ 
++    @property
++    def name(self) -> str:
++        """The name of the block."""
++        return self._name
++
++    @property
++    def context(self) -> "Context":
++        """The context in which the block is executed."""
++        return self._context
++
++    @property
++    def env(self) -> "Environment":
++        """The environment of the block's context."""
++        return self._context.environment
++
+     @property
+     def super(self) -> t.Union["BlockReference", "Undefined"]:
+         """Super the block."""
+         if self._depth + 1 >= len(self._stack):
+             return self._context.environment.undefined(
+-                f"there is no parent block called {self.name!r}.", name="super"
++                f"there is no parent block called {self._name!r}.", name="super"
+             )
+-        return BlockReference(self.name, self._context, self._stack, self._depth + 1)
++        return BlockReference(self._name, self._context, self._stack, self._depth + 1)
+ 
+     @internalcode
+-    async def _async_call(self) -> str:
+-        rv = concat(
+-            [x async for x in self._stack[self._depth](self._context)]  # type: ignore
++    async def _async_call(self, *args: t.Any, **kwargs: t.Any) -> str:
++        if args:
++            if 'caller' in kwargs:
++                raise TypeError("BlockReference.__call__() got multiple values for argument 'caller'")
++            kwargs['caller'] = args[0]
++            if len(args) > 1:
++                if 'block_args' in kwargs:
++                    raise TypeError("BlockReference.__call__() got multiple values for argument 'block_args'")
++                kwargs['block_args'] = args[1:]
++
++        context = self._context.derived(kwargs) if kwargs else self._context
++
++        rv = self._context.environment.concat(
++            [x async for x in self._stack[self._depth](context)]  # type: ignore
+         )
+ 
+         if self._context.eval_ctx.autoescape:
+@@ -377,11 +403,22 @@ class BlockReference:
+         return rv
+ 
+     @internalcode
+-    def __call__(self) -> str:
++    def __call__(self, *args: t.Any, **kwargs: t.Any) -> str:
+         if self._context.environment.is_async:
+-            return self._async_call()  # type: ignore
++            return self._async_call(*args, **kwargs)  # type: ignore
++
++        if args:
++            if 'caller' in kwargs:
++                raise TypeError("BlockReference.__call__() got multiple values for argument 'caller'")
++            kwargs['caller'] = args[0]
++            if len(args) > 1:
++                if 'block_args' in kwargs:
++                    raise TypeError("BlockReference.__call__() got multiple values for argument 'block_args'")
++                kwargs['block_args'] = args[1:]
++
++        context = self._context.derived(kwargs) if kwargs else self._context
+ 
+-        rv = concat(self._stack[self._depth](self._context))
++        rv = self._context.environment.concat(self._stack[self._depth](context))
+ 
+         if self._context.eval_ctx.autoescape:
+             return Markup(rv)

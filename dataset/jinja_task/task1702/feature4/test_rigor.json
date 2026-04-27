@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Jinja currently does not track which blocks are explicitly called via BlockReference (e.g., {{ self.my_block() }} or {{ super() }})",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test asserting that calling super() in a template increments block_call_depth and appends the block name to blocks_executed."
+    },
+    {
+      "claim_from_md": "blocks_executed: A list of block names that have been invoked. This list should be shared across derived contexts so it reflects the full history of the current template render.",
+      "is_pinned": true,
+      "evidence": "test_block_execution_tracking: verifies that names appended in a derived context (block call) are visible in the parent context.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "block_call_depth: An integer tracking the current nesting level of block calls.",
+      "is_pinned": true,
+      "evidence": "test_block_call_depth: verifies that nested block calls increment the depth counter.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Check if environment.max_block_depth is set. If the current block_call_depth meets or exceeds this limit, raise a TemplateRuntimeError.",
+      "is_pinned": true,
+      "evidence": "test_block_max_depth: asserts TemplateRuntimeError is raised when depth exceeds the environment limit.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Increment the block_call_depth for the duration of that block's execution.",
+      "is_pinned": true,
+      "evidence": "test_gap1_block_call_depth_restored: verifies depth is incremented during the call and restored to 0 afterwards.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Append the block's name to blocks_executed.",
+      "is_pinned": true,
+      "evidence": "test_block_execution_tracking: asserts that 'a' and 'b' are present in the list after self.a() and self.b() are called.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Create a derived context for the block execution that includes any provided variables.",
+      "is_pinned": true,
+      "evidence": "test_gap2_block_call_context_isolation: verifies that variables passed to the block are available in its scope but do not leak to the parent.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "BlockReference.__call__ and its asynchronous counterpart should now accept **kwargs. These arguments should be passed into the block's local scope via the derived context.",
+      "is_pinned": true,
+      "evidence": "test_block_reference_args_conflict and test_gap3_async_block_call_with_kwargs: verify kwargs are accepted and available in the block scope for both sync and async calls.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Note that the initial rendering of a block as the template engine encounters it in the flow is not considered a \"call\" and should not be tracked in blocks_executed or increment the depth counter.",
+      "is_pinned": true,
+      "evidence": "test_block_initial_render_not_tracked and test_gap4_initial_render_no_depth_increment: verify that standard block rendering does not affect metadata.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 9,
+  "claims_pinned": 8,
+  "claims_unpinned": 1,
+  "cost": 0.061169400000000006,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

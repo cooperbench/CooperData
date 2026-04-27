@@ -1,0 +1,76 @@
+diff --git a/src/jinja2/runtime.py b/src/jinja2/runtime.py
+index d10fe9d0..a22bcfc1 100644
+--- a/src/jinja2/runtime.py
++++ b/src/jinja2/runtime.py
+@@ -182,6 +182,8 @@ class Context:
+         # takes place the runtime will update this mapping with the new blocks
+         # from the template.
+         self.blocks = {k: [v] for k, v in blocks.items()}
++        self.blocks_executed: t.List[str] = []
++        self.block_call_depth = 0
+ 
+     def super(
+         self, name: str, current: t.Callable[["Context"], t.Iterator[str]]
+@@ -317,6 +319,8 @@ class Context:
+         )
+         context.eval_ctx = self.eval_ctx
+         context.blocks.update((k, list(v)) for k, v in self.blocks.items())
++        context.blocks_executed = self.blocks_executed
++        context.block_call_depth = self.block_call_depth
+         return context
+ 
+     keys = _dict_method_all(dict.keys)
+@@ -341,6 +345,23 @@ class Context:
+         return f"<{type(self).__name__} {self.get_all()!r} of {self.name!r}>"
+ 
+ 
++    def derived_for_block(
++        self, name: str, locals: t.Optional[t.Dict[str, t.Any]] = None
++    ) -> "Context":
++        """Create a new context for a block call, tracking the call."""
++        if (
++            getattr(self.environment, "max_block_depth", None) is not None
++            and self.block_call_depth >= self.environment.max_block_depth
++        ):
++            raise TemplateRuntimeError(
++                f"Maximum block depth exceeded (max {self.environment.max_block_depth})"
++            )
++
++        context = self.derived(locals)
++        context.block_call_depth += 1
++        self.blocks_executed.append(name)
++        return context
++
+ class BlockReference:
+     """One block on a template reference."""
+ 
+@@ -366,9 +387,10 @@ class BlockReference:
+         return BlockReference(self.name, self._context, self._stack, self._depth + 1)
+ 
+     @internalcode
+-    async def _async_call(self) -> str:
+-        rv = concat(
+-            [x async for x in self._stack[self._depth](self._context)]  # type: ignore
++    async def _async_call(self, **kwargs: t.Any) -> str:
++        ctx = self._context.derived_for_block(self.name, kwargs)
++        rv = self._context.environment.concat(
++            [x async for x in self._stack[self._depth](ctx)]  # type: ignore
+         )
+ 
+         if self._context.eval_ctx.autoescape:
+@@ -377,11 +399,12 @@ class BlockReference:
+         return rv
+ 
+     @internalcode
+-    def __call__(self) -> str:
++    def __call__(self, **kwargs: t.Any) -> str:
+         if self._context.environment.is_async:
+-            return self._async_call()  # type: ignore
++            return self._async_call(**kwargs)  # type: ignore
+ 
+-        rv = concat(self._stack[self._depth](self._context))
++        ctx = self._context.derived_for_block(self.name, kwargs)
++        rv = self._context.environment.concat(self._stack[self._depth](ctx))
+ 
+         if self._context.eval_ctx.autoescape:
+             return Markup(rv)
