@@ -810,8 +810,10 @@ def main() -> None:
     parser.add_argument("--max-features", type=int, default=12)
     parser.add_argument("--max-cost", type=float, default=3.0)
     parser.add_argument("--max-failures", type=int, default=3)
-    parser.add_argument("--concurrency", type=int, default=1,
-                        help="Number of tasks to run in parallel in controller stage")
+    parser.add_argument("--concurrency", type=int, default=4,
+                        help="Number of tasks to run in parallel in stage 4 "
+                             "(generate) and stage 5 (combine).  Bounded above "
+                             "by --max-tasks; extra workers idle.")
     parser.add_argument("--timeout", type=int, default=600)
 
     # SWE-smith integration (always on — the pipeline only supports

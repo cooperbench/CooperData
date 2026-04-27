@@ -246,13 +246,131 @@ Plus: controller has no `test_rigor` signal in `TaskState`, and every agent-faci
 
 ---
 
-## v1.2 — sketch (decide after v1.1 review)
+## v1.2 — shipped (2026-04-27)
 
-- **Multi-implementation gold** — N≥3 paraphrases of feature.patch; tests pass on all.
-- **Spec linter on feature.md** — deterministic check that "New public surface" / "Branches" cover the diff.
-- **Per-language stub generators** — Go, Rust, JS, TS for 4.5d.
-- **Cross-feature test isolation** — featureK's tests must not pass on featureJ's patch alone.
-- **Cooperative-mode rigor** — pass@N against the discrimination stub should be 0.
+What v1.1 §6 promised vs what actually shipped, plus empirical outcomes
+from four debug runs and one clean run on `pallets/flask`.
+
+### What shipped
+
+| v1.1 §6 item | Status | Where it lives |
+|---|---|---|
+| Prompt rewrites (§5.1, 5.2, 5.7, 5.8) | ✅ shipped | `expand.py`, `decompose.py`, `combined.py`, `onboard.py` |
+| Deterministic post-checks: `5a` subset reject | ✅ shipped | `validate/subset.py` + wire-in at `combined.py` |
+| Deterministic: `§5.9` grader extraction fix | ✅ shipped (different shape) | Replaced regex-only with agent-declared `expected_tests.txt` (`eval/test_parsers.load_expected_tests`); regex still serves as fallback for seed PRs |
+| Honor `verdict=="trivial"` prune | ⛔ **dropped, replaced** | Relaxed gate: `any_pair_conflict` instead of `all_pairs_conflict`. The "trivial verdict" path was overengineering; per-pair `True/False` conflict signal is enough. |
+| Critic LLM (4.5e) | ✅ shipped | `validate/critic.py` at `temperature=0` |
+| Refinement MSA (4.5f) | ✅ shipped | `generate/refine.py` (full MSA, not the cheaper "single-shot LLM" variant) |
+| 3a hygiene linter | ❌ deferred | Still on the list — real PRs that delete tests still slip through (e.g. task5797 seed deletes `test_redirect_keep_session`) |
+| 4.5b id-coverage / 4.5c branch-cov / 4.5d discrimination probe | ❌ deferred | Critic+refinement covers most of the value; can layer on later |
+| 4.5g re-derivation probe | ❌ deferred (measurement-only path) | Surfaced one mismatch in task5797 f2 (spec said "called when entering" but patch only modified `__exit__`) — would have caught it |
+
+Net: the **critic + refinement** half of v1.1 is fully implemented as
+described, plus a hardened combine prompt and several plumbing fixes the
+spec didn't call out.
+
+### Plumbing fixes shipped on top of the spec
+
+- **Issue-style feature.md prompt.** Original v1.1 spec was structured
+  (Behavioural contract / New public surface / Branches). After review, that
+  read as ceremony, not signal. v1.2 ships a tight prompt: title +
+  free-form prose + `Files to modify` hint. ~1000 chars vs ~3000 in v1.1
+  draft. Empirically produces feature.md's that read like real GitHub
+  issues.
+- **External conflict gate matches in-container gate.** After relaxing
+  `validate_feature.sh` to ≥1 conflict, also relaxed
+  `expand_task` / `decompose_feature`'s host-side `check_conflicts` to
+  match. (Forgotten in the original landing — caused agent to pass
+  in-container but fail externally.)
+- **`max_tokens=4000`** in `generate_feature_md` (was 1500 — truncated
+  feature.md mid-sentence on the new format).
+- **`--skip-baseline`** flag in pipeline CLI for stage 6 opt-out.
+- **Per-claim refinement metric** — counts originally-flagged claims
+  that the re-grade marks pinned, not raw `claims_unpinned` count
+  (robust to per-run critic-verdict noise).
+- **`--concurrency` default** still at 1 (debug-friendly); production
+  runs should pass `--concurrency 4+`.
+
+### Empirical results — single-repo run (pallets/flask, --max-tasks 2)
+
+```
+Stage 1 collect:  100 PRs → 40 instances
+Stage 2 filter:   4 candidates
+Stage 3 seed:     2/4 validated
+Stage 4 generate: 2 tasks, 7 features, 8 conflict pairs, $1.00
+Stage 5 combine:  2/2 verified, NO subset rejects, $0.99
+Total:            ~$2.00, ~60min wall (--concurrency 1)
+```
+
+**Per-feature critic findings (5 agent-generated features across both tasks):**
+
+| Feature | Unpinned (raw) | After refinement | Outcome |
+|---|---|---|---|
+| task5917 f2 (`strict_methods`) | 0/8 | n/a | accepted clean |
+| task5917 f3 (`provide_automatic_head`) | 1/5 | 0/5 | refinement landed |
+| task5917 f4 (`exclude_methods`) | 0/6 | n/a | accepted clean |
+| task5797 f2 (`keep_preserved_contexts`) | 1/6 | 1/6 | refinement failed verify (spec/patch mismatch) |
+| task5797 f3 (labeled contexts) | 2/8 | 0/8 | refinement landed |
+
+Both tasks pass every promote-script gate. **PR #14** opened
+(`Task: flask_task/task5797`) as the first v1.2-quality submission.
+
+### Known issues from this run (open work for v1.3)
+
+1. **Combined.patch sloppiness.** Combine MSA on task5917 produced a valid
+   merged patch BUT introduced cosmetic noise: a duplicate `@setupmethod`
+   decorator stacked on top of the existing one, and a pointless `f`-prefix
+   on a string with no interpolation. Tests still pass; reviewers will
+   notice. Combine prompt should explicitly forbid duplicating existing
+   decorators / imports and disallow changes not present in any feature
+   patch.
+2. **Critic claim-text matching is brittle.** `_count_originally_flagged_closed`
+   matches by exact `claim_from_md` text. The critic's verbatim quotes
+   sometimes differ slightly across runs even at temperature=0. Result:
+   refinement that genuinely closes all gaps may register as e.g. "1/2
+   closed" because one quote shifted. Workaround would be fuzzy match or
+   stem-normalised comparison.
+3. **Spec/patch mismatches** (task5797 f2: spec claims `__enter__` clears
+   contexts but patch only modifies `__exit__`). Refinement can't fix this
+   — it's a gap *in the spec*, not the tests. The re-derivation probe
+   (4.5g) would catch it.
+4. **PR-merged voice still creeps in** on titles and some body lines
+   (e.g. "now correctly overrides", "the updated behavior"). The voice
+   directive in the prompt helps but doesn't fully eliminate drift; the
+   model takes cues from the input PR description.
+5. **Seed feature1 hygiene.** Real PRs that delete existing tests pass
+   through stage 3 unchecked (task5797 f1 deletes
+   `test_redirect_keep_session`). The §3a hygiene linter is still
+   deferred.
+6. **`assess_quality` verdicts unused.** Still informational; never gates
+   anything. Per "don't overcomplicate" guidance, fine for now.
+
+---
+
+## v1.3 — sketch (after v1.2 multi-repo review)
+
+Don't lock in until we've run v1.2 across more repos and seen which of
+the v1.2 known issues bite hardest. Likely candidates:
+
+- **Combine prompt hardening** — forbid duplicating existing
+  decorators/imports, forbid changes not present in any feature patch
+  (catches the task5917 sloppiness).
+- **Hygiene linter §3a** — pure-Python check at stage 3 that rejects
+  seed PRs whose tests.patch deletes existing test functions.
+- **Re-derivation probe 4.5g, measurement-only** — full MSA per feature
+  given only feature.md, run hidden tests against agent's output,
+  classify failures (spec under-specified vs tests over-specified vs
+  agent error). One extra agent run per feature (~$0.30) but catches
+  the spec/patch mismatch class.
+- **Fuzzy claim matching in refinement metric** — credit a "closed"
+  claim by stem similarity, not exact verbatim.
+- **`--concurrency` default raised** to 4 or 8 so production runs use
+  parallelism without remembering the flag.
+- **Multi-implementation gold** — keep N≥3 paraphrases of
+  feature.patch; tests must pass on all of them. Catches over-pinned
+  tests that only work because the gold has a specific incidental.
+- **Per-language stub generators** — for 4.5d discrimination probe;
+  Go, Rust, JS, TS in addition to Python.
 
 ---
 
