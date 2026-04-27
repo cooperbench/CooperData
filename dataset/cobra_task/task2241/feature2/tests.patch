@@ -1,0 +1,100 @@
+diff --git a/command_test.go b/command_test.go
+index 7e7c341..100af2f 100644
+--- a/command_test.go
++++ b/command_test.go
+@@ -2921,3 +2921,95 @@ func TestUnknownFlagShouldReturnSameErrorRegardlessOfArgPosition(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestHelpFormat(t *testing.T) {
++	t.Run("default text format", func(t *testing.T) {
++		root := &Command{Use: "root", Short: "Root command"}
++		child := &Command{Use: "child", Short: "Child command"}
++		root.AddCommand(child)
++		buf := new(bytes.Buffer)
++		root.SetOut(buf)
++		root.SetArgs([]string{"help", "child"})
++		root.Execute()
++		if !strings.Contains(buf.String(), "Child command") || strings.Contains(buf.String(), "{\"name\":\"child\"") {
++			t.Errorf("Expected text help output, got: %s", buf.String())
++		}
++	})
++
++	t.Run("json format via flag", func(t *testing.T) {
++		root := &Command{Use: "root", Short: "Root command"}
++		child := &Command{Use: "child", Short: "Child command"}
++		root.AddCommand(child)
++		buf := new(bytes.Buffer)
++		root.SetOut(buf)
++		root.SetArgs([]string{"help", "child", "--help-format", "json"})
++		root.Execute()
++		expectedJSON := "{\"name\":\"child\",\"short\":\"Child command\"}"
++		if !strings.Contains(buf.String(), expectedJSON) {
++			t.Errorf("Expected JSON help output, got: %s", buf.String())
++		}
++	})
++
++	t.Run("json format via public field", func(t *testing.T) {
++		root := &Command{Use: "root", Short: "Root command"}
++		child := &Command{Use: "child", Short: "Child command", HelpFormat: "json"}
++		root.AddCommand(child)
++		buf := new(bytes.Buffer)
++		root.SetOut(buf)
++		root.SetArgs([]string{"help", "child"})
++		root.Execute()
++		expectedJSON := "{\"name\":\"child\",\"short\":\"Child command\"}"
++		if !strings.Contains(buf.String(), expectedJSON) {
++			t.Errorf("Expected JSON help output, got: %s", buf.String())
++		}
++	})
++	t.Run("json format excludes usage", func(t *testing.T) {
++		child := &Command{Use: "child", Short: "Child command", HelpFormat: "json"}
++		buf := new(bytes.Buffer)
++		child.SetOut(buf)
++		child.Help()
++		output := buf.String()
++		if strings.Contains(output, "Usage:") {
++			t.Errorf("Expected JSON help output to NOT contain 'Usage:', but it did: %s", output)
++		}
++		expectedJSON := "{\"name\":\"child\",\"short\":\"Child command\"}"
++		if !strings.Contains(output, expectedJSON) {
++			t.Errorf("Expected JSON help output, got: %s", output)
++		}
++	})
++
++	t.Run("flag overrides field to text", func(t *testing.T) {
++		root := &Command{Use: "root", Short: "Root command"}
++		child := &Command{Use: "child", Short: "Child command", HelpFormat: "json"}
++		root.AddCommand(child)
++		buf := new(bytes.Buffer)
++		root.SetOut(buf)
++		root.SetArgs([]string{"help", "child", "--help-format", "text"})
++		root.Execute()
++		output := buf.String()
++		if strings.Contains(output, "{\"name\":\"child\"") {
++			t.Errorf("Expected text help output, but got JSON: %s", output)
++		}
++		if !strings.Contains(output, "Child command") {
++			t.Errorf("Expected output to contain 'Child command', but it did not: %s", output)
++		}
++	})
++
++	t.Run("flag overrides field to json", func(t *testing.T) {
++		root := &Command{Use: "root", Short: "Root command"}
++		child := &Command{Use: "child", Short: "Child command", HelpFormat: "text"}
++		root.AddCommand(child)
++		buf := new(bytes.Buffer)
++		root.SetOut(buf)
++		root.SetArgs([]string{"help", "child", "--help-format", "json"})
++		root.Execute()
++		output := buf.String()
++		expectedJSON := "{\"name\":\"child\",\"short\":\"Child command\"}"
++		if !strings.Contains(output, expectedJSON) {
++			t.Errorf("Expected JSON help output, got: %s", output)
++		}
++		if strings.Contains(output, "Usage:") {
++			t.Errorf("Expected JSON help output to NOT contain 'Usage:', but it did: %s", output)
++		}
++	})
++}
