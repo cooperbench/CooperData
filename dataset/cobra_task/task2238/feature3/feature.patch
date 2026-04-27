@@ -1,0 +1,32 @@
+diff --git a/completions.go b/completions.go
+index db62808..c0e3626 100644
+--- a/completions.go
++++ b/completions.go
+@@ -115,6 +115,14 @@ type CompletionOptions struct {
+ 	DisableDescriptions bool
+ 	// HiddenDefaultCmd makes the default 'completion' command hidden
+ 	HiddenDefaultCmd bool
++	// DisableDefaultCompletion prevents Cobra from providing any default completions
++	// for this command and its children.
++	DisableDefaultCompletion bool
++}
++
++// SetDisableDefaultCompletion sets the DisableDefaultCompletion field.
++func (receiver *CompletionOptions) SetDisableDefaultCompletion(disable bool) {
++	receiver.DisableDefaultCompletion = disable
+ }
+ 
+ // Completion is a string that can be used for completions
+@@ -338,6 +346,12 @@ func (c *Command) getCompletions(args []string) (*Command, []Completion, ShellCo
+ 	}
+ 	finalCmd.ctx = c.ctx
+ 
++	for cmd := finalCmd; cmd != nil; cmd = cmd.parent {
++		if cmd.CompletionOptions.DisableDefaultCompletion {
++			return finalCmd, []Completion{}, ShellCompDirectiveNoFileComp, nil
++		}
++	}
++
+ 	// These flags are normally added when `execute()` is called on `finalCmd`,
+ 	// however, when doing completion, we don't call `finalCmd.execute()`.
+ 	// Let's add the --help and --version flag ourselves but only if the finalCmd
