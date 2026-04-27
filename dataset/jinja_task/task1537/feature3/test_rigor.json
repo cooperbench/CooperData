@@ -1,0 +1,76 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "NativeEnvironment should accept a new keyword argument eval_native_types, which defaults to True.",
+      "is_pinned": true,
+      "evidence": "test_eval_native_types_config: verifies both default behavior and explicit False setting.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When set to False, the environment should skip the evaluation step for strings.",
+      "is_pinned": true,
+      "evidence": "test_eval_native_types_config: asserts that '1 + 1' renders as string '2' when disabled.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the result of a template is a single value that is already a native type (e.g., a list passed directly via {{ value }}), it should be returned as-is.",
+      "is_pinned": true,
+      "evidence": "test_eval_native_types_config: asserts that a real list passed via value is returned as a list.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the result is a string or a concatenation of multiple values, and eval_native_types is False, the result should be returned as a string without attempting to parse it into a Python type.",
+      "is_pinned": true,
+      "evidence": "test_eval_native_types_config: asserts that concatenation '{{ 1 }}{{ 1 }}' returns string '11'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If eval_native_types is True (default), the legacy behavior of attempting literal_eval on the result remains.",
+      "is_pinned": true,
+      "evidence": "test_eval_native_types_config: asserts that default environment renders '1 + 1' as integer 2.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The native_concat utility function should be updated to accept an optional env parameter to facilitate this check during the rendering process in NativeTemplate.render and NativeTemplate.render_async.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test case for NativeTemplate.render_async with eval_native_types=False is missing to ensure the async path also respects the setting."
+    },
+    {
+      "claim_from_md": "NativeEnvironment currently always attempts to evaluate rendered results as Python literals using ast.literal_eval.",
+      "is_pinned": true,
+      "evidence": "test_eval_native_types_config: verifies default behavior renders expressions to native types.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "For example, {{ 1 + 1 }} returns the integer 2 instead of the string \"2\".",
+      "is_pinned": true,
+      "evidence": "test_eval_native_types_config: asserts t_default.render() == 2.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "assert env.from_string(\"{{ 1 + 1 }}\").render() == 2",
+      "is_pinned": true,
+      "evidence": "test_eval_native_types_config: exact assertion match for default behavior.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "assert env.from_string(\"{{ 1 + 1 }}\").render() == \"2\"",
+      "is_pinned": true,
+      "evidence": "test_eval_native_types_config: exact assertion match for disabled behavior.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "assert env.from_string(\"{{ '[1, 2]' }}\").render() == \"[1, 2]\"",
+      "is_pinned": true,
+      "evidence": "test_eval_native_types_config: exact assertion match for string literal preservation.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 11,
+  "claims_pinned": 10,
+  "claims_unpinned": 1,
+  "cost": 0.1929065,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

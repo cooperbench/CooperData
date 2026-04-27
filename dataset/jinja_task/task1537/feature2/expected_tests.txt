@@ -1,0 +1,4 @@
+test_native_result_func_default
+test_native_result_func_custom
+test_native_result_func_error
+test_native_result_func_async
