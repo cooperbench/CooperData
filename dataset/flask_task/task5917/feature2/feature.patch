@@ -1,35 +1,62 @@
 diff --git a/src/flask/sansio/app.py b/src/flask/sansio/app.py
-index e069b908..ef479892 100644
+index e069b908..6bfade26 100644
 --- a/src/flask/sansio/app.py
 +++ b/src/flask/sansio/app.py
-@@ -604,7 +604,7 @@ class App(Scaffold):
-         rule: str,
+@@ -605,6 +605,7 @@ class App(Scaffold):
          endpoint: str | None = None,
          view_func: ft.RouteCallable | None = None,
--        provide_automatic_options: bool | None = None,
-+        provide_automatic_options: bool | t.Callable[[t.Any, t.Collection[str]], bool] | None = None,
+         provide_automatic_options: bool | None = None,
++        strict_methods: bool | None = None,
          **options: t.Any,
      ) -> None:
          if endpoint is None:
-@@ -634,12 +634,16 @@ class App(Scaffold):
+@@ -623,9 +624,16 @@ class App(Scaffold):
+                 ' example: @app.route(..., methods=["POST"])'
+             )
+         methods = {item.upper() for item in methods}
++        original_methods = set(methods)
+ 
+         # Methods that should always be added
+-        required_methods: set[str] = set(getattr(view_func, "required_methods", ()))
++        if strict_methods is None:
++            strict_methods = getattr(view_func, "strict_methods", False)
++
++        required_methods: set[str] = set()
++
++        if not strict_methods:
++            required_methods.update(getattr(view_func, "required_methods", ()))
+ 
+         # starting with Flask 0.8 the view_func object can disable and
+         # force-enable the automatic options handling.
+@@ -634,7 +642,9 @@ class App(Scaffold):
                  view_func, "provide_automatic_options", None
              )
  
-+        if callable(provide_automatic_options):
-+            provide_automatic_options = provide_automatic_options(self, methods)
-+
-         if provide_automatic_options is None:
--            if "OPTIONS" not in methods and self.config["PROVIDE_AUTOMATIC_OPTIONS"]:
--                provide_automatic_options = True
--                required_methods.add("OPTIONS")
--            else:
--                provide_automatic_options = False
-+            provide_automatic_options = (
-+                "OPTIONS" not in methods and self.config["PROVIDE_AUTOMATIC_OPTIONS"]
-+            )
-+
-+        if provide_automatic_options:
-+            required_methods.add("OPTIONS")
- 
-         # Add the required methods now.
+-        if provide_automatic_options is None:
++        if strict_methods:
++            provide_automatic_options = False
++        elif provide_automatic_options is None:
+             if "OPTIONS" not in methods and self.config["PROVIDE_AUTOMATIC_OPTIONS"]:
+                 provide_automatic_options = True
+                 required_methods.add("OPTIONS")
+@@ -645,6 +655,8 @@ class App(Scaffold):
          methods |= required_methods
+ 
+         rule_obj = self.url_rule_class(rule, methods=methods, **options)
++        if strict_methods:
++            rule_obj.methods = original_methods
+         rule_obj.provide_automatic_options = provide_automatic_options  # type: ignore[attr-defined]
+ 
+         self.url_map.add(rule_obj)
+diff --git a/src/flask/sansio/scaffold.py b/src/flask/sansio/scaffold.py
+index a04c38ad..6ebb571c 100644
+--- a/src/flask/sansio/scaffold.py
++++ b/src/flask/sansio/scaffold.py
+@@ -371,6 +371,7 @@ class Scaffold:
+         endpoint: str | None = None,
+         view_func: ft.RouteCallable | None = None,
+         provide_automatic_options: bool | None = None,
++        strict_methods: bool | None = None,
+         **options: t.Any,
+     ) -> None:
+         """Register a rule for routing incoming requests and building

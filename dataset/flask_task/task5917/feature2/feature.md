@@ -1,17 +1,26 @@
-**Title**: Support callable for provide_automatic_options in Flask routes
+**Title**: Add strict_methods parameter to route registration
 
-**Pull Request Details**
+Flask's `add_url_rule` (and the `@app.route` decorator) automatically adds certain HTTP methods to a rule. For example, if `GET` is present, `HEAD` is typically added; `OPTIONS` is also added automatically to handle pre-flight requests. Additionally, view functions can define a `required_methods` attribute which Flask merges into the rule's allowed methods.
 
-**Description**:
-This change allows the `provide_automatic_options` parameter in Flask's routing system to accept a callable instead of just a boolean. This enables dynamic control over whether Flask automatically generates OPTIONS responses for specific routes based on the application state and defined methods.
+A new `strict_methods` parameter (boolean) should be added to `add_url_rule` and the `route` decorator. When set to `True`, the rule must use *only* the methods explicitly provided in the `methods` argument. Specifically:
+- Automatic addition of `HEAD` and `OPTIONS` is disabled.
+- The `required_methods` attribute on the view function is ignored.
+- `provide_automatic_options` is effectively forced to `False`.
 
-**Technical Background**:
-By default, Flask automatically adds an OPTIONS response to routes to assist with CORS and API discovery. While this could previously be disabled globally via configuration or per-route using a boolean flag, there was no mechanism to conditionally determine this behavior using logic that depends on the route's specific configuration or the application instance during route registration.
+The `strict_methods` behavior can also be configured by setting a `strict_methods` attribute on the view function itself. The keyword argument passed to the route registration takes precedence over the function attribute. If neither is provided, the behavior defaults to `False` (preserving legacy behavior).
 
-**Solution**:
-The `add_url_rule` method (and the `@app.route` decorator) has been updated to handle callables for the `provide_automatic_options` argument. When a callable is provided, it is invoked with the application instance and the set of HTTP methods defined for the route. The resulting boolean determines if "OPTIONS" is added to the route's required methods. This behavior can be triggered by passing the callable directly to the route registration or by attaching it as an attribute to the view function.
+```python
+@app.route("/only-get", methods=["GET"], strict_methods=True)
+def only_get():
+    # This route will respond ONLY to GET. 
+    # HEAD and OPTIONS will return 405.
+    return "OK"
 
-**Files Modified**
-- `CHANGES.rst`
-- `docs/config.rst`
-- `src/flask/sansio/app.py`
+def manual_func():
+    return "OK"
+manual_func.strict_methods = True
+app.add_url_rule("/manual", view_func=manual_func, methods=["POST"])
+# This route will respond ONLY to POST.
+```
+
+**Files to modify**: src/flask/sansio/app.py, src/flask/sansio/scaffold.py

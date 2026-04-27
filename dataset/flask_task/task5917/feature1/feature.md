@@ -1,17 +1,22 @@
-**Title**: Fix provide_automatic_options override behavior
+**Title**: provide_automatic_options should override global configuration
 
-**Pull Request Details**
+In Flask, the `OPTIONS` method is automatically added to routes to handle pre-flight requests. This behavior is controlled globally by `app.config["PROVIDE_AUTOMATIC_OPTIONS"]` (defaulting to `True`) and can be overridden per-route via the `provide_automatic_options` parameter in `add_url_rule()` or the `provide_automatic_options` attribute on the view function.
 
-**Description**:
-This change ensures that the `provide_automatic_options` parameter or attribute correctly enables automatic `OPTIONS` responses even when the global `PROVIDE_AUTOMATIC_OPTIONS` configuration is disabled. It also includes minor documentation corrections and test cleanups.
+Currently, the override logic is flawed. If `PROVIDE_AUTOMATIC_OPTIONS` is set to `False` in the application configuration, setting `provide_automatic_options=True` on a specific route fails to enable the automatic `OPTIONS` response. The logic effectively allows for disabling the feature when it is globally enabled, but does not allow for enabling it when it is globally disabled.
 
-**Technical Background**:
-Flask allows developers to control whether the framework automatically handles HTTP `OPTIONS` requests for a route. This can be configured globally via the `PROVIDE_AUTOMATIC_OPTIONS` setting or overridden per-route using a view function attribute or a parameter in `add_url_rule`. Prior to this fix, the per-route override only worked for disabling the feature; if the global setting was `False`, setting it to `True` on a specific view failed to add `OPTIONS` to the allowed methods.
+`add_url_rule` should be updated to ensure that explicit overrides are respected regardless of the global default:
+1. If `provide_automatic_options` is explicitly passed as an argument to `add_url_rule`, that value should be used.
+2. If the argument is `None`, the `provide_automatic_options` attribute on the view function should be checked.
+3. If both are `None`, the behavior should fall back to the value of `app.config["PROVIDE_AUTOMATIC_OPTIONS"]`.
+4. If the resolved value is `True`, `OPTIONS` should be added to the route's supported methods.
 
-**Solution**:
-The logic in `add_url_rule` within `src/flask/sansio/app.py` was refactored to properly prioritize the `provide_automatic_options` value. The implementation now checks for a local override (either passed as an argument or set as a view function attribute) before falling back to the global configuration. If the resulting value is `True`, `OPTIONS` is explicitly added to the route's required methods.
+```python
+app.config["PROVIDE_AUTOMATIC_OPTIONS"] = False
 
-**Files Modified**
-- `CHANGES.rst`
-- `docs/config.rst`
-- `src/flask/sansio/app.py`
+# This route should now support OPTIONS because of the explicit override
+@app.route("/", provide_automatic_options=True)
+def index():
+    return "Hello"
+```
+
+**Files to modify**: src/flask/sansio/app.py

@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "add_url_rule (and the @app.route decorator) should accept an exclude_methods parameter, which is an iterable of strings.",
+      "is_pinned": true,
+      "evidence": "test_exclude_methods_route and test_exclude_methods_add_url_rule",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Any method specified in exclude_methods will be removed from the final set of methods allowed for that rule.",
+      "is_pinned": true,
+      "evidence": "test_exclude_methods_route (asserts POST is 405 after exclusion)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This parameter is case-insensitive.",
+      "is_pinned": true,
+      "evidence": "test_exclude_methods_case_insensitivity",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If exclude_methods is not provided as an argument, the routing system should check for an exclude_methods attribute on the view_func.",
+      "is_pinned": true,
+      "evidence": "test_exclude_methods_attribute",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If exclude_methods is provided as an argument, it overrides any exclude_methods attribute on the view_func.",
+      "is_pinned": true,
+      "evidence": "test_exclude_methods_precedence",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If \"OPTIONS\" is included in the excluded methods, provide_automatic_options for that rule must be set to False.",
+      "is_pinned": true,
+      "evidence": "test_exclude_automatic_options (asserts 405 for OPTIONS, which requires provide_automatic_options=False)",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 6,
+  "claims_unpinned": 0,
+  "cost": 0.047289000000000005,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -1,17 +1,24 @@
-**Title**: Add automatic_methods parameter to add_url_rule
+**Title**: Support `exclude_methods` in `add_url_rule` and `@app.route`
 
-**Pull Request Details**
+Flask's routing system allows defining allowed HTTP methods via the `methods` parameter or the `methods` attribute on a view function. However, there is no clean way to inherit a set of methods and then explicitly remove some of them.
 
-**Description**:
-This change introduces the `automatic_methods` parameter to the `add_url_rule` method and view function attributes. It allows developers to specify HTTP methods that Flask should handle automatically for a given route, including forcing automatic `OPTIONS` responses.
+`add_url_rule` (and the `@app.route` decorator) should accept an `exclude_methods` parameter, which is an iterable of strings. Any method specified in `exclude_methods` will be removed from the final set of methods allowed for that rule. This parameter is case-insensitive.
 
-**Technical Background**:
-Flask has historically handled certain HTTP methods like `OPTIONS` and `HEAD` automatically. While `provide_automatic_options` allowed toggling automatic `OPTIONS` handling, there was no generic way to define a set of methods that a view function should support automatically without explicitly implementing logic for them within the function. This update provides a more flexible mechanism to declare these methods, ensuring consistency across routing configuration.
+Additionally:
+- If `exclude_methods` is not provided as an argument, the routing system should check for an `exclude_methods` attribute on the `view_func`.
+- If `exclude_methods` is provided as an argument, it overrides any `exclude_methods` attribute on the `view_func`.
+- If `"OPTIONS"` is included in the excluded methods, `provide_automatic_options` for that rule must be set to `False`.
 
-**Solution**:
-The `add_url_rule` method (and the `@app.route` decorator) now accepts an `automatic_methods` iterable. Methods provided here are added to the route's required methods. If "OPTIONS" is included in this list, Flask automatically sets `provide_automatic_options` to `True` (unless explicitly overridden). The implementation also checks for an `automatic_methods` attribute on the view function itself, allowing for decorator-based configuration.
+```python
+@app.route("/", methods=["GET", "POST"], exclude_methods=["POST"])
+def index():
+    return "Only GET works"
 
-**Files Modified**
-- `CHANGES.rst`
-- `docs/config.rst`
-- `src/flask/sansio/app.py`
+def other():
+    return "Only POST works"
+other.methods = ["GET", "POST"]
+other.exclude_methods = ["GET"]
+app.add_url_rule("/other", view_func=other)
+```
+
+**Files to modify**: src/flask/sansio/app.py, src/flask/sansio/scaffold.py
