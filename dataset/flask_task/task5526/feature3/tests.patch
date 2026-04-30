@@ -1,0 +1,55 @@
+diff --git a/tests/test_newline.py b/tests/test_newline.py
+new file mode 100644
+index 00000000..068175d6
+--- /dev/null
++++ b/tests/test_newline.py
+@@ -0,0 +1,49 @@
++import os
++import pytest
++from flask import Flask, Blueprint
++
++def test_app_open_resource_newline(tmp_path):
++    p = tmp_path / "test.txt"
++    p.write_bytes(b"line1\r\nline2\r\n")
++    
++    app = Flask(__name__, root_path=str(tmp_path))
++    
++    # mode="r", newline=None (default) -> \r\n is translated to \n
++    with app.open_resource("test.txt", mode="r") as f:
++        assert f.read() == "line1\nline2\n"
++        
++    # mode="r", newline="" -> no translation
++    with app.open_resource("test.txt", mode="r", newline="") as f:
++        assert f.read() == "line1\r\nline2\r\n"
++
++def test_app_open_instance_resource_newline(tmp_path):
++    instance_path = tmp_path / "instance"
++    instance_path.mkdir()
++    p = instance_path / "test.txt"
++    p.write_bytes(b"line1\r\nline2\r\n")
++    
++    app = Flask(__name__, instance_path=str(instance_path))
++    
++    # mode="r", newline=None (default) -> \r\n is translated to \n
++    with app.open_instance_resource("test.txt", mode="r") as f:
++        assert f.read() == "line1\nline2\n"
++
++    with app.open_instance_resource("test.txt", mode="r", newline="") as f:
++        assert f.read() == "line1\r\nline2\r\n"
++
++def test_blueprint_open_resource_newline(tmp_path):
++    bp_path = tmp_path / "blueprint"
++    bp_path.mkdir()
++    p = bp_path / "test.txt"
++    p.write_bytes(b"line1\r\nline2\r\n")
++    
++    app = Flask(__name__)
++    bp = Blueprint("test", __name__, root_path=str(bp_path))
++    app.register_blueprint(bp)
++    
++    # mode="r", newline=None (default) -> \r\n is translated to \n
++    with bp.open_resource("test.txt", mode="r") as f:
++        assert f.read() == "line1\nline2\n"
++
++    with bp.open_resource("test.txt", mode="r", newline="") as f:
++        assert f.read() == "line1\r\nline2\r\n"
