@@ -3,13 +3,13 @@ name = "cooperdata"
 description = "Data generation pipeline for CooperBench benchmark tasks"
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dynamic = ["version"]
 authors = [
     {name = "CooperBench team"},
 ]
 dependencies = [
-    "cooperbench>=0.0.11",
+    "cooperbench>=0.0.14",
     "docker>=7.0",
     "litellm>=1.0",
     "mini-swe-agent>=2.0",
@@ -45,9 +45,3 @@ ignore = ["E501"]
 [tool.ruff.lint.isort]
 known-first-party = ["cooperdata"]
 
-# While we iterate on cooperbench features required by the validation
-# stage, pin to the local source checkout in editable mode.  Swap back
-# to a normal PyPI constraint once everything stabilises and we publish
-# a new cooperbench release.
-[tool.uv.sources]
-cooperbench = { path = "/home/arpan/CooperBench", editable = true }
