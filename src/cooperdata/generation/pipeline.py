@@ -511,7 +511,7 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
     repo_dir = dataset_dir / repo_name
 
     model = config.get("model", "gemini/gemini-3-flash-preview")
-    strong_model = config.get("strong_model", "claude-opus-4-6")
+    strong_model = config.get("strong_model", "gemini/gemini-3-flash-preview")
     cost_limit = config.get("combined_cost_limit",
                             config.get("resolve_cost_limit", 1.00))
     step_limit = config.get("combined_step_limit", 80)
@@ -787,7 +787,7 @@ def main() -> None:
 
     parser.add_argument("--max-pulls", type=int, default=2000)
     parser.add_argument("--model", default="gemini/gemini-3-flash-preview")
-    parser.add_argument("--strong-model", default="claude-opus-4-6",
+    parser.add_argument("--strong-model", default="gemini/gemini-3-flash-preview",
                         help="Fallback model for combine stage when default model fails.")
     parser.add_argument("--baseline-trials", type=int, default=3,
                         help="pass@N trials per setting in stage validate.")
