@@ -1,0 +1,58 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Bitmap currently lacks an efficient way to iterate over contiguous blocks of set bits.",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Users must manually group individual bits from existing iterators, which is inefficient for dense bitmaps or those using run-length encoding.",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A new method EachRange(mergeAcross bool) iter.Seq2[uint32, uint64] should be added to Bitmap.",
+      "is_pinned": true,
+      "evidence": "TestEachRange (uses the method signature)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It yields ranges as (start, end) pairs where start is inclusive and end is exclusive.",
+      "is_pinned": true,
+      "evidence": "TestEachRange/single range in one container (checks 10 and 20)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The end value is a uint64 to safely represent the value 2^32 (the exclusive end of a range that includes the maximum possible uint32 bit).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add the maximum uint32 bit (0xFFFFFFFF) to a bitmap and verify that EachRange yields a range ending at 0x100000000."
+    },
+    {
+      "claim_from_md": "If true, contiguous bits that cross from one container to the next should be yielded as a single merged range.",
+      "is_pinned": true,
+      "evidence": "TestEachRange/merge across containers - default",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If false, ranges are strictly bounded by their parent container; a range ending at a container boundary will be yielded separately from a range starting at the beginning of the next container.",
+      "is_pinned": true,
+      "evidence": "TestEachRange/no merge across containers",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The implementation should efficiently identify contiguous runs within all internal container types (array, bitmap, and run-length encoded).",
+      "is_pinned": true,
+      "evidence": "TestEachRange/container types - run, TestEachRange/container types - array, TestEachRange/container types - bitmap",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 8,
+  "claims_pinned": 7,
+  "claims_unpinned": 1,
+  "cost": 0.19297850000000003,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
