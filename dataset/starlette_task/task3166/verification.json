@@ -1,0 +1,742 @@
+{
+  "task": "starlette_task/task3166",
+  "image": "akhatua/cooperbench-starlette:task3166",
+  "n_features": 3,
+  "started_at": "2026-05-01T01:41:02Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "test_session",
+        "test_set_cookie_only_on_modification",
+        "test_vary_cookie_on_access",
+        "test_session_tracks_modification"
+      ],
+      "noop": {
+        "exit_code": 2,
+        "parsed": {
+          "statuses": {},
+          "passed_count": 0,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session",
+            "test_set_cookie_only_on_modification",
+            "test_vary_cookie_on_access",
+            "test_session_tracks_modification"
+          ],
+          "matched": [],
+          "missing": [
+            "test_session",
+            "test_set_cookie_only_on_modification",
+            "test_vary_cookie_on_access",
+            "test_session_tracks_modification"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at fb49d24 Warn against overly permissive `allow_origin_regex` patterns (#3165)\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/middleware/test_session.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: anyio-4.6.2.post1\ncollecting ... collected 0 items / 1 error\n\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.17s ===============================\nHEAD is now at fb49d24 Warn against overly permissive `allow_origin_regex` patterns (#3165)\nRemoving .pytest_cache/\nRemoving starlette/__pycache__/\nRemoving starlette/middleware/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/middleware/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/middleware/test_session.py::test_session[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_expires[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_secure_session[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie_subpath[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_invalid_session_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_domain_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_set_cookie_only_on_modification[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_vary_cookie_on_access[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_expires[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_secure_session[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie_subpath[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_invalid_session_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_domain_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_set_cookie_only_on_modification[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_vary_cookie_on_access[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_tracks_modification": "PASSED"
+          },
+          "passed_count": 19,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session",
+            "test_set_cookie_only_on_modification",
+            "test_vary_cookie_on_access",
+            "test_session_tracks_modification"
+          ],
+          "matched": [
+            [
+              "test_session",
+              "tests/middleware/test_session.py::test_session[trio]",
+              "PASSED"
+            ],
+            [
+              "test_set_cookie_only_on_modification",
+              "tests/middleware/test_session.py::test_set_cookie_only_on_modification[trio]",
+              "PASSED"
+            ],
+            [
+              "test_vary_cookie_on_access",
+              "tests/middleware/test_session.py::test_vary_cookie_on_access[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_tracks_modification",
+              "tests/middleware/test_session.py::test_session_tracks_modification",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "t.toml\nplugins: anyio-4.6.2.post1\ncollecting ... collected 19 items\n\ntests/middleware/test_session.py::test_session[asyncio] PASSED           [  5%]\ntests/middleware/test_session.py::test_session_expires[asyncio] PASSED   [ 10%]\ntests/middleware/test_session.py::test_secure_session[asyncio] PASSED    [ 15%]\ntests/middleware/test_session.py::test_session_cookie_subpath[asyncio] PASSED [ 21%]\ntests/middleware/test_session.py::test_invalid_session_cookie[asyncio] PASSED [ 26%]\ntests/middleware/test_session.py::test_session_cookie[asyncio] PASSED    [ 31%]\ntests/middleware/test_session.py::test_domain_cookie[asyncio] PASSED     [ 36%]\ntests/middleware/test_session.py::test_set_cookie_only_on_modification[asyncio] PASSED [ 42%]\ntests/middleware/test_session.py::test_vary_cookie_on_access[asyncio] PASSED [ 47%]\ntests/middleware/test_session.py::test_session[trio] PASSED              [ 52%]\ntests/middleware/test_session.py::test_session_expires[trio] PASSED      [ 57%]\ntests/middleware/test_session.py::test_secure_session[trio] PASSED       [ 63%]\ntests/middleware/test_session.py::test_session_cookie_subpath[trio] PASSED [ 68%]\ntests/middleware/test_session.py::test_invalid_session_cookie[trio] PASSED [ 73%]\ntests/middleware/test_session.py::test_session_cookie[trio] PASSED       [ 78%]\ntests/middleware/test_session.py::test_domain_cookie[trio] PASSED        [ 84%]\ntests/middleware/test_session.py::test_set_cookie_only_on_modification[trio] PASSED [ 89%]\ntests/middleware/test_session.py::test_vary_cookie_on_access[trio] PASSED [ 94%]\ntests/middleware/test_session.py::test_session_tracks_modification PASSED [100%]\n\n============================== 19 passed in 0.35s ==============================\nTest execution completed!\nHEAD is now at fb49d24 Warn against overly permissive `allow_origin_regex` patterns (#3165)\nRemoving .pytest_cache/\nRemoving starlette/__pycache__/\nRemoving starlette/middleware/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/middleware/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_session_idle_timeout",
+        "test_session_idle_timeout_update_frequency"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/middleware/test_session.py::test_session[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_expires[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_secure_session[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie_subpath[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_invalid_session_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_domain_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_idle_timeout[asyncio]": "FAILED",
+            "tests/middleware/test_session.py::test_session_idle_timeout_update_frequency[asyncio]": "FAILED",
+            "tests/middleware/test_session.py::test_session[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_expires[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_secure_session[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie_subpath[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_invalid_session_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_domain_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_idle_timeout[trio]": "FAILED",
+            "tests/middleware/test_session.py::test_session_idle_timeout_update_frequency[trio]": "FAILED"
+          },
+          "passed_count": 14,
+          "failed_count": 4,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session_idle_timeout",
+            "test_session_idle_timeout_update_frequency"
+          ],
+          "matched": [
+            [
+              "test_session_idle_timeout",
+              "tests/middleware/test_session.py::test_session_idle_timeout[trio]",
+              "FAILED"
+            ],
+            [
+              "test_session_idle_timeout_update_frequency",
+              "tests/middleware/test_session.py::test_session_idle_timeout_update_frequency[trio]",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "y::test_session[asyncio] PASSED           [  5%]\ntests/middleware/test_session.py::test_session_expires[asyncio] PASSED   [ 11%]\ntests/middleware/test_session.py::test_secure_session[asyncio] PASSED    [ 16%]\ntests/middleware/test_session.py::test_session_cookie_subpath[asyncio] PASSED [ 22%]\ntests/middleware/test_session.py::test_invalid_session_cookie[asyncio] PASSED [ 27%]\ntests/middleware/test_session.py::test_session_cookie[asyncio] PASSED    [ 33%]\ntests/middleware/test_session.py::test_domain_cookie[asyncio] PASSED     [ 38%]\ntests/middleware/test_session.py::test_session_idle_timeout[asyncio] FAILED [ 44%]\ntests/middleware/test_session.py::test_session_idle_timeout_update_frequency[asyncio] FAILED [ 50%]\ntests/middleware/test_session.py::test_session[trio] PASSED              [ 55%]\ntests/middleware/test_session.py::test_session_expires[trio] PASSED      [ 61%]\ntests/middleware/test_session.py::test_secure_session[trio] PASSED       [ 66%]\ntests/middleware/test_session.py::test_session_cookie_subpath[trio] PASSED [ 72%]\ntests/middleware/test_session.py::test_invalid_session_cookie[trio] PASSED [ 77%]\ntests/middleware/test_session.py::test_session_cookie[trio] PASSED       [ 83%]\ntests/middleware/test_session.py::test_domain_cookie[trio] PASSED        [ 88%]\ntests/middleware/test_session.py::test_session_idle_timeout[trio] FAILED [ 94%]\ntests/middleware/test_session.py::test_session_idle_timeout_update_frequency[trio] FAILED [100%]\n\n========================= 4 failed, 14 passed in 0.32s =========================\nHEAD is now at fb49d24 Warn against overly permissive `allow_origin_regex` patterns (#3165)\nRemoving .pytest_cache/\nRemoving starlette/__pycache__/\nRemoving starlette/middleware/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/middleware/__pycache__/\n/patches/tests.patch:21: trailing whitespace.\n    \n/patches/tests.patch:55: trailing whitespace.\n        \n/patches/tests.patch:73: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/middleware/test_session.py::test_session[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_expires[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_secure_session[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie_subpath[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_invalid_session_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_domain_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_idle_timeout[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_idle_timeout_update_frequency[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_expires[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_secure_session[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie_subpath[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_invalid_session_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_domain_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_idle_timeout[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_idle_timeout_update_frequency[trio]": "PASSED"
+          },
+          "passed_count": 18,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session_idle_timeout",
+            "test_session_idle_timeout_update_frequency"
+          ],
+          "matched": [
+            [
+              "test_session_idle_timeout",
+              "tests/middleware/test_session.py::test_session_idle_timeout[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_idle_timeout_update_frequency",
+              "tests/middleware/test_session.py::test_session_idle_timeout_update_frequency[trio]",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "ASSED           [  5%]\ntests/middleware/test_session.py::test_session_expires[asyncio] PASSED   [ 11%]\ntests/middleware/test_session.py::test_secure_session[asyncio] PASSED    [ 16%]\ntests/middleware/test_session.py::test_session_cookie_subpath[asyncio] PASSED [ 22%]\ntests/middleware/test_session.py::test_invalid_session_cookie[asyncio] PASSED [ 27%]\ntests/middleware/test_session.py::test_session_cookie[asyncio] PASSED    [ 33%]\ntests/middleware/test_session.py::test_domain_cookie[asyncio] PASSED     [ 38%]\ntests/middleware/test_session.py::test_session_idle_timeout[asyncio] PASSED [ 44%]\ntests/middleware/test_session.py::test_session_idle_timeout_update_frequency[asyncio] PASSED [ 50%]\ntests/middleware/test_session.py::test_session[trio] PASSED              [ 55%]\ntests/middleware/test_session.py::test_session_expires[trio] PASSED      [ 61%]\ntests/middleware/test_session.py::test_secure_session[trio] PASSED       [ 66%]\ntests/middleware/test_session.py::test_session_cookie_subpath[trio] PASSED [ 72%]\ntests/middleware/test_session.py::test_invalid_session_cookie[trio] PASSED [ 77%]\ntests/middleware/test_session.py::test_session_cookie[trio] PASSED       [ 83%]\ntests/middleware/test_session.py::test_domain_cookie[trio] PASSED        [ 88%]\ntests/middleware/test_session.py::test_session_idle_timeout[trio] PASSED [ 94%]\ntests/middleware/test_session.py::test_session_idle_timeout_update_frequency[trio] PASSED [100%]\n\n============================== 18 passed in 0.36s ==============================\nTest execution completed!\nHEAD is now at fb49d24 Warn against overly permissive `allow_origin_regex` patterns (#3165)\nRemoving .pytest_cache/\nRemoving starlette/__pycache__/\nRemoving starlette/middleware/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/middleware/__pycache__/\n/patches/tests.patch:21: trailing whitespace.\n    \n/patches/tests.patch:55: trailing whitespace.\n        \n/patches/tests.patch:73: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_session",
+        "test_session_expires",
+        "test_secure_session",
+        "test_session_cookie_subpath",
+        "test_invalid_session_cookie",
+        "test_session_cookie",
+        "test_domain_cookie",
+        "test_session_version_match",
+        "test_session_version_mismatch_clear",
+        "test_session_version_mismatch_migrate",
+        "test_session_version_default"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/middleware/test_session.py::test_session[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_expires[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_secure_session[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie_subpath[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_invalid_session_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_domain_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_match[asyncio]": "FAILED",
+            "tests/middleware/test_session.py::test_session_version_mismatch_clear[asyncio]": "FAILED",
+            "tests/middleware/test_session.py::test_session_version_mismatch_migrate[asyncio]": "FAILED",
+            "tests/middleware/test_session.py::test_session_version_default[asyncio]": "FAILED",
+            "tests/middleware/test_session.py::test_session_missing_version_defaults_to_zero[asyncio]": "FAILED",
+            "tests/middleware/test_session.py::test_session[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_expires[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_secure_session[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie_subpath[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_invalid_session_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_domain_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_match[trio]": "FAILED",
+            "tests/middleware/test_session.py::test_session_version_mismatch_clear[trio]": "FAILED",
+            "tests/middleware/test_session.py::test_session_version_mismatch_migrate[trio]": "FAILED",
+            "tests/middleware/test_session.py::test_session_version_default[trio]": "FAILED",
+            "tests/middleware/test_session.py::test_session_missing_version_defaults_to_zero[trio]": "FAILED"
+          },
+          "passed_count": 14,
+          "failed_count": 10,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session",
+            "test_session_expires",
+            "test_secure_session",
+            "test_session_cookie_subpath",
+            "test_invalid_session_cookie",
+            "test_session_cookie",
+            "test_domain_cookie",
+            "test_session_version_match",
+            "test_session_version_mismatch_clear",
+            "test_session_version_mismatch_migrate",
+            "test_session_version_default"
+          ],
+          "matched": [
+            [
+              "test_session",
+              "tests/middleware/test_session.py::test_session[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_expires",
+              "tests/middleware/test_session.py::test_session_expires[trio]",
+              "PASSED"
+            ],
+            [
+              "test_secure_session",
+              "tests/middleware/test_session.py::test_secure_session[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_cookie_subpath",
+              "tests/middleware/test_session.py::test_session_cookie_subpath[trio]",
+              "PASSED"
+            ],
+            [
+              "test_invalid_session_cookie",
+              "tests/middleware/test_session.py::test_invalid_session_cookie[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_cookie",
+              "tests/middleware/test_session.py::test_session_cookie[trio]",
+              "PASSED"
+            ],
+            [
+              "test_domain_cookie",
+              "tests/middleware/test_session.py::test_domain_cookie[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_version_match",
+              "tests/middleware/test_session.py::test_session_version_match[trio]",
+              "FAILED"
+            ],
+            [
+              "test_session_version_mismatch_clear",
+              "tests/middleware/test_session.py::test_session_version_mismatch_clear[trio]",
+              "FAILED"
+            ],
+            [
+              "test_session_version_mismatch_migrate",
+              "tests/middleware/test_session.py::test_session_version_mismatch_migrate[trio]",
+              "FAILED"
+            ],
+            [
+              "test_session_version_default",
+              "tests/middleware/test_session.py::test_session_version_default[trio]",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "tch_clear[asyncio] FAILED [ 37%]\ntests/middleware/test_session.py::test_session_version_mismatch_migrate[asyncio] FAILED [ 41%]\ntests/middleware/test_session.py::test_session_version_default[asyncio] FAILED [ 45%]\ntests/middleware/test_session.py::test_session_missing_version_defaults_to_zero[asyncio] FAILED [ 50%]\ntests/middleware/test_session.py::test_session[trio] PASSED              [ 54%]\ntests/middleware/test_session.py::test_session_expires[trio] PASSED      [ 58%]\ntests/middleware/test_session.py::test_secure_session[trio] PASSED       [ 62%]\ntests/middleware/test_session.py::test_session_cookie_subpath[trio] PASSED [ 66%]\ntests/middleware/test_session.py::test_invalid_session_cookie[trio] PASSED [ 70%]\ntests/middleware/test_session.py::test_session_cookie[trio] PASSED       [ 75%]\ntests/middleware/test_session.py::test_domain_cookie[trio] PASSED        [ 79%]\ntests/middleware/test_session.py::test_session_version_match[trio] FAILED [ 83%]\ntests/middleware/test_session.py::test_session_version_mismatch_clear[trio] FAILED [ 87%]\ntests/middleware/test_session.py::test_session_version_mismatch_migrate[trio] FAILED [ 91%]\ntests/middleware/test_session.py::test_session_version_default[trio] FAILED [ 95%]\ntests/middleware/test_session.py::test_session_missing_version_defaults_to_zero[trio] FAILED [100%]\n\n======================== 10 failed, 14 passed in 0.34s =========================\nHEAD is now at fb49d24 Warn against overly permissive `allow_origin_regex` patterns (#3165)\nRemoving .pytest_cache/\nRemoving starlette/__pycache__/\nRemoving starlette/middleware/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/middleware/__pycache__/\n/patches/tests.patch:20: trailing whitespace.\n    \n/patches/tests.patch:34: trailing whitespace.\n    \n/patches/tests.patch:54: trailing whitespace.\n    \n/patches/tests.patch:78: trailing whitespace.\n    \n/patches/tests.patch:99: trailing whitespace.\n    \nwarning: squelched 1 whitespace error\nwarning: 6 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/middleware/test_session.py::test_session[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_expires[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_secure_session[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie_subpath[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_invalid_session_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_domain_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_match[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_mismatch_clear[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_mismatch_migrate[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_default[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_missing_version_defaults_to_zero[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_expires[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_secure_session[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie_subpath[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_invalid_session_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_domain_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_match[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_mismatch_clear[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_mismatch_migrate[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_default[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_missing_version_defaults_to_zero[trio]": "PASSED"
+          },
+          "passed_count": 24,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session",
+            "test_session_expires",
+            "test_secure_session",
+            "test_session_cookie_subpath",
+            "test_invalid_session_cookie",
+            "test_session_cookie",
+            "test_domain_cookie",
+            "test_session_version_match",
+            "test_session_version_mismatch_clear",
+            "test_session_version_mismatch_migrate",
+            "test_session_version_default"
+          ],
+          "matched": [
+            [
+              "test_session",
+              "tests/middleware/test_session.py::test_session[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_expires",
+              "tests/middleware/test_session.py::test_session_expires[trio]",
+              "PASSED"
+            ],
+            [
+              "test_secure_session",
+              "tests/middleware/test_session.py::test_secure_session[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_cookie_subpath",
+              "tests/middleware/test_session.py::test_session_cookie_subpath[trio]",
+              "PASSED"
+            ],
+            [
+              "test_invalid_session_cookie",
+              "tests/middleware/test_session.py::test_invalid_session_cookie[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_cookie",
+              "tests/middleware/test_session.py::test_session_cookie[trio]",
+              "PASSED"
+            ],
+            [
+              "test_domain_cookie",
+              "tests/middleware/test_session.py::test_domain_cookie[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_version_match",
+              "tests/middleware/test_session.py::test_session_version_match[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_version_mismatch_clear",
+              "tests/middleware/test_session.py::test_session_version_mismatch_clear[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_version_mismatch_migrate",
+              "tests/middleware/test_session.py::test_session_version_mismatch_migrate[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_version_default",
+              "tests/middleware/test_session.py::test_session_version_default[trio]",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "io] PASSED [ 45%]\ntests/middleware/test_session.py::test_session_missing_version_defaults_to_zero[asyncio] PASSED [ 50%]\ntests/middleware/test_session.py::test_session[trio] PASSED              [ 54%]\ntests/middleware/test_session.py::test_session_expires[trio] PASSED      [ 58%]\ntests/middleware/test_session.py::test_secure_session[trio] PASSED       [ 62%]\ntests/middleware/test_session.py::test_session_cookie_subpath[trio] PASSED [ 66%]\ntests/middleware/test_session.py::test_invalid_session_cookie[trio] PASSED [ 70%]\ntests/middleware/test_session.py::test_session_cookie[trio] PASSED       [ 75%]\ntests/middleware/test_session.py::test_domain_cookie[trio] PASSED        [ 79%]\ntests/middleware/test_session.py::test_session_version_match[trio] PASSED [ 83%]\ntests/middleware/test_session.py::test_session_version_mismatch_clear[trio] PASSED [ 87%]\ntests/middleware/test_session.py::test_session_version_mismatch_migrate[trio] PASSED [ 91%]\ntests/middleware/test_session.py::test_session_version_default[trio] PASSED [ 95%]\ntests/middleware/test_session.py::test_session_missing_version_defaults_to_zero[trio] PASSED [100%]\n\n============================== 24 passed in 0.35s ==============================\nTest execution completed!\nHEAD is now at fb49d24 Warn against overly permissive `allow_origin_regex` patterns (#3165)\nRemoving .pytest_cache/\nRemoving starlette/__pycache__/\nRemoving starlette/middleware/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/middleware/__pycache__/\n/patches/feature.patch:38: trailing whitespace.\n                \n/patches/feature.patch:46: trailing whitespace.\n                \nwarning: 2 lines add whitespace errors.\n/patches/tests.patch:20: trailing whitespace.\n    \n/patches/tests.patch:34: trailing whitespace.\n    \n/patches/tests.patch:54: trailing whitespace.\n    \n/patches/tests.patch:78: trailing whitespace.\n    \n/patches/tests.patch:99: trailing whitespace.\n    \nwarning: squelched 1 whitespace error\nwarning: 6 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "starlette/middleware/sessions.py"
+      ],
+      "output_tail": "end)\n            return\n\n        connection = HTTPConnection(scope)\n        initial_session_was_empty = True\n        session_was_cleared = False\n\n        if self.session_cookie in connection.cookies:\n--\n            try:\n                data = self.signer.unsign(data, max_age=self.max_age)\n<<<<<<< HEAD\n                session_data = json.loads(b64decode(data))\n=======\n                scope[\"session\"] = Session(json.loads(b64decode(data)))\n>>>>>>> __f1\n                initial_session_was_empty = False\n                if self.idle_timeout is not None:\n                    now = int(time.time())\n                    last_activity = session_data.get(\"_last_activity\")\n                    if last_activity is not None and now - last_activity > self.idle_timeout:\n                        session_data = {}\n                        session_was_cleared = True\n                    else:\n                        threshold = max(1, self.idle_timeout // 10)\n                        if last_activity is None or now - last_activity >= threshold:\n                            session_data[\"_last_activity\"] = now\n                scope[\"session\"] = session_data\n            except BadSignature:\n                scope[\"session\"] = Session()\n        else:\n            scope[\"session\"] = Session()\n\n        if self.idle_timeout is not None and not scope[\"session\"] and not session_was_cleared:\n            scope[\"session\"][\"_last_activity\"] = int(time.time())\n\n        async def send_wrapper(message: Message) -> None:\n            if message[\"type\"] == \"http.response.start\":\n                session: Session = scope[\"session\"]\n                headers = MutableHeaders(scope=message)\n                if session.accessed:\n                    headers.add_vary_header(\"Cookie\")\n                if session.modified and session:\n                    # We have session data to persist.\n                    data = b64encode(json.dumps(session).encode(\"utf-8\"))\n                    data = self.signer.sign(data)\n                    header_value = \"{session_cookie}={data}; path={path}; {max_age}{security_flags}\".format(\n                        session_cookie=self.session_cookie,\n                        data=data.decode(\"utf-8\"),\n                        path=self.path,\n                        max_age=f\"Max-Age={self.max_age}; \" if self.max_age else \"\",\n                        security_flags=self.security_flags,\n                    )\n                    headers.append(\"Set-Cookie\", header_value)\n                elif session.modified and not initial_session_was_empty:\n                    # The session has been cleared.\n                    header_value = \"{session_cookie}={data}; path={path}; {expires}{security_flags}\".format(\n                        session_cookie=self.session_cookie,\n                        data=\"null\",\n                        path=self.path,\n                        expires=\"expires=Thu, 01 Jan 1970 00:00:00 GMT; \",\n                        security_flags=self.security_flags,\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "starlette/middleware/sessions.py",
+        "starlette/requests.py"
+      ],
+      "output_tail": "flags=self.security_flags,\n                    )\n                    headers.append(\"Set-Cookie\", header_value)\n            await send(message)\n\n        await self.app(scope, receive, send_wrapper)\n\n\nclass Session(dict[str, typing.Any]):\n    accessed: bool = False\n    modified: bool = False\n\n    def mark_accessed(self) -> None:\n        self.accessed = True\n\n    def mark_modified(self) -> None:\n        self.accessed = True\n        self.modified = True\n\n    def __setitem__(self, key: str, value: typing.Any) -> None:\n        self.mark_modified()\n        super().__setitem__(key, value)\n\n    def __delitem__(self, key: str) -> None:\n        self.mark_modified()\n        super().__delitem__(key)\n\n    def clear(self) -> None:\n--- END_FILE ---\n--- CONFLICT_FILE: starlette/requests.py ---\n    def session(self) -> dict[str, Any]:\n        assert \"session\" in self.scope, \"SessionMiddleware must be installed to access request.session\"\n<<<<<<< HEAD\n        session = self.scope[\"session\"]\n        return session  # type: ignore[no-any-return]\n=======\n        session: Session = self.scope[\"session\"]\n        # We keep the hasattr in case people actually use their own `SessionMiddleware` implementation.\n        if hasattr(session, \"mark_accessed\"):  # pragma: no branch\n            session.mark_accessed()\n        return session\n>>>>>>> __f1\n\n    @property\n    def auth(self) -> Any:\n        assert \"auth\" in self.scope, \"AuthenticationMiddleware must be installed to access request.auth\"\n        return self.scope[\"auth\"]\n\n    @property\n    def user(self) -> Any:\n        assert \"user\" in self.scope, \"AuthenticationMiddleware must be installed to access request.user\"\n        return self.scope[\"user\"]\n\n    @property\n    def state(self) -> StateT:\n        if not hasattr(self, \"_state\"):\n            # Ensure 'state' has an empty dict if it's not already populated.\n            self.scope.setdefault(\"state\", {})\n            # Create a state instance with a reference to the dict in which it should\n            # store info\n            self._state = State(self.scope[\"state\"])\n        return cast(StateT, self._state)\n\n    def url_for(self, name: str, /, **path_params: Any) -> URL:\n        url_path_provider: Router | Starlette | None = self.scope.get(\"router\") or self.scope.get(\"app\")\n        if url_path_provider is None:\n            raise RuntimeError(\"The `url_for` method can only be used inside a Starlette application or with a router.\")\n        url_path = url_path_provider.url_path_for(name, **path_params)\n        return url_path.make_absolute_url(base_url=self.base_url)\n\n\nasync def empty_receive() -> NoReturn:\n    raise RuntimeError(\"Receive channel has not been made available\")\n\n\nasync def empty_send(message: Message) -> NoReturn:\n    raise RuntimeError(\"Send channel has not been made available\")\n\n\nclass Request(HTTPConnection[StateT]):\n    _form: FormData | None\n\n    def __init__(self, scope: Scope, receive: Receive = empty_receive, send: Send = empty_send):\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "starlette/middleware/sessions.py"
+      ],
+      "output_tail": "agma: no cover\n            await self.app(scope, receive, send)\n            return\n\n        connection = HTTPConnection(scope)\n        initial_session_was_empty = True\n        session_was_cleared = False\n\n        if self.session_cookie in connection.cookies:\n            data = connection.cookies[self.session_cookie].encode(\"utf-8\")\n            try:\n                data = self.signer.unsign(data, max_age=self.max_age)\n                session_data = json.loads(b64decode(data))\n<<<<<<< HEAD\n                \n                # Check version\n                current_v = session_data.pop(\"_v\", 0)\n                if current_v != self.version:\n                    if self.on_version_mismatch:\n                        session_data = self.on_version_mismatch(session_data, current_v, self.version)\n                    else:\n                        session_data = {}\n                \n                scope[\"session\"] = session_data\n                initial_session_was_empty = not session_data\n=======\n                initial_session_was_empty = False\n                if self.idle_timeout is not None:\n                    now = int(time.time())\n                    last_activity = session_data.get(\"_last_activity\")\n                    if last_activity is not None and now - last_activity > self.idle_timeout:\n                        session_data = {}\n                        session_was_cleared = True\n                    else:\n                        threshold = max(1, self.idle_timeout // 10)\n                        if last_activity is None or now - last_activity >= threshold:\n                            session_data[\"_last_activity\"] = now\n                scope[\"session\"] = session_data\n>>>>>>> __f1\n            except BadSignature:\n                scope[\"session\"] = {}\n        else:\n            scope[\"session\"] = {}\n\n        if self.idle_timeout is not None and not scope[\"session\"] and not session_was_cleared:\n            scope[\"session\"][\"_last_activity\"] = int(time.time())\n\n        async def send_wrapper(message: Message) -> None:\n            if message[\"type\"] == \"http.response.start\":\n                if scope[\"session\"]:\n                    # We have session data to persist.\n                    session_data = dict(scope[\"session\"])\n                    session_data[\"_v\"] = self.version\n                    data = b64encode(json.dumps(session_data).encode(\"utf-8\"))\n                    data = self.signer.sign(data)\n                    headers = MutableHeaders(scope=message)\n                    header_value = \"{session_cookie}={data}; path={path}; {max_age}{security_flags}\".format(\n                        session_cookie=self.session_cookie,\n                        data=data.decode(\"utf-8\"),\n                        path=self.path,\n                        max_age=f\"Max-Age={self.max_age}; \" if self.max_age else \"\",\n                        security_flags=self.security_flags,\n                    )\n                    headers.append(\"Set-Cookie\", header_value)\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_session",
+          "test_set_cookie_only_on_modification",
+          "test_vary_cookie_on_access",
+          "test_session_tracks_modification"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/middleware/test_session.py::test_session[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_expires[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_secure_session[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie_subpath[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_invalid_session_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_domain_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_set_cookie_only_on_modification[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_vary_cookie_on_access[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_expires[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_secure_session[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie_subpath[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_invalid_session_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_domain_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_set_cookie_only_on_modification[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_vary_cookie_on_access[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_tracks_modification": "PASSED"
+          },
+          "passed_count": 19,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session",
+            "test_set_cookie_only_on_modification",
+            "test_vary_cookie_on_access",
+            "test_session_tracks_modification"
+          ],
+          "matched": [
+            [
+              "test_session",
+              "tests/middleware/test_session.py::test_session[trio]",
+              "PASSED"
+            ],
+            [
+              "test_set_cookie_only_on_modification",
+              "tests/middleware/test_session.py::test_set_cookie_only_on_modification[trio]",
+              "PASSED"
+            ],
+            [
+              "test_vary_cookie_on_access",
+              "tests/middleware/test_session.py::test_vary_cookie_on_access[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_tracks_modification",
+              "tests/middleware/test_session.py::test_session_tracks_modification",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "_session.py::test_session_cookie[asyncio] PASSED    [ 31%]\ntests/middleware/test_session.py::test_domain_cookie[asyncio] PASSED     [ 36%]\ntests/middleware/test_session.py::test_set_cookie_only_on_modification[asyncio] PASSED [ 42%]\ntests/middleware/test_session.py::test_vary_cookie_on_access[asyncio] PASSED [ 47%]\ntests/middleware/test_session.py::test_session[trio] PASSED              [ 52%]\ntests/middleware/test_session.py::test_session_expires[trio] PASSED      [ 57%]\ntests/middleware/test_session.py::test_secure_session[trio] PASSED       [ 63%]\ntests/middleware/test_session.py::test_session_cookie_subpath[trio] PASSED [ 68%]\ntests/middleware/test_session.py::test_invalid_session_cookie[trio] PASSED [ 73%]\ntests/middleware/test_session.py::test_session_cookie[trio] PASSED       [ 78%]\ntests/middleware/test_session.py::test_domain_cookie[trio] PASSED        [ 84%]\ntests/middleware/test_session.py::test_set_cookie_only_on_modification[trio] PASSED [ 89%]\ntests/middleware/test_session.py::test_vary_cookie_on_access[trio] PASSED [ 94%]\ntests/middleware/test_session.py::test_session_tracks_modification PASSED [100%]\n\n============================== 19 passed in 0.34s ==============================\nTest execution completed!\nHEAD is now at fb49d24 Warn against overly permissive `allow_origin_regex` patterns (#3165)\nRemoving .pytest_cache/\nRemoving starlette/__pycache__/\nRemoving starlette/middleware/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/middleware/__pycache__/\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_session_idle_timeout",
+          "test_session_idle_timeout_update_frequency"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/middleware/test_session.py::test_session[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_expires[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_secure_session[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie_subpath[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_invalid_session_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_domain_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_idle_timeout[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_idle_timeout_update_frequency[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_expires[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_secure_session[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie_subpath[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_invalid_session_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_domain_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_idle_timeout[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_idle_timeout_update_frequency[trio]": "PASSED"
+          },
+          "passed_count": 18,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session_idle_timeout",
+            "test_session_idle_timeout_update_frequency"
+          ],
+          "matched": [
+            [
+              "test_session_idle_timeout",
+              "tests/middleware/test_session.py::test_session_idle_timeout[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_idle_timeout_update_frequency",
+              "tests/middleware/test_session.py::test_session_idle_timeout_update_frequency[trio]",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "re/test_session.py::test_session_idle_timeout[asyncio] PASSED [ 44%]\ntests/middleware/test_session.py::test_session_idle_timeout_update_frequency[asyncio] PASSED [ 50%]\ntests/middleware/test_session.py::test_session[trio] PASSED              [ 55%]\ntests/middleware/test_session.py::test_session_expires[trio] PASSED      [ 61%]\ntests/middleware/test_session.py::test_secure_session[trio] PASSED       [ 66%]\ntests/middleware/test_session.py::test_session_cookie_subpath[trio] PASSED [ 72%]\ntests/middleware/test_session.py::test_invalid_session_cookie[trio] PASSED [ 77%]\ntests/middleware/test_session.py::test_session_cookie[trio] PASSED       [ 83%]\ntests/middleware/test_session.py::test_domain_cookie[trio] PASSED        [ 88%]\ntests/middleware/test_session.py::test_session_idle_timeout[trio] PASSED [ 94%]\ntests/middleware/test_session.py::test_session_idle_timeout_update_frequency[trio] PASSED [100%]\n\n============================== 18 passed in 0.29s ==============================\nTest execution completed!\nHEAD is now at fb49d24 Warn against overly permissive `allow_origin_regex` patterns (#3165)\nRemoving .pytest_cache/\nRemoving starlette/__pycache__/\nRemoving starlette/middleware/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/middleware/__pycache__/\n/patches/feature2_tests.patch:21: trailing whitespace.\n    \n/patches/feature2_tests.patch:55: trailing whitespace.\n        \n/patches/feature2_tests.patch:73: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_session",
+          "test_session_expires",
+          "test_secure_session",
+          "test_session_cookie_subpath",
+          "test_invalid_session_cookie",
+          "test_session_cookie",
+          "test_domain_cookie",
+          "test_session_version_match",
+          "test_session_version_mismatch_clear",
+          "test_session_version_mismatch_migrate",
+          "test_session_version_default"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/middleware/test_session.py::test_session[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_expires[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_secure_session[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie_subpath[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_invalid_session_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_domain_cookie[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_match[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_mismatch_clear[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_mismatch_migrate[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_default[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_missing_version_defaults_to_zero[asyncio]": "PASSED",
+            "tests/middleware/test_session.py::test_session[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_expires[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_secure_session[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie_subpath[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_invalid_session_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_domain_cookie[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_match[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_mismatch_clear[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_mismatch_migrate[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_version_default[trio]": "PASSED",
+            "tests/middleware/test_session.py::test_session_missing_version_defaults_to_zero[trio]": "PASSED"
+          },
+          "passed_count": 24,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session",
+            "test_session_expires",
+            "test_secure_session",
+            "test_session_cookie_subpath",
+            "test_invalid_session_cookie",
+            "test_session_cookie",
+            "test_domain_cookie",
+            "test_session_version_match",
+            "test_session_version_mismatch_clear",
+            "test_session_version_mismatch_migrate",
+            "test_session_version_default"
+          ],
+          "matched": [
+            [
+              "test_session",
+              "tests/middleware/test_session.py::test_session[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_expires",
+              "tests/middleware/test_session.py::test_session_expires[trio]",
+              "PASSED"
+            ],
+            [
+              "test_secure_session",
+              "tests/middleware/test_session.py::test_secure_session[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_cookie_subpath",
+              "tests/middleware/test_session.py::test_session_cookie_subpath[trio]",
+              "PASSED"
+            ],
+            [
+              "test_invalid_session_cookie",
+              "tests/middleware/test_session.py::test_invalid_session_cookie[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_cookie",
+              "tests/middleware/test_session.py::test_session_cookie[trio]",
+              "PASSED"
+            ],
+            [
+              "test_domain_cookie",
+              "tests/middleware/test_session.py::test_domain_cookie[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_version_match",
+              "tests/middleware/test_session.py::test_session_version_match[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_version_mismatch_clear",
+              "tests/middleware/test_session.py::test_session_version_mismatch_clear[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_version_mismatch_migrate",
+              "tests/middleware/test_session.py::test_session_version_mismatch_migrate[trio]",
+              "PASSED"
+            ],
+            [
+              "test_session_version_default",
+              "tests/middleware/test_session.py::test_session_version_default[trio]",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "re/test_session.py::test_session_cookie_subpath[trio] PASSED [ 66%]\ntests/middleware/test_session.py::test_invalid_session_cookie[trio] PASSED [ 70%]\ntests/middleware/test_session.py::test_session_cookie[trio] PASSED       [ 75%]\ntests/middleware/test_session.py::test_domain_cookie[trio] PASSED        [ 79%]\ntests/middleware/test_session.py::test_session_version_match[trio] PASSED [ 83%]\ntests/middleware/test_session.py::test_session_version_mismatch_clear[trio] PASSED [ 87%]\ntests/middleware/test_session.py::test_session_version_mismatch_migrate[trio] PASSED [ 91%]\ntests/middleware/test_session.py::test_session_version_default[trio] PASSED [ 95%]\ntests/middleware/test_session.py::test_session_missing_version_defaults_to_zero[trio] PASSED [100%]\n\n============================== 24 passed in 0.29s ==============================\nTest execution completed!\nHEAD is now at fb49d24 Warn against overly permissive `allow_origin_regex` patterns (#3165)\nRemoving .pytest_cache/\nRemoving starlette/__pycache__/\nRemoving starlette/middleware/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/middleware/__pycache__/\n/patches/feature3_tests.patch:20: trailing whitespace.\n    \n/patches/feature3_tests.patch:34: trailing whitespace.\n    \n/patches/feature3_tests.patch:54: trailing whitespace.\n    \n/patches/feature3_tests.patch:78: trailing whitespace.\n    \n/patches/feature3_tests.patch:99: trailing whitespace.\n    \nwarning: squelched 1 whitespace error\nwarning: 6 lines add whitespace errors.\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-01T01:41:22Z"
+}

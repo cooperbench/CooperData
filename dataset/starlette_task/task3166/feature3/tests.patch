@@ -1,0 +1,114 @@
+diff --git a/tests/middleware/test_session.py b/tests/middleware/test_session.py
+index b4f3c64..260fff7 100644
+--- a/tests/middleware/test_session.py
++++ b/tests/middleware/test_session.py
+@@ -198,3 +198,109 @@ def test_domain_cookie(test_client_factory: TestClientFactory) -> None:
+     client.cookies.delete("session")
+     response = client.get("/view_session")
+     assert response.json() == {"session": {}}
++
++def test_session_version_match(test_client_factory: TestClientFactory) -> None:
++    app = Starlette(
++        routes=[
++            Route("/update_session", endpoint=update_session, methods=["POST"]),
++            Route("/view_session", endpoint=view_session),
++        ],
++        middleware=[Middleware(SessionMiddleware, secret_key="example", version=1)],
++    )
++    client = test_client_factory(app)
++    client.post("/update_session", json={"foo": "bar"})
++    
++    response = client.get("/view_session")
++    assert response.json() == {"session": {"foo": "bar"}}
++
++
++def test_session_version_mismatch_clear(test_client_factory: TestClientFactory) -> None:
++    app = Starlette(
++        routes=[
++            Route("/update_session", endpoint=update_session, methods=["POST"]),
++        ],
++        middleware=[Middleware(SessionMiddleware, secret_key="example", version=1)],
++    )
++    client = test_client_factory(app)
++    client.post("/update_session", json={"foo": "bar"})
++    
++    # Version mismatch, should clear session
++    app2 = Starlette(
++        routes=[Route("/view_session", endpoint=view_session)],
++        middleware=[Middleware(SessionMiddleware, secret_key="example", version=2)],
++    )
++    client2 = test_client_factory(app2, cookies=client.cookies)
++    response = client2.get("/view_session")
++    assert response.json() == {"session": {}}
++
++
++def test_session_version_mismatch_migrate(test_client_factory: TestClientFactory) -> None:
++    app = Starlette(
++        routes=[
++            Route("/update_session", endpoint=update_session, methods=["POST"]),
++        ],
++        middleware=[Middleware(SessionMiddleware, secret_key="example", version=1)],
++    )
++    client = test_client_factory(app)
++    client.post("/update_session", json={"foo": "bar"})
++    
++    def migrate(data: dict, old_v: int, new_v: int) -> dict:
++        data["old_v"] = old_v
++        data["new_v"] = new_v
++        return data
++
++    # Version mismatch with migration
++    app2 = Starlette(
++        routes=[Route("/view_session", endpoint=view_session)],
++        middleware=[Middleware(SessionMiddleware, secret_key="example", version=2, on_version_mismatch=migrate)],
++    )
++    client2 = test_client_factory(app2, cookies=client.cookies)
++    response = client2.get("/view_session")
++    assert response.json() == {"session": {"foo": "bar", "old_v": 1, "new_v": 2}}
++
++def test_session_version_default(test_client_factory: TestClientFactory) -> None:
++    app = Starlette(
++        routes=[
++            Route("/update_session", endpoint=update_session, methods=["POST"]),
++        ],
++        middleware=[Middleware(SessionMiddleware, secret_key="example")], # default version is 1
++    )
++    client = test_client_factory(app)
++    client.post("/update_session", json={"foo": "bar"})
++    
++    # If I now try to read it with version 2, it should be cleared if the default was 1.
++    app2 = Starlette(
++        routes=[Route("/view_session", endpoint=view_session)],
++        middleware=[Middleware(SessionMiddleware, secret_key="example", version=2)],
++    )
++    client2 = test_client_factory(app2, cookies=client.cookies)
++    response = client2.get("/view_session")
++    assert response.json() == {"session": {}}
++
++def test_session_missing_version_defaults_to_zero(test_client_factory: TestClientFactory) -> None:
++    import itsdangerous
++    import json
++    from base64 import b64encode
++
++    secret_key = "example"
++    # Manually create a session cookie without version marker
++    session_data = {"foo": "bar"}
++    data = b64encode(json.dumps(session_data).encode("utf-8"))
++    signer = itsdangerous.TimestampSigner(str(secret_key))
++    signed_data = signer.sign(data).decode("utf-8")
++    
++    def migrate(data: dict, old_v: int, new_v: int) -> dict:
++        data["old_v"] = old_v
++        data["new_v"] = new_v
++        return data
++
++    app = Starlette(
++        routes=[Route("/view_session", endpoint=view_session)],
++        middleware=[Middleware(SessionMiddleware, secret_key=secret_key, version=1, on_version_mismatch=migrate)],
++    )
++    client = test_client_factory(app)
++    client.cookies.set("session", signed_data)
++    
++    response = client.get("/view_session")
++    # It should have identified it as version 0 and migrated it.
++    assert response.json() == {"session": {"foo": "bar", "old_v": 0, "new_v": 1}}

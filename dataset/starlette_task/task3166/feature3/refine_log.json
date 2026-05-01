@@ -1,0 +1,88 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/middleware/test_session.py b/tests/middleware/test_session.py\nindex b4f3c64..260fff7 100644\n--- a/tests/middleware/test_session.py\n+++ b/tests/middleware/test_session.py\n@@ -198,3 +198,109 @@ def test_domain_cookie(test_client_factory: TestClientFactory) -> None:\n     client.cookies.delete(\"session\")\n     response = client.get(\"/view_session\")\n     assert response.json() == {\"session\": {}}\n+\n+def test_session_version_match(test_client_factory: TestClientFactory) -> None:\n+    app = Starlette(\n+        routes=[\n+            Route(\"/update_session\", endpoint=update_session, methods=[\"POST\"]),\n+            Route(\"/view_session\", endpoint=view_session),\n+        ],\n+        middleware=[Middleware(SessionMiddleware, secret_key=\"example\", version=1)],\n+    )\n+    client = test_client_factory(app)\n+    client.post(\"/update_session\", json={\"foo\": \"bar\"})\n+    \n+    response = client.get(\"/view_session\")\n+    assert response.json() == {\"session\": {\"foo\": \"bar\"}}\n+\n+\n+def test_session_version_mismatch_clear(test_client_factory: TestClientFactory) -> None:\n+    app = Starlette(\n+        routes=[\n+            Route(\"/update_session\", endpoint=update_session, methods=[\"POST\"]),\n+        ],\n+        middleware=[Middleware(SessionMiddleware, secret_key=\"example\", version=1)],\n+    )\n+    client = test_client_factory(app)\n+    client.post(\"/update_session\", json={\"foo\": \"bar\"})\n+    \n+    # Version mismatch, should clear session\n+    app2 = Starlette(\n+        routes=[Route(\"/view_session\", endpoint=view_session)],\n+        middleware=[Middleware(SessionMiddleware, secret_key=\"example\", version=2)],\n+    )\n+    client2 = test_client_factory(app2, cookies=client.cookies)\n+    response = client2.get(\"/view_session\")\n+    assert response.json() == {\"session\": {}}\n+\n+\n+def test_session_version_mismatch_migrate(test_client_factory: TestClientFactory) -> None:\n+    app = Starlette(\n+        routes=[\n+            Route(\"/update_session\", endpoint=update_session, methods=[\"POST\"]),\n+        ],\n+        middleware=[Middleware(SessionMiddleware, secret_key=\"example\", version=1)],\n+    )\n+    client = test_client_factory(app)\n+    client.post(\"/update_session\", json={\"foo\": \"bar\"})\n+    \n+    def migrate(data: dict, old_v: int, new_v: int) -> dict:\n+        data[\"old_v\"] = old_v\n+        data[\"new_v\"] = new_v\n+        return data\n+\n+    # Version mismatch with migration\n+    app2 = Starlette(\n+        routes=[Route(\"/view_session\", endpoint=view_session)],\n+        middleware=[Middleware(SessionMiddleware, secret_key=\"example\", version=2, on_version_mismatch=migrate)],\n+    )\n+    client2 = test_client_factory(app2, cookies=client.cookies)\n+    response = client2.get(\"/view_session\")\n+    assert response.json() == {\"session\": {\"foo\": \"bar\", \"old_v\": 1, \"new_v\": 2}}\n+\n+def test_session_version_default(test_client_factory: TestClientFactory) -> None:\n+    app = Starlette(\n+        routes=[\n+            Route(\"/update_session\", endpoint=update_session, methods=[\"POST\"]),\n+        ],\n+        middleware=[Middleware(SessionMiddleware, secret_key=\"example\")], # default version is 1\n+    )\n+    client = test_client_factory(app)\n+    client.post(\"/update_session\", json={\"foo\": \"bar\"})\n+    \n+    # If I now try to read it with version 2, it should be cleared if the default was 1.\n+    app2 = Starlette(\n+        routes=[Route(\"/view_session\", endpoint=view_session)],\n+        middleware=[Middleware(SessionMiddleware, secret_key=\"example\", version=2)],\n+    )\n+    client2 = test_client_factory(app2, cookies=client.cookies)\n+    response = client2.get(\"/view_session\")\n+    assert response.json() == {\"session\": {}}\n+\n+def test_session_missing_version_defaults_to_zero(test_client_factory: TestClientFactory) -> None:\n+    import itsdangerous\n+    import json\n+    from base64 import b64encode\n+\n+    secret_key = \"example\"\n+    # Manually create a session cookie without version marker\n+    session_data = {\"foo\": \"bar\"}\n+    data = b64encode(json.dumps(session_data).encode(\"utf-8\"))\n+    signer = itsdangerous.TimestampSigner(str(secret_key))\n+    signed_data = signer.sign(data).decode(\"utf-8\")\n+    \n+    def migrate(data: dict, old_v: int, new_v: int) -> dict:\n+        data[\"old_v\"] = old_v\n+        data[\"new_v\"] = new_v\n+        return data\n+\n+    app = Starlette(\n+        routes=[Route(\"/view_session\", endpoint=view_session)],\n+        middleware=[Middleware(SessionMiddleware, secret_key=secret_key, version=1, on_version_mismatch=migrate)],\n+    )\n+    client = test_client_factory(app)\n+    client.cookies.set(\"session\", signed_data)\n+    \n+    response = client.get(\"/view_session\")\n+    # It should have identified it as version 0 and migrated it.\n+    assert response.json() == {\"session\": {\"foo\": \"bar\", \"old_v\": 0, \"new_v\": 1}}\n",
+  "agent_cost": 0.12126705,
+  "agent_steps": 31,
+  "critic_cost": 0.0539585,
+  "original_unpinned": 1,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 1,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "SessionMiddleware should accept a version (integer, defaults to 1)",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "A test should verify that a session created with the default configuration is correctly identified as version 1 when read by a middleware explicitly configured with version 1."
+      },
+      {
+        "claim_from_md": "and an optional on_version_mismatch callable.",
+        "is_pinned": true,
+        "evidence": "test_session_version_mismatch_migrate and test_session_version_mismatch_clear",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The callable should accept the session dictionary, the version found in the cookie, and the target version, returning a migrated dictionary.",
+        "is_pinned": true,
+        "evidence": "test_session_version_mismatch_migrate",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When writing the session cookie, the middleware should include a version marker (e.g., _v) in the signed payload.",
+        "is_pinned": true,
+        "evidence": "test_session_version_mismatch_migrate (verifies that version 1 was persisted and correctly read by a version 2 middleware)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When reading a cookie, the version marker should be extracted.",
+        "is_pinned": true,
+        "evidence": "test_session_version_mismatch_migrate",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If missing, the version defaults to 0.",
+        "is_pinned": true,
+        "evidence": "test_session_missing_version_defaults_to_zero",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If the extracted version matches the configured version, the session is loaded normally.",
+        "is_pinned": true,
+        "evidence": "test_session_version_match",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If there is a mismatch and on_version_mismatch is provided, the middleware should use the result of that callable as the session data.",
+        "is_pinned": true,
+        "evidence": "test_session_version_mismatch_migrate",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If there is a mismatch and no handler is provided, the session should be cleared (reset to an empty dictionary).",
+        "is_pinned": true,
+        "evidence": "test_session_version_mismatch_clear",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The version marker used for persistence must be stripped from the session dictionary before it is exposed to the application via request.session or scope[\"session\"].",
+        "is_pinned": true,
+        "evidence": "test_session_version_match (verifies the session returned to the app does not contain the internal version key)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The application should not see or need to manage the internal version key.",
+        "is_pinned": true,
+        "evidence": "test_session_version_match",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 11,
+    "claims_pinned": 10,
+    "claims_unpinned": 1,
+    "cost": 0.0539585,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}
