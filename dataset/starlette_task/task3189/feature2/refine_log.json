@@ -1,0 +1,58 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/test_responses.py b/tests/test_responses.py\nindex 6216694..83decfa 100644\n--- a/tests/test_responses.py\n+++ b/tests/test_responses.py\n@@ -960,3 +960,203 @@ async def test_file_response_multi_small_chunk_size(readme_file: Path) -> None:\n         b\"\\r\\n\",\n         f\"--{boundary}--\".encode(),\n     ]\n+\n+@pytest.mark.anyio\n+async def test_streaming_response_expect_100_continue():\n+    async def content():\n+        yield b\"hello\"\n+\n+    response = StreamingResponse(content())\n+    scope = {\n+        \"type\": \"http\",\n+        \"method\": \"POST\",\n+        \"headers\": [(b\"expect\", b\"100-continue\")],\n+    }\n+    messages = []\n+\n+    async def send(message: Message) -> None:\n+        messages.append(message)\n+\n+    async def receive() -> Message:\n+        return {\"type\": \"http.disconnect\"}\n+\n+    await response(scope, receive, send)\n+\n+    assert messages[0] == {\"type\": \"http.response.start\", \"status\": 100, \"headers\": []}\n+    assert messages[1][\"type\"] == \"http.response.start\"\n+    assert messages[1][\"status\"] == 200\n+\n+\n+@pytest.mark.anyio\n+async def test_streaming_response_no_expect_100_continue():\n+    async def content():\n+        yield b\"hello\"\n+\n+    response = StreamingResponse(content())\n+    scope = {\n+        \"type\": \"http\",\n+        \"method\": \"POST\",\n+        \"headers\": [],\n+    }\n+    messages = []\n+\n+    async def send(message: Message) -> None:\n+        messages.append(message)\n+\n+    async def receive() -> Message:\n+        return {\"type\": \"http.disconnect\"}\n+\n+    await response(scope, receive, send)\n+\n+    assert messages[0][\"type\"] == \"http.response.start\"\n+    assert messages[0][\"status\"] == 200\n+\n+\n+@pytest.mark.anyio\n+async def test_file_response_expect_100_continue(tmp_path: Path):\n+    path = tmp_path / \"test.txt\"\n+    path.write_text(\"hello\")\n+\n+    response = FileResponse(path)\n+    scope = {\n+        \"type\": \"http\",\n+        \"method\": \"POST\",\n+        \"headers\": [(b\"expect\", b\"100-continue\")],\n+    }\n+    messages = []\n+\n+    async def send(message: Message) -> None:\n+        messages.append(message)\n+\n+    async def receive() -> Message:\n+        return {\"type\": \"http.disconnect\"}\n+\n+    await response(scope, receive, send)\n+\n+    assert messages[0] == {\"type\": \"http.response.start\", \"status\": 100, \"headers\": []}\n+    assert messages[1][\"type\"] == \"http.response.start\"\n+    assert messages[1][\"status\"] == 200\n+\n+@pytest.mark.anyio\n+async def test_streaming_response_expect_other_than_100_continue():\n+    async def content():\n+        yield b\"hello\"\n+\n+    response = StreamingResponse(content())\n+    scope = {\n+        \"type\": \"http\",\n+        \"method\": \"POST\",\n+        \"headers\": [(b\"expect\", b\"other\")],\n+    }\n+    messages = []\n+\n+    async def send(message: Message) -> None:\n+        messages.append(message)\n+\n+    async def receive() -> Message:\n+        return {\"type\": \"http.disconnect\"}\n+\n+    await response(scope, receive, send)\n+\n+    assert messages[0][\"type\"] == \"http.response.start\"\n+    assert messages[0][\"status\"] == 200\n+\n+@pytest.mark.anyio\n+async def test_file_response_no_expect_100_continue(tmp_path: Path) -> None:\n+    path = tmp_path / \"test.txt\"\n+    path.write_text(\"hello\")\n+    response = FileResponse(path)\n+    scope = {\"type\": \"http\", \"method\": \"GET\", \"headers\": []}\n+    messages = []\n+    async def send(message: Any) -> None:\n+        messages.append(message)\n+    async def receive() -> Any:\n+        return {\"type\": \"http.disconnect\"}\n+    await response(scope, receive, send)\n+    assert messages[0][\"type\"] == \"http.response.start\"\n+    assert messages[0][\"status\"] == 200\n+\n+@pytest.mark.anyio\n+async def test_file_response_expect_other_than_100_continue(tmp_path: Path) -> None:\n+    path = tmp_path / \"test.txt\"\n+    path.write_text(\"hello\")\n+    response = FileResponse(path)\n+    scope = {\"type\": \"http\", \"method\": \"GET\", \"headers\": [(b\"expect\", b\"other\")]}\n+    messages = []\n+    async def send(message: Any) -> None:\n+        messages.append(message)\n+    async def receive() -> Any:\n+        return {\"type\": \"http.disconnect\"}\n+    await response(scope, receive, send)\n+    assert messages[0][\"type\"] == \"http.response.start\"\n+    assert messages[0][\"status\"] == 200\n+\n+@pytest.mark.anyio\n+async def test_streaming_response_non_http_scope() -> None:\n+    async def content(): yield b\"hello\"\n+    response = StreamingResponse(content())\n+    scope = {\"type\": \"websocket\", \"method\": \"GET\", \"headers\": [(b\"expect\", b\"100-continue\")]}\n+    messages = []\n+    async def send(message: Any) -> None:\n+        messages.append(message)\n+    async def receive() -> Any:\n+        return {\"type\": \"http.disconnect\"}\n+    try:\n+        await response(scope, receive, send)\n+    except Exception:\n+        pass\n+    for message in messages:\n+        if message.get(\"type\") == \"http.response.start\":\n+            assert message.get(\"status\") != 100\n+\n+@pytest.mark.anyio\n+async def test_file_response_non_http_scope(tmp_path: Path) -> None:\n+    path = tmp_path / \"test.txt\"\n+    path.write_text(\"hello\")\n+    response = FileResponse(path)\n+    scope = {\"type\": \"websocket\", \"method\": \"GET\", \"headers\": [(b\"expect\", b\"100-continue\")]}\n+    messages = []\n+    async def send(message: Any) -> None:\n+        messages.append(message)\n+    async def receive() -> Any:\n+        return {\"type\": \"http.disconnect\"}\n+    try:\n+        await response(scope, receive, send)\n+    except Exception:\n+        pass\n+    for message in messages:\n+        if message.get(\"type\") == \"http.response.start\":\n+            assert message.get(\"status\") != 100\n+\n+@pytest.mark.anyio\n+async def test_streaming_response_no_headers_in_scope() -> None:\n+    async def content(): yield b\"hello\"\n+    response = StreamingResponse(content())\n+    scope = {\"type\": \"http\", \"method\": \"GET\"}\n+    messages = []\n+    async def send(message: Any) -> None:\n+        messages.append(message)\n+    async def receive() -> Any:\n+        return {\"type\": \"http.disconnect\"}\n+    await response(scope, receive, send)\n+    assert messages[0][\"type\"] == \"http.response.start\"\n+    assert messages[0][\"status\"] == 200\n+\n+@pytest.mark.anyio\n+async def test_file_response_no_headers_in_scope(tmp_path: Path) -> None:\n+    path = tmp_path / \"test.txt\"\n+    path.write_text(\"hello\")\n+    response = FileResponse(path)\n+    scope = {\"type\": \"http\", \"method\": \"GET\"}\n+    messages = []\n+    async def send(message: Any) -> None:\n+        messages.append(message)\n+    async def receive() -> Any:\n+        return {\"type\": \"http.disconnect\"}\n+    try:\n+        await response(scope, receive, send)\n+    except Exception:\n+        pass\n+    for message in messages:\n+        if message.get(\"type\") == \"http.response.start\":\n+            assert message.get(\"status\") != 100\n",
+  "agent_cost": 0.19019280000000002,
+  "agent_steps": 40,
+  "critic_cost": 0.053464500000000005,
+  "original_unpinned": 3,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 3,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "StreamingResponse and FileResponse should handle Expect: 100-continue headers",
+        "is_pinned": true,
+        "evidence": "test_streaming_response_expect_100_continue and test_file_response_expect_100_continue verify that both response types send a 100 status when the header is present.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Both StreamingResponse and FileResponse should check the request headers in the ASGI scope when they are called.",
+        "is_pinned": true,
+        "evidence": "test_streaming_response_expect_100_continue and test_file_response_expect_100_continue verify that headers are checked from the scope.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If the Expect header is present and its value is 100-continue, the response should send an interim ASGI message before proceeding with the normal response lifecycle",
+        "is_pinned": true,
+        "evidence": "test_streaming_response_expect_100_continue and test_file_response_expect_100_continue verify the 100 status is sent before the 200 status.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "await send({\n    \"type\": \"http.response.start\",\n    \"status\": 100,\n    \"headers\": [],\n})",
+        "is_pinned": true,
+        "evidence": "test_streaming_response_expect_100_continue and test_file_response_expect_100_continue assert the exact dictionary structure of the interim message.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This logic should only apply to http scope types where headers are available.",
+        "is_pinned": true,
+        "evidence": "test_streaming_response_non_http_scope, test_file_response_non_http_scope, test_streaming_response_no_headers_in_scope, and test_file_response_no_headers_in_scope verify that the logic is skipped for non-http scopes or missing headers.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The interim message must be sent via the send callable before the actual response (e.g., the 200 OK or 206 Partial Content) begins.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "A test should verify that FileResponse sends the 100 Continue interim message before a 206 Partial Content response when Range headers are present."
+      }
+    ],
+    "claims_total": 6,
+    "claims_pinned": 5,
+    "claims_unpinned": 1,
+    "cost": 0.053464500000000005,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}
