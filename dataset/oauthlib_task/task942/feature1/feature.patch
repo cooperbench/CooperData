@@ -1,0 +1,12 @@
+diff --git a/oauthlib/common.py b/oauthlib/common.py
+index dfa85179..7e3f39e0 100644
+--- a/oauthlib/common.py
++++ b/oauthlib/common.py
+@@ -371,6 +371,7 @@ def encode(x):
+             "redirect_uri": None,
+             "refresh_token": None,
+             "request_token": None,
++            "resource": None,
+             "response_type": None,
+             "scope": None,
+             "scopes": None,

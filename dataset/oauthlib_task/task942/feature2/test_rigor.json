@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "This parameter is commonly used in various OAuth2 and OpenID Connect flows to specify the intended recipient of a token.",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The Request object should include audience in its set of recognized parameters.",
+      "is_pinned": true,
+      "evidence": "test_audience_param: r2, r3, and r4 verify that the parameter is recognized and its value is accessible as an attribute.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should be extracted automatically from either the query string or the URL-encoded body during initialization.",
+      "is_pinned": true,
+      "evidence": "test_audience_param: r2 and r3 verify extraction from query string and body respectively during Request creation.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the parameter is missing, the attribute should default to None.",
+      "is_pinned": true,
+      "evidence": "test_audience_param: r verifies that r.audience is None when the parameter is absent.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "In cases where multiple audience values are provided in the request, the last one should be used, consistent with how other single-value parameters are handled in this class.",
+      "is_pinned": true,
+      "evidence": "test_audience_param: r4 verifies that the last occurrence of 'audience' in the query string is the one stored.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 5,
+  "claims_unpinned": 0,
+  "cost": 0.1907065,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

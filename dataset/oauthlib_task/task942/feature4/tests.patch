@@ -1,0 +1,37 @@
+diff --git a/tests/test_common.py b/tests/test_common.py
+index 7f0e35b..55bcfa3 100644
+--- a/tests/test_common.py
++++ b/tests/test_common.py
+@@ -227,6 +227,32 @@ class RequestTest(TestCase):
+             oauthlib.set_debug(True)
+ 
+ 
++    def test_ui_locales_parsing(self):
++        # Default value
++        r = Request(URI)
++        self.assertEqual(r.ui_locales, [])
++        self.assertFalse(r.is_ui_locale_supported("en-US"))
++
++        # Single value
++        r = Request(URI + "?ui_locales=en-US")
++        self.assertEqual(r.ui_locales, ["en-US"])
++        self.assertTrue(r.is_ui_locale_supported("en-US"))
++
++        # Multiple values
++        r = Request(URI + "?ui_locales=en-US+fr-CA+fr")
++        self.assertEqual(r.ui_locales, ["en-US", "fr-CA", "fr"])
++        self.assertTrue(r.is_ui_locale_supported("en-US"))
++        self.assertTrue(r.is_ui_locale_supported("fr-CA"))
++        self.assertFalse(r.is_ui_locale_supported("de-DE"))
++
++        # Multiple spaces
++        r = Request(URI + "?ui_locales=en-US++fr-CA")
++        self.assertEqual(r.ui_locales, ["en-US", "fr-CA"])
++
++        # From body
++        r = Request(URI, http_method="POST", body="ui_locales=en-US+fr-CA")
++        self.assertEqual(r.ui_locales, ["en-US", "fr-CA"])
++
+ class CaseInsensitiveDictTest(TestCase):
+ 
+     def test_basic(self):
