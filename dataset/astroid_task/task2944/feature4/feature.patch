@@ -1,0 +1,85 @@
+diff --git a/astroid/nodes/node_classes.py b/astroid/nodes/node_classes.py
+index 7f0887ba..2b4fcac9 100644
+--- a/astroid/nodes/node_classes.py
++++ b/astroid/nodes/node_classes.py
+@@ -4733,6 +4733,7 @@ class FormattedValue(NodeNG):
+     ) -> Generator[InferenceResult, None, InferenceErrorInfo | None]:
+         format_specs = Const("") if self.format_spec is None else self.format_spec
+         uninferable_already_generated = False
++        count = 0
+         for format_spec in format_specs.infer(context, **kwargs):
+             if not isinstance(format_spec, Const):
+                 if not uninferable_already_generated:
+@@ -4740,9 +4741,18 @@ class FormattedValue(NodeNG):
+                     uninferable_already_generated = True
+                 continue
+             for value in self.value.infer(context, **kwargs):
+-                value_to_format = value
+-                if isinstance(value, Const):
+-                    value_to_format = value.value
++                if value is util.Uninferable:
++                    if not uninferable_already_generated:
++                        yield util.Uninferable
++                        uninferable_already_generated = True
++                    continue
++                count += 1
++                if JoinedStr.is_too_many_combinations(count):
++                    if not uninferable_already_generated:
++                        yield util.Uninferable
++                        uninferable_already_generated = True
++                    return
++                value_to_format = value.value if isinstance(value, Const) else value
+                 try:
+                     formatted = format(value_to_format, format_spec.value)
+                     yield Const(
+@@ -4755,11 +4765,10 @@ class FormattedValue(NodeNG):
+                     continue
+                 except (ValueError, TypeError):
+                     # happens when format_spec.value is invalid
+-                    yield util.Uninferable
+-                    uninferable_already_generated = True
++                    if not uninferable_already_generated:
++                        yield util.Uninferable
++                        uninferable_already_generated = True
+                 continue
+-
+-
+ UNINFERABLE_VALUE = "{Uninferable}"
+ 
+ 
+@@ -4773,6 +4782,12 @@ class JoinedStr(NodeNG):
+     """
+ 
+     _astroid_fields = ("values",)
++    max_inferred_combinations = 100
++
++    @classmethod
++    def is_too_many_combinations(cls, count: int) -> bool:
++        """Check if the number of combinations exceeds the limit."""
++        return count > cls.max_inferred_combinations
+ 
+     def __init__(
+         self,
+@@ -4835,7 +4850,14 @@ class JoinedStr(NodeNG):
+         self, context: InferenceContext | None = None, **kwargs: Any
+     ) -> Generator[InferenceResult, None, InferenceErrorInfo | None]:
+         uninferable_already_generated = False
++        count = 0
+         for inferred in self._infer_from_values(self.values, context):
++            count += 1
++            if self.is_too_many_combinations(count):
++                if not uninferable_already_generated:
++                    uninferable_already_generated = True
++                    yield util.Uninferable
++                return
+             failed = inferred is util.Uninferable or (
+                 isinstance(inferred, Const) and UNINFERABLE_VALUE in inferred.value
+             )
+@@ -4845,7 +4867,6 @@ class JoinedStr(NodeNG):
+                     yield util.Uninferable
+                     continue
+             yield inferred
+-
+     @classmethod
+     def _infer_from_values(
+         cls, nodes: list[NodeNG], context: InferenceContext | None = None, **kwargs: Any

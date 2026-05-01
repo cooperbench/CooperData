@@ -1,0 +1,58 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/test_fstring_gap.py b/tests/test_fstring_gap.py\nnew file mode 100644\nindex 00000000..990fd2cc\n--- /dev/null\n+++ b/tests/test_fstring_gap.py\n@@ -0,0 +1,59 @@\n+import pytest\n+from astroid import nodes, extract_node, util\n+\n+def test_formattedvalue_multiple_failure_points():\n+    \"\"\"Verify that FormattedValue yields Uninferable at most once with multiple failure points.\"\"\"\n+    node = extract_node('''\n+if x:\n+    a = \"a\"\n+else:\n+    a = \"b\"\n+f\"{a:d}\"\n+''')\n+    fv = node.values[0]\n+    results = list(fv.infer())\n+    assert results.count(util.Uninferable) == 1\n+\n+    node = extract_node('''\n+if x:\n+    fmt = \"z\" # invalid\n+else:\n+    fmt = \"s\" # valid\n+f\"{uninferable:{fmt}}\"\n+''')\n+    results = list(node.infer())\n+    assert results.count(util.Uninferable) == 1\n+\n+def test_joinedstr_multiple_failure_points():\n+    \"\"\"Verify that JoinedStr yields Uninferable at most once with multiple failing components.\"\"\"\n+    node = extract_node('''\n+if x:\n+    a = \"a\"\n+else:\n+    a = \"b\"\n+f\"{a}{uninferable}\"\n+''')\n+    results = list(node.infer())\n+    assert results.count(util.Uninferable) == 1\n+\n+def test_joinedstr_limit_reaches_multiple_times():\n+    \"\"\"Verify that JoinedStr yields Uninferable at most once when the limit is reached.\"\"\"\n+    old_limit = nodes.JoinedStr.max_inferred_combinations\n+    nodes.JoinedStr.max_inferred_combinations = 2\n+    try:\n+        node = extract_node('''\n+if x:\n+    a = \"1\"\n+else:\n+    a = \"2\"\n+if y:\n+    b = \"3\"\n+else:\n+    b = \"4\"\n+f\"{a}{b}\"\n+''')\n+        results = list(node.infer())\n+        assert results.count(util.Uninferable) == 1\n+        assert len([r for r in results if isinstance(r, nodes.Const)]) == 2\n+    finally:\n+        nodes.JoinedStr.max_inferred_combinations = old_limit\ndiff --git a/tests/test_fstring_limit.py b/tests/test_fstring_limit.py\nnew file mode 100644\nindex 00000000..f93717a6\n--- /dev/null\n+++ b/tests/test_fstring_limit.py\n@@ -0,0 +1,62 @@\n+import pytest\n+from astroid import nodes, extract_node, util\n+\n+def test_joinedstr_max_combinations():\n+    assert nodes.JoinedStr.max_inferred_combinations == 100\n+    assert not nodes.JoinedStr.is_too_many_combinations(100)\n+    assert nodes.JoinedStr.is_too_many_combinations(101)\n+\n+    old_limit = nodes.JoinedStr.max_inferred_combinations\n+    nodes.JoinedStr.max_inferred_combinations = 3\n+    try:\n+        node = extract_node('''\n+if x:\n+    a = \"a\"\n+else:\n+    a = \"b\"\n+if x:\n+    b = \"c\"\n+else:\n+    b = \"d\"\n+f\"{a}{b}\"\n+''')\n+        inferred = list(node.infer())\n+        assert len(inferred) == 4\n+        assert inferred[3] is util.Uninferable\n+    finally:\n+        nodes.JoinedStr.max_inferred_combinations = old_limit\n+\n+def test_formattedvalue_max_combinations():\n+    old_limit = nodes.JoinedStr.max_inferred_combinations\n+    nodes.JoinedStr.max_inferred_combinations = 2\n+    try:\n+        node = extract_node('''\n+if x:\n+    a = \"a\"\n+else:\n+    a = \"b\"\n+if x:\n+    fmt = \"s\"\n+else:\n+    fmt = \"r\"\n+f\"{a:{fmt}}\"\n+''')\n+        # f\"{a:{fmt}}\" will be a JoinedStr with one FormattedValue\n+        # The FormattedValue's value is 'a', and its format_spec is a JoinedStr containing 'fmt'\n+        # Since 'a' has 2 values and 'fmt' has 2 values, we get 2*2=4 combinations.\n+        fv = node.values[0]\n+        inferred = list(fv.infer())\n+        assert len(inferred) == 3\n+        assert inferred[2] is util.Uninferable\n+    finally:\n+        nodes.JoinedStr.max_inferred_combinations = old_limit\n+\n+def test_formattedvalue_uninferable_propagation():\n+    node = extract_node('f\"{uninferable_var:s}\"')\n+    inferred = list(node.infer())\n+    assert inferred == [util.Uninferable]\n+\n+def test_formattedvalue_invalid_format_spec():\n+    node = extract_node('f\"{1:z}\"')\n+    inferred = list(node.infer())\n+    assert inferred == [util.Uninferable]\n",
+  "agent_cost": 0.2504853,
+  "agent_steps": 40,
+  "critic_cost": 0.048190000000000004,
+  "original_unpinned": 1,
+  "refined_unpinned": 2,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "If a FormattedValue encounters an Uninferable value, an invalid format spec (resulting in ValueError or TypeError during formatting), or exceeds the combination limit, it should yield util.Uninferable.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Add a test where the format_spec itself is Uninferable (e.g., f'{1:{uninferable}}') or where formatting results in a TypeError (e.g., a non-string format spec)."
+      },
+      {
+        "claim_from_md": "Inference for these nodes should ensure that util.Uninferable is yielded at most once, even if multiple combinations fail or the limit is reached.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Add a test for FormattedValue or JoinedStr where a failure (like an invalid format spec or uninferable component) occurs in an early iteration and the combination limit is reached in a later iteration, asserting that Uninferable is yielded exactly once."
+      },
+      {
+        "claim_from_md": "JoinedStr should have a class-level attribute max_inferred_combinations defaulting to 100.",
+        "is_pinned": true,
+        "evidence": "test_joinedstr_max_combinations asserts nodes.JoinedStr.max_inferred_combinations == 100",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "JoinedStr should provide a class method is_too_many_combinations(count) to check if a given count exceeds this limit.",
+        "is_pinned": true,
+        "evidence": "test_joinedstr_max_combinations calls is_too_many_combinations on the class with boundary values",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "During inference of a JoinedStr, the number of generated combinations should be tracked. If the number of combinations exceeds the limit, the inference should yield util.Uninferable and stop further processing for that node.",
+        "is_pinned": true,
+        "evidence": "test_joinedstr_max_combinations and test_joinedstr_limit_reaches_multiple_times verify the limit is enforced and processing stops",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "FormattedValue inference should similarly respect this limit. Since a FormattedValue can have multiple inferred values for both its content and its format spec, the total number of resulting combinations should be capped using the JoinedStr limit.",
+        "is_pinned": true,
+        "evidence": "test_formattedvalue_max_combinations verifies the limit is applied to the product of content and format spec values",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 6,
+    "claims_pinned": 4,
+    "claims_unpinned": 2,
+    "cost": 0.048190000000000004,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

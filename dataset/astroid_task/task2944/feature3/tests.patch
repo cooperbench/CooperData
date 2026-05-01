@@ -1,0 +1,61 @@
+diff --git a/tests/test_joined_str_limit.py b/tests/test_joined_str_limit.py
+new file mode 100644
+index 00000000..0222b500
+--- /dev/null
++++ b/tests/test_joined_str_limit.py
+@@ -0,0 +1,55 @@
++import pytest
++from astroid import extract_node, util, nodes
++from astroid.builder import parse
++
++def test_joined_str_length_limit():
++    # Set a small limit for testing
++    old_limit = nodes.JoinedStr.max_inferred_string_length
++    nodes.JoinedStr.max_inferred_string_length = 10
++    try:
++        # This f-string will exceed 10 characters
++        node = extract_node('f"{\'a\' * 11}"')
++        inferred = next(node.infer())
++        assert inferred is util.Uninferable
++        
++        # This one is exactly 10
++        node = extract_node('f"{\'a\' * 10}"')
++        inferred = next(node.infer())
++        assert isinstance(inferred, nodes.Const)
++        assert inferred.value == "a" * 10
++    finally:
++        nodes.JoinedStr.max_inferred_string_length = old_limit
++
++def test_joined_str_is_too_long_method():
++    old_limit = nodes.JoinedStr.max_inferred_string_length
++    nodes.JoinedStr.max_inferred_string_length = 5
++    try:
++        assert nodes.JoinedStr.is_too_long("123456") is True
++        assert nodes.JoinedStr.is_too_long("12345") is False
++    finally:
++        nodes.JoinedStr.max_inferred_string_length = old_limit
++
++def test_joined_str_non_string_const():
++    node = extract_node('f"{123}{456}"')
++    inferred = next(node.infer())
++    assert isinstance(inferred, nodes.Const)
++    assert inferred.value == "123456"
++
++def test_joined_str_default_limit():
++    assert nodes.JoinedStr.max_inferred_string_length == 1000
++
++def test_joined_str_uninferable_propagation_limit():
++    node = extract_node('f"prefix {unknown_var}"')
++    inferred = next(node.infer())
++    assert inferred is util.Uninferable
++
++def test_joined_str_multiple_components_limit():
++    old_limit = nodes.JoinedStr.max_inferred_string_length
++    nodes.JoinedStr.max_inferred_string_length = 10
++    try:
++        # Two components that each are under the limit, but together exceed it
++        node = extract_node('f"{\'a\' * 6}{\'b\' * 5}"')
++        inferred = next(node.infer())
++        assert inferred is util.Uninferable
++    finally:
++        nodes.JoinedStr.max_inferred_string_length = old_limit
