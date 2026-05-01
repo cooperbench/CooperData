@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "`NativeEnvironment` should accept a `native_result_func` keyword argument in its constructor.",
+      "is_pinned": true,
+      "evidence": "test_native_result_func_custom: verifies that the constructor accepts the argument and stores it.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This callable should take a string and return a Python object.",
+      "is_pinned": true,
+      "evidence": "test_native_result_func_custom: uses a callable that takes a string and returns a custom object, which is then verified in the output.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If provided, `native_concat` should use this function to process the final concatenated string instead of the default `ast.literal_eval`.",
+      "is_pinned": true,
+      "evidence": "test_native_result_func_custom: asserts that a custom string 'custom' (which would fail in literal_eval) is correctly processed by the custom function.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the custom function raises a `ValueError`, `SyntaxError`, or `MemoryError`, the environment should catch the exception and return the raw string, matching the existing fallback behavior of the default parser.",
+      "is_pinned": true,
+      "evidence": "test_native_result_func_error, test_native_result_func_syntax_error, test_native_result_func_memory_error: verify fallback to raw string for all three exception types.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This custom conversion must be supported in both synchronous and asynchronous rendering paths (`render` and `render_async`).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test for `render_async` that uses a `native_result_func` which produces a different result than `ast.literal_eval` (e.g., parsing a format `literal_eval` doesn't support) to ensure the custom function is actually invoked in the async path."
+    },
+    {
+      "claim_from_md": "The `native_concat` utility function should be updated to accept an optional `env` parameter to access this configuration during the concatenation and conversion process.",
+      "is_pinned": true,
+      "evidence": "test_native_concat_no_env: verifies the parameter is optional; test_native_result_func_custom: verifies the parameter is used to access the configuration.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 5,
+  "claims_unpinned": 1,
+  "cost": 0.1919525,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
