@@ -1,0 +1,76 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/src/trio/_tests/test_gaps.py b/src/trio/_tests/test_gaps.py\nnew file mode 100644\nindex 00000000..5b1ddbe2\n--- /dev/null\n+++ b/src/trio/_tests/test_gaps.py\n@@ -0,0 +1,111 @@\n+import pytest\n+import trio\n+import trio.testing\n+from trio import Path\n+from trio.lowlevel import RunVar\n+from contextlib import aclosing\n+import os\n+import socket as stdlib_socket\n+import pathlib\n+\n+async def test_runvar_peek_no_callback():\n+    \"\"\"Test that RunVar.peek() returns the value without triggering any callbacks.\"\"\"\n+    rv = RunVar(\"rv\", default=\"default\")\n+    callback_called = False\n+    def callback(val):\n+        nonlocal callback_called\n+        callback_called = True\n+    \n+    # Check default value with peek\n+    assert rv.peek() == \"default\"\n+    assert not callback_called\n+    \n+    # Check set value with peek\n+    rv.set(\"new\")\n+    assert rv.peek() == \"new\"\n+    assert not callback_called\n+    \n+    # Check that get() still triggers the callback\n+    assert rv.get(on_get=callback) == \"new\"\n+    assert callback_called\n+\n+async def test_path_glob_checkpoints():\n+    \"\"\"Test that Path.glob and Path.rglob perform a checkpoint after each yield.\"\"\"\n+    p = Path(\".\")\n+    # Create multiple files to ensure multiple yields\n+    filenames = [\"test_file_a\", \"test_file_b\", \"test_file_c\"]\n+    for f in filenames:\n+        await (p / f).touch()\n+    \n+    try:\n+        for method_name in [\"glob\", \"rglob\"]:\n+            method = getattr(p, method_name)\n+            async with aclosing(method(\"test_file_*\")) as gen:\n+                # We expect one checkpoint per item yielded plus one for the initial call.\n+                # To be safe, we'll check each anext() call separately.\n+                for _ in range(len(filenames)):\n+                    with trio.testing.assert_checkpoints():\n+                        await anext(gen)\n+    finally:\n+        for f in filenames:\n+            if os.path.exists(f):\n+                os.remove(f)\n+\n+async def test_path_glob_yields_results_one_by_one():\n+    \"\"\"Test that the glob async generator yields individual results.\"\"\"\n+    p = Path(\".\")\n+    subdir = p / \"test_subdir_glob_2\"\n+    await subdir.mkdir(exist_ok=True)\n+    filenames = [\"test_file_1\", \"test_file_2\", \"test_file_3\"]\n+    for f in filenames:\n+        await (subdir / f).touch()\n+    \n+    try:\n+        results = []\n+        async with aclosing(subdir.glob(\"test_file_*\")) as gen:\n+            async for res in gen:\n+                results.append(res.name)\n+        \n+        assert sorted(results) == sorted(filenames)\n+    finally:\n+        for f in filenames:\n+            path = subdir / f\n+            if os.path.exists(path):\n+                os.remove(path)\n+        if os.path.exists(subdir):\n+            os.rmdir(subdir)\n+\n+async def test_path_as_uri_relative():\n+    \"\"\"Test that Path.as_uri() returns an absolute URI even for relative paths.\"\"\"\n+    p = Path(\"some_relative_path\")\n+    uri = p.as_uri()\n+    assert uri.startswith(\"file://\")\n+    expected_uri = pathlib.Path(os.path.abspath(\"some_relative_path\")).as_uri()\n+    assert uri == expected_uri\n+\n+async def test_socket_from_fd_simple_variants():\n+    \"\"\"Test from_fd_simple with various socket scenarios.\"\"\"\n+    s = stdlib_socket.socket(stdlib_socket.AF_INET, stdlib_socket.SOCK_STREAM)\n+    fd = s.detach()\n+    ts = trio.socket.from_fd_simple(fd)\n+    try:\n+        assert ts.family == stdlib_socket.AF_INET\n+    finally:\n+        ts.close()\n+\n+async def test_type_t_socket_kind():\n+    \"\"\"Test that TypeT supports SocketKind.\"\"\"\n+    s = trio.socket.socket(stdlib_socket.AF_INET, stdlib_socket.SocketKind.SOCK_STREAM)\n+    assert s.type == stdlib_socket.SOCK_STREAM\n+    s.close()\n+\n+async def test_name_asyncgen_various():\n+    \"\"\"Test name_asyncgen with different generators.\"\"\"\n+    async def my_gen():\n+        yield 1\n+    \n+    gen = my_gen()\n+    name = trio._util.name_asyncgen(gen)\n+    assert \"my_gen\" in name\n+    assert \":\" in name\n+    await gen.aclose()\n",
+  "agent_cost": 0.17917455000000004,
+  "agent_steps": 32,
+  "critic_cost": 0.19243915000000003,
+  "original_unpinned": 3,
+  "refined_unpinned": 5,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "trio.lowlevel.RunVar should be enhanced with a peek() method and an on_get callback in get().",
+        "is_pinned": true,
+        "evidence": "test_runvar_peek_no_callback: calls both peek() and get(on_get=...)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "RunVar.get(default=..., *, on_get=None) should accept an optional on_get callable that is invoked with the value being returned (regardless of whether that value came from the run context or a default).",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assertion that on_get is called when the value is retrieved from the default parameter or the RunVar's default value."
+      },
+      {
+        "claim_from_md": "RunVar.peek() should return the current value or default without raising LookupError and without triggering any callbacks.",
+        "is_pinned": true,
+        "evidence": "test_runvar_peek_no_callback: verifies return values and lack of callbacks",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Path.glob() and Path.rglob() should be async generators yielding trio.Path objects.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assertion verifying that yielded objects are instances of trio.Path rather than pathlib.Path."
+      },
+      {
+        "claim_from_md": "They should yield results as they arrive and perform a trio.lowlevel.checkpoint() after each yield to ensure task fair-sharing.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Test verifying that the generator yields results lazily as they arrive rather than collecting them all into a list first."
+      },
+      {
+        "claim_from_md": "Path.as_uri() should return a URI for the absolute path, even if the Path object was initialized with a relative path.",
+        "is_pinned": true,
+        "evidence": "test_path_as_uri_relative: verifies absolute URI for relative path",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "trio.socket should include a new helper from_fd_simple(fd) to create a Trio socket directly from an integer file descriptor.",
+        "is_pinned": true,
+        "evidence": "test_socket_from_fd_simple_variants: calls the new helper",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The internal TypeT alias used for socket types should also be updated to support socket.SocketKind.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Static analysis test or explicit check that the TypeT alias includes SocketKind."
+      },
+      {
+        "claim_from_md": "trio._util.name_asyncgen should include the first line number of the generator in its output (e.g., module:lineno) to improve identification of generators during debugging.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assertion verifying the specific module:lineno format and that the line number matches the generator's definition."
+      }
+    ],
+    "claims_total": 9,
+    "claims_pinned": 4,
+    "claims_unpinned": 5,
+    "cost": 0.19243915000000003,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

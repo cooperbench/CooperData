@@ -1,0 +1,106 @@
+diff --git a/src/trio/_core/_tests/test_local.py b/src/trio/_core/_tests/test_local.py
+index 686b9e16..d6d2f3b5 100644
+--- a/src/trio/_core/_tests/test_local.py
++++ b/src/trio/_core/_tests/test_local.py
+@@ -116,3 +116,41 @@ def test_accessing_runvar_outside_run_call_fails() -> None:
+ 
+     with pytest.raises(RuntimeError):
+         t1.reset(token)
++
++def test_runvar_get_default_factory():
++    from trio.lowlevel import RunVar
++    import trio
++    
++    rv = RunVar("rv")
++    
++    async def task():
++        val = rv.get(default_factory=list)
++        assert val == []
++        val.append(1)
++        assert rv.get() == [1]
++        
++    trio.run(task)
++
++def test_runvar_get_or_set():
++    from trio.lowlevel import RunVar
++    import trio
++    
++    rv = RunVar("rv")
++    
++    async def task():
++        val = rv.get_or_set(lambda: {"a": 1})
++        assert val == {"a": 1}
++        assert rv.get()["a"] == 1
++        
++    trio.run(task)
++
++def test_runvar_get_conflict():
++    from trio.lowlevel import RunVar
++    import trio
++    import pytest
++    
++    rv = RunVar("rv")
++    async def task():
++        with pytest.raises(ValueError, match="at most one of default and default_factory"):
++            rv.get(1, default_factory=list)
++    trio.run(task)
+diff --git a/src/trio/_tests/test_path.py b/src/trio/_tests/test_path.py
+index 9fe3920d..f515f951 100644
+--- a/src/trio/_tests/test_path.py
++++ b/src/trio/_tests/test_path.py
+@@ -277,3 +277,34 @@ def test_wrapping_without_docstrings(
+     def func_without_docstring() -> None: ...  # pragma: no cover
+ 
+     assert func_without_docstring.__doc__ is None
++
++async def test_path_as_uri_enhanced():
++    import trio
++    import os
++    p = trio.Path("/tmp/foo")
++    # Should not raise and return a string
++    assert isinstance(p.as_uri(), str)
++    assert p.as_uri().startswith("file://")
++
++async def test_path_is_relative_to():
++    import trio
++    p = trio.Path("/usr/bin/python")
++    assert p.is_relative_to("/usr")
++    assert not p.is_relative_to("/bin")
++
++async def test_path_walk(tmp_path):
++    import trio
++    p = trio.Path(tmp_path)
++    d1 = p / "dir1"
++    await d1.mkdir()
++    f1 = d1 / "file1"
++    await f1.touch()
++    
++    walk_results = []
++    async for root, dirs, files in p.walk():
++        walk_results.append((root, dirs, files))
++    
++    assert len(walk_results) >= 2
++    roots = [r for r, d, f in walk_results]
++    assert p in roots
++    assert d1 in roots
+diff --git a/src/trio/_tests/test_util.py b/src/trio/_tests/test_util.py
+index c8beefa1..665968f1 100644
+--- a/src/trio/_tests/test_util.py
++++ b/src/trio/_tests/test_util.py
+@@ -347,3 +347,16 @@ async def test_raise_single_exception_from_group() -> None:
+     assert excinfo.value is cancelled
+     assert excinfo.value.__cause__ is None
+     assert excinfo.value.__context__ is None
++
++async def test_name_asyncgen_enhanced():
++    import trio
++    from trio._util import name_asyncgen
++    async def my_gen():
++        yield 1
++    
++    agen = my_gen()
++    name = name_asyncgen(agen)
++    assert "my_gen" in name
++    assert " (at " in name
++    assert "test_util.py" in name
++    await agen.aclose()
