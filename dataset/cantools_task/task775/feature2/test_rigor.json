@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new command-line argument `-E` / `--exclude-regex` should be added to the `monitor` subparser.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify that the monitor subparser defines the -E and --exclude-regex arguments using the argparse API."
+    },
+    {
+      "claim_from_md": "This option should accept a regular expression.",
+      "is_pinned": true,
+      "evidence": "test_exclude_regex_invalid (verifies that the input is passed to re.compile and handles invalid regex syntax)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When the monitor is running, any CAN message with a name that matches this regex should be hidden from the display.",
+      "is_pinned": true,
+      "evidence": "test_exclude_regex (verifies that message 'Foo' is hidden when exclude_regex is 'Foo')",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The regex matching should be case-insensitive.",
+      "is_pinned": true,
+      "evidence": "test_exclude_regex (verifies that message 'FOOBAR' is hidden when exclude_regex is 'Foo')",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If an invalid regular expression is provided, the monitor should ignore the filter and function normally rather than crashing.",
+      "is_pinned": true,
+      "evidence": "test_exclude_regex_invalid (verifies that an invalid regex does not cause a crash and results in a null filter)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This exclusion logic should take precedence over other visibility filters.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify that a message is hidden when it matches both the exclude regex and the interactive inclusion filter."
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 4,
+  "claims_unpinned": 2,
+  "cost": 0.0256085,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
