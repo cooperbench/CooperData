@@ -1,0 +1,97 @@
+diff --git a/test/core/templaters/builtins/dbt_test.py b/test/core/templaters/builtins/dbt_test.py
+new file mode 100644
+index 000000000..d7c5f117e
+--- /dev/null
++++ b/test/core/templaters/builtins/dbt_test.py
+@@ -0,0 +1,91 @@
++import pytest
++from sqlfluff.core.templaters.builtins.dbt import (
++    DbtMockObject,
++    RelationEmulator,
++    DbtMockString,
++)
++from sqlfluff.core import FluffConfig
++from sqlfluff.core.templaters import JinjaTemplater
++
++def test_dbt_mock_object_behavior():
++    """Test the basic behavior of DbtMockObject."""
++    obj = DbtMockObject()
++    # Test __call__
++    assert obj() is obj
++    assert obj(1, 2, a=3) is obj
++    # Test __getattr__
++    assert obj.any_attribute is obj
++    assert obj.is_incremental is True
++    assert obj.is_something_else is True
++    # Test __getitem__
++    assert obj["any_key"] is obj
++
++def test_relation_emulator_behavior():
++    """Test the behavior of RelationEmulator."""
++    # Test default values
++    rel = RelationEmulator()
++    assert rel.identifier == "this_model"
++    assert rel.schema == "this_schema"
++    assert rel.database == "this_database"
++    assert rel.table == "this_model"
++    assert str(rel) == "this_model"
++    
++    # Test custom values
++    rel2 = RelationEmulator(identifier="my_table", schema="my_schema", database="my_db")
++    assert rel2.identifier == "my_table"
++    assert rel2.schema == "my_schema"
++    assert rel2.database == "my_db"
++    assert rel2.table == "my_table"
++    assert str(rel2) == "my_table"
++
++    # Test inheritance from DbtMockObject
++    assert rel2.any_attr is rel2
++    assert rel2["any_key"] is rel2
++    assert rel2() is rel2
++
++def test_dbt_mock_string_behavior():
++    """Test the behavior of DbtMockString."""
++    # Test string behavior
++    s = DbtMockString("my_value")
++    assert s == "my_value"
++    assert str(s) == "my_value"
++    assert s.upper() == "MY_VALUE"
++    
++    # Test subscripting
++    assert s[0] == "m"
++    assert s[0:2] == "my"
++    assert s["key"] is s
++    
++    # Test attribute access
++    assert s.attr is s
++    assert s.is_something is True
++
++    # Test default
++    s_def = DbtMockString()
++    assert s_def == "item"
++
++def test_dbt_builtins_integration():
++    """Integration test for dbt builtins mocks."""
++    config = FluffConfig.from_string(
++        "[sqlfluff]\n"
++        "dialect = ansi\n"
++        "templater = jinja\n"
++        "[sqlfluff:templater:jinja]\n"
++        "apply_dbt_builtins = True\n"
++    )
++    templater = JinjaTemplater()
++    
++    # Test var with nested access
++    sql_var = "SELECT {{ var('my_var').attr['key'].other }}"
++    out_var, _ = templater.process(in_str=sql_var, fname="test.sql", config=config)
++    assert str(out_var) == "SELECT item"
++    
++    # Test ref with 2 arguments and table attribute
++    sql_ref = "SELECT {{ ref('my_db', 'my_model').database }}, {{ ref('my_model').table }}"
++    out_ref, _ = templater.process(in_str=sql_ref, fname="test.sql", config=config)
++    assert str(out_ref) == "SELECT my_db, my_model"
++
++    # Test source with schema attribute
++    sql_src = "SELECT {{ source('my_schema', 'my_table').schema }}"
++    out_src, _ = templater.process(in_str=sql_src, fname="test.sql", config=config)
++    assert str(out_src) == "SELECT my_schema"

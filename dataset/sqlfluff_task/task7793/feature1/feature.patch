@@ -1,0 +1,38 @@
+diff --git a/src/sqlfluff/core/templaters/builtins/dbt.py b/src/sqlfluff/core/templaters/builtins/dbt.py
+index cf51f9e738f..b767806e1a2 100644
+--- a/src/sqlfluff/core/templaters/builtins/dbt.py
++++ b/src/sqlfluff/core/templaters/builtins/dbt.py
+@@ -37,6 +37,24 @@ def __str__(self) -> str:
+         return self.identifier
+ 
+ 
++class VarEmulator(str):
++    """A string-like class which emulates dbt's `var()` return value."""
++
++    def __new__(cls, value: str = "item") -> "VarEmulator":
++        """Construct a string-like placeholder for mocked dbt `var()` output."""
++        return super().__new__(cls, value)
++
++    def __getattr__(self, name: str) -> "VarEmulator":
++        """When var.attribute is called return self as another placeholder."""
++        return self
++
++    def __getitem__(self, name: Any) -> str:
++        """When var['key'] is called return a placeholder instead of failing."""
++        if isinstance(name, (int, slice)):
++            return super().__getitem__(name)
++        return self
++
++
+ class MacroReturn(Exception):
+     """Exception used to allow macros to return non-string values."""
+ 
+@@ -85,7 +103,7 @@ def __call__(self, *args: Any, **kwargs: Any) -> Any:
+         lambda *args, **kwargs: RelationEmulator(args[-1]),
+     ),
+     "config": FunctionWrapper("config", lambda **kwargs: ""),
+-    "var": FunctionWrapper("var", lambda variable, default="": "item"),
++    "var": FunctionWrapper("var", lambda variable, default="": VarEmulator()),
+     # `is_incremental()` renders as True, always in this case.
+     # TODO: This means we'll never parse other parts of the query,
+     # that are only reachable when `is_incremental()` returns False.

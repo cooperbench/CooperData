@@ -1,0 +1,62 @@
+diff --git a/test/core/templaters/dbt_builtins_enhanced_test.py b/test/core/templaters/dbt_builtins_enhanced_test.py
+new file mode 100644
+index 000000000..5bf538080
+--- /dev/null
++++ b/test/core/templaters/dbt_builtins_enhanced_test.py
+@@ -0,0 +1,56 @@
++from sqlfluff.core.config import FluffConfig
++from sqlfluff.core.templaters import JinjaTemplater
++from sqlfluff.core.templaters.builtins.dbt import RelationEmulator
++
++def test__templater_jinja_dbt_ref_enhanced():
++    """Test enhanced dbt ref/source/this mocks."""
++    # Identifier coverage: call RelationEmulator directly
++    rel = RelationEmulator(identifier="id", schema="sch", database="db")
++    assert rel.identifier == "id"
++    assert rel.schema == "sch"
++    assert rel.database == "db"
++    assert rel.table == "id"
++    assert rel["any"] is rel
++
++    t = JinjaTemplater()
++    config = FluffConfig.from_string(
++        "[sqlfluff]\n"
++        "dialect = ansi\n"
++        "templater = jinja\n"
++        "[sqlfluff:templater:jinja]\n"
++        "apply_dbt_builtins = True\n"
++    )
++    # Test ref with 1 arg
++    instr1 = "SELECT {{ ref('my_model').identifier }}, {{ ref('my_model').table }}, {{ ref('my_model').schema }}, {{ ref('my_model').database }}"
++    outstr1, _ = t.process(in_str=instr1, fname="test", config=config)
++    assert str(outstr1) == "SELECT my_model, my_model, this_schema, this_database"
++
++    # Test ref with 2 args
++    instr2 = "SELECT {{ ref('my_project', 'my_model').database }}, {{ ref('my_project', 'my_model').identifier }}"
++    outstr2, _ = t.process(in_str=instr2, fname="test", config=config)
++    assert str(outstr2) == "SELECT my_project, my_model"
++
++    # Test source
++    instr3 = "SELECT {{ source('my_source', 'my_table').schema }}, {{ source('my_source', 'my_table').identifier }}, {{ source('my_source', 'my_table').table }}"
++    outstr3, _ = t.process(in_str=instr3, fname="test", config=config)
++    assert str(outstr3) == "SELECT my_source, my_table, my_table"
++
++    # Test this
++    instr4 = "SELECT {{ this.identifier }}, {{ this.schema }}, {{ this.database }}, {{ this.table }}"
++    outstr4, _ = t.process(in_str=instr4, fname="test", config=config)
++    assert str(outstr4) == "SELECT this_model, this_schema, this_database, this_model"
++
++    # Test attribute access returning self
++    instr5 = "SELECT {{ ref('my_model').anything_else.identifier }}"
++    outstr5, _ = t.process(in_str=instr5, fname="test", config=config)
++    assert str(outstr5) == "SELECT my_model"
++    
++    # Test is_... attributes
++    instr6 = "SELECT {{ ref('my_model').is_view }}"
++    outstr6, _ = t.process(in_str=instr6, fname="test", config=config)
++    assert str(outstr6) == "SELECT True"
++
++    # Test subscripting
++    instr7 = "SELECT {{ ref('my_model')['something'].identifier }}"
++    outstr7, _ = t.process(in_str=instr7, fname="test", config=config)
++    assert str(outstr7) == "SELECT my_model"
