@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/test_filename_header_gaps.py b/tests/test_filename_header_gaps.py\nnew file mode 100644\nindex 00000000..7814b173\n--- /dev/null\n+++ b/tests/test_filename_header_gaps.py\n@@ -0,0 +1,32 @@\n+from io import StringIO\n+from pygments.formatters import HtmlFormatter\n+from pygments.lexers import PythonLexer\n+\n+tokensource = list(PythonLexer().get_tokens(\"print('hello')\"))\n+\n+def test_header_in_table():\n+    optdict = dict(title=\"My Title\", filename=\"test.py\", linenos='table')\n+    outfile = StringIO()\n+    fmt = HtmlFormatter(**optdict)\n+    fmt.format(tokensource, outfile)\n+    html = outfile.getvalue()\n+    \n+    assert '<table class=\"highlighttable\">' in html\n+    expected_header = (\n+        '<tr><th colspan=\"2\" class=\"filename\">'\n+        '<span class=\"title\">My Title</span>: <span class=\"filename\">test.py</span>'\n+        '</th></tr>'\n+    )\n+    assert expected_header in html\n+\n+def test_header_with_inline_linenos():\n+    optdict = dict(title=\"My Title\", filename=\"test.py\", linenos='inline')\n+    outfile = StringIO()\n+    fmt = HtmlFormatter(**optdict)\n+    fmt.format(tokensource, outfile)\n+    html = outfile.getvalue()\n+    \n+    expected_header = '<span class=\"title\">My Title</span>: <span class=\"filename\">test.py</span>'\n+    assert expected_header in html\n+    assert '<tr><th colspan=\"2\" class=\"filename\">' not in html\n+    assert html.find(expected_header) < html.find('<pre')\ndiff --git a/tests/test_html_formatter.py b/tests/test_html_formatter.py\nindex 1b58f67d..ac693360 100644\n--- a/tests/test_html_formatter.py\n+++ b/tests/test_html_formatter.py\n@@ -305,3 +305,47 @@ def test_html_escape_attributes():\n     assert fmt_none.lineseparator == ''\n     assert fmt_none.lineanchors == ''\n     assert fmt_none.linespans == ''\n+\n+def test_title_only():\n+    optdict = dict(title=\"My Code\")\n+    outfile = StringIO()\n+    fmt = HtmlFormatter(**optdict)\n+    fmt.format(tokensource, outfile)\n+    html = outfile.getvalue()\n+    assert '<span class=\"title\">My Code</span>' in html\n+    assert '<span class=\"filename\">' not in html\n+\n+def test_title_and_filename():\n+    optdict = dict(title=\"My Code\", filename=\"test.py\")\n+    outfile = StringIO()\n+    fmt = HtmlFormatter(**optdict)\n+    fmt.format(tokensource, outfile)\n+    html = outfile.getvalue()\n+    assert '<span class=\"title\">My Code</span>: <span class=\"filename\">test.py</span>' in html\n+\n+def test_title_escaping():\n+    optdict = dict(title=\"<Script>\")\n+    outfile = StringIO()\n+    fmt = HtmlFormatter(**optdict)\n+    fmt.format(tokensource, outfile)\n+    html = outfile.getvalue()\n+    assert '&lt;Script&gt;' in html\n+    assert '<Script>' not in html\n+\n+def test_title_full_and_header():\n+    optdict = dict(title=\"My Title\", full=True, filename=\"test.py\")\n+    outfile = StringIO()\n+    fmt = HtmlFormatter(**optdict)\n+    fmt.format(tokensource, outfile)\n+    html = outfile.getvalue()\n+    assert '<title>My Title</title>' in html\n+    assert '<h2>My Title</h2>' in html\n+    assert '<span class=\"title\">My Title</span>: <span class=\"filename\">test.py</span>' in html\n+\n+def test_no_title_no_filename():\n+    outfile = StringIO()\n+    fmt = HtmlFormatter()\n+    fmt.format(tokensource, outfile)\n+    html = outfile.getvalue()\n+    assert '<span class=\"title\">' not in html\n+    assert '<span class=\"filename\">' not in html\n",
+  "agent_cost": 0.15294139999999998,
+  "agent_steps": 40,
+  "critic_cost": 0.191952,
+  "original_unpinned": 2,
+  "refined_unpinned": 3,
+  "originally_flagged_closed": 1,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "The title should be HTML-escaped.",
+        "is_pinned": true,
+        "evidence": "test_title_escaping: asserts that a title with special characters is escaped in the output.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If a title is provided, it should be wrapped in <span class=\"title\">...</span>.",
+        "is_pinned": true,
+        "evidence": "test_title_only: asserts that the title is wrapped in the correct span tag.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If both title and filename are provided, they should be rendered together, separated by a colon and a space (: ).",
+        "is_pinned": true,
+        "evidence": "test_title_and_filename: asserts that the title and filename are rendered together with the correct separator.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Inside the <tr><th colspan=\"2\" class=\"filename\"> row when line numbers are rendered in a table.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "A test verifying that the header is correctly rendered within a table row when only the title is provided, or only the filename is provided."
+      },
+      {
+        "claim_from_md": "As a standalone element preceding the code when line numbers are enabled but not in a table.",
+        "is_pinned": true,
+        "evidence": "test_header_with_inline_linenos: asserts that the combined header precedes the code block when linenos='inline'.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If neither title nor filename is provided, no header row or span should be rendered.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "A test verifying that no <tr> header row is rendered when line numbers are in a table but neither title nor filename is provided."
+      },
+      {
+        "claim_from_md": "HtmlFormatter should be updated to include the title in the code block header, matching the behavior of the filename option.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "A test verifying that the header still renders correctly when only a filename (and no title) is provided, ensuring no regressions in existing filename behavior."
+      }
+    ],
+    "claims_total": 7,
+    "claims_pinned": 4,
+    "claims_unpinned": 3,
+    "cost": 0.191952,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}
