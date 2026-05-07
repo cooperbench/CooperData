@@ -123,263 +123,73 @@ def filter_candidates(
 
 
 # ---------------------------------------------------------------------------
-# Dockerfile generation
+# Dockerfile template
 # ---------------------------------------------------------------------------
-
-DOCKERFILE_SWESMITH_TEMPLATE = textwrap.dedent("""\
-    FROM {swesmith_image}
-
-    # Clone the real repo with full git history
-    WORKDIR /workspace
-    RUN git clone {repo_url} repo && \\
-        cd repo && \\
-        git checkout {commit_sha}
-
-    # Create patches directory
-    RUN mkdir -p /patches
-
-    # Copy the runner script
-    COPY runner.sh /usr/local/bin/
-    RUN chmod +x /usr/local/bin/runner.sh
-
-    WORKDIR /workspace/repo
-    ENTRYPOINT ["/usr/local/bin/runner.sh"]
-""")
-
+#
+# The on-disk Dockerfile + runner artefacts let anyone reproduce a task's
+# image via plain ``docker build dataset/<repo>/task<id>/`` without needing
+# cooperdata installed.  Three files are COPYed in:
+#
+#   * ``runner.sh`` — :data:`cooperdata.eval.runners.UNIVERSAL_RUNNER_SH`
+#     (sources ``/etc/cooperdata/env.sh``, then evals ``/etc/cooperdata/test_cmd``).
+#   * ``env.sh``    — language-specific env setup (PATH for Go/JS/Rust,
+#     conda activation for Python) from :data:`ENV_SETUP_BY_TYPE`.
+#   * ``test_cmd``  — the repo's SWE-smith ``profile.test_cmd``.
 
 DOCKERFILE_TEMPLATE = textwrap.dedent("""\
-    FROM {base_image}
+    FROM {swesmith_image}
 
-    # Install system dependencies
-    RUN apt-get update && apt-get install -y \\
-        {system_deps} \\
-        && rm -rf /var/lib/apt/lists/*
-
-    # Clone the repository and checkout the specific commit
+    # Clone the real repo with full git history at the PR's base commit.
     WORKDIR /workspace
     RUN git clone {repo_url} repo && \\
         cd repo && \\
         git checkout {commit_sha}
 
-    # Set up Python environment
-    WORKDIR /workspace/repo
+    RUN mkdir -p /patches /etc/cooperdata
 
-    # Pre-install dependencies into system Python (cache layer)
-    RUN pip install --upgrade pip && \\
-        {install_cmd}
-
-    # Copy the runner script
-    COPY runner.sh /usr/local/bin/
+    COPY env.sh /etc/cooperdata/env.sh
+    COPY test_cmd /etc/cooperdata/test_cmd
+    COPY runner.sh /usr/local/bin/runner.sh
     RUN chmod +x /usr/local/bin/runner.sh
 
+    WORKDIR /workspace/repo
     ENTRYPOINT ["/usr/local/bin/runner.sh"]
 """)
 
 
-def generate_dockerfile(
-    repo_url: str,
-    commit_sha: str,
-    install_cmd: str = 'pip install -e ".[test]" || pip install -e . && pip install pytest',
-    system_deps: str = "git curl build-essential",
-    base_image: str = "python:3.11-slim",
-) -> str:
-    """Return a Dockerfile string matching the Pallets Jinja pattern."""
-    return DOCKERFILE_TEMPLATE.format(
-        base_image=base_image,
-        system_deps=system_deps,
-        repo_url=repo_url,
-        commit_sha=commit_sha,
-        install_cmd=install_cmd,
+def _resolve_swesmith_image(repo_name: str, override: str | None) -> str:
+    """Best-effort resolve of the SWE-smith source image for *repo_name*.
+
+    Order: explicit override → label on the local cooperbench base image
+    (set by ``convert_swesmith base``) → the base image name itself."""
+    if override:
+        return override
+    from cooperdata.utils import get_base_image_name
+    base = get_base_image_name(repo_name)
+    r = subprocess.run(
+        ["docker", "inspect", "--format",
+         "{{index .Config.Labels \"swesmith.source\"}}", base],
+        capture_output=True, text=True,
     )
+    return r.stdout.strip() or base
 
 
-# ---------------------------------------------------------------------------
-# runner.sh generation
-# ---------------------------------------------------------------------------
+def _write_runner_bundle(task_dir: Path, repo_name: str) -> None:
+    """Write ``runner.sh`` + ``env.sh`` + ``test_cmd`` next to the Dockerfile.
 
-RUNNER_SH_TEMPLATE = textwrap.dedent("""\
-    #!/bin/bash
+    Uses the same canonical sources as ``install_runner_bundle`` so the
+    on-disk artefacts and the image-baked artefacts can never diverge."""
+    from cooperdata.eval.languages import ENV_SETUP_BY_TYPE
+    from cooperdata.eval.runners import UNIVERSAL_RUNNER_SH
+    from cooperdata.utils import runner_type_for_repo, test_cmd_for_repo
 
-    set -e
-
-    # Cleanup function
-    cleanup() {{
-        echo "Cleaning up repository..."
-        if git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
-            git reset --hard HEAD 2>/dev/null || true
-            git clean -fdx 2>/dev/null || true
-            echo "Repository cleaned."
-        fi
-    }}
-
-    trap cleanup EXIT INT TERM
-
-    # Get input params
-    TEST_PATCH="$1"
-    FEATURE_PATCH="$2"
-
-    if [[ -z "$TEST_PATCH" ]]; then
-        echo "Usage: docker run -v \\$(pwd):/patches <image> <test_patch> [feature_patch]"
-        exit 1
-    fi
-
-    cd /workspace/repo
-
-    # Ensure we start with a clean state
-    echo "Ensuring clean repository state..."
-    git reset --hard HEAD
-    git clean -fdx
-
-    # Apply feature patch if provided
-    if [[ -n "$FEATURE_PATCH" ]]; then
-        echo "Applying feature patch: $FEATURE_PATCH"
-        if [[ -f "/patches/$FEATURE_PATCH" ]]; then
-            git apply --ignore-whitespace --ignore-space-change "/patches/$FEATURE_PATCH" || git apply --3way "/patches/$FEATURE_PATCH"
-            echo "Feature patch applied successfully."
-        else
-            echo "Error: Feature patch not found at /patches/$FEATURE_PATCH"
-            exit 1
-        fi
-    fi
-
-    # Apply test patch
-    echo "Applying test patch: $TEST_PATCH"
-    if [[ -f "/patches/$TEST_PATCH" ]]; then
-        git apply --ignore-whitespace --ignore-space-change "/patches/$TEST_PATCH" || git apply --3way "/patches/$TEST_PATCH"
-        echo "Test patch applied successfully."
-    else
-        echo "Error: Test patch not found at /patches/$TEST_PATCH"
-        exit 1
-    fi
-
-    # Install dependencies (SYSTEM PYTHON)
-    echo "Installing dependencies..."
-    {reinstall_cmd}
-
-    # Run tests
-    echo "Running tests..."
-    python -m pytest {test_files} -v
-
-    echo "Test execution completed!"
-""")
-
-
-_NON_TEST_CODE_EXTENSIONS = {
-    ".yaml", ".yml", ".json", ".toml", ".cfg", ".ini", ".md",
-    ".rst", ".txt", ".lock", ".xml", ".html", ".css",
-}
-
-
-def extract_test_files(test_patch: str) -> list[str]:
-    """Parse ``+++ b/…`` headers from a test patch and return only runnable
-    test source files (Python, etc.), excluding CI configs and docs."""
-    files: list[str] = []
-    for match in re.finditer(r"^\+\+\+ b/(.+)$", test_patch, re.MULTILINE):
-        path = match.group(1)
-        if not path or path.startswith("/dev/null"):
-            continue
-        ext = os.path.splitext(path)[1].lower()
-        if ext in _NON_TEST_CODE_EXTENSIONS:
-            continue
-        if path.startswith(".github/"):
-            continue
-        files.append(path)
-    return sorted(set(files))
-
-
-def generate_runner_sh(
-    test_files: list[str],
-    reinstall_cmd: str = 'pip install -e ".[test]" || pip install -e .\npip install pytest pytest-xdist pytest_mock',
-) -> str:
-    """Return a runner.sh script with the test files baked in."""
-    files_str = " ".join(test_files) if test_files else "tests/"
-    return RUNNER_SH_TEMPLATE.format(
-        test_files=files_str,
-        reinstall_cmd=reinstall_cmd,
+    runner_type = runner_type_for_repo(repo_name=repo_name)
+    (task_dir / "runner.sh").write_text(UNIVERSAL_RUNNER_SH)
+    os.chmod(task_dir / "runner.sh", 0o755)
+    (task_dir / "env.sh").write_text(ENV_SETUP_BY_TYPE[runner_type])
+    (task_dir / "test_cmd").write_text(
+        test_cmd_for_repo(repo_name=repo_name).rstrip() + "\n"
     )
-
-
-# ---------------------------------------------------------------------------
-# runner.sh generation (conda-aware, for SWE-smith converted images)
-# ---------------------------------------------------------------------------
-
-RUNNER_SH_CONDA_TEMPLATE = textwrap.dedent("""\
-    #!/bin/bash
-    set -e
-
-    # Activate the conda environment used by SWE-smith images
-    source /opt/miniconda3/etc/profile.d/conda.sh
-    conda activate testbed
-
-    cleanup() {{
-        echo "Cleaning up repository..."
-        cd /workspace/repo 2>/dev/null || true
-        git reset --hard HEAD 2>/dev/null || true
-        git clean -fdx 2>/dev/null || true
-    }}
-    trap cleanup EXIT INT TERM
-
-    TEST_PATCH="$1"
-    FEATURE_PATCH="$2"
-
-    if [[ -z "$TEST_PATCH" ]]; then
-        echo "Usage: runner.sh <test_patch> [feature_patch]"
-        exit 1
-    fi
-
-    cd /workspace/repo
-    git reset --hard HEAD
-    git clean -fdx
-
-    # Apply feature patch if provided
-    if [[ -n "$FEATURE_PATCH" ]]; then
-        echo "Applying feature patch: $FEATURE_PATCH"
-        if [[ -f "/patches/$FEATURE_PATCH" ]]; then
-            git apply --ignore-whitespace --ignore-space-change "/patches/$FEATURE_PATCH" \\
-                || git apply --3way "/patches/$FEATURE_PATCH"
-        else
-            echo "Error: Feature patch not found at /patches/$FEATURE_PATCH"
-            exit 1
-        fi
-    fi
-
-    # Apply test patch
-    echo "Applying test patch: $TEST_PATCH"
-    if [[ -f "/patches/$TEST_PATCH" ]]; then
-        git apply --ignore-whitespace --ignore-space-change "/patches/$TEST_PATCH" \\
-            || git apply --3way "/patches/$TEST_PATCH"
-    else
-        echo "Error: Test patch not found at /patches/$TEST_PATCH"
-        exit 1
-    fi
-
-    # Re-install package so code changes are picked up
-    pip install -e . 2>/dev/null || true
-
-    # Auto-detect test files from the test patch
-    TEST_FILES=$(grep '^diff --git a/' "/patches/$TEST_PATCH" 2>/dev/null \\
-        | sed 's|diff --git a/\\([^ ]*\\) b/.*|\\1|')
-    if [[ -z "$TEST_FILES" ]]; then
-        echo "Warning: Could not detect test files from patch, running tests/"
-        TEST_FILES="tests/"
-    fi
-
-    echo "Running tests: $TEST_FILES"
-    python -m pytest $TEST_FILES -x -v
-
-    echo "Test execution completed!"
-""")
-
-
-def generate_runner_sh_conda() -> str:
-    """Return a conda-aware runner.sh for SWE-smith converted images.
-
-    Unlike the standard template, this:
-    - Activates the conda ``testbed`` environment
-    - Auto-detects test files from the test patch at runtime
-    - Does not require test file paths baked in at generation time
-    """
-    return RUNNER_SH_CONDA_TEMPLATE
 
 
 # ---------------------------------------------------------------------------
@@ -664,15 +474,21 @@ def convert_pr_to_task(
     Writes::
 
         dataset_unverified/{repo_name}/task{pull_number}/
-            Dockerfile          # self-contained recipe pinned to the PR's base commit
-            runner.sh           # conda-aware, language-aware test runner
+            Dockerfile          # FROM <swesmith>; COPY env.sh test_cmd runner.sh
+            runner.sh           # universal runner — same template for every language
+            env.sh              # language-specific PATH/conda setup
+            test_cmd            # repo-specific SWE-smith profile.test_cmd
             feature1/
                 feature.md
                 feature.patch
                 tests.patch
 
     and calls :func:`convert_swesmith.convert_task` to materialise the
-    per-task Docker image from the repo's SWE-smith base.
+    per-task Docker image from the repo's SWE-smith base.  The on-disk
+    artefacts let anyone reproduce the image via ``docker build`` without
+    cooperdata installed; they are derived from the same canonical sources
+    (:data:`UNIVERSAL_RUNNER_SH`, :data:`ENV_SETUP_BY_TYPE`,
+    :func:`test_cmd_for_repo`) so they cannot drift from the image bake.
     """
     dataset_dir = dataset_dir or Path(DEFAULT_DATASET_DIR)
     task_id = instance["pull_number"]
@@ -684,27 +500,10 @@ def convert_pr_to_task(
     (feature_dir / "tests.patch").write_text(instance["test_patch"])
     logger.info("Wrote patches for PR #%d", task_id)
 
-    runner_sh = generate_runner_sh_conda()
-    (task_dir / "runner.sh").write_text(runner_sh)
-    os.chmod(task_dir / "runner.sh", 0o755)
+    _write_runner_bundle(task_dir, repo_name)
 
-    # Resolve the swesmith source image — explicit arg wins; otherwise look
-    # it up from the base image's label (set at build time by convert_swesmith).
-    _sm_image = swesmith_image
-    if not _sm_image:
-        import subprocess as _sp
-
-        from cooperdata.utils import get_base_image_name
-        _base = get_base_image_name(repo_name)
-        r = _sp.run(
-            ["docker", "inspect", "--format",
-             "{{index .Config.Labels \"swesmith.source\"}}", _base],
-            capture_output=True, text=True,
-        )
-        _sm_image = r.stdout.strip() or _base
-
-    dockerfile = DOCKERFILE_SWESMITH_TEMPLATE.format(
-        swesmith_image=_sm_image,
+    dockerfile = DOCKERFILE_TEMPLATE.format(
+        swesmith_image=_resolve_swesmith_image(repo_name, swesmith_image),
         repo_url=repo_url,
         commit_sha=instance["base_commit"],
     )
@@ -784,11 +583,7 @@ def run_pipeline(
                 repo_url=repo_url,
                 dataset_dir=dataset_dir,
                 install_cmd=install_cmd,
-                reinstall_cmd=reinstall_cmd,
-                system_deps=system_deps,
-                base_image=base_image,
                 model_name=model_name,
-                use_swesmith=use_swesmith,
             )
             tr.convert_ok = True
             tr.task_dir = task_dir
