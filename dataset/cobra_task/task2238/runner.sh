@@ -5,12 +5,12 @@ set -e
 source /opt/miniconda3/etc/profile.d/conda.sh
 conda activate testbed
 
-cleanup() {{
+cleanup() {
     echo "Cleaning up repository..."
     cd /workspace/repo 2>/dev/null || true
     git reset --hard HEAD 2>/dev/null || true
     git clean -fdx 2>/dev/null || true
-}}
+}
 trap cleanup EXIT INT TERM
 
 TEST_PATCH="$1"
