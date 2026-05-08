@@ -42,9 +42,10 @@ dataset_unverified/
 .DS_Store
 Thumbs.db
 
-# Shareable Claude Code skills (auto-discovered project skills)
-!.claude/skills/
-!.claude/skills/**
-# Claude Code: ignore local state but track shareable skills
-.claude/*
-!.claude/skills/
+# Claude Code: track shareable config (agents/commands/skills/settings.json),
+# ignore per-user runtime state and local overrides
+.claude/cache/
+.claude/history*/
+.claude/sessions/
+.claude/scheduled_tasks.lock
+.claude/settings.local.json
