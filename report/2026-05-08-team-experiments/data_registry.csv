@@ -1,0 +1,12 @@
+data_id,model,generation_method,owner,source_tasks,n_trajectories,n_turns,filtered,filter_description,storage_path,date,notes
+solo-qwen35-9b-wt-v0,Qwen 3.5 9B,Solo collection (Qwen3.5-9B),Wenze,dottxt_ai_outlines_task:t1706:f6:f7 (single task),24,900,No,,local,2026-04-08,
+solo-qwen35-9b-wt-v1,Qwen 3.5 9B,Solo collection (Qwen3.5-9B),Wenze,dottxt_ai_outlines_task:t1706:f3:f6 (single task),75,1340,No,—,local: chenwenze/CooperTrain,2026-04-15,Used as base for filtering experiment.
+solo-qwen35-9b-filtered-wt-v1,Qwen3.5-9B,Filter of solo-qwen35-9b-wt-v1,Wenze,same as parent,39,532,Yes,reward=1.0; 0 bug loops; composite≤0.35; min_tokens≥30; diverse step buckets (5-8/9-12/13-16/17-20),local,2026-04-18,60% turn reduction. Lifted full-FT pass from 62.5%→90.6% on the source task.
+cooperdata-flash-base-v1,Qwen3.5-35B-A3B,Solo + Coop characterization,Wenze,CooperBench-Flash (9 tasks: cobra_*; flask_*),—,—,No,—,github.com/cooperbench/CooperData,2026-04-19,Characterization only (pass-rate baselines); not a training set.
+solo2coop-wt-v1,Qwen3.5-35B-A3B,Solo→Coop synthesis (10-step pipeline),Wenze,11-task whitelist where solo both_passed=True,138,6569,No,—,logs/sft_solo_to_coop_v1/coop/,2026-04-22,169 solo trajs in → 138 coop trajs out. 4 breakpoints synthesized: planning/kickoff/midedit/farewell.
+CodeConflict/cooperator-sft-data,Qwen3.5-35B-A3B-Fp8,4 Agent → Coop,Arpan,4-agent setting transformed,792,54324,No,—,CodeConflict/cooperator-sft-data,2026-04-09,
+solo-plus-coop-gemini-3-pro,Gemini-3-pro,Solo + Coop collection,Yule,CooperBench,1472,41002,No,,local,2026-04-09,
+solo-gemini-3-pro-success,Gemini-3-pro,Solo collection,Yule,CooperBench,238,7078,Yes,reward = 1.0,local,2026-04-12,
+solo-gemini-3-pro-filtered,Gemini-3-pro,Solo collection,Yule,CooperBench,48,832,Yes,gemini reward = 1.0 and qwen35 reward < 1.0; 0 bug loops; # turns ≤ 40; min tokens ≥ 30,local,2026-04-14,
+cooperator-sft-data,Qwen3.5-35B-A3B-Fp8,4 Agent → Coop,Yule,From CodeConflict/cooperator-sft-data; combined.json,396,13066,No,—,CodeConflict/cooperator-sft-data,2026-04-14,
+cooperator-sft-data-filtered,Qwen3.5-35B-A3B-Fp8,4 Agent → Coop,Yule,From CodeConflict/cooperator-sft-data,100,1977,Yes,reward=1.0; 0 bug loops; no bug turns; min_tokens≥50; send messages,local,2026-04-20,

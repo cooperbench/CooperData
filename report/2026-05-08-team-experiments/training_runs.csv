@@ -1,0 +1,16 @@
+run_id,date,owner,base_model,data_id,n_train_examples,method,lr,lora_rank,batch_size,epochs,steps,final_loss,compute,checkpoint_path,status,notes
+qwen35-9b-base,—,—,Qwen3.5-9B,—,0,Base (no FT),—,—,,—,—,—,—,—,Saved,Baseline; avg_reward=0.766 on source task.
+qwen35-9b-solo-wt-v0-lora32,2026-04-08,Wenze,Qwen3.5-9B,solo-qwen35-9b-wt-v0,900,SFT-LoRA,2.00E-05,—,8,10,—,—,0.37,—,Saved,pass@1 = 24%; similar to base model.
+qwen35-9b-solo-wt-v1-lora32-100,2026-04-16,Wenze,Qwen3.5-9B,solo-qwen35-9b-wt-v1,100,SFT-LoRA,—,32,,—,—,—,—,—,Saved,Underfit at 100 examples (avg_reward=0.656).
+qwen35-9b-solo-wt-v1-lora32-300,2026-04-16,Wenze,Qwen3.5-9B,solo-qwen35-9b-wt-v1,300,SFT-LoRA,—,32,,—,—,—,—,—,Saved,—
+qwen35-9b-solo-wt-v1-lora32-700,2026-04-16,Wenze,Qwen3.5-9B,solo-qwen35-9b-wt-v1,700,SFT-LoRA,—,32,,—,—,—,—,—,Saved,—
+qwen35-9b-solo-wt-v1-lora32-1340,2026-04-16,Wenze,Qwen3.5-9B,solo-qwen35-9b-wt-v1,1340,SFT-LoRA,—,32,,—,—,—,—,—,Saved,—
+qwen35-9b-solo-wt-v1-fullft-1340,2026-04-17,Wenze,Qwen3.5-9B,solo-qwen35-9b-wt-v1,1340,SFT-FullFT,—,—,,—,—,—,—,—,Saved,—
+qwen35-9b-solo-filtered-wt-v1-fullft,2026-04-18,Wenze,Qwen3.5-9B,solo-qwen35-9b-filtered-wt-v1,532,SFT-FullFT,—,—,,—,—,—,—,—,Saved,Filtering halved data; lifted pass 62.5%→90.6% on source task.
+qwen35-9b-solo2coop-wt-v1-fullft-lr5e4,2026-04-22,Wenze,Qwen3.5-9B,solo2coop-wt-v1,6569,SFT-FullFT,5e-4,—,,1,205,~1.7,8×H100,—,Failed,Gradient explosion (gn=900 at step 3). Run 1.
+qwen35-9b-solo2coop-wt-v1-fullft-lr2e5,2026-04-22,Wenze,Qwen3.5-9B,solo2coop-wt-v1,6569,SFT-FullFT,2e-5,—,,1,205,0.2265,"8×H100, 55 min",/dev/shm/models/qwen35-9b-solo-to-coop-sft-lr2e5,Saved,Run 2. Clean training; 16.7 GB checkpoint.
+qwen35-35b-solo-plus-coop-gemini-3-pro-lora16,2026-04-09,Yule,Qwen3.5-35B-A3B,solo-plus-coop-gemini-3-pro,1472,SFT-LoRA,1.00E-04,16,64,5,115,0.24,"8xB200, 5h45min",local,Saved,
+qwen35-35b-solo-gemini-3-pro-success-lora32,2026-04-12,Yule,Qwen3.5-35B-A3B,solo-gemini-3-pro-success,238,SFT-LoRA,1.00E-04,32,64,30,90,0.37,"8xB200, 8h48min",local,Saved,
+qwen35-35b-solo-gemini-3-pro-filtered-lora32,2026-04-14,Yule,Qwen3.5-35B-A3B,solo-gemini-3-pro-filtered,832,SFT-LoRA,1.00E-04,32,64,10,130,0.42,"8xB200, 8h",local,Saved,
+qwen35-9b-cooperator-sft-data-lora32,2026-04-20,Yule,Qwen3.5-9B,cooperator-sft-data,396,SFT-LoRA,5.00E-04,32,4,2,192,0.02,"8xH100, 4h56min",local,Saved,
+qwen35-9b-cooperator-sft-data-filtered-lora-32,2026-04-28,Yule,Qwen3.5-9B,cooperator-sft-data-filtered,100,SFT-LoRA,5.00E-04,32,4,8,200,0.002,"8xH100, 4h55min",local,Saved,

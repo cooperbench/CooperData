@@ -1,0 +1,41 @@
+task_id,n_tasks,subset,source_repo,solo_pass,solo_pct,coop_pass,coop_pct,coop_pct_at_5_qwen35_9b,coop_pct_at_5_qwen35_35b_a3b_sft,notes
+cobra_task:2018,,CooperData,cobra,45/96,46.9%,6/66,9.1%,0/6 (0%),0/6 (0%),Eval blocked by runner.sh language mismatch (Python runner on Go base image). Fix in PR #10.
+cobra_task:2231,,CooperData,cobra,10/45,22.2%,3/33,9.1%,0/3 (0%),0/3 (0%),Same runner.sh fix needed. PR #33.
+cobra_task:2063,3,CooperData,cobra,8/96,8.3%,1/66,1.5%,0/3 (0%),0/3 (0%),Same runner.sh fix needed. PR #11.
+cobra_task:2238,3,CooperData,cobra,1/129,0.8%,0/183,0.0%,0/3 (0%),0/3 (0%),Near-zero coop pass — candidate for removal or oracle review. PR #34 fixes runner.sh.
+flask_task:5526,6,CooperData,flask,38/57,66.7%,0/42,0.0%,1/3 (33%),0/3 (0%),Large solo→coop drop — coordination failure mode worth investigating.
+flask_task:5632,,CooperData,flask,27/95,28.4%,11/66,16.7%,2/6 (33%),2/6 (33%),—
+flask_task:5917,6,CooperData,flask,19/94,20.2%,9/66,13.6%,0/6 (0%),1/6 (17%),35B picks up where 9B doesn't.
+flask_task:5626,,CooperData,flask,17/113,15.0%,12/84,14.3%,0/6 (0%),1/6 (17%),35B picks up where 9B doesn't.
+flask_task:5630,,CooperData,flask,3/110,2.7%,8/84,9.5%,1/6 (17%),1/6 (17%),Coop > Solo (rare).
+click_task:3235,6,CooperData,click,,,,,—,—,Branch not yet pushed to CooperData.
+click_task:3245,6,CooperData,click,,,,,—,—,Branch not yet pushed to CooperData.
+click_task:3299,6,CooperData,click,,,,,—,—,Branched but not yet in our 23-task subset.
+cobra_task:2241,1,CooperData,cobra,,,,,0/1 (0%),0/1 (0%),Same runner.sh fix needed. PR #17.
+flask_task:5797,3,CooperData,flask,,,,,1/3 (33%),1/3 (33%),—
+jinja_task:1537,3,CooperData,jinja,,,,,0/3 (0%),0/3 (0%),—
+jinja_task:1665,3,CooperData,jinja,,,,,—,—,Branch not yet pushed to CooperData.
+jinja_task:1702,6,CooperData,jinja,,,,,0/6 (0%),0/6 (0%),—
+astroid_task:2944,6,CooperData,astroid,,,,,1/6 (17%),2/6 (33%),35B more reliable here.
+astroid_task:3033,3,CooperData,astroid,,,,,—,—,Branch not yet pushed to CooperData.
+avro_task:566,,CooperData,avro,,,,,—,—,Branch not yet pushed to CooperData.
+avro_task:574,,CooperData,avro,,,,,0/1 (0%),0/1 (0%),—
+cantools_task:775,3,CooperData,cantools,,,,,0/3 (0%),0/3 (0%),—
+deepdiff_task:588,6,CooperData,deepdiff,,,,,—,—,Branch not yet pushed to CooperData.
+fzf_task:4714,,CooperData,fzf,,,,,—,—,Branch not yet pushed to CooperData.
+gorm_task:7723,6,CooperData,gorm,,,,,—,—,Branch not yet pushed to CooperData.
+gorm_task:7728,3,CooperData,gorm,,,,,—,—,Branch not yet pushed to CooperData.
+itertools_task:1076,1,CooperData,itertools,,,,,—,—,Branch not yet pushed to CooperData.
+mysql_task:1732,6,CooperData,mysql,,,,,—,—,Branch not yet pushed to CooperData.
+mysql_task:1764,3,CooperData,mysql,,,,,—,—,Branch not yet pushed to CooperData.
+oauthlib_task:938,6,CooperData,oauthlib,,,,,—,—,Branched but not yet in our 23-task subset.
+oauthlib_task:942,6,CooperData,oauthlib,,,,,3/6 (50%),2/6 (33%),Best-performing task on both models. 35B regresses slightly here.
+pygments_task:3078,6,CooperData,pygments,,,,,0/6 (0%),1/6 (17%),35B picks up first pass where 9B doesn't.
+pygments_task:3106,6,CooperData,pygments,,,,,—,—,Branched but not yet in our 23-task subset.
+roaring_task:522,3,CooperData,roaring,,,,,0/3 (0%),0/3 (0%),Eval blocked by runner.sh language mismatch (Go base image). Fix in PR #24.
+sqlfluff_task:7792,3,CooperData,sqlfluff,,,,,—,—,Branch not yet pushed to CooperData.
+sqlfluff_task:7793,6,CooperData,sqlfluff,,,,,—,—,Branched but not yet in our 23-task subset.
+sqlglot_task:7585,6,CooperData,sqlglot,,,,,0/6 (0%),0/6 (0%),—
+starlette_task:3166,3,CooperData,starlette,,,,,0/3 (0%),0/3 (0%),—
+starlette_task:3189,3,CooperData,starlette,,,,,0/3 (0%),0/3 (0%),—
+trio_task:3415,3,CooperData,trio,,,,,0/3 (0%),0/3 (0%),—
