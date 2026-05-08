@@ -34,8 +34,6 @@ logs/
 dataset_unverified/
 
 # Tooling scratch dirs
-.claude/
-
 # Environment
 .env
 .env.local
@@ -43,3 +41,10 @@ dataset_unverified/
 # OS
 .DS_Store
 Thumbs.db
+
+# Shareable Claude Code skills (auto-discovered project skills)
+!.claude/skills/
+!.claude/skills/**
+# Claude Code: ignore local state but track shareable skills
+.claude/*
+!.claude/skills/
