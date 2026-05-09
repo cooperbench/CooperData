@@ -1,0 +1,8 @@
+test_automatic_head_default
+test_automatic_head_disabled
+test_automatic_head_enabled_override_config
+test_automatic_head_attribute
+test_automatic_head_global_config
+test_manual_head_not_removed
+test_automatic_head_no_get
+test_automatic_head_blueprint
