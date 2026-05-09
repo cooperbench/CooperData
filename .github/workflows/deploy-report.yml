@@ -1,0 +1,80 @@
+name: Deploy report to Cloudflare Pages
+
+on:
+  pull_request:
+    paths:
+      - 'report/**'
+      - '.github/workflows/deploy-report.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'report/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  deployments: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy report --project-name=cooperdata-reports --branch=${{ github.head_ref || github.ref_name }} --commit-hash=${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Find latest report file
+        id: latest
+        run: |
+          latest=$(ls -1 report/*.html 2>/dev/null | sort | tail -1 | sed 's|^report/||;s|\.html$||')
+          echo "slug=$latest" >> "$GITHUB_OUTPUT"
+
+      - name: Comment preview URL on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        env:
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+          ALIAS_URL: ${{ steps.deploy.outputs.pages-deployment-alias-url }}
+          LATEST_SLUG: ${{ steps.latest.outputs.slug }}
+        with:
+          script: |
+            const { DEPLOYMENT_URL, ALIAS_URL, LATEST_SLUG } = process.env;
+            const lines = [
+              '<!-- cooperdata-reports-preview -->',
+              '**Cloudflare Pages preview deployed**',
+              '',
+              `- Latest report: ${ALIAS_URL || DEPLOYMENT_URL}/${LATEST_SLUG}`,
+              `- Versioned URL: ${DEPLOYMENT_URL}/${LATEST_SLUG}`,
+              `- Project root: ${ALIAS_URL || DEPLOYMENT_URL}`,
+              '',
+              `_Deployed from \`${context.sha.slice(0,7)}\` on \`${context.payload.pull_request.head.ref}\`._`,
+            ];
+            const body = lines.join('\n');
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find(c => c.body && c.body.includes('<!-- cooperdata-reports-preview -->'));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }
