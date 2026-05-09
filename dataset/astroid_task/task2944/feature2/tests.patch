@@ -1,0 +1,77 @@
+diff --git a/tests/test_formatted_value_conversion.py b/tests/test_formatted_value_conversion.py
+new file mode 100644
+index 00000000..c376f22f
+--- /dev/null
++++ b/tests/test_formatted_value_conversion.py
+@@ -0,0 +1,71 @@
++import pytest
++from astroid import extract_node, nodes, util
++
++def test_formatted_value_conversion():
++    # Test !r conversion
++    node = extract_node('f"{\'hello\'!r}"')
++    inferred = list(node.infer())
++    assert len(inferred) == 1
++    assert isinstance(inferred[0], nodes.Const)
++    assert inferred[0].value == "'hello'"
++
++    # Test !s conversion
++    node = extract_node('f"{1!s}"')
++    inferred = list(node.infer())
++    assert len(inferred) == 1
++    assert isinstance(inferred[0], nodes.Const)
++    assert inferred[0].value == "1"
++
++    # Test !a conversion
++    node = extract_node('f"{\'é\'!a}"')
++    inferred = list(node.infer())
++    assert len(inferred) == 1
++    assert isinstance(inferred[0], nodes.Const)
++    assert inferred[0].value == "'\\xe9'"
++
++    # Test default conversion (none)
++    node = extract_node('f"{\'hello\'}"')
++    inferred = list(node.infer())
++    assert len(inferred) == 1
++    assert isinstance(inferred[0], nodes.Const)
++    assert inferred[0].value == "hello"
++
++def test_formatted_value_conversion_with_uninferable():
++    # This test ensures that if the value is uninferable, the result is uninferable
++    node = extract_node('f"{uninferable_var!r}"')
++    inferred = list(node.infer())
++    assert len(inferred) == 1
++    assert inferred[0] is util.Uninferable
++
++def test_formatted_value_conversion_with_format_spec():
++    # Test !r with format spec
++    node = extract_node('f"{\'hello\'!r:>10}"')
++    inferred = list(node.infer())
++    assert len(inferred) == 1
++    assert isinstance(inferred[0], nodes.Const)
++    assert inferred[0].value == "   'hello'"
++
++def test_formatted_value_multiple_inferred():
++    node = extract_node("""
++    if condition:
++        value = "a"
++    else:
++        value = "b"
++    f"{value!r}" #@
++    """)
++    inferred = list(node.infer())
++    assert len(inferred) == 2
++    results = {inf.value for inf in inferred}
++    assert results == {"'a'", "'b'"}
++
++def test_convert_value_direct():
++    node = nodes.FormattedValue()
++    node.conversion = 114
++    # Identifier coverage: call the new method
++    assert node.convert_value("hello") == "'hello'"
++    node.conversion = 115
++    assert node.convert_value(1) == "1"
++    node.conversion = 97
++    assert node.convert_value("é") == "'\\xe9'"
++    node.conversion = -1
++    assert node.convert_value("hello") == "hello"

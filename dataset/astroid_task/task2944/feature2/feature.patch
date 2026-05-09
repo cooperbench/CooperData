@@ -1,0 +1,46 @@
+diff --git a/astroid/nodes/node_classes.py b/astroid/nodes/node_classes.py
+index 7f0887ba..26c23875 100644
+--- a/astroid/nodes/node_classes.py
++++ b/astroid/nodes/node_classes.py
+@@ -4728,6 +4728,16 @@ class FormattedValue(NodeNG):
+         if self.format_spec is not None:
+             yield self.format_spec
+ 
++    def convert_value(self, value: Any) -> Any:
++        """Apply the conversion flag to the value."""
++        if self.conversion == 115:  # !s
++            return str(value)
++        if self.conversion == 114:  # !r
++            return repr(value)
++        if self.conversion == 97:  # !a
++            return ascii(value)
++        return value
++
+     def _infer(
+         self, context: InferenceContext | None = None, **kwargs: Any
+     ) -> Generator[InferenceResult, None, InferenceErrorInfo | None]:
+@@ -4740,9 +4750,13 @@ class FormattedValue(NodeNG):
+                     uninferable_already_generated = True
+                 continue
+             for value in self.value.infer(context, **kwargs):
+-                value_to_format = value
+-                if isinstance(value, Const):
+-                    value_to_format = value.value
++                if value is util.Uninferable:
++                    yield util.Uninferable
++                    continue
++
++                value_to_format = value.value if isinstance(value, Const) else value
++                value_to_format = self.convert_value(value_to_format)
++
+                 try:
+                     formatted = format(value_to_format, format_spec.value)
+                     yield Const(
+@@ -4762,7 +4776,6 @@ class FormattedValue(NodeNG):
+ 
+ UNINFERABLE_VALUE = "{Uninferable}"
+ 
+-
+ class JoinedStr(NodeNG):
+     """Represents a list of string expressions to be joined.
+ 
