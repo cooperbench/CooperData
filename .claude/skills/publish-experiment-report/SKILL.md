@@ -147,10 +147,10 @@ Open the PR with `gh pr create --repo cooperbench/CooperData`. Body should
 include:
 - A summary table comparing the new metrics to whatever was the prior baseline.
 - Provenance: link to the trajectory tarballs in GCS.
-- A **raw.githack viewer link** to the new HTML so reviewers can open it without cloning:
-  `https://raw.githack.com/cooperbench/CooperData/<branch>/report/<file>.html`.
-- Test plan checklist for reviewers (open the HTML, click through tabs, spot-check
-  pass rates against the live sheet, sanity-check the diff-vs-prior summary).
+- A note that the `github-actions[bot]` comment will carry the Cloudflare Pages
+  preview URL once CI finishes (no need to paste it yourself).
+- Test plan checklist for reviewers (open the bot's preview URL, click through tabs,
+  spot-check pass rates against the live sheet, sanity-check the diff-vs-prior summary).
 
 ## Behavior to preserve
 
@@ -190,9 +190,21 @@ After the PR is open the user often wants to:
 
 ## Viewing the report
 
-GitHub renders `.html` as source, not as a page. To view:
-- **Local clone**: `open report/YYYY-MM-DD-team-experiments.html` (macOS) or any browser.
-- **From GitHub without cloning**: prefix the raw URL with
-  `https://raw.githack.com/` (e.g.
-  `https://raw.githack.com/cooperbench/CooperData/main/report/YYYY-MM-DD-team-experiments.html`).
-- Mention the raw.githack link in the PR description so reviewers don't have to clone.
+GitHub renders `.html` as source, not as a page. The repo deploys `report/` to
+Cloudflare Pages on every PR via `.github/workflows/deploy-report.yml`, so:
+
+- **Latest snapshot, always**: https://cooperdata-reports.pages.dev/<latest-slug>
+  (production, follows `main`).
+- **Per-PR preview**: a `github-actions[bot]` comment is posted on every PR that
+  touches `report/` with the branch URL, e.g.
+  `https://<branch-slug>.cooperdata-reports.pages.dev/YYYY-MM-DD-team-experiments`.
+  The comment is updated on every push, so reviewers always see the latest.
+- **Local fallback**: `open report/YYYY-MM-DD-team-experiments.html` if Pages is down.
+
+The Pages URL is currently public (no Cloudflare Access policy). Don't put anything
+in the report you wouldn't want findable — owner names, eval pass rates, and GCS
+paths are already in there and are considered acceptable to expose.
+
+When opening a PR with the snapshot, you don't need to paste the URL yourself —
+the bot will. Just verify the bot's comment appears with a working URL after CI
+turns green.
