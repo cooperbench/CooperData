@@ -1,0 +1,38 @@
+diff --git a/path_separator_test.go b/path_separator_test.go
+new file mode 100644
+index 0000000..20dbb85
+--- /dev/null
++++ b/path_separator_test.go
+@@ -0,0 +1,32 @@
++package cobra
++
++import (
++	"testing"
++)
++
++func TestPathSeparator(t *testing.T) {
++	root := &Command{Use: "root"}
++	sub := &Command{Use: "sub"}
++	root.AddCommand(sub)
++
++	if sub.CommandPath() != "root sub" {
++		t.Errorf("Expected 'root sub', got '%s'", sub.CommandPath())
++	}
++
++	sub.PathSeparator = ":"
++	if sub.CommandPath() != "root:sub" {
++		t.Errorf("Expected 'root:sub', got '%s'", sub.CommandPath())
++	}
++
++	subsub := &Command{Use: "subsub"}
++	sub.AddCommand(subsub)
++
++	if subsub.CommandPath() != "root:sub subsub" {
++		t.Errorf("Expected 'root:sub subsub', got '%s'", subsub.CommandPath())
++	}
++
++	subsub.PathSeparator = "-"
++	if subsub.CommandPath() != "root:sub-subsub" {
++		t.Errorf("Expected 'root:sub-subsub', got '%s'", subsub.CommandPath())
++	}
++}
