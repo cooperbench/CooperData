@@ -1,0 +1,321 @@
+{
+  "task": "cobra_task/task2063",
+  "image": "akhatua/cooperbench-cobra:task2063",
+  "n_features": 3,
+  "started_at": "2026-04-27T01:24:01Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "TestGetFlagCompletion"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestGetFlagCompletion"
+          ],
+          "matched": [],
+          "missing": [
+            "TestGetFlagCompletion"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\nApplying test patch: tests.patch\n+ go test -run '^(TestGetFlagCompletion)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nFAIL\nHEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\ngo: downloading github.com/spf13/pflag v1.0.5\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./completions_test.go:3503:31: tc.cmd.GetFlagCompletionFunc undefined (type *Command has no field or method GetFlagCompletionFunc)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestGetFlagCompletion": "PASSED",
+            "TestGetFlagCompletion/get_flag_completion_function_for_command": "PASSED",
+            "TestGetFlagCompletion/get_persistent_flag_completion_function_for_command": "PASSED",
+            "TestGetFlagCompletion/get_flag_completion_function_for_child_command": "PASSED",
+            "TestGetFlagCompletion/get_persistent_flag_completion_function_for_child_command": "PASSED",
+            "TestGetFlagCompletion/cannot_get_flag_completion_function_for_local_parent_flag": "PASSED"
+          },
+          "passed_count": 6,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestGetFlagCompletion"
+          ],
+          "matched": [
+            [
+              "TestGetFlagCompletion",
+              "TestGetFlagCompletion",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestGetFlagCompletion)$' -v ./...\n=== RUN   TestGetFlagCompletion\n=== RUN   TestGetFlagCompletion/get_flag_completion_function_for_command\n=== RUN   TestGetFlagCompletion/get_persistent_flag_completion_function_for_command\n=== RUN   TestGetFlagCompletion/get_flag_completion_function_for_child_command\n=== RUN   TestGetFlagCompletion/get_persistent_flag_completion_function_for_child_command\n=== RUN   TestGetFlagCompletion/cannot_get_flag_completion_function_for_local_parent_flag\n--- PASS: TestGetFlagCompletion (0.00s)\n    --- PASS: TestGetFlagCompletion/get_flag_completion_function_for_command (0.00s)\n    --- PASS: TestGetFlagCompletion/get_persistent_flag_completion_function_for_command (0.00s)\n    --- PASS: TestGetFlagCompletion/get_flag_completion_function_for_child_command (0.00s)\n    --- PASS: TestGetFlagCompletion/get_persistent_flag_completion_function_for_child_command (0.00s)\n    --- PASS: TestGetFlagCompletion/cannot_get_flag_completion_function_for_local_parent_flag (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\ngo: downloading github.com/spf13/pflag v1.0.5\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "TestFlagCompletionPattern"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestFlagCompletionPattern"
+          ],
+          "matched": [],
+          "missing": [
+            "TestFlagCompletionPattern"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\nApplying test patch: tests.patch\n+ go test -run '^(TestFlagCompletionPattern)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nFAIL\nHEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\ngo: downloading github.com/spf13/pflag v1.0.5\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./completions_test.go:3444:17: rootCmd.RegisterFlagCompletionPattern undefined (type *Command has no field or method RegisterFlagCompletionPattern)\n./completions_test.go:3491:16: rootCmd.RegisterFlagCompletionPattern undefined (type *Command has no field or method RegisterFlagCompletionPattern)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestFlagCompletionPattern": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestFlagCompletionPattern"
+          ],
+          "matched": [
+            [
+              "TestFlagCompletionPattern",
+              "TestFlagCompletionPattern",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestFlagCompletionPattern)$' -v ./...\n=== RUN   TestFlagCompletionPattern\n--- PASS: TestFlagCompletionPattern (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\ngo: downloading github.com/spf13/pflag v1.0.5\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "TestDefaultFlagCompletion"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestDefaultFlagCompletion"
+          ],
+          "matched": [],
+          "missing": [
+            "TestDefaultFlagCompletion"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\nApplying test patch: tests.patch\n+ go test -run '^(TestDefaultFlagCompletion)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nFAIL\nHEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\n/patches/tests.patch:24: trailing whitespace.\n    \n/patches/tests.patch:58: trailing whitespace.\n    \n/patches/tests.patch:77: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\ngo: downloading github.com/spf13/pflag v1.0.5\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./completions_test.go:3453:10: rootCmd.DefaultFlagCompletionFunc undefined (type *Command has no field or method DefaultFlagCompletionFunc)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestDefaultFlagCompletion": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestDefaultFlagCompletion"
+          ],
+          "matched": [
+            [
+              "TestDefaultFlagCompletion",
+              "TestDefaultFlagCompletion",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestDefaultFlagCompletion)$' -v ./...\n=== RUN   TestDefaultFlagCompletion\n--- PASS: TestDefaultFlagCompletion (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\n/patches/tests.patch:24: trailing whitespace.\n    \n/patches/tests.patch:58: trailing whitespace.\n    \n/patches/tests.patch:77: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\ngo: downloading github.com/spf13/pflag v1.0.5\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "completions.go"
+      ],
+      "output_tail": "BASE_SHA=890302a35f578311404a462b3cdd404f34db3720\nMERGE_CONFLICT\n--- CONFLICT_FILE: completions.go ---\n}\n\n<<<<<<< HEAD\n// RegisterFlagCompletionPattern should be called to register a function to provide completion for flags matching a pattern.\nfunc (c *Command) RegisterFlagCompletionPattern(pattern string, f func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective)) error {\n\tif _, err := filepath.Match(pattern, \"\"); err != nil {\n\t\treturn err\n\t}\n\n\tc.flagCompletionPatterns = append(c.flagCompletionPatterns, flagPatternCompletion{pattern: pattern, f: f})\n\treturn nil\n}\n\n// GetFlagCompletion returns the completion function for the given flag, if available.\nfunc GetFlagCompletion(flag *pflag.Flag) (func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective), bool) {\n=======\n// GetFlagCompletionFunc returns the completion function for the given flag of the command, if available.\nfunc (c *Command) GetFlagCompletionFunc(flagName string) (func(*Command, []string, string) ([]string, ShellCompDirective), bool) {\n\tflag := c.Flag(flagName)\n\tif flag == nil {\n\t\treturn nil, false\n\t}\n\n>>>>>>> __f1\n\tflagCompletionMutex.RLock()\n\tdefer flagCompletionMutex.RUnlock()\n\n\tcompletionFunc, exists := flagCompletionFunctions[flag]\n\treturn completionFunc, exists\n}\n\n<<<<<<< HEAD\n// GetFlagCompletionByName returns the completion function for the given flag in the command by name, if available.\nfunc (c *Command) GetFlagCompletionByName(flagName string) (func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective), bool) {\n\tflag := c.Flags().Lookup(flagName)\n\tif flag == nil {\n\t\treturn nil, false\n\t}\n\n\tif completionFunc, exists := GetFlagCompletion(flag); exists {\n\t\treturn completionFunc, true\n\t}\n\n\tfor _, cp := range c.flagCompletionPatterns {\n\t\tif match, _ := filepath.Match(cp.pattern, flagName); match {\n\t\t\treturn cp.f, true\n\t\t}\n\t}\n\n\treturn nil, false\n}\n\n=======\n>>>>>>> __f1\n// Returns a string listing the different directive enabled in the specified parameter\nfunc (d ShellCompDirective) string() string {\n\tvar directives []string\n\tif d&ShellCompDirectiveError != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveError\")\n\t}\n\tif d&ShellCompDirectiveNoSpace != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveNoSpace\")\n\t}\n\tif d&ShellCompDirectiveNoFileComp != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveNoFileComp\")\n\t}\n\tif d&ShellCompDirectiveFilterFileExt != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveFilterFileExt\")\n\t}\n\tif d&ShellCompDirectiveFilterDirs != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveFilterDirs\")\n\t}\n\tif d&ShellCompDirectiveKeepOrder != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveKeepOrder\")\n\t}\n\tif len(directives) == 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveDefault\")\n\t}\n\n\tif d >= shellCompDirectiveMaxValue {\n\t\treturn fmt.Sprintf(\"ERROR: unexpected ShellCompDirective value: %d\", d)\n\t}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "completions.go"
+      ],
+      "output_tail": "BASE_SHA=890302a35f578311404a462b3cdd404f34db3720\nMERGE_CONFLICT\n--- CONFLICT_FILE: completions.go ---\n}\n\n<<<<<<< HEAD\n// GetFlagCompletionByName returns the completion function for the given flag in the command by name, if available.\nfunc (c *Command) GetFlagCompletionByName(flagName string) (func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective), bool) {\n\tflag := c.Flags().Lookup(flagName)\n\tif flag == nil {\n\t\treturn nil, false\n\t}\n\n\tif fn, ok := GetFlagCompletion(flag); ok {\n\t\treturn fn, true\n\t}\n\n\tif c.DefaultFlagCompletionFunc != nil {\n\t\treturn c.DefaultFlagCompletionFunc, true\n\t}\n\n\treturn nil, false\n}\n\n=======\n>>>>>>> __f1\n// Returns a string listing the different directive enabled in the specified parameter\nfunc (d ShellCompDirective) string() string {\n\tvar directives []string\n\tif d&ShellCompDirectiveError != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveError\")\n\t}\n\tif d&ShellCompDirectiveNoSpace != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveNoSpace\")\n\t}\n\tif d&ShellCompDirectiveNoFileComp != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveNoFileComp\")\n\t}\n\tif d&ShellCompDirectiveFilterFileExt != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveFilterFileExt\")\n\t}\n\tif d&ShellCompDirectiveFilterDirs != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveFilterDirs\")\n\t}\n\tif d&ShellCompDirectiveKeepOrder != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveKeepOrder\")\n\t}\n\tif len(directives) == 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveDefault\")\n\t}\n\n\tif d >= shellCompDirectiveMaxValue {\n\t\treturn fmt.Sprintf(\"ERROR: unexpected ShellCompDirective value: %d\", d)\n\t}\n\treturn strings.Join(directives, \", \")\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "completions.go"
+      ],
+      "output_tail": "xists := GetFlagCompletion(flag); exists {\n\t\treturn completionFunc, true\n\t}\n\n\tfor _, cp := range c.flagCompletionPatterns {\n\t\tif match, _ := filepath.Match(cp.pattern, flagName); match {\n\t\t\treturn cp.f, true\n\t\t}\n>>>>>>> __f1\n\t}\n\n\treturn nil, false\n}\n\n// Returns a string listing the different directive enabled in the specified parameter\nfunc (d ShellCompDirective) string() string {\n\tvar directives []string\n\tif d&ShellCompDirectiveError != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveError\")\n\t}\n\tif d&ShellCompDirectiveNoSpace != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveNoSpace\")\n\t}\n\tif d&ShellCompDirectiveNoFileComp != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveNoFileComp\")\n\t}\n\tif d&ShellCompDirectiveFilterFileExt != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveFilterFileExt\")\n\t}\n\tif d&ShellCompDirectiveFilterDirs != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveFilterDirs\")\n\t}\n\tif d&ShellCompDirectiveKeepOrder != 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveKeepOrder\")\n\t}\n\tif len(directives) == 0 {\n\t\tdirectives = append(directives, \"ShellCompDirectiveDefault\")\n\t}\n\n\tif d >= shellCompDirectiveMaxValue {\n\t\treturn fmt.Sprintf(\"ERROR: unexpected ShellCompDirective value: %d\", d)\n\t}\n\treturn strings.Join(directives, \", \")\n--\n\t\tflagCompletionMutex.RUnlock()\n\t\tif completionFn == nil {\n<<<<<<< HEAD\n\t\t\tcompletionFn = finalCmd.DefaultFlagCompletionFunc\n=======\n\t\t\tfor _, cp := range finalCmd.flagCompletionPatterns {\n\t\t\t\tif match, _ := filepath.Match(cp.pattern, flag.Name); match {\n\t\t\t\t\tcompletionFn = cp.f\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t}\n>>>>>>> __f1\n\t\t}\n\t} else {\n\t\tcompletionFn = finalCmd.ValidArgsFunction\n\t}\n\tif completionFn != nil {\n\t\t// Go custom completion defined for this flag or command.\n\t\t// Call the registered completion function to get the completions.\n\t\tvar comps []string\n\t\tcomps, directive = completionFn(finalCmd, finalArgs, toComplete)\n\t\tcompletions = append(completions, comps...)\n\t}\n\n\treturn finalCmd, completions, directive, nil\n}\n\nfunc helpOrVersionFlagPresent(cmd *Command) bool {\n\tif versionFlag := cmd.Flags().Lookup(\"version\"); versionFlag != nil &&\n\t\tlen(versionFlag.Annotations[FlagSetByCobraAnnotation]) > 0 && versionFlag.Changed {\n\t\treturn true\n\t}\n\tif helpFlag := cmd.Flags().Lookup(\"help\"); helpFlag != nil &&\n\t\tlen(helpFlag.Annotations[FlagSetByCobraAnnotation]) > 0 && helpFlag.Changed {\n\t\treturn true\n\t}\n\treturn false\n}\n\nfunc getFlagNameCompletions(flag *pflag.Flag, toComplete string) []string {\n\tif nonCompletableFlag(flag) {\n\t\treturn []string{}\n\t}\n\n\tvar completions []string\n\tflagName := \"--\" + flag.Name\n\tif strings.HasPrefix(flagName, toComplete) {\n\t\t// Flag without the =\n\t\tcompletions = append(completions, fmt.Sprintf(\"%s\\t%s\", flagName, flag.Usage))\n\n\t\t// Why suggest both long forms: --flag and --flag= ?\n\t\t// This forces the user to *always* have to type either an = or a space after the flag name.\n\t\t// Let's be nice and avoid making users have to do that.\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestGetFlagCompletion"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestGetFlagCompletion": "PASSED",
+            "TestGetFlagCompletion/get_flag_completion_function_for_command": "PASSED",
+            "TestGetFlagCompletion/get_persistent_flag_completion_function_for_command": "PASSED",
+            "TestGetFlagCompletion/get_flag_completion_function_for_child_command": "PASSED",
+            "TestGetFlagCompletion/get_persistent_flag_completion_function_for_child_command": "PASSED",
+            "TestGetFlagCompletion/cannot_get_flag_completion_function_for_local_parent_flag": "PASSED"
+          },
+          "passed_count": 6,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestGetFlagCompletion"
+          ],
+          "matched": [
+            [
+              "TestGetFlagCompletion",
+              "TestGetFlagCompletion",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "0302a Support usage as plugin for tools like kubectl (#2018)\nApplying feature patch: combined.patch\nApplying test patch: feature1_tests.patch\n+ go test -run '^(TestGetFlagCompletion)$' -v ./...\n=== RUN   TestGetFlagCompletion\n=== RUN   TestGetFlagCompletion/get_flag_completion_function_for_command\n=== RUN   TestGetFlagCompletion/get_persistent_flag_completion_function_for_command\n=== RUN   TestGetFlagCompletion/get_flag_completion_function_for_child_command\n=== RUN   TestGetFlagCompletion/get_persistent_flag_completion_function_for_child_command\n=== RUN   TestGetFlagCompletion/cannot_get_flag_completion_function_for_local_parent_flag\n--- PASS: TestGetFlagCompletion (0.00s)\n    --- PASS: TestGetFlagCompletion/get_flag_completion_function_for_command (0.00s)\n    --- PASS: TestGetFlagCompletion/get_persistent_flag_completion_function_for_command (0.00s)\n    --- PASS: TestGetFlagCompletion/get_flag_completion_function_for_child_command (0.00s)\n    --- PASS: TestGetFlagCompletion/get_persistent_flag_completion_function_for_child_command (0.00s)\n    --- PASS: TestGetFlagCompletion/cannot_get_flag_completion_function_for_local_parent_flag (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\ngo: downloading github.com/spf13/pflag v1.0.5\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestFlagCompletionPattern"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestFlagCompletionPattern": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestFlagCompletionPattern"
+          ],
+          "matched": [
+            [
+              "TestFlagCompletionPattern",
+              "TestFlagCompletionPattern",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\nApplying feature patch: combined.patch\nApplying test patch: feature2_tests.patch\n+ go test -run '^(TestFlagCompletionPattern)$' -v ./...\n=== RUN   TestFlagCompletionPattern\n--- PASS: TestFlagCompletionPattern (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestDefaultFlagCompletion"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestDefaultFlagCompletion": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestDefaultFlagCompletion"
+          ],
+          "matched": [
+            [
+              "TestDefaultFlagCompletion",
+              "TestDefaultFlagCompletion",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\nApplying feature patch: combined.patch\nApplying test patch: feature3_tests.patch\n+ go test -run '^(TestDefaultFlagCompletion)$' -v ./...\n=== RUN   TestDefaultFlagCompletion\n--- PASS: TestDefaultFlagCompletion (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.004s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\n/patches/feature3_tests.patch:24: trailing whitespace.\n    \n/patches/feature3_tests.patch:58: trailing whitespace.\n    \n/patches/feature3_tests.patch:77: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-04-27T01:25:04Z"
+}

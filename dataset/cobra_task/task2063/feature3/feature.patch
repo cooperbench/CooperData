@@ -1,0 +1,46 @@
+diff --git a/command.go b/command.go
+index 2fbe6c1..45cb23c 100644
+--- a/command.go
++++ b/command.go
+@@ -86,6 +86,10 @@ type Command struct {
+ 	// Only one of ValidArgs and ValidArgsFunction can be used for a command.
+ 	ValidArgsFunction func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective)
+ 
++	// DefaultFlagCompletionFunc is an optional function that provides default flag completion
++	// for any flag that does not have a specific completion function registered.
++	DefaultFlagCompletionFunc func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective)
++
+ 	// Expected arguments
+ 	Args PositionalArgs
+ 
+diff --git a/completions.go b/completions.go
+index 368b92a..ac0b20e 100644
+--- a/completions.go
++++ b/completions.go
+@@ -161,7 +161,15 @@ func (c *Command) GetFlagCompletionByName(flagName string) (func(cmd *Command, a
+ 		return nil, false
+ 	}
+ 
+-	return GetFlagCompletion(flag)
++	if fn, ok := GetFlagCompletion(flag); ok {
++		return fn, true
++	}
++
++	if c.DefaultFlagCompletionFunc != nil {
++		return c.DefaultFlagCompletionFunc, true
++	}
++
++	return nil, false
+ }
+ 
+ // Returns a string listing the different directive enabled in the specified parameter
+@@ -510,6 +518,9 @@ func (c *Command) getCompletions(args []string) (*Command, []string, ShellCompDi
+ 		flagCompletionMutex.RLock()
+ 		completionFn = flagCompletionFunctions[flag]
+ 		flagCompletionMutex.RUnlock()
++		if completionFn == nil {
++			completionFn = finalCmd.DefaultFlagCompletionFunc
++		}
+ 	} else {
+ 		completionFn = finalCmd.ValidArgsFunction
+ 	}
