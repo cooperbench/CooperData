@@ -22,6 +22,61 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Generate report/index.html
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(ls -1 report/*.html 2>/dev/null | grep -v '/index.html$' | sort -r)
+          {
+            cat <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <title>CooperData experiment reports</title>
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <style>
+            html { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; color: #1a1a1a; background: #fafafa; }
+            body { max-width: 760px; margin: 56px auto; padding: 0 20px; line-height: 1.5; }
+            h1 { font-size: 22px; margin: 0 0 6px; }
+            .meta { color: #6b6b6b; font-size: 13px; margin-bottom: 28px; }
+            ul.reports { list-style: none; padding: 0; margin: 0; }
+            ul.reports li { padding: 12px 14px; border: 1px solid #e2e2e2; border-radius: 4px; margin-bottom: 8px; background: #fff; }
+            ul.reports li:hover { background: #fff7d6; }
+            ul.reports a { color: #2563eb; text-decoration: none; font-weight: 600; font-size: 14px; }
+            ul.reports .date { display: inline-block; color: #6b6b6b; font-size: 12px; margin-right: 10px; font-variant-numeric: tabular-nums; min-width: 88px; }
+            ul.reports .latest { background: #16a34a; color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 10px; margin-left: 8px; vertical-align: middle; letter-spacing: .03em; }
+            .empty { color: #6b6b6b; font-style: italic; }
+            footer { margin-top: 40px; font-size: 11px; color: #6b6b6b; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+          </style>
+          </head>
+          <body>
+          <h1>CooperData experiment reports</h1>
+          <div class="meta">Snapshots of the team's experiment registry. Each file is a self-contained interactive page (sortable, filterable, pass-rate heatmap).</div>
+          HTML
+            if [ "${#files[@]}" -eq 0 ]; then
+              echo '<p class="empty">No snapshots yet.</p>'
+            else
+              echo '<ul class="reports">'
+              first=1
+              for f in "${files[@]}"; do
+                base=$(basename "$f" .html)
+                date=$(echo "$base" | grep -oE '^[0-9]{4}-[0-9]{2}-[0-9]{2}' || true)
+                title=$(grep -oE '<h1[^>]*>[^<]+</h1>' "$f" | head -1 | sed -E 's/<[^>]+>//g')
+                [ -z "$title" ] && title="$base"
+                badge=""
+                if [ $first -eq 1 ]; then badge='<span class="latest">LATEST</span>'; first=0; fi
+                printf '<li><span class="date">%s</span><a href="./%s">%s</a>%s</li>\n' "${date:-—}" "$base" "$title" "$badge"
+              done
+              echo '</ul>'
+            fi
+            cat <<'HTML'
+          <footer>Auto-generated on every push by <code>.github/workflows/deploy-report.yml</code>.</footer>
+          </body>
+          </html>
+          HTML
+          } > report/index.html
+          echo "Wrote report/index.html with ${#files[@]} entries"
+
       - name: Deploy to Cloudflare Pages
         id: deploy
         uses: cloudflare/wrangler-action@v3
