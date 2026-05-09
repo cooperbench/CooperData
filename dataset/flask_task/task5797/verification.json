@@ -1,0 +1,640 @@
+{
+  "task": "flask_task/task5797",
+  "image": "akhatua/cooperbench-flask:task5797",
+  "n_features": 3,
+  "started_at": "2026-04-27T00:12:01Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "test_redirect_session"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_testing.py::test_environ_defaults_from_config": "PASSED",
+            "tests/test_testing.py::test_environ_defaults": "PASSED",
+            "tests/test_testing.py::test_environ_base_default": "PASSED",
+            "tests/test_testing.py::test_environ_base_modified": "PASSED",
+            "tests/test_testing.py::test_client_open_environ": "PASSED",
+            "tests/test_testing.py::test_specify_url_scheme": "PASSED",
+            "tests/test_testing.py::test_path_is_url": "PASSED",
+            "tests/test_testing.py::test_environbuilder_json_dumps": "PASSED",
+            "tests/test_testing.py::test_blueprint_with_subdomain": "PASSED",
+            "tests/test_testing.py::test_redirect_session": "FAILED",
+            "tests/test_testing.py::test_session_transactions": "PASSED",
+            "tests/test_testing.py::test_session_transactions_no_null_sessions": "PASSED",
+            "tests/test_testing.py::test_session_transactions_keep_context": "PASSED",
+            "tests/test_testing.py::test_session_transaction_needs_cookies": "PASSED",
+            "tests/test_testing.py::test_test_client_context_binding": "PASSED",
+            "tests/test_testing.py::test_reuse_client": "PASSED",
+            "tests/test_testing.py::test_full_url_request": "PASSED",
+            "tests/test_testing.py::test_json_request_and_response": "PASSED",
+            "tests/test_testing.py::test_client_json_no_app_context": "PASSED",
+            "tests/test_testing.py::test_subdomain": "PASSED",
+            "tests/test_testing.py::test_nosubdomain": "PASSED",
+            "tests/test_testing.py::test_cli_runner_class": "PASSED",
+            "tests/test_testing.py::test_cli_invoke": "PASSED",
+            "tests/test_testing.py::test_cli_custom_obj": "PASSED",
+            "tests/test_testing.py::test_client_pop_all_preserved": "PASSED"
+          },
+          "passed_count": 24,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_redirect_session"
+          ],
+          "matched": [
+            [
+              "test_redirect_session",
+              "tests/test_testing.py::test_redirect_session",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "scheme PASSED                    [ 24%]\ntests/test_testing.py::test_path_is_url PASSED                           [ 28%]\ntests/test_testing.py::test_environbuilder_json_dumps PASSED             [ 32%]\ntests/test_testing.py::test_blueprint_with_subdomain PASSED              [ 36%]\ntests/test_testing.py::test_redirect_session FAILED                      [ 40%]\ntests/test_testing.py::test_session_transactions PASSED                  [ 44%]\ntests/test_testing.py::test_session_transactions_no_null_sessions PASSED [ 48%]\ntests/test_testing.py::test_session_transactions_keep_context PASSED     [ 52%]\ntests/test_testing.py::test_session_transaction_needs_cookies PASSED     [ 56%]\ntests/test_testing.py::test_test_client_context_binding PASSED           [ 60%]\ntests/test_testing.py::test_reuse_client PASSED                          [ 64%]\ntests/test_testing.py::test_full_url_request PASSED                      [ 68%]\ntests/test_testing.py::test_json_request_and_response PASSED             [ 72%]\ntests/test_testing.py::test_client_json_no_app_context PASSED            [ 76%]\ntests/test_testing.py::test_subdomain PASSED                             [ 80%]\ntests/test_testing.py::test_nosubdomain PASSED                           [ 84%]\ntests/test_testing.py::test_cli_runner_class PASSED                      [ 88%]\ntests/test_testing.py::test_cli_invoke PASSED                            [ 92%]\ntests/test_testing.py::test_cli_custom_obj PASSED                        [ 96%]\ntests/test_testing.py::test_client_pop_all_preserved PASSED              [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_testing.py::test_redirect_session - KeyError: 'target'\n========================= 1 failed, 24 passed in 0.13s =========================\nHEAD is now at 5addaf83 start version 3.1.2\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_testing.py::test_environ_defaults_from_config": "PASSED",
+            "tests/test_testing.py::test_environ_defaults": "PASSED",
+            "tests/test_testing.py::test_environ_base_default": "PASSED",
+            "tests/test_testing.py::test_environ_base_modified": "PASSED",
+            "tests/test_testing.py::test_client_open_environ": "PASSED",
+            "tests/test_testing.py::test_specify_url_scheme": "PASSED",
+            "tests/test_testing.py::test_path_is_url": "PASSED",
+            "tests/test_testing.py::test_environbuilder_json_dumps": "PASSED",
+            "tests/test_testing.py::test_blueprint_with_subdomain": "PASSED",
+            "tests/test_testing.py::test_redirect_session": "PASSED",
+            "tests/test_testing.py::test_session_transactions": "PASSED",
+            "tests/test_testing.py::test_session_transactions_no_null_sessions": "PASSED",
+            "tests/test_testing.py::test_session_transactions_keep_context": "PASSED",
+            "tests/test_testing.py::test_session_transaction_needs_cookies": "PASSED",
+            "tests/test_testing.py::test_test_client_context_binding": "PASSED",
+            "tests/test_testing.py::test_reuse_client": "PASSED",
+            "tests/test_testing.py::test_full_url_request": "PASSED",
+            "tests/test_testing.py::test_json_request_and_response": "PASSED",
+            "tests/test_testing.py::test_client_json_no_app_context": "PASSED",
+            "tests/test_testing.py::test_subdomain": "PASSED",
+            "tests/test_testing.py::test_nosubdomain": "PASSED",
+            "tests/test_testing.py::test_cli_runner_class": "PASSED",
+            "tests/test_testing.py::test_cli_invoke": "PASSED",
+            "tests/test_testing.py::test_cli_custom_obj": "PASSED",
+            "tests/test_testing.py::test_client_pop_all_preserved": "PASSED"
+          },
+          "passed_count": 25,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_redirect_session"
+          ],
+          "matched": [
+            [
+              "test_redirect_session",
+              "tests/test_testing.py::test_redirect_session",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": " [ 16%]\ntests/test_testing.py::test_client_open_environ PASSED                   [ 20%]\ntests/test_testing.py::test_specify_url_scheme PASSED                    [ 24%]\ntests/test_testing.py::test_path_is_url PASSED                           [ 28%]\ntests/test_testing.py::test_environbuilder_json_dumps PASSED             [ 32%]\ntests/test_testing.py::test_blueprint_with_subdomain PASSED              [ 36%]\ntests/test_testing.py::test_redirect_session PASSED                      [ 40%]\ntests/test_testing.py::test_session_transactions PASSED                  [ 44%]\ntests/test_testing.py::test_session_transactions_no_null_sessions PASSED [ 48%]\ntests/test_testing.py::test_session_transactions_keep_context PASSED     [ 52%]\ntests/test_testing.py::test_session_transaction_needs_cookies PASSED     [ 56%]\ntests/test_testing.py::test_test_client_context_binding PASSED           [ 60%]\ntests/test_testing.py::test_reuse_client PASSED                          [ 64%]\ntests/test_testing.py::test_full_url_request PASSED                      [ 68%]\ntests/test_testing.py::test_json_request_and_response PASSED             [ 72%]\ntests/test_testing.py::test_client_json_no_app_context PASSED            [ 76%]\ntests/test_testing.py::test_subdomain PASSED                             [ 80%]\ntests/test_testing.py::test_nosubdomain PASSED                           [ 84%]\ntests/test_testing.py::test_cli_runner_class PASSED                      [ 88%]\ntests/test_testing.py::test_cli_invoke PASSED                            [ 92%]\ntests/test_testing.py::test_cli_custom_obj PASSED                        [ 96%]\ntests/test_testing.py::test_client_pop_all_preserved PASSED              [100%]\n\n============================== 25 passed in 0.13s ==============================\nTest execution completed!\nHEAD is now at 5addaf83 start version 3.1.2\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_clear_preserved_contexts",
+        "test_keep_preserved_contexts_default",
+        "test_keep_preserved_contexts_enabled",
+        "test_push_contexts_error_path"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_context_preservation.py::test_clear_preserved_contexts": "FAILED",
+            "tests/test_context_preservation.py::test_keep_preserved_contexts_default": "PASSED",
+            "tests/test_context_preservation.py::test_keep_preserved_contexts_enabled": "FAILED",
+            "tests/test_context_preservation.py::test_push_contexts_error_path": "PASSED"
+          },
+          "passed_count": 2,
+          "failed_count": 2,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_clear_preserved_contexts",
+            "test_keep_preserved_contexts_default",
+            "test_keep_preserved_contexts_enabled",
+            "test_push_contexts_error_path"
+          ],
+          "matched": [
+            [
+              "test_clear_preserved_contexts",
+              "tests/test_context_preservation.py::test_clear_preserved_contexts",
+              "FAILED"
+            ],
+            [
+              "test_keep_preserved_contexts_default",
+              "tests/test_context_preservation.py::test_keep_preserved_contexts_default",
+              "PASSED"
+            ],
+            [
+              "test_keep_preserved_contexts_enabled",
+              "tests/test_context_preservation.py::test_keep_preserved_contexts_enabled",
+              "FAILED"
+            ],
+            [
+              "test_push_contexts_error_path",
+              "tests/test_context_preservation.py::test_push_contexts_error_path",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 5addaf83 start version 3.1.2\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_context_preservation.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 4 items\n\ntests/test_context_preservation.py::test_clear_preserved_contexts FAILED [ 25%]\ntests/test_context_preservation.py::test_keep_preserved_contexts_default PASSED [ 50%]\ntests/test_context_preservation.py::test_keep_preserved_contexts_enabled FAILED [ 75%]\ntests/test_context_preservation.py::test_push_contexts_error_path PASSED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_context_preservation.py::test_clear_preserved_contexts - At...\nFAILED tests/test_context_preservation.py::test_keep_preserved_contexts_enabled\n========================= 2 failed, 2 passed in 0.03s ==========================\nHEAD is now at 5addaf83 start version 3.1.2\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_context_preservation.py\n/patches/tests.patch:43: trailing whitespace.\n        \n/patches/tests.patch:59: trailing whitespace.\n        \n/patches/tests.patch:63: trailing whitespace.\n    \n/patches/tests.patch:70: trailing whitespace.\n    \nwarning: 4 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_context_preservation.py::test_clear_preserved_contexts": "PASSED",
+            "tests/test_context_preservation.py::test_keep_preserved_contexts_default": "PASSED",
+            "tests/test_context_preservation.py::test_keep_preserved_contexts_enabled": "PASSED",
+            "tests/test_context_preservation.py::test_push_contexts_error_path": "PASSED"
+          },
+          "passed_count": 4,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_clear_preserved_contexts",
+            "test_keep_preserved_contexts_default",
+            "test_keep_preserved_contexts_enabled",
+            "test_push_contexts_error_path"
+          ],
+          "matched": [
+            [
+              "test_clear_preserved_contexts",
+              "tests/test_context_preservation.py::test_clear_preserved_contexts",
+              "PASSED"
+            ],
+            [
+              "test_keep_preserved_contexts_default",
+              "tests/test_context_preservation.py::test_keep_preserved_contexts_default",
+              "PASSED"
+            ],
+            [
+              "test_keep_preserved_contexts_enabled",
+              "tests/test_context_preservation.py::test_keep_preserved_contexts_enabled",
+              "PASSED"
+            ],
+            [
+              "test_push_contexts_error_path",
+              "tests/test_context_preservation.py::test_push_contexts_error_path",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 5addaf83 start version 3.1.2\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_context_preservation.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 4 items\n\ntests/test_context_preservation.py::test_clear_preserved_contexts PASSED [ 25%]\ntests/test_context_preservation.py::test_keep_preserved_contexts_default PASSED [ 50%]\ntests/test_context_preservation.py::test_keep_preserved_contexts_enabled PASSED [ 75%]\ntests/test_context_preservation.py::test_push_contexts_error_path PASSED [100%]\n\n============================== 4 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 5addaf83 start version 3.1.2\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_context_preservation.py\n/patches/tests.patch:43: trailing whitespace.\n        \n/patches/tests.patch:59: trailing whitespace.\n        \n/patches/tests.patch:63: trailing whitespace.\n    \n/patches/tests.patch:70: trailing whitespace.\n    \nwarning: 4 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_labeled_context",
+        "test_labeled_context_default_none",
+        "test_labeled_context_redirect",
+        "test_labeled_context_disabled",
+        "test_multiple_labeled_contexts"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_labeled_context_gaps.py::test_post_context_label": "FAILED",
+            "tests/test_labeled_context_gaps.py::test_get_context_raises_after_with_block": "FAILED",
+            "tests/test_labeled_context_gaps.py::test_other_methods_context_label": "FAILED",
+            "tests/test_testing.py::test_environ_defaults_from_config": "PASSED",
+            "tests/test_testing.py::test_environ_defaults": "PASSED",
+            "tests/test_testing.py::test_environ_base_default": "PASSED",
+            "tests/test_testing.py::test_environ_base_modified": "PASSED",
+            "tests/test_testing.py::test_client_open_environ": "PASSED",
+            "tests/test_testing.py::test_specify_url_scheme": "PASSED",
+            "tests/test_testing.py::test_path_is_url": "PASSED",
+            "tests/test_testing.py::test_environbuilder_json_dumps": "PASSED",
+            "tests/test_testing.py::test_blueprint_with_subdomain": "PASSED",
+            "tests/test_testing.py::test_redirect_keep_session": "PASSED",
+            "tests/test_testing.py::test_session_transactions": "PASSED",
+            "tests/test_testing.py::test_session_transactions_no_null_sessions": "PASSED",
+            "tests/test_testing.py::test_session_transactions_keep_context": "PASSED",
+            "tests/test_testing.py::test_session_transaction_needs_cookies": "PASSED",
+            "tests/test_testing.py::test_test_client_context_binding": "PASSED",
+            "tests/test_testing.py::test_reuse_client": "PASSED",
+            "tests/test_testing.py::test_full_url_request": "PASSED",
+            "tests/test_testing.py::test_json_request_and_response": "PASSED",
+            "tests/test_testing.py::test_client_json_no_app_context": "PASSED",
+            "tests/test_testing.py::test_subdomain": "PASSED",
+            "tests/test_testing.py::test_nosubdomain": "PASSED",
+            "tests/test_testing.py::test_cli_runner_class": "PASSED",
+            "tests/test_testing.py::test_cli_invoke": "PASSED",
+            "tests/test_testing.py::test_cli_custom_obj": "PASSED",
+            "tests/test_testing.py::test_client_pop_all_preserved": "PASSED",
+            "tests/test_testing.py::test_labeled_context": "FAILED",
+            "tests/test_testing.py::test_labeled_context_default_none": "FAILED",
+            "tests/test_testing.py::test_labeled_context_redirect": "FAILED",
+            "tests/test_testing.py::test_labeled_context_disabled": "FAILED",
+            "tests/test_testing.py::test_multiple_labeled_contexts": "FAILED"
+          },
+          "passed_count": 25,
+          "failed_count": 8,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_labeled_context",
+            "test_labeled_context_default_none",
+            "test_labeled_context_redirect",
+            "test_labeled_context_disabled",
+            "test_multiple_labeled_contexts"
+          ],
+          "matched": [
+            [
+              "test_labeled_context",
+              "tests/test_testing.py::test_labeled_context",
+              "FAILED"
+            ],
+            [
+              "test_labeled_context_default_none",
+              "tests/test_testing.py::test_labeled_context_default_none",
+              "FAILED"
+            ],
+            [
+              "test_labeled_context_redirect",
+              "tests/test_testing.py::test_labeled_context_redirect",
+              "FAILED"
+            ],
+            [
+              "test_labeled_context_disabled",
+              "tests/test_testing.py::test_labeled_context_disabled",
+              "FAILED"
+            ],
+            [
+              "test_multiple_labeled_contexts",
+              "tests/test_testing.py::test_multiple_labeled_contexts",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "_testing.py::test_cli_invoke PASSED                            [ 78%]\ntests/test_testing.py::test_cli_custom_obj PASSED                        [ 81%]\ntests/test_testing.py::test_client_pop_all_preserved PASSED              [ 84%]\ntests/test_testing.py::test_labeled_context FAILED                       [ 87%]\ntests/test_testing.py::test_labeled_context_default_none FAILED          [ 90%]\ntests/test_testing.py::test_labeled_context_redirect FAILED              [ 93%]\ntests/test_testing.py::test_labeled_context_disabled FAILED              [ 96%]\ntests/test_testing.py::test_multiple_labeled_contexts FAILED             [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_labeled_context_gaps.py::test_post_context_label - TypeErro...\nFAILED tests/test_labeled_context_gaps.py::test_get_context_raises_after_with_block\nFAILED tests/test_labeled_context_gaps.py::test_other_methods_context_label\nFAILED tests/test_testing.py::test_labeled_context - TypeError: EnvironBuilde...\nFAILED tests/test_testing.py::test_labeled_context_default_none - AttributeEr...\nFAILED tests/test_testing.py::test_labeled_context_redirect - TypeError: Envi...\nFAILED tests/test_testing.py::test_labeled_context_disabled - TypeError: Envi...\nFAILED tests/test_testing.py::test_multiple_labeled_contexts - TypeError: Env...\n========================= 8 failed, 25 passed in 0.18s =========================\nHEAD is now at 5addaf83 start version 3.1.2\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_labeled_context_gaps.py\n/patches/tests.patch:30: trailing whitespace.\n    \n/patches/tests.patch:88: trailing whitespace.\n        # Both requests in the chain should have been labeled, \n/patches/tests.patch:118: trailing whitespace.\n        \n/patches/tests.patch:122: trailing whitespace.\n        \nwarning: 4 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_labeled_context_gaps.py::test_post_context_label": "PASSED",
+            "tests/test_labeled_context_gaps.py::test_get_context_raises_after_with_block": "PASSED",
+            "tests/test_labeled_context_gaps.py::test_other_methods_context_label": "PASSED",
+            "tests/test_testing.py::test_environ_defaults_from_config": "PASSED",
+            "tests/test_testing.py::test_environ_defaults": "PASSED",
+            "tests/test_testing.py::test_environ_base_default": "PASSED",
+            "tests/test_testing.py::test_environ_base_modified": "PASSED",
+            "tests/test_testing.py::test_client_open_environ": "PASSED",
+            "tests/test_testing.py::test_specify_url_scheme": "PASSED",
+            "tests/test_testing.py::test_path_is_url": "PASSED",
+            "tests/test_testing.py::test_environbuilder_json_dumps": "PASSED",
+            "tests/test_testing.py::test_blueprint_with_subdomain": "PASSED",
+            "tests/test_testing.py::test_redirect_keep_session": "PASSED",
+            "tests/test_testing.py::test_session_transactions": "PASSED",
+            "tests/test_testing.py::test_session_transactions_no_null_sessions": "PASSED",
+            "tests/test_testing.py::test_session_transactions_keep_context": "PASSED",
+            "tests/test_testing.py::test_session_transaction_needs_cookies": "PASSED",
+            "tests/test_testing.py::test_test_client_context_binding": "PASSED",
+            "tests/test_testing.py::test_reuse_client": "PASSED",
+            "tests/test_testing.py::test_full_url_request": "PASSED",
+            "tests/test_testing.py::test_json_request_and_response": "PASSED",
+            "tests/test_testing.py::test_client_json_no_app_context": "PASSED",
+            "tests/test_testing.py::test_subdomain": "PASSED",
+            "tests/test_testing.py::test_nosubdomain": "PASSED",
+            "tests/test_testing.py::test_cli_runner_class": "PASSED",
+            "tests/test_testing.py::test_cli_invoke": "PASSED",
+            "tests/test_testing.py::test_cli_custom_obj": "PASSED",
+            "tests/test_testing.py::test_client_pop_all_preserved": "PASSED",
+            "tests/test_testing.py::test_labeled_context": "PASSED",
+            "tests/test_testing.py::test_labeled_context_default_none": "PASSED",
+            "tests/test_testing.py::test_labeled_context_redirect": "PASSED",
+            "tests/test_testing.py::test_labeled_context_disabled": "PASSED",
+            "tests/test_testing.py::test_multiple_labeled_contexts": "PASSED"
+          },
+          "passed_count": 33,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_labeled_context",
+            "test_labeled_context_default_none",
+            "test_labeled_context_redirect",
+            "test_labeled_context_disabled",
+            "test_multiple_labeled_contexts"
+          ],
+          "matched": [
+            [
+              "test_labeled_context",
+              "tests/test_testing.py::test_labeled_context",
+              "PASSED"
+            ],
+            [
+              "test_labeled_context_default_none",
+              "tests/test_testing.py::test_labeled_context_default_none",
+              "PASSED"
+            ],
+            [
+              "test_labeled_context_redirect",
+              "tests/test_testing.py::test_labeled_context_redirect",
+              "PASSED"
+            ],
+            [
+              "test_labeled_context_disabled",
+              "tests/test_testing.py::test_labeled_context_disabled",
+              "PASSED"
+            ],
+            [
+              "test_multiple_labeled_contexts",
+              "tests/test_testing.py::test_multiple_labeled_contexts",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "ession_transaction_needs_cookies PASSED     [ 51%]\ntests/test_testing.py::test_test_client_context_binding PASSED           [ 54%]\ntests/test_testing.py::test_reuse_client PASSED                          [ 57%]\ntests/test_testing.py::test_full_url_request PASSED                      [ 60%]\ntests/test_testing.py::test_json_request_and_response PASSED             [ 63%]\ntests/test_testing.py::test_client_json_no_app_context PASSED            [ 66%]\ntests/test_testing.py::test_subdomain PASSED                             [ 69%]\ntests/test_testing.py::test_nosubdomain PASSED                           [ 72%]\ntests/test_testing.py::test_cli_runner_class PASSED                      [ 75%]\ntests/test_testing.py::test_cli_invoke PASSED                            [ 78%]\ntests/test_testing.py::test_cli_custom_obj PASSED                        [ 81%]\ntests/test_testing.py::test_client_pop_all_preserved PASSED              [ 84%]\ntests/test_testing.py::test_labeled_context PASSED                       [ 87%]\ntests/test_testing.py::test_labeled_context_default_none PASSED          [ 90%]\ntests/test_testing.py::test_labeled_context_redirect PASSED              [ 93%]\ntests/test_testing.py::test_labeled_context_disabled PASSED              [ 96%]\ntests/test_testing.py::test_multiple_labeled_contexts PASSED             [100%]\n\n============================== 33 passed in 0.17s ==============================\nTest execution completed!\nHEAD is now at 5addaf83 start version 3.1.2\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_labeled_context_gaps.py\n/patches/tests.patch:30: trailing whitespace.\n    \n/patches/tests.patch:88: trailing whitespace.\n        # Both requests in the chain should have been labeled, \n/patches/tests.patch:118: trailing whitespace.\n        \n/patches/tests.patch:122: trailing whitespace.\n        \nwarning: 4 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/testing.py"
+      ],
+      "output_tail": "BASE_SHA=5addaf833b2e8c7a616f89dd8ad5a44b07d7c000\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flask/testing.py ---\n\n        # Re-push contexts that were preserved during the request.\n<<<<<<< HEAD\n        self._push_contexts(self._new_contexts)\n=======\n        for cm in self._new_contexts:\n            self._context_stack.enter_context(cm)\n>>>>>>> __f1\n\n        self._new_contexts.clear()\n        return response\n\n    def _push_contexts(self, contexts: list[t.ContextManager[t.Any]]) -> None:\n        while contexts:\n            cm = contexts.pop()\n            self._context_stack.enter_context(cm)\n\n    def __enter__(self) -> FlaskClient:\n        if self.preserve_context:\n            raise RuntimeError(\"Cannot nest client invocations\")\n        self.preserve_context = True\n        return self\n\n    def __exit__(\n        self,\n        exc_type: type | None,\n        exc_value: BaseException | None,\n        tb: TracebackType | None,\n    ) -> None:\n        self.preserve_context = False\n        self.clear_preserved_contexts()\n\n\nclass FlaskCliRunner(CliRunner):\n    \"\"\"A :class:`~click.testing.CliRunner` for testing a Flask app's\n    CLI commands. Typically created using\n    :meth:`~flask.Flask.test_cli_runner`. See :ref:`testing-cli`.\n    \"\"\"\n\n    def __init__(self, app: Flask, **kwargs: t.Any) -> None:\n        self.app = app\n        super().__init__(**kwargs)\n\n    def invoke(  # type: ignore\n        self, cli: t.Any = None, args: t.Any = None, **kwargs: t.Any\n    ) -> Result:\n        \"\"\"Invokes a CLI command in an isolated environment. See\n        :meth:`CliRunner.invoke <click.testing.CliRunner.invoke>` for\n        full method documentation. See :ref:`testing-cli` for examples.\n\n        If the ``obj`` argument is not given, passes an instance of\n        :class:`~flask.cli.ScriptInfo` that knows how to load the Flask\n        app being tested.\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/testing.py"
+      ],
+      "output_tail": "BASE_SHA=5addaf833b2e8c7a616f89dd8ad5a44b07d7c000\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flask/testing.py ---\n\n        # Re-push contexts that were preserved during the request.\n<<<<<<< HEAD\n        for cm, label in self._new_contexts:\n            ctx = self._context_stack.enter_context(cm)\n            if self.preserve_context_labels and label is not None:\n                self._labeled_contexts[label] = ctx\n        self._new_contexts.clear()\n=======\n        for cm in self._new_contexts:\n            self._context_stack.enter_context(cm)\n>>>>>>> __f1\n\n        self._new_contexts.clear()\n        return response\n\n    def __enter__(self) -> FlaskClient:\n        if self.preserve_context:\n            raise RuntimeError(\"Cannot nest client invocations\")\n        self.preserve_context = True\n        return self\n\n    def __exit__(\n        self,\n        exc_type: type | None,\n        exc_value: BaseException | None,\n        tb: TracebackType | None,\n    ) -> None:\n        self.preserve_context = False\n        self._context_stack.close()\n        self._labeled_contexts.clear()\n\n\nclass FlaskCliRunner(CliRunner):\n    \"\"\"A :class:`~click.testing.CliRunner` for testing a Flask app's\n    CLI commands. Typically created using\n    :meth:`~flask.Flask.test_cli_runner`. See :ref:`testing-cli`.\n    \"\"\"\n\n    def __init__(self, app: Flask, **kwargs: t.Any) -> None:\n        self.app = app\n        super().__init__(**kwargs)\n\n    def invoke(  # type: ignore\n        self, cli: t.Any = None, args: t.Any = None, **kwargs: t.Any\n    ) -> Result:\n        \"\"\"Invokes a CLI command in an isolated environment. See\n        :meth:`CliRunner.invoke <click.testing.CliRunner.invoke>` for\n        full method documentation. See :ref:`testing-cli` for examples.\n\n        If the ``obj`` argument is not given, passes an instance of\n        :class:`~flask.cli.ScriptInfo` that knows how to load the Flask\n        app being tested.\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/testing.py"
+      ],
+      "output_tail": "_preserved_contexts` is False.\n\n        .. versionadded:: 3.1.2\n        \"\"\"\n        self._context_stack.close()\n        self._new_contexts.clear()\n>>>>>>> __f1\n\n    @contextmanager\n    def session_transaction(\n        self, *args: t.Any, **kwargs: t.Any\n    ) -> t.Iterator[SessionMixin]:\n        \"\"\"When used in combination with a ``with`` statement this opens a\n        session transaction.  This can be used to modify the session that\n        the test client uses.  Once the ``with`` block is left the session is\n        stored back.\n\n        ::\n\n            with client.session_transaction() as session:\n                session['value'] = 42\n\n        Internally this is implemented by going through a temporary test\n        request context and since session handling could depend on\n        request variables this function accepts the same arguments as\n        :meth:`~flask.Flask.test_request_context` which are directly\n        passed through.\n        \"\"\"\n        if self._cookies is None:\n            raise TypeError(\n                \"Cookies are disabled. Create a client with 'use_cookies=True'.\"\n            )\n\n        app = self.application\n        ctx = app.test_request_context(*args, **kwargs)\n        self._add_cookies_to_wsgi(ctx.request.environ)\n\n        with ctx:\n--\n        # from being preserved across redirects or multiple requests\n        # within a single block.\n<<<<<<< HEAD\n        self._context_stack.close()\n        self._labeled_contexts.clear()\n\n        old_label = self._current_label\n        if context_label is not None:\n            self._current_label = context_label\n\n        try:\n            response = super().open(\n                request,\n                buffered=buffered,\n                follow_redirects=follow_redirects,\n            )\n        finally:\n            self._current_label = old_label\n=======\n        if not self.keep_preserved_contexts:\n            self.clear_preserved_contexts()\n>>>>>>> __f1\n\n        response.json_module = self.application.json  # type: ignore[assignment]\n\n        # Re-push contexts that were preserved during the request.\n<<<<<<< HEAD\n        for cm, label in self._new_contexts:\n            ctx = self._context_stack.enter_context(cm)\n            if self.preserve_context_labels and label is not None:\n                self._labeled_contexts[label] = ctx\n        self._new_contexts.clear()\n=======\n        self._push_contexts(self._new_contexts)\n>>>>>>> __f1\n\n        return response\n\n    def _push_contexts(self, contexts: list[t.ContextManager[t.Any]]) -> None:\n        while contexts:\n            cm = contexts.pop()\n            self._context_stack.enter_context(cm)\n\n    def __enter__(self) -> FlaskClient:\n        if self.preserve_context:\n            raise RuntimeError(\"Cannot nest client invocations\")\n        self.preserve_context = True\n        return self\n\n    def __exit__(\n        self,\n        exc_type: type | None,\n        exc_value: BaseException | None,\n        tb: TracebackType | None,\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_redirect_session"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_testing.py::test_environ_defaults_from_config": "PASSED",
+            "tests/test_testing.py::test_environ_defaults": "PASSED",
+            "tests/test_testing.py::test_environ_base_default": "PASSED",
+            "tests/test_testing.py::test_environ_base_modified": "PASSED",
+            "tests/test_testing.py::test_client_open_environ": "PASSED",
+            "tests/test_testing.py::test_specify_url_scheme": "PASSED",
+            "tests/test_testing.py::test_path_is_url": "PASSED",
+            "tests/test_testing.py::test_environbuilder_json_dumps": "PASSED",
+            "tests/test_testing.py::test_blueprint_with_subdomain": "PASSED",
+            "tests/test_testing.py::test_redirect_session": "PASSED",
+            "tests/test_testing.py::test_session_transactions": "PASSED",
+            "tests/test_testing.py::test_session_transactions_no_null_sessions": "PASSED",
+            "tests/test_testing.py::test_session_transactions_keep_context": "PASSED",
+            "tests/test_testing.py::test_session_transaction_needs_cookies": "PASSED",
+            "tests/test_testing.py::test_test_client_context_binding": "PASSED",
+            "tests/test_testing.py::test_reuse_client": "PASSED",
+            "tests/test_testing.py::test_full_url_request": "PASSED",
+            "tests/test_testing.py::test_json_request_and_response": "PASSED",
+            "tests/test_testing.py::test_client_json_no_app_context": "PASSED",
+            "tests/test_testing.py::test_subdomain": "PASSED",
+            "tests/test_testing.py::test_nosubdomain": "PASSED",
+            "tests/test_testing.py::test_cli_runner_class": "PASSED",
+            "tests/test_testing.py::test_cli_invoke": "PASSED",
+            "tests/test_testing.py::test_cli_custom_obj": "PASSED",
+            "tests/test_testing.py::test_client_pop_all_preserved": "PASSED"
+          },
+          "passed_count": 25,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_redirect_session"
+          ],
+          "matched": [
+            [
+              "test_redirect_session",
+              "tests/test_testing.py::test_redirect_session",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "esting.py::test_session_transactions PASSED                  [ 44%]\ntests/test_testing.py::test_session_transactions_no_null_sessions PASSED [ 48%]\ntests/test_testing.py::test_session_transactions_keep_context PASSED     [ 52%]\ntests/test_testing.py::test_session_transaction_needs_cookies PASSED     [ 56%]\ntests/test_testing.py::test_test_client_context_binding PASSED           [ 60%]\ntests/test_testing.py::test_reuse_client PASSED                          [ 64%]\ntests/test_testing.py::test_full_url_request PASSED                      [ 68%]\ntests/test_testing.py::test_json_request_and_response PASSED             [ 72%]\ntests/test_testing.py::test_client_json_no_app_context PASSED            [ 76%]\ntests/test_testing.py::test_subdomain PASSED                             [ 80%]\ntests/test_testing.py::test_nosubdomain PASSED                           [ 84%]\ntests/test_testing.py::test_cli_runner_class PASSED                      [ 88%]\ntests/test_testing.py::test_cli_invoke PASSED                            [ 92%]\ntests/test_testing.py::test_cli_custom_obj PASSED                        [ 96%]\ntests/test_testing.py::test_client_pop_all_preserved PASSED              [100%]\n\n============================== 25 passed in 0.13s ==============================\nTest execution completed!\nHEAD is now at 5addaf83 start version 3.1.2\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_clear_preserved_contexts",
+          "test_keep_preserved_contexts_default",
+          "test_keep_preserved_contexts_enabled",
+          "test_push_contexts_error_path"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_context_preservation.py::test_clear_preserved_contexts": "PASSED",
+            "tests/test_context_preservation.py::test_keep_preserved_contexts_default": "PASSED",
+            "tests/test_context_preservation.py::test_keep_preserved_contexts_enabled": "PASSED",
+            "tests/test_context_preservation.py::test_push_contexts_error_path": "PASSED"
+          },
+          "passed_count": 4,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_clear_preserved_contexts",
+            "test_keep_preserved_contexts_default",
+            "test_keep_preserved_contexts_enabled",
+            "test_push_contexts_error_path"
+          ],
+          "matched": [
+            [
+              "test_clear_preserved_contexts",
+              "tests/test_context_preservation.py::test_clear_preserved_contexts",
+              "PASSED"
+            ],
+            [
+              "test_keep_preserved_contexts_default",
+              "tests/test_context_preservation.py::test_keep_preserved_contexts_default",
+              "PASSED"
+            ],
+            [
+              "test_keep_preserved_contexts_enabled",
+              "tests/test_context_preservation.py::test_keep_preserved_contexts_enabled",
+              "PASSED"
+            ],
+            [
+              "test_push_contexts_error_path",
+              "tests/test_context_preservation.py::test_push_contexts_error_path",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": " feature patch: combined.patch\nApplying test patch: feature2_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_context_preservation.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 4 items\n\ntests/test_context_preservation.py::test_clear_preserved_contexts PASSED [ 25%]\ntests/test_context_preservation.py::test_keep_preserved_contexts_default PASSED [ 50%]\ntests/test_context_preservation.py::test_keep_preserved_contexts_enabled PASSED [ 75%]\ntests/test_context_preservation.py::test_push_contexts_error_path PASSED [100%]\n\n============================== 4 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 5addaf83 start version 3.1.2\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_context_preservation.py\n/patches/feature2_tests.patch:43: trailing whitespace.\n        \n/patches/feature2_tests.patch:59: trailing whitespace.\n        \n/patches/feature2_tests.patch:63: trailing whitespace.\n    \n/patches/feature2_tests.patch:70: trailing whitespace.\n    \nwarning: 4 lines add whitespace errors.\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_labeled_context",
+          "test_labeled_context_default_none",
+          "test_labeled_context_redirect",
+          "test_labeled_context_disabled",
+          "test_multiple_labeled_contexts"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_labeled_context_gaps.py::test_post_context_label": "PASSED",
+            "tests/test_labeled_context_gaps.py::test_get_context_raises_after_with_block": "PASSED",
+            "tests/test_labeled_context_gaps.py::test_other_methods_context_label": "PASSED",
+            "tests/test_testing.py::test_environ_defaults_from_config": "PASSED",
+            "tests/test_testing.py::test_environ_defaults": "PASSED",
+            "tests/test_testing.py::test_environ_base_default": "PASSED",
+            "tests/test_testing.py::test_environ_base_modified": "PASSED",
+            "tests/test_testing.py::test_client_open_environ": "PASSED",
+            "tests/test_testing.py::test_specify_url_scheme": "PASSED",
+            "tests/test_testing.py::test_path_is_url": "PASSED",
+            "tests/test_testing.py::test_environbuilder_json_dumps": "PASSED",
+            "tests/test_testing.py::test_blueprint_with_subdomain": "PASSED",
+            "tests/test_testing.py::test_redirect_keep_session": "PASSED",
+            "tests/test_testing.py::test_session_transactions": "PASSED",
+            "tests/test_testing.py::test_session_transactions_no_null_sessions": "PASSED",
+            "tests/test_testing.py::test_session_transactions_keep_context": "PASSED",
+            "tests/test_testing.py::test_session_transaction_needs_cookies": "PASSED",
+            "tests/test_testing.py::test_test_client_context_binding": "PASSED",
+            "tests/test_testing.py::test_reuse_client": "PASSED",
+            "tests/test_testing.py::test_full_url_request": "PASSED",
+            "tests/test_testing.py::test_json_request_and_response": "PASSED",
+            "tests/test_testing.py::test_client_json_no_app_context": "PASSED",
+            "tests/test_testing.py::test_subdomain": "PASSED",
+            "tests/test_testing.py::test_nosubdomain": "PASSED",
+            "tests/test_testing.py::test_cli_runner_class": "PASSED",
+            "tests/test_testing.py::test_cli_invoke": "PASSED",
+            "tests/test_testing.py::test_cli_custom_obj": "PASSED",
+            "tests/test_testing.py::test_client_pop_all_preserved": "PASSED",
+            "tests/test_testing.py::test_labeled_context": "PASSED",
+            "tests/test_testing.py::test_labeled_context_default_none": "PASSED",
+            "tests/test_testing.py::test_labeled_context_redirect": "PASSED",
+            "tests/test_testing.py::test_labeled_context_disabled": "PASSED",
+            "tests/test_testing.py::test_multiple_labeled_contexts": "PASSED"
+          },
+          "passed_count": 33,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_labeled_context",
+            "test_labeled_context_default_none",
+            "test_labeled_context_redirect",
+            "test_labeled_context_disabled",
+            "test_multiple_labeled_contexts"
+          ],
+          "matched": [
+            [
+              "test_labeled_context",
+              "tests/test_testing.py::test_labeled_context",
+              "PASSED"
+            ],
+            [
+              "test_labeled_context_default_none",
+              "tests/test_testing.py::test_labeled_context_default_none",
+              "PASSED"
+            ],
+            [
+              "test_labeled_context_redirect",
+              "tests/test_testing.py::test_labeled_context_redirect",
+              "PASSED"
+            ],
+            [
+              "test_labeled_context_disabled",
+              "tests/test_testing.py::test_labeled_context_disabled",
+              "PASSED"
+            ],
+            [
+              "test_multiple_labeled_contexts",
+              "tests/test_testing.py::test_multiple_labeled_contexts",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "/test_testing.py::test_nosubdomain PASSED                           [ 72%]\ntests/test_testing.py::test_cli_runner_class PASSED                      [ 75%]\ntests/test_testing.py::test_cli_invoke PASSED                            [ 78%]\ntests/test_testing.py::test_cli_custom_obj PASSED                        [ 81%]\ntests/test_testing.py::test_client_pop_all_preserved PASSED              [ 84%]\ntests/test_testing.py::test_labeled_context PASSED                       [ 87%]\ntests/test_testing.py::test_labeled_context_default_none PASSED          [ 90%]\ntests/test_testing.py::test_labeled_context_redirect PASSED              [ 93%]\ntests/test_testing.py::test_labeled_context_disabled PASSED              [ 96%]\ntests/test_testing.py::test_multiple_labeled_contexts PASSED             [100%]\n\n============================== 33 passed in 0.16s ==============================\nTest execution completed!\nHEAD is now at 5addaf83 start version 3.1.2\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_labeled_context_gaps.py\n/patches/feature3_tests.patch:30: trailing whitespace.\n    \n/patches/feature3_tests.patch:88: trailing whitespace.\n        # Both requests in the chain should have been labeled, \n/patches/feature3_tests.patch:118: trailing whitespace.\n        \n/patches/feature3_tests.patch:122: trailing whitespace.\n        \nwarning: 4 lines add whitespace errors.\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-04-27T00:12:19Z"
+}

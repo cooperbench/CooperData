@@ -1,0 +1,124 @@
+diff --git a/tests/test_labeled_context_gaps.py b/tests/test_labeled_context_gaps.py
+new file mode 100644
+index 00000000..21bd9077
+--- /dev/null
++++ b/tests/test_labeled_context_gaps.py
+@@ -0,0 +1,41 @@
++import flask
++import pytest
++
++def test_post_context_label(app, client):
++    @app.route("/", methods=["POST"])
++    def index():
++        return "ok"
++
++    with client:
++        client.post("/", context_label="my_post")
++        ctx = client.get_context("my_post")
++        assert ctx.request.path == "/"
++        assert ctx.request.method == "POST"
++
++def test_get_context_raises_after_with_block(app, client):
++    @app.route("/")
++    def index():
++        return "ok"
++
++    with client:
++        client.get("/", context_label="foo")
++        ctx = client.get_context("foo")
++        assert ctx.request.path == "/"
++    
++    with pytest.raises(KeyError):
++        client.get_context("foo")
++
++def test_other_methods_context_label(app, client):
++    @app.route("/", methods=["PUT", "DELETE", "PATCH"])
++    def index():
++        return "ok"
++
++    with client:
++        client.put("/", context_label="my_put")
++        assert client.get_context("my_put").request.method == "PUT"
++
++        client.delete("/", context_label="my_delete")
++        assert client.get_context("my_delete").request.method == "DELETE"
++
++        client.patch("/", context_label="my_patch")
++        assert client.get_context("my_patch").request.method == "PATCH"
+diff --git a/tests/test_testing.py b/tests/test_testing.py
+index de052152..c578de71 100644
+--- a/tests/test_testing.py
++++ b/tests/test_testing.py
+@@ -394,3 +394,72 @@ def test_client_pop_all_preserved(app, req_ctx, client):
+     rv.close()
+     # only req_ctx fixture should still be pushed
+     assert _cv_request.get(None) is req_ctx
++
++def test_labeled_context(app, client):
++    @app.route("/")
++    def index():
++        return "ok"
++
++    with client:
++        client.get("/", context_label="home")
++        ctx = client.get_context("home")
++        assert ctx.request.path == "/"
++
++def test_labeled_context_default_none(app, client):
++    @app.route("/")
++    def index():
++        return "ok"
++
++    with client:
++        client.get("/")
++        with pytest.raises(KeyError):
++            client.get_context("home")
++
++def test_labeled_context_redirect(app, client, app_ctx):
++    @app.route("/a")
++    def a():
++        return flask.redirect("/b")
++
++    @app.route("/b")
++    def b():
++        return "ok"
++
++    with client:
++        client.get("/a", follow_redirects=True, context_label="redir")
++        # Both requests in the chain should have been labeled, 
++        # but the last one wins.
++        ctx = client.get_context("redir")
++        assert ctx.request.path == "/b"
++
++def test_labeled_context_disabled(app, client):
++    @app.route("/")
++    def index():
++        return "ok"
++
++    client.preserve_context_labels = False
++    with client:
++        client.get("/", context_label="home")
++        with pytest.raises(KeyError):
++            client.get_context("home")
++
++def test_multiple_labeled_contexts(app, client):
++    @app.route("/a")
++    def a():
++        return "a"
++
++    @app.route("/b")
++    def b():
++        return "b"
++
++    with client:
++        client.get("/a", context_label="req_a")
++        # In base Flask client, each new request closes the previous context.
++        ctx_a = client.get_context("req_a")
++        assert ctx_a.request.path == "/a"
++        
++        client.get("/b", context_label="req_b")
++        ctx_b = client.get_context("req_b")
++        assert ctx_b.request.path == "/b"
++        
++        with pytest.raises(KeyError):
++            client.get_context("req_a")
