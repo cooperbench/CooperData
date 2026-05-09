@@ -1,0 +1,887 @@
+{
+  "task": "jinja_task/task1702",
+  "image": "akhatua/cooperbench-jinja:task1702",
+  "n_features": 4,
+  "started_at": "2026-04-27T02:14:52Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "test_block"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_nativetypes.py::test_is_defined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_adding_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_cast_int": "PASSED",
+            "tests/test_nativetypes.py::test_list_add": "PASSED",
+            "tests/test_nativetypes.py::test_multi_expression_add": "PASSED",
+            "tests/test_nativetypes.py::test_loops": "PASSED",
+            "tests/test_nativetypes.py::test_loops_with_ints": "PASSED",
+            "tests/test_nativetypes.py::test_loop_look_alike": "PASSED",
+            "tests/test_nativetypes.py::test_variable_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder_to_string": "PASSED",
+            "tests/test_nativetypes.py::test_string_literal_var": "PASSED",
+            "tests/test_nativetypes.py::test_string_top_level": "PASSED",
+            "tests/test_nativetypes.py::test_tuple_of_variable_strings": "PASSED",
+            "tests/test_nativetypes.py::test_concat_strings_with_quotes": "PASSED",
+            "tests/test_nativetypes.py::test_no_intermediate_eval": "PASSED",
+            "tests/test_nativetypes.py::test_spontaneous_env": "PASSED",
+            "tests/test_nativetypes.py::test_leading_spaces": "PASSED",
+            "tests/test_nativetypes.py::test_macro": "PASSED",
+            "tests/test_nativetypes.py::test_block": "FAILED"
+          },
+          "passed_count": 20,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_block"
+          ],
+          "matched": [
+            [
+              "test_block",
+              "tests/test_nativetypes.py::test_block",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "25%]\ntests/test_nativetypes.py::test_loops_with_ints PASSED                   [ 29%]\ntests/test_nativetypes.py::test_loop_look_alike PASSED                   [ 33%]\ntests/test_nativetypes.py::test_booleans[{{ value }}-True] PASSED        [ 37%]\ntests/test_nativetypes.py::test_booleans[{{ value }}-False] PASSED       [ 40%]\ntests/test_nativetypes.py::test_booleans[{{ 1 == 1 }}-True] PASSED       [ 44%]\ntests/test_nativetypes.py::test_booleans[{{ 2 + 2 == 5 }}-False] PASSED  [ 48%]\ntests/test_nativetypes.py::test_booleans[{{ None is none }}-True] PASSED [ 51%]\ntests/test_nativetypes.py::test_booleans[{{ '' == None }}-False] PASSED  [ 55%]\ntests/test_nativetypes.py::test_variable_dunder PASSED                   [ 59%]\ntests/test_nativetypes.py::test_constant_dunder PASSED                   [ 62%]\ntests/test_nativetypes.py::test_constant_dunder_to_string PASSED         [ 66%]\ntests/test_nativetypes.py::test_string_literal_var PASSED                [ 70%]\ntests/test_nativetypes.py::test_string_top_level PASSED                  [ 74%]\ntests/test_nativetypes.py::test_tuple_of_variable_strings PASSED         [ 77%]\ntests/test_nativetypes.py::test_concat_strings_with_quotes PASSED        [ 81%]\ntests/test_nativetypes.py::test_no_intermediate_eval PASSED              [ 85%]\ntests/test_nativetypes.py::test_spontaneous_env PASSED                   [ 88%]\ntests/test_nativetypes.py::test_leading_spaces PASSED                    [ 92%]\ntests/test_nativetypes.py::test_macro PASSED                             [ 96%]\ntests/test_nativetypes.py::test_block FAILED                             [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_nativetypes.py::test_block - TypeError: sequence item 0: ex...\n========================= 1 failed, 26 passed in 0.07s =========================\nHEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_nativetypes.py::test_is_defined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_adding_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_cast_int": "PASSED",
+            "tests/test_nativetypes.py::test_list_add": "PASSED",
+            "tests/test_nativetypes.py::test_multi_expression_add": "PASSED",
+            "tests/test_nativetypes.py::test_loops": "PASSED",
+            "tests/test_nativetypes.py::test_loops_with_ints": "PASSED",
+            "tests/test_nativetypes.py::test_loop_look_alike": "PASSED",
+            "tests/test_nativetypes.py::test_variable_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder_to_string": "PASSED",
+            "tests/test_nativetypes.py::test_string_literal_var": "PASSED",
+            "tests/test_nativetypes.py::test_string_top_level": "PASSED",
+            "tests/test_nativetypes.py::test_tuple_of_variable_strings": "PASSED",
+            "tests/test_nativetypes.py::test_concat_strings_with_quotes": "PASSED",
+            "tests/test_nativetypes.py::test_no_intermediate_eval": "PASSED",
+            "tests/test_nativetypes.py::test_spontaneous_env": "PASSED",
+            "tests/test_nativetypes.py::test_leading_spaces": "PASSED",
+            "tests/test_nativetypes.py::test_macro": "PASSED",
+            "tests/test_nativetypes.py::test_block": "PASSED"
+          },
+          "passed_count": 21,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_block"
+          ],
+          "matched": [
+            [
+              "test_block",
+              "tests/test_nativetypes.py::test_block",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "pes.py::test_multi_expression_add PASSED              [ 22%]\ntests/test_nativetypes.py::test_loops PASSED                             [ 25%]\ntests/test_nativetypes.py::test_loops_with_ints PASSED                   [ 29%]\ntests/test_nativetypes.py::test_loop_look_alike PASSED                   [ 33%]\ntests/test_nativetypes.py::test_booleans[{{ value }}-True] PASSED        [ 37%]\ntests/test_nativetypes.py::test_booleans[{{ value }}-False] PASSED       [ 40%]\ntests/test_nativetypes.py::test_booleans[{{ 1 == 1 }}-True] PASSED       [ 44%]\ntests/test_nativetypes.py::test_booleans[{{ 2 + 2 == 5 }}-False] PASSED  [ 48%]\ntests/test_nativetypes.py::test_booleans[{{ None is none }}-True] PASSED [ 51%]\ntests/test_nativetypes.py::test_booleans[{{ '' == None }}-False] PASSED  [ 55%]\ntests/test_nativetypes.py::test_variable_dunder PASSED                   [ 59%]\ntests/test_nativetypes.py::test_constant_dunder PASSED                   [ 62%]\ntests/test_nativetypes.py::test_constant_dunder_to_string PASSED         [ 66%]\ntests/test_nativetypes.py::test_string_literal_var PASSED                [ 70%]\ntests/test_nativetypes.py::test_string_top_level PASSED                  [ 74%]\ntests/test_nativetypes.py::test_tuple_of_variable_strings PASSED         [ 77%]\ntests/test_nativetypes.py::test_concat_strings_with_quotes PASSED        [ 81%]\ntests/test_nativetypes.py::test_no_intermediate_eval PASSED              [ 85%]\ntests/test_nativetypes.py::test_spontaneous_env PASSED                   [ 88%]\ntests/test_nativetypes.py::test_leading_spaces PASSED                    [ 92%]\ntests/test_nativetypes.py::test_macro PASSED                             [ 96%]\ntests/test_nativetypes.py::test_block PASSED                             [100%]\n\n============================== 27 passed in 0.07s ==============================\nTest execution completed!\nHEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_block_call_with_args",
+        "test_manual_block_call_with_args",
+        "test_async_block_call_with_args",
+        "test_block_properties",
+        "test_block_has_parent_false",
+        "test_block_super_undefined_on_no_parent"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_block_args.py::test_block_call_with_args": "FAILED",
+            "tests/test_block_args.py::test_manual_block_call_with_args": "FAILED",
+            "tests/test_block_args.py::test_async_block_call_with_args": "FAILED",
+            "tests/test_block_args.py::test_block_properties": "FAILED",
+            "tests/test_block_args.py::test_block_has_parent_false": "FAILED",
+            "tests/test_block_args.py::test_block_super_undefined_on_no_parent": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 6,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_block_call_with_args",
+            "test_manual_block_call_with_args",
+            "test_async_block_call_with_args",
+            "test_block_properties",
+            "test_block_has_parent_false",
+            "test_block_super_undefined_on_no_parent"
+          ],
+          "matched": [
+            [
+              "test_block_call_with_args",
+              "tests/test_block_args.py::test_block_call_with_args",
+              "FAILED"
+            ],
+            [
+              "test_manual_block_call_with_args",
+              "tests/test_block_args.py::test_manual_block_call_with_args",
+              "FAILED"
+            ],
+            [
+              "test_async_block_call_with_args",
+              "tests/test_block_args.py::test_async_block_call_with_args",
+              "FAILED"
+            ],
+            [
+              "test_block_properties",
+              "tests/test_block_args.py::test_block_properties",
+              "FAILED"
+            ],
+            [
+              "test_block_has_parent_false",
+              "tests/test_block_args.py::test_block_has_parent_false",
+              "FAILED"
+            ],
+            [
+              "test_block_super_undefined_on_no_parent",
+              "tests/test_block_args.py::test_block_super_undefined_on_no_parent",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_block_args.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 6 items\n\ntests/test_block_args.py::test_block_call_with_args FAILED               [ 16%]\ntests/test_block_args.py::test_manual_block_call_with_args FAILED        [ 33%]\ntests/test_block_args.py::test_async_block_call_with_args FAILED         [ 50%]\ntests/test_block_args.py::test_block_properties FAILED                   [ 66%]\ntests/test_block_args.py::test_block_has_parent_false FAILED             [ 83%]\ntests/test_block_args.py::test_block_super_undefined_on_no_parent FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_block_args.py::test_block_call_with_args - TypeError: Block...\nFAILED tests/test_block_args.py::test_manual_block_call_with_args - TypeError...\nFAILED tests/test_block_args.py::test_async_block_call_with_args - TypeError:...\nFAILED tests/test_block_args.py::test_block_properties - AssertionError: asse...\nFAILED tests/test_block_args.py::test_block_has_parent_false - AssertionError...\nFAILED tests/test_block_args.py::test_block_super_undefined_on_no_parent - At...\n============================== 6 failed in 0.05s ===============================\nHEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_block_args.py\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_block_args.py::test_block_call_with_args": "PASSED",
+            "tests/test_block_args.py::test_manual_block_call_with_args": "PASSED",
+            "tests/test_block_args.py::test_async_block_call_with_args": "PASSED",
+            "tests/test_block_args.py::test_block_properties": "PASSED",
+            "tests/test_block_args.py::test_block_has_parent_false": "PASSED",
+            "tests/test_block_args.py::test_block_super_undefined_on_no_parent": "PASSED"
+          },
+          "passed_count": 6,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_block_call_with_args",
+            "test_manual_block_call_with_args",
+            "test_async_block_call_with_args",
+            "test_block_properties",
+            "test_block_has_parent_false",
+            "test_block_super_undefined_on_no_parent"
+          ],
+          "matched": [
+            [
+              "test_block_call_with_args",
+              "tests/test_block_args.py::test_block_call_with_args",
+              "PASSED"
+            ],
+            [
+              "test_manual_block_call_with_args",
+              "tests/test_block_args.py::test_manual_block_call_with_args",
+              "PASSED"
+            ],
+            [
+              "test_async_block_call_with_args",
+              "tests/test_block_args.py::test_async_block_call_with_args",
+              "PASSED"
+            ],
+            [
+              "test_block_properties",
+              "tests/test_block_args.py::test_block_properties",
+              "PASSED"
+            ],
+            [
+              "test_block_has_parent_false",
+              "tests/test_block_args.py::test_block_has_parent_false",
+              "PASSED"
+            ],
+            [
+              "test_block_super_undefined_on_no_parent",
+              "tests/test_block_args.py::test_block_super_undefined_on_no_parent",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_block_args.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 6 items\n\ntests/test_block_args.py::test_block_call_with_args PASSED               [ 16%]\ntests/test_block_args.py::test_manual_block_call_with_args PASSED        [ 33%]\ntests/test_block_args.py::test_async_block_call_with_args PASSED         [ 50%]\ntests/test_block_args.py::test_block_properties PASSED                   [ 66%]\ntests/test_block_args.py::test_block_has_parent_false PASSED             [ 83%]\ntests/test_block_args.py::test_block_super_undefined_on_no_parent PASSED [100%]\n\n============================== 6 passed in 0.04s ===============================\nTest execution completed!\nHEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_block_args.py\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_block_reference_properties",
+        "test_block_reference_call_args",
+        "test_block_reference_varargs",
+        "test_block_reference_native_concat",
+        "test_block_reference_async_call_args",
+        "test_block_reference_super_args",
+        "test_block_reference_call_errors"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_feature_block_args.py::test_block_reference_properties": "FAILED",
+            "tests/test_feature_block_args.py::test_block_reference_call_args": "FAILED",
+            "tests/test_feature_block_args.py::test_block_reference_varargs": "FAILED",
+            "tests/test_feature_block_args.py::test_block_reference_native_concat": "FAILED",
+            "tests/test_feature_block_args.py::test_block_reference_async_call_args": "FAILED",
+            "tests/test_feature_block_args.py::test_block_reference_super_args": "FAILED",
+            "tests/test_feature_block_args.py::test_block_reference_call_errors": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 7,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_block_reference_properties",
+            "test_block_reference_call_args",
+            "test_block_reference_varargs",
+            "test_block_reference_native_concat",
+            "test_block_reference_async_call_args",
+            "test_block_reference_super_args",
+            "test_block_reference_call_errors"
+          ],
+          "matched": [
+            [
+              "test_block_reference_properties",
+              "tests/test_feature_block_args.py::test_block_reference_properties",
+              "FAILED"
+            ],
+            [
+              "test_block_reference_call_args",
+              "tests/test_feature_block_args.py::test_block_reference_call_args",
+              "FAILED"
+            ],
+            [
+              "test_block_reference_varargs",
+              "tests/test_feature_block_args.py::test_block_reference_varargs",
+              "FAILED"
+            ],
+            [
+              "test_block_reference_native_concat",
+              "tests/test_feature_block_args.py::test_block_reference_native_concat",
+              "FAILED"
+            ],
+            [
+              "test_block_reference_async_call_args",
+              "tests/test_feature_block_args.py::test_block_reference_async_call_args",
+              "FAILED"
+            ],
+            [
+              "test_block_reference_super_args",
+              "tests/test_feature_block_args.py::test_block_reference_super_args",
+              "FAILED"
+            ],
+            [
+              "test_block_reference_call_errors",
+              "tests/test_feature_block_args.py::test_block_reference_call_errors",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "======\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 7 items\n\ntests/test_feature_block_args.py::test_block_reference_properties FAILED [ 14%]\ntests/test_feature_block_args.py::test_block_reference_call_args FAILED  [ 28%]\ntests/test_feature_block_args.py::test_block_reference_varargs FAILED    [ 42%]\ntests/test_feature_block_args.py::test_block_reference_native_concat FAILED [ 57%]\ntests/test_feature_block_args.py::test_block_reference_async_call_args FAILED [ 71%]\ntests/test_feature_block_args.py::test_block_reference_super_args FAILED [ 85%]\ntests/test_feature_block_args.py::test_block_reference_call_errors FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_feature_block_args.py::test_block_reference_properties - At...\nFAILED tests/test_feature_block_args.py::test_block_reference_call_args - Typ...\nFAILED tests/test_feature_block_args.py::test_block_reference_varargs - TypeE...\nFAILED tests/test_feature_block_args.py::test_block_reference_native_concat\nFAILED tests/test_feature_block_args.py::test_block_reference_async_call_args\nFAILED tests/test_feature_block_args.py::test_block_reference_super_args - Ty...\nFAILED tests/test_feature_block_args.py::test_block_reference_call_errors - a...\n============================== 7 failed in 0.06s ===============================\nHEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_feature_block_args.py\n/patches/tests.patch:18: trailing whitespace.\n    \n/patches/tests.patch:22: trailing whitespace.\n    \n/patches/tests.patch:60: trailing whitespace.\n    \n/patches/tests.patch:79: trailing whitespace.\n    \n/patches/tests.patch:83: trailing whitespace.\n    \nwarning: 5 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_feature_block_args.py::test_block_reference_properties": "PASSED",
+            "tests/test_feature_block_args.py::test_block_reference_call_args": "PASSED",
+            "tests/test_feature_block_args.py::test_block_reference_varargs": "PASSED",
+            "tests/test_feature_block_args.py::test_block_reference_native_concat": "PASSED",
+            "tests/test_feature_block_args.py::test_block_reference_async_call_args": "PASSED",
+            "tests/test_feature_block_args.py::test_block_reference_super_args": "PASSED",
+            "tests/test_feature_block_args.py::test_block_reference_call_errors": "PASSED"
+          },
+          "passed_count": 7,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_block_reference_properties",
+            "test_block_reference_call_args",
+            "test_block_reference_varargs",
+            "test_block_reference_native_concat",
+            "test_block_reference_async_call_args",
+            "test_block_reference_super_args",
+            "test_block_reference_call_errors"
+          ],
+          "matched": [
+            [
+              "test_block_reference_properties",
+              "tests/test_feature_block_args.py::test_block_reference_properties",
+              "PASSED"
+            ],
+            [
+              "test_block_reference_call_args",
+              "tests/test_feature_block_args.py::test_block_reference_call_args",
+              "PASSED"
+            ],
+            [
+              "test_block_reference_varargs",
+              "tests/test_feature_block_args.py::test_block_reference_varargs",
+              "PASSED"
+            ],
+            [
+              "test_block_reference_native_concat",
+              "tests/test_feature_block_args.py::test_block_reference_native_concat",
+              "PASSED"
+            ],
+            [
+              "test_block_reference_async_call_args",
+              "tests/test_feature_block_args.py::test_block_reference_async_call_args",
+              "PASSED"
+            ],
+            [
+              "test_block_reference_super_args",
+              "tests/test_feature_block_args.py::test_block_reference_super_args",
+              "PASSED"
+            ],
+            [
+              "test_block_reference_call_errors",
+              "tests/test_feature_block_args.py::test_block_reference_call_errors",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_feature_block_args.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 7 items\n\ntests/test_feature_block_args.py::test_block_reference_properties PASSED [ 14%]\ntests/test_feature_block_args.py::test_block_reference_call_args PASSED  [ 28%]\ntests/test_feature_block_args.py::test_block_reference_varargs PASSED    [ 42%]\ntests/test_feature_block_args.py::test_block_reference_native_concat PASSED [ 57%]\ntests/test_feature_block_args.py::test_block_reference_async_call_args PASSED [ 71%]\ntests/test_feature_block_args.py::test_block_reference_super_args PASSED [ 85%]\ntests/test_feature_block_args.py::test_block_reference_call_errors PASSED [100%]\n\n============================== 7 passed in 0.05s ===============================\nTest execution completed!\nHEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_feature_block_args.py\n/patches/tests.patch:18: trailing whitespace.\n    \n/patches/tests.patch:22: trailing whitespace.\n    \n/patches/tests.patch:60: trailing whitespace.\n    \n/patches/tests.patch:79: trailing whitespace.\n    \n/patches/tests.patch:83: trailing whitespace.\n    \nwarning: 5 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "test_block_execution_tracking",
+        "test_block_initial_render_not_tracked",
+        "test_block_call_depth",
+        "test_block_max_depth",
+        "test_block_reference_args_conflict",
+        "test_block_execution_tracking_native"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_block_tracking.py::test_block_execution_tracking": "FAILED",
+            "tests/test_block_tracking.py::test_block_initial_render_not_tracked": "FAILED",
+            "tests/test_block_tracking.py::test_block_call_depth": "FAILED",
+            "tests/test_block_tracking.py::test_block_max_depth": "FAILED",
+            "tests/test_block_tracking.py::test_block_reference_args_conflict": "FAILED",
+            "tests/test_block_tracking.py::test_block_execution_tracking_native": "PASSED",
+            "tests/test_block_tracking_gaps.py::test_gap1_block_call_depth_restored": "FAILED",
+            "tests/test_block_tracking_gaps.py::test_gap2_block_call_context_isolation": "FAILED",
+            "tests/test_block_tracking_gaps.py::test_gap3_async_block_call_with_kwargs": "FAILED",
+            "tests/test_block_tracking_gaps.py::test_gap4_initial_render_no_depth_increment": "FAILED",
+            "tests/test_block_tracking_gaps.py::test_gap3_async_block_call_depth_tracking": "FAILED"
+          },
+          "passed_count": 1,
+          "failed_count": 10,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_block_execution_tracking",
+            "test_block_initial_render_not_tracked",
+            "test_block_call_depth",
+            "test_block_max_depth",
+            "test_block_reference_args_conflict",
+            "test_block_execution_tracking_native"
+          ],
+          "matched": [
+            [
+              "test_block_execution_tracking",
+              "tests/test_block_tracking.py::test_block_execution_tracking",
+              "FAILED"
+            ],
+            [
+              "test_block_initial_render_not_tracked",
+              "tests/test_block_tracking.py::test_block_initial_render_not_tracked",
+              "FAILED"
+            ],
+            [
+              "test_block_call_depth",
+              "tests/test_block_tracking.py::test_block_call_depth",
+              "FAILED"
+            ],
+            [
+              "test_block_max_depth",
+              "tests/test_block_tracking.py::test_block_max_depth",
+              "FAILED"
+            ],
+            [
+              "test_block_reference_args_conflict",
+              "tests/test_block_tracking.py::test_block_reference_args_conflict",
+              "FAILED"
+            ],
+            [
+              "test_block_execution_tracking_native",
+              "tests/test_block_tracking.py::test_block_execution_tracking_native",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": " [ 54%]\ntests/test_block_tracking_gaps.py::test_gap1_block_call_depth_restored FAILED [ 63%]\ntests/test_block_tracking_gaps.py::test_gap2_block_call_context_isolation FAILED [ 72%]\ntests/test_block_tracking_gaps.py::test_gap3_async_block_call_with_kwargs FAILED [ 81%]\ntests/test_block_tracking_gaps.py::test_gap4_initial_render_no_depth_increment FAILED [ 90%]\ntests/test_block_tracking_gaps.py::test_gap3_async_block_call_depth_tracking FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_block_tracking.py::test_block_execution_tracking - Attribut...\nFAILED tests/test_block_tracking.py::test_block_initial_render_not_tracked - ...\nFAILED tests/test_block_tracking.py::test_block_call_depth - AttributeError: ...\nFAILED tests/test_block_tracking.py::test_block_max_depth - RecursionError: m...\nFAILED tests/test_block_tracking.py::test_block_reference_args_conflict - Typ...\nFAILED tests/test_block_tracking_gaps.py::test_gap1_block_call_depth_restored\nFAILED tests/test_block_tracking_gaps.py::test_gap2_block_call_context_isolation\nFAILED tests/test_block_tracking_gaps.py::test_gap3_async_block_call_with_kwargs\nFAILED tests/test_block_tracking_gaps.py::test_gap4_initial_render_no_depth_increment\nFAILED tests/test_block_tracking_gaps.py::test_gap3_async_block_call_depth_tracking\n========================= 10 failed, 1 passed in 0.09s =========================\nHEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_block_tracking.py\nRemoving tests/test_block_tracking_gaps.py\n/patches/tests.patch:14: trailing whitespace.\n    \n/patches/tests.patch:19: trailing whitespace.\n    \n/patches/tests.patch:45: trailing whitespace.\n    \n/patches/tests.patch:108: trailing whitespace.\n    \n/patches/tests.patch:123: trailing whitespace.\n    \nwarning: squelched 6 whitespace errors\nwarning: 11 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_block_tracking.py::test_block_execution_tracking": "PASSED",
+            "tests/test_block_tracking.py::test_block_initial_render_not_tracked": "PASSED",
+            "tests/test_block_tracking.py::test_block_call_depth": "PASSED",
+            "tests/test_block_tracking.py::test_block_max_depth": "PASSED",
+            "tests/test_block_tracking.py::test_block_reference_args_conflict": "PASSED",
+            "tests/test_block_tracking.py::test_block_execution_tracking_native": "PASSED",
+            "tests/test_block_tracking_gaps.py::test_gap1_block_call_depth_restored": "PASSED",
+            "tests/test_block_tracking_gaps.py::test_gap2_block_call_context_isolation": "PASSED",
+            "tests/test_block_tracking_gaps.py::test_gap3_async_block_call_with_kwargs": "PASSED",
+            "tests/test_block_tracking_gaps.py::test_gap4_initial_render_no_depth_increment": "PASSED",
+            "tests/test_block_tracking_gaps.py::test_gap3_async_block_call_depth_tracking": "PASSED"
+          },
+          "passed_count": 11,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_block_execution_tracking",
+            "test_block_initial_render_not_tracked",
+            "test_block_call_depth",
+            "test_block_max_depth",
+            "test_block_reference_args_conflict",
+            "test_block_execution_tracking_native"
+          ],
+          "matched": [
+            [
+              "test_block_execution_tracking",
+              "tests/test_block_tracking.py::test_block_execution_tracking",
+              "PASSED"
+            ],
+            [
+              "test_block_initial_render_not_tracked",
+              "tests/test_block_tracking.py::test_block_initial_render_not_tracked",
+              "PASSED"
+            ],
+            [
+              "test_block_call_depth",
+              "tests/test_block_tracking.py::test_block_call_depth",
+              "PASSED"
+            ],
+            [
+              "test_block_max_depth",
+              "tests/test_block_tracking.py::test_block_max_depth",
+              "PASSED"
+            ],
+            [
+              "test_block_reference_args_conflict",
+              "tests/test_block_tracking.py::test_block_reference_args_conflict",
+              "PASSED"
+            ],
+            [
+              "test_block_execution_tracking_native",
+              "tests/test_block_tracking.py::test_block_execution_tracking_native",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "nings --color=no --tb=no --verbose tests/test_block_tracking.py tests/test_block_tracking_gaps.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 11 items\n\ntests/test_block_tracking.py::test_block_execution_tracking PASSED       [  9%]\ntests/test_block_tracking.py::test_block_initial_render_not_tracked PASSED [ 18%]\ntests/test_block_tracking.py::test_block_call_depth PASSED               [ 27%]\ntests/test_block_tracking.py::test_block_max_depth PASSED                [ 36%]\ntests/test_block_tracking.py::test_block_reference_args_conflict PASSED  [ 45%]\ntests/test_block_tracking.py::test_block_execution_tracking_native PASSED [ 54%]\ntests/test_block_tracking_gaps.py::test_gap1_block_call_depth_restored PASSED [ 63%]\ntests/test_block_tracking_gaps.py::test_gap2_block_call_context_isolation PASSED [ 72%]\ntests/test_block_tracking_gaps.py::test_gap3_async_block_call_with_kwargs PASSED [ 81%]\ntests/test_block_tracking_gaps.py::test_gap4_initial_render_no_depth_increment PASSED [ 90%]\ntests/test_block_tracking_gaps.py::test_gap3_async_block_call_depth_tracking PASSED [100%]\n\n============================== 11 passed in 0.06s ==============================\nTest execution completed!\nHEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_block_tracking.py\nRemoving tests/test_block_tracking_gaps.py\n/patches/tests.patch:14: trailing whitespace.\n    \n/patches/tests.patch:19: trailing whitespace.\n    \n/patches/tests.patch:45: trailing whitespace.\n    \n/patches/tests.patch:108: trailing whitespace.\n    \n/patches/tests.patch:123: trailing whitespace.\n    \nwarning: squelched 6 whitespace errors\nwarning: 11 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/jinja2/runtime.py"
+      ],
+      "output_tail": "BASE_SHA=791dd3b0415b99faac229d42a81db1d7096b003c\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/jinja2/runtime.py ---\n\n    @internalcode\n<<<<<<< HEAD\n    async def _async_call(self, **kwargs: t.Any) -> str:\n        context = self._context\n        if kwargs:\n            context = context.derived(kwargs)\n\n        rv = concat(\n            [x async for x in self._stack[self._depth](context)]  # type: ignore\n=======\n    async def _async_call(self) -> str:\n        rv = self._context.environment.concat(  # type: ignore\n            [x async for x in self._stack[self._depth](self._context)]  # type: ignore\n>>>>>>> __f1\n        )\n\n        if self._context.eval_ctx.autoescape:\n            return Markup(rv)\n\n        return rv\n\n    @internalcode\n    def __call__(self, **kwargs: t.Any) -> str:\n        if self._context.environment.is_async:\n            return self._async_call(**kwargs)  # type: ignore\n\n<<<<<<< HEAD\n        context = self._context\n        if kwargs:\n            context = context.derived(kwargs)\n\n        rv = concat(self._stack[self._depth](context))\n=======\n        rv = self._context.environment.concat(  # type: ignore\n            self._stack[self._depth](self._context)\n        )\n>>>>>>> __f1\n\n        if self._context.eval_ctx.autoescape:\n            return Markup(rv)\n\n        return rv\n\n\nclass LoopContext:\n    \"\"\"A wrapper iterable for dynamic ``for`` loops, with information\n    about the loop and iteration.\n    \"\"\"\n\n    #: Current iteration of the loop, starting at 0.\n    index0 = -1\n\n    _length: t.Optional[int] = None\n    _after: t.Any = missing\n    _current: t.Any = missing\n    _before: t.Any = missing\n    _last_changed_value: t.Any = missing\n\n    def __init__(\n        self,\n        iterable: t.Iterable[V],\n        undefined: t.Type[\"Undefined\"],\n        recurse: t.Optional[\"LoopRenderFunc\"] = None,\n        depth0: int = 0,\n    ) -> None:\n        \"\"\"\n        :param iterable: Iterable to wrap.\n        :param undefined: :class:`Undefined` class to use for next and\n            previous items.\n        :param recurse: The function to render the loop body when the\n            loop is marked recursive.\n        :param depth0: Incremented when looping recursively.\n        \"\"\"\n        self._iterable = iterable\n        self._iterator = self._to_iterator(iterable)\n        self._undefined = undefined\n        self._recurse = recurse\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/jinja2/runtime.py"
+      ],
+      "output_tail": "1dd3b0415b99faac229d42a81db1d7096b003c\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/jinja2/runtime.py ---\n\n    @internalcode\n<<<<<<< HEAD\n    async def _async_call(self, *args: t.Any, **kwargs: t.Any) -> str:\n        if args:\n            if 'caller' in kwargs:\n                raise TypeError(\"BlockReference.__call__() got multiple values for argument 'caller'\")\n            kwargs['caller'] = args[0]\n            if len(args) > 1:\n                if 'block_args' in kwargs:\n                    raise TypeError(\"BlockReference.__call__() got multiple values for argument 'block_args'\")\n                kwargs['block_args'] = args[1:]\n\n        context = self._context.derived(kwargs) if kwargs else self._context\n\n        rv = self._context.environment.concat(\n            [x async for x in self._stack[self._depth](context)]  # type: ignore\n=======\n    async def _async_call(self) -> str:\n        rv = self._context.environment.concat(  # type: ignore\n            [x async for x in self._stack[self._depth](self._context)]  # type: ignore\n>>>>>>> __f1\n        )\n\n        if self._context.eval_ctx.autoescape:\n            return Markup(rv)\n\n        return rv\n\n    @internalcode\n    def __call__(self, *args: t.Any, **kwargs: t.Any) -> str:\n        if self._context.environment.is_async:\n            return self._async_call(*args, **kwargs)  # type: ignore\n\n<<<<<<< HEAD\n        if args:\n            if 'caller' in kwargs:\n                raise TypeError(\"BlockReference.__call__() got multiple values for argument 'caller'\")\n            kwargs['caller'] = args[0]\n            if len(args) > 1:\n                if 'block_args' in kwargs:\n                    raise TypeError(\"BlockReference.__call__() got multiple values for argument 'block_args'\")\n                kwargs['block_args'] = args[1:]\n\n        context = self._context.derived(kwargs) if kwargs else self._context\n\n        rv = self._context.environment.concat(self._stack[self._depth](context))\n=======\n        rv = self._context.environment.concat(  # type: ignore\n            self._stack[self._depth](self._context)\n        )\n>>>>>>> __f1\n\n        if self._context.eval_ctx.autoescape:\n            return Markup(rv)\n\n        return rv\n\n\nclass LoopContext:\n    \"\"\"A wrapper iterable for dynamic ``for`` loops, with information\n    about the loop and iteration.\n    \"\"\"\n\n    #: Current iteration of the loop, starting at 0.\n    index0 = -1\n\n    _length: t.Optional[int] = None\n    _after: t.Any = missing\n    _current: t.Any = missing\n    _before: t.Any = missing\n    _last_changed_value: t.Any = missing\n\n    def __init__(\n        self,\n        iterable: t.Iterable[V],\n        undefined: t.Type[\"Undefined\"],\n        recurse: t.Optional[\"LoopRenderFunc\"] = None,\n        depth0: int = 0,\n    ) -> None:\n        \"\"\"\n        :param iterable: Iterable to wrap.\n        :param undefined: :class:`Undefined` class to use for next and\n            previous items.\n        :param recurse: The function to render the loop body when the\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/jinja2/runtime.py"
+      ],
+      "output_tail": "BASE_SHA=791dd3b0415b99faac229d42a81db1d7096b003c\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/jinja2/runtime.py ---\n\n    @internalcode\n<<<<<<< HEAD\n    async def _async_call(self, **kwargs: t.Any) -> str:\n        ctx = self._context.derived_for_block(self.name, kwargs)\n        rv = self._context.environment.concat(\n            [x async for x in self._stack[self._depth](ctx)]  # type: ignore\n=======\n    async def _async_call(self) -> str:\n        rv = self._context.environment.concat(  # type: ignore\n            [x async for x in self._stack[self._depth](self._context)]  # type: ignore\n>>>>>>> __f1\n        )\n\n        if self._context.eval_ctx.autoescape:\n            return Markup(rv)\n\n        return rv\n\n    @internalcode\n    def __call__(self, **kwargs: t.Any) -> str:\n        if self._context.environment.is_async:\n            return self._async_call(**kwargs)  # type: ignore\n\n<<<<<<< HEAD\n        ctx = self._context.derived_for_block(self.name, kwargs)\n        rv = self._context.environment.concat(self._stack[self._depth](ctx))\n=======\n        rv = self._context.environment.concat(  # type: ignore\n            self._stack[self._depth](self._context)\n        )\n>>>>>>> __f1\n\n        if self._context.eval_ctx.autoescape:\n            return Markup(rv)\n\n        return rv\n\n\nclass LoopContext:\n    \"\"\"A wrapper iterable for dynamic ``for`` loops, with information\n    about the loop and iteration.\n    \"\"\"\n\n    #: Current iteration of the loop, starting at 0.\n    index0 = -1\n\n    _length: t.Optional[int] = None\n    _after: t.Any = missing\n    _current: t.Any = missing\n    _before: t.Any = missing\n    _last_changed_value: t.Any = missing\n\n    def __init__(\n        self,\n        iterable: t.Iterable[V],\n        undefined: t.Type[\"Undefined\"],\n        recurse: t.Optional[\"LoopRenderFunc\"] = None,\n        depth0: int = 0,\n    ) -> None:\n        \"\"\"\n        :param iterable: Iterable to wrap.\n        :param undefined: :class:`Undefined` class to use for next and\n            previous items.\n        :param recurse: The function to render the loop body when the\n            loop is marked recursive.\n        :param depth0: Incremented when looping recursively.\n        \"\"\"\n        self._iterable = iterable\n        self._iterator = self._to_iterator(iterable)\n        self._undefined = undefined\n        self._recurse = recurse\n        #: How many levels deep a recursive loop currently is, starting at 0.\n        self.depth0 = depth0\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/jinja2/runtime.py"
+      ],
+      "output_tail": "BASE_SHA=791dd3b0415b99faac229d42a81db1d7096b003c\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/jinja2/runtime.py ---\n\n    @internalcode\n<<<<<<< HEAD\n    async def _async_call(self, *args: t.Any, **kwargs: t.Any) -> str:\n        if args:\n            if 'caller' in kwargs:\n                raise TypeError(\"BlockReference.__call__() got multiple values for argument 'caller'\")\n            kwargs['caller'] = args[0]\n            if len(args) > 1:\n                if 'block_args' in kwargs:\n                    raise TypeError(\"BlockReference.__call__() got multiple values for argument 'block_args'\")\n                kwargs['block_args'] = args[1:]\n\n        context = self._context.derived(kwargs) if kwargs else self._context\n\n        rv = self._context.environment.concat(\n=======\n    async def _async_call(self, **kwargs: t.Any) -> str:\n        context = self._context\n        if kwargs:\n            context = context.derived(kwargs)\n\n        rv = concat(\n>>>>>>> __f1\n            [x async for x in self._stack[self._depth](context)]  # type: ignore\n        )\n\n        if self._context.eval_ctx.autoescape:\n            return Markup(rv)\n\n        return rv\n\n    @internalcode\n<<<<<<< HEAD\n    def __call__(self, *args: t.Any, **kwargs: t.Any) -> str:\n        if self._context.environment.is_async:\n            return self._async_call(*args, **kwargs)  # type: ignore\n\n        if args:\n            if 'caller' in kwargs:\n                raise TypeError(\"BlockReference.__call__() got multiple values for argument 'caller'\")\n            kwargs['caller'] = args[0]\n            if len(args) > 1:\n                if 'block_args' in kwargs:\n                    raise TypeError(\"BlockReference.__call__() got multiple values for argument 'block_args'\")\n                kwargs['block_args'] = args[1:]\n\n        context = self._context.derived(kwargs) if kwargs else self._context\n\n        rv = self._context.environment.concat(self._stack[self._depth](context))\n=======\n    def __call__(self, **kwargs: t.Any) -> str:\n        if self._context.environment.is_async:\n            return self._async_call(**kwargs)  # type: ignore\n\n        context = self._context\n        if kwargs:\n            context = context.derived(kwargs)\n\n        rv = concat(self._stack[self._depth](context))\n>>>>>>> __f1\n\n        if self._context.eval_ctx.autoescape:\n            return Markup(rv)\n\n        return rv\n\n\nclass LoopContext:\n    \"\"\"A wrapper iterable for dynamic ``for`` loops, with information\n    about the loop and iteration.\n    \"\"\"\n\n    #: Current iteration of the loop, starting at 0.\n    index0 = -1\n\n    _length: t.Optional[int] = None\n    _after: t.Any = missing\n    _current: t.Any = missing\n    _before: t.Any = missing\n    _last_changed_value: t.Any = missing\n\n    def __init__(\n        self,\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/jinja2/runtime.py"
+      ],
+      "output_tail": "BASE_SHA=791dd3b0415b99faac229d42a81db1d7096b003c\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/jinja2/runtime.py ---\n    @internalcode\n    async def _async_call(self, **kwargs: t.Any) -> str:\n<<<<<<< HEAD\n        ctx = self._context.derived_for_block(self.name, kwargs)\n        rv = self._context.environment.concat(\n            [x async for x in self._stack[self._depth](ctx)]  # type: ignore\n=======\n        context = self._context\n        if kwargs:\n            context = context.derived(kwargs)\n\n        rv = concat(\n            [x async for x in self._stack[self._depth](context)]  # type: ignore\n>>>>>>> __f1\n        )\n\n        if self._context.eval_ctx.autoescape:\n            return Markup(rv)\n\n        return rv\n\n    @internalcode\n    def __call__(self, **kwargs: t.Any) -> str:\n        if self._context.environment.is_async:\n            return self._async_call(**kwargs)  # type: ignore\n\n<<<<<<< HEAD\n        ctx = self._context.derived_for_block(self.name, kwargs)\n        rv = self._context.environment.concat(self._stack[self._depth](ctx))\n=======\n        context = self._context\n        if kwargs:\n            context = context.derived(kwargs)\n\n        rv = concat(self._stack[self._depth](context))\n>>>>>>> __f1\n\n        if self._context.eval_ctx.autoescape:\n            return Markup(rv)\n\n        return rv\n\n\nclass LoopContext:\n    \"\"\"A wrapper iterable for dynamic ``for`` loops, with information\n    about the loop and iteration.\n    \"\"\"\n\n    #: Current iteration of the loop, starting at 0.\n    index0 = -1\n\n    _length: t.Optional[int] = None\n    _after: t.Any = missing\n    _current: t.Any = missing\n    _before: t.Any = missing\n    _last_changed_value: t.Any = missing\n\n    def __init__(\n        self,\n        iterable: t.Iterable[V],\n        undefined: t.Type[\"Undefined\"],\n        recurse: t.Optional[\"LoopRenderFunc\"] = None,\n        depth0: int = 0,\n    ) -> None:\n        \"\"\"\n        :param iterable: Iterable to wrap.\n        :param undefined: :class:`Undefined` class to use for next and\n            previous items.\n        :param recurse: The function to render the loop body when the\n            loop is marked recursive.\n        :param depth0: Incremented when looping recursively.\n        \"\"\"\n        self._iterable = iterable\n        self._iterator = self._to_iterator(iterable)\n        self._undefined = undefined\n        self._recurse = recurse\n        #: How many levels deep a recursive loop currently is, starting at 0.\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/jinja2/runtime.py"
+      ],
+      "output_tail": "BASE_SHA=791dd3b0415b99faac229d42a81db1d7096b003c\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/jinja2/runtime.py ---\n\n    @internalcode\n<<<<<<< HEAD\n    async def _async_call(self, **kwargs: t.Any) -> str:\n        ctx = self._context.derived_for_block(self.name, kwargs)\n        rv = self._context.environment.concat(\n            [x async for x in self._stack[self._depth](ctx)]  # type: ignore\n=======\n    async def _async_call(self, *args: t.Any, **kwargs: t.Any) -> str:\n        if args:\n            if 'caller' in kwargs:\n                raise TypeError(\"BlockReference.__call__() got multiple values for argument 'caller'\")\n            kwargs['caller'] = args[0]\n            if len(args) > 1:\n                if 'block_args' in kwargs:\n                    raise TypeError(\"BlockReference.__call__() got multiple values for argument 'block_args'\")\n                kwargs['block_args'] = args[1:]\n\n        context = self._context.derived(kwargs) if kwargs else self._context\n\n        rv = self._context.environment.concat(\n            [x async for x in self._stack[self._depth](context)]  # type: ignore\n>>>>>>> __f1\n        )\n\n        if self._context.eval_ctx.autoescape:\n            return Markup(rv)\n\n        return rv\n\n    @internalcode\n<<<<<<< HEAD\n    def __call__(self, **kwargs: t.Any) -> str:\n        if self._context.environment.is_async:\n            return self._async_call(**kwargs)  # type: ignore\n\n        ctx = self._context.derived_for_block(self.name, kwargs)\n        rv = self._context.environment.concat(self._stack[self._depth](ctx))\n=======\n    def __call__(self, *args: t.Any, **kwargs: t.Any) -> str:\n        if self._context.environment.is_async:\n            return self._async_call(*args, **kwargs)  # type: ignore\n\n        if args:\n            if 'caller' in kwargs:\n                raise TypeError(\"BlockReference.__call__() got multiple values for argument 'caller'\")\n            kwargs['caller'] = args[0]\n            if len(args) > 1:\n                if 'block_args' in kwargs:\n                    raise TypeError(\"BlockReference.__call__() got multiple values for argument 'block_args'\")\n                kwargs['block_args'] = args[1:]\n\n        context = self._context.derived(kwargs) if kwargs else self._context\n\n        rv = self._context.environment.concat(self._stack[self._depth](context))\n>>>>>>> __f1\n\n        if self._context.eval_ctx.autoescape:\n            return Markup(rv)\n\n        return rv\n\n\nclass LoopContext:\n    \"\"\"A wrapper iterable for dynamic ``for`` loops, with information\n    about the loop and iteration.\n    \"\"\"\n\n    #: Current iteration of the loop, starting at 0.\n    index0 = -1\n\n    _length: t.Optional[int] = None\n    _after: t.Any = missing\n    _current: t.Any = missing\n    _before: t.Any = missing\n    _last_changed_value: t.Any = missing\n\n    def __init__(\n        self,\n        iterable: t.Iterable[V],\n        undefined: t.Type[\"Undefined\"],\n        recurse: t.Optional[\"LoopRenderFunc\"] = None,\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_block"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_nativetypes.py::test_is_defined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_adding_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_cast_int": "PASSED",
+            "tests/test_nativetypes.py::test_list_add": "PASSED",
+            "tests/test_nativetypes.py::test_multi_expression_add": "PASSED",
+            "tests/test_nativetypes.py::test_loops": "PASSED",
+            "tests/test_nativetypes.py::test_loops_with_ints": "PASSED",
+            "tests/test_nativetypes.py::test_loop_look_alike": "PASSED",
+            "tests/test_nativetypes.py::test_variable_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder_to_string": "PASSED",
+            "tests/test_nativetypes.py::test_string_literal_var": "PASSED",
+            "tests/test_nativetypes.py::test_string_top_level": "PASSED",
+            "tests/test_nativetypes.py::test_tuple_of_variable_strings": "PASSED",
+            "tests/test_nativetypes.py::test_concat_strings_with_quotes": "PASSED",
+            "tests/test_nativetypes.py::test_no_intermediate_eval": "PASSED",
+            "tests/test_nativetypes.py::test_spontaneous_env": "PASSED",
+            "tests/test_nativetypes.py::test_leading_spaces": "PASSED",
+            "tests/test_nativetypes.py::test_macro": "PASSED",
+            "tests/test_nativetypes.py::test_block": "PASSED"
+          },
+          "passed_count": 21,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_block"
+          ],
+          "matched": [
+            [
+              "test_block",
+              "tests/test_nativetypes.py::test_block",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "s[{{ 1 == 1 }}-True] PASSED       [ 44%]\ntests/test_nativetypes.py::test_booleans[{{ 2 + 2 == 5 }}-False] PASSED  [ 48%]\ntests/test_nativetypes.py::test_booleans[{{ None is none }}-True] PASSED [ 51%]\ntests/test_nativetypes.py::test_booleans[{{ '' == None }}-False] PASSED  [ 55%]\ntests/test_nativetypes.py::test_variable_dunder PASSED                   [ 59%]\ntests/test_nativetypes.py::test_constant_dunder PASSED                   [ 62%]\ntests/test_nativetypes.py::test_constant_dunder_to_string PASSED         [ 66%]\ntests/test_nativetypes.py::test_string_literal_var PASSED                [ 70%]\ntests/test_nativetypes.py::test_string_top_level PASSED                  [ 74%]\ntests/test_nativetypes.py::test_tuple_of_variable_strings PASSED         [ 77%]\ntests/test_nativetypes.py::test_concat_strings_with_quotes PASSED        [ 81%]\ntests/test_nativetypes.py::test_no_intermediate_eval PASSED              [ 85%]\ntests/test_nativetypes.py::test_spontaneous_env PASSED                   [ 88%]\ntests/test_nativetypes.py::test_leading_spaces PASSED                    [ 92%]\ntests/test_nativetypes.py::test_macro PASSED                             [ 96%]\ntests/test_nativetypes.py::test_block PASSED                             [100%]\n\n============================== 27 passed in 0.07s ==============================\nTest execution completed!\nHEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_block_call_with_args",
+          "test_manual_block_call_with_args",
+          "test_async_block_call_with_args",
+          "test_block_properties",
+          "test_block_has_parent_false",
+          "test_block_super_undefined_on_no_parent"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_block_args.py::test_block_call_with_args": "PASSED",
+            "tests/test_block_args.py::test_manual_block_call_with_args": "PASSED",
+            "tests/test_block_args.py::test_async_block_call_with_args": "PASSED",
+            "tests/test_block_args.py::test_block_properties": "PASSED",
+            "tests/test_block_args.py::test_block_has_parent_false": "PASSED",
+            "tests/test_block_args.py::test_block_super_undefined_on_no_parent": "PASSED"
+          },
+          "passed_count": 6,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_block_call_with_args",
+            "test_manual_block_call_with_args",
+            "test_async_block_call_with_args",
+            "test_block_properties",
+            "test_block_has_parent_false",
+            "test_block_super_undefined_on_no_parent"
+          ],
+          "matched": [
+            [
+              "test_block_call_with_args",
+              "tests/test_block_args.py::test_block_call_with_args",
+              "PASSED"
+            ],
+            [
+              "test_manual_block_call_with_args",
+              "tests/test_block_args.py::test_manual_block_call_with_args",
+              "PASSED"
+            ],
+            [
+              "test_async_block_call_with_args",
+              "tests/test_block_args.py::test_async_block_call_with_args",
+              "PASSED"
+            ],
+            [
+              "test_block_properties",
+              "tests/test_block_args.py::test_block_properties",
+              "PASSED"
+            ],
+            [
+              "test_block_has_parent_false",
+              "tests/test_block_args.py::test_block_has_parent_false",
+              "PASSED"
+            ],
+            [
+              "test_block_super_undefined_on_no_parent",
+              "tests/test_block_args.py::test_block_super_undefined_on_no_parent",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nApplying feature patch: combined.patch\nApplying test patch: feature2_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_block_args.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 6 items\n\ntests/test_block_args.py::test_block_call_with_args PASSED               [ 16%]\ntests/test_block_args.py::test_manual_block_call_with_args PASSED        [ 33%]\ntests/test_block_args.py::test_async_block_call_with_args PASSED         [ 50%]\ntests/test_block_args.py::test_block_properties PASSED                   [ 66%]\ntests/test_block_args.py::test_block_has_parent_false PASSED             [ 83%]\ntests/test_block_args.py::test_block_super_undefined_on_no_parent PASSED [100%]\n\n============================== 6 passed in 0.04s ===============================\nTest execution completed!\nHEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_block_args.py\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_block_reference_properties",
+          "test_block_reference_call_args",
+          "test_block_reference_varargs",
+          "test_block_reference_native_concat",
+          "test_block_reference_async_call_args",
+          "test_block_reference_super_args",
+          "test_block_reference_call_errors"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_feature_block_args.py::test_block_reference_properties": "PASSED",
+            "tests/test_feature_block_args.py::test_block_reference_call_args": "PASSED",
+            "tests/test_feature_block_args.py::test_block_reference_varargs": "PASSED",
+            "tests/test_feature_block_args.py::test_block_reference_native_concat": "PASSED",
+            "tests/test_feature_block_args.py::test_block_reference_async_call_args": "PASSED",
+            "tests/test_feature_block_args.py::test_block_reference_super_args": "PASSED",
+            "tests/test_feature_block_args.py::test_block_reference_call_errors": "PASSED"
+          },
+          "passed_count": 7,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_block_reference_properties",
+            "test_block_reference_call_args",
+            "test_block_reference_varargs",
+            "test_block_reference_native_concat",
+            "test_block_reference_async_call_args",
+            "test_block_reference_super_args",
+            "test_block_reference_call_errors"
+          ],
+          "matched": [
+            [
+              "test_block_reference_properties",
+              "tests/test_feature_block_args.py::test_block_reference_properties",
+              "PASSED"
+            ],
+            [
+              "test_block_reference_call_args",
+              "tests/test_feature_block_args.py::test_block_reference_call_args",
+              "PASSED"
+            ],
+            [
+              "test_block_reference_varargs",
+              "tests/test_feature_block_args.py::test_block_reference_varargs",
+              "PASSED"
+            ],
+            [
+              "test_block_reference_native_concat",
+              "tests/test_feature_block_args.py::test_block_reference_native_concat",
+              "PASSED"
+            ],
+            [
+              "test_block_reference_async_call_args",
+              "tests/test_feature_block_args.py::test_block_reference_async_call_args",
+              "PASSED"
+            ],
+            [
+              "test_block_reference_super_args",
+              "tests/test_feature_block_args.py::test_block_reference_super_args",
+              "PASSED"
+            ],
+            [
+              "test_block_reference_call_errors",
+              "tests/test_feature_block_args.py::test_block_reference_call_errors",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "======================== test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 7 items\n\ntests/test_feature_block_args.py::test_block_reference_properties PASSED [ 14%]\ntests/test_feature_block_args.py::test_block_reference_call_args PASSED  [ 28%]\ntests/test_feature_block_args.py::test_block_reference_varargs PASSED    [ 42%]\ntests/test_feature_block_args.py::test_block_reference_native_concat PASSED [ 57%]\ntests/test_feature_block_args.py::test_block_reference_async_call_args PASSED [ 71%]\ntests/test_feature_block_args.py::test_block_reference_super_args PASSED [ 85%]\ntests/test_feature_block_args.py::test_block_reference_call_errors PASSED [100%]\n\n============================== 7 passed in 0.05s ===============================\nTest execution completed!\nHEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_feature_block_args.py\n/patches/feature3_tests.patch:18: trailing whitespace.\n    \n/patches/feature3_tests.patch:22: trailing whitespace.\n    \n/patches/feature3_tests.patch:60: trailing whitespace.\n    \n/patches/feature3_tests.patch:79: trailing whitespace.\n    \n/patches/feature3_tests.patch:83: trailing whitespace.\n    \nwarning: 5 lines add whitespace errors.\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_block_execution_tracking",
+          "test_block_initial_render_not_tracked",
+          "test_block_call_depth",
+          "test_block_max_depth",
+          "test_block_reference_args_conflict",
+          "test_block_execution_tracking_native"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_block_tracking.py::test_block_execution_tracking": "PASSED",
+            "tests/test_block_tracking.py::test_block_initial_render_not_tracked": "PASSED",
+            "tests/test_block_tracking.py::test_block_call_depth": "PASSED",
+            "tests/test_block_tracking.py::test_block_max_depth": "PASSED",
+            "tests/test_block_tracking.py::test_block_reference_args_conflict": "PASSED",
+            "tests/test_block_tracking.py::test_block_execution_tracking_native": "PASSED",
+            "tests/test_block_tracking_gaps.py::test_gap1_block_call_depth_restored": "PASSED",
+            "tests/test_block_tracking_gaps.py::test_gap2_block_call_context_isolation": "PASSED",
+            "tests/test_block_tracking_gaps.py::test_gap3_async_block_call_with_kwargs": "PASSED",
+            "tests/test_block_tracking_gaps.py::test_gap4_initial_render_no_depth_increment": "PASSED",
+            "tests/test_block_tracking_gaps.py::test_gap3_async_block_call_depth_tracking": "PASSED"
+          },
+          "passed_count": 11,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_block_execution_tracking",
+            "test_block_initial_render_not_tracked",
+            "test_block_call_depth",
+            "test_block_max_depth",
+            "test_block_reference_args_conflict",
+            "test_block_execution_tracking_native"
+          ],
+          "matched": [
+            [
+              "test_block_execution_tracking",
+              "tests/test_block_tracking.py::test_block_execution_tracking",
+              "PASSED"
+            ],
+            [
+              "test_block_initial_render_not_tracked",
+              "tests/test_block_tracking.py::test_block_initial_render_not_tracked",
+              "PASSED"
+            ],
+            [
+              "test_block_call_depth",
+              "tests/test_block_tracking.py::test_block_call_depth",
+              "PASSED"
+            ],
+            [
+              "test_block_max_depth",
+              "tests/test_block_tracking.py::test_block_max_depth",
+              "PASSED"
+            ],
+            [
+              "test_block_reference_args_conflict",
+              "tests/test_block_tracking.py::test_block_reference_args_conflict",
+              "PASSED"
+            ],
+            [
+              "test_block_execution_tracking_native",
+              "tests/test_block_tracking.py::test_block_execution_tracking_native",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "SSED [ 18%]\ntests/test_block_tracking.py::test_block_call_depth PASSED               [ 27%]\ntests/test_block_tracking.py::test_block_max_depth PASSED                [ 36%]\ntests/test_block_tracking.py::test_block_reference_args_conflict PASSED  [ 45%]\ntests/test_block_tracking.py::test_block_execution_tracking_native PASSED [ 54%]\ntests/test_block_tracking_gaps.py::test_gap1_block_call_depth_restored PASSED [ 63%]\ntests/test_block_tracking_gaps.py::test_gap2_block_call_context_isolation PASSED [ 72%]\ntests/test_block_tracking_gaps.py::test_gap3_async_block_call_with_kwargs PASSED [ 81%]\ntests/test_block_tracking_gaps.py::test_gap4_initial_render_no_depth_increment PASSED [ 90%]\ntests/test_block_tracking_gaps.py::test_gap3_async_block_call_depth_tracking PASSED [100%]\n\n============================== 11 passed in 0.06s ==============================\nTest execution completed!\nHEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_block_tracking.py\nRemoving tests/test_block_tracking_gaps.py\n/patches/feature4_tests.patch:14: trailing whitespace.\n    \n/patches/feature4_tests.patch:19: trailing whitespace.\n    \n/patches/feature4_tests.patch:45: trailing whitespace.\n    \n/patches/feature4_tests.patch:108: trailing whitespace.\n    \n/patches/feature4_tests.patch:123: trailing whitespace.\n    \nwarning: squelched 6 whitespace errors\nwarning: 11 lines add whitespace errors.\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 4,
+    "features_total": 4,
+    "pairs_with_conflict": 6,
+    "pairs_total": 6,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-04-27T02:15:17Z"
+}
