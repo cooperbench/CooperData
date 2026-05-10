@@ -523,7 +523,10 @@ Add (highest-leverage first):
     base image. `resolve_repo_config` reads the label first and only falls
     back to the profile's default if absent. (`utils.py:_swesmith_image_from_base_label`.)
 13. **(shipped)** Strong-model combine retry now actually fires by default.
-    `--strong-model` defaults to `gemini/gemini-3-pro`; retry triggers only
+    `--strong-model` defaults to `gemini/gemini-3-pro-preview` (the pro pair
+    to `gemini-3-flash-preview`; the bare `gemini-3-pro` 404s on v1alpha —
+    typeguard run 2026-05-10 caught this and burned ~$1 on failed retries
+    before the rename); retry triggers only
     on `combined_test_failure` or `combined_regressed_parametrization`
     (skipping `combined_collection_error` and `some_feature_invalid` — not
     model-quality bugs). Failed first attempt is preserved as

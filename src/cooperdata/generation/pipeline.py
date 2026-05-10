@@ -525,7 +525,10 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
     # Default strong-model is genuinely stronger than the default flash model
     # so the retry branch below actually fires. Pre-v1.3 the default was
     # equal to `model`, leaving the retry dormant — see typeguard cons #3.
-    strong_model = config.get("strong_model", "gemini/gemini-3-pro")
+    # Note: must be a valid Gemini model id on the v1alpha API; the bare
+    # name `gemini-3-pro` 404s — use `gemini-3-pro-preview` (the pro pair
+    # to gemini-3-flash-preview).
+    strong_model = config.get("strong_model", "gemini/gemini-3-pro-preview")
     cost_limit = config.get("combined_cost_limit",
                             config.get("resolve_cost_limit", 1.00))
     step_limit = config.get("combined_step_limit", 80)
@@ -829,7 +832,7 @@ def main() -> None:
 
     parser.add_argument("--max-pulls", type=int, default=2000)
     parser.add_argument("--model", default="gemini/gemini-3-flash-preview")
-    parser.add_argument("--strong-model", default="gemini/gemini-3-pro",
+    parser.add_argument("--strong-model", default="gemini/gemini-3-pro-preview",
                         help="Stronger model used to retry combine when verify "
                              "fails on a model-fixable reason "
                              "(combined_test_failure or "
