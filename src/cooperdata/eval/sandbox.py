@@ -519,6 +519,19 @@ def _parse_results(output: str) -> dict:
         passed = int(jest_match.group(2))
         return {"passed": passed, "failed": failed}
 
+    # cargo test — `test result: ok./FAILED. X passed; Y failed; ...`. One
+    # line per test binary, so SUM across all matches; otherwise a filter
+    # that hits one of N binaries (the rest report `0 passed; 0 failed`)
+    # gets reported as 0 passed. Checked before pytest because pytest's
+    # generic `\d+ passed` regex would match the first cargo line first.
+    cargo_matches = re.findall(
+        r"test result:\s*\S+\s*(\d+)\s+passed;\s*(\d+)\s+failed", output,
+    )
+    if cargo_matches:
+        passed = sum(int(p) for p, _ in cargo_matches)
+        failed = sum(int(f) for _, f in cargo_matches)
+        return {"passed": passed, "failed": failed}
+
     # pytest - look for the summary line format "X passed in Y.YYs"
     pytest_passed = re.search(r"(\d+) passed", output)
     pytest_failed = re.search(r"(\d+) failed", output)
@@ -547,11 +560,6 @@ def _parse_results(output: str) -> dict:
     if go_ok_packages or go_fail_packages:
         # If any package failed, count it; otherwise count ok packages as passed
         return {"passed": go_ok_packages if go_fail_packages == 0 else 0, "failed": go_fail_packages}
-
-    # cargo test
-    cargo_match = re.search(r"test result:.*?(\d+) passed.*?(\d+) failed", output)
-    if cargo_match:
-        return {"passed": int(cargo_match.group(1)), "failed": int(cargo_match.group(2))}
 
     return {"passed": passed, "failed": failed}
 

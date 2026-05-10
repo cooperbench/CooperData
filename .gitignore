@@ -33,8 +33,14 @@ logs/
 # Pipeline output — promoted via PR into dataset/ (which is tracked)
 dataset_unverified/
 
-# Tooling scratch dirs
-.claude/
+# Tooling scratch dirs — ignore .claude/* but keep .claude/skills/ tracked so
+# project skills ship. (Negating a path under an excluded *directory* doesn't
+# work in gitignore, so list the children instead.)
+.claude/*
+!.claude/skills/
+
+# Local rescue dir for partial pipeline runs (kept off git)
+.rescue/
 
 # Environment
 .env

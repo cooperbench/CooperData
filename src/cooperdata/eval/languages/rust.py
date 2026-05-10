@@ -2,7 +2,7 @@
 KEY = "rust"
 SWESMITH_PROFILE_CLASSES = ("RustProfile",)
 
-TEST_FILE_REGEX = r"_test\.rs$"
+TEST_FILE_REGEX = r"(^|/)tests/.*\.rs$|(^|/)test_[^/]*\.rs$|_test\.rs$"
 
 ENV_SETUP = r"""
 export PATH="/usr/local/cargo/bin:/root/.cargo/bin:$PATH"

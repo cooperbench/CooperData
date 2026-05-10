@@ -372,6 +372,63 @@ the v1.2 known issues bite hardest. Likely candidates:
 - **Per-language stub generators** — for 4.5d discrimination probe;
   Go, Rust, JS, TS in addition to Python.
 
+### v1.3 — additional cons surfaced from `dtolnay/anyhow` (first Rust run, 2026-05-09)
+
+Three deterministic Rust-readiness bugs and two LLM-resilience gaps that
+v1.2 silently suffered. Fixed in this commit; documenting here so v1.3
+doesn't regress them.
+
+| Class | What broke | Where | Fix |
+|---|---|---|---|
+| Rust test-file classification | `TEST_FILE_REGEX = r"_test\.rs$"` — Go convention copy-pasted into the Rust language module. anyhow's tests live at `tests/test_*.rs`; **none** matched. The agent's tests-only attempts fell through and validate_feature.sh produced misleading errors | `eval/languages/rust.py:5` | `(^|/)tests/.*\.rs$\|(^|/)test_[^/]*\.rs$\|_test\.rs$`, then OR'd with the existing `_COMMON_PATH_REGEX` |
+| cargo result parser silently returns 0 | (a) pytest regex `r"(\d+) passed"` matched the **first** "test result: ok. 0 passed; …" line in cargo's per-binary output and exited the parser at `passed=0`; (b) the cargo fallback used `re.search` (first match) instead of `findall` (sum across binaries). When `cargo test <name>` runs the same filter against N test binaries and only one binary contains the test, the parser saw only the empty binary's `0 passed; 0 failed` and reported the feature as failing | `eval/sandbox.py:_parse_results` (was 506-556) | Reorder cargo above pytest; use `re.findall` and sum passed/failed across all `test result:` lines |
+| Stage-4 prune deletes accepted features when controller crashes | When the controller raises (e.g. transient `litellm.APIConnectionError`), the result dict has no `features` key. The prune treated `r.get("features", 0)` as 0 < 2 → `shutil.rmtree(task_dir)`, deleting feature1+feature3 that had already been written and verified to disk | `generation/pipeline.py:455` | If `features` is missing, fall back to counting on-disk `featureN/` subdirs |
+| LLM call hangs forever | Three separate hangs observed during `dtolnay/anyhow`: (1) refinement agent stuck in HTTP recv to Gemini for 24min before manual kill; (2) combine agent same pattern, 27min idle with one ESTABLISHED TCP and no log output; (3) Connection-Reset-by-Peer that succeeded the retry but lost the work in critic re-grade. Pipeline has no per-LLM-call timeout, only per-task `--timeout` (default 600s) which doesn't bound a single hung request | LiteLLM call sites under `expand.agent`, `decompose.agent`, `combined.py`, `validate/critic.py`, `generate/refine.py` | Pass an explicit `timeout=` kwarg to litellm.completion (~120s/call), wrap critic+refine LLM calls in retry-with-backoff using `tenacity`, and surface the per-call timeout via `--llm-timeout` |
+| Critic re-grade error fails open as "no improvement" | When the post-refinement critic LLM call errors (connection reset, timeout), `refine.py` returns `reason=critic_error: ...` and the decompose layer treats it as `not improved` — feature gets rejected even though the refinement may have closed every gap | `generate/refine.py` (the path that sets `failure_reason="critic_error: ..."`) and `generate/decompose.py` (the consumer that REJECTS on this) | On critic error, retry up to 3× with backoff. If the retries all fail, fall back to "accept the refinement and skip the re-grade" rather than rejecting the feature outright — the original critic call already flagged the gaps, and the refinement is verified by `external_verify` independently |
+
+#### Other Rust observations from this run
+
+- **`__scoped_test_cmd` Rust regex misses non-`test_` named functions.**
+  `eval/languages/rust.py` looks for `^\+\s*fn\s+(test_|it_)[A-Za-z0-9_]+`. `it_` is JS/Mocha
+  not Rust. Idiomatic Rust tests use `#[test]` attribute on the line above, with ANY `fn`
+  name (e.g. anyhow has `fn macros_no_args`). Result is correct on anyhow only because
+  its convention happens to match `test_*`; brittle for ripgrep/clap/serde-json. Fix:
+  match on prior-line `#[test]` / `#[tokio::test]` / `#[rstest]` like SWE-smith's
+  `RustProfile._build_test_name_to_files_map`.
+
+- **`_extract_new_test_functions` is Python-only.** `validator.py:230` only matches
+  `+def test_…(`. For Rust/Go/JS it returns an empty list, so `runner.sh` falls back to
+  the unfiltered test command. Combined with `__scoped_test_cmd`, this can cause cargo
+  to compile the entire workspace per check rather than just the relevant binaries.
+
+- **Per-task `runner.sh` written by `onboard.RUNNER_SH_TEMPLATE` has unrendered `{{`
+  braces** — leftover Python f-string formatting brackets that never got `.format()`-ed.
+  Bash happens to parse `cleanup() {{ ... }}` as a nested brace group, so it works,
+  but it's confusing in code review. The actual in-image runner.sh is the universal one
+  from `runners.py`, so this file in `dataset_unverified/<task>/runner.sh` is unused.
+
+- **Gemini API was the bottleneck, not the pipeline.** Stage 4 success rate dropped
+  from 100% (flask v1.2) to ~20% (anyhow): 2 of 5 tasks failed with API errors before
+  producing any feature, and the remaining 3 produced 0 additional features after the
+  seed. Whether this is Gemini load-shedding or a flash-3 quirk is unclear; either way
+  v1.3 should not assume LLM calls succeed.
+
+#### v1.3 goals updated
+
+Add (highest-leverage first):
+
+7. **LLM resilience layer.** Every LLM call site wraps in `tenacity.retry` (≤3
+   attempts, exponential backoff) with explicit `timeout=` kwarg. Critic errors
+   fall back to "accept refinement, skip re-grade" rather than reject the feature.
+8. **Don't rmtree on controller exception.** Stage-4 prune counts on-disk features
+   when `r.get("features")` is None.
+9. **Language-aware test extraction everywhere.** `_extract_new_test_functions`
+   and `__scoped_test_cmd` should dispatch by `runner_type`, mirroring the
+   `TEST_FILE_REGEX` machinery in `eval/languages/`.
+10. **cargo result parser correctness regression test.** Add a unit test for
+    `_parse_results` against captured cargo-test output with multiple `test result:`
+    lines, since the existing test suite didn't catch the silent 0-passed bug.
+
 ---
 
 ## §5 Prompt redesigns for v1.1

@@ -452,10 +452,21 @@ def stage_generate(run_dir: Path, config: dict) -> dict:
     #   between features)
     # Tasks where SOME pairs conflict and others merge cleanly are kept --
     # we try for full pairwise conflicts but do not require it.
+    #
+    # When the controller raises (e.g. transient Gemini API reset), `r` lacks
+    # a `features` key. Don't conflate that with "0 features" — features
+    # accepted earlier are already on disk; count them so we don't rmtree
+    # accepted work just because the final controller call exploded.
     pruned = 0
     for r in results:
         task_dir = dataset_dir / repo_name / f"task{r['task_id']}"
-        if r.get("features", 0) < 2:
+        feature_count = r.get("features")
+        if feature_count is None and task_dir.exists():
+            feature_count = sum(
+                1 for p in task_dir.iterdir()
+                if p.is_dir() and p.name.startswith("feature")
+            )
+        if (feature_count or 0) < 2:
             reason = "single-feature"
         elif r.get("conflict_pairs", 0) < 1:
             reason = "no-pair-conflicts"
