@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The ensure! macro currently requires a comma to separate the condition from the error message and its arguments, e.g., `ensure!(condition, \"error message\")`. It should be updated to support a fat arrow `=>` as an alternative separator.",
+      "is_pinned": true,
+      "evidence": "test_fat_arrow: uses the => syntax in ensure! macro calls.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This syntax should be supported for both simple boolean conditions and the \"fancy\" comparison-based assertions (e.g., ==, <, !=) that the macro performs.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Tests for simple boolean conditions (e.g., ensure!(v.is_empty() => ...)), comparison operators other than == (e.g., <, !=), and success cases where the condition is true."
+    },
+    {
+      "claim_from_md": "When the fat arrow is used, it replaces the first comma that would normally follow the condition.",
+      "is_pinned": true,
+      "evidence": "test_fat_arrow: demonstrates the syntax where => replaces the comma after the condition.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The behavior upon failure should remain unchanged: the macro should return an Err containing the formatted message.",
+      "is_pinned": true,
+      "evidence": "test_fat_arrow: asserts that the result is an error and checks the formatted error message string.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The existing comma-separated syntax must continue to work as before.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test case using the traditional comma-separated syntax (e.g., ensure!(condition, \"message\")) to verify no regressions."
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 3,
+  "claims_unpinned": 2,
+  "cost": 0.039886,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
