@@ -1,0 +1,315 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index cc29b2c..4f74445 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -57,7 +57,7 @@ jobs:
+     strategy:
+       fail-fast: false
+       matrix:
+-        rust: [1.67.0, 1.65.0, 1.52.0, 1.51.0]
++        rust: [1.68.0]
+     timeout-minutes: 45
+     steps:
+       - uses: actions/checkout@v6
+diff --git a/Cargo.toml b/Cargo.toml
+index 9cfcfdf..eb58508 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -9,7 +9,7 @@ edition = "2018"
+ keywords = ["error", "error-handling"]
+ license = "MIT OR Apache-2.0"
+ repository = "https://github.com/dtolnay/anyhow"
+-rust-version = "1.51"
++rust-version = "1.68"
+ 
+ [features]
+ default = ["std"]
+diff --git a/build.rs b/build.rs
+index 01f3b88..2086d29 100644
+--- a/build.rs
++++ b/build.rs
+@@ -1,3 +1,5 @@
++#![allow(clippy::uninlined_format_args)]
++
+ use std::env;
+ use std::ffi::OsString;
+ use std::fs;
+@@ -62,9 +64,8 @@ fn main() {
+         }
+     }
+ 
+-    let rustc = match rustc_minor_version() {
+-        Some(rustc) => rustc,
+-        None => return,
++    let Some(rustc) = rustc_minor_version() else {
++        return;
+     };
+ 
+     if rustc >= 80 {
+@@ -72,30 +73,11 @@ fn main() {
+         println!("cargo:rustc-check-cfg=cfg(anyhow_nightly_testing)");
+         println!("cargo:rustc-check-cfg=cfg(anyhow_no_clippy_format_args)");
+         println!("cargo:rustc-check-cfg=cfg(anyhow_no_core_error)");
+-        println!("cargo:rustc-check-cfg=cfg(anyhow_no_core_unwind_safe)");
+-        println!("cargo:rustc-check-cfg=cfg(anyhow_no_fmt_arguments_as_str)");
+-        println!("cargo:rustc-check-cfg=cfg(anyhow_no_unsafe_op_in_unsafe_fn_lint)");
+         println!("cargo:rustc-check-cfg=cfg(error_generic_member_access)");
+         println!("cargo:rustc-check-cfg=cfg(std_backtrace)");
+     }
+ 
+-    if rustc < 52 {
+-        // core::fmt::Arguments::as_str
+-        // https://blog.rust-lang.org/2021/05/06/Rust-1.52.0.html#stabilized-apis
+-        println!("cargo:rustc-cfg=anyhow_no_fmt_arguments_as_str");
+-
+-        // #![deny(unsafe_op_in_unsafe_fn)]
+-        // https://github.com/rust-lang/rust/issues/71668
+-        println!("cargo:rustc-cfg=anyhow_no_unsafe_op_in_unsafe_fn_lint");
+-    }
+-
+-    if rustc < 56 {
+-        // core::panic::{UnwindSafe, RefUnwindSafe}
+-        // https://blog.rust-lang.org/2021/10/21/Rust-1.56.0.html#stabilized-apis
+-        println!("cargo:rustc-cfg=anyhow_no_core_unwind_safe");
+-    }
+-
+-    if !error_generic_member_access && cfg!(feature = "std") && rustc >= 65 {
++    if !error_generic_member_access && cfg!(feature = "std") {
+         // std::backtrace::Backtrace
+         // https://blog.rust-lang.org/2022/11/03/Rust-1.65.0.html#stabilized-apis
+         println!("cargo:rustc-cfg=std_backtrace");
+diff --git a/src/error.rs b/src/error.rs
+index b15c383..77930a9 100644
+--- a/src/error.rs
++++ b/src/error.rs
+@@ -12,14 +12,36 @@ use core::fmt::{self, Debug, Display};
+ use core::mem::ManuallyDrop;
+ #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
+ use core::ops::{Deref, DerefMut};
+-#[cfg(not(anyhow_no_core_unwind_safe))]
+ use core::panic::{RefUnwindSafe, UnwindSafe};
+ use core::ptr;
+ use core::ptr::NonNull;
+-#[cfg(all(feature = "std", anyhow_no_core_unwind_safe))]
+-use std::panic::{RefUnwindSafe, UnwindSafe};
++use core::panic::Location;
+ 
+ impl Error {
++    #[doc(hidden)]
++    pub fn __anyhow_ptr_modernization_check() {
++        let i = 0;
++        let p: *const i32 = &i;
++        let _ = p.cast_mut();
++        let m: *mut i32 = p.cast_mut();
++        let _ = m.cast_const();
++    }
++
++    pub fn tag(&self) -> u64 {
++        unsafe { (*self.inner.ptr.as_ptr()).tag }
++    }
++
++    pub fn has_tag(&self) -> bool {
++        self.tag() != 0
++    }
++
++    pub fn set_tag(&mut self, tag: u64) {
++        unsafe { (*self.inner.ptr.as_ptr()).tag = tag; }
++    }
++
++    pub fn location(&self) -> Option<&'static Location<'static>> {
++        unsafe { (*self.inner.ptr.as_ptr()).location }
++    }
+     /// Create a new error object from any error type.
+     ///
+     /// The error type must be threadsafe and `'static`, so that the `Error`
+@@ -29,6 +51,7 @@ impl Error {
+     /// created here to ensure that a backtrace exists.
+     #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
+     #[cold]
++    #[track_caller]
+     #[must_use]
+     pub fn new<E>(error: E) -> Self
+     where
+@@ -76,6 +99,7 @@ impl Error {
+     /// }
+     /// ```
+     #[cold]
++    #[track_caller]
+     #[must_use]
+     pub fn msg<M>(message: M) -> Self
+     where
+@@ -139,6 +163,7 @@ impl Error {
+     /// ```
+     #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
+     #[cold]
++    #[track_caller]
+     #[must_use]
+     pub fn from_boxed(boxed_error: Box<dyn StdError + Send + Sync + 'static>) -> Self {
+         let backtrace = backtrace_if_absent!(&*boxed_error);
+@@ -147,6 +172,7 @@ impl Error {
+ 
+     #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
+     #[cold]
++    #[track_caller]
+     pub(crate) fn construct_from_std<E>(error: E, backtrace: Option<Backtrace>) -> Self
+     where
+         E: StdError + Send + Sync + 'static,
+@@ -170,6 +196,7 @@ impl Error {
+     }
+ 
+     #[cold]
++    #[track_caller]
+     pub(crate) fn construct_from_adhoc<M>(message: M, backtrace: Option<Backtrace>) -> Self
+     where
+         M: Display + Debug + Send + Sync + 'static,
+@@ -260,6 +287,7 @@ impl Error {
+ 
+     #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
+     #[cold]
++    #[track_caller]
+     pub(crate) fn construct_from_boxed(
+         error: Box<dyn StdError + Send + Sync>,
+         backtrace: Option<Backtrace>,
+@@ -293,6 +321,7 @@ impl Error {
+     // Unsafe because the given vtable must have sensible behavior on the error
+     // value of type E.
+     #[cold]
++    #[track_caller]
+     unsafe fn construct<E>(
+         error: E,
+         vtable: &'static ErrorVTable,
+@@ -302,6 +331,8 @@ impl Error {
+         E: StdError + Send + Sync + 'static,
+     {
+         let inner: Box<ErrorImpl<E>> = Box::new(ErrorImpl {
++            tag: 0,
++            location: Some(Location::caller()),
+             vtable,
+             backtrace,
+             _object: error,
+@@ -371,6 +402,7 @@ impl Error {
+     /// }
+     /// ```
+     #[cold]
++    #[track_caller]
+     #[must_use]
+     pub fn context<C>(self, context: C) -> Self
+     where
+@@ -697,6 +729,7 @@ where
+     E: StdError + Send + Sync + 'static,
+ {
+     #[cold]
++    #[track_caller]
+     fn from(error: E) -> Self {
+         let backtrace = backtrace_if_absent!(&error);
+         Error::construct_from_std(error, backtrace)
+@@ -782,7 +815,7 @@ where
+     // Attach E's native StdError vtable onto a pointer to self._object.
+     let unerased_ref = e.cast::<ErrorImpl<E>>();
+     Ref::from_raw(unsafe {
+-        NonNull::new_unchecked(ptr::addr_of!((*unerased_ref.as_ptr())._object) as *mut E)
++        NonNull::new_unchecked(ptr::addr_of!((*unerased_ref.as_ptr())._object).cast_mut())
+     })
+ }
+ 
+@@ -819,7 +852,7 @@ where
+         let unerased_ref = e.cast::<ErrorImpl<E>>();
+         Some(
+             Ref::from_raw(unsafe {
+-                NonNull::new_unchecked(ptr::addr_of!((*unerased_ref.as_ptr())._object) as *mut E)
++                NonNull::new_unchecked(ptr::addr_of!((*unerased_ref.as_ptr())._object).cast_mut())
+             })
+             .cast::<()>(),
+         )
+@@ -935,6 +968,8 @@ where
+ // repr C to ensure that E remains in the final position.
+ #[repr(C)]
+ pub(crate) struct ErrorImpl<E = ()> {
++    pub(crate) tag: u64,
++    pub(crate) location: Option<&'static Location<'static>>,
+     vtable: &'static ErrorVTable,
+     backtrace: Option<Backtrace>,
+     // NOTE: Don't use directly. Use only through vtable. Erased type may have
+@@ -945,8 +980,8 @@ pub(crate) struct ErrorImpl<E = ()> {
+ // Reads the vtable out of `p`. This is the same as `p.as_ref().vtable`, but
+ // avoids converting `p` into a reference.
+ unsafe fn vtable(p: NonNull<ErrorImpl>) -> &'static ErrorVTable {
+-    // NOTE: This assumes that `ErrorVTable` is the first field of ErrorImpl.
+-    unsafe { *(p.as_ptr() as *const &'static ErrorVTable) }
++    // NOTE: This assumes that ErrorVTable is after the tag and location.
++    unsafe { *ptr::addr_of!((*p.as_ptr()).vtable) }
+ }
+ 
+ // repr C to ensure that ContextError<C, E> has the same layout as
+@@ -1085,8 +1120,5 @@ impl AsRef<dyn StdError> for Error {
+     }
+ }
+ 
+-#[cfg(any(feature = "std", not(anyhow_no_core_unwind_safe)))]
+ impl UnwindSafe for Error {}
+-
+-#[cfg(any(feature = "std", not(anyhow_no_core_unwind_safe)))]
+ impl RefUnwindSafe for Error {}
+diff --git a/src/lib.rs b/src/lib.rs
+index d89b6e7..74e76b4 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1,5 +1,6 @@
+ //! [![github]](https://github.com/dtolnay/anyhow)&ensp;[![crates-io]](https://crates.io/crates/anyhow)&ensp;[![docs-rs]](https://docs.rs/anyhow)
+ //!
++#![allow(clippy::needless_doctest_main)]
+ //! [github]: https://img.shields.io/badge/github-8da0cb?style=for-the-badge&labelColor=555555&logo=github
+ //! [crates-io]: https://img.shields.io/badge/crates.io-fc8d62?style=for-the-badge&labelColor=555555&logo=rust
+ //! [docs-rs]: https://img.shields.io/badge/docs.rs-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs
+@@ -209,12 +210,7 @@
+ #![doc(html_root_url = "https://docs.rs/anyhow/1.0.100")]
+ #![cfg_attr(error_generic_member_access, feature(error_generic_member_access))]
+ #![no_std]
+-#![deny(dead_code, unused_imports, unused_mut)]
+-#![cfg_attr(
+-    not(anyhow_no_unsafe_op_in_unsafe_fn_lint),
+-    deny(unsafe_op_in_unsafe_fn)
+-)]
+-#![cfg_attr(anyhow_no_unsafe_op_in_unsafe_fn_lint, allow(unused_unsafe))]
++#![deny(dead_code, unsafe_op_in_unsafe_fn, unused_imports, unused_mut)]
+ #![allow(
+     clippy::doc_markdown,
+     clippy::elidable_lifetime_names,
+@@ -233,6 +229,7 @@
+     clippy::redundant_else,
+     clippy::return_self_not_must_use,
+     clippy::struct_field_names,
++    clippy::uninlined_format_args,
+     clippy::unused_self,
+     clippy::used_underscore_binding,
+     clippy::wildcard_imports,
+@@ -684,13 +681,9 @@ pub mod __private {
+     #[doc(hidden)]
+     #[inline]
+     #[cold]
++    #[track_caller]
+     pub fn format_err(args: Arguments) -> Error {
+-        #[cfg(anyhow_no_fmt_arguments_as_str)]
+-        let fmt_arguments_as_str = None::<&str>;
+-        #[cfg(not(anyhow_no_fmt_arguments_as_str))]
+-        let fmt_arguments_as_str = args.as_str();
+-
+-        if let Some(message) = fmt_arguments_as_str {
++        if let Some(message) = args.as_str() {
+             // anyhow!("literal"), can downcast to &'static str
+             Error::msg(message)
+         } else {
+diff --git a/src/ptr.rs b/src/ptr.rs
+index 6a5ac8c..d4c48f1 100644
+--- a/src/ptr.rs
++++ b/src/ptr.rs
+@@ -113,7 +113,8 @@ where
+     }
+ 
+     pub fn as_ptr(self) -> *const T {
+-        self.ptr.as_ptr() as *const T
++        let p = self.ptr.as_ptr();
++        p.cast_const()
+     }
+ 
+     pub unsafe fn deref(self) -> &'a T {

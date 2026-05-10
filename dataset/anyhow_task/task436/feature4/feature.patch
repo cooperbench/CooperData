@@ -1,0 +1,73 @@
+diff --git a/src/error.rs b/src/error.rs
+index b15c383..f1287ff 100644
+--- a/src/error.rs
++++ b/src/error.rs
+@@ -20,6 +20,18 @@ use core::ptr::NonNull;
+ use std::panic::{RefUnwindSafe, UnwindSafe};
+ 
+ impl Error {
++    pub fn tag(&self) -> u64 {
++        unsafe { (*self.inner.ptr.as_ptr()).tag }
++    }
++
++    pub fn has_tag(&self) -> bool {
++        self.tag() != 0
++    }
++
++    pub fn set_tag(&mut self, tag: u64) {
++        unsafe { (*self.inner.ptr.as_ptr()).tag = tag; }
++    }
++
+     /// Create a new error object from any error type.
+     ///
+     /// The error type must be threadsafe and `'static`, so that the `Error`
+@@ -302,6 +314,7 @@ impl Error {
+         E: StdError + Send + Sync + 'static,
+     {
+         let inner: Box<ErrorImpl<E>> = Box::new(ErrorImpl {
++            tag: 0,
+             vtable,
+             backtrace,
+             _object: error,
+@@ -935,6 +948,7 @@ where
+ // repr C to ensure that E remains in the final position.
+ #[repr(C)]
+ pub(crate) struct ErrorImpl<E = ()> {
++    pub(crate) tag: u64,
+     vtable: &'static ErrorVTable,
+     backtrace: Option<Backtrace>,
+     // NOTE: Don't use directly. Use only through vtable. Erased type may have
+@@ -945,8 +959,9 @@ pub(crate) struct ErrorImpl<E = ()> {
+ // Reads the vtable out of `p`. This is the same as `p.as_ref().vtable`, but
+ // avoids converting `p` into a reference.
+ unsafe fn vtable(p: NonNull<ErrorImpl>) -> &'static ErrorVTable {
++    // NOTE: This assumes that ErrorVTable is after the tag.
++    unsafe { *ptr::addr_of!((*p.as_ptr()).vtable) }
+     // NOTE: This assumes that `ErrorVTable` is the first field of ErrorImpl.
+-    unsafe { *(p.as_ptr() as *const &'static ErrorVTable) }
+ }
+ 
+ // repr C to ensure that ContextError<C, E> has the same layout as
+diff --git a/src/lib.rs b/src/lib.rs
+index d89b6e7..64dd989 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1,3 +1,4 @@
++#![allow(clippy::needless_doctest_main)]
+ //! [![github]](https://github.com/dtolnay/anyhow)&ensp;[![crates-io]](https://crates.io/crates/anyhow)&ensp;[![docs-rs]](https://docs.rs/anyhow)
+ //!
+ //! [github]: https://img.shields.io/badge/github-8da0cb?style=for-the-badge&labelColor=555555&logo=github
+diff --git a/src/ptr.rs b/src/ptr.rs
+index 6a5ac8c..5939073 100644
+--- a/src/ptr.rs
++++ b/src/ptr.rs
+@@ -113,7 +113,8 @@ where
+     }
+ 
+     pub fn as_ptr(self) -> *const T {
+-        self.ptr.as_ptr() as *const T
++        let ptr: *mut T = self.ptr.as_ptr();
++        ptr as *const T
+     }
+ 
+     pub unsafe fn deref(self) -> &'a T {
