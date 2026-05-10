@@ -1,0 +1,168 @@
+{
+  "task": "sqlparse_task/task768",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 27,
+      "test_lines": 19,
+      "files_modified": [
+        "sqlparse/sql.py"
+      ],
+      "description": "**Title**: Support for SQL OVER clauses in Function tokens\n\nCurrently, `sqlparse` does not correctly handle SQL window functions that use an `OVER` clause (e.g., `RANK() OVER (PARTITION BY x)`). The `OVER` clause is often left as a separate set of tokens rather than being grouped into the `Function`\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 59,
+      "test_lines": 138,
+      "files_modified": [
+        "sqlparse/engine/grouping.py",
+        "sqlparse/sql.py"
+      ],
+      "description": "**Title**: Support IGNORE/RESPECT NULLS in Function tokens\n\nSQL functions, particularly window functions like `LEAD()`, `LAG()`, or `FIRST_VALUE()`, can include an `IGNORE NULLS` or `RESPECT NULLS` clause. Currently, `sqlparse` does not include these clauses within the `Function` token group, often \u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T18:44:21",
+      "cost": 0.1534771,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "no_feature_patch",
+      "failure_detail": "No feature patch found in container (agent may not have passed validation)",
+      "hints_given": "Target sqlparse/sql.py, specifically the Function class or how functions are parsed. Consider adding support for the FILTER (WHERE ...) clause which can be applied to aggregate functions, similar to how feature1 adds support for OVER clauses.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T18:48:19",
+      "cost": 0.18586345,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "no_feature_patch",
+      "failure_detail": "No feature patch found in container (agent may not have passed validation)",
+      "hints_given": "Target sqlparse/sql.py. Add support for the 'FILTER (WHERE ...)' clause to the Function class. This clause is used with aggregate functions (e.g., COUNT(*) FILTER (WHERE x > 0)). This should involve modifying how the Function class identifies its components or adding a new property/method to handle the FILTER part, similar to how feature1 handles the OVER clause. Ensure the parser recognizes the FILTER keyword following the function arguments.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T18:50:30",
+      "cost": 0.15393800000000002,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target sqlparse/sql.py. Add support for 'IGNORE NULLS' and 'RESPECT NULLS' clauses within the Function class. These clauses typically appear after the function arguments but before the OVER clause (e.g., 'LEAD(col) IGNORE NULLS OVER (...)'). You should add a method or property to the Function class to detect these clauses. This will likely conflict with feature1 because both features modify the Function class's internal structure and how it identifies its constituent parts (like arguments and trailing clauses).",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-10T18:59:08",
+      "cost": 0.004472,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": \"f1\",\n      \"f2\": \"f2\",\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the Function class's internal token structure and the get_parameters method to handle optional trailing clauses (OVER and IGNORE/RESPECT NULLS), requiring coordination on the grouping logic and token searching order.\"\n    }\n  ],\n  \"overall\": \"The pair presents a strong coordination challenge as both features extend the same SQL token type (Function) with different optional clauses that must coexist in a specific order.\",\n  \"suggestion\": \"Expand the benchmark with more pairs that modify the same grouping logic in sqlparse/engine/grouping.py, as this file is a central point for semantic conflicts.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T18:59:17",
+      "cost": 0.25612255000000006,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "weak_tests_after_refinement",
+      "failure_detail": "Conflicts with: [1, 2]",
+      "hints_given": "Target sqlparse/sql.py and sqlparse/engine/grouping.py. Add support for the 'WITHIN GROUP (ORDER BY ...)' clause to the Function class. This clause is used with ordered-set aggregate functions (e.g., PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY val)). This should involve modifying the Function class to identify this clause and potentially updating the grouping logic in grouping.py to ensure the WITHIN GROUP tokens are correctly associated with the Function token. This will likely conflict with feature1 and feature2 as they all modify how Function tokens are structured and parsed.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T19:07:13",
+      "cost": 0.16541009999999995,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "no_feature_patch",
+      "failure_detail": "No feature patch found in container (agent may not have passed validation)",
+      "hints_given": "Target sqlparse/sql.py and sqlparse/engine/grouping.py. Add support for the 'FILTER (WHERE ...)' clause to the Function class. This clause is used with aggregate functions, e.g., 'COUNT(*) FILTER (WHERE x > 0)'. \n1. In sqlparse/sql.py, update the Function class to recognize the FILTER clause. \n2. In sqlparse/engine/grouping.py, update the grouping logic (likely group_functions) to include the FILTER clause as part of the Function token when it follows the arguments.\nThis should conflict with feature1 (OVER clause) and feature2 (IGNORE NULLS) because all three modify how the Function token is constructed from a sequence of tokens in the grouping engine. Ensure you add comprehensive tests in a new test file.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T19:09:11",
+      "cost": 0.16994180000000003,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "no_feature_patch",
+      "failure_detail": "No feature patch found in container (agent may not have passed validation)",
+      "hints_given": "Target sqlparse/sql.py and sqlparse/engine/grouping.py. Add support for the 'FILTER (WHERE ...)' clause for aggregate functions. \nExample: 'COUNT(*) FILTER (WHERE id > 10)'.\n1. In `sqlparse/engine/grouping.py`, modify `group_functions` to recognize the 'FILTER' keyword and the following 'Parenthesis' as part of the `Function` token. This is similar to how `feature2` might have handled `IGNORE NULLS`.\n2. In `sqlparse/sql.py`, update the `Function` class to include the `FILTER` clause in its tokens and potentially add a `get_filter()` method.\nThis will conflict with `feature1` and `feature2` because they all modify the same grouping loop in `grouping.py` and the same `Function` class in `sql.py`. Ensure the tests cover cases with and without the FILTER clause, and cases where it's combined with OVER or IGNORE NULLS.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-10T19:11:49",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "too many consecutive failures (3 >= 3)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 1.1079229000000002,
+  "consecutive_failures": 3,
+  "final_feature_count": 2,
+  "conflict_pairs": 1,
+  "total_pairs": 1
+}
