@@ -372,6 +372,193 @@ the v1.2 known issues bite hardest. Likely candidates:
 - **Per-language stub generators** — for 4.5d discrimination probe;
   Go, Rust, JS, TS in addition to Python.
 
+### v1.3 — additional cons surfaced from `dtolnay/anyhow` (first Rust run, 2026-05-09)
+
+Three deterministic Rust-readiness bugs and two LLM-resilience gaps that
+v1.2 silently suffered. Fixed in this commit; documenting here so v1.3
+doesn't regress them.
+
+| Class | What broke | Where | Fix |
+|---|---|---|---|
+| Rust test-file classification | `TEST_FILE_REGEX = r"_test\.rs$"` — Go convention copy-pasted into the Rust language module. anyhow's tests live at `tests/test_*.rs`; **none** matched. The agent's tests-only attempts fell through and validate_feature.sh produced misleading errors | `eval/languages/rust.py:5` | `(^|/)tests/.*\.rs$\|(^|/)test_[^/]*\.rs$\|_test\.rs$`, then OR'd with the existing `_COMMON_PATH_REGEX` |
+| cargo result parser silently returns 0 | (a) pytest regex `r"(\d+) passed"` matched the **first** "test result: ok. 0 passed; …" line in cargo's per-binary output and exited the parser at `passed=0`; (b) the cargo fallback used `re.search` (first match) instead of `findall` (sum across binaries). When `cargo test <name>` runs the same filter against N test binaries and only one binary contains the test, the parser saw only the empty binary's `0 passed; 0 failed` and reported the feature as failing | `eval/sandbox.py:_parse_results` (was 506-556) | Reorder cargo above pytest; use `re.findall` and sum passed/failed across all `test result:` lines |
+| Stage-4 prune deletes accepted features when controller crashes | When the controller raises (e.g. transient `litellm.APIConnectionError`), the result dict has no `features` key. The prune treated `r.get("features", 0)` as 0 < 2 → `shutil.rmtree(task_dir)`, deleting feature1+feature3 that had already been written and verified to disk | `generation/pipeline.py:455` | If `features` is missing, fall back to counting on-disk `featureN/` subdirs |
+| LLM call hangs forever | Three separate hangs observed during `dtolnay/anyhow`: (1) refinement agent stuck in HTTP recv to Gemini for 24min before manual kill; (2) combine agent same pattern, 27min idle with one ESTABLISHED TCP and no log output; (3) Connection-Reset-by-Peer that succeeded the retry but lost the work in critic re-grade. Pipeline has no per-LLM-call timeout, only per-task `--timeout` (default 600s) which doesn't bound a single hung request | LiteLLM call sites under `expand.agent`, `decompose.agent`, `combined.py`, `validate/critic.py`, `generate/refine.py` | Pass an explicit `timeout=` kwarg to litellm.completion (~120s/call), wrap critic+refine LLM calls in retry-with-backoff using `tenacity`, and surface the per-call timeout via `--llm-timeout` |
+| Critic re-grade error fails open as "no improvement" | When the post-refinement critic LLM call errors (connection reset, timeout), `refine.py` returns `reason=critic_error: ...` and the decompose layer treats it as `not improved` — feature gets rejected even though the refinement may have closed every gap | `generate/refine.py` (the path that sets `failure_reason="critic_error: ..."`) and `generate/decompose.py` (the consumer that REJECTS on this) | On critic error, retry up to 3× with backoff. If the retries all fail, fall back to "accept the refinement and skip the re-grade" rather than rejecting the feature outright — the original critic call already flagged the gaps, and the refinement is verified by `external_verify` independently |
+
+#### Other Rust observations from this run
+
+- **`__scoped_test_cmd` Rust regex misses non-`test_` named functions.**
+  `eval/languages/rust.py` looks for `^\+\s*fn\s+(test_|it_)[A-Za-z0-9_]+`. `it_` is JS/Mocha
+  not Rust. Idiomatic Rust tests use `#[test]` attribute on the line above, with ANY `fn`
+  name (e.g. anyhow has `fn macros_no_args`). Result is correct on anyhow only because
+  its convention happens to match `test_*`; brittle for ripgrep/clap/serde-json. Fix:
+  match on prior-line `#[test]` / `#[tokio::test]` / `#[rstest]` like SWE-smith's
+  `RustProfile._build_test_name_to_files_map`.
+
+- **`_extract_new_test_functions` is Python-only.** `validator.py:230` only matches
+  `+def test_…(`. For Rust/Go/JS it returns an empty list, so `runner.sh` falls back to
+  the unfiltered test command. Combined with `__scoped_test_cmd`, this can cause cargo
+  to compile the entire workspace per check rather than just the relevant binaries.
+
+- **Per-task `runner.sh` written by `onboard.RUNNER_SH_TEMPLATE` has unrendered `{{`
+  braces** — leftover Python f-string formatting brackets that never got `.format()`-ed.
+  Bash happens to parse `cleanup() {{ ... }}` as a nested brace group, so it works,
+  but it's confusing in code review. The actual in-image runner.sh is the universal one
+  from `runners.py`, so this file in `dataset_unverified/<task>/runner.sh` is unused.
+
+- **Gemini API was the bottleneck, not the pipeline.** Stage 4 success rate dropped
+  from 100% (flask v1.2) to ~20% (anyhow): 2 of 5 tasks failed with API errors before
+  producing any feature, and the remaining 3 produced 0 additional features after the
+  seed. Whether this is Gemini load-shedding or a flash-3 quirk is unclear; either way
+  v1.3 should not assume LLM calls succeed.
+
+#### Worked example: critic-blind tautological tests (task436/feature3)
+
+The strongest concrete evidence for prioritising the deferred discrimination
+probe (4.5d) came from `anyhow_task/task436/feature3` after combine ran on
+2026-05-10:
+
+- **Feature**: a 100% behaviour-preserving refactor — replace
+  `as *mut E` / `as *const T` with `.cast_mut()` / `.cast_const()` in
+  `src/error.rs` and `src/ptr.rs`. feature.md explicitly states "the
+  observable behavior of the library […] should remain unchanged."
+- **Tests** (`tests/test_modernization.rs`): exercise `downcast_ref` and
+  `downcast_mut` and assert the returned values are correct.
+- **What the LLM critic said**: 4/4 claims pinned. Accepted, no refinement
+  needed.
+- **What stage-5 noop+oracle said** (`verification.json`):
+
+  ```
+  feature 3:
+    noop:   exit=0, expected_tests_passed=True, noop_is_valid=False
+    oracle: exit=0, expected_tests_passed=True, oracle_is_valid=True
+    verdict=False
+  ```
+
+  The tests pass against the **un-modified** code (because the original
+  pointer casts produce identical observable behaviour to `.cast_mut()`),
+  so noop_is_valid=False — the test suite cannot distinguish patched from
+  unpatched. The combined.patch is byte-correct; the conflict gate fires
+  correctly (1/1 pair); but `all_features_valid=False` keeps the task off
+  the promote queue.
+
+This is the v1.0 con table's first row ("Test compiles, doesn't exercise
+feature") in unmistakable form, and it slipped past v1.2's critic+refine
+because the LLM-level question "is this claim pinned?" answered "yes" — the
+claim *was* about preserved behaviour, and tests *did* assert preserved
+behaviour. The critic doesn't run a stub. Only the discrimination probe
+does.
+
+**Implication for v1.3:** 4.5d shouldn't be deferred; without it, refactor
+features ship as long as tests check the stated behaviour, regardless of
+whether the patch caused that behaviour. The probe is one extra container
+run per feature (no LLM call) — cheap relative to the full critic+refine
+loop, and would have rejected feature3 deterministically in stage 4.5.
+
+### v1.3 — additional cons surfaced from `agronholm/typeguard` (Python; Rosetta-emulated x86_64, 2026-05-10)
+
+First v1.2 run on a Python repo since flask. 110 PRs → 40 instances → 13
+candidates → 2 seeded; **task551 fully VERIFIED, task544 verification
+FAILED**. ~67 min wall, ~$2.30. Both per-task gates passed (4 features,
+4/6 conflict pairs each), but task544's combined.patch broke the base
+test suite — exposing failure classes that v1.2's per-feature checks miss.
+
+The cons below are framed by **reusability impact**: each one will recur
+on the next Python/Go/JS/Rust repo unless fixed. **All seven shipped in
+this commit**; the goals list below documents what to keep an eye on as
+the new behaviour rolls out.
+
+| Class | What broke | Where | Fix |
+|---|---|---|---|
+| Profile claims a Docker image that doesn't exist on Hub | SWE-smith profile for `agronholm/typeguard` reports `swebench/swesmith.arm64.agronholm_1776_typeguard.b6a7e438` (driven by registry's `org_dh='swebench', arch='arm64'` fields). That image is unpublished — only `jyangballin/swesmith.x86_64.agronholm_1776_typeguard.b6a7e438` exists. Stage 0 hard-fails on `docker pull` with no actionable error. Native arm64 build is also blocked: `PythonProfile.build_image` hardcodes `BASE_IMAGE_KEY = f"{ORG_NAME_DH}/swesmith.x86_64"` regardless of `--arch`, AND the base image `swebench/swesmith.arm64` itself isn't on Hub. **Reusability impact: every future repo whose profile reports arm64-only-on-paper will hard-fail Stage 0 on Mac/M-series hosts.** | `cooperdata/utils.py:resolve_repo_config` (consumes profile blindly); `convert_swesmith.convert_repo_base` (hard-pulls without fallback) | Probe Docker Hub for the profile's `image_name`; on 404 fall back to the `jyangballin/x86_64` variant + `DOCKER_DEFAULT_PLATFORM=linux/amd64`. Log one `WARN: profile image not on Hub, using x86_64 + Rosetta (≈3-10× slower)` line so reviewers know |
+| `--swesmith-image` override at Stage 0 doesn't propagate to Stages 1-5 | After overriding at Stage 0, `cooperdata.generation.pipeline --repo …` re-resolved from the profile and logged `swesmith=swebench/swesmith.arm64.agronholm_1776_typeguard.b6a7e438` — the image that doesn't exist. It worked by luck (the pipeline uses `akhatua/cooperbench-typeguard:base`, not the SWE-smith image directly), but any future code path that re-pulls would crash, and the bogus log line will mislead anyone debugging. **Reusability impact: every batch run that splits Stage 0 from Stages 1-5 carries a stale image reference in its logs.** | `cooperdata.generation.pipeline._main` has no `--swesmith-image` flag | Either (a) accept `--swesmith-image` on the pipeline CLI and stash on `RepoConfig`, or (b) cache the resolved image at Stage 0 by labelling the cooperbench base image (`LABEL cooperdata.swesmith_image=…`) and look it up later |
+| Strong-model combine retry was implemented in v1.2 but dormant by default | PIPELINE.md v1.0 §Pros says "Strong-model retry rescues most combined.patch failures." Reality (initial diagnosis was incomplete): the retry branch exists at `pipeline.py:563-578` but its trigger condition is `strong_model != model`, AND the default config sets both to `gemini/gemini-3-flash-preview` — so the equality check is False and the retry never fires. task544's verification failed; no retry was attempted. **Reusability impact: every default-config run since v1.2 has had the safety net silently disabled** | `cooperdata/generation/pipeline.py:524-525` (defaults made retry dormant) + missing CLI knob | Default `--strong-model` to `gemini/gemini-3-pro` so the retry actually fires. Promote it to a documented CLI flag (set to empty string to disable). Make retry-eligible failures explicit: `combined_test_failure` and `combined_regressed_parametrization` only — `combined_collection_error` and `some_feature_invalid` are not model-quality bugs and would just burn 3× cost |
+| Combine writes a patch that breaks the BASE test suite when one feature ships a non-default mode | task544 feature3 added a `strict_typeddict` config option. In combined.patch the strict mode was effectively on, rejecting every existing TypedDict fixture — broke 5 base tests (`test_typed_dict[typing-correct]`, etc.). Combine MSA's in-container `validate.sh` passed because it only runs each feature's `expected_tests`, not the unfiltered suite. `verify_task` (host-side, post-agent) caught the regression but only after the agent had submitted. **Reusability impact: any repo whose features include strict-mode flags, deprecations, or behaviour toggles can regress base tests this way. Will recur for any config-knob feature, in any language.** | `combined._build_prompt` doesn't enforce backward-compatibility; in-container `validate.sh` only checks per-feature `expected_tests` | Add a `validate_full_suite.sh` step in the combine container that runs the unfiltered test command and fails the agent if any previously-passing test now fails. Add to combine prompt: "After applying combined.patch, the FULL existing test suite must pass. Defaults for any new config knob MUST preserve pre-feature behaviour." |
+| Combine drops one half of a paired parametrization | task544 combined.patch handled `typing.Required` but not `typing_extensions.Required` — `test_required_*[typing]` passed, `[typing_extensions]` failed. The original feature.patch (pre-combine) handled both; per-feature noop+oracle had passed. The combine MSA edited the typing path and forgot the parameter twin. **Reusability impact: every repo with parametrized tests — `pytest.mark.parametrize` (Python), table-driven tests (Go), `#[rstest]` (Rust), `describe.each` (JS) — will lose half a fix this way.** | `combined._build_prompt` doesn't surface paired identifiers | When per-test-id pass rate in combined verification is *strictly less than* the same id's pass rate in single-feature oracle verification, surface a distinct `combined_regressed_parametrization` failure class. Optionally pre-extract paired identifiers from each `tests.patch` and bake into the combine prompt as "must continue to pass: …" |
+| `verify_task` collapses test-collection errors into the generic `verification_failed` | task544 feature4 in combined verification exited with code 2 (pytest collection error: the new test file failed to import). The pipeline reported `failure_reason="verification_failed"` — same as a normal test failure. Reviewers can't tell "tests imported and N failed" from "tests didn't even import" without opening `verification.json`. **Reusability impact: every language has an "import error" exit (pytest=2, cargo=101, go=2, node=1) and the current grouping conflates them all.** | `cooperdata/generation/generate/combined.py:283-289` (failure_reason ladder is uniform on `combined_ok=False`) | Distinguish `combined_collection_error` from `combined_test_failure` based on the runner-specific exit code that means "tests didn't load" |
+| Pipeline log noise: `=== Step 1: Extracting patches ===` lines bleed into host log | An agent helper script prints `=== Step 1: Extracting patches ===` to stdout; `subprocess.run(... capture_output=True)` buffers and dumps it into the host log unprefixed. The `===` anchor is exactly what reviewers and the `/pipeline` skill's `Monitor` filters use to track stage transitions, so the noise eats the signal. The log gets ~50+ such lines per task. **Reusability impact: observability tooling (filters, dashboards, this skill's monitor) breaks on every run, not just this one.** | helper script(s) invoked from `expand`/`combined`/`refine` (grep for `Extracting patches`) | Either (a) prefix the helper's output with `[agent-helper]` before re-emitting from the host, or (b) drop the `===` markers from the helper script — they're meant for human readability inside the container, not for the host log |
+
+#### Other typeguard observations
+
+- **Refinement agent hits `LimitsExceeded` (40 steps) routinely.** 3+ occurrences
+  in 90 min (task551 f3 + f5, task544 f4). Agent burns its step budget before
+  submitting. Refinement is narrower-scope than generation — either raise its
+  step budget specifically (e.g. 80 steps), or accept that `LimitsExceeded` is
+  the common case and don't log it as WARN.
+- **`features=N/M` (from `eval/verify.py` DONE summary) and `features=False`
+  (from `combined.py` WARNING) refer to different criteria.** Both report per-feature
+  validation, but reviewers see them as inconsistent. Pick one signal and use
+  it consistently across the pipeline.
+- **`verification.json` per-feature entries have `ok=None`.** The schema
+  doesn't populate a final boolean; reviewers parse noop/oracle exit codes
+  themselves. Add an `ok: bool` field per feature so PR templates can render
+  a clean ✓/✗ checklist without re-deriving the verdict.
+- **`assess_quality` verdicts still informational.** Same as flask v1.2;
+  noted for completeness.
+
+#### v1.3 goals updated
+
+Add (highest-leverage first):
+
+7. **LLM resilience layer.** Every LLM call site wraps in `tenacity.retry` (≤3
+   attempts, exponential backoff) with explicit `timeout=` kwarg. Critic errors
+   fall back to "accept refinement, skip re-grade" rather than reject the feature.
+8. **Don't rmtree on controller exception.** Stage-4 prune counts on-disk features
+   when `r.get("features")` is None.
+9. **Language-aware test extraction everywhere.** `_extract_new_test_functions`
+   and `__scoped_test_cmd` should dispatch by `runner_type`, mirroring the
+   `TEST_FILE_REGEX` machinery in `eval/languages/`.
+10. **cargo result parser correctness regression test.** Add a unit test for
+    `_parse_results` against captured cargo-test output with multiple `test result:`
+    lines, since the existing test suite didn't catch the silent 0-passed bug.
+11. **(shipped)** Profile→image resolution probes Hub before pulling. When the
+    SWE-smith profile's `image_name` 404s on Docker Hub, `convert_repo_base`
+    falls back to the `jyangballin/x86_64` variant + sets
+    `DOCKER_DEFAULT_PLATFORM=linux/amd64` automatically with one WARN line.
+    Removes the manual `--swesmith-image` step for every Mac/M-series Stage 0.
+    (`convert_swesmith.py:_hub_image_exists` + `_x86_64_fallback`.)
+12. **(shipped)** Stage-0 `--swesmith-image` override propagates to Stages 1-5
+    automatically via the `swesmith.source` label baked into the cooperbench
+    base image. `resolve_repo_config` reads the label first and only falls
+    back to the profile's default if absent. (`utils.py:_swesmith_image_from_base_label`.)
+13. **(shipped)** Strong-model combine retry now actually fires by default.
+    `--strong-model` defaults to `gemini/gemini-3-pro-preview` (the pro pair
+    to `gemini-3-flash-preview`; the bare `gemini-3-pro` 404s on v1alpha —
+    typeguard run 2026-05-10 caught this and burned ~$1 on failed retries
+    before the rename); retry triggers only
+    on `combined_test_failure` or `combined_regressed_parametrization`
+    (skipping `combined_collection_error` and `some_feature_invalid` — not
+    model-quality bugs). Failed first attempt is preserved as
+    `combined.candidate.first_attempt.patch` for audit. Pass `--strong-model ""`
+    to disable. (`pipeline.py:combine_stage` + new flag.)
+14. **(shipped)** Full-test-suite backward-compat check. After per-feature
+    combined verify, the pipeline captures the unfiltered test suite on the
+    base image, then re-runs with combined.patch applied; any previously-
+    passing test that now fails sets `failure_reason="combined_breaks_base_suite"`.
+    Combine prompt now includes a "Backward compatibility" section that
+    surfaces this contract to the agent. Default-on; opt out via
+    `--no-full-suite-check` for repos with very slow suites. (`verify.py:verify_full_suite`.)
+15. **(shipped)** Collection-error failure class distinguished from
+    test-failure. `verify.py:COLLECTION_ERROR_EXIT_CODES` maps runner_type to
+    the exit codes that mean "tests didn't load" (pytest=2, cargo=101, go=2);
+    `verify_combined` surfaces this per-feature; `combined.py` failure ladder
+    sets `failure_reason="combined_collection_error"` distinctly from
+    `combined_test_failure`. JS exit codes are too overloaded to disambiguate
+    cleanly — left for follow-up.
+16. **(shipped)** `===` markers stripped from agent helper-script output.
+    `expand.py` and `refine.py` heredoc scripts now use `[validate-feature]`
+    and `[validate-refine]` prefixes so the pipeline's own `=== Stage N:`
+    anchors don't collide with helper noise.
+17. **(shipped)** Per-test-id pass-rate regression check in `verify_task`.
+    When any test id passed in single-feature oracle but fails in combined
+    per-feature verification, the verify report surfaces it as
+    `regressed_tests` per feature and aggregates into a
+    `combined_regressed_parametrization` summary flag. Catches the
+    typing/typing\_extensions twin-drop class deterministically (validated
+    against the stored task544 verification.json: feature1 has 2 regressions,
+    feature3 has 27, all matching the diagnosis).
+
 ---
 
 ## §5 Prompt redesigns for v1.1

@@ -121,7 +121,7 @@ fi
 BASE_SHA=$(cat /patches/.base_sha)
 
 # ── Step 1: Extract patches from current changes ──────────────────────────
-echo "=== Step 1: Extracting patches ==="
+echo "[validate-feature] step 1: extracting patches"
 
 git add -A
 
@@ -172,7 +172,7 @@ echo "Tests patch: $(wc -l < /patches/candidate_tests.patch) lines"
 
 # ── Step 2: Run tests via the language-aware runner ─────────────────────────
 echo ""
-echo "=== Step 2: Running tests via runner.sh (full output in $LOG) ==="
+echo "[validate-feature] step 2: running tests via runner.sh (full output in $LOG)"
 
 git checkout "$BASE_SHA" --force 2>/dev/null
 git reset --hard 2>/dev/null
@@ -189,7 +189,7 @@ echo "Tests: PASSED"
 
 # ── Step 3: Check merge conflicts with existing features ──────────────────
 echo ""
-echo "=== Step 3: Checking for merge conflicts ==="
+echo "[validate-feature] step 3: checking for merge conflicts"
 
 git config user.email "expand@cooperdata.local" 2>/dev/null || true
 git config user.name "CooperBench Expander" 2>/dev/null || true
@@ -252,7 +252,7 @@ fi
 
 # ── Step 4: Verify expected_tests.txt declaration ─────────────────────────
 echo ""
-echo "=== Step 4: expected_tests.txt declaration ==="
+echo "[validate-feature] step 4: expected_tests.txt declaration"
 
 if [ ! -f /patches/expected_tests.txt ]; then
     echo "ERROR: /patches/expected_tests.txt is missing."

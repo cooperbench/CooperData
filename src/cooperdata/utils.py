@@ -78,6 +78,36 @@ _REGISTRY_CACHE = None
 _PROFILE_CACHE: dict[str, object] = {}
 
 
+def _swesmith_image_from_base_label(repo_name: str, *, registry: str | None = None) -> str | None:
+    """Read the ``swesmith.source`` label baked into the cooperbench base image.
+
+    Stage 0 (``convert_swesmith base``) labels the base image with the
+    SWE-smith image it was built from — including any --swesmith-image
+    override or Hub-probe fallback to jyangballin/x86_64. Stage 1+ should
+    prefer this label over the profile's default so an override at Stage 0
+    propagates to subsequent stages without requiring the user to re-pass
+    ``--swesmith-image`` to the pipeline call.
+
+    Returns the labelled image, or None if the base image isn't present
+    locally or has no label.
+    """
+    import subprocess as _subprocess
+    base = get_base_image_name(repo_name, registry=registry)
+    try:
+        r = _subprocess.run(
+            ["docker", "inspect", "-f",
+             '{{ index .Config.Labels "swesmith.source" }}', base],
+            capture_output=True, text=True, check=False, timeout=10,
+        )
+        if r.returncode == 0:
+            label = r.stdout.strip()
+            if label and label != "<no value>":
+                return label
+    except Exception:
+        pass
+    return None
+
+
 def load_swesmith_registry():
     """Return swesmith.profiles.registry or None if unavailable.  Cached."""
     global _REGISTRY_CACHE
@@ -216,7 +246,15 @@ def resolve_repo_config(
         install_cmd = " && ".join(profile_icmd) if profile_icmd else ""
 
     if swesmith_image is None:
-        swesmith_image = getattr(profile, "image_name", None)
+        # Prefer the swesmith.source label from the existing cooperbench
+        # base image (Stage 0 may have already resolved a fallback like
+        # jyangballin/x86_64) before falling back to the profile's default.
+        # This propagates Stage 0 --swesmith-image overrides to Stage 1+
+        # automatically — see v1.3 typeguard cons #2.
+        swesmith_image = (
+            _swesmith_image_from_base_label(resolved_name)
+            or getattr(profile, "image_name", None)
+        )
 
     return RepoConfig(
         repo=repo,

@@ -107,6 +107,23 @@ from ALL features pass.
 
 Do NOT stop until every runner.sh call has exited 0 and you have printed COMBINED_DONE.
 
+## Backward compatibility (verified post-submit by the host)
+
+After applying combined.patch, the FULL existing test suite must still
+pass — not just each feature's expected_tests. If a feature introduces a
+new mode (config flag, strict variant, deprecation), the DEFAULT
+behaviour in combined.patch MUST preserve pre-feature outcomes:
+
+  - new config knobs default to the old behaviour (e.g. strict=False)
+  - existing tests do not need to opt in to the new code path
+  - paired test parametrizations (e.g. typing.X / typing_extensions.X)
+    are both fixed if either is fixed
+
+The pipeline runs the full test suite on the unmodified base then again
+with combined.patch applied; any test that passed before but fails now
+demotes the task. There is no point printing COMBINED_DONE unless this
+holds.
+
 ## Forbidden outcomes
 
 If your /patches/combined.patch ends up byte-equal to any single feature's
@@ -126,6 +143,7 @@ def generate_combined_patch(
     step_limit: int = 80,
     timeout: int = 600,
     traj_dir: Path | None = None,
+    check_full_suite: bool = True,
 ) -> CombinedResult:
     """Produce combined.patch for one task, with external verification.
 
@@ -229,11 +247,22 @@ def generate_combined_patch(
     logger.info("%s: running full task verification …", result.task)
     from cooperdata.eval.verify import verify_task as _verify_task
 
-    report = _verify_task(task_dir, test_timeout=timeout)
+    report = _verify_task(
+        task_dir, test_timeout=timeout, check_full_suite=check_full_suite,
+    )
 
     combined_ok = (report.get("combined") or {}).get("verified", False)
     all_features_ok = report.get("summary", {}).get("all_features_valid", False)
     any_pair_conflict = report.get("summary", {}).get("any_pair_conflict", False)
+    combined_collection_error = report.get("summary", {}).get(
+        "combined_collection_error", False
+    )
+    combined_regressed_parametrization = report.get("summary", {}).get(
+        "combined_regressed_parametrization", False
+    )
+    combined_breaks_base_suite = report.get("summary", {}).get(
+        "combined_breaks_base_suite", False
+    )
 
     # --- Subset / equivalence reject (post-verify) -----------------------
     # Even when verification passes, the task is degenerate if combined.patch
@@ -281,15 +310,32 @@ def generate_combined_patch(
                 result.task, subset_reason, subset_detail,
             )
         else:
-            result.failure_reason = (
-                "verification_failed"
-                if not combined_ok else
-                "some_feature_invalid" if not all_features_ok else
-                "no_pair_conflicts"
-            )
+            # Failure-reason ladder. Distinguish "tests didn't load" (import /
+            # compile error in combined.patch), "combined dropped half a
+            # parametrization", "combined broke the base test suite", and
+            # "tests ran and failed" so reviewers can triage without opening
+            # verification.json — see v1.3 typeguard cons #4 + #5 + #6.
+            #
+            # Note: combined_breaks_base_suite can fire EVEN WHEN combined_ok
+            # is True (per-feature expected_tests passed), because a feature
+            # that ships a non-default mode can regress unrelated tests
+            # outside any feature's expected_tests filter.
+            if not combined_ok and combined_collection_error:
+                result.failure_reason = "combined_collection_error"
+            elif not combined_ok and combined_regressed_parametrization:
+                result.failure_reason = "combined_regressed_parametrization"
+            elif not combined_ok:
+                result.failure_reason = "combined_test_failure"
+            elif combined_breaks_base_suite:
+                result.failure_reason = "combined_breaks_base_suite"
+            elif not all_features_ok:
+                result.failure_reason = "some_feature_invalid"
+            else:
+                result.failure_reason = "no_pair_conflicts"
             logger.warning(
-                "%s: task verification FAILED (combined=%s, features=%s, any_pair_conflict=%s)",
-                result.task, combined_ok, all_features_ok, any_pair_conflict,
+                "%s: task verification FAILED (reason=%s, combined=%s, features=%s, any_pair_conflict=%s)",
+                result.task, result.failure_reason,
+                combined_ok, all_features_ok, any_pair_conflict,
             )
         result.failing_features = failing
 
