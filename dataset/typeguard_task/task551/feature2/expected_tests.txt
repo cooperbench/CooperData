@@ -1,0 +1,5 @@
+test_default_value_compatibility
+test_pos_or_kw_satisfies_kw_only
+test_strict_signature_checks_extra_pos
+test_strict_signature_checks_extra_kw
+test_default_value_compatibility_kwonly

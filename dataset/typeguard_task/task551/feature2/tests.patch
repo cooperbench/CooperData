@@ -1,0 +1,93 @@
+diff --git a/tests/test_gaps.py b/tests/test_gaps.py
+new file mode 100644
+index 0000000..d59fa7f
+--- /dev/null
++++ b/tests/test_gaps.py
+@@ -0,0 +1,14 @@
++import pytest
++from typing import Protocol
++from typeguard import check_type, TypeCheckError
++
++def test_pos_or_kw_with_default_satisfies_kw_only():
++    class KwOnlyProtocol(Protocol):
++        def foo(self, *, x: int) -> None: ...
++    
++    class PosOrKwSubject:
++        def foo(self, x: int = 1) -> None: ...
++    
++    # Should pass because x has a default value, so it doesn't count as a mandatory positional argument
++    # AND it is POSITIONAL_OR_KEYWORD, so it can satisfy a KEYWORD_ONLY requirement.
++    check_type(PosOrKwSubject(), KwOnlyProtocol)
+diff --git a/tests/test_signature_compatibility.py b/tests/test_signature_compatibility.py
+new file mode 100644
+index 0000000..0b81ee9
+--- /dev/null
++++ b/tests/test_signature_compatibility.py
+@@ -0,0 +1,67 @@
++import pytest
++from typing import Protocol
++from typeguard import check_type, TypeCheckConfiguration, TypeCheckError
++from typeguard._checkers import TypeCheckMemo
++
++class MyProtocol(Protocol):
++    def foo(self, x: int = 1) -> None: ...
++
++class MySubject:
++    def foo(self, x: int) -> None: ...
++
++def test_default_value_compatibility():
++    # MySubject is NOT compatible because x is mandatory in MySubject but optional in MyProtocol
++    with pytest.raises(TypeCheckError, match="parameter 'x' must have a default value"):
++        check_type(MySubject(), MyProtocol)
++
++class KwOnlyProtocol(Protocol):
++    def foo(self, *, x: int) -> None: ...
++
++class PosOrKwSubject:
++    def foo(self, x: int) -> None: ...
++
++def test_pos_or_kw_satisfies_kw_only():
++    # According to our current logic, this is NOT compatible because x is an extra positional argument
++    # AND it's not keyword-only.
++    with pytest.raises(TypeCheckError, match="has too many mandatory positional arguments"):
++        check_type(PosOrKwSubject(), KwOnlyProtocol)
++
++def test_strict_signature_checks_extra_pos():
++    class EmptyProtocol(Protocol):
++        def foo(self) -> None: ...
++    
++    class ExtraOptionalSubject:
++        def foo(self, x: int = 1) -> None: ...
++    
++    # Default behavior: extra optional arguments are okay
++    check_type(ExtraOptionalSubject(), EmptyProtocol)
++    
++    # Strict behavior: extra optional arguments are NOT okay
++    
++    with pytest.raises(TypeCheckError, match="has extra positional arguments"):
++        check_type(ExtraOptionalSubject(), EmptyProtocol, strict_signature_checks=True)
++
++def test_strict_signature_checks_extra_kw():
++    class EmptyProtocol(Protocol):
++        def foo(self) -> None: ...
++    
++    class ExtraOptionalKwSubject:
++        def foo(self, *, x: int = 1) -> None: ...
++    
++    # Default behavior: okay
++    check_type(ExtraOptionalKwSubject(), EmptyProtocol)
++    
++    # Strict behavior: not okay
++    
++    with pytest.raises(TypeCheckError, match="has keyword-only arguments not present in the protocol: x"):
++        check_type(ExtraOptionalKwSubject(), EmptyProtocol, strict_signature_checks=True)
++
++def test_default_value_compatibility_kwonly():
++    class KwOnlyDefaultProtocol(Protocol):
++        def foo(self, *, x: int = 1) -> None: ...
++    
++    class KwOnlyMandatorySubject:
++        def foo(self, *, x: int) -> None: ...
++    
++    with pytest.raises(TypeCheckError, match="keyword-only argument 'x' must have a default value"):
++        check_type(KwOnlyMandatorySubject(), KwOnlyDefaultProtocol)

@@ -1,0 +1,36 @@
+diff --git a/src/typeguard/_checkers.py b/src/typeguard/_checkers.py
+index 6fe087f..0399642 100644
+--- a/src/typeguard/_checkers.py
++++ b/src/typeguard/_checkers.py
+@@ -778,6 +778,14 @@ def check_signature_compatible(subject: type, protocol: type, attrname: str) ->
+             if subject_arg is None:
+                 raise TypeCheckError("has too few positional arguments")
+ 
++            if (
++                protocol_arg.default is not Parameter.empty
++                and subject_arg.default is Parameter.empty
++            ):
++                raise TypeCheckError(
++                    f"parameter {protocol_arg.name!r} must have a default value"
++                )
++
+             if (
+                 protocol_arg.kind is Parameter.POSITIONAL_OR_KEYWORD
+                 and subject_arg.kind is Parameter.POSITIONAL_ONLY
+@@ -806,6 +814,16 @@ def check_signature_compatible(subject: type, protocol: type, attrname: str) ->
+         for param in subject_sig.parameters.values()
+         if param.kind is Parameter.KEYWORD_ONLY
+     }
++    for name, p_param in protocol_kwonlyargs.items():
++        if name in subject_kwonlyargs:
++            s_param = subject_kwonlyargs[name]
++            if (
++                p_param.default is not Parameter.empty
++                and s_param.default is Parameter.empty
++            ):
++                raise TypeCheckError(
++                    f"keyword-only argument {name!r} must have a default value"
++                )
+     if not subject_has_varkwargs:
+         # Check that the signature has at least the required keyword-only arguments, and
+         # no extra mandatory keyword-only arguments

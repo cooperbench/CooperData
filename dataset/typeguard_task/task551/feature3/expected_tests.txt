@@ -1,0 +1,2 @@
+tests/test_checkers.py::TestProtocol::test_protocol_default_value_mismatch
+tests/test_checkers.py::TestProtocol::test_protocol_kwonly_default_value_mismatch
