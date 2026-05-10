@@ -413,6 +413,88 @@ doesn't regress them.
   seed. Whether this is Gemini load-shedding or a flash-3 quirk is unclear; either way
   v1.3 should not assume LLM calls succeed.
 
+#### Worked example: critic-blind tautological tests (task436/feature3)
+
+The strongest concrete evidence for prioritising the deferred discrimination
+probe (4.5d) came from `anyhow_task/task436/feature3` after combine ran on
+2026-05-10:
+
+- **Feature**: a 100% behaviour-preserving refactor — replace
+  `as *mut E` / `as *const T` with `.cast_mut()` / `.cast_const()` in
+  `src/error.rs` and `src/ptr.rs`. feature.md explicitly states "the
+  observable behavior of the library […] should remain unchanged."
+- **Tests** (`tests/test_modernization.rs`): exercise `downcast_ref` and
+  `downcast_mut` and assert the returned values are correct.
+- **What the LLM critic said**: 4/4 claims pinned. Accepted, no refinement
+  needed.
+- **What stage-5 noop+oracle said** (`verification.json`):
+
+  ```
+  feature 3:
+    noop:   exit=0, expected_tests_passed=True, noop_is_valid=False
+    oracle: exit=0, expected_tests_passed=True, oracle_is_valid=True
+    verdict=False
+  ```
+
+  The tests pass against the **un-modified** code (because the original
+  pointer casts produce identical observable behaviour to `.cast_mut()`),
+  so noop_is_valid=False — the test suite cannot distinguish patched from
+  unpatched. The combined.patch is byte-correct; the conflict gate fires
+  correctly (1/1 pair); but `all_features_valid=False` keeps the task off
+  the promote queue.
+
+This is the v1.0 con table's first row ("Test compiles, doesn't exercise
+feature") in unmistakable form, and it slipped past v1.2's critic+refine
+because the LLM-level question "is this claim pinned?" answered "yes" — the
+claim *was* about preserved behaviour, and tests *did* assert preserved
+behaviour. The critic doesn't run a stub. Only the discrimination probe
+does.
+
+**Implication for v1.3:** 4.5d shouldn't be deferred; without it, refactor
+features ship as long as tests check the stated behaviour, regardless of
+whether the patch caused that behaviour. The probe is one extra container
+run per feature (no LLM call) — cheap relative to the full critic+refine
+loop, and would have rejected feature3 deterministically in stage 4.5.
+
+### v1.3 — additional cons surfaced from `agronholm/typeguard` (Python; Rosetta-emulated x86_64, 2026-05-10)
+
+First v1.2 run on a Python repo since flask. 110 PRs → 40 instances → 13
+candidates → 2 seeded; **task551 fully VERIFIED, task544 verification
+FAILED**. ~67 min wall, ~$2.30. Both per-task gates passed (4 features,
+4/6 conflict pairs each), but task544's combined.patch broke the base
+test suite — exposing failure classes that v1.2's per-feature checks miss.
+
+The cons below are framed by **reusability impact**: each one will recur
+on the next Python/Go/JS/Rust repo unless fixed.
+
+| Class | What broke | Where | Fix |
+|---|---|---|---|
+| Profile claims a Docker image that doesn't exist on Hub | SWE-smith profile for `agronholm/typeguard` reports `swebench/swesmith.arm64.agronholm_1776_typeguard.b6a7e438` (driven by registry's `org_dh='swebench', arch='arm64'` fields). That image is unpublished — only `jyangballin/swesmith.x86_64.agronholm_1776_typeguard.b6a7e438` exists. Stage 0 hard-fails on `docker pull` with no actionable error. Native arm64 build is also blocked: `PythonProfile.build_image` hardcodes `BASE_IMAGE_KEY = f"{ORG_NAME_DH}/swesmith.x86_64"` regardless of `--arch`, AND the base image `swebench/swesmith.arm64` itself isn't on Hub. **Reusability impact: every future repo whose profile reports arm64-only-on-paper will hard-fail Stage 0 on Mac/M-series hosts.** | `cooperdata/utils.py:resolve_repo_config` (consumes profile blindly); `convert_swesmith.convert_repo_base` (hard-pulls without fallback) | Probe Docker Hub for the profile's `image_name`; on 404 fall back to the `jyangballin/x86_64` variant + `DOCKER_DEFAULT_PLATFORM=linux/amd64`. Log one `WARN: profile image not on Hub, using x86_64 + Rosetta (≈3-10× slower)` line so reviewers know |
+| `--swesmith-image` override at Stage 0 doesn't propagate to Stages 1-5 | After overriding at Stage 0, `cooperdata.generation.pipeline --repo …` re-resolved from the profile and logged `swesmith=swebench/swesmith.arm64.agronholm_1776_typeguard.b6a7e438` — the image that doesn't exist. It worked by luck (the pipeline uses `akhatua/cooperbench-typeguard:base`, not the SWE-smith image directly), but any future code path that re-pulls would crash, and the bogus log line will mislead anyone debugging. **Reusability impact: every batch run that splits Stage 0 from Stages 1-5 carries a stale image reference in its logs.** | `cooperdata.generation.pipeline._main` has no `--swesmith-image` flag | Either (a) accept `--swesmith-image` on the pipeline CLI and stash on `RepoConfig`, or (b) cache the resolved image at Stage 0 by labelling the cooperbench base image (`LABEL cooperdata.swesmith_image=…`) and look it up later |
+| Strong-model combine retry promised in v1.0 §Pros doesn't exist in v1.2 code | PIPELINE.md says "Strong-model retry rescues most combined.patch failures." Reality: `combined.py` runs verify and, on failure, renames to `combined.candidate.patch` and sets `failure_reason` — no second pass with a stronger model. task544's combined.patch failed (3 features + combined all rejected); the pipeline gave up at first verify failure. **Reusability impact: every repo's combine stage is missing this safety net, and the doc misrepresents the code** | `cooperdata/generation/generate/combined.py:283-294` (no retry branch) | Either implement: re-run combine MSA with a stronger model (e.g. `gemini-3-pro` over `gemini-3-flash-preview`) when `combined_ok=False AND all_features_ok=True` (~3× cost, only spent on tasks where retry could plausibly help). Or delete the v1.0 §Pros claim |
+| Combine writes a patch that breaks the BASE test suite when one feature ships a non-default mode | task544 feature3 added a `strict_typeddict` config option. In combined.patch the strict mode was effectively on, rejecting every existing TypedDict fixture — broke 5 base tests (`test_typed_dict[typing-correct]`, etc.). Combine MSA's in-container `validate.sh` passed because it only runs each feature's `expected_tests`, not the unfiltered suite. `verify_task` (host-side, post-agent) caught the regression but only after the agent had submitted. **Reusability impact: any repo whose features include strict-mode flags, deprecations, or behaviour toggles can regress base tests this way. Will recur for any config-knob feature, in any language.** | `combined._build_prompt` doesn't enforce backward-compatibility; in-container `validate.sh` only checks per-feature `expected_tests` | Add a `validate_full_suite.sh` step in the combine container that runs the unfiltered test command and fails the agent if any previously-passing test now fails. Add to combine prompt: "After applying combined.patch, the FULL existing test suite must pass. Defaults for any new config knob MUST preserve pre-feature behaviour." |
+| Combine drops one half of a paired parametrization | task544 combined.patch handled `typing.Required` but not `typing_extensions.Required` — `test_required_*[typing]` passed, `[typing_extensions]` failed. The original feature.patch (pre-combine) handled both; per-feature noop+oracle had passed. The combine MSA edited the typing path and forgot the parameter twin. **Reusability impact: every repo with parametrized tests — `pytest.mark.parametrize` (Python), table-driven tests (Go), `#[rstest]` (Rust), `describe.each` (JS) — will lose half a fix this way.** | `combined._build_prompt` doesn't surface paired identifiers | When per-test-id pass rate in combined verification is *strictly less than* the same id's pass rate in single-feature oracle verification, surface a distinct `combined_regressed_parametrization` failure class. Optionally pre-extract paired identifiers from each `tests.patch` and bake into the combine prompt as "must continue to pass: …" |
+| `verify_task` collapses test-collection errors into the generic `verification_failed` | task544 feature4 in combined verification exited with code 2 (pytest collection error: the new test file failed to import). The pipeline reported `failure_reason="verification_failed"` — same as a normal test failure. Reviewers can't tell "tests imported and N failed" from "tests didn't even import" without opening `verification.json`. **Reusability impact: every language has an "import error" exit (pytest=2, cargo=101, go=2, node=1) and the current grouping conflates them all.** | `cooperdata/generation/generate/combined.py:283-289` (failure_reason ladder is uniform on `combined_ok=False`) | Distinguish `combined_collection_error` from `combined_test_failure` based on the runner-specific exit code that means "tests didn't load" |
+| Pipeline log noise: `=== Step 1: Extracting patches ===` lines bleed into host log | An agent helper script prints `=== Step 1: Extracting patches ===` to stdout; `subprocess.run(... capture_output=True)` buffers and dumps it into the host log unprefixed. The `===` anchor is exactly what reviewers and the `/pipeline` skill's `Monitor` filters use to track stage transitions, so the noise eats the signal. The log gets ~50+ such lines per task. **Reusability impact: observability tooling (filters, dashboards, this skill's monitor) breaks on every run, not just this one.** | helper script(s) invoked from `expand`/`combined`/`refine` (grep for `Extracting patches`) | Either (a) prefix the helper's output with `[agent-helper]` before re-emitting from the host, or (b) drop the `===` markers from the helper script — they're meant for human readability inside the container, not for the host log |
+
+#### Other typeguard observations
+
+- **Refinement agent hits `LimitsExceeded` (40 steps) routinely.** 3+ occurrences
+  in 90 min (task551 f3 + f5, task544 f4). Agent burns its step budget before
+  submitting. Refinement is narrower-scope than generation — either raise its
+  step budget specifically (e.g. 80 steps), or accept that `LimitsExceeded` is
+  the common case and don't log it as WARN.
+- **`features=N/M` (from `eval/verify.py` DONE summary) and `features=False`
+  (from `combined.py` WARNING) refer to different criteria.** Both report per-feature
+  validation, but reviewers see them as inconsistent. Pick one signal and use
+  it consistently across the pipeline.
+- **`verification.json` per-feature entries have `ok=None`.** The schema
+  doesn't populate a final boolean; reviewers parse noop/oracle exit codes
+  themselves. Add an `ok: bool` field per feature so PR templates can render
+  a clean ✓/✗ checklist without re-deriving the verdict.
+- **`assess_quality` verdicts still informational.** Same as flask v1.2;
+  noted for completeness.
+
 #### v1.3 goals updated
 
 Add (highest-leverage first):
@@ -428,6 +510,35 @@ Add (highest-leverage first):
 10. **cargo result parser correctness regression test.** Add a unit test for
     `_parse_results` against captured cargo-test output with multiple `test result:`
     lines, since the existing test suite didn't catch the silent 0-passed bug.
+11. **Profile→image resolution probes Hub before pulling.** When the SWE-smith
+    profile's `image_name` 404s on `docker pull`, fall back to the
+    `jyangballin/x86_64` variant + `DOCKER_DEFAULT_PLATFORM=linux/amd64`
+    automatically. One WARN line so reviewers know the run is Rosetta-emulated.
+    Removes manual `--swesmith-image` step for every Mac/M-series Stage 0.
+12. **`--swesmith-image` is a pipeline CLI flag, not just Stage 0.** Stash on
+    `RepoConfig`; either pass through to Stages 1-5 or label the cooperbench
+    base image so subsequent stages don't re-resolve from the (possibly stale)
+    profile.
+13. **Implement the strong-model combine retry, OR delete the v1.0 §Pros
+    claim.** Gate retry on `combined_ok=False AND all_features_ok=True` —
+    otherwise the retry is wasted spend on tasks where individual features
+    are already broken.
+14. **Combine prompt + container enforce "full test suite stays green".** Add a
+    `validate_full_suite.sh` step inside the combine container that runs the
+    unfiltered test command and fails the agent if any previously-passing test
+    now fails. Combine prompt: defaults for any new config knob MUST preserve
+    pre-feature behaviour. Catches the strict-mode-flag class of regression.
+15. **Distinguish collection-error from test-failure in combined verification.**
+    Different `failure_reason` (`combined_collection_error` vs
+    `combined_test_failure`) so triage can target import errors vs assertion
+    failures without opening `verification.json`.
+16. **Drop `===` markers from agent helper-script output.** They're for human
+    readability inside the agent container, not the host log; they collide
+    with the pipeline's own `=== Stage N:` anchors and break monitoring filters.
+17. **Per-test-id pass-rate regression check in combined verify.** When a
+    parametrized test id passed in single-feature oracle but fails in combined,
+    surface as `combined_regressed_parametrization`. Catches the
+    typing/typing\_extensions twin-drop class.
 
 ---
 
