@@ -155,7 +155,7 @@ fi
 BASE_SHA=$(cat /patches/.base_sha)
 
 # ── Step 1: Extract refined tests.patch ───────────────────────────────────
-echo "=== Step 1: Extracting refined tests.patch ==="
+echo "[validate-refine] step 1: extracting refined tests.patch"
 
 git add -A
 TEST_FILE_REGEX='{TEST_FILE_REGEX}'
@@ -188,7 +188,7 @@ echo "Refined tests.patch: $NEW_LEN lines (original was $ORIG_LEN)"
 
 # ── Step 2: Additivity check ──────────────────────────────────────────────
 echo ""
-echo "=== Step 2: Additivity check ==="
+echo "[validate-refine] step 2: additivity check"
 if [ "$NEW_LEN" -le "$ORIG_LEN" ]; then
     echo "ERROR: refined tests.patch is not longer than the original."
     echo "You must ADD tests; do not just rewrite the original."
@@ -198,7 +198,7 @@ echo "OK: tests.patch grew."
 
 # ── Step 3: Run tests with refined tests.patch + feature.patch ────────────
 echo ""
-echo "=== Step 3: Running tests via runner.sh (full output in $LOG) ==="
+echo "[validate-refine] step 3: running tests via runner.sh (full output in $LOG)"
 
 git checkout "$BASE_SHA" --force 2>/dev/null
 git reset --hard 2>/dev/null

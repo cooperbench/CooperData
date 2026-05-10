@@ -522,11 +522,15 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
     repo_dir = dataset_dir / repo_name
 
     model = config.get("model", "gemini/gemini-3-flash-preview")
-    strong_model = config.get("strong_model", "gemini/gemini-3-flash-preview")
+    # Default strong-model is genuinely stronger than the default flash model
+    # so the retry branch below actually fires. Pre-v1.3 the default was
+    # equal to `model`, leaving the retry dormant — see typeguard cons #3.
+    strong_model = config.get("strong_model", "gemini/gemini-3-pro")
     cost_limit = config.get("combined_cost_limit",
                             config.get("resolve_cost_limit", 1.00))
     step_limit = config.get("combined_step_limit", 80)
     timeout = config.get("timeout", 600)
+    check_full_suite = config.get("check_full_suite", True)
 
     if not repo_dir.exists():
         logger.warning("No repo dir %s, skipping combined stage", repo_dir)
@@ -559,15 +563,35 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
                 step_limit=step_limit,
                 timeout=timeout,
                 traj_dir=traj_dir,
+                check_full_suite=check_full_suite,
             )
-            if not r.verified and strong_model and strong_model != model:
+            # Strong-model retry — only on failures a smarter model can plausibly
+            # fix. Collection errors (import / compile failures in combined.patch)
+            # and "some_feature_invalid" (an individual feature is broken) are
+            # not model-quality bugs and would just burn 3× cost. See v1.3
+            # typeguard cons #3.
+            RETRYABLE_REASONS = {
+                "combined_test_failure",
+                "combined_regressed_parametrization",
+                # Pre-v1.3 generic reason; treat as test failure for retry purposes.
+                "verification_failed",
+            }
+            if (
+                not r.verified
+                and strong_model
+                and strong_model != model
+                and r.failure_reason in RETRYABLE_REASONS
+            ):
                 candidate = td / "combined.candidate.patch"
                 if candidate.exists():
-                    candidate.unlink()
+                    # Save first attempt for audit before overwriting
+                    candidate.rename(td / "combined.candidate.first_attempt.patch")
                 logger.info(
-                    "task%d: default model failed, retrying with %s …",
-                    task_id, strong_model,
+                    "task%d: %s failed (reason=%s), retrying with %s (cost=%sx) …",
+                    task_id, model, r.failure_reason, strong_model,
+                    int(cost_limit * 3 / cost_limit) if cost_limit else "n/a",
                 )
+                first_cost = r.agent_cost
                 r = generate_combined_patch(
                     td, repo_name, task_id,
                     model_name=strong_model,
@@ -575,6 +599,13 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
                     step_limit=step_limit,
                     timeout=timeout,
                     traj_dir=traj_dir / "strong_model_retry",
+                    check_full_suite=check_full_suite,
+                )
+                # Surface that we retried + cumulative cost for the per-task entry.
+                r.agent_cost += first_cost
+                r.failure_reason = (
+                    None if r.verified
+                    else f"{r.failure_reason}_after_strong_retry"
                 )
             entry = {
                 "task_id": task_id,
@@ -798,8 +829,22 @@ def main() -> None:
 
     parser.add_argument("--max-pulls", type=int, default=2000)
     parser.add_argument("--model", default="gemini/gemini-3-flash-preview")
-    parser.add_argument("--strong-model", default="gemini/gemini-3-flash-preview",
-                        help="Fallback model for combine stage when default model fails.")
+    parser.add_argument("--strong-model", default="gemini/gemini-3-pro",
+                        help="Stronger model used to retry combine when verify "
+                             "fails on a model-fixable reason "
+                             "(combined_test_failure or "
+                             "combined_regressed_parametrization). "
+                             "Pre-v1.3 defaulted to the same as --model, "
+                             "leaving the retry path dormant. "
+                             "Pass an empty string to disable retry entirely.")
+    parser.add_argument("--no-full-suite-check", action="store_true",
+                        help="Skip the post-combine full-suite backward-compat "
+                             "check. By default, after combined.patch passes "
+                             "per-feature verification, the pipeline runs the "
+                             "unfiltered test command twice (baseline + with "
+                             "combined.patch) and demotes the task if any "
+                             "previously-passing test now fails. Disable for "
+                             "repos with very slow test suites.")
     parser.add_argument("--baseline-trials", type=int, default=3,
                         help="pass@N trials per setting in stage validate.")
     parser.add_argument("--baseline-timeout", type=int, default=1800,
@@ -897,6 +942,7 @@ def main() -> None:
         "max_failures": args.max_failures,
         "concurrency": args.concurrency,
         "timeout": args.timeout,
+        "check_full_suite": not args.no_full_suite_check,
     }
 
     if args.stage:

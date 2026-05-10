@@ -36,6 +36,7 @@ import argparse
 import base64
 import json
 import logging
+import os
 import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -65,6 +66,37 @@ def _docker(*args: str, timeout: int = 600, check: bool = True) -> subprocess.Co
 def _image_exists(image: str) -> bool:
     r = _docker("image", "inspect", image, check=False)
     return r.returncode == 0
+
+
+def _hub_image_exists(image: str) -> bool:
+    """Probe a remote registry for *image* without pulling.
+
+    Returns True iff `docker manifest inspect` succeeds. Used to detect
+    profile images that the SWE-smith profile claims exist but were never
+    pushed (e.g. arm64 variants on Hub) before issuing a slow pull that
+    would 404 silently.
+    """
+    r = _docker("manifest", "inspect", image, check=False, timeout=60)
+    return r.returncode == 0
+
+
+def _x86_64_fallback(swesmith_image: str) -> str | None:
+    """Map a SWE-smith profile image to its published x86_64 equivalent.
+
+    The canonical published image for every profile is at
+    ``jyangballin/swesmith.x86_64.<owner>_1776_<repo>.<commit>`` (per the
+    convert_swesmith CLI docstring example). When the profile's preferred
+    image (e.g. swebench/arm64) doesn't exist on Hub, fall back to this
+    one and let Docker emulate via Rosetta on Apple Silicon.
+
+    Returns the fallback image name, or None if *swesmith_image* doesn't
+    match the recognised pattern.
+    """
+    import re
+    m = re.match(r"^[^/]+/swesmith\.(?:arm64|x86_64)\.(.+)$", swesmith_image)
+    if not m:
+        return None
+    return f"jyangballin/swesmith.x86_64.{m.group(1)}"
 
 
 def _exec_in_container(container_id: str, cmd: str, timeout: int = 300) -> subprocess.CompletedProcess:
@@ -109,6 +141,29 @@ def convert_repo_base(
     from cooperdata.utils import get_base_image_name
 
     base_image = get_base_image_name(repo_name, registry=registry)
+
+    # If the profile's image isn't on Hub, fall back to the published
+    # jyangballin/x86_64 variant + Rosetta emulation. Avoids a hard
+    # Stage 0 failure on Mac/M-series for any repo whose profile claims
+    # arm64 but only x86_64 was actually pushed (e.g. agronholm/typeguard
+    # in v1.3 typeguard run, 2026-05-10).
+    if not _image_exists(swesmith_image) and not _hub_image_exists(swesmith_image):
+        fallback = _x86_64_fallback(swesmith_image)
+        if fallback and _hub_image_exists(fallback):
+            logger.warning(
+                "Profile image %s not on Hub; falling back to %s + "
+                "DOCKER_DEFAULT_PLATFORM=linux/amd64 (Rosetta-emulated, "
+                "≈3-10× slower for CPU-bound steps)",
+                swesmith_image, fallback,
+            )
+            os.environ["DOCKER_DEFAULT_PLATFORM"] = "linux/amd64"
+            swesmith_image = fallback
+        else:
+            raise RuntimeError(
+                f"SWE-smith image {swesmith_image} is not on Hub and no "
+                f"x86_64 fallback found. Pass --swesmith-image to override."
+            )
+
     logger.info(
         "Converting %s → %s (runner_type=%s, test_cmd=%r)",
         swesmith_image, base_image, runner_type, test_cmd[:80],
