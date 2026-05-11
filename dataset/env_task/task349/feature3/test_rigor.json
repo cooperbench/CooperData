@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The Options struct should include a new Getter field, which is a function with the signature func(string) string.",
+      "is_pinned": true,
+      "evidence": "TestGetterFeature/Normal uses the Getter field in the Options struct.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should be used to look up values for keys defined in env tags.",
+      "is_pinned": true,
+      "evidence": "TestGetterFeature/Normal verifies that the 'NAME' field is populated using the Getter function.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should be used to resolve variables during expansion (e.g., when a value contains ${VAR} and the expand option is active).",
+      "is_pinned": true,
+      "evidence": "TestGetterFeature/Normal verifies that the 'CITY' field is expanded using the Getter function to resolve '${STATE}'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should take precedence over the Environment map within the Options struct.",
+      "is_pinned": true,
+      "evidence": "TestGetterFeature/OverEnvironment verifies that the Getter's value is used even when the Environment map contains a different value for the same key.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the Getter returns an empty string for a key, the library should treat the value as missing and fall back to the envDefault value if one is defined.",
+      "is_pinned": true,
+      "evidence": "TestGetterFeature/Default verifies that returning an empty string from the Getter triggers the fallback to the 'envDefault' tag.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "the library should use this function to look up environment variables instead of 'os.Getenv'",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test should set a system environment variable using os.Setenv and verify that the Getter's return value is used instead of the system value."
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 5,
+  "claims_unpinned": 1,
+  "cost": 0.19150300000000003,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

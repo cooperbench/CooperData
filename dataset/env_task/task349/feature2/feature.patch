@@ -1,0 +1,16 @@
+diff --git a/env.go b/env.go
+index 9be6522..4ee62b6 100644
+--- a/env.go
++++ b/env.go
+@@ -173,9 +173,9 @@ type Options struct {
+ func (opts *Options) getRawEnv(s string) string {
+ 	val := opts.rawEnvVars[s]
+ 	if val == "" {
+-		return opts.Environment[s]
++		return os.Expand(opts.Environment[s], opts.getRawEnv)
+ 	}
+-	return val
++	return os.Expand(val, opts.getRawEnv)
+ }
+ 
+ func defaultOptions() Options {
