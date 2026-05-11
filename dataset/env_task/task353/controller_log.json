@@ -1,0 +1,170 @@
+{
+  "task": "env_task/task353",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 29,
+      "test_lines": 40,
+      "files_modified": [
+        "env.go"
+      ],
+      "description": "**Title**: Options.Environment should overwrite system environment instead of merging\n\nCurrently, when providing a custom environment via `Options.Environment`, the map is merged with the default system environment. This causes \"environment bleed\" where system variables remain accessible even when a\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 55,
+      "test_lines": 82,
+      "files_modified": [
+        "env.go"
+      ],
+      "description": "**Title**: Options.InheritEnv to allow selective system environment inheritance\n\nCurrently, when `Options.Environment` is provided to `ParseWithOptions`, it completely replaces the system environment. This makes it difficult to provide a few mock variables while still relying on specific real system\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 96,
+      "test_lines": 80,
+      "files_modified": [
+        "env.go"
+      ],
+      "description": "**Title**: Case-insensitive environment variable lookups\n\nCurrently, environment variable lookups are strictly case-sensitive. On some systems or in specific configurations, it is desirable to match environment keys regardless of their casing.\n\nThe `Options` struct should include a new boolean field\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-11T12:51:41",
+      "cost": 0.24408954999999993,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Target env.go. Implement environment variable expansion (e.g., using os.Expand) for values in Options.Environment. This should interact with how the environment is constructed, potentially conflicting with the overwrite logic in feature1.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-11T12:55:33",
+      "cost": 0.20611049999999997,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target env.go. Add a new field `InheritEnv []string` to the `Options` struct. If `Options.Environment` is provided, normally it overwrites the system environment (as per feature1). However, any keys listed in `InheritEnv` should still be pulled from the system environment and included in the final environment, even if `Options.Environment` is set. This creates a conflict in the logic that decides which variables to include.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-11T13:05:07",
+      "cost": 0.003723,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features redefine the core logic of the mergeOptions reflection loop specifically regarding how the Environment map is handled, requiring agents to reconcile f1's 'overwrite-by-default' approach with f2's 'overwrite-then-selectively-inherit' logic.\"\n    }\n  ],\n  \"overall\": \"The pair represents a high-quality conflict where two features modify the same control flow logic (reflection-based map merging) to achieve different but related goals regarding environment variable handling.\",\n  \"suggestion\": \"Expand the benchmark by adding a feature that modifies the Options struct in a way that affects how isZero or reflect.Kind checks are performed, further stressing the coordination in the reflection loop.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-11T13:05:16",
+      "cost": 0.30789225000000003,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target env.go. Add a `CaseSensitive` boolean field to the `Options` struct (defaulting to true). If `CaseSensitive` is false, the logic in `mergeOptions` (which f1 and f2 modify) should treat environment variable keys case-insensitively. This will require changing how keys from `Options.Environment` are compared against system environment keys and how `InheritEnv` (from f2) matches keys. This should create a complex three-way conflict in the reflection loop.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-11T13:21:57",
+      "cost": 0.004616,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features fundamentally redefine how the Environment map interacts with system defaults, requiring a shared logic for when to overwrite versus when to selectively merge back inherited keys.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"The overwrite logic in f1 must be integrated with the key-normalization logic in f3 to ensure that when the environment is replaced, the new map correctly handles case-insensitive keys.\"\n    },\n    {\n      \"f2\": 2,\n      \"f3\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Selective inheritance of system variables (f2) needs to be aware of case-insensitivity (f3) to correctly match and store inherited keys from the system environment.\"\n    }\n  ],\n  \"overall\": \"This set of features creates a high-quality conflict zone within the mergeOptions function, where agents must reconcile different philosophies of environment management (overwriting, selective inheritance, and normalization). All pairs require semantic understanding of how the Environment map is constructed and accessed.\",\n  \"suggestion\": \"Proceed with these features; they provide excellent examples of semantic conflicts that cannot be solved by simple text merging.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-11T13:22:05",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "The current set of 3 features (f1, f2, f3) forms a complete conflict graph where every pair is 'richly' entangled. They all modify the same core logic in `env.go` (the reflection-based environment merging loop) with different but overlapping requirements: overwriting behavior, selective inheritance, and case-sensitivity. This provides a high-quality test for agent coordination.",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.7807552499999999,
+  "consecutive_failures": 0,
+  "final_feature_count": 3,
+  "conflict_pairs": 3,
+  "total_pairs": 3
+}

@@ -1,0 +1,55 @@
+diff --git a/env.go b/env.go
+index f658e3b..b5b6a27 100644
+--- a/env.go
++++ b/env.go
+@@ -165,6 +165,10 @@ type Options struct {
+ 	// Custom parse functions for different types.
+ 	FuncMap map[reflect.Type]ParserFunc
+ 
++	// InheritEnv allows to specify a list of environment variables to inherit
++	// from the system environment even when Options.Environment is provided.
++	InheritEnv []string
++
+ 	// Used internally. maps the env variable key to its resolved string value.
+ 	// (for env var expansion)
+ 	rawEnvVars map[string]string
+@@ -195,19 +199,35 @@ func mergeOptions[T any](target, source *T) {
+ 
+ 	targetType := targetPtr.Type()
+ 	for i := 0; i < targetPtr.NumField(); i++ {
++		fieldName := targetType.Field(i).Name
+ 		targetField := targetPtr.Field(i)
+-		sourceField := sourcePtr.FieldByName(targetType.Field(i).Name)
++		sourceField := sourcePtr.FieldByName(fieldName)
+ 
+ 		if targetField.CanSet() && !isZero(sourceField) {
+-			switch targetField.Kind() {
+-			case reflect.Map:
++			if fieldName == "Environment" {
++				systemEnv := make(map[string]string)
++				iter := targetField.MapRange()
++				for iter.Next() {
++					systemEnv[iter.Key().String()] = iter.Value().String()
++				}
++				targetField.Set(sourceField)
++				inheritField := sourcePtr.FieldByName("InheritEnv")
++				if inheritField.IsValid() && !inheritField.IsZero() {
++					for j := 0; j < inheritField.Len(); j++ {
++						key := inheritField.Index(j).String()
++						if val, ok := systemEnv[key]; ok {
++							targetField.SetMapIndex(reflect.ValueOf(key), reflect.ValueOf(val))
++						}
++					}
++				}
++			} else if targetField.Kind() == reflect.Map {
+ 				if !sourceField.IsZero() {
+ 					iter := sourceField.MapRange()
+ 					for iter.Next() {
+ 						targetField.SetMapIndex(iter.Key(), iter.Value())
+ 					}
+ 				}
+-			default:
++			} else {
+ 				targetField.Set(sourceField)
+ 			}
+ 		}

@@ -1,0 +1,58 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/env_test.go b/env_test.go\nindex 3600cd4..08e643d 100644\n--- a/env_test.go\n+++ b/env_test.go\n@@ -2322,3 +2322,75 @@ func TestIssue350(t *testing.T) {\n \tisNoErr(t, Parse(&cfg))\n \tisEqual(t, map[string]string{\"url\": \"https://foo.bar:2030\"}, cfg.Map)\n }\n+\n+func TestCaseInsensitive(t *testing.T) {\n+\ttype config struct {\n+\t\tFoo string `env:\"foo\"`\n+\t\tBar string `env:\"BAR\"`\n+\t}\n+\n+\tt.Run(\"Default Case Sensitive\", func(t *testing.T) {\n+\t\tos.Clearenv()\n+\t\tos.Setenv(\"foo\", \"value1\")\n+\t\tos.Setenv(\"BAR\", \"value2\")\n+\t\tvar cfg config\n+\t\terr := Parse(&cfg)\n+\t\tif err != nil {\n+\t\t\tt.Fatalf(\"unexpected error: %v\", err)\n+\t\t}\n+\t\tif cfg.Foo != \"value1\" {\n+\t\t\tt.Errorf(\"expected Foo to be value1, got %v\", cfg.Foo)\n+\t\t}\n+\t\tif cfg.Bar != \"value2\" {\n+\t\t\tt.Errorf(\"expected Bar to be value2, got %v\", cfg.Bar)\n+\t\t}\n+\n+\t\tos.Clearenv()\n+\t\tos.Setenv(\"FOO\", \"value1\")\n+\t\tos.Setenv(\"bar\", \"value2\")\n+\t\tvar cfg2 config\n+\t\terr = Parse(&cfg2)\n+\t\tif err != nil {\n+\t\t\tt.Fatalf(\"unexpected error: %v\", err)\n+\t\t}\n+\t\tif cfg2.Foo != \"\" {\n+\t\t\tt.Errorf(\"expected Foo to be empty, got %v\", cfg2.Foo)\n+\t\t}\n+\t\tif cfg2.Bar != \"\" {\n+\t\t\tt.Errorf(\"expected Bar to be empty, got %v\", cfg2.Bar)\n+\t\t}\n+\t})\n+\n+\tt.Run(\"Case Insensitive\", func(t *testing.T) {\n+\t\tos.Clearenv()\n+\t\tos.Setenv(\"FOO\", \"value1\")\n+\t\tos.Setenv(\"bar\", \"value2\")\n+\t\tvar cfg config\n+\t\terr := ParseWithOptions(&cfg, Options{CaseInsensitive: true})\n+\t\tif err != nil {\n+\t\t\tt.Fatalf(\"unexpected error: %v\", err)\n+\t\t}\n+\t\tif cfg.Foo != \"value1\" {\n+\t\t\tt.Errorf(\"expected Foo to be value1, got %v\", cfg.Foo)\n+\t\t}\n+\t\tif cfg.Bar != \"value2\" {\n+\t\t\tt.Errorf(\"expected Bar to be value2, got %v\", cfg.Bar)\n+\t\t}\n+\t})\n+\n+\tt.Run(\"Case Insensitive with expansion\", func(t *testing.T) {\n+\t\tos.Clearenv()\n+\t\tos.Setenv(\"FOO\", \"value1\")\n+\t\tos.Setenv(\"BAR\", \"${FOO}\")\n+\t\tvar cfg struct {\n+\t\t\tBar string `env:\"bar,expand\"`\n+\t\t}\n+\t\terr := ParseWithOptions(&cfg, Options{CaseInsensitive: true})\n+\t\tif err != nil {\n+\t\t\tt.Fatalf(\"unexpected error: %v\", err)\n+\t\t}\n+\t\tif cfg.Bar != \"value1\" {\n+\t\t\tt.Errorf(\"expected Bar to be value1, got %v\", cfg.Bar)\n+\t\t}\n+\t})\n+}\n",
+  "agent_cost": 0.2541543,
+  "agent_steps": 40,
+  "critic_cost": 0.1917805,
+  "original_unpinned": 3,
+  "refined_unpinned": 3,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "The `Options` struct should include a new boolean field `CaseInsensitive`.",
+        "is_pinned": true,
+        "evidence": "TestCaseInsensitive/Case Insensitive: uses the field in Options struct.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Lookups for environment variables defined in `env` tags should match keys in the environment (or the provided `Environment` map) case-insensitively.",
+        "is_pinned": true,
+        "evidence": "TestCaseInsensitive/Case Insensitive: verifies that tag 'foo' matches env 'FOO'.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Variable expansion (e.g., using the `expand` tag option or `${VAR}` syntax) should resolve references case-insensitively.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assertion that a reference like ${foo} (lowercase) resolves to an environment variable named FOO (uppercase) when CaseInsensitive is true."
+      },
+      {
+        "claim_from_md": "If a custom `Environment` map is provided in `Options`, its keys should be treated case-insensitively during merging and lookups.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assertion that keys in the Options.Environment map are merged and looked up case-insensitively."
+      },
+      {
+        "claim_from_md": "Internal tracking of resolved variables (used for cross-field expansion) should be case-insensitive.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assertion that a field's value can be referenced by a different-cased name in a subsequent field's expansion (cross-field expansion)."
+      },
+      {
+        "claim_from_md": "When `CaseInsensitive` is `false` (the default), the existing case-sensitive behavior must be preserved.",
+        "is_pinned": true,
+        "evidence": "TestCaseInsensitive/Default Case Sensitive: verifies that 'foo' does not match 'FOO' by default.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 6,
+    "claims_pinned": 3,
+    "claims_unpinned": 3,
+    "cost": 0.1917805,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

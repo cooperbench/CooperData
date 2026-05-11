@@ -1,0 +1,52 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/env_test.go b/env_test.go\nindex 3600cd4..cca645c 100644\n--- a/env_test.go\n+++ b/env_test.go\n@@ -2322,3 +2322,77 @@ func TestIssue350(t *testing.T) {\n \tisNoErr(t, Parse(&cfg))\n \tisEqual(t, map[string]string{\"url\": \"https://foo.bar:2030\"}, cfg.Map)\n }\n+\n+func TestInheritEnv(t *testing.T) {\n+\tt.Setenv(\"INHERITED_VAR\", \"inherited_value\")\n+\tt.Setenv(\"OTHER_VAR\", \"other_value\")\n+\n+\ttype config struct {\n+\t\tInherited string `env:\"INHERITED_VAR\"`\n+\t\tOther     string `env:\"OTHER_VAR\"`\n+\t\tNew       string `env:\"NEW_VAR\"`\n+\t}\n+\n+\tt.Run(\"overwrite behavior\", func(t *testing.T) {\n+\t\tvar cfg config\n+\t\topts := Options{\n+\t\t\tEnvironment: map[string]string{\"NEW_VAR\": \"new_value\"},\n+\t\t}\n+\t\tisNoErr(t, ParseWithOptions(&cfg, opts))\n+\t\t// Should overwrite, so system vars are gone\n+\t\tisEqual(t, \"\", cfg.Inherited)\n+\t\tisEqual(t, \"\", cfg.Other)\n+\t\tisEqual(t, \"new_value\", cfg.New)\n+\t})\n+\n+\tt.Run(\"with InheritEnv\", func(t *testing.T) {\n+\t\tvar cfg config\n+\t\topts := Options{\n+\t\t\tEnvironment: map[string]string{\"NEW_VAR\": \"new_value\"},\n+\t\t\tInheritEnv:  []string{\"INHERITED_VAR\"},\n+\t\t}\n+\t\tisNoErr(t, ParseWithOptions(&cfg, opts))\n+\t\t\n+\t\tisEqual(t, \"inherited_value\", cfg.Inherited)\n+\t\tisEqual(t, \"new_value\", cfg.New)\n+\t\tisEqual(t, \"\", cfg.Other)\n+\t})\n+\n+\tt.Run(\"InheritEnv with non-existent system var\", func(t *testing.T) {\n+\t\tvar cfg config\n+\t\topts := Options{\n+\t\t\tEnvironment: map[string]string{\"NEW_VAR\": \"new_value\"},\n+\t\t\tInheritEnv:  []string{\"NON_EXISTENT\"},\n+\t\t}\n+\t\tisNoErr(t, ParseWithOptions(&cfg, opts))\n+\t\tisEqual(t, \"new_value\", cfg.New)\n+\t\tisEqual(t, \"\", cfg.Other)\n+\t\tisEqual(t, \"\", cfg.Inherited)\n+\t})\n+\n+\tt.Run(\"InheritEnv without Environment provided\", func(t *testing.T) {\n+\t\tvar cfg config\n+\t\topts := Options{\n+\t\t\tInheritEnv: []string{\"INHERITED_VAR\"},\n+\t\t}\n+\t\tisNoErr(t, ParseWithOptions(&cfg, opts))\n+\t\t// Environment remains as system env, so all are there\n+\t\tisEqual(t, \"inherited_value\", cfg.Inherited)\n+\t\tisEqual(t, \"other_value\", cfg.Other)\n+\t})\n+\n+\tt.Run(\"InheritEnv with non-existent system var and default\", func(t *testing.T) {\n+\t\tkey := \"NON_EXISTENT_VAR_THAT_REALLY_SHOULD_NOT_EXIST\"\n+\t\tos.Unsetenv(key)\n+\t\ttype configWithDefault struct {\n+\t\t\tVar string `env:\"NON_EXISTENT_VAR_THAT_REALLY_SHOULD_NOT_EXIST\" envDefault:\"default_value\"`\n+\t\t}\n+\t\tvar cfg configWithDefault\n+\t\topts := Options{\n+\t\t\tEnvironment: map[string]string{\"OTHER\": \"value\"},\n+\t\t\tInheritEnv:  []string{key},\n+\t\t}\n+\t\tisNoErr(t, ParseWithOptions(&cfg, opts))\n+\t\tisEqual(t, \"default_value\", cfg.Var)\n+\t})\n+}\n",
+  "agent_cost": 0.2968897499999999,
+  "agent_steps": 38,
+  "critic_cost": 0.025521500000000003,
+  "original_unpinned": 1,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 1,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "The Options struct should include a new InheritEnv field of type []string.",
+        "is_pinned": true,
+        "evidence": "TestInheritEnv uses the InheritEnv field in the Options struct, which would fail to compile if the field were missing or of an incompatible type.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When Environment is explicitly provided, any keys listed in InheritEnv should be retrieved from the system environment and merged into the active environment used for parsing.",
+        "is_pinned": true,
+        "evidence": "TestInheritEnv/with_InheritEnv verifies that INHERITED_VAR is retrieved from the system environment and used to populate the config struct when Environment is provided.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If Environment is provided and InheritEnv contains keys, those specific keys are copied from the system environment into the environment map.",
+        "is_pinned": true,
+        "evidence": "TestInheritEnv/with_InheritEnv verifies that only the specified key (INHERITED_VAR) is copied, while other system variables (OTHER_VAR) are not.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If a key specified in InheritEnv does not exist in the system environment, it should be ignored (not added to the map).",
+        "is_pinned": true,
+        "evidence": "TestInheritEnv/InheritEnv_with_non-existent_system_var_and_default verifies that a non-existent key in InheritEnv does not overwrite a field's default value, proving it was not added to the environment map.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If Environment is not provided, the library continues to use the full system environment by default, and InheritEnv has no effect.",
+        "is_pinned": true,
+        "evidence": "TestInheritEnv/InheritEnv_without_Environment_provided verifies that all system variables remain available even if they are not listed in InheritEnv.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 5,
+    "claims_pinned": 5,
+    "claims_unpinned": 0,
+    "cost": 0.025521500000000003,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

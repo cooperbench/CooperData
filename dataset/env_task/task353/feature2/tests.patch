@@ -1,0 +1,82 @@
+diff --git a/env_test.go b/env_test.go
+index 3600cd4..cca645c 100644
+--- a/env_test.go
++++ b/env_test.go
+@@ -2322,3 +2322,77 @@ func TestIssue350(t *testing.T) {
+ 	isNoErr(t, Parse(&cfg))
+ 	isEqual(t, map[string]string{"url": "https://foo.bar:2030"}, cfg.Map)
+ }
++
++func TestInheritEnv(t *testing.T) {
++	t.Setenv("INHERITED_VAR", "inherited_value")
++	t.Setenv("OTHER_VAR", "other_value")
++
++	type config struct {
++		Inherited string `env:"INHERITED_VAR"`
++		Other     string `env:"OTHER_VAR"`
++		New       string `env:"NEW_VAR"`
++	}
++
++	t.Run("overwrite behavior", func(t *testing.T) {
++		var cfg config
++		opts := Options{
++			Environment: map[string]string{"NEW_VAR": "new_value"},
++		}
++		isNoErr(t, ParseWithOptions(&cfg, opts))
++		// Should overwrite, so system vars are gone
++		isEqual(t, "", cfg.Inherited)
++		isEqual(t, "", cfg.Other)
++		isEqual(t, "new_value", cfg.New)
++	})
++
++	t.Run("with InheritEnv", func(t *testing.T) {
++		var cfg config
++		opts := Options{
++			Environment: map[string]string{"NEW_VAR": "new_value"},
++			InheritEnv:  []string{"INHERITED_VAR"},
++		}
++		isNoErr(t, ParseWithOptions(&cfg, opts))
++		
++		isEqual(t, "inherited_value", cfg.Inherited)
++		isEqual(t, "new_value", cfg.New)
++		isEqual(t, "", cfg.Other)
++	})
++
++	t.Run("InheritEnv with non-existent system var", func(t *testing.T) {
++		var cfg config
++		opts := Options{
++			Environment: map[string]string{"NEW_VAR": "new_value"},
++			InheritEnv:  []string{"NON_EXISTENT"},
++		}
++		isNoErr(t, ParseWithOptions(&cfg, opts))
++		isEqual(t, "new_value", cfg.New)
++		isEqual(t, "", cfg.Other)
++		isEqual(t, "", cfg.Inherited)
++	})
++
++	t.Run("InheritEnv without Environment provided", func(t *testing.T) {
++		var cfg config
++		opts := Options{
++			InheritEnv: []string{"INHERITED_VAR"},
++		}
++		isNoErr(t, ParseWithOptions(&cfg, opts))
++		// Environment remains as system env, so all are there
++		isEqual(t, "inherited_value", cfg.Inherited)
++		isEqual(t, "other_value", cfg.Other)
++	})
++
++	t.Run("InheritEnv with non-existent system var and default", func(t *testing.T) {
++		key := "NON_EXISTENT_VAR_THAT_REALLY_SHOULD_NOT_EXIST"
++		os.Unsetenv(key)
++		type configWithDefault struct {
++			Var string `env:"NON_EXISTENT_VAR_THAT_REALLY_SHOULD_NOT_EXIST" envDefault:"default_value"`
++		}
++		var cfg configWithDefault
++		opts := Options{
++			Environment: map[string]string{"OTHER": "value"},
++			InheritEnv:  []string{key},
++		}
++		isNoErr(t, ParseWithOptions(&cfg, opts))
++		isEqual(t, "default_value", cfg.Var)
++	})
++}

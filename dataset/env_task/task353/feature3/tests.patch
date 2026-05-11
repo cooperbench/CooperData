@@ -1,0 +1,80 @@
+diff --git a/env_test.go b/env_test.go
+index 3600cd4..08e643d 100644
+--- a/env_test.go
++++ b/env_test.go
+@@ -2322,3 +2322,75 @@ func TestIssue350(t *testing.T) {
+ 	isNoErr(t, Parse(&cfg))
+ 	isEqual(t, map[string]string{"url": "https://foo.bar:2030"}, cfg.Map)
+ }
++
++func TestCaseInsensitive(t *testing.T) {
++	type config struct {
++		Foo string `env:"foo"`
++		Bar string `env:"BAR"`
++	}
++
++	t.Run("Default Case Sensitive", func(t *testing.T) {
++		os.Clearenv()
++		os.Setenv("foo", "value1")
++		os.Setenv("BAR", "value2")
++		var cfg config
++		err := Parse(&cfg)
++		if err != nil {
++			t.Fatalf("unexpected error: %v", err)
++		}
++		if cfg.Foo != "value1" {
++			t.Errorf("expected Foo to be value1, got %v", cfg.Foo)
++		}
++		if cfg.Bar != "value2" {
++			t.Errorf("expected Bar to be value2, got %v", cfg.Bar)
++		}
++
++		os.Clearenv()
++		os.Setenv("FOO", "value1")
++		os.Setenv("bar", "value2")
++		var cfg2 config
++		err = Parse(&cfg2)
++		if err != nil {
++			t.Fatalf("unexpected error: %v", err)
++		}
++		if cfg2.Foo != "" {
++			t.Errorf("expected Foo to be empty, got %v", cfg2.Foo)
++		}
++		if cfg2.Bar != "" {
++			t.Errorf("expected Bar to be empty, got %v", cfg2.Bar)
++		}
++	})
++
++	t.Run("Case Insensitive", func(t *testing.T) {
++		os.Clearenv()
++		os.Setenv("FOO", "value1")
++		os.Setenv("bar", "value2")
++		var cfg config
++		err := ParseWithOptions(&cfg, Options{CaseInsensitive: true})
++		if err != nil {
++			t.Fatalf("unexpected error: %v", err)
++		}
++		if cfg.Foo != "value1" {
++			t.Errorf("expected Foo to be value1, got %v", cfg.Foo)
++		}
++		if cfg.Bar != "value2" {
++			t.Errorf("expected Bar to be value2, got %v", cfg.Bar)
++		}
++	})
++
++	t.Run("Case Insensitive with expansion", func(t *testing.T) {
++		os.Clearenv()
++		os.Setenv("FOO", "value1")
++		os.Setenv("BAR", "${FOO}")
++		var cfg struct {
++			Bar string `env:"bar,expand"`
++		}
++		err := ParseWithOptions(&cfg, Options{CaseInsensitive: true})
++		if err != nil {
++			t.Fatalf("unexpected error: %v", err)
++		}
++		if cfg.Bar != "value1" {
++			t.Errorf("expected Bar to be value1, got %v", cfg.Bar)
++		}
++	})
++}
