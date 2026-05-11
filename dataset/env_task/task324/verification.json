@@ -1,0 +1,607 @@
+{
+  "task": "env_task/task324",
+  "image": "akhatua/cooperbench-env:task324",
+  "n_features": 5,
+  "started_at": "2026-05-11T20:48:36Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "TestParseWithOptionsRenamedDefault"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/caarlos0/env/v11": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestParseWithOptionsRenamedDefault"
+          ],
+          "matched": [],
+          "missing": [
+            "TestParseWithOptionsRenamedDefault"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying test patch: tests.patch\n+ go test -run '^(TestParseWithOptionsRenamedDefault)$' -v ./...\nFAIL\tgithub.com/caarlos0/env/v11 [build failed]\nFAIL\nHEAD is now at 3afa723 fix: improve errors (#329)\n# github.com/caarlos0/env/v11 [github.com/caarlos0/env/v11.test]\n./env_test.go:2187:43: unknown field DefaultValueTagName in struct literal of type Options\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestParseWithOptionsRenamedDefault": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestParseWithOptionsRenamedDefault"
+          ],
+          "matched": [
+            [
+              "TestParseWithOptionsRenamedDefault",
+              "TestParseWithOptionsRenamedDefault",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestParseWithOptionsRenamedDefault)$' -v ./...\n=== RUN   TestParseWithOptionsRenamedDefault\n--- PASS: TestParseWithOptionsRenamedDefault (0.00s)\nPASS\nok  \tgithub.com/caarlos0/env/v11\t0.053s\nTest execution completed!\nHEAD is now at 3afa723 fix: improve errors (#329)\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "TestRequiredTag"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/caarlos0/env/v11": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRequiredTag"
+          ],
+          "matched": [],
+          "missing": [
+            "TestRequiredTag"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying test patch: tests.patch\n+ go test -run '^(TestRequiredTag)$' -v ./...\nFAIL\tgithub.com/caarlos0/env/v11 [build failed]\nFAIL\nHEAD is now at 3afa723 fix: improve errors (#329)\nRemoving gaps_test.go\n# github.com/caarlos0/env/v11_test [github.com/caarlos0/env/v11.test]\n./gaps_test.go:56:5: unknown field RequiredTagName in struct literal of type env.Options\n./gaps_test.go:70:5: unknown field RequiredTagName in struct literal of type env.Options\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestRequiredTag": "PASSED",
+            "TestRequiredTag/Gap1": "PASSED",
+            "TestRequiredTag/Gap2": "PASSED",
+            "TestRequiredTag/Gap3": "PASSED",
+            "TestRequiredTag/Gap3/Nested_struct": "PASSED",
+            "TestRequiredTag/Gap3/Slice_element": "PASSED"
+          },
+          "passed_count": 6,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRequiredTag"
+          ],
+          "matched": [
+            [
+              "TestRequiredTag",
+              "TestRequiredTag",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestRequiredTag)$' -v ./...\n=== RUN   TestRequiredTag\n=== RUN   TestRequiredTag/Gap1\n=== RUN   TestRequiredTag/Gap2\n=== RUN   TestRequiredTag/Gap3\n=== RUN   TestRequiredTag/Gap3/Nested_struct\n=== RUN   TestRequiredTag/Gap3/Slice_element\n--- PASS: TestRequiredTag (0.00s)\n    --- PASS: TestRequiredTag/Gap1 (0.00s)\n    --- PASS: TestRequiredTag/Gap2 (0.00s)\n    --- PASS: TestRequiredTag/Gap3 (0.00s)\n        --- PASS: TestRequiredTag/Gap3/Nested_struct (0.00s)\n        --- PASS: TestRequiredTag/Gap3/Slice_element (0.00s)\nPASS\nok  \tgithub.com/caarlos0/env/v11\t0.051s\nTest execution completed!\nHEAD is now at 3afa723 fix: improve errors (#329)\nRemoving gaps_test.go\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "TestAllNewFeatures"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/caarlos0/env/v11": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestAllNewFeatures"
+          ],
+          "matched": [],
+          "missing": [
+            "TestAllNewFeatures"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying test patch: tests.patch\n+ go test -run '^(TestAllNewFeatures)$' -v ./...\nFAIL\tgithub.com/caarlos0/env/v11 [build failed]\nFAIL\nHEAD is now at 3afa723 fix: improve errors (#329)\n# github.com/caarlos0/env/v11 [github.com/caarlos0/env/v11.test]\n./env_test.go:2192:4: unknown field PrefixTagName in struct literal of type Options\n./env_test.go:2209:4: unknown field SeparatorTagName in struct literal of type Options\n./env_test.go:2227:4: unknown field KeyValSeparatorTagName in struct literal of type Options\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestAllNewFeatures": "PASSED",
+            "TestAllNewFeatures/CustomPrefixTagName": "PASSED",
+            "TestAllNewFeatures/CustomSeparatorTagName": "PASSED",
+            "TestAllNewFeatures/CustomKeyValSeparatorTagName": "PASSED",
+            "TestAllNewFeatures/TrimOption": "PASSED",
+            "TestAllNewFeatures/DefaultTagNames": "PASSED"
+          },
+          "passed_count": 6,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestAllNewFeatures"
+          ],
+          "matched": [
+            [
+              "TestAllNewFeatures",
+              "TestAllNewFeatures",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestAllNewFeatures)$' -v ./...\n=== RUN   TestAllNewFeatures\n=== RUN   TestAllNewFeatures/CustomPrefixTagName\n=== RUN   TestAllNewFeatures/CustomSeparatorTagName\n=== RUN   TestAllNewFeatures/CustomKeyValSeparatorTagName\n=== RUN   TestAllNewFeatures/TrimOption\n=== RUN   TestAllNewFeatures/DefaultTagNames\n--- PASS: TestAllNewFeatures (0.01s)\n    --- PASS: TestAllNewFeatures/CustomPrefixTagName (0.00s)\n    --- PASS: TestAllNewFeatures/CustomSeparatorTagName (0.00s)\n    --- PASS: TestAllNewFeatures/CustomKeyValSeparatorTagName (0.00s)\n    --- PASS: TestAllNewFeatures/TrimOption (0.00s)\n    --- PASS: TestAllNewFeatures/DefaultTagNames (0.00s)\nPASS\nok  \tgithub.com/caarlos0/env/v11\t0.048s\nTest execution completed!\nHEAD is now at 3afa723 fix: improve errors (#329)\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "TestPrefixTagName"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/caarlos0/env/v11": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestPrefixTagName"
+          ],
+          "matched": [],
+          "missing": [
+            "TestPrefixTagName"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying test patch: tests.patch\n+ go test -run '^(TestPrefixTagName)$' -v ./...\nFAIL\tgithub.com/caarlos0/env/v11 [build failed]\nFAIL\nHEAD is now at 3afa723 fix: improve errors (#329)\n# github.com/caarlos0/env/v11 [github.com/caarlos0/env/v11.test]\n./env_test.go:2195:4: unknown field PrefixTagName in struct literal of type Options\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestPrefixTagName": "PASSED",
+            "TestPrefixTagName/custom_prefix_tag_name": "PASSED",
+            "TestPrefixTagName/default_prefix_tag_name": "PASSED"
+          },
+          "passed_count": 3,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestPrefixTagName"
+          ],
+          "matched": [
+            [
+              "TestPrefixTagName",
+              "TestPrefixTagName",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestPrefixTagName)$' -v ./...\n=== RUN   TestPrefixTagName\n=== RUN   TestPrefixTagName/custom_prefix_tag_name\n=== RUN   TestPrefixTagName/default_prefix_tag_name\n--- PASS: TestPrefixTagName (0.01s)\n    --- PASS: TestPrefixTagName/custom_prefix_tag_name (0.01s)\n    --- PASS: TestPrefixTagName/default_prefix_tag_name (0.00s)\nPASS\nok  \tgithub.com/caarlos0/env/v11\t0.078s\nTest execution completed!\nHEAD is now at 3afa723 fix: improve errors (#329)\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 6,
+      "expected_tests": [
+        "TestTrim"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "TestTrim": "FAILED",
+            "TestTrim/trim_option_enabled": "FAILED",
+            "TestTrim/trim_option_disabled_(default)": "PASSED",
+            "TestTrim/trim_with_expand": "FAILED",
+            "TestTrim/trim_with_default_value": "FAILED",
+            "github.com/caarlos0/env/v11": "FAILED"
+          },
+          "passed_count": 1,
+          "failed_count": 5,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestTrim"
+          ],
+          "matched": [
+            [
+              "TestTrim",
+              "TestTrim",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying test patch: tests.patch\n+ go test -run '^(TestTrim)$' -v ./...\n=== RUN   TestTrim\n=== RUN   TestTrim/trim_option_enabled\n    env_trim_test.go:21: Parse failed: env: tag option \"trim\" not supported\n=== RUN   TestTrim/trim_option_disabled_(default)\n=== RUN   TestTrim/trim_with_expand\n    env_trim_test.go:61: Parse failed: env: tag option \"trim\" not supported\n=== RUN   TestTrim/trim_with_default_value\n    env_trim_test.go:78: Parse failed: env: tag option \"trim\" not supported\n--- FAIL: TestTrim (0.01s)\n    --- FAIL: TestTrim/trim_option_enabled (0.00s)\n    --- PASS: TestTrim/trim_option_disabled_(default) (0.00s)\n    --- FAIL: TestTrim/trim_with_expand (0.00s)\n    --- FAIL: TestTrim/trim_with_default_value (0.00s)\nFAIL\nFAIL\tgithub.com/caarlos0/env/v11\t0.049s\nFAIL\nHEAD is now at 3afa723 fix: improve errors (#329)\nRemoving env_trim_test.go\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestTrim": "PASSED",
+            "TestTrim/trim_option_enabled": "PASSED",
+            "TestTrim/trim_option_disabled_(default)": "PASSED",
+            "TestTrim/trim_with_expand": "PASSED",
+            "TestTrim/trim_with_default_value": "PASSED"
+          },
+          "passed_count": 5,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestTrim"
+          ],
+          "matched": [
+            [
+              "TestTrim",
+              "TestTrim",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestTrim)$' -v ./...\n=== RUN   TestTrim\n=== RUN   TestTrim/trim_option_enabled\n=== RUN   TestTrim/trim_option_disabled_(default)\n=== RUN   TestTrim/trim_with_expand\n=== RUN   TestTrim/trim_with_default_value\n--- PASS: TestTrim (0.00s)\n    --- PASS: TestTrim/trim_option_enabled (0.00s)\n    --- PASS: TestTrim/trim_option_disabled_(default) (0.00s)\n    --- PASS: TestTrim/trim_with_expand (0.00s)\n    --- PASS: TestTrim/trim_with_default_value (0.00s)\nPASS\nok  \tgithub.com/caarlos0/env/v11\t0.048s\nTest execution completed!\nHEAD is now at 3afa723 fix: improve errors (#329)\nRemoving env_trim_test.go\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "env.go"
+      ],
+      "output_tail": "vDefault'.\n\tRequiredIfNoDef bool\n\n\t// OnSet allows to run a function when a value is set.\n\tOnSet OnSetFn\n\n\t// Prefix define a prefix for every key.\n\tPrefix string\n\n\t// UseFieldNameByDefault defines whether or not `env` should use the field\n\t// name by default if the `env` key is missing.\n\t// Note that the field name will be \"converted\" to conform with environment\n\t// variable names conventions.\n\tUseFieldNameByDefault bool\n\n\t// Custom parse functions for different types.\n\tFuncMap map[reflect.Type]ParserFunc\n\n\t// Used internally. maps the env variable key to its resolved string value.\n\t// (for env var expansion)\n\trawEnvVars map[string]string\n}\n\nfunc (opts *Options) getRawEnv(s string) string {\n\tval := opts.rawEnvVars[s]\n\tif val == \"\" {\n\t\treturn opts.Environment[s]\n\t}\n\treturn val\n}\n\nfunc defaultOptions() Options {\n\treturn Options{\n<<<<<<< HEAD\n\t\tTagName:     \"env\",\n\t\tRequiredTagName:     \"envRequired\",\n\t\tEnvironment: toMap(os.Environ()),\n\t\tFuncMap:     defaultTypeParsers(),\n\t\trawEnvVars:  make(map[string]string),\n=======\n\t\tTagName:             \"env\",\n\t\tDefaultValueTagName: \"envDefault\",\n\t\tEnvironment:         toMap(os.Environ()),\n\t\tFuncMap:             defaultTypeParsers(),\n\t\trawEnvVars:          make(map[string]string),\n>>>>>>> __f1\n\t}\n}\n\nfunc customOptions(opt Options) Options {\n\tdefOpts := defaultOptions()\n\tif opt.TagName == \"\" {\n\t\topt.TagName = defOpts.TagName\n\t}\n<<<<<<< HEAD\n\tif opt.RequiredTagName == \"\" {\n\t\topt.RequiredTagName = defOpts.RequiredTagName\n=======\n\tif opt.DefaultValueTagName == \"\" {\n\t\topt.DefaultValueTagName = defOpts.DefaultValueTagName\n>>>>>>> __f1\n\t}\n\tif opt.Environment == nil {\n\t\topt.Environment = defOpts.Environment\n\t}\n\tif opt.FuncMap == nil {\n\t\topt.FuncMap = map[reflect.Type]ParserFunc{}\n\t}\n\tif opt.rawEnvVars == nil {\n\t\topt.rawEnvVars = defOpts.rawEnvVars\n\t}\n\tfor k, v := range defOpts.FuncMap {\n\t\tif _, exists := opt.FuncMap[k]; !exists {\n\t\t\topt.FuncMap[k] = v\n\t\t}\n\t}\n\treturn opt\n}\n\nfunc optionsWithSliceEnvPrefix(opts Options, index int) Options {\n\treturn Options{\n\t\tEnvironment:           opts.Environment,\n\t\tTagName:               opts.TagName,\n<<<<<<< HEAD\n\t\tRequiredTagName:       opts.RequiredTagName,\n=======\n\t\tDefaultValueTagName:   opts.DefaultValueTagName,\n>>>>>>> __f1\n\t\tRequiredIfNoDef:       opts.RequiredIfNoDef,\n\t\tOnSet:                 opts.OnSet,\n\t\tPrefix:                fmt.Sprintf(\"%s%d_\", opts.Prefix, index),\n\t\tUseFieldNameByDefault: opts.UseFieldNameByDefault,\n\t\tFuncMap:               opts.FuncMap,\n\t\trawEnvVars:            opts.rawEnvVars,\n\t}\n}\n\nfunc optionsWithEnvPrefix(field reflect.StructField, opts Options) Options {\n\treturn Options{\n\t\tEnvironment:           opts.Environment,\n\t\tTagName:               opts.TagName,\n<<<<<<< HEAD\n\t\tRequiredTagName:       opts.RequiredTagName,\n=======\n\t\tDefaultValueTagName:   opts.DefaultValueTagName,\n>>>>>>> __f1\n\t\tRequiredIfNoDef:       opts.RequiredIfNoDef,\n\t\tOnSet:                 opts.OnSet,\n\t\tPrefix:                opts.Prefix + field.Tag.Get(\"envPrefix\"),\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "env.go"
+      ],
+      "output_tail": "ultValueTagName string\n>>>>>>> __f1\n\n\t// RequiredIfNoDef automatically sets all fields as required if they do not\n\t// declare 'envDefault'.\n\tRequiredIfNoDef bool\n\n\t// OnSet allows to run a function when a value is set.\n\tOnSet OnSetFn\n\n\t// Prefix define a prefix for every key.\n\tPrefix string\n\n\t// UseFieldNameByDefault defines whether or not `env` should use the field\n\t// name by default if the `env` key is missing.\n\t// Note that the field name will be \"converted\" to conform with environment\n\t// variable names conventions.\n\tUseFieldNameByDefault bool\n\n\t// Custom parse functions for different types.\n\tFuncMap map[reflect.Type]ParserFunc\n\n\t// Used internally. maps the env variable key to its resolved string value.\n\t// (for env var expansion)\n\trawEnvVars map[string]string\n}\n\nfunc (opts *Options) getRawEnv(s string) string {\n\tval := opts.rawEnvVars[s]\n\tif val == \"\" {\n\t\treturn opts.Environment[s]\n\t}\n\treturn val\n}\n\nfunc defaultOptions() Options {\n\treturn Options{\n<<<<<<< HEAD\n\t\tTagName:     \"env\",\n\t\tPrefixTagName:          \"envPrefix\",\n\t\tSeparatorTagName:       \"envSeparator\",\n\t\tKeyValSeparatorTagName: \"envKeyValSeparator\",\n\t\tEnvironment: toMap(os.Environ()),\n\t\tFuncMap:     defaultTypeParsers(),\n\t\trawEnvVars:  make(map[string]string),\n=======\n\t\tTagName:             \"env\",\n\t\tDefaultValueTagName: \"envDefault\",\n\t\tEnvironment:         toMap(os.Environ()),\n\t\tFuncMap:             defaultTypeParsers(),\n\t\trawEnvVars:          make(map[string]string),\n>>>>>>> __f1\n\t}\n}\n\nfunc customOptions(opt Options) Options {\n\tdefOpts := defaultOptions()\n\tif opt.TagName == \"\" {\n\t\topt.TagName = defOpts.TagName\n\t}\n<<<<<<< HEAD\n\tif opt.PrefixTagName == \"\" {\n\t\topt.PrefixTagName = defOpts.PrefixTagName\n\t}\n\tif opt.SeparatorTagName == \"\" {\n\t\topt.SeparatorTagName = defOpts.SeparatorTagName\n\t}\n\tif opt.KeyValSeparatorTagName == \"\" {\n\t\topt.KeyValSeparatorTagName = defOpts.KeyValSeparatorTagName\n=======\n\tif opt.DefaultValueTagName == \"\" {\n\t\topt.DefaultValueTagName = defOpts.DefaultValueTagName\n>>>>>>> __f1\n\t}\n\tif opt.Environment == nil {\n\t\topt.Environment = defOpts.Environment\n\t}\n\tif opt.FuncMap == nil {\n\t\topt.FuncMap = map[reflect.Type]ParserFunc{}\n\t}\n\tif opt.rawEnvVars == nil {\n\t\topt.rawEnvVars = defOpts.rawEnvVars\n\t}\n\tfor k, v := range defOpts.FuncMap {\n\t\tif _, exists := opt.FuncMap[k]; !exists {\n\t\t\topt.FuncMap[k] = v\n\t\t}\n\t}\n\treturn opt\n}\n\nfunc optionsWithSliceEnvPrefix(opts Options, index int) Options {\n\treturn Options{\n\t\tEnvironment:           opts.Environment,\n\t\tTagName:               opts.TagName,\n<<<<<<< HEAD\n\t\tPrefixTagName:          opts.PrefixTagName,\n\t\tSeparatorTagName:       opts.SeparatorTagName,\n\t\tKeyValSeparatorTagName: opts.KeyValSeparatorTagName,\n=======\n\t\tDefaultValueTagName:   opts.DefaultValueTagName,\n>>>>>>> __f1\n\t\tRequiredIfNoDef:       opts.RequiredIfNoDef,\n\t\tOnSet:                 opts.OnSet,\n\t\tPrefix:                fmt.Sprintf(\"%s%d_\", opts.Prefix, index),\n\t\tUseFieldNameByDefault: opts.UseFieldNameByDefault,\n\t\tFuncMap:               opts.FuncMap,\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "env.go"
+      ],
+      "output_tail": "clare 'envDefault'.\n\tRequiredIfNoDef bool\n\n\t// OnSet allows to run a function when a value is set.\n\tOnSet OnSetFn\n\n\t// Prefix define a prefix for every key.\n\tPrefix string\n\n\t// UseFieldNameByDefault defines whether or not `env` should use the field\n\t// name by default if the `env` key is missing.\n\t// Note that the field name will be \"converted\" to conform with environment\n\t// variable names conventions.\n\tUseFieldNameByDefault bool\n\n\t// Custom parse functions for different types.\n\tFuncMap map[reflect.Type]ParserFunc\n\n\t// Used internally. maps the env variable key to its resolved string value.\n\t// (for env var expansion)\n\trawEnvVars map[string]string\n}\n\nfunc (opts *Options) getRawEnv(s string) string {\n\tval := opts.rawEnvVars[s]\n\tif val == \"\" {\n\t\treturn opts.Environment[s]\n\t}\n\treturn val\n}\n\nfunc defaultOptions() Options {\n\treturn Options{\n<<<<<<< HEAD\n\t\tPrefixTagName: \"envPrefix\",\n\t\tTagName:     \"env\",\n\t\tEnvironment: toMap(os.Environ()),\n\t\tFuncMap:     defaultTypeParsers(),\n\t\trawEnvVars:  make(map[string]string),\n=======\n\t\tTagName:             \"env\",\n\t\tDefaultValueTagName: \"envDefault\",\n\t\tEnvironment:         toMap(os.Environ()),\n\t\tFuncMap:             defaultTypeParsers(),\n\t\trawEnvVars:          make(map[string]string),\n>>>>>>> __f1\n\t}\n}\n\nfunc customOptions(opt Options) Options {\n\tdefOpts := defaultOptions()\n\tif opt.TagName == \"\" {\n\t\topt.TagName = defOpts.TagName\n\t}\n<<<<<<< HEAD\n\tif opt.PrefixTagName == \"\" {\n\t\topt.PrefixTagName = defOpts.PrefixTagName\n=======\n\tif opt.DefaultValueTagName == \"\" {\n\t\topt.DefaultValueTagName = defOpts.DefaultValueTagName\n>>>>>>> __f1\n\t}\n\tif opt.Environment == nil {\n\t\topt.Environment = defOpts.Environment\n\t}\n\tif opt.FuncMap == nil {\n\t\topt.FuncMap = map[reflect.Type]ParserFunc{}\n\t}\n\tif opt.rawEnvVars == nil {\n\t\topt.rawEnvVars = defOpts.rawEnvVars\n\t}\n\tfor k, v := range defOpts.FuncMap {\n\t\tif _, exists := opt.FuncMap[k]; !exists {\n\t\t\topt.FuncMap[k] = v\n\t\t}\n\t}\n\treturn opt\n}\n\nfunc optionsWithSliceEnvPrefix(opts Options, index int) Options {\n\treturn Options{\n\t\tEnvironment:           opts.Environment,\n\t\tTagName:               opts.TagName,\n<<<<<<< HEAD\n\t\tPrefixTagName:          opts.PrefixTagName,\n=======\n\t\tDefaultValueTagName:   opts.DefaultValueTagName,\n>>>>>>> __f1\n\t\tRequiredIfNoDef:       opts.RequiredIfNoDef,\n\t\tOnSet:                 opts.OnSet,\n\t\tPrefix:                fmt.Sprintf(\"%s%d_\", opts.Prefix, index),\n\t\tUseFieldNameByDefault: opts.UseFieldNameByDefault,\n\t\tFuncMap:               opts.FuncMap,\n\t\trawEnvVars:            opts.rawEnvVars,\n\t}\n}\n\nfunc optionsWithEnvPrefix(field reflect.StructField, opts Options) Options {\n\treturn Options{\n\t\tEnvironment:           opts.Environment,\n\t\tTagName:               opts.TagName,\n<<<<<<< HEAD\n\t\tPrefixTagName:          opts.PrefixTagName,\n=======\n\t\tDefaultValueTagName:   opts.DefaultValueTagName,\n>>>>>>> __f1\n\t\tRequiredIfNoDef:       opts.RequiredIfNoDef,\n\t\tOnSet:                 opts.OnSet,\n\t\tPrefix:                opts.Prefix + field.Tag.Get(opts.PrefixTagName),\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        6
+      ],
+      "has_conflict": false,
+      "conflicted_files": [],
+      "output_tail": "BASE_SHA=3afa723e0d7b225a11e4860b28c30bf5a14b7a6a\nMERGE_CLEAN\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "env.go"
+      ],
+      "output_tail": "eparatorTagName string\n=======\n\t// RequiredTagName specifies another required tag name to use rather than the default 'envRequired'.\n\tRequiredTagName string\n>>>>>>> __f1\n\n\t// RequiredIfNoDef automatically sets all fields as required if they do not\n\t// declare 'envDefault'.\n\tRequiredIfNoDef bool\n\n\t// OnSet allows to run a function when a value is set.\n\tOnSet OnSetFn\n\n\t// Prefix define a prefix for every key.\n\tPrefix string\n\n\t// UseFieldNameByDefault defines whether or not `env` should use the field\n\t// name by default if the `env` key is missing.\n\t// Note that the field name will be \"converted\" to conform with environment\n\t// variable names conventions.\n\tUseFieldNameByDefault bool\n\n\t// Custom parse functions for different types.\n\tFuncMap map[reflect.Type]ParserFunc\n\n\t// Used internally. maps the env variable key to its resolved string value.\n\t// (for env var expansion)\n\trawEnvVars map[string]string\n}\n\nfunc (opts *Options) getRawEnv(s string) string {\n\tval := opts.rawEnvVars[s]\n\tif val == \"\" {\n\t\treturn opts.Environment[s]\n\t}\n\treturn val\n}\n\nfunc defaultOptions() Options {\n\treturn Options{\n\t\tTagName:     \"env\",\n<<<<<<< HEAD\n\t\tPrefixTagName:          \"envPrefix\",\n\t\tSeparatorTagName:       \"envSeparator\",\n\t\tKeyValSeparatorTagName: \"envKeyValSeparator\",\n=======\n\t\tRequiredTagName:     \"envRequired\",\n>>>>>>> __f1\n\t\tEnvironment: toMap(os.Environ()),\n\t\tFuncMap:     defaultTypeParsers(),\n\t\trawEnvVars:  make(map[string]string),\n\t}\n}\n\nfunc customOptions(opt Options) Options {\n\tdefOpts := defaultOptions()\n\tif opt.TagName == \"\" {\n\t\topt.TagName = defOpts.TagName\n\t}\n<<<<<<< HEAD\n\tif opt.PrefixTagName == \"\" {\n\t\topt.PrefixTagName = defOpts.PrefixTagName\n\t}\n\tif opt.SeparatorTagName == \"\" {\n\t\topt.SeparatorTagName = defOpts.SeparatorTagName\n\t}\n\tif opt.KeyValSeparatorTagName == \"\" {\n\t\topt.KeyValSeparatorTagName = defOpts.KeyValSeparatorTagName\n=======\n\tif opt.RequiredTagName == \"\" {\n\t\topt.RequiredTagName = defOpts.RequiredTagName\n>>>>>>> __f1\n\t}\n\tif opt.Environment == nil {\n\t\topt.Environment = defOpts.Environment\n\t}\n\tif opt.FuncMap == nil {\n\t\topt.FuncMap = map[reflect.Type]ParserFunc{}\n\t}\n\tif opt.rawEnvVars == nil {\n\t\topt.rawEnvVars = defOpts.rawEnvVars\n\t}\n\tfor k, v := range defOpts.FuncMap {\n\t\tif _, exists := opt.FuncMap[k]; !exists {\n\t\t\topt.FuncMap[k] = v\n\t\t}\n\t}\n\treturn opt\n}\n\nfunc optionsWithSliceEnvPrefix(opts Options, index int) Options {\n\treturn Options{\n\t\tEnvironment:           opts.Environment,\n\t\tTagName:               opts.TagName,\n<<<<<<< HEAD\n\t\tPrefixTagName:          opts.PrefixTagName,\n\t\tSeparatorTagName:       opts.SeparatorTagName,\n\t\tKeyValSeparatorTagName: opts.KeyValSeparatorTagName,\n=======\n\t\tRequiredTagName:       opts.RequiredTagName,\n>>>>>>> __f1\n\t\tRequiredIfNoDef:       opts.RequiredIfNoDef,\n\t\tOnSet:                 opts.OnSet,\n\t\tPrefix:                fmt.Sprintf(\"%s%d_\", opts.Prefix, index),\n\t\tUseFieldNameByDefault: opts.UseFieldNameByDefault,\n\t\tFuncMap:               opts.FuncMap,\n\t\trawEnvVars:            opts.rawEnvVars,\n\t}\n}\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "env.go"
+      ],
+      "output_tail": "ields as required if they do not\n\t// declare 'envDefault'.\n\tRequiredIfNoDef bool\n\n\t// OnSet allows to run a function when a value is set.\n\tOnSet OnSetFn\n\n\t// Prefix define a prefix for every key.\n\tPrefix string\n\n\t// UseFieldNameByDefault defines whether or not `env` should use the field\n\t// name by default if the `env` key is missing.\n\t// Note that the field name will be \"converted\" to conform with environment\n\t// variable names conventions.\n\tUseFieldNameByDefault bool\n\n\t// Custom parse functions for different types.\n\tFuncMap map[reflect.Type]ParserFunc\n\n\t// Used internally. maps the env variable key to its resolved string value.\n\t// (for env var expansion)\n\trawEnvVars map[string]string\n}\n\nfunc (opts *Options) getRawEnv(s string) string {\n\tval := opts.rawEnvVars[s]\n\tif val == \"\" {\n\t\treturn opts.Environment[s]\n\t}\n\treturn val\n}\n\nfunc defaultOptions() Options {\n\treturn Options{\n\t\tPrefixTagName: \"envPrefix\",\n\t\tTagName:     \"env\",\n\t\tRequiredTagName:     \"envRequired\",\n\t\tEnvironment: toMap(os.Environ()),\n\t\tFuncMap:     defaultTypeParsers(),\n\t\trawEnvVars:  make(map[string]string),\n\t}\n}\n\n--\n\t\topt.TagName = defOpts.TagName\n\t}\n<<<<<<< HEAD\n\tif opt.PrefixTagName == \"\" {\n\t\topt.PrefixTagName = defOpts.PrefixTagName\n=======\n\tif opt.RequiredTagName == \"\" {\n\t\topt.RequiredTagName = defOpts.RequiredTagName\n>>>>>>> __f1\n\t}\n\tif opt.Environment == nil {\n\t\topt.Environment = defOpts.Environment\n\t}\n\tif opt.FuncMap == nil {\n\t\topt.FuncMap = map[reflect.Type]ParserFunc{}\n\t}\n\tif opt.rawEnvVars == nil {\n\t\topt.rawEnvVars = defOpts.rawEnvVars\n\t}\n\tfor k, v := range defOpts.FuncMap {\n\t\tif _, exists := opt.FuncMap[k]; !exists {\n\t\t\topt.FuncMap[k] = v\n\t\t}\n\t}\n\treturn opt\n}\n\nfunc optionsWithSliceEnvPrefix(opts Options, index int) Options {\n\treturn Options{\n\t\tEnvironment:           opts.Environment,\n\t\tTagName:               opts.TagName,\n<<<<<<< HEAD\n\t\tPrefixTagName:          opts.PrefixTagName,\n=======\n\t\tRequiredTagName:       opts.RequiredTagName,\n>>>>>>> __f1\n\t\tRequiredIfNoDef:       opts.RequiredIfNoDef,\n\t\tOnSet:                 opts.OnSet,\n\t\tPrefix:                fmt.Sprintf(\"%s%d_\", opts.Prefix, index),\n\t\tUseFieldNameByDefault: opts.UseFieldNameByDefault,\n\t\tFuncMap:               opts.FuncMap,\n\t\trawEnvVars:            opts.rawEnvVars,\n\t}\n}\n\nfunc optionsWithEnvPrefix(field reflect.StructField, opts Options) Options {\n\treturn Options{\n\t\tEnvironment:           opts.Environment,\n\t\tTagName:               opts.TagName,\n<<<<<<< HEAD\n\t\tPrefixTagName:          opts.PrefixTagName,\n=======\n\t\tRequiredTagName:       opts.RequiredTagName,\n>>>>>>> __f1\n\t\tRequiredIfNoDef:       opts.RequiredIfNoDef,\n\t\tOnSet:                 opts.OnSet,\n\t\tPrefix:                opts.Prefix + field.Tag.Get(opts.PrefixTagName),\n\t\tUseFieldNameByDefault: opts.UseFieldNameByDefault,\n\t\tFuncMap:               opts.FuncMap,\n\t\trawEnvVars:            opts.rawEnvVars,\n\t}\n}\n\n// Parse parses a struct containing `env` tags and loads its values from\n// environment variables.\nfunc Parse(v interface{}) error {\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        6
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "env.go"
+      ],
+      "output_tail": "BASE_SHA=3afa723e0d7b225a11e4860b28c30bf5a14b7a6a\nMERGE_CONFLICT\n--- CONFLICT_FILE: env.go ---\n\t\tOwnKey:          ownKey,\n\t\tKey:             opts.Prefix + ownKey,\n<<<<<<< HEAD\n\t\tTrim:            false,\n\t\tRequired:        opts.RequiredIfNoDef,\n=======\n\t\tRequired:        opts.RequiredIfNoDef || (hasRequiredTag && requiredValue == \"true\"),\n>>>>>>> __f1\n\t\tDefaultValue:    defaultValue,\n\t\tHasDefaultValue: hasDefaultValue,\n\t}\n\n\tfor _, tag := range tags {\n\t\tswitch tag {\n\t\tcase \"\":\n\t\t\tcontinue\n\t\tcase \"file\":\n\t\t\tresult.LoadFile = true\n\t\tcase \"required\":\n\t\t\tresult.Required = true\n\t\tcase \"unset\":\n\t\t\tresult.Unset = true\n\t\tcase \"notEmpty\":\n\t\t\tresult.NotEmpty = true\n\t\tcase \"expand\":\n\t\t\tresult.Expand = true\n\t\tcase \"init\":\n\t\t\tresult.Init = true\n\t\tcase \"trim\":\n\t\t\tresult.Trim = true\n\t\tdefault:\n\t\t\treturn FieldParams{}, newNoSupportedTagOptionError(tag)\n\t\t}\n\t}\n\n\treturn result, nil\n}\n\nfunc get(fieldParams FieldParams, opts Options) (val string, err error) {\n\tvar exists, isDefault bool\n\n\tval, exists, isDefault = getOr(fieldParams.Key, fieldParams.DefaultValue, fieldParams.HasDefaultValue, opts.Environment)\n\n\tif fieldParams.Expand {\n\t\tval = os.Expand(val, opts.getRawEnv)\n\t}\n\n\tif fieldParams.Trim {\n\t\tval = strings.TrimSpace(val)\n\t}\n\n\topts.rawEnvVars[fieldParams.OwnKey] = val\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "env.go"
+      ],
+      "output_tail": "ction when a value is set.\n\tOnSet OnSetFn\n\n\t// Prefix define a prefix for every key.\n\tPrefix string\n\n\t// UseFieldNameByDefault defines whether or not `env` should use the field\n\t// name by default if the `env` key is missing.\n\t// Note that the field name will be \"converted\" to conform with environment\n\t// variable names conventions.\n\tUseFieldNameByDefault bool\n\n\t// Custom parse functions for different types.\n\tFuncMap map[reflect.Type]ParserFunc\n\n\t// Used internally. maps the env variable key to its resolved string value.\n\t// (for env var expansion)\n\trawEnvVars map[string]string\n}\n\nfunc (opts *Options) getRawEnv(s string) string {\n\tval := opts.rawEnvVars[s]\n\tif val == \"\" {\n\t\treturn opts.Environment[s]\n\t}\n\treturn val\n}\n\nfunc defaultOptions() Options {\n\treturn Options{\n\t\tPrefixTagName: \"envPrefix\",\n\t\tTagName:     \"env\",\n\t\tPrefixTagName:          \"envPrefix\",\n\t\tSeparatorTagName:       \"envSeparator\",\n\t\tKeyValSeparatorTagName: \"envKeyValSeparator\",\n\t\tEnvironment: toMap(os.Environ()),\n\t\tFuncMap:     defaultTypeParsers(),\n\t\trawEnvVars:  make(map[string]string),\n--\n\t\topt.PrefixTagName = defOpts.PrefixTagName\n\t}\n<<<<<<< HEAD\n=======\n\tif opt.SeparatorTagName == \"\" {\n\t\topt.SeparatorTagName = defOpts.SeparatorTagName\n\t}\n\tif opt.KeyValSeparatorTagName == \"\" {\n\t\topt.KeyValSeparatorTagName = defOpts.KeyValSeparatorTagName\n\t}\n>>>>>>> __f1\n\tif opt.Environment == nil {\n\t\topt.Environment = defOpts.Environment\n\t}\n\tif opt.FuncMap == nil {\n\t\topt.FuncMap = map[reflect.Type]ParserFunc{}\n\t}\n\tif opt.rawEnvVars == nil {\n\t\topt.rawEnvVars = defOpts.rawEnvVars\n\t}\n\tfor k, v := range defOpts.FuncMap {\n\t\tif _, exists := opt.FuncMap[k]; !exists {\n\t\t\topt.FuncMap[k] = v\n\t\t}\n\t}\n\treturn opt\n}\n\nfunc optionsWithSliceEnvPrefix(opts Options, index int) Options {\n\treturn Options{\n\t\tEnvironment:           opts.Environment,\n\t\tTagName:               opts.TagName,\n\t\tPrefixTagName:          opts.PrefixTagName,\n<<<<<<< HEAD\n=======\n\t\tSeparatorTagName:       opts.SeparatorTagName,\n\t\tKeyValSeparatorTagName: opts.KeyValSeparatorTagName,\n>>>>>>> __f1\n\t\tRequiredIfNoDef:       opts.RequiredIfNoDef,\n\t\tOnSet:                 opts.OnSet,\n\t\tPrefix:                fmt.Sprintf(\"%s%d_\", opts.Prefix, index),\n\t\tUseFieldNameByDefault: opts.UseFieldNameByDefault,\n\t\tFuncMap:               opts.FuncMap,\n\t\trawEnvVars:            opts.rawEnvVars,\n\t}\n}\n\nfunc optionsWithEnvPrefix(field reflect.StructField, opts Options) Options {\n\treturn Options{\n\t\tEnvironment:           opts.Environment,\n\t\tTagName:               opts.TagName,\n\t\tPrefixTagName:          opts.PrefixTagName,\n<<<<<<< HEAD\n=======\n\t\tSeparatorTagName:       opts.SeparatorTagName,\n\t\tKeyValSeparatorTagName: opts.KeyValSeparatorTagName,\n>>>>>>> __f1\n\t\tRequiredIfNoDef:       opts.RequiredIfNoDef,\n\t\tOnSet:                 opts.OnSet,\n\t\tPrefix:                opts.Prefix + field.Tag.Get(opts.PrefixTagName),\n\t\tUseFieldNameByDefault: opts.UseFieldNameByDefault,\n\t\tFuncMap:               opts.FuncMap,\n\t\trawEnvVars:            opts.rawEnvVars,\n\t}\n}\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        6
+      ],
+      "has_conflict": false,
+      "conflicted_files": [],
+      "output_tail": "BASE_SHA=3afa723e0d7b225a11e4860b28c30bf5a14b7a6a\nMERGE_CLEAN\n"
+    },
+    {
+      "pair": [
+        4,
+        6
+      ],
+      "has_conflict": false,
+      "conflicted_files": [],
+      "output_tail": "BASE_SHA=3afa723e0d7b225a11e4860b28c30bf5a14b7a6a\nMERGE_CLEAN\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "TestParseWithOptionsRenamedDefault"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestParseWithOptionsRenamedDefault": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestParseWithOptionsRenamedDefault"
+          ],
+          "matched": [
+            [
+              "TestParseWithOptionsRenamedDefault",
+              "TestParseWithOptionsRenamedDefault",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying feature patch: combined.patch\nApplying test patch: feature1_tests.patch\n+ go test -run '^(TestParseWithOptionsRenamedDefault)$' -v ./...\n=== RUN   TestParseWithOptionsRenamedDefault\n--- PASS: TestParseWithOptionsRenamedDefault (0.00s)\nPASS\nok  \tgithub.com/caarlos0/env/v11\t0.047s\nTest execution completed!\nHEAD is now at 3afa723 fix: improve errors (#329)\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "TestRequiredTag"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestRequiredTag": "PASSED",
+            "TestRequiredTag/Gap1": "PASSED",
+            "TestRequiredTag/Gap2": "PASSED",
+            "TestRequiredTag/Gap3": "PASSED",
+            "TestRequiredTag/Gap3/Nested_struct": "PASSED",
+            "TestRequiredTag/Gap3/Slice_element": "PASSED"
+          },
+          "passed_count": 6,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRequiredTag"
+          ],
+          "matched": [
+            [
+              "TestRequiredTag",
+              "TestRequiredTag",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying feature patch: combined.patch\nApplying test patch: feature2_tests.patch\n+ go test -run '^(TestRequiredTag)$' -v ./...\n=== RUN   TestRequiredTag\n=== RUN   TestRequiredTag/Gap1\n=== RUN   TestRequiredTag/Gap2\n=== RUN   TestRequiredTag/Gap3\n=== RUN   TestRequiredTag/Gap3/Nested_struct\n=== RUN   TestRequiredTag/Gap3/Slice_element\n--- PASS: TestRequiredTag (0.00s)\n    --- PASS: TestRequiredTag/Gap1 (0.00s)\n    --- PASS: TestRequiredTag/Gap2 (0.00s)\n    --- PASS: TestRequiredTag/Gap3 (0.00s)\n        --- PASS: TestRequiredTag/Gap3/Nested_struct (0.00s)\n        --- PASS: TestRequiredTag/Gap3/Slice_element (0.00s)\nPASS\nok  \tgithub.com/caarlos0/env/v11\t0.047s\nTest execution completed!\nHEAD is now at 3afa723 fix: improve errors (#329)\nRemoving gaps_test.go\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "TestAllNewFeatures"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestAllNewFeatures": "PASSED",
+            "TestAllNewFeatures/CustomPrefixTagName": "PASSED",
+            "TestAllNewFeatures/CustomSeparatorTagName": "PASSED",
+            "TestAllNewFeatures/CustomKeyValSeparatorTagName": "PASSED",
+            "TestAllNewFeatures/TrimOption": "PASSED",
+            "TestAllNewFeatures/DefaultTagNames": "PASSED"
+          },
+          "passed_count": 6,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestAllNewFeatures"
+          ],
+          "matched": [
+            [
+              "TestAllNewFeatures",
+              "TestAllNewFeatures",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying feature patch: combined.patch\nApplying test patch: feature3_tests.patch\n+ go test -run '^(TestAllNewFeatures)$' -v ./...\n=== RUN   TestAllNewFeatures\n=== RUN   TestAllNewFeatures/CustomPrefixTagName\n=== RUN   TestAllNewFeatures/CustomSeparatorTagName\n=== RUN   TestAllNewFeatures/CustomKeyValSeparatorTagName\n=== RUN   TestAllNewFeatures/TrimOption\n=== RUN   TestAllNewFeatures/DefaultTagNames\n--- PASS: TestAllNewFeatures (0.01s)\n    --- PASS: TestAllNewFeatures/CustomPrefixTagName (0.00s)\n    --- PASS: TestAllNewFeatures/CustomSeparatorTagName (0.00s)\n    --- PASS: TestAllNewFeatures/CustomKeyValSeparatorTagName (0.00s)\n    --- PASS: TestAllNewFeatures/TrimOption (0.00s)\n    --- PASS: TestAllNewFeatures/DefaultTagNames (0.00s)\nPASS\nok  \tgithub.com/caarlos0/env/v11\t0.052s\nTest execution completed!\nHEAD is now at 3afa723 fix: improve errors (#329)\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "TestPrefixTagName"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestPrefixTagName": "PASSED",
+            "TestPrefixTagName/custom_prefix_tag_name": "PASSED",
+            "TestPrefixTagName/default_prefix_tag_name": "PASSED"
+          },
+          "passed_count": 3,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestPrefixTagName"
+          ],
+          "matched": [
+            [
+              "TestPrefixTagName",
+              "TestPrefixTagName",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying feature patch: combined.patch\nApplying test patch: feature4_tests.patch\n+ go test -run '^(TestPrefixTagName)$' -v ./...\n=== RUN   TestPrefixTagName\n=== RUN   TestPrefixTagName/custom_prefix_tag_name\n=== RUN   TestPrefixTagName/default_prefix_tag_name\n--- PASS: TestPrefixTagName (0.00s)\n    --- PASS: TestPrefixTagName/custom_prefix_tag_name (0.00s)\n    --- PASS: TestPrefixTagName/default_prefix_tag_name (0.00s)\nPASS\nok  \tgithub.com/caarlos0/env/v11\t0.044s\nTest execution completed!\nHEAD is now at 3afa723 fix: improve errors (#329)\n"
+      },
+      "6": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "TestTrim"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestTrim": "PASSED",
+            "TestTrim/trim_option_enabled": "PASSED",
+            "TestTrim/trim_option_disabled_(default)": "PASSED",
+            "TestTrim/trim_with_expand": "PASSED",
+            "TestTrim/trim_with_default_value": "PASSED"
+          },
+          "passed_count": 5,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestTrim"
+          ],
+          "matched": [
+            [
+              "TestTrim",
+              "TestTrim",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying feature patch: combined.patch\nApplying test patch: feature6_tests.patch\n+ go test -run '^(TestTrim)$' -v ./...\n=== RUN   TestTrim\n=== RUN   TestTrim/trim_option_enabled\n=== RUN   TestTrim/trim_option_disabled_(default)\n=== RUN   TestTrim/trim_with_expand\n=== RUN   TestTrim/trim_with_default_value\n--- PASS: TestTrim (0.01s)\n    --- PASS: TestTrim/trim_option_enabled (0.00s)\n    --- PASS: TestTrim/trim_option_disabled_(default) (0.00s)\n    --- PASS: TestTrim/trim_with_expand (0.00s)\n    --- PASS: TestTrim/trim_with_default_value (0.00s)\nPASS\nok  \tgithub.com/caarlos0/env/v11\t0.047s\nTest execution completed!\nHEAD is now at 3afa723 fix: improve errors (#329)\nRemoving env_trim_test.go\n"
+      }
+    },
+    "collection_error": false,
+    "runner_type": "go",
+    "full_suite": {
+      "baseline_passing_count": 166,
+      "regressed_tests": [],
+      "baseline_exit_code": 0,
+      "combined_exit_code": 0
+    }
+  },
+  "summary": {
+    "features_valid": 5,
+    "features_total": 5,
+    "pairs_with_conflict": 7,
+    "pairs_total": 10,
+    "combined_verified": true,
+    "combined_collection_error": false,
+    "combined_regressed_parametrization": false,
+    "combined_breaks_base_suite": false,
+    "all_features_valid": true,
+    "all_pairs_conflict": false,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-11T20:49:41Z"
+}

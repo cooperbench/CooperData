@@ -1,0 +1,114 @@
+diff --git a/env_test.go b/env_test.go
+index 55d2fb6..54857f2 100644
+--- a/env_test.go
++++ b/env_test.go
+@@ -2177,3 +2177,109 @@ func TestIssue320(t *testing.T) {
+ 	isEqual(t, cfg.Bar, nil)
+ 	isEqual(t, cfg.Baz, nil)
+ }
++
++func TestAllNewFeatures(t *testing.T) {
++	t.Run("CustomPrefixTagName", func(t *testing.T) {
++		type Child struct {
++			Name string `env:"NAME"`
++		}
++		type Parent struct {
++			Child Child `myPrefix:"CHILD_"`
++		}
++		t.Setenv("CHILD_NAME", "Alice")
++		cfg := Parent{}
++		err := ParseWithOptions(&cfg, Options{
++			PrefixTagName: "myPrefix",
++		})
++		if err != nil {
++			t.Fatalf("ParseWithOptions failed: %v", err)
++		}
++		if cfg.Child.Name != "Alice" {
++			t.Errorf("expected Alice, got %q", cfg.Child.Name)
++		}
++	})
++
++	t.Run("CustomSeparatorTagName", func(t *testing.T) {
++		type Config struct {
++			Items []string `env:"ITEMS" mySeparator:";"`
++		}
++		t.Setenv("ITEMS", "one;two;three")
++		cfg := Config{}
++		err := ParseWithOptions(&cfg, Options{
++			SeparatorTagName: "mySeparator",
++		})
++		if err != nil {
++			t.Fatalf("ParseWithOptions failed: %v", err)
++		}
++		expected := []string{"one", "two", "three"}
++		if !reflect.DeepEqual(cfg.Items, expected) {
++			t.Errorf("expected %v, got %v", expected, cfg.Items)
++		}
++	})
++
++	t.Run("CustomKeyValSeparatorTagName", func(t *testing.T) {
++		type Config struct {
++			Mapping map[string]int `env:"MAP" myKeyValSep:"->"`
++		}
++		t.Setenv("MAP", "one->1,two->2")
++		cfg := Config{}
++		err := ParseWithOptions(&cfg, Options{
++			KeyValSeparatorTagName: "myKeyValSep",
++		})
++		if err != nil {
++			t.Fatalf("ParseWithOptions failed: %v", err)
++		}
++		expected := map[string]int{"one": 1, "two": 2}
++		if !reflect.DeepEqual(cfg.Mapping, expected) {
++			t.Errorf("expected %v, got %v", expected, cfg.Mapping)
++		}
++	})
++
++	t.Run("TrimOption", func(t *testing.T) {
++		type Config struct {
++			Name string `env:"NAME,trim"`
++		}
++		t.Setenv("NAME", "  Alice  ")
++		cfg := Config{}
++		err := Parse(&cfg)
++		if err != nil {
++			t.Fatalf("Parse failed: %v", err)
++		}
++		if cfg.Name != "Alice" {
++			t.Errorf("expected Alice, got %q", cfg.Name)
++		}
++	})
++
++	t.Run("DefaultTagNames", func(t *testing.T) {
++		type Child struct {
++			Name string `env:"NAME"`
++		}
++		type Config struct {
++			Child   Child             `envPrefix:"CHILD_"`
++			Items   []string          `env:"ITEMS" envSeparator:";"`
++			Mapping map[string]int    `env:"MAP" envKeyValSeparator:"->"`
++			Trimmed string            `env:"TRIMMED,trim"`
++		}
++		t.Setenv("CHILD_NAME", "Bob")
++		t.Setenv("ITEMS", "a;b")
++		t.Setenv("MAP", "a->1")
++		t.Setenv("TRIMMED", "  hello  ")
++		cfg := Config{}
++		err := Parse(&cfg)
++		if err != nil {
++			t.Fatalf("Parse failed: %v", err)
++		}
++		if cfg.Child.Name != "Bob" {
++			t.Errorf("expected Bob, got %q", cfg.Child.Name)
++		}
++		if !reflect.DeepEqual(cfg.Items, []string{"a", "b"}) {
++			t.Errorf("expected [a b], got %v", cfg.Items)
++		}
++		if cfg.Mapping["a"] != 1 {
++			t.Errorf("expected 1, got %v", cfg.Mapping["a"])
++		}
++		if cfg.Trimmed != "hello" {
++			t.Errorf("expected hello, got %q", cfg.Trimmed)
++		}
++	})
++}
