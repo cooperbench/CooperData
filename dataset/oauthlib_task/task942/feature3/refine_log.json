@@ -1,0 +1,76 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/test_common.py b/tests/test_common.py\nindex 7f0e35b..4a554ef 100644\n--- a/tests/test_common.py\n+++ b/tests/test_common.py\n@@ -212,6 +212,34 @@ class RequestTest(TestCase):\n         self.assertEqual(r.headers['token'], 'foobar')\n         self.assertEqual(r.token, 'banana')\n \n+\n+    def test_parameter_registry(self):\n+        # Test default value (None for single)\n+        r = Request(URI)\n+        self.assertIsNone(r.tenant)\n+\n+        # Test provided value (single)\n+        r = Request(URI + \"?tenant=my-tenant\")\n+        self.assertEqual(r.tenant, \"my-tenant\")\n+\n+        # Test default value ([] for list)\n+        self.assertEqual(r.tags, [])\n+\n+        # Test provided value (list, single occurrence)\n+        r = Request(URI + \"?tags=tag1\")\n+        self.assertEqual(r.tags, [\"tag1\"])\n+\n+        # Test provided value (list, multiple occurrences)\n+        r = Request(URI + \"?tags=tag1&tags=tag2\")\n+        self.assertEqual(r.tags, [\"tag1\", \"tag2\"])\n+\n+        # Test multi-value on single parameter (should keep last)\n+        r = Request(URI + \"?tenant=t1&tenant=t2\")\n+        self.assertEqual(r.tenant, \"t2\")\n+\n+        # Test parameter registry attribute access\n+        self.assertIn(\"tenant\", Request._PARAM_MAP)\n+        self.assertIn(\"tags\", Request._PARAM_MAP)\n     def test_sanitized_request_non_debug_mode(self):\n         \"\"\"make sure requests are sanitized when in non debug mode.\n         For the debug mode, the other tests checking sanitization should prove\ndiff --git a/tests/test_new_gaps.py b/tests/test_new_gaps.py\nnew file mode 100644\nindex 0000000..e935c73\n--- /dev/null\n+++ b/tests/test_new_gaps.py\n@@ -0,0 +1,51 @@\n+# -*- coding: utf-8 -*-\n+from oauthlib.common import Request\n+from tests.unittest import TestCase\n+\n+URI = 'http://www.someuri.com'\n+\n+class RequestGapsTest(TestCase):\n+    def test_oauth_oidc_parameters_single_type(self):\n+        # Gap 1: All existing OAuth/OIDC parameters (such as client_id, scope, nonce, prompt, etc.)\n+        # should be treated as \"single\" types.\n+        \n+        # Test default value (None for single)\n+        r = Request(URI)\n+        # Verify a representative sample of existing OAuth/OIDC parameters\n+        self.assertIsNone(r.client_id)\n+        self.assertIsNone(r.scope)\n+        self.assertIsNone(r.nonce)\n+        self.assertIsNone(r.prompt)\n+        self.assertIsNone(r.state)\n+        \n+        # Verify they are in _PARAM_MAP as 'single'\n+        self.assertEqual(Request._PARAM_MAP.get(\"client_id\"), \"single\")\n+        self.assertEqual(Request._PARAM_MAP.get(\"scope\"), \"single\")\n+        self.assertEqual(Request._PARAM_MAP.get(\"nonce\"), \"single\")\n+        self.assertEqual(Request._PARAM_MAP.get(\"prompt\"), \"single\")\n+\n+        # Test multi-value (should keep last)\n+        r = Request(URI + \"?client_id=c1&client_id=c2&scope=s1&scope=s2\")\n+        self.assertEqual(r.client_id, \"c2\")\n+        self.assertEqual(r.scope, \"s2\")\n+\n+    def test_custom_parameters_single_type(self):\n+        # Gap 2: Parameters encountered in the request that are not explicitly defined\n+        # in the mapping should continue to be handled as \"single\" types.\n+        \n+        # Test custom parameter (should keep last)\n+        # We must ensure it's NOT in _PARAM_MAP for this test to be valid for Gap 2\n+        self.assertNotIn(\"custom_param\", Request._PARAM_MAP)\n+        \n+        r = Request(URI + \"?custom_param=v1&custom_param=v2\")\n+        self.assertEqual(r.custom_param, \"v2\")\n+        \n+        # Test another custom parameter\n+        self.assertNotIn(\"another\", Request._PARAM_MAP)\n+        r = Request(URI + \"?another=1&another=2&another=3\")\n+        self.assertEqual(r.another, \"3\")\n+\n+        # Test default value for custom param (should raise AttributeError if not provided)\n+        r = Request(URI)\n+        with self.assertRaises(AttributeError):\n+            getattr(r, \"custom_param\")\n",
+  "agent_cost": 0.16005285000000002,
+  "agent_steps": 36,
+  "critic_cost": 0.192786,
+  "original_unpinned": 2,
+  "refined_unpinned": 3,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "The Request class should utilize a parameter mapping to define recognized parameters and their expected types (either \"single\" or \"list\").",
+        "is_pinned": true,
+        "evidence": "test_parameter_registry: checks that Request._PARAM_MAP contains 'tenant' and 'tags'.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If the parameter is provided multiple times in the request (e.g., in both the query string and the body, or repeated in the query), the last value encountered should be used.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Test providing a single-type parameter in both the query string and the request body to ensure the body value (the last one) is used."
+      },
+      {
+        "claim_from_md": "Single parameters: These should default to None.",
+        "is_pinned": true,
+        "evidence": "test_parameter_registry: checks that r.tenant is None when not provided.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "All occurrences of the parameter should be collected into a list in the order they appear.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Test providing a list-type parameter in both the query string and the request body to ensure all values are collected in the correct order."
+      },
+      {
+        "claim_from_md": "List parameters: These should default to an empty list [].",
+        "is_pinned": true,
+        "evidence": "test_parameter_registry: checks that r.tags is [] when not provided.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "All existing OAuth/OIDC parameters (such as client_id, scope, nonce, prompt, etc.) should be treated as \"single\" types.",
+        "is_pinned": true,
+        "evidence": "test_oauth_oidc_parameters_single_type: verifies a sample of OAuth/OIDC parameters are 'single' in the map and follow last-value-wins logic.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "A new tenant parameter should be treated as a \"single\" type.",
+        "is_pinned": true,
+        "evidence": "test_parameter_registry: verifies 'tenant' is 'single' in the map and follows last-value-wins logic.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "A new tags parameter should be treated as a \"list\" type.",
+        "is_pinned": true,
+        "evidence": "test_parameter_registry: verifies 'tags' is 'list' in the map and aggregates multiple values.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Parameters encountered in the request that are not explicitly defined in the mapping should continue to be handled as \"single\" types (where the last value wins) to maintain compatibility with arbitrary request data.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Test providing an undefined parameter in both the query string and the request body to ensure compatibility with arbitrary request data from both sources."
+      }
+    ],
+    "claims_total": 9,
+    "claims_pinned": 6,
+    "claims_unpinned": 3,
+    "cost": 0.192786,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}
