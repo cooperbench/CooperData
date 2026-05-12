@@ -1,0 +1,571 @@
+{
+  "task": "cantools_task/task775",
+  "image": "akhatua/cooperbench-cantools:task775",
+  "n_features": 3,
+  "started_at": "2026-05-01T01:28:48Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [],
+      "noop": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_monitor.py::CanToolsMonitorTest::test_bad_message_length_error": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_can_fd": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex_singleline": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_undecoded": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_multiple_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_input_twice": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_paginated_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_extra_args_parsing": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_container_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_muxed_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_immediate_quit": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_play_pause": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reset": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_resize": "PASSED"
+          },
+          "passed_count": 23,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "Test::test_display_muxed_data_single_line PASSED [ 34%]\ntests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame PASSED [ 39%]\ntests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_input_twice PASSED [ 43%]\ntests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_single_line PASSED [ 47%]\ntests/test_monitor.py::CanToolsMonitorTest::test_display_paginated_data PASSED [ 52%]\ntests/test_monitor.py::CanToolsMonitorTest::test_extra_args_parsing PASSED [ 56%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter PASSED           [ 60%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter_container_signal PASSED [ 65%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter_muxed_signal PASSED [ 69%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter_signal PASSED    [ 73%]\ntests/test_monitor.py::CanToolsMonitorTest::test_immediate_quit PASSED   [ 78%]\ntests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame PASSED [ 82%]\ntests/test_monitor.py::CanToolsMonitorTest::test_play_pause PASSED       [ 86%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index PASSED [ 91%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reset PASSED            [ 95%]\ntests/test_monitor.py::CanToolsMonitorTest::test_resize PASSED           [100%]\n\n============================== 23 passed in 2.13s ==============================\nTest execution completed!\nHEAD is now at c54948c Merge pull request #776 from trnila/monitor_dont_duplicate_frames_on_error\nRemoving .pytest_cache/\nRemoving src/cantools/__pycache__/\nRemoving src/cantools/database/__pycache__/\nRemoving src/cantools/database/can/__pycache__/\nRemoving src/cantools/database/can/formats/__pycache__/\nRemoving src/cantools/database/can/formats/arxml/__pycache__/\nRemoving src/cantools/database/diagnostics/__pycache__/\nRemoving src/cantools/database/diagnostics/formats/__pycache__/\nRemoving src/cantools/subparsers/__pycache__/\nRemoving tests/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_monitor.py::CanToolsMonitorTest::test_bad_message_length_error": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_can_fd": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex_singleline": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_undecoded": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_multiple_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_input_twice": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_paginated_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_extra_args_parsing": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_container_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_muxed_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_immediate_quit": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_play_pause": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reset": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_resize": "PASSED"
+          },
+          "passed_count": 23,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "Test::test_display_muxed_data_single_line PASSED [ 34%]\ntests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame PASSED [ 39%]\ntests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_input_twice PASSED [ 43%]\ntests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_single_line PASSED [ 47%]\ntests/test_monitor.py::CanToolsMonitorTest::test_display_paginated_data PASSED [ 52%]\ntests/test_monitor.py::CanToolsMonitorTest::test_extra_args_parsing PASSED [ 56%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter PASSED           [ 60%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter_container_signal PASSED [ 65%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter_muxed_signal PASSED [ 69%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter_signal PASSED    [ 73%]\ntests/test_monitor.py::CanToolsMonitorTest::test_immediate_quit PASSED   [ 78%]\ntests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame PASSED [ 82%]\ntests/test_monitor.py::CanToolsMonitorTest::test_play_pause PASSED       [ 86%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index PASSED [ 91%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reset PASSED            [ 95%]\ntests/test_monitor.py::CanToolsMonitorTest::test_resize PASSED           [100%]\n\n============================== 23 passed in 2.07s ==============================\nTest execution completed!\nHEAD is now at c54948c Merge pull request #776 from trnila/monitor_dont_duplicate_frames_on_error\nRemoving .pytest_cache/\nRemoving src/cantools/__pycache__/\nRemoving src/cantools/database/__pycache__/\nRemoving src/cantools/database/can/__pycache__/\nRemoving src/cantools/database/can/formats/__pycache__/\nRemoving src/cantools/database/can/formats/arxml/__pycache__/\nRemoving src/cantools/database/diagnostics/__pycache__/\nRemoving src/cantools/database/diagnostics/formats/__pycache__/\nRemoving src/cantools/subparsers/__pycache__/\nRemoving tests/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_exclude_regex",
+        "test_exclude_regex_none",
+        "test_exclude_regex_invalid"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_monitor.py::CanToolsMonitorTest::test_bad_message_length_error": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_can_fd": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex_singleline": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_undecoded": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_multiple_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_input_twice": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_paginated_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex": "FAILED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_invalid": "FAILED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_none": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_extra_args_parsing": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_container_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_muxed_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_immediate_quit": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_play_pause": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reset": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_resize": "PASSED"
+          },
+          "passed_count": 24,
+          "failed_count": 2,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_exclude_regex",
+            "test_exclude_regex_none",
+            "test_exclude_regex_invalid"
+          ],
+          "matched": [
+            [
+              "test_exclude_regex",
+              "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex",
+              "FAILED"
+            ],
+            [
+              "test_exclude_regex_none",
+              "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_none",
+              "PASSED"
+            ],
+            [
+              "test_exclude_regex_invalid",
+              "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_invalid",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "ediate_quit PASSED   [ 80%]\ntests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame PASSED [ 84%]\ntests/test_monitor.py::CanToolsMonitorTest::test_play_pause PASSED       [ 88%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index PASSED [ 92%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reset PASSED            [ 96%]\ntests/test_monitor.py::CanToolsMonitorTest::test_resize PASSED           [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex - AssertionError: 'Foo(' unexpectedly found in 'Received: 3, Discarded: 0, Errors: 0   TIMESTAMP  MESSAGE                                                  0.000  Bar(                  Binary32: 0.0              )       0.000  FOOBAR(                  ACC_02_CRC: 0              )       0.000  Foo(                  Foo: 250.0 degK,                  Bar: 0.0 m              )q: Quit, f: Filter, p: Play/Pause, r: Reset                     '\nFAILED tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_invalid - AttributeError: 'Monitor' object has no attribute '_compiled_exclude_filter'\n========================= 2 failed, 24 passed in 2.13s =========================\nHEAD is now at c54948c Merge pull request #776 from trnila/monitor_dont_duplicate_frames_on_error\nRemoving .pytest_cache/\nRemoving src/cantools/__pycache__/\nRemoving src/cantools/database/__pycache__/\nRemoving src/cantools/database/can/__pycache__/\nRemoving src/cantools/database/can/formats/__pycache__/\nRemoving src/cantools/database/can/formats/arxml/__pycache__/\nRemoving src/cantools/database/diagnostics/__pycache__/\nRemoving src/cantools/database/diagnostics/formats/__pycache__/\nRemoving src/cantools/subparsers/__pycache__/\nRemoving tests/__pycache__/\n/patches/tests.patch:67: trailing whitespace.\n        \n/patches/tests.patch:106: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_monitor.py::CanToolsMonitorTest::test_bad_message_length_error": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_can_fd": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex_singleline": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_undecoded": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_multiple_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_input_twice": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_paginated_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_invalid": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_none": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_extra_args_parsing": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_container_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_muxed_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_immediate_quit": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_play_pause": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reset": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_resize": "PASSED"
+          },
+          "passed_count": 26,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_exclude_regex",
+            "test_exclude_regex_none",
+            "test_exclude_regex_invalid"
+          ],
+          "matched": [
+            [
+              "test_exclude_regex",
+              "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex",
+              "PASSED"
+            ],
+            [
+              "test_exclude_regex_none",
+              "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_none",
+              "PASSED"
+            ],
+            [
+              "test_exclude_regex_invalid",
+              "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_invalid",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "SED [ 46%]\ntests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex PASSED    [ 50%]\ntests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_invalid PASSED [ 53%]\ntests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_none PASSED [ 57%]\ntests/test_monitor.py::CanToolsMonitorTest::test_extra_args_parsing PASSED [ 61%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter PASSED           [ 65%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter_container_signal PASSED [ 69%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter_muxed_signal PASSED [ 73%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter_signal PASSED    [ 76%]\ntests/test_monitor.py::CanToolsMonitorTest::test_immediate_quit PASSED   [ 80%]\ntests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame PASSED [ 84%]\ntests/test_monitor.py::CanToolsMonitorTest::test_play_pause PASSED       [ 88%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index PASSED [ 92%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reset PASSED            [ 96%]\ntests/test_monitor.py::CanToolsMonitorTest::test_resize PASSED           [100%]\n\n============================== 26 passed in 2.09s ==============================\nTest execution completed!\nHEAD is now at c54948c Merge pull request #776 from trnila/monitor_dont_duplicate_frames_on_error\nRemoving .pytest_cache/\nRemoving src/cantools/__pycache__/\nRemoving src/cantools/database/__pycache__/\nRemoving src/cantools/database/can/__pycache__/\nRemoving src/cantools/database/can/formats/__pycache__/\nRemoving src/cantools/database/can/formats/arxml/__pycache__/\nRemoving src/cantools/database/diagnostics/__pycache__/\nRemoving src/cantools/database/diagnostics/formats/__pycache__/\nRemoving src/cantools/subparsers/__pycache__/\nRemoving tests/__pycache__/\n/patches/tests.patch:67: trailing whitespace.\n        \n/patches/tests.patch:106: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_case_sensitivity",
+        "test_filter"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_monitor.py::CanToolsMonitorTest::test_bad_message_length_error": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_can_fd": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_case_sensitivity": "FAILED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex_singleline": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_undecoded": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_multiple_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_input_twice": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_paginated_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_extra_args_parsing": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_container_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_muxed_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_immediate_quit": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_play_pause": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reset": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_resize": "PASSED",
+            "tests/test_monitor_gaps.py::MonitorGapTest::test_case_insensitive_default_false": "FAILED",
+            "tests/test_monitor_gaps.py::MonitorGapTest::test_case_insensitive_flag_registered": "FAILED"
+          },
+          "passed_count": 23,
+          "failed_count": 3,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_case_sensitivity",
+            "test_filter"
+          ],
+          "matched": [
+            [
+              "test_case_sensitivity",
+              "tests/test_monitor.py::CanToolsMonitorTest::test_case_sensitivity",
+              "FAILED"
+            ],
+            [
+              "test_filter",
+              "tests/test_monitor.py::CanToolsMonitorTest::test_filter",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "rrect_frame PASSED [ 76%]\ntests/test_monitor.py::CanToolsMonitorTest::test_play_pause PASSED       [ 80%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index PASSED [ 84%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reset PASSED            [ 88%]\ntests/test_monitor.py::CanToolsMonitorTest::test_resize PASSED           [ 92%]\ntests/test_monitor_gaps.py::MonitorGapTest::test_case_insensitive_default_false FAILED [ 96%]\ntests/test_monitor_gaps.py::MonitorGapTest::test_case_insensitive_flag_registered FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_monitor.py::CanToolsMonitorTest::test_case_sensitivity - AssertionError: True is not false\nFAILED tests/test_monitor_gaps.py::MonitorGapTest::test_case_insensitive_default_false - AttributeError: 'Namespace' object has no attribute 'case_insensitive'\nFAILED tests/test_monitor_gaps.py::MonitorGapTest::test_case_insensitive_flag_registered - AssertionError: unexpectedly None : --case-insensitive flag not registered\n========================= 3 failed, 23 passed in 2.08s =========================\nHEAD is now at c54948c Merge pull request #776 from trnila/monitor_dont_duplicate_frames_on_error\nRemoving .pytest_cache/\nRemoving __pycache__/\nRemoving add_test.py\nRemoving src/cantools/__pycache__/\nRemoving src/cantools/database/__pycache__/\nRemoving src/cantools/database/can/__pycache__/\nRemoving src/cantools/database/can/formats/__pycache__/\nRemoving src/cantools/database/can/formats/arxml/__pycache__/\nRemoving src/cantools/database/diagnostics/__pycache__/\nRemoving src/cantools/database/diagnostics/formats/__pycache__/\nRemoving src/cantools/subparsers/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_monitor_gaps.py\n/patches/tests.patch:44: trailing whitespace.\n        \n/patches/tests.patch:120: trailing whitespace.\n        \n/patches/tests.patch:166: trailing whitespace.\n        \nwarning: 3 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_monitor.py::CanToolsMonitorTest::test_bad_message_length_error": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_can_fd": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_case_sensitivity": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex_singleline": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_undecoded": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_multiple_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_input_twice": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_paginated_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_extra_args_parsing": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_container_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_muxed_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_immediate_quit": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_play_pause": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reset": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_resize": "PASSED",
+            "tests/test_monitor_gaps.py::MonitorGapTest::test_case_insensitive_default_false": "PASSED",
+            "tests/test_monitor_gaps.py::MonitorGapTest::test_case_insensitive_flag_registered": "PASSED"
+          },
+          "passed_count": 26,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_case_sensitivity",
+            "test_filter"
+          ],
+          "matched": [
+            [
+              "test_case_sensitivity",
+              "tests/test_monitor.py::CanToolsMonitorTest::test_case_sensitivity",
+              "PASSED"
+            ],
+            [
+              "test_filter",
+              "tests/test_monitor.py::CanToolsMonitorTest::test_filter",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": " 65%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter_signal PASSED    [ 69%]\ntests/test_monitor.py::CanToolsMonitorTest::test_immediate_quit PASSED   [ 73%]\ntests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame PASSED [ 76%]\ntests/test_monitor.py::CanToolsMonitorTest::test_play_pause PASSED       [ 80%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index PASSED [ 84%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reset PASSED            [ 88%]\ntests/test_monitor.py::CanToolsMonitorTest::test_resize PASSED           [ 92%]\ntests/test_monitor_gaps.py::MonitorGapTest::test_case_insensitive_default_false PASSED [ 96%]\ntests/test_monitor_gaps.py::MonitorGapTest::test_case_insensitive_flag_registered PASSED [100%]\n\n============================== 26 passed in 2.12s ==============================\nTest execution completed!\nHEAD is now at c54948c Merge pull request #776 from trnila/monitor_dont_duplicate_frames_on_error\nRemoving .pytest_cache/\nRemoving __pycache__/\nRemoving add_test.py\nRemoving src/cantools/__pycache__/\nRemoving src/cantools/database/__pycache__/\nRemoving src/cantools/database/can/__pycache__/\nRemoving src/cantools/database/can/formats/__pycache__/\nRemoving src/cantools/database/can/formats/arxml/__pycache__/\nRemoving src/cantools/database/diagnostics/__pycache__/\nRemoving src/cantools/database/diagnostics/formats/__pycache__/\nRemoving src/cantools/subparsers/__pycache__/\nRemoving src/cantools/subparsers/monitor.py.rej\nRemoving tests/__pycache__/\nRemoving tests/test_monitor_gaps.py\n/patches/feature.patch:10: trailing whitespace.\n        \n/patches/feature.patch:18: trailing whitespace.\n        \n/patches/feature.patch:26: trailing whitespace.\n        \nwarning: 3 lines add whitespace errors.\n/patches/tests.patch:44: trailing whitespace.\n        \n/patches/tests.patch:120: trailing whitespace.\n        \n/patches/tests.patch:166: trailing whitespace.\n        \nwarning: 3 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/cantools/subparsers/monitor.py"
+      ],
+      "output_tail": "ompile_filter()\n>>>>>>> __f1\n\n        stdscr.keypad(True)\n        stdscr.nodelay(True)\n        curses.use_default_colors()\n        curses.curs_set(False)\n        curses.init_pair(1, curses.COLOR_BLACK, curses.COLOR_GREEN)\n        curses.init_pair(2, curses.COLOR_BLACK, curses.COLOR_CYAN)\n        curses.init_pair(3, curses.COLOR_CYAN, curses.COLOR_BLACK)\n\n        if \"bus_type\" in args:\n            # TODO: this branch can be removed once legacy args are removed\n            bus = self.create_bus(args)\n        else:\n            bus = can.cli.create_bus_from_namespace(args)\n\n        self._notifier = can.Notifier(bus, [self])\n\n    def create_bus(self, args):\n        kwargs = {}\n\n        if args.bit_rate is not None:\n            kwargs['bitrate'] = int(args.bit_rate)\n\n        if args.fd:\n            kwargs['fd'] = True\n\n        if args.extra_args:\n            kwargs.update(parse_additional_config(args.extra_args))\n\n        try:\n            return can.Bus(interface=args.bus_type,\n                           channel=args.channel,\n                           **kwargs)\n        except Exception as exc:\n            raise Exception(\n                f\"Failed to create CAN bus with bustype='{args.bus_type}' and \"\n                f\"channel='{args.channel}'.\"\n            ) from exc\n\n    def run(self, max_num_keys_per_tick=-1):\n        while True:\n            try:\n                self.tick(max_num_keys_per_tick)\n            except QuitError:\n--\n        help='Skip database consistency checks.')\n    monitor_parser.add_argument(\n<<<<<<< HEAD\n        '-E', '--exclude-regex',\n        help='Use given exclude regex.')\n=======\n        '-f', '--filter-regex',\n        help='Use given filter regex.')\n>>>>>>> __f1\n\n    if _check_legacy_args():\n        _warn_legacy_usage()\n        monitor_parser.add_argument(\n            '-b', '--bus-type',\n            default='socketcan',\n            help='(Deprecated) Python CAN bus type.')\n        monitor_parser.add_argument(\n            '-c', '--channel',\n            default='vcan0',\n            help='(Deprecated) Python CAN bus channel.')\n        monitor_parser.add_argument(\n            '-B', '--bit-rate',\n            help='(Deprecated) Python CAN bus bit rate.')\n        monitor_parser.add_argument(\n            '-f', '--fd',\n            action='store_true',\n            help='(Deprecated) Python CAN CAN-FD bus.')\n        monitor_parser.add_argument(\n            'extra_args',\n            nargs=argparse.REMAINDER,\n            help=\"(Deprecated) Remaining arguments will be used for the interface. \"\n                 \"Example: `-c can0 -b socketcand --host=192.168.0.10 --port=29536` \"\n                 \"is equivalent to `Bus('can0', 'socketcand', host='192.168.0.10', port=29536)`\")\n    else:\n        can.cli.add_bus_arguments(monitor_parser, filter_arg=True, group_title=\"bus arguments (python-can)\")\n\n    monitor_parser.add_argument(\n        'database',\n        help='Database file.')\n    monitor_parser.set_defaults(func=_do_monitor)\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/cantools/subparsers/monitor.py"
+      ],
+      "output_tail": "BASE_SHA=c54948cb499366676f354434c52b3faf4f38a2b5\n/patches/f2.patch:10: trailing whitespace.\n        \n/patches/f2.patch:18: trailing whitespace.\n        \n/patches/f2.patch:26: trailing whitespace.\n        \nwarning: 3 lines add whitespace errors.\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/cantools/subparsers/monitor.py ---\n        help='Skip database consistency checks.')\n    monitor_parser.add_argument(\n<<<<<<< HEAD\n        '--case-insensitive',\n        action='store_true',\n        help='Case insensitive search.')\n=======\n        '-f', '--filter-regex',\n        help='Use given filter regex.')\n>>>>>>> __f1\n\n    if _check_legacy_args():\n        _warn_legacy_usage()\n        monitor_parser.add_argument(\n            '-b', '--bus-type',\n            default='socketcan',\n            help='(Deprecated) Python CAN bus type.')\n        monitor_parser.add_argument(\n            '-c', '--channel',\n            default='vcan0',\n            help='(Deprecated) Python CAN bus channel.')\n        monitor_parser.add_argument(\n            '-B', '--bit-rate',\n            help='(Deprecated) Python CAN bus bit rate.')\n        monitor_parser.add_argument(\n            '-f', '--fd',\n            action='store_true',\n            help='(Deprecated) Python CAN CAN-FD bus.')\n        monitor_parser.add_argument(\n            'extra_args',\n            nargs=argparse.REMAINDER,\n            help=\"(Deprecated) Remaining arguments will be used for the interface. \"\n                 \"Example: `-c can0 -b socketcand --host=192.168.0.10 --port=29536` \"\n                 \"is equivalent to `Bus('can0', 'socketcand', host='192.168.0.10', port=29536)`\")\n    else:\n        can.cli.add_bus_arguments(monitor_parser, filter_arg=True, group_title=\"bus arguments (python-can)\")\n\n    monitor_parser.add_argument(\n        'database',\n        help='Database file.')\n    monitor_parser.set_defaults(func=_do_monitor)\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/cantools/subparsers/monitor.py"
+      ],
+      "output_tail": "BASE_SHA=c54948cb499366676f354434c52b3faf4f38a2b5\n/patches/f2.patch:10: trailing whitespace.\n        \n/patches/f2.patch:18: trailing whitespace.\n        \n/patches/f2.patch:26: trailing whitespace.\n        \nwarning: 3 lines add whitespace errors.\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/cantools/subparsers/monitor.py ---\n        help='Skip database consistency checks.')\n    monitor_parser.add_argument(\n<<<<<<< HEAD\n        '--case-insensitive',\n        action='store_true',\n        help='Case insensitive search.')\n=======\n        '-E', '--exclude-regex',\n        help='Use given exclude regex.')\n>>>>>>> __f1\n\n    if _check_legacy_args():\n        _warn_legacy_usage()\n        monitor_parser.add_argument(\n            '-b', '--bus-type',\n            default='socketcan',\n            help='(Deprecated) Python CAN bus type.')\n        monitor_parser.add_argument(\n            '-c', '--channel',\n            default='vcan0',\n            help='(Deprecated) Python CAN bus channel.')\n        monitor_parser.add_argument(\n            '-B', '--bit-rate',\n            help='(Deprecated) Python CAN bus bit rate.')\n        monitor_parser.add_argument(\n            '-f', '--fd',\n            action='store_true',\n            help='(Deprecated) Python CAN CAN-FD bus.')\n        monitor_parser.add_argument(\n            'extra_args',\n            nargs=argparse.REMAINDER,\n            help=\"(Deprecated) Remaining arguments will be used for the interface. \"\n                 \"Example: `-c can0 -b socketcand --host=192.168.0.10 --port=29536` \"\n                 \"is equivalent to `Bus('can0', 'socketcand', host='192.168.0.10', port=29536)`\")\n    else:\n        can.cli.add_bus_arguments(monitor_parser, filter_arg=True, group_title=\"bus arguments (python-can)\")\n\n    monitor_parser.add_argument(\n        'database',\n        help='Database file.')\n    monitor_parser.set_defaults(func=_do_monitor)\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [],
+        "parsed": {
+          "statuses": {
+            "tests/test_monitor.py::CanToolsMonitorTest::test_bad_message_length_error": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_can_fd": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex_singleline": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_undecoded": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_multiple_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_input_twice": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_paginated_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_extra_args_parsing": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_container_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_muxed_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_immediate_quit": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_play_pause": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reset": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_resize": "PASSED"
+          },
+          "passed_count": 23,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter_muxed_signal PASSED [ 69%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter_signal PASSED    [ 73%]\ntests/test_monitor.py::CanToolsMonitorTest::test_immediate_quit PASSED   [ 78%]\ntests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame PASSED [ 82%]\ntests/test_monitor.py::CanToolsMonitorTest::test_play_pause PASSED       [ 86%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index PASSED [ 91%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reset PASSED            [ 95%]\ntests/test_monitor.py::CanToolsMonitorTest::test_resize PASSED           [100%]\n\n============================== 23 passed in 2.04s ==============================\nTest execution completed!\nHEAD is now at c54948c Merge pull request #776 from trnila/monitor_dont_duplicate_frames_on_error\nRemoving .pytest_cache/\nRemoving src/cantools/__pycache__/\nRemoving src/cantools/database/__pycache__/\nRemoving src/cantools/database/can/__pycache__/\nRemoving src/cantools/database/can/formats/__pycache__/\nRemoving src/cantools/database/can/formats/arxml/__pycache__/\nRemoving src/cantools/database/diagnostics/__pycache__/\nRemoving src/cantools/database/diagnostics/formats/__pycache__/\nRemoving src/cantools/subparsers/__pycache__/\nRemoving tests/__pycache__/\n/patches/combined.patch:34: trailing whitespace.\n        \n/patches/combined.patch:42: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_exclude_regex",
+          "test_exclude_regex_none",
+          "test_exclude_regex_invalid"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_monitor.py::CanToolsMonitorTest::test_bad_message_length_error": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_can_fd": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex_singleline": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_undecoded": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_multiple_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_input_twice": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_paginated_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_invalid": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_none": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_extra_args_parsing": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_container_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_muxed_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_immediate_quit": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_play_pause": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reset": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_resize": "PASSED"
+          },
+          "passed_count": 26,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_exclude_regex",
+            "test_exclude_regex_none",
+            "test_exclude_regex_invalid"
+          ],
+          "matched": [
+            [
+              "test_exclude_regex",
+              "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex",
+              "PASSED"
+            ],
+            [
+              "test_exclude_regex_none",
+              "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_none",
+              "PASSED"
+            ],
+            [
+              "test_exclude_regex_invalid",
+              "tests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_invalid",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "s/test_monitor.py::CanToolsMonitorTest::test_immediate_quit PASSED   [ 80%]\ntests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame PASSED [ 84%]\ntests/test_monitor.py::CanToolsMonitorTest::test_play_pause PASSED       [ 88%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index PASSED [ 92%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reset PASSED            [ 96%]\ntests/test_monitor.py::CanToolsMonitorTest::test_resize PASSED           [100%]\n\n============================== 26 passed in 2.06s ==============================\nTest execution completed!\nHEAD is now at c54948c Merge pull request #776 from trnila/monitor_dont_duplicate_frames_on_error\nRemoving .pytest_cache/\nRemoving src/cantools/__pycache__/\nRemoving src/cantools/database/__pycache__/\nRemoving src/cantools/database/can/__pycache__/\nRemoving src/cantools/database/can/formats/__pycache__/\nRemoving src/cantools/database/can/formats/arxml/__pycache__/\nRemoving src/cantools/database/diagnostics/__pycache__/\nRemoving src/cantools/database/diagnostics/formats/__pycache__/\nRemoving src/cantools/subparsers/__pycache__/\nRemoving tests/__pycache__/\n/patches/combined.patch:34: trailing whitespace.\n        \n/patches/combined.patch:42: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n/patches/feature2_tests.patch:67: trailing whitespace.\n        \n/patches/feature2_tests.patch:106: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_case_sensitivity",
+          "test_filter"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_monitor.py::CanToolsMonitorTest::test_bad_message_length_error": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_can_fd": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_case_sensitivity": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_multiplex_singleline": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_container_undecoded": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_multiple_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_muxed_data_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_input_twice": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_one_frame_single_line": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_display_paginated_data": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_extra_args_parsing": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_container_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_muxed_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_filter_signal": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_immediate_quit": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_play_pause": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_reset": "PASSED",
+            "tests/test_monitor.py::CanToolsMonitorTest::test_resize": "PASSED",
+            "tests/test_monitor_gaps.py::MonitorGapTest::test_case_insensitive_default_false": "PASSED",
+            "tests/test_monitor_gaps.py::MonitorGapTest::test_case_insensitive_flag_registered": "PASSED"
+          },
+          "passed_count": 26,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_case_sensitivity",
+            "test_filter"
+          ],
+          "matched": [
+            [
+              "test_case_sensitivity",
+              "tests/test_monitor.py::CanToolsMonitorTest::test_case_sensitivity",
+              "PASSED"
+            ],
+            [
+              "test_filter",
+              "tests/test_monitor.py::CanToolsMonitorTest::test_filter",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "SSED [ 84%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reset PASSED            [ 88%]\ntests/test_monitor.py::CanToolsMonitorTest::test_resize PASSED           [ 92%]\ntests/test_monitor_gaps.py::MonitorGapTest::test_case_insensitive_default_false PASSED [ 96%]\ntests/test_monitor_gaps.py::MonitorGapTest::test_case_insensitive_flag_registered PASSED [100%]\n\n============================== 26 passed in 2.06s ==============================\nTest execution completed!\nHEAD is now at c54948c Merge pull request #776 from trnila/monitor_dont_duplicate_frames_on_error\nRemoving .pytest_cache/\nRemoving __pycache__/\nRemoving add_test.py\nRemoving src/cantools/__pycache__/\nRemoving src/cantools/database/__pycache__/\nRemoving src/cantools/database/can/__pycache__/\nRemoving src/cantools/database/can/formats/__pycache__/\nRemoving src/cantools/database/can/formats/arxml/__pycache__/\nRemoving src/cantools/database/diagnostics/__pycache__/\nRemoving src/cantools/database/diagnostics/formats/__pycache__/\nRemoving src/cantools/subparsers/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_monitor_gaps.py\n/patches/combined.patch:34: trailing whitespace.\n        \n/patches/combined.patch:42: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n/patches/feature3_tests.patch:44: trailing whitespace.\n        \n/patches/feature3_tests.patch:120: trailing whitespace.\n        \n/patches/feature3_tests.patch:166: trailing whitespace.\n        \nwarning: 3 lines add whitespace errors.\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-01T01:29:22Z"
+}
