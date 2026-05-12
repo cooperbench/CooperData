@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "RunVar.peek() should return the current value or default without raising LookupError",
+      "is_pinned": true,
+      "evidence": "test_runvar_peek_and_on_get: asserts that peek() returns the default value (10) and the set value (20) without raising LookupError.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "RunVar.peek() should ... without triggering any callbacks.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that calling peek() does not trigger any side effects or callbacks that might be associated with the RunVar or its get() method."
+    },
+    {
+      "claim_from_md": "RunVar.get(default=..., *, on_get=None) should accept an optional on_get callable that is invoked with the value being returned (regardless of whether that value came from the run context or a default).",
+      "is_pinned": true,
+      "evidence": "test_runvar_peek_and_on_get: verifies that the on_get callback is invoked with the correct value when retrieved from both the run context and the default.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Path.glob() and Path.rglob() should be async generators yielding trio.Path objects.",
+      "is_pinned": true,
+      "evidence": "test_path_glob_async_gen and test_path_rglob_async_gen: verify that the methods return async generators yielding trio.Path instances.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "They should yield results as they arrive",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that the async generator yields individual results before the entire directory listing is completed (the current implementation uses list() which blocks until all results are found)."
+    },
+    {
+      "claim_from_md": "perform a trio.lowlevel.checkpoint() after each yield to ensure task fair-sharing.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test using trio.testing.assert_checkpoints() to verify that a checkpoint occurs after each yielded item in the glob generators."
+    },
+    {
+      "claim_from_md": "Path.as_uri() should return a URI for the absolute path, even if the Path object was initialized with a relative path.",
+      "is_pinned": true,
+      "evidence": "test_path_as_uri_absolute: verifies that calling as_uri() on a relative Path object returns the absolute file URI.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "trio.socket should include a new helper from_fd_simple(fd) to create a Trio socket directly from an integer file descriptor.",
+      "is_pinned": true,
+      "evidence": "test_socket_from_fd_simple: verifies that from_fd_simple creates a Trio socket with the expected file descriptor.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The internal TypeT alias used for socket types should also be updated to support socket.SocketKind.",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "trio._util.name_asyncgen should include the first line number of the generator in its output (e.g., module:lineno)",
+      "is_pinned": true,
+      "evidence": "test_name_asyncgen_lineno: asserts that the output of name_asyncgen contains the colon separator used for the line number.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 10,
+  "claims_pinned": 7,
+  "claims_unpinned": 3,
+  "cost": 0.193475,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
