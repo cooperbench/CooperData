@@ -13,7 +13,7 @@ from rich.console import Console
 console = Console()
 logger = logging.getLogger(__name__)
 
-REGISTRY = os.environ.get("COOPERDATA_REGISTRY", "akhatua")
+REGISTRY = os.environ.get("COOPERDATA_REGISTRY", "akhatua") or "akhatua"
 IMAGE_PREFIX = "cooperbench"
 
 # Where the pipeline writes new tasks.  A manual review step promotes verified
@@ -31,6 +31,8 @@ def get_base_image_name(repo_name: str, *, registry: str | None = None) -> str:
     """Generate Docker Hub image name for a per-repo base image."""
     reg = registry or REGISTRY
     repo_clean = repo_name.replace("_task", "").replace("_", "-")
+    if not reg:
+        raise ValueError("Docker registry must not be empty; set COOPERDATA_REGISTRY or pass --registry")
     return f"{reg}/{IMAGE_PREFIX}-{repo_clean}:base"
 
 
@@ -115,8 +117,8 @@ def load_swesmith_registry():
         return _REGISTRY_CACHE
     try:
         for candidate in [
-            "/home/arpan/SWE-smith",
             os.environ.get("SWESMITH_PATH", ""),
+            os.path.expanduser("~/SWE-smith"),
         ]:
             if candidate and candidate not in sys.path and Path(candidate).exists():
                 sys.path.insert(0, candidate)
