@@ -5,6 +5,11 @@ Data generation pipeline for [CooperBench](https://pypi.org/project/cooperbench/
 ## Prerequisites
 
 - Docker running locally.
+- **SWE-smith** cloned and its path exported:
+  ```bash
+  git clone https://github.com/SWE-smith/SWE-smith.git ~/SWE-smith
+  export SWESMITH_PATH=~/SWE-smith   # add to ~/.bashrc or ~/.zshrc to persist
+  ```
 - `.env` populated — `cp .env.example .env` and fill in:
   - `GITHUB_TOKEN` (classic PAT with `public_repo` scope)
   - One LLM key (`GEMINI_API_KEY` / `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`)
