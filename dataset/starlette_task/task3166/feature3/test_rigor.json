@@ -1,0 +1,76 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "SessionMiddleware should accept a version (integer, defaults to 1)",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test should verify that a session created with the default configuration is correctly identified as version 1 when read by a middleware explicitly configured with version 1."
+    },
+    {
+      "claim_from_md": "and an optional on_version_mismatch callable.",
+      "is_pinned": true,
+      "evidence": "test_session_version_mismatch_migrate and test_session_version_mismatch_clear",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The callable should accept the session dictionary, the version found in the cookie, and the target version, returning a migrated dictionary.",
+      "is_pinned": true,
+      "evidence": "test_session_version_mismatch_migrate",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When writing the session cookie, the middleware should include a version marker (e.g., _v) in the signed payload.",
+      "is_pinned": true,
+      "evidence": "test_session_version_mismatch_migrate (verifies that version 1 was persisted and correctly read by a version 2 middleware)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When reading a cookie, the version marker should be extracted.",
+      "is_pinned": true,
+      "evidence": "test_session_version_mismatch_migrate",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If missing, the version defaults to 0.",
+      "is_pinned": true,
+      "evidence": "test_session_missing_version_defaults_to_zero",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the extracted version matches the configured version, the session is loaded normally.",
+      "is_pinned": true,
+      "evidence": "test_session_version_match",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If there is a mismatch and on_version_mismatch is provided, the middleware should use the result of that callable as the session data.",
+      "is_pinned": true,
+      "evidence": "test_session_version_mismatch_migrate",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If there is a mismatch and no handler is provided, the session should be cleared (reset to an empty dictionary).",
+      "is_pinned": true,
+      "evidence": "test_session_version_mismatch_clear",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The version marker used for persistence must be stripped from the session dictionary before it is exposed to the application via request.session or scope[\"session\"].",
+      "is_pinned": true,
+      "evidence": "test_session_version_match (verifies the session returned to the app does not contain the internal version key)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The application should not see or need to manage the internal version key.",
+      "is_pinned": true,
+      "evidence": "test_session_version_match",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 11,
+  "claims_pinned": 10,
+  "claims_unpinned": 1,
+  "cost": 0.0539585,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

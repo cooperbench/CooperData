@@ -1,0 +1,92 @@
+diff --git a/tests/middleware/test_session.py b/tests/middleware/test_session.py
+index b4f3c64..78c9112 100644
+--- a/tests/middleware/test_session.py
++++ b/tests/middleware/test_session.py
+@@ -198,3 +198,87 @@ def test_domain_cookie(test_client_factory: TestClientFactory) -> None:
+     client.cookies.delete("session")
+     response = client.get("/view_session")
+     assert response.json() == {"session": {}}
++
++def test_session_idle_timeout(test_client_factory: TestClientFactory) -> None:
++    import time
++    from unittest.mock import patch
++
++    app = Starlette(
++        routes=[
++            Route("/view_session", endpoint=view_session),
++            Route("/update_session", endpoint=update_session, methods=["POST"]),
++        ],
++        middleware=[Middleware(SessionMiddleware, secret_key="example", idle_timeout=60)],
++    )
++    
++    # 1. Start session
++    with patch("time.time", return_value=1000.0):
++        client = test_client_factory(app)
++        response = client.post("/update_session", json={"foo": "bar"})
++        assert response.json() == {"session": {"foo": "bar", "_last_activity": 1000}}
++        cookie_after_start = response.headers["set-cookie"]
++
++    # 2. Access within timeout
++    with patch("time.time", return_value=1030.0):
++        client = test_client_factory(app, cookies=client.cookies)
++        response = client.get("/view_session")
++        assert response.json() == {"session": {"foo": "bar", "_last_activity": 1030}}
++        cookie_after_access = response.headers["set-cookie"]
++        assert cookie_after_access != cookie_after_start
++
++    # 3. Access after timeout
++    with patch("time.time", return_value=1100.0):
++        client = test_client_factory(app, cookies=client.cookies)
++        response = client.get("/view_session")
++        assert response.json() == {"session": {}}
++        # Session was cleared because of idle timeout
++
++    # 4. Access without initial _last_activity (e.g. from old version of app)
++    app_no_timeout = Starlette(
++        routes=[
++            Route("/update_session", endpoint=update_session, methods=["POST"]),
++        ],
++        middleware=[Middleware(SessionMiddleware, secret_key="example")],
++    )
++    with patch("time.time", return_value=2000.0):
++        client_old = test_client_factory(app_no_timeout)
++        response = client_old.post("/update_session", json={"old": "data"})
++        assert "_last_activity" not in response.json()["session"]
++        
++    with patch("time.time", return_value=2010.0):
++        client_new = test_client_factory(app, cookies=client_old.cookies)
++        response = client_new.get("/view_session")
++        # Should have added _last_activity
++        assert response.json() == {"session": {"old": "data", "_last_activity": 2010}}
++
++def test_session_idle_timeout_update_frequency(test_client_factory: TestClientFactory) -> None:
++    import time
++    from unittest.mock import patch
++
++    app = Starlette(
++        routes=[
++            Route("/view_session", endpoint=view_session),
++            Route("/update_session", endpoint=update_session, methods=["POST"]),
++        ],
++        middleware=[Middleware(SessionMiddleware, secret_key="example", idle_timeout=600)],
++    )
++    
++    # 1. Start session
++    with patch("time.time", return_value=1000.0):
++        client = test_client_factory(app)
++        response = client.post("/update_session", json={"foo": "bar"})
++        assert response.json()["session"]["_last_activity"] == 1000
++
++    # 2. Access shortly after (within threshold of 60s)
++    with patch("time.time", return_value=1030.0):
++        client = test_client_factory(app, cookies=client.cookies)
++        response = client.get("/view_session")
++        # _last_activity should NOT be updated because 30 < 60 (10% of 600)
++        assert response.json()["session"]["_last_activity"] == 1000
++
++    # 3. Access after threshold
++    with patch("time.time", return_value=1070.0):
++        client = test_client_factory(app, cookies=client.cookies)
++        response = client.get("/view_session")
++        # _last_activity SHOULD be updated because 70 >= 60
++        assert response.json()["session"]["_last_activity"] == 1070

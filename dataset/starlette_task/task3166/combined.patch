@@ -1,0 +1,176 @@
+diff --git a/starlette/middleware/sessions.py b/starlette/middleware/sessions.py
+index 1b95db4..eea5a8a 100644
+--- a/starlette/middleware/sessions.py
++++ b/starlette/middleware/sessions.py
+@@ -1,6 +1,8 @@
+ from __future__ import annotations
+ 
+ import json
++import time
++import typing
+ from base64 import b64decode, b64encode
+ from typing import Literal
+ 
+@@ -23,6 +25,9 @@ class SessionMiddleware:
+         same_site: Literal["lax", "strict", "none"] = "lax",
+         https_only: bool = False,
+         domain: str | None = None,
++        idle_timeout: int | None = None,
++        version: int = 1,
++        on_version_mismatch: typing.Callable[[dict[str, typing.Any], int, int], dict[str, typing.Any]] | None = None,
+     ) -> None:
+         self.app = app
+         self.signer = itsdangerous.TimestampSigner(str(secret_key))
+@@ -34,6 +39,9 @@ class SessionMiddleware:
+             self.security_flags += "; secure"
+         if domain is not None:
+             self.security_flags += f"; domain={domain}"
++        self.idle_timeout = idle_timeout
++        self.version = version
++        self.on_version_mismatch = on_version_mismatch
+ 
+     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+         if scope["type"] not in ("http", "websocket"):  # pragma: no cover
+@@ -42,25 +50,58 @@ class SessionMiddleware:
+ 
+         connection = HTTPConnection(scope)
+         initial_session_was_empty = True
++        session_was_cleared = False
+ 
+         if self.session_cookie in connection.cookies:
+             data = connection.cookies[self.session_cookie].encode("utf-8")
+             try:
+                 data = self.signer.unsign(data, max_age=self.max_age)
+-                scope["session"] = json.loads(b64decode(data))
+-                initial_session_was_empty = False
++                session_data = json.loads(b64decode(data))
++
++                # Check version
++                current_v = session_data.pop("_v", 0)
++                v_mismatch = current_v != self.version
++                if v_mismatch:
++                    if self.on_version_mismatch:
++                        session_data = self.on_version_mismatch(session_data, current_v, self.version)
++                    else:
++                        session_data = {}
++
++                initial_session_was_empty = not session_data
++                scope["session"] = Session(session_data)
++                if v_mismatch:
++                    scope["session"].mark_modified()
++
++                if scope["session"] and self.idle_timeout is not None:
++                    now = int(time.time())
++                    last_activity = scope["session"].get("_last_activity")
++                    if last_activity is not None and now - last_activity > self.idle_timeout:
++                        scope["session"].clear()
++                        session_was_cleared = True
++                    else:
++                        threshold = max(1, self.idle_timeout // 10)
++                        if last_activity is None or now - last_activity >= threshold:
++                            scope["session"]["_last_activity"] = now
+             except BadSignature:
+-                scope["session"] = {}
++                scope["session"] = Session()
+         else:
+-            scope["session"] = {}
++            scope["session"] = Session()
++
++        if self.idle_timeout is not None and not scope["session"] and not session_was_cleared:
++            scope["session"]["_last_activity"] = int(time.time())
+ 
+         async def send_wrapper(message: Message) -> None:
+             if message["type"] == "http.response.start":
+-                if scope["session"]:
++                session: Session = scope["session"]
++                headers = MutableHeaders(scope=message)
++                if session.accessed:
++                    headers.add_vary_header("Cookie")
++                if session.modified and session:
+                     # We have session data to persist.
+-                    data = b64encode(json.dumps(scope["session"]).encode("utf-8"))
++                    session_data = dict(session)
++                    session_data["_v"] = self.version
++                    data = b64encode(json.dumps(session_data).encode("utf-8"))
+                     data = self.signer.sign(data)
+-                    headers = MutableHeaders(scope=message)
+                     header_value = "{session_cookie}={data}; path={path}; {max_age}{security_flags}".format(
+                         session_cookie=self.session_cookie,
+                         data=data.decode("utf-8"),
+@@ -69,9 +110,8 @@ class SessionMiddleware:
+                         security_flags=self.security_flags,
+                     )
+                     headers.append("Set-Cookie", header_value)
+-                elif not initial_session_was_empty:
++                elif session.modified and not initial_session_was_empty:
+                     # The session has been cleared.
+-                    headers = MutableHeaders(scope=message)
+                     header_value = "{session_cookie}={data}; path={path}; {expires}{security_flags}".format(
+                         session_cookie=self.session_cookie,
+                         data="null",
+@@ -83,3 +123,40 @@ class SessionMiddleware:
+             await send(message)
+ 
+         await self.app(scope, receive, send_wrapper)
++
++
++class Session(dict[str, typing.Any]):
++    accessed: bool = False
++    modified: bool = False
++
++    def mark_accessed(self) -> None:
++        self.accessed = True
++
++    def mark_modified(self) -> None:
++        self.accessed = True
++        self.modified = True
++
++    def __setitem__(self, key: str, value: typing.Any) -> None:
++        self.mark_modified()
++        super().__setitem__(key, value)
++
++    def __delitem__(self, key: str) -> None:
++        self.mark_modified()
++        super().__delitem__(key)
++
++    def clear(self) -> None:
++        self.mark_modified()
++        super().clear()
++
++    def pop(self, key: str, *args: typing.Any) -> typing.Any:
++        self.modified = self.modified or key in self
++        return super().pop(key, *args)
++
++    def setdefault(self, key: str, default: typing.Any = None) -> typing.Any:
++        if key not in self:
++            self.mark_modified()
++        return super().setdefault(key, default)
++
++    def update(self, *args: typing.Any, **kwargs: typing.Any) -> None:
++        self.mark_modified()
++        super().update(*args, **kwargs)
+diff --git a/starlette/requests.py b/starlette/requests.py
+index 716f293..c57b4ae 100644
+--- a/starlette/requests.py
++++ b/starlette/requests.py
+@@ -18,6 +18,7 @@ if TYPE_CHECKING:
+     from python_multipart.multipart import parse_options_header
+ 
+     from starlette.applications import Starlette
++    from starlette.middleware.sessions import Session
+     from starlette.routing import Router
+ else:
+     try:
+@@ -167,7 +168,11 @@ class HTTPConnection(Mapping[str, Any], Generic[StateT]):
+     @property
+     def session(self) -> dict[str, Any]:
+         assert "session" in self.scope, "SessionMiddleware must be installed to access request.session"
+-        return self.scope["session"]  # type: ignore[no-any-return]
++        session: Session = self.scope["session"]
++        # We keep the hasattr in case people actually use their own `SessionMiddleware` implementation.
++        if hasattr(session, "mark_accessed"):  # pragma: no branch
++            session.mark_accessed()
++        return session
+ 
+     @property
+     def auth(self) -> Any:
