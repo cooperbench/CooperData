@@ -1,0 +1,34 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The avrogen command-line tool should support a new -enums boolean flag (defaulting to false).",
+      "is_pinned": true,
+      "evidence": "TestAvroGen_EnumsFlag: verifies both the default value (false) and the explicit flag override (true) by checking the generated output.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A new functional option WithEnums(bool) should be added to configure the Generator.",
+      "is_pinned": true,
+      "evidence": "TestAvroGen_EnumsFlag: this integration test calls realMain, which utilizes gen.WithEnums; the test would fail to compile or run if the option were missing or non-functional.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The Generator should store this preference.",
+      "is_pinned": true,
+      "evidence": "TestAvroGen_EnumsFlag: verifies that the value passed via the flag/option is correctly propagated to the output template, which requires internal storage in the Generator.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The data structure passed to the output template in the Write method should be updated to include a GenEnums boolean field.",
+      "is_pinned": true,
+      "evidence": "TestAvroGen_EnumsFlag: uses a custom template that specifically accesses the .GenEnums field and asserts its value in the output.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 4,
+  "claims_pinned": 4,
+  "claims_unpinned": 0,
+  "cost": 0.023972,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
