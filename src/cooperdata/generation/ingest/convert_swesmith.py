@@ -209,6 +209,37 @@ def convert_repo_base(
                     r.returncode, (r.stdout + r.stderr)[-800:],
                 )
 
+        # JS/TS: install a modern Node toolchain. The SWE-smith images ship
+        # Node 18, but post-2024 JS tooling (vitest's rolldown bundler,
+        # node:util.styleText, etc.) needs Node 20+. Install Node 22 LTS via
+        # NodeSource so the per-task __prepare_runtime hook has a Node binary
+        # capable of running the repo's tests. Idempotent: if Node 22 is
+        # already present, this is a no-op.
+        if runner_type == "js":
+            logger.info("Installing Node 22 LTS via NodeSource …")
+            # SWE-smith JS images often ship Node 18 at /usr/local/bin (ahead
+            # of /usr/bin in PATH). NodeSource installs Node 22 to /usr/bin,
+            # so without overriding the symlink the old binary still wins.
+            node_install = (
+                "set -e; "
+                "if ! /usr/bin/node -v 2>/dev/null | grep -q '^v22\\.'; then "
+                "  curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null 2>&1; "
+                "  DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends nodejs >/dev/null 2>&1; "
+                "fi; "
+                "for b in node npm npx; do "
+                "  if [ -e /usr/bin/$b ]; then ln -sf /usr/bin/$b /usr/local/bin/$b; fi; "
+                "done; "
+                "node -v; npm -v"
+            )
+            r = _exec_in_container(container_id, node_install, timeout=300)
+            if r.returncode != 0:
+                logger.warning(
+                    "Node 22 install returned %d; tail:\n%s",
+                    r.returncode, (r.stdout + r.stderr)[-800:],
+                )
+            else:
+                logger.info("Node toolchain ready: %s", r.stdout.strip().replace("\n", " / "))
+
         # Bake the env + test_cmd + runner.sh.
         logger.info("Baking runner bundle (env.sh + test_cmd + runner.sh) …")
         install_runner_bundle(container_id, runner_type, test_cmd)
