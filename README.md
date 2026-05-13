@@ -7,7 +7,7 @@ Data generation pipeline for [CooperBench](https://pypi.org/project/cooperbench/
 - Docker running locally.
 - **SWE-smith** cloned and its path exported:
   ```bash
-  git clone https://github.com/SWE-smith/SWE-smith.git ~/SWE-smith
+  git clone https://github.com/SWE-bench/SWE-smith ~/SWE-smith
   export SWESMITH_PATH=~/SWE-smith   # add to ~/.bashrc or ~/.zshrc to persist
   ```
 - `.env` populated — `cp .env.example .env` and fill in:
