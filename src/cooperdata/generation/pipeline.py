@@ -77,15 +77,14 @@ def _save_config(run_dir: Path, config: dict) -> None:
 # ---------------------------------------------------------------------------
 
 def stage_collect(run_dir: Path, config: dict) -> dict:
-    """Collect PRs from GitHub and build instances."""
-    from cooperdata.generation.ingest.collect import build_instances, collect_prs
+    """Collect PRs from GitHub. Instance building is deferred to stage_filter."""
+    from cooperdata.generation.ingest.collect import collect_prs
 
     stage_dir = run_dir / "stage1_collect"
     stage_dir.mkdir(parents=True, exist_ok=True)
 
     repo = config["repo"]
     max_pulls = config.get("max_pulls", 200)
-    sleep_interval = config.get("sleep_interval", 2)
 
     logger.info("=== Stage 1: COLLECT PRs from %s (max=%d) ===", repo, max_pulls)
 
@@ -94,26 +93,14 @@ def stage_collect(run_dir: Path, config: dict) -> dict:
     if prs_path != prs_copy and prs_path.exists():
         shutil.copy2(prs_path, prs_copy)
 
-    repo_slug = repo.replace("/", "-")
-    insts_path = stage_dir / f"{repo_slug}-insts.jsonl"
-    # Stop collecting instances once we have enough to supply max_tasks
-    # (10% filter yield × 60% onboard yield → need ~17× max_tasks instances)
-    max_tasks = config.get("max_tasks", 0)
-    max_instances = (max_tasks * 20) if max_tasks else 0
-    build_instances(prs_path, insts_path, sleep_interval=sleep_interval,
-                    max_instances=max_instances)
-
     n_prs = sum(1 for _ in open(prs_path)) if prs_path.exists() else 0
-    n_insts = sum(1 for _ in open(insts_path)) if insts_path.exists() else 0
 
     result = {
         "prs_path": str(prs_path),
-        "instances_path": str(insts_path),
         "total_prs": n_prs,
-        "total_instances": n_insts,
     }
     (stage_dir / "result.json").write_text(json.dumps(result, indent=2))
-    logger.info("Collect done: %d PRs → %d instances", n_prs, n_insts)
+    logger.info("Collect done: %d PRs fetched (instances will be built per batch)", n_prs)
     return result
 
 
@@ -121,35 +108,87 @@ def stage_collect(run_dir: Path, config: dict) -> dict:
 # Stage 2: Filter
 # ---------------------------------------------------------------------------
 
-def stage_filter(run_dir: Path, config: dict) -> dict:
-    """Filter instances for seed quality."""
-    from cooperdata.generation.ingest.collect import filter_instances
+def stage_filter(run_dir: Path, config: dict, batch: int = 0) -> dict:
+    """Build instances for this batch of PRs, then filter for seed quality.
+
+    ``batch`` windows into the raw PRs list: batch 0 processes PRs 0–(batch_size-1),
+    batch 1 processes PRs batch_size–(2*batch_size-1), etc.  Instances are built
+    on demand via the GitHub API for only that PR window.  If the window is empty,
+    returns ``{"total_candidates": 0}`` so the caller can detect exhaustion.
+    """
+    from cooperdata.generation.ingest.collect import build_instances, filter_instances
 
     stage_dir = run_dir / "stage2_filter"
     stage_dir.mkdir(parents=True, exist_ok=True)
 
     collect_dir = run_dir / "stage1_collect"
     repo_slug = config["repo"].replace("/", "-")
-    insts_path = collect_dir / f"{repo_slug}-insts.jsonl"
-    if not insts_path.exists():
-        insts_files = list(collect_dir.glob("*-insts.jsonl"))
-        if insts_files:
-            insts_path = insts_files[0]
+    prs_path = collect_dir / "prs" / f"{repo_slug}-prs.jsonl"
+    if not prs_path.exists():
+        prs_files = list(collect_dir.glob("**/*-prs.jsonl"))
+        if prs_files:
+            prs_path = prs_files[0]
         else:
-            raise FileNotFoundError(f"No instances JSONL in {collect_dir}")
+            raise FileNotFoundError(f"No PRs JSONL in {collect_dir}")
 
-    logger.info("=== Stage 2: FILTER instances from %s ===", insts_path)
+    batch_size = config.get("batch_size", 200)
+    batch_start = batch * batch_size
+    sleep_interval = config.get("sleep_interval", 2)
+
+    with open(prs_path) as f:
+        total_prs = sum(1 for line in f if line.strip())
+
+    logger.info(
+        "=== Stage 2: FILTER — building instances for PR batch %d "
+        "(PRs %d–%d of %d) ===",
+        batch, batch_start, min(batch_start + batch_size, total_prs) - 1, total_prs,
+    )
+
+    if batch_start >= total_prs:
+        result = {
+            "prs_path": str(prs_path),
+            "batch": batch,
+            "batch_start": batch_start,
+            "total_prs": total_prs,
+            "total_candidates": 0,
+            "candidates_with_images": 0,
+            "candidate_pull_numbers": [],
+            "matched_pull_numbers": [],
+        }
+        suffix = f"_batch{batch}"
+        (stage_dir / f"result{suffix}.json").write_text(json.dumps(result, indent=2))
+        (stage_dir / "result.json").write_text(json.dumps(result, indent=2))
+        (stage_dir / "candidates.jsonl").write_text("")
+        logger.info("Filter done: PR window exhausted after %d batch(es)", batch)
+        return result
+
+    # Build instances for only this batch's PR window into a per-batch file
+    batch_insts_path = stage_dir / f"batch{batch}_insts.jsonl"
+    build_instances(
+        prs_path,
+        batch_insts_path,
+        sleep_interval=sleep_interval,
+        pr_offset=batch_start,
+        pr_limit=batch_size,
+    )
 
     candidates = filter_instances(
-        insts_path,
+        batch_insts_path,
         min_test_lines=config.get("min_test_lines", 5),
         max_patch_lines=config.get("max_patch_lines", 500),
         max_patch_files=config.get("max_patch_files", 10),
-    )
+    ) if batch_insts_path.exists() else []
 
-    # Save candidates
-    cand_path = stage_dir / "candidates.jsonl"
+    n_insts = sum(1 for line in open(batch_insts_path) if line.strip()) \
+        if batch_insts_path.exists() else 0
+
+    # Save candidates for this batch; also update the stable path for stage_seed
+    suffix = f"_batch{batch}"
+    cand_path = stage_dir / f"candidates{suffix}.jsonl"
     with open(cand_path, "w") as f:
+        for c in candidates:
+            f.write(json.dumps(c, default=str) + "\n")
+    with open(stage_dir / "candidates.jsonl", "w") as f:
         for c in candidates:
             f.write(json.dumps(c, default=str) + "\n")
 
@@ -160,27 +199,35 @@ def stage_filter(run_dir: Path, config: dict) -> dict:
                    if c.get("pull_number") in available_images]
         unmatched = [c for c in candidates
                      if c.get("pull_number") not in available_images]
-        matched_path = stage_dir / "candidates_with_images.jsonl"
-        with open(matched_path, "w") as f:
+        with open(stage_dir / f"candidates_with_images{suffix}.jsonl", "w") as f:
             for c in matched:
                 f.write(json.dumps(c, default=str) + "\n")
         logger.info(
-            "Filter: %d candidates total, %d have Docker images, %d do not",
+            "Filter: %d candidates, %d have Docker images, %d do not",
             len(candidates), len(matched), len(unmatched),
         )
     else:
         matched = candidates
 
     result = {
-        "instances_path": str(insts_path),
+        "prs_path": str(prs_path),
+        "batch": batch,
+        "batch_start": batch_start,
+        "batch_end": batch_start + batch_size,
+        "total_prs": total_prs,
+        "total_instances_built": n_insts,
         "total_candidates": len(candidates),
         "candidates_with_images": len(matched),
         "candidate_pull_numbers": [c.get("pull_number") for c in candidates],
         "matched_pull_numbers": [c.get("pull_number") for c in matched],
     }
+    (stage_dir / f"result{suffix}.json").write_text(json.dumps(result, indent=2))
     (stage_dir / "result.json").write_text(json.dumps(result, indent=2))
-    logger.info("Filter done: %d candidates (%d with images)",
-                len(candidates), len(matched))
+    logger.info(
+        "Filter done: %d instances built → %d candidates [batch %d, PRs %d–%d of %d]",
+        n_insts, len(candidates), batch, batch_start,
+        min(batch_start + batch_size, total_prs) - 1, total_prs,
+    )
     return result
 
 
@@ -198,7 +245,7 @@ def _check_image_exists(image_name: str) -> bool:
     return r.returncode == 0
 
 
-def stage_seed(run_dir: Path, config: dict) -> dict:
+def stage_seed(run_dir: Path, config: dict, batch: int = 0) -> dict:
     """Convert filtered PRs to task directories backed by SWE-smith images.
 
     For each candidate PR: create ``dataset_unverified/<repo>_task/task<N>/
@@ -330,6 +377,9 @@ def stage_seed(run_dir: Path, config: dict) -> dict:
         "tasks": results,
         "validated_task_ids": [r["pull_number"] for r in validated],
     }
+    suffix = f"_batch{batch}"
+    (stage_dir / f"result{suffix}.json").write_text(json.dumps(result, indent=2, default=str))
+    # Overwrite stable result.json so stage_generate can always read it
     (stage_dir / "result.json").write_text(json.dumps(result, indent=2, default=str))
     logger.info("Onboard done: %d validated, %d failed out of %d processed",
                 len(validated), len(failed), len(results))
@@ -383,7 +433,7 @@ def _run_single_task(
     return entry
 
 
-def stage_generate(run_dir: Path, config: dict) -> dict:
+def stage_generate(run_dir: Path, config: dict, batch: int = 0) -> dict:
     """Run the controller agent on each validated task.
 
     Tasks are processed in parallel up to *concurrency* workers.
@@ -394,6 +444,8 @@ def stage_generate(run_dir: Path, config: dict) -> dict:
 
     stage_dir = run_dir / "stage4_generate"
     stage_dir.mkdir(parents=True, exist_ok=True)
+    batch_dir = stage_dir / f"batch{batch}"
+    batch_dir.mkdir(parents=True, exist_ok=True)
 
     seed_dir = run_dir / "stage3_seed"
     seed_result_path = seed_dir / "result.json"
@@ -427,13 +479,13 @@ def stage_generate(run_dir: Path, config: dict) -> dict:
     if concurrency <= 1:
         for i, tid in enumerate(task_ids):
             logger.info("--- Task %d/%d ---", i + 1, len(task_ids))
-            entry = _run_single_task(tid, repo_name, dataset_dir, ctrl_config, stage_dir)
+            entry = _run_single_task(tid, repo_name, dataset_dir, ctrl_config, batch_dir)
             results.append(entry)
     else:
         with ThreadPoolExecutor(max_workers=concurrency) as pool:
             futures = {
                 pool.submit(
-                    _run_single_task, tid, repo_name, dataset_dir, ctrl_config, stage_dir,
+                    _run_single_task, tid, repo_name, dataset_dir, ctrl_config, batch_dir,
                 ): tid
                 for tid in task_ids
             }
@@ -493,6 +545,9 @@ def stage_generate(run_dir: Path, config: dict) -> dict:
             "pruned": pruned,
         },
     }
+    suffix = f"_batch{batch}"
+    (stage_dir / f"result{suffix}.json").write_text(json.dumps(result, indent=2, default=str))
+    # Overwrite stable result.json so downstream stages always read the latest batch
     (stage_dir / "result.json").write_text(json.dumps(result, indent=2, default=str))
     logger.info(
         "Controller done: %d tasks, %d features, %d conflict pairs, $%.2f (%d pruned)",
@@ -774,6 +829,22 @@ def run_pipeline(
     Stages re-run are idempotent: collect skips if ``prs.jsonl`` exists,
     build_instances resumes from `seen`, seed skips tasks whose image is
     already built.  Pass ``fresh=True`` to wipe the dir and start over.
+
+    Batch-retry loop
+    ~~~~~~~~~~~~~~~~
+    When the full pipeline is run (or stages including filter→generate) and
+    stage 4 (generate) produces zero surviving tasks, the orchestrator
+    automatically advances to the next batch of ``config["batch_size"]``
+    (default 200) candidate instances and re-runs stages 2–4.  This repeats
+    until at least one task is generated or all candidate instances are
+    exhausted.  Each batch writes its own ``result_batch<N>.json`` alongside
+    the shared ``result.json`` so nothing is overwritten.
+
+    Structure:
+      - Stages before ``filter`` (i.e. ``collect``) run once.
+      - ``filter``, ``seed``, ``generate`` loop with advancing batch offset.
+      - Stages after ``generate`` (i.e. ``combine``, ``validate``) run once
+        after the loop exits with surviving tasks.
     """
     stages = stages or STAGES
     repo_name = config["repo_name"]
@@ -789,16 +860,97 @@ def run_pipeline(
     logger.info("Pipeline run dir: %s", run_dir)
     logger.info("Stages to run: %s", stages)
 
-    for stage_name in stages:
+    # Split stages into three groups:
+    #   pre_loop  — run once before the batch loop (e.g. collect)
+    #   loop      — retried per batch (filter, seed, generate)
+    #   post_loop — run once after the loop exits with surviving tasks
+    retry_stages = ["filter", "seed", "generate"]
+    first_retry = next((i for i, s in enumerate(stages) if s in retry_stages), None)
+
+    if first_retry is None:
+        # No retryable stages — just run everything sequentially as before
+        for stage_name in stages:
+            logger.info("=" * 60)
+            logger.info("Starting stage: %s", stage_name)
+            logger.info("=" * 60)
+            t0 = time.time()
+            STAGE_FUNCS[stage_name](run_dir, config)
+            logger.info("Stage %s completed in %.1fs", stage_name, time.time() - t0)
+        logger.info("Pipeline complete. Run dir: %s", run_dir)
+        return run_dir
+
+    last_retry = max(i for i, s in enumerate(stages) if s in retry_stages)
+    pre_loop_stages = stages[:first_retry]
+    loop_stages = [s for s in stages[first_retry:last_retry + 1] if s in retry_stages]
+    post_loop_stages = stages[last_retry + 1:]
+
+    # Run pre-loop stages once
+    for stage_name in pre_loop_stages:
         logger.info("=" * 60)
         logger.info("Starting stage: %s", stage_name)
         logger.info("=" * 60)
         t0 = time.time()
-
         STAGE_FUNCS[stage_name](run_dir, config)
+        logger.info("Stage %s completed in %.1fs", stage_name, time.time() - t0)
 
-        elapsed = time.time() - t0
-        logger.info("Stage %s completed in %.1fs", stage_name, elapsed)
+    # Batch-retry loop over filter → seed → generate
+    dataset_dir = Path(config.get("dataset_dir", DEFAULT_DATASET_DIR))
+    repo_dir = dataset_dir / repo_name
+    batch = 0
+
+    while True:
+        logger.info("--- Batch %d: running %s ---", batch, loop_stages)
+
+        stage_result: dict = {}
+        for stage_name in loop_stages:
+            logger.info("=" * 60)
+            logger.info("Starting stage: %s (batch=%d)", stage_name, batch)
+            logger.info("=" * 60)
+            t0 = time.time()
+            stage_result = STAGE_FUNCS[stage_name](run_dir, config, batch=batch)
+            logger.info("Stage %s completed in %.1fs", stage_name, time.time() - t0)
+
+            # After filter: check if the PR window is exhausted
+            if stage_name == "filter":
+                if stage_result.get("total_candidates", 0) == 0:
+                    logger.info(
+                        "Batch %d: PR window exhausted — "
+                        "all PRs processed after %d batch(es). "
+                        "No tasks could be generated.",
+                        batch, batch,
+                    )
+                    logger.info("Pipeline complete. Run dir: %s", run_dir)
+                    return run_dir
+
+        # After generate: count tasks that survived pruning on disk
+        surviving_on_disk = (
+            sum(1 for td in repo_dir.glob("task*") if td.is_dir())
+            if repo_dir.exists() else 0
+        )
+
+        if surviving_on_disk > 0:
+            logger.info(
+                "Batch %d: %d task(s) survived pruning — exiting retry loop.",
+                batch, surviving_on_disk,
+            )
+            break
+
+        batch += 1
+        batch_size = config.get("batch_size", 200)
+        logger.info(
+            "Batch %d produced 0 surviving tasks. "
+            "Retrying with next batch (rows %d–%d).",
+            batch - 1, batch * batch_size, (batch + 1) * batch_size - 1,
+        )
+
+    # Run post-loop stages once (combine, validate)
+    for stage_name in post_loop_stages:
+        logger.info("=" * 60)
+        logger.info("Starting stage: %s", stage_name)
+        logger.info("=" * 60)
+        t0 = time.time()
+        STAGE_FUNCS[stage_name](run_dir, config)
+        logger.info("Stage %s completed in %.1fs", stage_name, time.time() - t0)
 
     logger.info("Pipeline complete. Run dir: %s", run_dir)
     return run_dir

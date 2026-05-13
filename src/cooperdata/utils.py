@@ -13,7 +13,7 @@ from rich.console import Console
 console = Console()
 logger = logging.getLogger(__name__)
 
-REGISTRY = os.environ.get("COOPERDATA_REGISTRY", "akhatua")
+REGISTRY = os.environ.get("COOPERDATA_REGISTRY", "akhatua") or "akhatua"
 IMAGE_PREFIX = "cooperbench"
 
 # Where the pipeline writes new tasks.  A manual review step promotes verified

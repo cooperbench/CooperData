@@ -42,11 +42,13 @@ flagged failures become the cons of `v_N` and the goals of `v_{N+1}`.
                                 └────────────────────────────────────────────────────────────────┘
 
 ╔════════════════════════════════════════════════════════════════════════════════════════════════════╗
-║ STAGE 1 collect    GitHub PRs → SWE-bench instances (gold patch + tests + problem statement)       ║
-║                    out: prs.jsonl, <repo>-insts.jsonl                                              ║
+║ STAGE 1 collect    GitHub PRs only → prs.jsonl  (instance building deferred to Stage 2)            ║
+║                    out: prs.jsonl                                                                  ║
 ╠════════════════════════════════════════════════════════════════════════════════════════════════════╣
-║ STAGE 2 filter     keep iff: ≥5 test lines, ≤500 patch lines, ≤10 patch files                      ║
-║                    out: candidates.jsonl                                                           ║
+║ STAGE 2 filter     for each batch of batch_size PRs (default 200):                                 ║
+║                      build_instances(pr_offset, pr_limit) → batch_N_insts.jsonl                   ║
+║                      keep iff: ≥5 test lines, ≤500 patch lines, ≤10 patch files                   ║
+║                    out: candidates.jsonl, batch_N_insts.jsonl, candidates_batchN.jsonl             ║
 ╠════════════════════════════════════════════════════════════════════════════════════════════════════╣
 ║ STAGE 3 seed       per PR → dataset/.../taskN/feature1/{feature,tests}.patch + feature.md (LLM)    ║
 ║                    docker build per-task image; validate noop fails / oracle passes                ║
@@ -84,7 +86,50 @@ flagged failures become the cons of `v_N` and the goals of `v_{N+1}`.
                             scripts/promote_tasks.py → PRs
 ```
 
-### Pros
+### Batch-retry loop (orchestrator)
+
+Stages 2–4 (filter → seed → generate) run inside a retry loop. If generate
+produces zero surviving tasks after pruning, the orchestrator advances to the
+next batch of PRs and re-runs stages 2–4.  The loop continues until either a
+task survives or all fetched PRs are exhausted.
+
+```
+Stage 1 (collect):  fetch PRs once → prs.jsonl
+                        │
+                        ▼
+┌───────────────────────────────────────────────────────────────────────┐
+│  BATCH LOOP  (batch=0, 1, 2, …)                                       │
+│                                                                       │
+│  Stage 2 (filter):  build_instances(pr_offset=batch*batch_size,       │
+│                                     pr_limit=batch_size)              │
+│                     → batch_N_insts.jsonl → filter → candidates       │
+│                     if PR window empty → exit loop (all PRs done)     │
+│                                                                       │
+│  Stage 3 (seed):    convert candidates → task dirs; validate          │
+│                                                                       │
+│  Stage 4 (generate): controller per task; prune <2 features /         │
+│                       no conflict pairs                               │
+│                                                                       │
+│  if surviving tasks on disk > 0 → exit loop                           │
+│  else → batch += 1, retry                                             │
+└───────────────────────────────────────────────────────────────────────┘
+        │
+        ▼ (only reached if tasks survived)
+Stage 5 (combine) → Stage 6 (validate)
+```
+
+**Per-batch log files** — result files are never overwritten between batches:
+
+| Stage dir | Per-batch file | Stable file (latest batch) |
+|---|---|---|
+| `stage2_filter/` | `result_batchN.json`, `candidates_batchN.jsonl`, `batch{N}_insts.jsonl` | `result.json`, `candidates.jsonl` |
+| `stage3_seed/` | `result_batchN.json` | `result.json` |
+| `stage4_generate/` | `batch{N}/task{id}_result.json`, `result_batchN.json` | `result.json` |
+
+**Config knob:** `batch_size` (default 200) controls how many PRs are processed
+per batch.  Pass it via the config dict; there is no dedicated CLI flag yet.
+
+
 - All-pairs-conflict gate works (PRs #1, #3, #6 ship rich conflict matrices).
 - In-container `validate_feature.sh` + external `verify.py` keeps agent self-reports honest.
 - Strong-model retry rescues most combined.patch failures.
@@ -294,8 +339,8 @@ spec didn't call out.
 ### Empirical results — single-repo run (pallets/flask, --max-tasks 2)
 
 ```
-Stage 1 collect:  100 PRs → 40 instances
-Stage 2 filter:   4 candidates
+Stage 1 collect:  100 PRs fetched (no instances built upfront)
+Stage 2 filter:   40 instances built → 4 candidates
 Stage 3 seed:     2/4 validated
 Stage 4 generate: 2 tasks, 7 features, 8 conflict pairs, $1.00
 Stage 5 combine:  2/2 verified, NO subset rejects, $0.99

@@ -189,11 +189,17 @@ def build_instances(
     token: str | None = None,
     sleep_interval: int = 2,
     max_instances: int = 0,
+    pr_offset: int = 0,
+    pr_limit: int = 0,
 ) -> Path:
     """Convert raw PR JSONL into SWE-bench-style instances using GitHub API.
 
     Uses the compare API (merge_commit_sha^ → merge_commit_sha) to get a diff
     that is guaranteed to apply cleanly at base_commit.
+
+    ``pr_offset`` / ``pr_limit`` window into the raw PRs list (after the
+    pre-filter for merged status) so the caller can build instances one batch
+    at a time without re-fetching already-processed PRs.
 
     Returns the path to the instances JSONL file.
     """
@@ -231,6 +237,13 @@ def build_instances(
     if not repo_full:
         repo_full = "/".join(prs_path.stem.replace("-prs", "").split("-", 1))
     owner, name = repo_full.split("/", 1) if "/" in repo_full else (repo_full, "")
+
+    # Apply windowing: only process the slice [pr_offset : pr_offset + pr_limit]
+    if pr_offset or pr_limit:
+        end = (pr_offset + pr_limit) if pr_limit else len(pulls)
+        pulls = pulls[pr_offset:end]
+        logger.info("PR window: offset=%d limit=%d → %d PRs to process",
+                    pr_offset, pr_limit, len(pulls))
 
     write_mode = "a" if seen else "w"
     written = 0
