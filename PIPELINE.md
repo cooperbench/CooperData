@@ -559,6 +559,29 @@ Add (highest-leverage first):
     against the stored task544 verification.json: feature1 has 2 regressions,
     feature3 has 27, all matching the diagnosis).
 
+### v1.3 — profile-drift class surfaced from `axios/axios` (2026-05-13)
+
+First run on `axios/axios` exposed a structural readiness gap that PIPELINE.md
+hadn't enumerated. Documenting here so v1.3 doesn't regress and future JS/TS
+runs have an escape hatch ready.
+
+| Class | What broke | Where | Fix |
+|---|---|---|---|
+| Profile-drift: `test_cmd` valid at profile pin but wrong for the actual PR window | SWE-smith profile for `axios/axios` pins commit `ef36347fb559` (2025-06-27) with `test_cmd="npm run test:mocha -- --verbose"`. axios's test infra churns mocha → vitest → mocha; the profile sits at a mocha-rollback commit, but **51 of 54 candidate PR base commits are vitest-era**. Every seed validation failed with `npm error Missing script: "test:mocha"`. **Reusability impact: any churn-y JS/TS repo will trip this — the profile's `test_cmd` is a constant string, but the per-PR-commit `package.json` evolves independently.** | profile is authoritative at `cooperdata.utils.test_cmd_for_repo` with no override path; pipeline CLI had no escape hatch | `--test-cmd` flag on both `convert_swesmith base` and the pipeline CLI; threads through `RepoConfig.test_cmd` and a module-level override registry (`utils._TEST_CMD_OVERRIDES`) so `test_cmd_for_repo(repo_name=...)` returns the pinned value. v1.4 candidate: per-PR-base auto-detect (probe `package.json` for known runners — mocha / vitest / jest / jasmine — and pick the first one present) |
+
+#### v1.3 goals updated
+
+18. **(shipped)** `--test-cmd` override at both `convert_swesmith base`
+    and pipeline CLI. Resolution order in `test_cmd_for_repo`: pipeline
+    override → SWE-smith `profile.test_cmd`. Documented in `RepoConfig`
+    and surfaced in the Stage 1 "Resolved:" log line with `(overridden)`
+    marker so reviewers see the deviation.
+19. **(future)** Per-PR-base test-runner auto-detect. Probe
+    `package.json` at `base_commit` for `test:mocha` / `test:vitest` /
+    `test:jest` (priority order); pick the first present script and skip
+    the candidate entirely if none match. Removes the need to pass
+    `--test-cmd` manually on churn-y repos.
+
 ---
 
 ## §5 Prompt redesigns for v1.1
