@@ -1,0 +1,5 @@
+should return buffer from data uri
+should support charset detection and conversion to targetCharset
+should use default charset if not specified
+should throw AxiosError on invalid charset
+should update Blob type with targetCharset

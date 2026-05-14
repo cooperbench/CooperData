@@ -1,0 +1,58 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "fromDataURI should be updated to support a targetCharset option within its options argument.",
+      "is_pinned": true,
+      "evidence": "should support charset detection and conversion to targetCharset: passes the targetCharset option in the options object.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The utility should parse the media type parameters of the Data URI to identify the charset.",
+      "is_pinned": true,
+      "evidence": "should support charset detection and conversion to targetCharset: correctly identifies iso-8859-1 from the URI parameters to perform transcoding.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If no charset is specified, it should default to utf-8.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test using a Data URI with non-ASCII characters and no charset parameter to verify it is interpreted as UTF-8 rather than another encoding like ISO-8859-1."
+    },
+    {
+      "claim_from_md": "If options.targetCharset is provided and differs from the source charset, the data should be transcoded to the target encoding.",
+      "is_pinned": true,
+      "evidence": "should support charset detection and conversion to targetCharset: verifies the resulting buffer contains the UTF-8 bytes (0xC3 0xA9) for the input '\u00e9' (0xE9).",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When asBlob is true, the resulting Blob's type property should reflect the targetCharset (or the original source charset if no target was requested).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test for asBlob: true without a targetCharset to verify the Blob's type reflects the detected source charset, and a stronger assertion than .includes() to ensure the type is correctly formatted."
+    },
+    {
+      "claim_from_md": "All other original media type parameters should be preserved in the Blob's type string.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test using a Data URI with additional parameters (e.g., data:text/plain;foo=bar;charset=utf-8,...) to verify 'foo=bar' is preserved in the resulting Blob's type."
+    },
+    {
+      "claim_from_md": "If transcoding fails due to an unsupported or invalid charset, the function should throw an AxiosError with the code ERR_BAD_OPTION.",
+      "is_pinned": true,
+      "evidence": "should throw AxiosError on invalid charset: verifies the error type and the specific error code.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The internal regular expression used to parse the Data URI should be robust enough to independently capture the media type, the parameters string (containing potential charsets), the base64 flag, and the data payload.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Tests with complex or edge-case Data URIs (e.g., containing spaces, multiple parameters, or missing media types) to verify the regex captures all components independently and robustly."
+    }
+  ],
+  "claims_total": 8,
+  "claims_pinned": 4,
+  "claims_unpinned": 4,
+  "cost": 0.1925505,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

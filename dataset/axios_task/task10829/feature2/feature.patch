@@ -1,0 +1,56 @@
+diff --git a/lib/helpers/fromDataURI.js b/lib/helpers/fromDataURI.js
+index 989a417..b11f1ab 100644
+--- a/lib/helpers/fromDataURI.js
++++ b/lib/helpers/fromDataURI.js
+@@ -4,7 +4,8 @@ import AxiosError from '../core/AxiosError.js';
+ import parseProtocol from './parseProtocol.js';
+ import platform from '../platform/index.js';
+ 
+-const DATA_URL_PATTERN = /^(?:([^;]+);)?(?:[^;]+;)?(base64|),([\s\S]*)$/;
++// Enhanced regex to support optional whitespace and better capture base64
++const DATA_URL_PATTERN = /^(?:([^;]*);)?(?:[^;]*;)?\s*(base64)?\s*,([\s\S]*)$/;
+ 
+ /**
+  * Parse data uri to a Buffer or Blob
+@@ -13,11 +14,15 @@ const DATA_URL_PATTERN = /^(?:([^;]+);)?(?:[^;]+;)?(base64|),([\s\S]*)$/;
+  * @param {?Boolean} asBlob
+  * @param {?Object} options
+  * @param {?Function} options.Blob
++ * @param {?Number} options.maxContentLength
++ * @param {?String} options.forcedMimeType
+  *
+  * @returns {Buffer|Blob}
+  */
+ export default function fromDataURI(uri, asBlob, options) {
+   const _Blob = (options && options.Blob) || platform.classes.Blob;
++  const maxContentLength = options && options.maxContentLength;
++  const forcedMimeType = options && options.forcedMimeType;
+   const protocol = parseProtocol(uri);
+ 
+   if (asBlob === undefined && _Blob) {
+@@ -33,17 +38,22 @@ export default function fromDataURI(uri, asBlob, options) {
+       throw new AxiosError('Invalid URL', AxiosError.ERR_INVALID_URL);
+     }
+ 
+-    const mime = match[1];
+-    const isBase64 = match[2];
++    const mime = match[1] ? match[1].trim() : match[1];
++    const isBase64 = match[2] === 'base64';
+     const body = match[3];
++
+     const buffer = Buffer.from(decodeURIComponent(body), isBase64 ? 'base64' : 'utf8');
+ 
++    if (maxContentLength > 0 && buffer.length > maxContentLength) {
++      throw new AxiosError('Data URI exceeds maxContentLength', 'ERR_DATA_URI_TOO_LARGE');
++    }
++
+     if (asBlob) {
+       if (!_Blob) {
+         throw new AxiosError('Blob is not supported', AxiosError.ERR_NOT_SUPPORT);
+       }
+ 
+-      return new _Blob([buffer], { type: mime });
++      return new _Blob([buffer], { type: forcedMimeType || mime });
+     }
+ 
+     return buffer;
