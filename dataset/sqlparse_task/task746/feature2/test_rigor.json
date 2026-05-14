@@ -1,0 +1,58 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The grouping logic should be updated to treat COLLATE (and the token immediately following it, which specifies the collation name) as part of the preceding Identifier.",
+      "is_pinned": true,
+      "evidence": "test_group_order_collate: verifies that COLLATE and its following token are grouped with the preceding identifier.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When a COLLATE keyword is encountered, if it is preceded by an Identifier or Number and followed by another token, the preceding token, the COLLATE keyword, and the following token should be grouped into a single Identifier.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case where a Number is followed by COLLATE and a collation name, such as '1 COLLATE utf8_bin'."
+    },
+    {
+      "claim_from_md": "This should work in conjunction with ASC and DESC keywords.",
+      "is_pinned": true,
+      "evidence": "test_group_order_collate_after_asc: verifies COLLATE works when ASC is present.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "both col COLLATE 'utf8_bin' ASC and col ASC COLLATE 'utf8_bin' should result in a single Identifier group containing all components.",
+      "is_pinned": true,
+      "evidence": "test_group_order_collate and test_group_order_collate_after_asc: verify both orderings result in a single Identifier.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The grouping should be applied recursively to handle nested expressions, such as those within parentheses.",
+      "is_pinned": true,
+      "evidence": "test_group_order_collate_nested: verifies grouping inside parentheses.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If COLLATE appears without a preceding identifier/number or without a following value (e.g., at the very end of a string), it should remain ungrouped.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add an assertion to verify that COLLATE remains ungrouped when preceded by a non-identifier/non-number token (like a keyword), as current tests only check for the absence of a specific identifier value."
+    },
+    {
+      "claim_from_md": "Currently, the grouping engine identifies ASC and DESC keywords and groups them with their preceding identifiers or numbers.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case where a Number is followed by ASC or DESC, such as 'ORDER BY 1 ASC'."
+    },
+    {
+      "claim_from_md": "Input: \"ORDER BY col COLLATE 'utf8_bin' ASC\"\n# The resulting token list should contain a single Identifier \n# with the value \"col COLLATE 'utf8_bin' ASC\"",
+      "is_pinned": true,
+      "evidence": "test_group_order_collate: verifies this exact example behavior.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 8,
+  "claims_pinned": 5,
+  "claims_unpinned": 3,
+  "cost": 0.1922605,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
