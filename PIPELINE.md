@@ -582,6 +582,53 @@ runs have an escape hatch ready.
     the candidate entirely if none match. Removes the need to pass
     `--test-cmd` manually on churn-y repos.
 
+### v1.3 — JS-readiness gaps surfaced from `axios/axios` (2026-05-13)
+
+First run on a JavaScript repo exposed two structural blockers that
+PIPELINE.md hadn't enumerated. Fixed in this commit; documenting so
+v1.3 doesn't regress them and the next JS/TS repo run is one flag away
+from working.
+
+| Class | What broke | Where | Fix |
+|---|---|---|---|
+| JS runner.sh wipes `node_modules` on every invocation, with no install hook | `runner.sh` runs `git clean -fdx` between checkout and patches. `node_modules` is .gitignored, so it gets wiped on every run. Python repos survive (`pip install -e` lands in site-packages); Rust survives (`cargo test` rebuilds on demand); **JS has no equivalent self-heal** — `npm run <script>` does not install missing deps. Even with the right `test_cmd`, the test-runner binary isn't on disk. **Reusability impact: this is a flat blocker for every JS/TS repo until fixed.** | `cooperdata.eval.runners.UNIVERSAL_RUNNER_SH` had no install hook between patches and `eval $TEST_CMD`; `cooperdata.eval.languages.js.ENV_SETUP` had no `__prepare_runtime` function | Add `__prepare_runtime` shell-function hook in runner.sh, called after patches and before `__scoped_test_cmd`. JS env.sh implements it as `npm ci --no-audit --no-fund --silent` (fall back to `npm install --legacy-peer-deps` when the lockfile drifts from package.json — common after a test/feature patch). ~5-30s warm (`~/.npm` cache survives `git clean`), ~30-60s cold |
+| SWE-smith JS base image ships Node 18; modern vitest/rolldown needs Node 20+ | `vitest` 4.x's rolldown bundler imports `styleText` from `node:util`, which was added in Node 20.12. axios's vitest-era PR bases pin vitest 4.x. With the Node 18 binary at `/usr/local/bin/node` ahead of `/usr/bin/node` in PATH, even installing Node 22 from NodeSource leaves the old binary winning. **Reusability impact: every JS/TS repo whose pinned dev deps post-date Node 20 is blocked.** | `convert_repo_base` made no provision for the SWE-smith images' Node version vs. the repo's actual toolchain need | Stage 0 installs Node 22 LTS via NodeSource for `runner_type == "js"`, then symlinks `node`/`npm`/`npx` from `/usr/bin` → `/usr/local/bin` so the new binary wins PATH resolution. Idempotent (no-op if `/usr/bin/node` is already v22). |
+
+#### Other axios observations
+
+- **Per-task npm-install cost compounds in Stage 4.** Every validation
+  round in expand/decompose triggers a fresh `__prepare_runtime`. On
+  warm npm cache (`~/.npm` survives `git clean`) this is ~5-10s; cold
+  is ~30-60s. Stage 4 burns this 10-30× per task. Could be mitigated
+  by baking `node_modules` into the per-task image at Tier 2 *and*
+  relaxing `git clean` to preserve it — left for follow-up; the
+  always-reinstall path ships here.
+- **`install_cmd` from the JavaScriptProfile is `None`** (axios profile
+  has no `install_cmds` field). Stage 0's `convert_repo_base` therefore
+  does **not** pre-install deps in the cooperbench base image, even
+  though it could. Could shave the cold-cache cost off the first
+  per-task install by defaulting `install_cmd` to `npm install` for
+  JS profiles with empty `install_cmds`.
+
+#### v1.3 goals updated
+
+20. **(shipped)** `__prepare_runtime` hook in `UNIVERSAL_RUNNER_SH`,
+    called between patches and `__scoped_test_cmd`. JS env.sh
+    implements it as `npm ci || npm install --legacy-peer-deps`.
+    Pattern is language-agnostic — Rust/Go/Python don't define the
+    function, so `declare -F` skips it (no behaviour change for
+    shipping Python/Rust tasks).
+21. **(shipped)** Stage 0 installs Node 22 LTS via NodeSource for
+    `runner_type == "js"` and overrides `/usr/local/bin/node` to point
+    at the new binary, so JS tooling that needs Node 20+ (vitest 4.x,
+    rolldown, etc.) actually runs.
+22. **(future)** Bake `node_modules` into per-task image at Tier 2
+    (one `npm install` per task image, ~30-60s) AND teach `runner.sh`
+    to preserve `node_modules/` through `git clean`. Trades disk for a
+    ~10× per-task wall-clock win in Stage 4. Skipped here because the
+    always-reinstall path is simpler and correct.
+
+
 ---
 
 ## §5 Prompt redesigns for v1.1
