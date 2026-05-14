@@ -450,6 +450,14 @@ def main() -> None:
                         help="Override the auto-resolved runner kind.")
     base_p.add_argument("--push", action="store_true")
     base_p.add_argument("--registry")
+    base_p.add_argument("--test-cmd", default=None,
+                        help="Override the test_cmd auto-resolved from the "
+                             "SWE-smith profile. Use when the profile pin "
+                             "predates a test-runner migration (e.g. axios "
+                             "profile says 'npm run test:mocha' but vitest-"
+                             "era PR bases need 'npm run test:vitest').")
+    base_p.add_argument("--install-cmd", default=None,
+                        help="Override install_cmd.")
 
     # --- task ---
     task_p = sub.add_parser("task", help="Tier 2: create a per-task image from base")
@@ -481,28 +489,26 @@ def main() -> None:
         logging.getLogger(name).setLevel(logging.WARNING)
 
     if args.command == "base":
-        from cooperdata.utils import resolve_repo_config, test_cmd_for_repo
+        from cooperdata.utils import resolve_repo_config
         rc = resolve_repo_config(
             args.repo,
             repo_name=args.repo_name,
             repo_url=args.github_url,
             swesmith_image=args.swesmith_image,
+            install_cmd=args.install_cmd,
+            test_cmd=args.test_cmd,
         )
         if not rc.swesmith_image:
             raise SystemExit(
                 f"Could not resolve a SWE-smith image for {args.repo}. "
                 f"Pass --swesmith-image explicitly."
             )
-        try:
-            test_cmd = test_cmd_for_repo(repo=args.repo)
-        except LookupError as e:
-            raise SystemExit(str(e))
         convert_repo_base(
             swesmith_image=rc.swesmith_image,
             github_url=rc.repo_url,
             repo_name=rc.repo_name,
             runner_type=args.runner_type or rc.runner_type,
-            test_cmd=test_cmd,
+            test_cmd=rc.test_cmd,
             install_cmd=rc.install_cmd,
             push=args.push,
             registry=args.registry,
