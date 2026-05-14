@@ -1,0 +1,58 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "AttributeConstraint: This should match calls to hasattr(obj, \"attr\") where the first argument is the node being constrained and the second is a string constant.",
+      "is_pinned": true,
+      "evidence": "test_constraint_api_direct: verifies that AttributeConstraint.match returns a constraint when passed a hasattr call with a string constant.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A value satisfies this constraint if it possesses the named attribute.",
+      "is_pinned": true,
+      "evidence": "test_constraint_api_direct: verifies that satisfied_by returns True for a mock object that implements the attribute via getattr.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "CallableConstraint: This should match calls to callable(obj).",
+      "is_pinned": true,
+      "evidence": "test_constraint_api_direct: verifies that CallableConstraint.match returns a constraint when passed a callable() call.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A value satisfies this constraint if it is determined to be callable.",
+      "is_pinned": true,
+      "evidence": "test_constraint_api_direct: verifies that satisfied_by returns True for a mock object whose callable() method returns True.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The constraint matching logic should be updated to handle negation via the not operator.",
+      "is_pinned": true,
+      "evidence": "test_hasattr_constraint (f3) and test_callable_constraint (f3): verify that 'if not hasattr' and 'if not callable' correctly filter types during inference.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a constraint is wrapped in not, its logic should be inverted (e.g., if not callable(x): should narrow x to non-callable types).",
+      "is_pinned": true,
+      "evidence": "test_constraint_api_direct: verifies that satisfied_by returns False for a matching value when the negate flag is set to True.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "the satisfied_by method signature in the Constraint base class and all its subclasses should be updated to use value as the parameter name for consistency.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test calling satisfied_by using the 'value' keyword argument (e.g., c.satisfied_by(value=x)) would pin this signature change."
+    },
+    {
+      "claim_from_md": "The internal registry of constraint classes must be updated to include these new implementations so they are checked during inference.",
+      "is_pinned": true,
+      "evidence": "test_hasattr_constraint (f1): verifies that hasattr constraints are applied during standard node inference, which requires the class to be in ALL_CONSTRAINT_CLASSES.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 8,
+  "claims_pinned": 7,
+  "claims_unpinned": 1,
+  "cost": 0.19304050000000003,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

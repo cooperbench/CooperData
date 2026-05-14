@@ -1,0 +1,180 @@
+diff --git a/astroid/constraint.py b/astroid/constraint.py
+index 68f8248a..3e65f15e 100644
+--- a/astroid/constraint.py
++++ b/astroid/constraint.py
+@@ -12,7 +12,7 @@ from collections.abc import Iterator
+ from typing import TYPE_CHECKING
+ 
+ from astroid import helpers, nodes, util
+-from astroid.exceptions import AstroidTypeError, InferenceError, MroError
++from astroid.exceptions import AstroidTypeError, InferenceError, MroError, ResolveError
+ from astroid.typing import InferenceResult
+ 
+ if sys.version_info >= (3, 11):
+@@ -47,7 +47,7 @@ class Constraint(ABC):
+         """
+ 
+     @abstractmethod
+-    def satisfied_by(self, inferred: InferenceResult) -> bool:
++    def satisfied_by(self, value: InferenceResult) -> bool:
+         """Return True if this constraint is satisfied by the given inferred value."""
+ 
+ 
+@@ -76,14 +76,14 @@ class NoneConstraint(Constraint):
+ 
+         return None
+ 
+-    def satisfied_by(self, inferred: InferenceResult) -> bool:
++    def satisfied_by(self, value: InferenceResult) -> bool:
+         """Return True if this constraint is satisfied by the given inferred value."""
+         # Assume true if uninferable
+-        if inferred is util.Uninferable:
++        if value is util.Uninferable:
+             return True
+ 
+-        # Return the XOR of self.negate and matches(inferred, self.CONST_NONE)
+-        return self.negate ^ _matches(inferred, self.CONST_NONE)
++        # Return the XOR of self.negate and matches(value, self.CONST_NONE)
++        return self.negate ^ _matches(value, self.CONST_NONE)
+ 
+ 
+ class BooleanConstraint(Constraint):
+@@ -112,14 +112,14 @@ class BooleanConstraint(Constraint):
+ 
+         return None
+ 
+-    def satisfied_by(self, inferred: InferenceResult) -> bool:
++    def satisfied_by(self, value: InferenceResult) -> bool:
+         """Return True for uninferable results, or depending on negate flag:
+ 
+         - negate=False: satisfied if boolean value is True
+         - negate=True: satisfied if boolean value is False
+         """
+-        inferred_booleaness = inferred.bool_value()
+-        if inferred is util.Uninferable or inferred_booleaness is util.Uninferable:
++        inferred_booleaness = value.bool_value()
++        if value is util.Uninferable or inferred_booleaness is util.Uninferable:
+             return True
+ 
+         return self.negate ^ inferred_booleaness
+@@ -153,18 +153,18 @@ class TypeConstraint(Constraint):
+ 
+         return None
+ 
+-    def satisfied_by(self, inferred: InferenceResult) -> bool:
++    def satisfied_by(self, value: InferenceResult) -> bool:
+         """Return True for uninferable results, or depending on negate flag:
+ 
+         - negate=False: satisfied when inferred is an instance of the checked types.
+         - negate=True: satisfied when inferred is not an instance of the checked types.
+         """
+-        if inferred is util.Uninferable:
++        if value is util.Uninferable:
+             return True
+ 
+         try:
+             types = helpers.class_or_tuple_to_container(self.classinfo)
+-            matches_checked_types = helpers.object_isinstance(inferred, types)
++            matches_checked_types = helpers.object_isinstance(value, types)
+ 
+             if matches_checked_types is util.Uninferable:
+                 return True
+@@ -174,6 +174,77 @@ class TypeConstraint(Constraint):
+             return True
+ 
+ 
++class AttributeConstraint(Constraint):
++    """Represents a "hasattr(x, 'attr')" or "not hasattr(x, 'attr')" constraint."""
++
++    def __init__(self, node: nodes.NodeNG, attr_name: str, negate: bool) -> None:
++        super().__init__(node=node, negate=negate)
++        self.attr_name = attr_name
++
++    @classmethod
++    def match(
++        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False
++    ) -> Self | None:
++        """Return a new constraint for node if expr matches "hasattr(x, 'attr')"."""
++        if (
++            isinstance(expr, nodes.Call)
++            and isinstance(expr.func, nodes.Name)
++            and expr.func.name == "hasattr"
++            and not expr.keywords
++            and len(expr.args) == 2
++            and _matches(expr.args[0], node)
++            and isinstance(expr.args[1], nodes.Const)
++            and isinstance(expr.args[1].value, str)
++        ):
++            return cls(node=node, attr_name=expr.args[1].value, negate=negate)
++        return None
++
++    def satisfied_by(self, value: InferenceResult) -> bool:
++        """Return True for uninferable results, or depending on negate flag:
++
++        - negate=False: satisfied when value has the specified attribute.
++        - negate=True: satisfied when value does not have the specified attribute.
++        """
++        if value is util.Uninferable:
++            return True
++        try:
++            value.getattr(self.attr_name)
++            has_attr = True
++        except (ResolveError, AttributeError):
++            has_attr = False
++        return self.negate ^ has_attr
++
++
++class CallableConstraint(Constraint):
++    """Represents a "callable(x)" or "not callable(x)" constraint."""
++
++    @classmethod
++    def match(
++        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False
++    ) -> Self | None:
++        """Return a new constraint for node if expr matches "callable(x)"."""
++        if (
++            isinstance(expr, nodes.Call)
++            and isinstance(expr.func, nodes.Name)
++            and expr.func.name == "callable"
++            and not expr.keywords
++            and len(expr.args) == 1
++            and _matches(expr.args[0], node)
++        ):
++            return cls(node=node, negate=negate)
++        return None
++
++    def satisfied_by(self, value: InferenceResult) -> bool:
++        """Return True for uninferable results, or depending on negate flag:
++
++        - negate=False: satisfied when value is callable.
++        - negate=True: satisfied when value is not callable.
++        """
++        if value is util.Uninferable:
++            return True
++        return self.negate ^ value.callable()
++
++
+ def get_constraints(
+     expr: _NameNodes, frame: nodes.LocalsDictNodeNG
+ ) -> dict[nodes.If | nodes.IfExp, set[Constraint]]:
+@@ -209,6 +280,8 @@ ALL_CONSTRAINT_CLASSES = frozenset(
+         NoneConstraint,
+         BooleanConstraint,
+         TypeConstraint,
++        AttributeConstraint,
++        CallableConstraint,
+     )
+ )
+ """All supported constraint types."""
+@@ -230,6 +303,11 @@ def _match_constraint(
+     node: _NameNodes, expr: nodes.NodeNG, invert: bool = False
+ ) -> Iterator[Constraint]:
+     """Yields all constraint patterns for node that match."""
++    if expr is None:
++        return
++    if isinstance(expr, nodes.UnaryOp) and expr.op == "not":
++        yield from _match_constraint(node, expr.operand, not invert)
++        return
+     for constraint_cls in ALL_CONSTRAINT_CLASSES:
+         constraint = constraint_cls.match(node, expr, invert)
+         if constraint:
