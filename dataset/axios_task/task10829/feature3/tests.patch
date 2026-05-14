@@ -1,0 +1,47 @@
+diff --git a/tests/unit/fromDataURI.test.js b/tests/unit/fromDataURI.test.js
+index ef4f1e3..61eb8ff 100644
+--- a/tests/unit/fromDataURI.test.js
++++ b/tests/unit/fromDataURI.test.js
+@@ -1,6 +1,7 @@
+ import { describe, it } from 'vitest';
+ import assert from 'assert';
+ import fromDataURI from '../../lib/helpers/fromDataURI.js';
++import AxiosError from '../../lib/core/AxiosError.js';
+ 
+ describe('helpers::fromDataURI', () => {
+   it('should return buffer from data uri', () => {
+@@ -10,4 +11,34 @@ describe('helpers::fromDataURI', () => {
+ 
+     assert.deepStrictEqual(fromDataURI(dataURI, false), buffer);
+   });
++
++  it('should support charset detection and conversion to targetCharset', () => {
++    // 'é' in ISO-8859-1 is 0xE9. In UTF-8 it is 0xC3 0xA9.
++    const isoData = 'data:text/plain;charset=iso-8859-1;base64,6Q==';
++    const buffer = fromDataURI(isoData, false, { targetCharset: 'utf-8' });
++    assert.deepStrictEqual(buffer, Buffer.from([0xC3, 0xA9]));
++  });
++
++  it('should use default charset if not specified', () => {
++    const data = 'data:text/plain;base64,YWJj'; // 'abc'
++    const buffer = fromDataURI(data, false);
++    assert.deepStrictEqual(buffer, Buffer.from('abc'));
++  });
++
++  it('should throw AxiosError on invalid charset', () => {
++    const data = 'data:text/plain;charset=invalid-charset;base64,YWJj';
++    try {
++      fromDataURI(data, false, { targetCharset: 'utf-8' });
++      assert.fail('Should have thrown');
++    } catch (err) {
++      assert.strictEqual(err instanceof AxiosError, true);
++      assert.strictEqual(err.code, AxiosError.ERR_BAD_OPTION);
++    }
++  });
++
++  it('should update Blob type with targetCharset', () => {
++    const isoData = 'data:text/plain;charset=iso-8859-1;base64,6Q==';
++    const blob = fromDataURI(isoData, true, { targetCharset: 'utf-16le' });
++    assert.ok(blob.type.includes('charset=utf-16le'), 'Blob type should include target charset');
++  });
+ });
