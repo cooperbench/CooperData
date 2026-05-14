@@ -88,10 +88,11 @@ flagged failures become the cons of `v_N` and the goals of `v_{N+1}`.
 
 ### Batch-retry loop (orchestrator)
 
-Stages 2–4 (filter → seed → generate) run inside a retry loop. If generate
-produces zero surviving tasks after pruning, the orchestrator advances to the
-next batch of PRs and re-runs stages 2–4.  The loop continues until either a
-task survives or all fetched PRs are exhausted.
+Stages 2–6 (filter → seed → generate → combine → validate) run inside a retry
+loop.  The loop exits when the last requested loop stage reports success, or
+when all fetched PRs are exhausted.  This covers the case where tasks survive
+generate but all fail combine/validate — the orchestrator will advance to the
+next batch and retry the full loop.
 
 ```
 Stage 1 (collect):  fetch PRs once → prs.jsonl
@@ -109,22 +110,29 @@ Stage 1 (collect):  fetch PRs once → prs.jsonl
 │                                                                       │
 │  Stage 4 (generate): controller per task; prune <2 features /         │
 │                       no conflict pairs                               │
+│                     if 0 tasks survived → skip to next batch          │
 │                                                                       │
-│  if surviving tasks on disk > 0 → exit loop                           │
+│  Stage 5 (combine): generate combined.patch; verify per task          │
+│                                                                       │
+│  Stage 6 (validate): pass@N solo + coop trials                        │
+│                                                                       │
+│  success check (last loop stage):                                     │
+│    generate-only:  ≥1 surviving task dir → exit loop                  │
+│    combine:        ≥1 verified task → exit loop                       │
+│    validate:       ≥1 solo or coop pass → exit loop                   │
 │  else → batch += 1, retry                                             │
 └───────────────────────────────────────────────────────────────────────┘
-        │
-        ▼ (only reached if tasks survived)
-Stage 5 (combine) → Stage 6 (validate)
 ```
 
 **Per-batch log files** — result files are never overwritten between batches:
 
-| Stage dir | Per-batch file | Stable file (latest batch) |
-|---|---|---|
-| `stage2_filter/` | `result_batchN.json`, `candidates_batchN.jsonl`, `batch{N}_insts.jsonl` | `result.json`, `candidates.jsonl` |
-| `stage3_seed/` | `result_batchN.json` | `result.json` |
-| `stage4_generate/` | `batch{N}/task{id}_result.json`, `result_batchN.json` | `result.json` |
+| Stage dir | Per-batch file |
+|---|---|
+| `stage2_filter/` | `result_batchN.json`, `candidates_batchN.jsonl`, `batch{N}_insts.jsonl` |
+| `stage3_seed/` | `result_batchN.json` |
+| `stage4_generate/` | `batch{N}/task{id}_result.json`, `result_batchN.json` |
+| `stage5_combine/` | `result_batchN.json` |
+| `stage6_validate/` | `result_batchN.json` |
 
 **Config knob:** `batch_size` (default 200) controls how many PRs are processed
 per batch.  Pass it via the config dict; there is no dedicated CLI flag yet.

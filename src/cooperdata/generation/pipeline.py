@@ -400,7 +400,11 @@ def _run_single_task(
     task_dir = dataset_dir / repo_name / f"task{tid}"
     if not task_dir.exists():
         logger.warning("Task dir not found: %s", task_dir)
-        return {"task_id": tid, "status": "missing"}
+        entry = {"task_id": tid, "status": "missing"}
+        (stage_dir / f"task{tid}_result.json").write_text(
+            json.dumps(entry, indent=2, default=str)
+        )
+        return entry
 
     logger.info("--- Controller for task%d STARTING ---", tid)
 
@@ -555,12 +559,20 @@ def stage_generate(run_dir: Path, config: dict, batch: int = 0) -> dict:
 # Stage 5: Combine
 # ---------------------------------------------------------------------------
 
-def stage_combine(run_dir: Path, config: dict) -> dict:
+def _task_id(td: Path) -> int:
+    """Return the integer task ID from a task directory path, or -1 on parse failure."""
+    try:
+        return int(td.name.removeprefix("task"))
+    except ValueError:
+        return -1
+
+
+def stage_combine(run_dir: Path, config: dict, batch: int = 0) -> dict:
     """Generate and externally verify combined.patch for each surviving task.
 
-    Iterates every task directory under ``dataset/<repo_name>/`` that has
-    at least two ``featureN/`` subdirectories (i.e. survived pruning), runs
-    the combined-patch agent, and writes the verified patch to disk.
+    When called with a ``batch`` number, only processes tasks whose IDs appear
+    in that batch's seed result (``stage3_seed/result_batch{N}.json``), so
+    stale task dirs from earlier batches are not re-processed.
     """
     from cooperdata.generation.generate.combined import generate_combined_patch
 
@@ -589,9 +601,21 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
         logger.warning("No repo dir %s, skipping combined stage", repo_dir)
         return {"summary": {"tasks": 0, "verified": 0, "failed": 0}}
 
+    # Restrict to current batch's tasks so stale dirs from earlier batches
+    # are not re-processed when running in the retry loop.
+    seed_result_path = run_dir / "stage3_seed" / f"result_batch{batch}.json"
+    if seed_result_path.exists():
+        batch_task_ids = set(
+            json.loads(seed_result_path.read_text()).get("validated_task_ids", [])
+        )
+    else:
+        batch_task_ids = None  # non-batch / standalone invocation: process all
+
     task_dirs = sorted(
         td for td in repo_dir.glob("task*")
         if td.is_dir()
+        and (batch_task_ids is None
+             or _task_id(td) in batch_task_ids)
         and sum(1 for p in td.iterdir() if p.is_dir() and p.name.startswith("feature")) >= 2
     )
     concurrency = config.get("concurrency", 1)
@@ -602,9 +626,8 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
     )
 
     def _run_one(td: Path) -> dict:
-        try:
-            task_id = int(td.name.removeprefix("task"))
-        except ValueError:
+        task_id = _task_id(td)
+        if task_id == -1:
             return {"task_id": -1, "verified": False,
                     "failure_reason": "bad_task_dir", "task_dir": str(td)}
         try:
@@ -699,7 +722,8 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
         "failed": len(task_dirs) - n_verified,
         "total_cost": total_cost,
     }
-    (stage_dir / "result.json").write_text(
+    suffix = f"_batch{batch}"
+    (stage_dir / f"result{suffix}.json").write_text(
         json.dumps({"tasks": results, "summary": summary}, indent=2, default=str)
     )
     logger.info("Combined done: %d/%d tasks verified", n_verified, len(task_dirs))
@@ -710,15 +734,13 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
 # Stage 6: Agent-run validation (pass@N solo + coop)
 # ---------------------------------------------------------------------------
 
-def stage_validate(run_dir: Path, config: dict) -> dict:
+def stage_validate(run_dir: Path, config: dict, batch: int = 0) -> dict:
     """Run pass@N solo + coop against the baseline endpoint per viable task.
 
     Only tasks that passed the combine stage (have a verified ``combined.patch``
     and ``all_features_valid`` / ``any_pair_conflict`` in their
-    ``verification.json``) are validated.  Writes ``baseline.json`` to each
-    task dir and stashes every trial's trajectory in a single flat tree at
-    ``logs/validate/<run_name>/`` for easy SFT-data extraction across runs.
-    Writes this stage's own summary to ``run_dir/stage6_validate/result.json``.
+    ``verification.json``) are validated.  When called with a ``batch`` number,
+    restricts to that batch's tasks so stale dirs from earlier batches are skipped.
     """
     from cooperdata.generation.validate import validate_task
 
@@ -737,6 +759,14 @@ def stage_validate(run_dir: Path, config: dict) -> dict:
         logger.warning("No repo dir %s, skipping validate stage", repo_dir)
         return {"summary": {"tasks": 0, "solo_any": 0, "coop_any": 0}}
 
+    seed_result_path = run_dir / "stage3_seed" / f"result_batch{batch}.json"
+    if seed_result_path.exists():
+        batch_task_ids: set[int] | None = set(
+            json.loads(seed_result_path.read_text()).get("validated_task_ids", [])
+        )
+    else:
+        batch_task_ids = None
+
     def _viable(td: Path) -> bool:
         v = td / "verification.json"
         if not (td / "combined.patch").exists() or not v.exists():
@@ -751,7 +781,12 @@ def stage_validate(run_dir: Path, config: dict) -> dict:
             and s.get("combined_verified")
         )
 
-    task_dirs = sorted(td for td in repo_dir.glob("task*") if td.is_dir() and _viable(td))
+    task_dirs = sorted(
+        td for td in repo_dir.glob("task*")
+        if td.is_dir()
+        and (batch_task_ids is None or _task_id(td) in batch_task_ids)
+        and _viable(td)
+    )
     logger.info(
         "=== Stage 6: VALIDATE — pass@%d solo+coop for %d tasks in %s ===",
         n_trials, len(task_dirs), repo_name,
@@ -788,7 +823,8 @@ def stage_validate(run_dir: Path, config: dict) -> dict:
         "coop_any": sum(1 for r in results if r.get("coop_any_pass")),
         "total_cost": sum(r.get("total_cost", 0.0) or 0.0 for r in results),
     }
-    (stage_dir / "result.json").write_text(
+    suffix = f"_batch{batch}"
+    (stage_dir / f"result{suffix}.json").write_text(
         json.dumps({"tasks": results, "summary": summary}, indent=2, default=str)
     )
     logger.info(
@@ -828,18 +864,21 @@ def run_pipeline(
     Batch-retry loop
     ~~~~~~~~~~~~~~~~
     When the full pipeline is run (or stages including filter→generate) and
-    stage 4 (generate) produces zero surviving tasks, the orchestrator
+    the last loop stage produces no successful tasks, the orchestrator
     automatically advances to the next batch of ``config["batch_size"]``
-    (default 200) candidate instances and re-runs stages 2–4.  This repeats
-    until at least one task is generated or all candidate instances are
-    exhausted.  Each batch writes its own ``result_batch<N>.json`` alongside
-    the shared ``result.json`` so nothing is overwritten.
+    (default 200) candidate instances and re-runs the loop stages.  This
+    repeats until success or all candidate instances are exhausted.  Each
+    batch writes its own ``result_batch<N>.json`` so nothing is overwritten.
 
     Structure:
       - Stages before ``filter`` (i.e. ``collect``) run once.
-      - ``filter``, ``seed``, ``generate`` loop with advancing batch offset.
-      - Stages after ``generate`` (i.e. ``combine``, ``validate``) run once
-        after the loop exits with surviving tasks.
+      - ``filter``, ``seed``, ``generate``, ``combine``, ``validate`` loop
+        with advancing batch offset.  If generate produces 0 tasks,
+        combine/validate are skipped and the next batch starts immediately.
+      - The loop exits when the last loop stage reports success (≥1 verified
+        task for combine; ≥1 solo or coop pass for validate; ≥1 surviving
+        task dir for generate-only runs).
+      - Stages not in the retryable set run once after the loop.
     """
     stages = stages or STAGES
     repo_name = config["repo_name"]
@@ -857,10 +896,16 @@ def run_pipeline(
 
     # Split stages into three groups:
     #   pre_loop  — run once before the batch loop (e.g. collect)
-    #   loop      — retried per batch (filter, seed, generate)
-    #   post_loop — run once after the loop exits with surviving tasks
-    retry_stages = ["filter", "seed", "generate"]
-    first_retry = next((i for i, s in enumerate(stages) if s in retry_stages), None)
+    #   loop      — retried per batch (filter, seed, generate, combine, validate)
+    #   post_loop — currently empty; reserved for future post-loop-only stages
+    #
+    # combine and validate are included in the loop so that a batch where tasks
+    # survive generate but all fail combine/validate also triggers a retry.
+    # The loop only exits when the last loop stage reports success.
+    retry_stages = {"filter", "seed", "generate", "combine", "validate"}
+    # Only stages that are actually requested AND retryable participate in the loop
+    loop_stage_set = {s for s in stages if s in retry_stages}
+    first_retry = next((i for i, s in enumerate(stages) if s in loop_stage_set), None)
 
     if first_retry is None:
         # No retryable stages — just run everything sequentially as before
@@ -874,10 +919,19 @@ def run_pipeline(
         logger.info("Pipeline complete. Run dir: %s", run_dir)
         return run_dir
 
-    last_retry = max(i for i, s in enumerate(stages) if s in retry_stages)
+    last_retry = max(i for i, s in enumerate(stages) if s in loop_stage_set)
     pre_loop_stages = stages[:first_retry]
-    loop_stages = [s for s in stages[first_retry:last_retry + 1] if s in retry_stages]
+    loop_stages = [s for s in stages[first_retry:last_retry + 1] if s in loop_stage_set]
     post_loop_stages = stages[last_retry + 1:]
+
+    # Determine which stage's result governs the success check.
+    # Prefer the latest of validate / combine / generate that is in loop_stages.
+    if "validate" in loop_stages:
+        success_stage = "validate"
+    elif "combine" in loop_stages:
+        success_stage = "combine"
+    else:
+        success_stage = "generate"
 
     # Run pre-loop stages once
     for stage_name in pre_loop_stages:
@@ -888,7 +942,7 @@ def run_pipeline(
         STAGE_FUNCS[stage_name](run_dir, config)
         logger.info("Stage %s completed in %.1fs", stage_name, time.time() - t0)
 
-    # Batch-retry loop over filter → seed → generate
+    # Batch-retry loop over filter → seed → generate [→ combine → validate]
     dataset_dir = Path(config.get("dataset_dir", DEFAULT_DATASET_DIR))
     repo_dir = dataset_dir / repo_name
     batch = 0
@@ -897,6 +951,7 @@ def run_pipeline(
         logger.info("--- Batch %d: running %s ---", batch, loop_stages)
 
         stage_result: dict = {}
+        skip_to_next_batch = False
         for stage_name in loop_stages:
             logger.info("=" * 60)
             logger.info("Starting stage: %s (batch=%d)", stage_name, batch)
@@ -917,30 +972,66 @@ def run_pipeline(
                     logger.info("Pipeline complete. Run dir: %s", run_dir)
                     return run_dir
 
-        # After generate: count only this batch's seeded tasks that survived pruning.
-        # Counting all task* dirs would include stale dirs from previous runs.
-        seed_result = json.loads(
-            (run_dir / "stage3_seed" / f"result_batch{batch}.json").read_text()
-        )
-        batch_task_ids = seed_result.get("validated_task_ids", [])
-        surviving_on_disk = sum(
-            1 for tid in batch_task_ids
-            if (repo_dir / f"task{tid}").is_dir()
-        )
+            # After generate: check whether any tasks survived pruning.
+            # If none did, skip the remaining loop stages (combine/validate)
+            # and advance to the next batch immediately.
+            if stage_name == "generate":
+                seed_result_json = json.loads(
+                    (run_dir / "stage3_seed" / f"result_batch{batch}.json").read_text()
+                )
+                batch_task_ids = seed_result_json.get("validated_task_ids", [])
+                surviving_on_disk = sum(
+                    1 for tid in batch_task_ids
+                    if (repo_dir / f"task{tid}").is_dir()
+                )
+                if surviving_on_disk == 0:
+                    logger.info(
+                        "Batch %d: 0 tasks survived generate pruning — "
+                        "skipping combine/validate, advancing to next batch.",
+                        batch,
+                    )
+                    skip_to_next_batch = True
+                    break
 
-        if surviving_on_disk > 0:
+        if skip_to_next_batch:
+            batch += 1
+            batch_size = config.get("batch_size", 200)
             logger.info(
-                "Batch %d: %d task(s) survived pruning — exiting retry loop.",
-                batch, surviving_on_disk,
+                "Retrying with next batch (rows %d–%d).",
+                batch * batch_size, (batch + 1) * batch_size - 1,
+            )
+            continue
+
+        # Check success based on the last loop stage
+        if success_stage == "validate":
+            summary = stage_result.get("summary", {})
+            succeeded = (summary.get("solo_any", 0) + summary.get("coop_any", 0)) > 0
+        elif success_stage == "combine":
+            summary = stage_result.get("summary", {})
+            succeeded = summary.get("verified", 0) > 0
+        else:  # generate
+            seed_result_json = json.loads(
+                (run_dir / "stage3_seed" / f"result_batch{batch}.json").read_text()
+            )
+            batch_task_ids = seed_result_json.get("validated_task_ids", [])
+            succeeded = any(
+                (repo_dir / f"task{tid}").is_dir() for tid in batch_task_ids
+            )
+
+        if succeeded:
+            logger.info(
+                "Batch %d: success from stage '%s' — exiting retry loop.",
+                batch, success_stage,
             )
             break
 
         batch += 1
         batch_size = config.get("batch_size", 200)
         logger.info(
-            "Batch %d produced 0 surviving tasks. "
+            "Batch %d produced no successful tasks (stage '%s'). "
             "Retrying with next batch (rows %d–%d).",
-            batch - 1, batch * batch_size, (batch + 1) * batch_size - 1,
+            batch - 1, success_stage,
+            batch * batch_size, (batch + 1) * batch_size - 1,
         )
 
     # Run post-loop stages once (combine, validate)
