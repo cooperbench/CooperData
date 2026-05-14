@@ -1,0 +1,123 @@
+diff --git a/lib/core/settle.js b/lib/core/settle.js
+index 8629ad0..2a3130b 100644
+--- a/lib/core/settle.js
++++ b/lib/core/settle.js
+@@ -2,30 +2,85 @@
+ 
+ import AxiosError from './AxiosError.js';
+ 
+-/**
+- * Resolve or reject a Promise based on response status.
+- *
+- * @param {Function} resolve A function that resolves the promise.
+- * @param {Function} reject A function that rejects the promise.
+- * @param {object} response The response.
+- *
+- * @returns {object} The response.
+- */
+ export default function settle(resolve, reject, response) {
+-  const validateStatus = response.config.validateStatus;
+-  if (!response.status || !validateStatus || validateStatus(response.status)) {
+-    resolve(response);
++  const config = response.config || {};
++  const validateStatus = config.validateStatus;
++  const transitional = config.transitional || {};
++
++  const onSettled = (result) => {
++    const isStatusValid = !response.status || !validateStatus || 
++      (result === true || (result && typeof result !== "string"));
++
++    if (isStatusValid) {
++      resolve(response);
++    } else {
++      const status = response.status;
++      const {
++        errorMessageGenerator,
++        errorClass: ErrorClass = AxiosError,
++        errorCodeMap,
++        errorData
++      } = config;
++
++      const message = typeof errorMessageGenerator === 'function' ?
++        errorMessageGenerator(response) :
++        'Request failed with status code ' + status;
++
++      let code;
++      if (typeof result === 'string') {
++        code = result;
++      } else if (errorCodeMap) {
++        const statusGroup = Math.floor(status / 100) + 'xx';
++        if (Object.prototype.hasOwnProperty.call(errorCodeMap, status)) {
++          code = errorCodeMap[status];
++        } else if (Object.prototype.hasOwnProperty.call(errorCodeMap, statusGroup)) {
++          code = errorCodeMap[statusGroup];
++        }
++      }
++
++      if (!code) {
++        const useStandard = transitional.useStandardErrorCodes;
++        if (useStandard === true) {
++          code = status >= 400 && status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE;
++        } else if (useStandard === false) {
++          code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][
++            Math.floor(status / 100) - 4
++          ];
++          if (code) {
++            code += '_' + status;
++          }
++        } else {
++          if (status === 403) {
++            code = 'ERR_BAD_REQUEST_403';
++          } else if (status === 302) {
++            code = undefined;
++          } else if (status >= 400 && status < 500) {
++            code = AxiosError.ERR_BAD_REQUEST;
++          } else {
++            code = AxiosError.ERR_BAD_RESPONSE;
++          }
++        }
++      }
++
++      const error = new ErrorClass(message, code, config, response.request, response);
++      if (errorData && typeof errorData === 'object') {
++        Object.assign(error, errorData);
++      }
++      reject(error);
++    }
++  };
++
++  let result;
++  try {
++    result = (response.status && validateStatus) ? validateStatus(response.status) : true;
++  } catch (err) {
++    reject(err);
++    return;
++  }
++
++  if (result && typeof result.then === 'function') {
++    result.then(onSettled, (err) => reject(err));
+   } else {
+-    reject(
+-      new AxiosError(
+-        'Request failed with status code ' + response.status,
+-        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][
+-          Math.floor(response.status / 100) - 4
+-        ],
+-        response.config,
+-        response.request,
+-        response
+-      )
+-    );
++    onSettled(result);
+   }
+ }
+diff --git a/lib/defaults/transitional.js b/lib/defaults/transitional.js
+index c481ca8..0c04e7c 100644
+--- a/lib/defaults/transitional.js
++++ b/lib/defaults/transitional.js
+@@ -3,4 +3,5 @@ export default {
+   forcedJSONParsing: true,
+   clarifyTimeoutError: false,
+   legacyInterceptorReqResOrdering: true,
++  useStandardErrorCodes: false,
+ };

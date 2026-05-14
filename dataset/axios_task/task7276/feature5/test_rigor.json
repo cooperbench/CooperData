@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The request configuration should support an errorClass option.",
+      "is_pinned": true,
+      "evidence": "core::settle > should use custom error class if provided in config",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When provided, this class should be used to create the rejection error instead of the default AxiosError.",
+      "is_pinned": true,
+      "evidence": "core::settle > should use custom error class if provided in config",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The custom class constructor will be called with the standard Axios error parameters: 1. message (string) 2. code (string, e.g., ERR_BAD_REQUEST or ERR_BAD_RESPONSE) 3. config (object) 4. request (object) 5. response (object)",
+      "is_pinned": true,
+      "evidence": "core::settle > should use custom error class if provided in config (verifies all 5 arguments are passed to the constructor in the correct order)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If no errorClass is specified in the config, or if the response lacks a configuration object entirely, the rejection should fall back to using AxiosError.",
+      "is_pinned": true,
+      "evidence": "core::settle > should fallback to AxiosError if errorClass is not provided",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "if the response lacks a configuration object entirely, the rejection should fall back to using AxiosError.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test verifying that if a rejection were to occur when the response config is missing, AxiosError is used as the fallback class (currently unreachable as settle resolves when config is missing)."
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 4,
+  "claims_unpinned": 1,
+  "cost": 0.19123099999999998,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
