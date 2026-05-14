@@ -1,0 +1,88 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Expand static inference for the random module... include other common methods from the random module: choice, choices, shuffle, and randrange.",
+      "is_pinned": true,
+      "evidence": "TestRandomEnhanced (various tests for each method)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "These tips should apply both to direct module calls (e.g., random.choice()) and to methods called on random.Random instances.",
+      "is_pinned": true,
+      "evidence": "test_random_sample_instance and test_random_choice_instance",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "choice(seq): Should infer a single element from the sequence.",
+      "is_pinned": true,
+      "evidence": "test_random_choice_module",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "choices(population, k=1): Should infer a List containing k elements from the population.",
+      "is_pinned": true,
+      "evidence": "test_random_choices_module and test_gap5_choices_default_k",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "sample(population, k): Should infer a List of k unique elements",
+      "is_pinned": true,
+      "evidence": "test_random_sample_module",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "shuffle(x): Should infer the List node itself (simulating the in-place modification).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The implementation returns Const(None) and the tests (test_random_shuffle_module, test_gap1_shuffle_returns_none) assert Const(None), which violates the claim that it should return the List node itself."
+    },
+    {
+      "claim_from_md": "randrange(start, stop=None, step=1): Should infer a Const integer within the specified range.",
+      "is_pinned": true,
+      "evidence": "test_random_randrange_module and test_random_randrange_args",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Sequences (seq, population, x) should be List, Tuple, or Set nodes.",
+      "is_pinned": true,
+      "evidence": "test_gap4_set_node_input and test_random_sample_instance (Tuple)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "For shuffle, only List is supported.",
+      "is_pinned": true,
+      "evidence": "test_random_shuffle_non_list",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "All elements within a sequence must be inferable. If any element is Uninferable, the entire call should result in Uninferable.",
+      "is_pinned": true,
+      "evidence": "test_random_sample_uninferable_elements",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Arguments like k, start, stop, and step must be Const integers.",
+      "is_pinned": true,
+      "evidence": "test_random_sample_invalid_k and test_gap6_randrange_non_int_uninferable",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the random module would raise an exception (e.g., random.sample with a k larger than the population), the inference should return Uninferable.",
+      "is_pinned": true,
+      "evidence": "test_gap3_sample_invalid_k_uninferable",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "New nodes created during inference (like the List returned by choices) must preserve the lineno, col_offset, and parent information from the original call node.",
+      "is_pinned": true,
+      "evidence": "test_gap2_metadata_preservation",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 13,
+  "claims_pinned": 12,
+  "claims_unpinned": 1,
+  "cost": 0.1947676,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

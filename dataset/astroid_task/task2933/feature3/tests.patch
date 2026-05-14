@@ -1,0 +1,83 @@
+diff --git a/tests/brain/test_brain.py b/tests/brain/test_brain.py
+index 64dbdc87..5568b2ab 100644
+--- a/tests/brain/test_brain.py
++++ b/tests/brain/test_brain.py
+@@ -2007,3 +2007,78 @@ def test_no_attributeerror_on_self_referential_length_check() -> None:
+         )
+         assert isinstance(node, nodes.NodeNG)
+         node.inferred()
++
++class TestRandomInferenceEnhanced(unittest.TestCase):
++    def test_random_shuffle_return_none(self) -> None:
++        node = astroid.extract_node("""
++        import random
++        mylist = [1, 2, 3]
++        random.shuffle(mylist) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIsNone(inferred.value)
++
++    def test_random_shuffle_only_works_on_list(self) -> None:
++        node = astroid.extract_node("""
++        import random
++        mytuple = (1, 2, 3)
++        random.shuffle(mytuple) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIs(inferred, util.Uninferable)
++
++    def test_random_randrange_one_arg(self) -> None:
++        node = astroid.extract_node("""
++        import random
++        random.randrange(10) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIsInstance(inferred.value, int)
++        self.assertTrue(0 <= inferred.value < 10)
++
++    def test_random_randrange_three_args(self) -> None:
++        node = astroid.extract_node("""
++        import random
++        random.randrange(10, 20, 2) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIsInstance(inferred.value, int)
++        self.assertTrue(10 <= inferred.value < 20)
++        self.assertEqual(inferred.value % 2, 0)
++
++    def test_random_randrange_invalid_args(self) -> None:
++        node = astroid.extract_node("""
++        import random
++        random.randrange("a") #@
++        """)
++        inferred = next(node.infer())
++        self.assertIs(inferred, util.Uninferable)
++
++    def test_random_shuffle_uninferable_elements(self) -> None:
++        node = astroid.extract_node("""
++        import random
++        random.shuffle([uninferable_var, 1]) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIs(inferred, util.Uninferable)
++
++    def test_random_sample_uses_new_validation(self) -> None:
++        # This test ensures that random.sample still works but uses our new validation
++        node = astroid.extract_node("""
++        import random
++        random.sample([1, 2, 3], 2) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(len(inferred.elts), 2)
++    
++    def test_random_sample_uninferable_elements_returns_uninferable(self) -> None:
++        node = astroid.extract_node("""
++        import random
++        random.sample([uninferable_var, 1], 1) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIs(inferred, util.Uninferable)

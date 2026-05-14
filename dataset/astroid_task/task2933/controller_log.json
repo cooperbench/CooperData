@@ -1,0 +1,204 @@
+{
+  "task": "astroid_task/task2933",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 37,
+      "test_lines": 25,
+      "files_modified": [
+        "ChangeLog",
+        "astroid/brain/brain_random.py"
+      ],
+      "description": "**Title**: random.sample inference crashes on uninferable sequence elements\n\nThe inference logic for `random.sample` currently crashes with a `TypeError` when the sequence being sampled contains elements that cannot be inferred (i.e., `Uninferable` objects). This typically happens when the sequence \u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 169,
+      "test_lines": 77,
+      "files_modified": [
+        "astroid/brain/brain_random.py"
+      ],
+      "description": "**Title**: Add inference support for random.choice and random.choices\n\nCurrently, `astroid` provides inference tips for `random.sample`, allowing the static analysis of code that picks multiple unique elements from a collection. However, `random.choice` and `random.choices` are not yet supported, le\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 156,
+      "test_lines": 83,
+      "files_modified": [
+        "astroid/brain/brain_random.py"
+      ],
+      "description": "**Title**: Enhanced inference for random.shuffle and random.randrange\n\nThe `random` module brain currently only supports basic inference for `random.sample`. Inference support should be extended to `random.shuffle` and `random.randrange`, and the existing `sample` inference should be made more robus\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 215,
+      "test_lines": 589,
+      "files_modified": [
+        "astroid/brain/brain_random.py"
+      ],
+      "description": "**Title**: Expand static inference for the random module\n\nCurrently, `astroid` only provides inference tips for `random.sample`. This support should be expanded to include other common methods from the `random` module: `choice`, `choices`, `shuffle`, and `randrange`. These tips should apply both to \u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-14T10:52:03",
+      "cost": 0.27131355000000007,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target astroid/brain/brain_random.py. Consider adding or improving inference for other functions in the random module, such as random.choice, random.choices, or random.shuffle, especially handling cases with uninferable inputs or empty sequences to ensure robustness similar to feature1.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-14T11:04:12",
+      "cost": 0.006423,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": \"f1\",\n      \"f2\": \"f2\",\n      \"verdict\": \"rich\",\n      \"justification\": \"Feature 1 fixes a bug in sequence validation that Feature 2 refactors into a shared helper function, requiring the agents to coordinate on the placement and implementation of the validation logic.\"\n    }\n  ],\n  \"overall\": \"The pair demonstrates rich coordination because the features overlap semantically on the validation of sequence elements, with one feature providing a specific fix and the other performing a structural refactor of the same logic.\",\n  \"suggestion\": \"Expand the benchmark with more pairs like this where one feature's bug fix is subsumed by another's refactoring or architectural expansion.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-14T11:04:25",
+      "cost": 0.16809144999999998,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target astroid/brain/brain_random.py. Add inference support for random.shuffle. Ensure it uses or modifies the same sequence validation and element inference logic used by random.sample, random.choice, and random.choices (from f1 and f2). Since shuffle returns None but affects the input, it might require specific handling in the brain, potentially conflicting with how f2 refactored the shared logic.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-14T11:12:07",
+      "cost": 0.005516,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Feature 2 refactors the exact logic Feature 1 is fixing into a new shared helper function, requiring agents to coordinate on whether the safety check belongs in the helper or the caller.\"\n    },\n    {\n      \"f1\": 2,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features perform near-identical structural refactoring (renaming constants and creating validation helpers) but use different names, requiring coordination to avoid redundant infrastructure.\"\n    }\n  ],\n  \"overall\": \"The pairs exhibit high-quality coordination potential because they involve overlapping refactoring of shared utilities and constants within the same module, rather than simple line conflicts.\",\n  \"suggestion\": \"Expand the set by adding a feature that modifies the core inference engine in astroid/util.py, which would force all three existing features to adapt their 'safe_infer' usage.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-14T11:12:24",
+      "cost": 0.18476920000000002,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 3,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target astroid/brain/brain_random.py. Add inference support for the random.Random class and its methods. This should involve refactoring the existing module-level inference functions (sample, choice, choices, shuffle) to use a common implementation that can be shared between the module-level functions and the Random class methods. This will deeply conflict with the refactorings and additions in f1, f2, and f3.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-14T11:28:15",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.6489725500000001,
+  "consecutive_failures": 0,
+  "final_feature_count": 4,
+  "conflict_pairs": 5,
+  "total_pairs": 5
+}
