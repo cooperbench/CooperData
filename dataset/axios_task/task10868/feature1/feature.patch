@@ -1,0 +1,14 @@
+diff --git a/lib/helpers/progressEventReducer.js b/lib/helpers/progressEventReducer.js
+index 85f109b702..e2c15c0df4 100644
+--- a/lib/helpers/progressEventReducer.js
++++ b/lib/helpers/progressEventReducer.js
+@@ -7,6 +7,9 @@ export const progressEventReducer = (listener, isDownloadStream, freq = 3) => {
+   const _speedometer = speedometer(50, 250);
+ 
+   return throttle((e) => {
++    if (!e || typeof e.loaded !== 'number') {
++      return;
++    }
+     const rawLoaded = e.loaded;
+     const total = e.lengthComputable ? e.total : undefined;
+     const loaded = total != null ? Math.min(rawLoaded, total) : rawLoaded;

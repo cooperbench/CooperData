@@ -1,0 +1,8 @@
+should notify the first event immediately even with batchSize
+should batch events until batchSize is reached
+should batch events until batchDelay is reached
+should notify the final event immediately
+should support total override in options
+should support shorthand total as options
+should return early if event is null
+should notify all events by default (no batching)

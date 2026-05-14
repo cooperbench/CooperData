@@ -1,0 +1,63 @@
+diff --git a/lib/helpers/progressEventReducer.js b/lib/helpers/progressEventReducer.js
+index 85f109b..10d8d18 100644
+--- a/lib/helpers/progressEventReducer.js
++++ b/lib/helpers/progressEventReducer.js
+@@ -2,29 +2,56 @@ import speedometer from './speedometer.js';
+ import throttle from './throttle.js';
+ import utils from '../utils.js';
+ 
+-export const progressEventReducer = (listener, isDownloadStream, freq = 3) => {
++export const progressEventReducer = (listener, isDownloadStream, freq = 3, minUpdatePercent = 0) => {
+   let bytesNotified = 0;
+   const _speedometer = speedometer(50, 250);
++  let startTime = 0;
++  let lastNotifiedPercent = -1;
+ 
+   return throttle((e) => {
++    const now = Date.now();
++    if (!startTime) {
++      startTime = now;
++    }
++
+     const rawLoaded = e.loaded;
+     const total = e.lengthComputable ? e.total : undefined;
+     const loaded = total != null ? Math.min(rawLoaded, total) : rawLoaded;
++
++    const percent = total ? Math.round((loaded / total) * 100) : 0;
++
++    if (total && minUpdatePercent > 0 &&
++        (percent - lastNotifiedPercent < minUpdatePercent) &&
++        (loaded < total) &&
++        (lastNotifiedPercent !== -1)) {
++      return;
++    }
++
++    lastNotifiedPercent = percent;
++
+     const progressBytes = Math.max(0, loaded - bytesNotified);
+     const rate = _speedometer(progressBytes);
+ 
+     bytesNotified = Math.max(bytesNotified, loaded);
+ 
++    const elapsed = (now - startTime) / 1000;
++    const averageRate = elapsed > 0 ? loaded / elapsed : undefined;
++    const estimated = rate && total ? (total - loaded) / rate : undefined;
++
+     const data = {
+       loaded,
+       total,
+       progress: total ? loaded / total : undefined,
++      percent,
+       bytes: progressBytes,
+       rate: rate ? rate : undefined,
+-      estimated: rate && total ? (total - loaded) / rate : undefined,
++      averageRate: averageRate,
++      estimated: estimated,
++      estimatedTotal: (estimated !== undefined) ? elapsed + estimated : undefined,
+       event: e,
+       lengthComputable: total != null,
+       [isDownloadStream ? 'download' : 'upload']: true,
++      lastEventTime: now
+     };
+ 
+     listener(data);
