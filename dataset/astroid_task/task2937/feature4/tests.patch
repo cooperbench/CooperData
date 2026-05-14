@@ -1,0 +1,118 @@
+diff --git a/tests/brain/test_brain.py b/tests/brain/test_brain.py
+index 83c87720..d17f25a3 100644
+--- a/tests/brain/test_brain.py
++++ b/tests/brain/test_brain.py
+@@ -2021,3 +2021,113 @@ def test_no_attributeerror_on_self_referential_length_check() -> None:
+         )
+         assert isinstance(node, nodes.NodeNG)
+         node.inferred()
++
++class TestRandomExtra(unittest.TestCase):
++    def test_random_uniform_inference(self) -> None:
++        node = astroid.extract_node(
++            """
++        import random
++        random.uniform(1.0, 10.0) #@
++        """
++        )
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertTrue(1.0 <= inferred.value <= 10.0)
++        self.assertIsInstance(inferred.value, float)
++
++    def test_random_random_inference(self) -> None:
++        node = astroid.extract_node(
++            """
++        import random
++        random.random() #@
++        """
++        )
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertTrue(0.0 <= inferred.value <= 1.0)
++        self.assertIsInstance(inferred.value, float)
++
++    def test_random_uniform_uninferable(self) -> None:
++        node = astroid.extract_node(
++            """
++        import random
++        random.uniform(1.0, [1, 2]) #@
++        """
++        )
++        inferred = next(node.infer())
++        self.assertIs(inferred, astroid.Uninferable)
++
++    def test_random_uniform_wrong_args(self) -> None:
++        node = astroid.extract_node(
++            """
++        import random
++        random.uniform(1.0) #@
++        """
++        )
++        inferred = next(node.infer())
++        self.assertIs(inferred, astroid.Uninferable)
++
++    def test_random_random_with_args(self) -> None:
++        node = astroid.extract_node(
++            """
++        import random
++        random.random(1) #@
++        """
++        )
++        inferred = next(node.infer())
++        self.assertIs(inferred, astroid.Uninferable)
++
++class TestRandomExtra(unittest.TestCase):
++    def test_random_uniform_inference(self) -> None:
++        node = astroid.extract_node(
++            """
++        import random
++        random.uniform(1.0, 10.0) #@
++        """
++        )
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertTrue(1.0 <= inferred.value <= 10.0)
++        self.assertIsInstance(inferred.value, float)
++
++    def test_random_random_inference(self) -> None:
++        node = astroid.extract_node(
++            """
++        import random
++        random.random() #@
++        """
++        )
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertTrue(0.0 <= inferred.value <= 1.0)
++        self.assertIsInstance(inferred.value, float)
++
++    def test_random_uniform_uninferable(self) -> None:
++        node = astroid.extract_node(
++            """
++        import random
++        random.uniform(1.0, [1, 2]) #@
++        """
++        )
++        inferred = next(node.infer())
++        self.assertIs(inferred, astroid.Uninferable)
++
++    def test_random_uniform_wrong_args(self) -> None:
++        node = astroid.extract_node(
++            """
++        import random
++        random.uniform(1.0) #@
++        """
++        )
++        inferred = next(node.infer())
++        self.assertIs(inferred, astroid.Uninferable)
++
++    def test_random_random_with_args(self) -> None:
++        node = astroid.extract_node(
++            """
++        import random
++        random.random(1) #@
++        """
++        )
++        inferred = next(node.infer())
++        self.assertIs(inferred, astroid.Uninferable)

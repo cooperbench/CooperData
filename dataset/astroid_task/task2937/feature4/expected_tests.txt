@@ -1,0 +1,5 @@
+test_random_uniform_inference
+test_random_random_inference
+test_random_uniform_uninferable
+test_random_uniform_wrong_args
+test_random_random_with_args
