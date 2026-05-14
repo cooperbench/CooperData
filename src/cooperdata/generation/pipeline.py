@@ -36,6 +36,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+from typing import Any
 import shutil
 import time
 from pathlib import Path
@@ -157,7 +158,6 @@ def stage_filter(run_dir: Path, config: dict, batch: int = 0) -> dict:
         }
         suffix = f"_batch{batch}"
         (stage_dir / f"result{suffix}.json").write_text(json.dumps(result, indent=2))
-        (stage_dir / "result.json").write_text(json.dumps(result, indent=2))
         (stage_dir / "candidates.jsonl").write_text("")
         logger.info("Filter done: PR window exhausted after %d batch(es)", batch)
         return result
@@ -222,7 +222,6 @@ def stage_filter(run_dir: Path, config: dict, batch: int = 0) -> dict:
         "matched_pull_numbers": [c.get("pull_number") for c in matched],
     }
     (stage_dir / f"result{suffix}.json").write_text(json.dumps(result, indent=2))
-    (stage_dir / "result.json").write_text(json.dumps(result, indent=2))
     logger.info(
         "Filter done: %d instances built → %d candidates [batch %d, PRs %d–%d of %d]",
         n_insts, len(candidates), batch, batch_start,
@@ -379,8 +378,6 @@ def stage_seed(run_dir: Path, config: dict, batch: int = 0) -> dict:
     }
     suffix = f"_batch{batch}"
     (stage_dir / f"result{suffix}.json").write_text(json.dumps(result, indent=2, default=str))
-    # Overwrite stable result.json so stage_generate can always read it
-    (stage_dir / "result.json").write_text(json.dumps(result, indent=2, default=str))
     logger.info("Onboard done: %d validated, %d failed out of %d processed",
                 len(validated), len(failed), len(results))
     return result
@@ -448,9 +445,9 @@ def stage_generate(run_dir: Path, config: dict, batch: int = 0) -> dict:
     batch_dir.mkdir(parents=True, exist_ok=True)
 
     seed_dir = run_dir / "stage3_seed"
-    seed_result_path = seed_dir / "result.json"
+    seed_result_path = seed_dir / f"result_batch{batch}.json"
     if not seed_result_path.exists():
-        raise FileNotFoundError(f"No seed result in {seed_dir}")
+        raise FileNotFoundError(f"No seed result for batch {batch} in {seed_dir}")
 
     seed_result = json.loads(seed_result_path.read_text())
     task_ids = seed_result.get("validated_task_ids", [])
@@ -547,8 +544,6 @@ def stage_generate(run_dir: Path, config: dict, batch: int = 0) -> dict:
     }
     suffix = f"_batch{batch}"
     (stage_dir / f"result{suffix}.json").write_text(json.dumps(result, indent=2, default=str))
-    # Overwrite stable result.json so downstream stages always read the latest batch
-    (stage_dir / "result.json").write_text(json.dumps(result, indent=2, default=str))
     logger.info(
         "Controller done: %d tasks, %d features, %d conflict pairs, $%.2f (%d pruned)",
         len(task_ids), total_features, total_conflict_pairs, total_cost, pruned,
@@ -808,7 +803,7 @@ def stage_validate(run_dir: Path, config: dict) -> dict:
 # Orchestrator
 # ---------------------------------------------------------------------------
 
-STAGE_FUNCS = {
+STAGE_FUNCS: dict[str, Any] = {
     "collect": stage_collect,
     "filter": stage_filter,
     "seed": stage_seed,
@@ -922,10 +917,15 @@ def run_pipeline(
                     logger.info("Pipeline complete. Run dir: %s", run_dir)
                     return run_dir
 
-        # After generate: count tasks that survived pruning on disk
-        surviving_on_disk = (
-            sum(1 for td in repo_dir.glob("task*") if td.is_dir())
-            if repo_dir.exists() else 0
+        # After generate: count only this batch's seeded tasks that survived pruning.
+        # Counting all task* dirs would include stale dirs from previous runs.
+        seed_result = json.loads(
+            (run_dir / "stage3_seed" / f"result_batch{batch}.json").read_text()
+        )
+        batch_task_ids = seed_result.get("validated_task_ids", [])
+        surviving_on_disk = sum(
+            1 for tid in batch_task_ids
+            if (repo_dir / f"task{tid}").is_dir()
         )
 
         if surviving_on_disk > 0:
@@ -1112,7 +1112,13 @@ def main() -> None:
     # Print final summary
     print(f"\nRun directory: {run_dir}")
     for i, stage_name in enumerate(STAGES):
-        result_path = run_dir / f"stage{i + 1}_{stage_name}" / "result.json"
+        stage_dir = run_dir / f"stage{i + 1}_{stage_name}"
+        # Batch-aware stages write result_batchN.json; others write result.json
+        batch_results = sorted(
+            stage_dir.glob("result_batch*.json"),
+            key=lambda p: int(p.stem.split("batch")[-1]),
+        )
+        result_path = batch_results[-1] if batch_results else stage_dir / "result.json"
         if result_path.exists():
             result = json.loads(result_path.read_text())
             print(f"  Stage {i + 1} ({stage_name}): {json.dumps({k: v for k, v in result.items() if k != 'tasks'}, default=str)}")
