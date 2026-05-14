@@ -1,0 +1,234 @@
+{
+  "task": "env_task/task324",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 65,
+      "test_lines": 21,
+      "files_modified": [
+        "env.go"
+      ],
+      "description": "**Title**: Support custom tag name for environment variable default values\n\nCurrently, the library uses the hardcoded `envDefault` tag to identify default values for struct fields. While `Options.TagName` allows users to customize the primary environment variable tag (e.g., changing `env` to `myenv`\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 63,
+      "test_lines": 90,
+      "files_modified": [
+        "env.go"
+      ],
+      "description": "**Title**: Support for per-field requirement tags and custom requirement tag names\n\nCurrently, fields are only marked as required globally via the `RequiredIfNoDef` option. There is no mechanism to mark individual fields as required using struct tags, nor can the name of such a tag be customized.\n\nT\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 191,
+      "test_lines": 114,
+      "files_modified": [
+        "env.go"
+      ],
+      "description": "**Title**: Configurable tag names and environment value trimming\n\nThe library currently uses hardcoded tag names for metadata: `envPrefix` for nested structs, `envSeparator` for slices and maps, and `envKeyValSeparator` for maps. These should be configurable via the `Options` struct to allow users t\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 52,
+      "test_lines": 54,
+      "files_modified": [
+        "env.go"
+      ],
+      "description": "**Title**: Options should support a custom prefix tag name\n\nCurrently, the library allows customizing the primary environment variable tag via `Options.TagName` (which defaults to `env`), but the tag used for nested struct prefixes is hardcoded to `envPrefix`. This prevents users from fully renaming\u2026",
+      "provenance": "decomposed_from:3"
+    },
+    {
+      "feature_id": 6,
+      "patch_lines": 40,
+      "test_lines": 90,
+      "files_modified": [
+        "env.go"
+      ],
+      "description": "**Title**: Add `trim` option to `env` struct tags\n\nEnvironment variables can sometimes contain accidental leading or trailing whitespace. Currently, the library parses these values exactly as they are defined in the environment, which can lead to configuration errors.\n\nThe `env` struct tag should su\u2026",
+      "provenance": "decomposed_from:3"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 6,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-11T12:51:42",
+      "cost": 0.12366365000000003,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target the Options struct and the tag-parsing logic in env.go. Feature 1 added a custom tag name for defaults. This new feature should add support for a 'required' tag, also allowing the tag name to be customized via the Options struct. This will force both features to modify the Options struct and the field-processing loop in env.go.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-11T13:00:35",
+      "cost": 0.1736131,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target the Options struct and the field-processing loop in env.go. Feature 1 added custom tag names for defaults, and Feature 2 added custom tag names for requirement. This new feature should allow customizing the primary 'env' tag name (which specifies the environment variable name) via the Options struct. This will ensure all three features modify the same struct and the same core logic loop.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-11T13:06:56",
+      "cost": 0.016616,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Feature 2's logic for determining if a field is required depends on the presence of a default value, which Feature 1 changes from a hardcoded tag to a configurable one, requiring agents to synchronize on the tag lookup source.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"trivial\",\n      \"justification\": \"Both features add independent configuration options to the same struct and helper functions, resulting in structural line conflicts without semantic interdependence.\"\n    },\n    {\n      \"f1\": 2,\n      \"f2\": 3,\n      \"verdict\": \"trivial\",\n      \"justification\": \"The features modify the same configuration-handling functions to add unrelated capabilities (requirement tags vs. separator tags and trimming) that do not interact logically.\"\n    }\n  ],\n  \"overall\": \"The features primarily conflict on the boilerplate required to propagate new configuration options through the library's internal call stack. The f1/f2 pair provides a meaningful semantic conflict because the definition of a 'default value' (changed by f1) directly impacts the 'required' logic (modified by f2).\",\n  \"suggestion\": \"The current set is good for testing basic coordination; to increase difficulty, consider adding a feature that modifies how the 'Options' struct is validated or initialized, which would force all other features to adapt their new fields to that validation logic.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-11T13:07:25",
+      "cost": 0.21891785000000002,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Introduce a validation step for the Options struct. Add a 'Validate() error' method to the Options struct and call it at the beginning of 'ParseWithOptions'. The validation should ensure that tag names are not empty and do not conflict with each other. This will create a semantic conflict with Features 1, 2, and 3, as they all add new tag name fields to the Options struct that now need to be included in this validation logic.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "decompose",
+      "timestamp": "2026-05-11T13:10:27",
+      "cost": 0.47755755,
+      "succeeded": true,
+      "accepted_features": [
+        4,
+        6
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 6,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 4,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Split Feature 3 into two features: \n1. Customization of the 'env', 'envPrefix', and 'envSeparator' tag names via the Options struct.\n2. The 'OnTrim' option to automatically trim whitespace from string values.\nThis will separate the structural changes to the Options struct and tag parsing from the value processing logic.",
+      "attempted_sub_features": 3,
+      "accepted_sub_features": 2
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-11T13:22:27",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 1.0232866500000002,
+  "consecutive_failures": 0,
+  "final_feature_count": 5,
+  "conflict_pairs": 7,
+  "total_pairs": 7
+}

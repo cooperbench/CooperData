@@ -1,0 +1,90 @@
+diff --git a/env_trim_test.go b/env_trim_test.go
+new file mode 100644
+index 0000000..62763c4
+--- /dev/null
++++ b/env_trim_test.go
+@@ -0,0 +1,84 @@
++package env
++
++import (
++	"os"
++	"testing"
++)
++
++func TestTrim(t *testing.T) {
++	t.Run("trim option enabled", func(t *testing.T) {
++		os.Clearenv()
++		os.Setenv("TRIM_ME", "  value  ")
++		defer os.Unsetenv("TRIM_ME")
++
++		type config struct {
++			Trimmed string `env:"TRIM_ME,trim"`
++		}
++
++		cfg := config{}
++		err := Parse(&cfg)
++		if err != nil {
++			t.Fatalf("Parse failed: %v", err)
++		}
++		if cfg.Trimmed != "value" {
++			t.Errorf("Expected 'value', got %q", cfg.Trimmed)
++		}
++	})
++
++	t.Run("trim option disabled (default)", func(t *testing.T) {
++		os.Clearenv()
++		os.Setenv("DONT_TRIM_ME", "  value  ")
++		defer os.Unsetenv("DONT_TRIM_ME")
++
++		type config struct {
++			NotTrimmed string `env:"DONT_TRIM_ME"`
++		}
++
++		cfg := config{}
++		err := Parse(&cfg)
++		if err != nil {
++			t.Fatalf("Parse failed: %v", err)
++		}
++		if cfg.NotTrimmed != "  value  " {
++			t.Errorf("Expected '  value  ', got %q", cfg.NotTrimmed)
++		}
++	})
++
++	t.Run("trim with expand", func(t *testing.T) {
++		os.Clearenv()
++		os.Setenv("VAR", " value ")
++		os.Setenv("TRIM_EXPAND", " ${VAR} ")
++		defer os.Unsetenv("VAR")
++		defer os.Unsetenv("TRIM_EXPAND")
++
++		type config struct {
++			Trimmed string `env:"TRIM_EXPAND,expand,trim"`
++		}
++
++		cfg := config{}
++		err := Parse(&cfg)
++		if err != nil {
++			t.Fatalf("Parse failed: %v", err)
++		}
++		// " ${VAR} " -> "  value  " -> trimmed to "value"
++		if cfg.Trimmed != "value" {
++			t.Errorf("Expected 'value', got %q", cfg.Trimmed)
++		}
++	})
++
++	t.Run("trim with default value", func(t *testing.T) {
++		os.Clearenv()
++		type config struct {
++			Trimmed string `env:"MISSING,trim" envDefault:"  default  "`
++		}
++
++		cfg := config{}
++		err := Parse(&cfg)
++		if err != nil {
++			t.Fatalf("Parse failed: %v", err)
++		}
++		if cfg.Trimmed != "default" {
++			t.Errorf("Expected 'default', got %q", cfg.Trimmed)
++		}
++	})
++}

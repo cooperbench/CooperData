@@ -1,0 +1,63 @@
+diff --git a/env.go b/env.go
+index 6f4ee4b..69943df 100644
+--- a/env.go
++++ b/env.go
+@@ -135,6 +135,9 @@ type Options struct {
+ 	// TagName specifies another tag name to use rather than the default 'env'.
+ 	TagName string
+ 
++	// RequiredTagName specifies another required tag name to use rather than the default 'envRequired'.
++	RequiredTagName string
++
+ 	// RequiredIfNoDef automatically sets all fields as required if they do not
+ 	// declare 'envDefault'.
+ 	RequiredIfNoDef bool
+@@ -170,6 +173,7 @@ func (opts *Options) getRawEnv(s string) string {
+ func defaultOptions() Options {
+ 	return Options{
+ 		TagName:     "env",
++		RequiredTagName:     "envRequired",
+ 		Environment: toMap(os.Environ()),
+ 		FuncMap:     defaultTypeParsers(),
+ 		rawEnvVars:  make(map[string]string),
+@@ -181,6 +185,9 @@ func customOptions(opt Options) Options {
+ 	if opt.TagName == "" {
+ 		opt.TagName = defOpts.TagName
+ 	}
++	if opt.RequiredTagName == "" {
++		opt.RequiredTagName = defOpts.RequiredTagName
++	}
+ 	if opt.Environment == nil {
+ 		opt.Environment = defOpts.Environment
+ 	}
+@@ -202,6 +209,7 @@ func optionsWithSliceEnvPrefix(opts Options, index int) Options {
+ 	return Options{
+ 		Environment:           opts.Environment,
+ 		TagName:               opts.TagName,
++		RequiredTagName:       opts.RequiredTagName,
+ 		RequiredIfNoDef:       opts.RequiredIfNoDef,
+ 		OnSet:                 opts.OnSet,
+ 		Prefix:                fmt.Sprintf("%s%d_", opts.Prefix, index),
+@@ -215,6 +223,7 @@ func optionsWithEnvPrefix(field reflect.StructField, opts Options) Options {
+ 	return Options{
+ 		Environment:           opts.Environment,
+ 		TagName:               opts.TagName,
++		RequiredTagName:       opts.RequiredTagName,
+ 		RequiredIfNoDef:       opts.RequiredIfNoDef,
+ 		OnSet:                 opts.OnSet,
+ 		Prefix:                opts.Prefix + field.Tag.Get("envPrefix"),
+@@ -513,12 +522,13 @@ func parseFieldParams(field reflect.StructField, opts Options) (FieldParams, err
+ 		ownKey = toEnvName(field.Name)
+ 	}
+ 
++	requiredValue, hasRequiredTag := field.Tag.Lookup(opts.RequiredTagName)
+ 	defaultValue, hasDefaultValue := field.Tag.Lookup("envDefault")
+ 
+ 	result := FieldParams{
+ 		OwnKey:          ownKey,
+ 		Key:             opts.Prefix + ownKey,
+-		Required:        opts.RequiredIfNoDef,
++		Required:        opts.RequiredIfNoDef || (hasRequiredTag && requiredValue == "true"),
+ 		DefaultValue:    defaultValue,
+ 		HasDefaultValue: hasDefaultValue,
+ 	}
