@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The `ensure!` macro currently accepts a boolean condition followed by an optional format string and arguments.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case using the existing syntax, such as `ensure!(1 == 1, \"message\", 42)`, to verify the macro refactor didn't break legacy support."
+    },
+    {
+      "claim_from_md": "If the condition is false, it returns an error constructed from that message.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assert that the error returned by the legacy syntax contains the expected formatted string message."
+    },
+    {
+      "claim_from_md": "The macro should be extended to support an `error:` keyword followed by an expression.",
+      "is_pinned": true,
+      "evidence": "test_ensure_error_keyword (uses `error: MyError`)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This allows users to provide a specific error instance (such as a custom `thiserror` type) instead of a generated string message.",
+      "is_pinned": true,
+      "evidence": "test_ensure_error_keyword (uses `thiserror` type `MyError` and verifies it via `downcast_ref`)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Boolean mode: `ensure!(condition, error: expr)`",
+      "is_pinned": true,
+      "evidence": "test_ensure_error_keyword (uses `ensure!(false, error: MyError)`)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Comparison mode: `ensure!(lhs == rhs, error: expr)`",
+      "is_pinned": true,
+      "evidence": "test_ensure_error_keyword (uses `ensure!(1 == 2, error: MyError)`)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When the `error:` keyword is present, the macro should return the result of the expression (converted to an `anyhow::Error`) if the condition evaluates to false.",
+      "is_pinned": true,
+      "evidence": "test_ensure_error_keyword (verifies error result via `downcast_ref`)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "ensure!(x == y, \"values must be equal, got {} and {}\", x, y);",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case verifying that the 'fancy' comparison mode still captures and formats values when using the legacy string-message syntax."
+    },
+    {
+      "claim_from_md": "ensure!(user.is_authorized(), error: MyCustomError::Unauthorized);",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case using a method call as the condition and a path expression for the error to ensure the macro correctly parses non-literal expressions."
+    }
+  ],
+  "claims_total": 9,
+  "claims_pinned": 5,
+  "claims_unpinned": 4,
+  "cost": 0.05788750000000001,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
