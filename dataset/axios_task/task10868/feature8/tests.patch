@@ -1,0 +1,112 @@
+diff --git a/tests/unit/helpers/progressEventReducer.test.js b/tests/unit/helpers/progressEventReducer.test.js
+index 1569bee..3a80c64 100644
+--- a/tests/unit/helpers/progressEventReducer.test.js
++++ b/tests/unit/helpers/progressEventReducer.test.js
+@@ -1,4 +1,4 @@
+-import { describe, it, expect } from 'vitest';
++import { describe, it, expect, vi } from 'vitest';
+ import { progressEventReducer } from '../../../lib/helpers/progressEventReducer.js';
+ 
+ describe('helpers::progressEventReducer', () => {
+@@ -24,4 +24,101 @@ describe('helpers::progressEventReducer', () => {
+     expect(last.upload).toBe(true);
+     expect(last.bytes).toBe(20);
+   });
++
++  it('should support estimatedArrival and totalDuration', () => {
++    const now = 1000000;
++    const spy = vi.spyOn(Date, 'now').mockReturnValue(now);
++
++    const events = [];
++    const [onProgress, flush] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY, { samplesCount: 10, minSampleInterval: 0 });
++
++    onProgress({ lengthComputable: true, loaded: 100, total: 1100 });
++    spy.mockReturnValue(now + 1000);
++    onProgress({ lengthComputable: true, loaded: 200, total: 1100 });
++    
++    flush();
++
++    const last = events[1];
++    expect(last.rate).toBe(100);
++    expect(last.estimated).toBe(9);
++    expect(last.elapsed).toBe(1);
++    expect(last.totalDuration).toBe(10);
++    expect(last.estimatedArrival).toBeInstanceOf(Date);
++    expect(last.estimatedArrival.getTime()).toBe(now + 10000);
++    expect(last.trend).toBe('stable');
++    
++    spy.mockRestore();
++  });
++
++  it('should detect trend changes', () => {
++    const now = 1000000;
++    const spy = vi.spyOn(Date, 'now').mockReturnValue(now);
++
++    const events = [];
++    const [onProgress, flush] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY, { samplesCount: 2, minSampleInterval: 0 });
++
++    onProgress({ lengthComputable: true, loaded: 100, total: 2000 });
++    spy.mockReturnValue(now + 1000);
++    onProgress({ lengthComputable: true, loaded: 200, total: 2000 });
++    spy.mockReturnValue(now + 2000);
++    onProgress({ lengthComputable: true, loaded: 300, total: 2000 });
++    spy.mockReturnValue(now + 3000);
++    onProgress({ lengthComputable: true, loaded: 800, total: 2000 });
++    spy.mockReturnValue(now + 4000);
++    onProgress({ lengthComputable: true, loaded: 1000, total: 2000 });
++    
++    flush();
++    expect(events[4].rate).toBe(500);
++    expect(events[4].trend).toBe('accelerating');
++    spy.mockRestore();
++  });
++
++  it('should support custom startTime', () => {
++    const now = 1000000;
++    const startTime = now - 5000;
++    const spy = vi.spyOn(Date, 'now').mockReturnValue(now);
++
++    const events = [];
++    const [onProgress, flush] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY, { startTime });
++
++    onProgress({ lengthComputable: true, loaded: 0, total: 1000 });
++    flush();
++
++    expect(events[0].elapsed).toBe(5);
++    spy.mockRestore();
++  });
++
++  it('should support total override as a number', () => {
++    const events = [];
++    const [onProgress, flush] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY, 5000);
++
++    onProgress({ lengthComputable: true, loaded: 1000, total: 1000 });
++    flush();
++
++    expect(events[0].total).toBe(5000);
++    expect(events[0].progress).toBe(0.2);
++  });
++  
++  it('should handle malformed events gracefully', () => {
++    const events = [];
++    const [onProgress, flush] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY);
++
++    onProgress(null);
++    onProgress(undefined);
++    onProgress({});
++    flush();
++
++    expect(events.length).toBe(1);
++    expect(events[0].loaded).toBe(0);
++  });
+ });

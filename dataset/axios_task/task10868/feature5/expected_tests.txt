@@ -1,0 +1,8 @@
+should clamp loaded/progress and avoid negative bytes for out-of-order events
+should use total override from config if provided
+should support number shorthand for total override
+should handle total override of 0
+should calculate estimated time using total override
+should use event total when no override is provided (default)
+should handle undefined total correctly
+should skip processing if event is missing
