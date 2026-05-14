@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "When using the expand option in an env tag, environment variables should be resolved recursively.",
+      "is_pinned": true,
+      "evidence": "TestRecursiveExpansion/basic: verifies that environment variables containing references to other variables are fully resolved.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "if a variable A references B, and B references C, requesting A with expansion returns the fully resolved string.",
+      "is_pinned": true,
+      "evidence": "TestRecursiveExpansion/basic: implements a 3-level chain (C -> B -> A) and asserts the final resolved value.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Parsing should result in Config.Var == \"foobarbaz\"",
+      "is_pinned": true,
+      "evidence": "TestRecursiveExpansion/basic: asserts that the result of the 3-level expansion is exactly \"foobarbaz\".",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This recursive resolution should apply to both values retrieved from the environment and default values provided via the envDefault tag.",
+      "is_pinned": true,
+      "evidence": "TestRecursiveExpansion/basic and TestRecursiveExpansion/default: verify recursion for environment values and default values respectively.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This should also work when a default value contains a reference to an environment variable that itself requires expansion.",
+      "is_pinned": true,
+      "evidence": "TestRecursiveExpansion/default: verifies that a default value referencing an environment variable (which itself references others) is fully resolved.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 5,
+  "claims_unpinned": 0,
+  "cost": 0.190756,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
