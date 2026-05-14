@@ -1,0 +1,68 @@
+diff --git a/tests/unit/core/settle.test.js b/tests/unit/core/settle.test.js
+new file mode 100644
+index 0000000..39639a6
+--- /dev/null
++++ b/tests/unit/core/settle.test.js
+@@ -0,0 +1,62 @@
++import { describe, expect, it, vi } from 'vitest';
++import settle from '../../../lib/core/settle.js';
++import AxiosError from '../../../lib/core/AxiosError.js';
++
++describe('core::settle', () => {
++  it('should use custom error message from errorMessageGenerator', () => {
++    const resolve = vi.fn();
++    const reject = vi.fn();
++    const response = {
++      status: 403,
++      config: {
++        validateStatus: () => false,
++        errorMessageGenerator: (res) => `Custom error: ${res.status}`
++      }
++    };
++    settle(resolve, reject, response);
++    expect(reject).toHaveBeenCalled();
++    const error = reject.mock.calls[0][0];
++    expect(error.message).toBe('Custom error: 403');
++  });
++
++  it('should use default error message when errorMessageGenerator is not provided', () => {
++    const resolve = vi.fn();
++    const reject = vi.fn();
++    const response = {
++      status: 404,
++      config: {
++        validateStatus: () => false
++      }
++    };
++    settle(resolve, reject, response);
++    expect(reject).toHaveBeenCalled();
++    const error = reject.mock.calls[0][0];
++    expect(error.message).toBe('Request failed with status code 404');
++  });
++
++  it('should use default error message when errorMessageGenerator is not a function', () => {
++    const resolve = vi.fn();
++    const reject = vi.fn();
++    const response = {
++      status: 405,
++      config: {
++        validateStatus: () => false,
++        errorMessageGenerator: 'not a function'
++      }
++    };
++    settle(resolve, reject, response);
++    expect(reject).toHaveBeenCalled();
++    const error = reject.mock.calls[0][0];
++    expect(error.message).toBe('Request failed with status code 405');
++  });
++
++  it('should handle missing config gracefully and resolve if validateStatus is missing', () => {
++    const resolve = vi.fn();
++    const reject = vi.fn();
++    const response = {
++      status: 200
++    };
++    settle(resolve, reject, response);
++    expect(resolve).toHaveBeenCalledWith(response);
++  });
++});

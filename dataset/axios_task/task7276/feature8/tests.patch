@@ -1,0 +1,66 @@
+diff --git a/tests/unit/core/settle.test.js b/tests/unit/core/settle.test.js
+new file mode 100644
+index 0000000..3655bc2
+--- /dev/null
++++ b/tests/unit/core/settle.test.js
+@@ -0,0 +1,60 @@
++import { describe, it, expect, vi } from 'vitest';
++import settle from '../../../lib/core/settle.js';
++import AxiosError from '../../../lib/core/AxiosError.js';
++
++describe('core::settle', () => {
++  it('should support errorData and differentiate from default behavior', () => {
++    const resolve = vi.fn();
++    const reject = vi.fn();
++
++    // Non-default case: errorData provided
++    const response1 = {
++      config: {
++        validateStatus: () => false,
++        errorData: { customProperty: 'customValue' }
++      },
++      status: 404
++    };
++    settle(resolve, reject, response1);
++    const error1 = reject.mock.calls[0][0];
++    expect(error1.customProperty).toBe('customValue');
++
++    // Default case: errorData not provided
++    const response2 = {
++      config: {
++        validateStatus: () => false
++      },
++      status: 404
++    };
++    settle(resolve, reject, response2);
++    const error2 = reject.mock.calls[1][0];
++    expect(error2.customProperty).toBeUndefined();
++  });
++
++  it('should handle missing config and edge case errorData types', () => {
++    const resolve = vi.fn();
++    const reject = vi.fn();
++
++    // Missing config case
++    const response1 = {
++      status: 200
++    };
++    // This will throw in the original Axios settle.js because it tries to access response.config.validateStatus
++    settle(resolve, reject, response1);
++    expect(resolve).toHaveBeenCalledWith(response1);
++
++    // Non-object errorData case
++    const response2 = {
++      config: {
++        validateStatus: () => false,
++        errorData: 'not-an-object'
++      },
++      status: 500
++    };
++    settle(resolve, reject, response2);
++    const error2 = reject.mock.calls[0][0];
++    expect(error2).toBeInstanceOf(AxiosError);
++    // Check that we didn't accidentally merge properties from the string
++    expect(error2.hasOwnProperty('0')).toBe(false);
++  });
++});
