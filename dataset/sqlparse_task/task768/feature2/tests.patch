@@ -1,0 +1,138 @@
+diff --git a/tests/test_gaps.py b/tests/test_gaps.py
+new file mode 100644
+index 0000000..4d575c9
+--- /dev/null
++++ b/tests/test_gaps.py
+@@ -0,0 +1,66 @@
++import pytest
++import sqlparse
++from sqlparse.sql import Function, Parenthesis
++import sqlparse.tokens as T
++
++def get_function_from_query(sql, name='LEAD'):
++    parsed = sqlparse.parse(sql)[0]
++    for token in parsed.flatten():
++        if token.value.upper() == name:
++            t = token
++            while t:
++                if isinstance(t, Function):
++                    return t
++                t = t.parent
++    return None
++
++def test_gap1_grouping_lowercase():
++    # Gap 1: The grouping logic should be updated to include IGNORE NULLS or 
++    # RESPECT NULLS (case-insensitive) as part of the Function token.
++    sql = "SELECT LEAD(col1) ignore nulls FROM table1"
++    func = get_function_from_query(sql)
++    assert func is not None
++    assert 'ignore nulls' in func.value.lower()
++    # Check that it's grouped - 'ignore' should not be a separate token in parsed.tokens
++    parsed = sqlparse.parse(sql)[0]
++    assert not any(t.value.lower() == 'ignore' for t in parsed.tokens)
++
++def test_gap2_over_clause_in_function():
++    # Gap 2: If an OVER clause follows these, the entire sequence should be 
++    # grouped into the Function token.
++    sql = "SELECT LEAD(col1) IGNORE NULLS OVER (PARTITION BY col2) FROM table1"
++    func = get_function_from_query(sql)
++    assert func is not None
++    assert 'OVER' in func.value.upper()
++    assert any(isinstance(t, sqlparse.sql.Over) for t in func.tokens)
++
++def test_gap3_get_parameters_with_over():
++    # Gap 3: get_parameters() should work correctly when an OVER clause is 
++    # grouped into the Function token.
++    sql = "SELECT LEAD(col1, 1) IGNORE NULLS OVER (PARTITION BY col2) FROM table1"
++    func = get_function_from_query(sql)
++    assert func is not None
++    params = list(func.get_parameters())
++    assert len(params) == 2
++    assert params[0].value == 'col1'
++    assert params[1].value.strip() == '1'
++
++def test_gap4_get_ignore_respect_nulls_normalization():
++    # Gap 4: get_ignore_respect_nulls() returns normalized uppercase.
++    sql = "SELECT LEAD(col1) respect nulls FROM table1"
++    func = get_function_from_query(sql)
++    assert func is not None
++    assert func.get_ignore_respect_nulls() == 'RESPECT NULLS'
++
++def test_gap5_respect_not_followed_by_nulls():
++    # Gap 5: The IGNORE or RESPECT keywords should only be grouped as part 
++    # of this clause if they are immediately followed by the NULLS keyword.
++    sql = "SELECT LEAD(col1) RESPECT col2 FROM table1"
++    func = get_function_from_query(sql)
++    assert func is not None
++    assert 'RESPECT' not in func.value.upper()
++    assert func.get_ignore_respect_nulls() is None
++    
++    # Verify 'RESPECT' is still in the query but not in the Function
++    parsed = sqlparse.parse(sql)[0]
++    assert any(t.value.upper() == 'RESPECT' for t in parsed.tokens)
+diff --git a/tests/test_nulls.py b/tests/test_nulls.py
+new file mode 100644
+index 0000000..35b2aed
+--- /dev/null
++++ b/tests/test_nulls.py
+@@ -0,0 +1,60 @@
++import pytest
++import sqlparse
++from sqlparse.sql import Function
++
++def test_get_ignore_nulls():
++    sql = "SELECT LEAD(col1) IGNORE NULLS OVER (PARTITION BY col2) FROM table1"
++    parsed = sqlparse.parse(sql)[0]
++    func = [t for t in parsed.flatten() if t.value.upper() == 'LEAD'][0]
++    # Find the Function object
++    while func and not isinstance(func, Function):
++        func = func.parent
++    
++    assert func is not None
++    assert func.get_ignore_respect_nulls() == 'IGNORE NULLS'
++    params = list(func.get_parameters())
++    assert len(params) == 1
++    assert params[0].value == 'col1'
++
++def test_get_respect_nulls():
++    sql = "SELECT LAG(col1) RESPECT NULLS OVER (ORDER BY col2) FROM table1"
++    parsed = sqlparse.parse(sql)[0]
++    func = [t for t in parsed.flatten() if t.value.upper() == 'LAG'][0]
++    while func and not isinstance(func, Function):
++        func = func.parent
++    
++    assert func is not None
++    assert func.get_ignore_respect_nulls() == 'RESPECT NULLS'
++
++def test_no_nulls_clause():
++    sql = "SELECT COUNT(*) FROM table1"
++    parsed = sqlparse.parse(sql)[0]
++    func = [t for t in parsed.flatten() if t.value.upper() == 'COUNT'][0]
++    while func and not isinstance(func, Function):
++        func = func.parent
++    
++    assert func is not None
++    assert func.get_ignore_respect_nulls() is None
++
++def test_get_parameters_with_ignore_nulls():
++    # This test ensures get_parameters still works when IGNORE NULLS is present
++    sql = "SELECT my_func(a, b) IGNORE NULLS"
++    parsed = sqlparse.parse(sql)[0]
++    func = next(t for t in parsed.tokens if isinstance(t, Function))
++    assert func.get_ignore_respect_nulls() == 'IGNORE NULLS'
++    params = list(func.get_parameters())
++    assert len(params) == 2
++    assert params[0].value == 'a'
++    assert params[1].value == 'b'
++
++def test_incomplete_ignore_nulls():
++    sql = "SELECT LEAD(col1) IGNORE FROM table1"
++    parsed = sqlparse.parse(sql)[0]
++    func = [t for t in parsed.flatten() if t.value.upper() == 'LEAD'][0]
++    while func and not isinstance(func, Function):
++        func = func.parent
++    
++    assert func is not None
++    # IGNORE should not be part of the function if NULLS is missing
++    assert 'IGNORE' not in func.value.upper()
++    assert func.get_ignore_respect_nulls() is None

@@ -1,0 +1,59 @@
+diff --git a/sqlparse/engine/grouping.py b/sqlparse/engine/grouping.py
+index 926a3c1..39ae2a9 100644
+--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -371,11 +371,15 @@ def group_functions(tlist):
+     while token:
+         nidx, next_ = tlist.token_next(tidx)
+         if isinstance(next_, sql.Parenthesis):
+-            over_idx, over = tlist.token_next(nidx)
++            eidx = nidx
++            nnidx, nnext = tlist.token_next(eidx)
++            if nnext and nnext.match(T.Keyword, ['IGNORE', 'RESPECT']):
++                nnnidx, nnnext = tlist.token_next(nnidx)
++                if nnnext and nnnext.value.upper() == 'NULLS':
++                    eidx = nnnidx
++            over_idx, over = tlist.token_next(eidx)
+             if over and isinstance(over, sql.Over):
+                 eidx = over_idx
+-            else:
+-                eidx = nidx
+             tlist.group_tokens(sql.Function, tidx, eidx)
+         tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+ 
+diff --git a/sqlparse/sql.py b/sqlparse/sql.py
+index def0679..aca9b26 100644
+--- a/sqlparse/sql.py
++++ b/sqlparse/sql.py
+@@ -623,8 +623,12 @@ class Function(NameAliasMixin, TokenList):
+ 
+     def get_parameters(self):
+         """Return a list of parameters."""
+-        parenthesis = self.tokens[-1]
++        # Find the parenthesis among tokens, it might not be the last one
++        # if IGNORE NULLS or OVER clause is present.
++        idx, parenthesis = self.token_next_by(i=Parenthesis)
+         result = []
++        if not parenthesis:
++            return result
+         for token in parenthesis.tokens:
+             if isinstance(token, IdentifierList):
+                 return token.get_identifiers()
+@@ -634,6 +638,17 @@ class Function(NameAliasMixin, TokenList):
+         return result
+ 
+ 
++
++    def get_ignore_respect_nulls(self):
++        """Returns the IGNORE/RESPECT NULLS clause if it exists."""
++        for i, token in enumerate(self.tokens):
++            if token.match(T.Keyword, ['IGNORE', 'RESPECT']):
++                _, next_token = self.token_next(i)
++                if next_token and next_token.value.upper() == 'NULLS':
++                    return token.value.upper() + ' ' + next_token.value.upper()
++        return None
++
++
+ class Begin(TokenList):
+     """A BEGIN/END block."""
+     M_OPEN = T.Keyword, 'BEGIN'
