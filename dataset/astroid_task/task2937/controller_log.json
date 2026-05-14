@@ -1,0 +1,214 @@
+{
+  "task": "astroid_task/task2937",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 49,
+      "test_lines": 45,
+      "files_modified": [
+        "ChangeLog",
+        "astroid/brain/brain_random.py"
+      ],
+      "description": "**Title**: Fix crash in `random.sample` inference for `ClassDef` and `FunctionDef`\n\nInferring `random.sample` on collections of certain node types, such as `ClassDef` (e.g. `random.sample([dict], 1)`) or `FunctionDef` (e.g. `random.sample([len], 1)`), currently results in a crash.\n\nThe issue stems f\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 190,
+      "test_lines": 186,
+      "files_modified": [
+        "astroid/brain/brain_random.py"
+      ],
+      "description": "**Title**: Expand inference for random.sample, random.choice, and random.choices\n\nAstroid's brain for the `random` module currently only handles `random.sample()` and is limited to `List`, `Set`, and `Tuple` inputs. It should be expanded to support more functions and string literals.\n\nThe following \u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 132,
+      "test_lines": 76,
+      "files_modified": [
+        "astroid/brain/brain_random.py"
+      ],
+      "description": "**Title**: Inference support for random.randint and random.randrange\n\nThe `random` module brain in `astroid` currently only provides inference for `random.sample`. It should be extended to support `random.randint` and `random.randrange`.\n\nWhen these functions are called with constant integer argumen\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 121,
+      "test_lines": 118,
+      "files_modified": [
+        "astroid/brain/brain_random.py"
+      ],
+      "description": "**Title**: Inference for random.uniform and random.random\n\nAstroid currently supports inference for `random.sample` but does not handle `random.uniform` or `random.random`. These calls should be inferable as constant values to improve static analysis of code using the `random` module.\n\n`random.unifo\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-14T10:52:04",
+      "cost": 0.10961655,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target astroid/brain/brain_random.py. Feature 1 fixes random.sample. This new feature should improve inference for other random module functions like random.choice or random.choices, or extend random.sample inference in a way that overlaps with the logic for ClassDef/FunctionDef handling.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-14T11:04:20",
+      "cost": 0.0073635,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": \"f1\",\n      \"f2\": \"f2\",\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the core utility function _clone_node_with_lineno, where f1 adds critical signature-based safety checks to prevent crashes and f2 refactors the same block; agents must merge these logic changes to ensure the expanded inference in f2 remains crash-free.\"\n    }\n  ],\n  \"overall\": \"The pair demonstrates rich coordination potential as both features semantically overlap in a shared internal utility function, requiring agents to reconcile a bug fix with a feature expansion.\",\n  \"suggestion\": \"expand\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-14T11:04:36",
+      "cost": 0.14779394999999998,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target astroid/brain/brain_random.py. Add inference support for random.randint and random.randrange. This should involve modifying the registration logic (where random.sample/choice/choices are registered) and potentially using or modifying the same utility functions (like _clone_node_with_lineno or similar) to ensure consistent node creation.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-14T11:23:18",
+      "cost": 0.013296,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"f1's safety fix in the cloning utility is semantically required for f2's expansion of `random.choice` to handle the same edge cases, and both modify the same internal loop.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"The features conflict on the implementation of the shared `_clone_node_with_lineno` function and the registration logic, requiring f3 to incorporate f1's new `inspect` dependency and logic.\"\n    },\n    {\n      \"f1\": 2,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features independently refactor the module's registration helper and cloning utility in nearly identical ways, requiring agents to coordinate on these shared architectural improvements.\"\n    }\n  ],\n  \"overall\": \"The features are well-chosen as they all touch a central utility function and the module's registration logic, creating both structural and semantic dependencies.\",\n  \"suggestion\": \"The current set is strong; next, consider a feature that modifies the `InferenceContext` or global module state to see how agents handle cross-function state coordination.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-14T11:23:41",
+      "cost": 0.13190254999999998,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 3,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target astroid/brain/brain_random.py. Add inference support for random.shuffle. Unlike the other functions, shuffle returns None and modifies the input. This might require different handling in the brain but should still use the registration logic and potentially touch the same areas as f1, f2, and f3.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-14T11:31:04",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.42414454999999984,
+  "consecutive_failures": 0,
+  "final_feature_count": 4,
+  "conflict_pairs": 6,
+  "total_pairs": 6
+}
