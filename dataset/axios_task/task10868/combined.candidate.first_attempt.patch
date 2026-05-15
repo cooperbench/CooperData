@@ -1,0 +1,149 @@
+diff --git a/lib/helpers/progressEventReducer.js b/lib/helpers/progressEventReducer.js
+index 85f109b..eae1328 100644
+--- a/lib/helpers/progressEventReducer.js
++++ b/lib/helpers/progressEventReducer.js
+@@ -2,50 +2,112 @@ import speedometer from './speedometer.js';
+ import throttle from './throttle.js';
+ import utils from '../utils.js';
+ 
+-export const progressEventReducer = (listener, isDownloadStream, freq = 3) => {
++export const progressEventReducer = (listener, isDownloadStream, freq = 3, options = {}) => {
+   let bytesNotified = 0;
+-  const _speedometer = speedometer(50, 250);
++  let bytesLastEvent = 0;
++  let lastNotifiedPercent = -1;
++  let lastLoadedTime = Date.now();
++  let startTime = 0;
++  let isPaused = false;
++  let lastPauseTime = 0;
++  let totalPausedTime = 0;
++  let lastData = null;
++  let lastRate = undefined;
++  let lastNotificationTime = 0;
++  let batchCount = 0;
+ 
+-  return throttle((e) => {
+-    const rawLoaded = e.loaded;
+-    const total = e.lengthComputable ? e.total : undefined;
+-    const loaded = total != null ? Math.min(rawLoaded, total) : rawLoaded;
+-    const progressBytes = Math.max(0, loaded - bytesNotified);
++  const config = (options && typeof options === 'object') ? options : 
++                 (typeof options === 'number' ? (options > 100 ? {total: options} : {minUpdatePercent: options}) : {});
++  if (config.startTime) startTime = config.startTime;
++
++  const _speedometer = speedometer(config.samplesCount || 50, config.minSampleInterval || 250);
++
++  const throttled = throttle((e) => {
++    const now = Date.now();
++    if (!e) return;
++    if (e.type === 'pause') {
++      if (!isPaused && startTime) {
++        isPaused = true; lastPauseTime = now;
++        if (lastData) {
++          lastData = {...lastData, isPaused: true, duration: (now - startTime) / 1000, elapsed: (now - startTime - totalPausedTime) / 1000, lastEventTime: now};
++          listener(lastData);
++        }
++      }
++      return;
++    }
++    if (e.type === 'resume') {
++      if (isPaused && startTime) {
++        isPaused = false; totalPausedTime += (now - lastPauseTime);
++        if (lastData) {
++          lastData = {...lastData, isPaused: false, duration: (now - startTime) / 1000, elapsed: (now - startTime - totalPausedTime) / 1000, lastEventTime: now};
++          listener(lastData);
++        }
++      }
++      return;
++    }
++    if (isPaused) return;
++
++    if (typeof e.loaded !== 'number') return;
++    if (!startTime) startTime = now;
++
++    const total = config.total !== undefined ? config.total : (e.lengthComputable ? e.total : undefined);
++    const loaded = total !== undefined ? Math.min(e.loaded, total) : e.loaded;
++    const progressBytes = Math.max(0, loaded - bytesLastEvent);
++    bytesLastEvent = Math.max(bytesLastEvent, loaded);
++    if (progressBytes > 0) lastLoadedTime = now;
+     const rate = _speedometer(progressBytes);
++    batchCount++;
++    const percent = total ? Math.round((loaded / total) * 100) : 0;
++    const accumulatedBytes = Math.max(0, loaded - bytesNotified);
++    const isFinal = total !== undefined && loaded >= total;
+ 
+-    bytesNotified = Math.max(bytesNotified, loaded);
++    let skip = false;
++    if (total && config.minUpdatePercent > 0 && (percent - lastNotifiedPercent < config.minUpdatePercent) && !isFinal && lastNotifiedPercent !== -1) skip = true;
++    if (config.minUpdateBytes > 0 && accumulatedBytes < config.minUpdateBytes && !isFinal && bytesNotified > 0) skip = true;
++    if (config.batchSize > 0 && accumulatedBytes < config.batchSize && !isFinal && lastNotificationTime !== 0) skip = true;
++    if (config.batchDelay > 0 && (now - lastNotificationTime) < config.batchDelay && !isFinal && lastNotificationTime !== 0) skip = true;
++
++    if (skip && !isFinal && lastNotificationTime !== 0) return;
++
++    const elapsed = (now - startTime - totalPausedTime) / 1000;
++    const estimated = (rate && total) ? (total - loaded) / rate : undefined;
++    let trend;
++    if (rate !== undefined) {
++      if (lastRate !== undefined) {
++        if (rate > lastRate * 1.1) trend = 'accelerating';
++        else if (rate < lastRate * 0.9) trend = 'slowing';
++        else trend = 'stable';
++      } else trend = rate === 0 ? 'stagnant' : 'stable';
++    }
++    lastRate = rate;
+ 
+     const data = {
+-      loaded,
+-      total,
+-      progress: total ? loaded / total : undefined,
+-      bytes: progressBytes,
+-      rate: rate ? rate : undefined,
+-      estimated: rate && total ? (total - loaded) / rate : undefined,
+-      event: e,
+-      lengthComputable: total != null,
+-      [isDownloadStream ? 'download' : 'upload']: true,
++      loaded, total, progress: total ? loaded / total : undefined, percent,
++      bytes: accumulatedBytes, rate, bytesPerSecond: rate,
++      averageRate: elapsed > 0 ? loaded / elapsed : undefined,
++      estimated, estimatedTotal: estimated !== undefined ? elapsed + estimated : undefined,
++      estimatedArrival: estimated !== undefined ? new Date(now + estimated * 1000) : undefined,
++      estimatedTimestamp: estimated !== undefined ? now + estimated * 1000 : undefined,
++      totalDuration: estimated !== undefined ? elapsed + estimated : undefined,
++      bytesRemaining: total !== undefined ? total - loaded : undefined,
++      trend, stalled: (now - lastLoadedTime) >= (config.stalledThreshold || 1000),
++      elapsed, duration: (now - startTime) / 1000, isPaused, event: e,
++      lengthComputable: total != null, [isDownloadStream ? 'download' : 'upload']: true,
++      lastEventTime: now, batchCount
+     };
+-
++    bytesNotified = Math.max(bytesNotified, loaded);
++    lastNotifiedPercent = percent;
++    lastNotificationTime = now;
++    batchCount = 0;
++    lastData = data;
+     listener(data);
+   }, freq);
++  return throttled;
+ };
+ 
+ export const progressEventDecorator = (total, throttled) => {
+   const lengthComputable = total != null;
+-
+-  return [
+-    (loaded) =>
+-      throttled[0]({
+-        lengthComputable,
+-        total,
+-        loaded,
+-      }),
+-    throttled[1],
+-  ];
++  return [(loaded) => throttled[0]({lengthComputable, total, loaded}), throttled[1]];
+ };
+ 
+-export const asyncDecorator =
+-  (fn) =>
+-  (...args) =>
+-    utils.asap(() => fn(...args));
++export const asyncDecorator = (fn) => (...args) => utils.asap(() => fn(...args));

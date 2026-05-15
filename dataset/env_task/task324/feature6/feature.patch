@@ -1,0 +1,40 @@
+diff --git a/env.go b/env.go
+index 6f4ee4b..39ec687 100644
+--- a/env.go
++++ b/env.go
+@@ -505,6 +505,7 @@ type FieldParams struct {
+ 	NotEmpty        bool
+ 	Expand          bool
+ 	Init            bool
++	Trim            bool
+ }
+ 
+ func parseFieldParams(field reflect.StructField, opts Options) (FieldParams, error) {
+@@ -518,6 +519,7 @@ func parseFieldParams(field reflect.StructField, opts Options) (FieldParams, err
+ 	result := FieldParams{
+ 		OwnKey:          ownKey,
+ 		Key:             opts.Prefix + ownKey,
++		Trim:            false,
+ 		Required:        opts.RequiredIfNoDef,
+ 		DefaultValue:    defaultValue,
+ 		HasDefaultValue: hasDefaultValue,
+@@ -539,6 +541,8 @@ func parseFieldParams(field reflect.StructField, opts Options) (FieldParams, err
+ 			result.Expand = true
+ 		case "init":
+ 			result.Init = true
++		case "trim":
++			result.Trim = true
+ 		default:
+ 			return FieldParams{}, newNoSupportedTagOptionError(tag)
+ 		}
+@@ -556,6 +560,10 @@ func get(fieldParams FieldParams, opts Options) (val string, err error) {
+ 		val = os.Expand(val, opts.getRawEnv)
+ 	}
+ 
++	if fieldParams.Trim {
++		val = strings.TrimSpace(val)
++	}
++
+ 	opts.rawEnvVars[fieldParams.OwnKey] = val
+ 
+ 	if fieldParams.Unset {

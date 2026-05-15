@@ -1,0 +1,32 @@
+diff --git a/tests/test_checkers.py b/tests/test_checkers.py
+index 675b63b..c1d2c05 100644
+--- a/tests/test_checkers.py
++++ b/tests/test_checkers.py
+@@ -1243,6 +1243,27 @@ class TestIntersectingProtocol:
+ 
+ 
+ class TestProtocol:
++    def test_protocol_default_value_mismatch(self):
++        class MyProtocol(Protocol):
++            def foo(self, x: int = 1) -> None: ...
++
++        class MySubject:
++            def foo(self, x: int) -> None: ...
++
++        pytest.raises(TypeCheckError, check_type, MySubject(), MyProtocol).match(
++            r"protocol because its 'foo' method parameter 'x' must have a default value"
++        )
++
++    def test_protocol_kwonly_default_value_mismatch(self):
++        class MyProtocol(Protocol):
++            def foo(self, *, x: int = 1) -> None: ...
++
++        class MySubject:
++            def foo(self, *, x: int) -> None: ...
++
++        pytest.raises(TypeCheckError, check_type, MySubject(), MyProtocol).match(
++            r"protocol because its 'foo' method keyword-only argument 'x' must have a default value"
++        )
+     @pytest.mark.parametrize(
+         "instantiate",
+         [pytest.param(True, id="instance"), pytest.param(False, id="class")],

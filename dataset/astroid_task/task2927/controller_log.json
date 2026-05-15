@@ -1,0 +1,214 @@
+{
+  "task": "astroid_task/task2927",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 90,
+      "test_lines": 234,
+      "files_modified": [
+        "ChangeLog",
+        "astroid/constraint.py"
+      ],
+      "description": "**Title**: Support equality and inequality constraints in inference\n\nAstroid currently lacks a mechanism to narrow inferred values based on equality (`==`) and inequality (`!=`) comparisons. This means that in blocks guarded by checks like `if x == 1:` or `if x != None:`, the inference engine cannot\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 120,
+      "test_lines": 158,
+      "files_modified": [
+        "astroid/constraint.py"
+      ],
+      "description": "**Title**: Support identity, issubclass, and logical operators in inference constraints\n\nAstroid's constraint system, used to narrow types during inference within conditional blocks, currently misses several common Python patterns. Support should be added for identity checks, subclass checks, and lo\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 82,
+      "test_lines": 157,
+      "files_modified": [
+        "astroid/constraint.py"
+      ],
+      "description": "**Title**: Membership constraints for \"in\" and \"not in\" comparisons\n\nAstroid currently supports several constraints (None, Boolean, Type) to narrow inferred values within conditional blocks. However, it lacks support for membership checks using the `in` and `not in` operators. This means that in a b\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 180,
+      "test_lines": 125,
+      "files_modified": [
+        "astroid/constraint.py"
+      ],
+      "description": "**Title**: Support hasattr() and callable() in inference constraints\n\n`astroid` uses a constraint system to narrow the inferred types of a variable within conditional blocks (e.g., `if x is None:` or `if isinstance(x, str):`). This system should be expanded to support `hasattr()` and `callable()` ch\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-14T10:52:03",
+      "cost": 0.2542403,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target astroid/constraint.py and the inference logic to add support for 'isinstance' and 'is not isinstance' constraints. This should overlap with the equality/inequality constraint logic introduced in feature1.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-14T11:03:50",
+      "cost": 0.007524500000000001,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": \"f1\",\n      \"f2\": \"f2\",\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features extend the same constraint registry and one refactors the central dispatch logic to support logical operators, requiring coordination to ensure all new constraints are registered and correctly handled by the new recursive logic.\"\n    }\n  ],\n  \"overall\": \"The pair presents a strong case for rich coordination as they modify the same internal registry and one feature introduces a structural change to the dispatch mechanism that the other feature's new component must integrate with.\",\n  \"suggestion\": \"Expand the benchmark by adding more features that interact with the newly introduced logical operator logic, such as constraints for container membership or range checks.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-14T11:04:04",
+      "cost": 0.15446049999999997,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Add support for container membership constraints ('in' and 'not in') in astroid/constraint.py. This should involve adding a new constraint class and registering it in the same registry modified by feature 1 and feature 2. It should also be compatible with the logical operator logic from feature 2.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-14T11:16:00",
+      "cost": 0.0133125,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features implement comparison-based constraints with nearly identical matching logic, and f1's manual constant comparison duplicates the logic f2 refactors into the shared _matches helper.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"trivial\",\n      \"justification\": \"The features are functionally disjoint (equality vs. membership) and only conflict on the addition of their respective classes to the ALL_CONSTRAINT_CLASSES registry.\"\n    },\n    {\n      \"f2\": 2,\n      \"f3\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Feature 3's implementation directly relies on the _matches utility function which Feature 2 is actively refactoring and extending, requiring coordination on the semantics of node comparison.\"\n    }\n  ],\n  \"overall\": \"The features all extend a common plugin-style constraint system in astroid/constraint.py, with Feature 2 being particularly impactful as it refactors the core matching engine and utilities used by the other constraints.\",\n  \"suggestion\": \"The current set provides a good mix of trivial and rich coordination; consider adding a feature that modifies the base Constraint class to force coordination across all existing and new constraints.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-14T11:16:25",
+      "cost": 0.17817109999999997,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 3,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Introduce a new abstract method 'satisfied_by(self, value)' to the base 'Constraint' class in 'astroid/constraint.py'. This method should return whether a given value satisfies the constraint. All existing and new constraint subclasses (Equality, Identity, Membership, etc.) must implement this method. This will force coordination across all features that add new constraint types.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-14T11:27:23",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.61684065,
+  "consecutive_failures": 0,
+  "final_feature_count": 4,
+  "conflict_pairs": 6,
+  "total_pairs": 6
+}

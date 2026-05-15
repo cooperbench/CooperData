@@ -1,0 +1,97 @@
+diff --git a/src/typeguard/_config.py b/src/typeguard/_config.py
+index c309764..c6e39bf 100644
+--- a/src/typeguard/_config.py
++++ b/src/typeguard/_config.py
+@@ -101,6 +101,7 @@ class TypeCheckConfiguration:
+         CollectionCheckStrategy.FIRST_ITEM
+     )
+     debug_instrumentation: bool = False
++    self_resolution: bool = True
+ 
+ 
+ global_config = TypeCheckConfiguration()
+diff --git a/src/typeguard/_utils.py b/src/typeguard/_utils.py
+index f61b94d..3c09343 100644
+--- a/src/typeguard/_utils.py
++++ b/src/typeguard/_utils.py
+@@ -6,6 +6,7 @@ from importlib import import_module
+ from inspect import currentframe
+ from types import FrameType
+ from typing import (
++    Annotated,
+     TYPE_CHECKING,
+     Any,
+     Callable,
+@@ -23,21 +24,36 @@ if TYPE_CHECKING:
+ if sys.version_info >= (3, 14):
+ 
+     def evaluate_forwardref(forwardref: ForwardRef, memo: TypeCheckMemo) -> Any:
++        locals = memo.locals
++        if memo.config.self_resolution and memo.self_type is not None and "Self" not in memo.globals and (locals is None or "Self" not in locals):
++            locals = dict(locals or {})
++            locals["Self"] = memo.self_type
++
+         return forwardref.evaluate(
+-            globals=memo.globals, locals=memo.locals, type_params=()
++            globals=memo.globals, locals=locals, type_params=()
+         )
+ elif sys.version_info >= (3, 13):
+ 
+     def evaluate_forwardref(forwardref: ForwardRef, memo: TypeCheckMemo) -> Any:
++        locals = memo.locals
++        if memo.config.self_resolution and memo.self_type is not None and                 "Self" not in memo.globals and (locals is None or "Self" not in locals):
++            locals = dict(locals or {})
++            locals["Self"] = memo.self_type
++
+         return forwardref._evaluate(
+-            memo.globals, memo.locals, type_params=(), recursive_guard=frozenset()
++            memo.globals, locals, type_params=(), recursive_guard=frozenset()
+         )
+ else:
+ 
+     def evaluate_forwardref(forwardref: ForwardRef, memo: TypeCheckMemo) -> Any:
++        locals = memo.locals
++        if memo.config.self_resolution and memo.self_type is not None and                 "Self" not in memo.globals and (locals is None or "Self" not in locals):
++            locals = dict(locals or {})
++            locals["Self"] = memo.self_type
++
+         try:
+             return forwardref._evaluate(
+-                memo.globals, memo.locals, recursive_guard=frozenset()
++                memo.globals, locals, recursive_guard=frozenset()
+             )
+         except NameError:
+             if sys.version_info < (3, 10):
+@@ -46,13 +62,31 @@ else:
+                 new_globals.setdefault("Union", Union)
+ 
+                 return forwardref._evaluate(
+-                    new_globals, memo.locals or new_globals, recursive_guard=frozenset()
++                    new_globals, locals or new_globals, recursive_guard=frozenset()
+                 )
+ 
+             raise
+ 
+ 
++
++def is_annotated(obj: Any) -> bool:
++    return get_origin(obj) is Annotated
++
++
++def unwrap_annotated(obj: Any) -> Any:
++    if get_origin(obj) is Annotated:
++        return get_args(obj)[0]
++
++    return obj
++
++
+ def get_type_name(type_: Any) -> str:
++    if is_annotated(type_):
++        args = get_args(type_)
++        base_type_name = get_type_name(args[0])
++        metadata_reprs = ", ".join(repr(arg) for arg in args[1:])
++        return f"Annotated[{base_type_name}, {metadata_reprs}]"
++
+     name: str
+     for attrname in "__name__", "_name", "__forward_arg__":
+         candidate = getattr(type_, attrname, None)

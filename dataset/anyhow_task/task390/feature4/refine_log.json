@@ -1,0 +1,76 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/test_ensure_error_syntax.rs b/tests/test_ensure_error_syntax.rs\nnew file mode 100644\nindex 0000000..35145f0\n--- /dev/null\n+++ b/tests/test_ensure_error_syntax.rs\n@@ -0,0 +1,50 @@\n+use anyhow::{ensure, Result};\n+use thiserror::Error;\n+\n+#[derive(Error, Debug, PartialEq, Eq)]\n+#[error(\"custom error\")]\n+struct MyError;\n+\n+#[test]\n+fn test_ensure_error_keyword() -> Result<()> {\n+    // Basic\n+    let res: Result<()> = (|| {\n+        ensure!(1 == 2, error: MyError);\n+        Ok(())\n+    })();\n+    match res {\n+        Err(e) => assert_eq!(e.downcast_ref::<MyError>(), Some(&MyError)),\n+        Ok(_) => panic!(\"should have failed\"),\n+    }\n+    \n+    // Fancy\n+    let x = 1;\n+    let y = 2;\n+    let res: Result<()> = (|| {\n+        ensure!(x == y, error: MyError);\n+        Ok(())\n+    })();\n+    match res {\n+        Err(e) => assert_eq!(e.downcast_ref::<MyError>(), Some(&MyError)),\n+        Ok(_) => panic!(\"should have failed\"),\n+    }\n+\n+    // Fallback\n+    let res: Result<()> = (|| {\n+        ensure!(false, error: MyError);\n+        Ok(())\n+    })();\n+    match res {\n+        Err(e) => assert_eq!(e.downcast_ref::<MyError>(), Some(&MyError)),\n+        Ok(_) => panic!(\"should have failed\"),\n+    }\n+\n+    // Success cases\n+    ensure!(1 == 1, error: MyError);\n+    let x = 1;\n+    let y = 1;\n+    ensure!(x == y, error: MyError);\n+    ensure!(true, error: MyError);\n+    \n+    Ok(())\n+}\n",
+  "agent_cost": 0.15506955000000003,
+  "agent_steps": 40,
+  "critic_cost": 0.05788750000000001,
+  "original_unpinned": 1,
+  "refined_unpinned": 4,
+  "originally_flagged_closed": 1,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "The `ensure!` macro currently accepts a boolean condition followed by an optional format string and arguments.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Add a test case using the existing syntax, such as `ensure!(1 == 1, \"message\", 42)`, to verify the macro refactor didn't break legacy support."
+      },
+      {
+        "claim_from_md": "If the condition is false, it returns an error constructed from that message.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assert that the error returned by the legacy syntax contains the expected formatted string message."
+      },
+      {
+        "claim_from_md": "The macro should be extended to support an `error:` keyword followed by an expression.",
+        "is_pinned": true,
+        "evidence": "test_ensure_error_keyword (uses `error: MyError`)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This allows users to provide a specific error instance (such as a custom `thiserror` type) instead of a generated string message.",
+        "is_pinned": true,
+        "evidence": "test_ensure_error_keyword (uses `thiserror` type `MyError` and verifies it via `downcast_ref`)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Boolean mode: `ensure!(condition, error: expr)`",
+        "is_pinned": true,
+        "evidence": "test_ensure_error_keyword (uses `ensure!(false, error: MyError)`)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Comparison mode: `ensure!(lhs == rhs, error: expr)`",
+        "is_pinned": true,
+        "evidence": "test_ensure_error_keyword (uses `ensure!(1 == 2, error: MyError)`)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When the `error:` keyword is present, the macro should return the result of the expression (converted to an `anyhow::Error`) if the condition evaluates to false.",
+        "is_pinned": true,
+        "evidence": "test_ensure_error_keyword (verifies error result via `downcast_ref`)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "ensure!(x == y, \"values must be equal, got {} and {}\", x, y);",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Add a test case verifying that the 'fancy' comparison mode still captures and formats values when using the legacy string-message syntax."
+      },
+      {
+        "claim_from_md": "ensure!(user.is_authorized(), error: MyCustomError::Unauthorized);",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Add a test case using a method call as the condition and a path expression for the error to ensure the macro correctly parses non-literal expressions."
+      }
+    ],
+    "claims_total": 9,
+    "claims_pinned": 5,
+    "claims_unpinned": 4,
+    "cost": 0.05788750000000001,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

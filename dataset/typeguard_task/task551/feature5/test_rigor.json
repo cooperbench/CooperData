@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A `POSITIONAL_OR_KEYWORD` parameter in the subject should satisfy a `KEYWORD_ONLY` requirement in the protocol.",
+      "is_pinned": true,
+      "evidence": "test_pos_or_kw_satisfying_kwonly (verifies PosOrKw 'x' satisfies KwOnly 'x')",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a subject method has mandatory keyword-only arguments that are not present in the protocol, a `TypeCheckError` should be raised.",
+      "is_pinned": true,
+      "evidence": "test_extra_mandatory_kwonly_is_flagged (verifies mandatory KwOnly 'y' not in protocol raises error)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a subject method has extra mandatory positional-or-keyword arguments not accounted for by the protocol's positional or keyword-only requirements, it should be flagged (e.g., as \"too many mandatory positional arguments\").",
+      "is_pinned": true,
+      "evidence": "test_pos_or_kw_as_extra_mandatory_is_flagged (verifies extra mandatory PosOrKw 'x' raises error)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Optional parameters (those with default values) in the subject that are missing from the protocol should be ignored and not cause validation failures.",
+      "is_pinned": true,
+      "evidence": "test_extra_optional_kwonly_is_not_flagged (verifies optional KwOnly 'y' not in protocol is ignored)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The logic that removes the initial `self` or `cls` parameter from instance or class methods should be applied uniformly to both the protocol and the subject signatures before they are compared.",
+      "is_pinned": false,
+      "evidence": "test_empty_params_crash_fix (pins instance method stripping)",
+      "missing_test": "Add a test case using @classmethod to verify that 'cls' is correctly stripped from both protocol and subject signatures."
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 4,
+  "claims_unpinned": 1,
+  "cost": 0.051838499999999996,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

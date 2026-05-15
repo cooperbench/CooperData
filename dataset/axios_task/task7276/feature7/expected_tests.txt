@@ -1,0 +1,9 @@
+resolves when response status is missing
+resolves when validateStatus is not configured
+resolves when validateStatus returns true
+rejects with an AxiosError when validateStatus returns false
+passes response status to validateStatus
+resolves when validateStatus returns a Promise that resolves to true
+rejects with an AxiosError when validateStatus returns a Promise that resolves to false
+rejects when validateStatus returns a Promise that rejects
+rejects when validateStatus throws synchronously

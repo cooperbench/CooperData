@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The library currently uses hardcoded tag names for metadata: envPrefix for nested structs, envSeparator for slices and maps, and envKeyValSeparator for maps. These should be configurable via the Options struct to allow users to avoid collisions with other libraries or follow different naming conventions.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An assertion that the SeparatorTagName option is respected when parsing map fields (the current tests only verify it for slice fields)."
+    },
+    {
+      "claim_from_md": "The Options struct should include three new string fields: PrefixTagName, SeparatorTagName, and KeyValSeparatorTagName.",
+      "is_pinned": true,
+      "evidence": "TestAllNewFeatures subtests (CustomPrefixTagName, CustomSeparatorTagName, CustomKeyValSeparatorTagName) all utilize these new fields in the Options struct, which would fail to compile if they were missing.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When these are provided in ParseWithOptions, the library should look for those custom tags on struct fields instead of the defaults.",
+      "is_pinned": true,
+      "evidence": "TestAllNewFeatures/CustomPrefixTagName, CustomSeparatorTagName, and CustomKeyValSeparatorTagName verify that custom tag names are used for prefixes, slice separators, and map key-value separators respectively.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If they are omitted, they should default to \"envPrefix\", \"envSeparator\", and \"envKeyValSeparator\" respectively.",
+      "is_pinned": true,
+      "evidence": "TestAllNewFeatures/DefaultTagNames verifies that the library correctly identifies and uses the default tag names when no custom names are provided in the Options struct.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "a new trim option should be supported within the primary environment tag (e.g., the tag defined by TagName, which defaults to env).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An assertion that the 'trim' option is correctly identified and applied when using a custom TagName in the Options struct."
+    },
+    {
+      "claim_from_md": "When trim is present, the value retrieved from the environment should have leading and trailing whitespace removed before being parsed into the target field.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An assertion that 'trim' works for non-string fields (such as the []string example in the MD), ensuring whitespace is removed from the raw environment value before it is passed to the slice/map parser."
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 3,
+  "claims_unpinned": 3,
+  "cost": 0.0531375,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

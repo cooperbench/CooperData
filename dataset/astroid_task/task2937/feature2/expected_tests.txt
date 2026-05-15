@@ -1,0 +1,9 @@
+test_random_choice_list
+test_random_choice_string
+test_random_choices_list_positional
+test_random_choices_list_keyword
+test_random_choices_string
+test_random_sample_string
+test_random_choices_invalid_k
+test_random_choice_empty_sequence
+test_random_sample_large_k

@@ -1,0 +1,186 @@
+diff --git a/tests/brain/test_random_brain.py b/tests/brain/test_random_brain.py
+new file mode 100644
+index 00000000..5137bc93
+--- /dev/null
++++ b/tests/brain/test_random_brain.py
+@@ -0,0 +1,96 @@
++import unittest
++import astroid
++from astroid import nodes
++from astroid.util import Uninferable
++
++class RandomBrainTest(unittest.TestCase):
++    def test_random_choice_list(self) -> None:
++        node = astroid.extract_node("""
++            import random
++            random.choice([1, 2, 3]) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIn(inferred.value, [1, 2, 3])
++
++    def test_random_choice_string(self) -> None:
++        node = astroid.extract_node("""
++            import random
++            random.choice("abc") #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIn(inferred.value, ["a", "b", "c"])
++
++    def test_random_choices_list_positional(self) -> None:
++        node = astroid.extract_node("""
++            import random
++            random.choices([1, 2, 3], 2) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(len(inferred.elts), 2)
++        for elt in inferred.elts:
++            self.assertIsInstance(elt, nodes.Const)
++            self.assertIn(elt.value, [1, 2, 3])
++
++    def test_random_choices_list_keyword(self) -> None:
++        node = astroid.extract_node("""
++            import random
++            random.choices([1, 2, 3], k=5) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(len(inferred.elts), 5)
++        for elt in inferred.elts:
++            self.assertIsInstance(elt, nodes.Const)
++            self.assertIn(elt.value, [1, 2, 3])
++
++    def test_random_choices_string(self) -> None:
++        node = astroid.extract_node("""
++            import random
++            random.choices("abc", k=2) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(len(inferred.elts), 2)
++        for elt in inferred.elts:
++            self.assertIsInstance(elt, nodes.Const)
++            self.assertIn(elt.value, ["a", "b", "c"])
++
++    def test_random_sample_string(self) -> None:
++        node = astroid.extract_node("""
++            import random
++            random.sample("abc", 2) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(len(inferred.elts), 2)
++        values = [elt.value for elt in inferred.elts]
++        self.assertTrue(all(v in ["a", "b", "c"] for v in values))
++        self.assertEqual(len(set(values)), 2)
++
++    def test_random_choices_invalid_k(self) -> None:
++        node = astroid.extract_node("""
++            import random
++            random.choices([1, 2], k="many") #@
++        """)
++        inferred = next(node.infer())
++        # Should be uninferable or the call itself, not a list
++        self.assertNotIsInstance(inferred, nodes.List)
++
++    def test_random_choice_empty_sequence(self) -> None:
++        node = astroid.extract_node("""
++            import random
++            random.choice([]) #@
++        """)
++        inferred = next(node.infer())
++        self.assertNotIsInstance(inferred, nodes.Const)
++
++    def test_random_sample_large_k(self) -> None:
++        node = astroid.extract_node("""
++            import random
++            random.sample([1, 2], 5) #@
++        """)
++        inferred = next(node.infer())
++        self.assertNotIsInstance(inferred, nodes.List)
+diff --git a/tests/brain/test_random_brain_gaps.py b/tests/brain/test_random_brain_gaps.py
+new file mode 100644
+index 00000000..ed587423
+--- /dev/null
++++ b/tests/brain/test_random_brain_gaps.py
+@@ -0,0 +1,78 @@
++import unittest
++import astroid
++from astroid import nodes
++from astroid.util import Uninferable
++
++class RandomBrainGapsTest(unittest.TestCase):
++    def test_random_choices_default_k(self) -> None:
++        # Gap 1: random.choices(population) without providing k defaults to 1
++        node = astroid.extract_node("""
++            import random
++            random.choices([1, 2, 3]) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(len(inferred.elts), 1)
++        self.assertIsInstance(inferred.elts[0], nodes.Const)
++        self.assertIn(inferred.elts[0].value, [1, 2, 3])
++
++    def test_random_choice_tuple_set(self) -> None:
++        # Gap 2: Support Set and Tuple for random.choice
++        for seq_str, possible_values in [("(1, 2, 3)", [1, 2, 3]), ("{1, 2, 3}", [1, 2, 3])]:
++            with self.subTest(seq_str=seq_str):
++                node = astroid.extract_node(f"""
++                    import random
++                    random.choice({seq_str}) #@
++                """)
++                inferred = next(node.infer())
++                self.assertIsInstance(inferred, nodes.Const)
++                self.assertIn(inferred.value, possible_values)
++
++    def test_random_choices_tuple_set(self) -> None:
++        # Gap 2: Support Set and Tuple for random.choices
++        for seq_str, possible_values in [("(1, 2, 3)", [1, 2, 3]), ("{1, 2, 3}", [1, 2, 3])]:
++            with self.subTest(seq_str=seq_str):
++                node = astroid.extract_node(f"""
++                    import random
++                    random.choices({seq_str}, k=2) #@
++                """)
++                inferred = next(node.infer())
++                self.assertIsInstance(inferred, nodes.List)
++                self.assertEqual(len(inferred.elts), 2)
++                for elt in inferred.elts:
++                    self.assertIsInstance(elt, nodes.Const)
++                    self.assertIn(elt.value, possible_values)
++
++    def test_random_sample_tuple_set(self) -> None:
++        # Gap 2: Support Set and Tuple for random.sample
++        for seq_str, possible_values in [("(1, 2, 3)", [1, 2, 3]), ("{1, 2, 3}", [1, 2, 3])]:
++            with self.subTest(seq_str=seq_str):
++                node = astroid.extract_node(f"""
++                    import random
++                    random.sample({seq_str}, 2) #@
++                """)
++                inferred = next(node.infer())
++                self.assertIsInstance(inferred, nodes.List)
++                self.assertEqual(len(inferred.elts), 2)
++                for elt in inferred.elts:
++                    self.assertIsInstance(elt, nodes.Const)
++                    self.assertIn(elt.value, possible_values)
++
++    def test_random_uninferable_elements(self) -> None:
++        # Gap 3: Input sequence containing Uninferable elements
++        
++        for func_name, args_str in [("choice", "([1, 2])"), ("choices", "([1, 2], k=1)"), ("sample", "([1, 2], 1)")]:
++            with self.subTest(func_name=func_name):
++                node = astroid.extract_node(f"""
++                    import random
++                    random.{func_name}{args_str} #@
++                """)
++                # Replace an element in the list with Uninferable
++                node.args[0].elts[0] = Uninferable
++                
++                inferred = next(node.infer())
++                # Should fall back to default behavior, which results in Uninferable for these calls
++                self.assertIs(inferred, Uninferable)
++
++if __name__ == "__main__":
++    unittest.main()

@@ -1,0 +1,7 @@
+should return buffer from data uri
+should support maxContentLength option
+should support forcedMimeType option
+should handle optional whitespace around base64 marker
+should trim mime type
+should handle missing mime type
+should work with default options

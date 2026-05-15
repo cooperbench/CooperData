@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/brain/test_brain.py b/tests/brain/test_brain.py\nindex e48e80ad..26ff9ea5 100644\n--- a/tests/brain/test_brain.py\n+++ b/tests/brain/test_brain.py\n@@ -2076,3 +2076,39 @@ class TestRandomInferenceAdditional(unittest.TestCase):\n         )\n         inferred = next(node.infer())\n         self.assertIsInstance(inferred, util.UninferableBase)\n+\n+class TestRandomInferenceGaps(unittest.TestCase):\n+    def test_random_choice_uninferable_elements(self) -> None:\n+        node = astroid.extract_node(\n+            \"\"\"\n+        import random\n+        def func(uninferable_var):\n+            random.choice([uninferable_var, 1]) #@\n+        \"\"\"\n+        )\n+        inferred = next(node.infer())\n+        self.assertIsInstance(inferred, util.UninferableBase)\n+\n+    def test_random_choices_default_k(self) -> None:\n+        node = astroid.extract_node(\n+            \"\"\"\n+        import random\n+        random.choices([10, 20, 30]) #@\n+        \"\"\"\n+        )\n+        inferred = next(node.infer())\n+        self.assertIsInstance(inferred, nodes.List)\n+        self.assertEqual(len(inferred.elts), 1)\n+        self.assertIsInstance(inferred.elts[0], nodes.Const)\n+        self.assertIn(inferred.elts[0].value, [10, 20, 30])\n+\n+    def test_random_choices_uninferable_elements(self) -> None:\n+        node = astroid.extract_node(\n+            \"\"\"\n+        import random\n+        def func(uninferable_var):\n+            random.choices([uninferable_var, 1], k=2) #@\n+        \"\"\"\n+        )\n+        inferred = next(node.infer())\n+        self.assertIsInstance(inferred, util.UninferableBase)\n",
+  "agent_cost": 0.21357925000000003,
+  "agent_steps": 40,
+  "critic_cost": 0.0,
+  "original_unpinned": 3,
+  "refined_unpinned": -1,
+  "originally_flagged_closed": 0,
+  "final_report": null,
+  "failure_reason": "external_verify_failed",
+  "error": null
+}

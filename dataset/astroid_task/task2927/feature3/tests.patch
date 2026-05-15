@@ -1,0 +1,157 @@
+diff --git a/tests/test_membership_constraint.py b/tests/test_membership_constraint.py
+new file mode 100644
+index 00000000..e59f2453
+--- /dev/null
++++ b/tests/test_membership_constraint.py
+@@ -0,0 +1,151 @@
++from __future__ import annotations
++import pytest
++from astroid import builder, nodes
++from astroid.util import Uninferable
++
++def test_membership_constraint_list():
++    node1, node2 = builder.extract_node("""
++    def f1(x = None):
++        if x in [1, 2]:
++            return (
++                x  #@
++            )
++    
++    def f2(x = 1):
++        if x in [1, 2]:
++            return (
++                x  #@
++            )
++    """)
++    inferred1 = node1.inferred()
++    assert len(inferred1) == 1
++    assert inferred1[0] is Uninferable
++
++    inferred2 = node2.inferred()
++    assert len(inferred2) == 2
++    assert isinstance(inferred2[0], nodes.Const)
++    assert inferred2[0].value == 1
++    assert inferred2[1] is Uninferable
++
++def test_membership_constraint_not_in_list():
++    node1, node2 = builder.extract_node("""
++    def f1(x = 1):
++        if x not in [1, 2]:
++            return (
++                x  #@
++            )
++    
++    def f2(x = 3):
++        if x not in [1, 2]:
++            return (
++                x  #@
++            )
++    """)
++    inferred1 = node1.inferred()
++    assert len(inferred1) == 1
++    assert inferred1[0] is Uninferable
++
++    inferred2 = node2.inferred()
++    assert len(inferred2) == 2
++    assert isinstance(inferred2[0], nodes.Const)
++    assert inferred2[0].value == 3
++    assert inferred2[1] is Uninferable
++
++def test_membership_constraint_dict():
++    node1, node2 = builder.extract_node("""
++    def f1(x = 3):
++        if x in {1: "a", 2: "b"}:
++            return (
++                x  #@
++            )
++
++    def f2(x = 1):
++        if x in {1: "a", 2: "b"}:
++            return (
++                x  #@
++            )
++    """)
++    inferred1 = node1.inferred()
++    assert len(inferred1) == 1
++    assert inferred1[0] is Uninferable
++
++    inferred2 = node2.inferred()
++    assert len(inferred2) == 2
++    assert isinstance(inferred2[0], nodes.Const)
++    assert inferred2[0].value == 1
++    assert inferred2[1] is Uninferable
++
++def test_membership_constraint_uninferable_container():
++    node = builder.extract_node("""
++    def f1(x = 1, container = None):
++        if x in container:
++            return (
++                x  #@
++            )
++    """)
++    inferred = node.inferred()
++    assert len(inferred) == 2
++    assert isinstance(inferred[0], nodes.Const)
++    assert inferred[0].value == 1
++
++def test_membership_constraint_unsupported_container():
++    node = builder.extract_node("""
++    def f1(x = 1):
++        container = 5
++        if x in container:
++            return (
++                x  #@
++            )
++    """)
++    inferred = node.inferred()
++    assert len(inferred) == 2
++    assert isinstance(inferred[0], nodes.Const)
++    assert inferred[0].value == 1
++
++def test_membership_constraint_uninferable_element():
++    node = builder.extract_node("""
++    def f(y):
++        x = 1
++        if x in [y]:
++            return (
++                x  #@
++            )
++    """)
++    inferred = node.inferred()
++    assert len(inferred) == 1
++    assert isinstance(inferred[0], nodes.Const)
++    assert inferred[0].value == 1
++
++def test_membership_constraint_dict_kwargs():
++    node = builder.extract_node("""
++    def f(d):
++        x = 1
++        if x in {**d}:
++            return (
++                x  #@
++            )
++    """)
++    inferred = node.inferred()
++    assert len(inferred) == 1
++    assert isinstance(inferred[0], nodes.Const)
++    assert inferred[0].value == 1
++
++def test_membership_constraint_tuple_set():
++    node1, node2 = builder.extract_node("""
++    def f1(x = 1):
++        if x in (1, 2):
++            return (
++                x  #@
++            )
++
++    def f2(x = 1):
++        if x in {1, 2}:
++            return (
++                x  #@
++            )
++    """)
++    for node in (node1, node2):
++        inferred = node.inferred()
++        assert len(inferred) == 2
++        assert isinstance(inferred[0], nodes.Const)
++        assert inferred[0].value == 1

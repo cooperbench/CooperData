@@ -1,0 +1,31 @@
+diff --git a/lib/helpers/progressEventReducer.js b/lib/helpers/progressEventReducer.js
+index 85f109b..21568f0 100644
+--- a/lib/helpers/progressEventReducer.js
++++ b/lib/helpers/progressEventReducer.js
+@@ -5,13 +5,16 @@ import utils from '../utils.js';
+ export const progressEventReducer = (listener, isDownloadStream, freq = 3) => {
+   let bytesNotified = 0;
+   const _speedometer = speedometer(50, 250);
++  let startTime = 0;
+ 
+   return throttle((e) => {
++    if (!startTime) startTime = Date.now();
+     const rawLoaded = e.loaded;
+     const total = e.lengthComputable ? e.total : undefined;
+     const loaded = total != null ? Math.min(rawLoaded, total) : rawLoaded;
+     const progressBytes = Math.max(0, loaded - bytesNotified);
+     const rate = _speedometer(progressBytes);
++    const elapsed = (Date.now() - startTime) / 1000;
+ 
+     bytesNotified = Math.max(bytesNotified, loaded);
+ 
+@@ -21,7 +24,9 @@ export const progressEventReducer = (listener, isDownloadStream, freq = 3) => {
+       progress: total ? loaded / total : undefined,
+       bytes: progressBytes,
+       rate: rate ? rate : undefined,
++      bytesPerSecond: rate ? rate : undefined,
+       estimated: rate && total ? (total - loaded) / rate : undefined,
++      elapsed,
+       event: e,
+       lengthComputable: total != null,
+       [isDownloadStream ? 'download' : 'upload']: true,

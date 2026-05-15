@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The `progressEventReducer` function should accept a fourth optional parameter, `minUpdatePercent`, which defaults to `0`.",
+      "is_pinned": true,
+      "evidence": "should use default metrics when minUpdatePercent is not provided (verifies that two events with 1% difference are both notified when the parameter is omitted)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If `minUpdatePercent` is greater than `0` and the total size is known (`lengthComputable` is true), the reducer should skip calling the listener if the change in percentage since the last notification is less than `minUpdatePercent`.",
+      "is_pinned": true,
+      "evidence": "should support advanced metrics and minUpdatePercent (verifies that an event with 15% progress is skipped when the previous notified event was 10% and the threshold is 10%)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The percentage should be calculated as `Math.round((loaded / total) * 100)`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assertion with non-integer progress (e.g., 10.5%) to verify that the percentage is rounded to the nearest integer rather than floored or left as a float."
+    },
+    {
+      "claim_from_md": "The first event should always be notified.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assertion that the first event is notified even if its percentage change is less than the `minUpdatePercent` threshold."
+    },
+    {
+      "claim_from_md": "The final event (where `loaded === total`) should always be notified, regardless of the percentage change.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assertion that the final event (100%) is notified even if the percentage change since the last notification is less than `minUpdatePercent`."
+    },
+    {
+      "claim_from_md": "`percent`: The integer percentage of completion (0-100). If total is unknown, this should be `0`.",
+      "is_pinned": true,
+      "evidence": "should handle missing total in metrics (verifies percent is 0 when lengthComputable is false)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`averageRate`: The average upload/download speed in bytes per second calculated from the start of the request.",
+      "is_pinned": true,
+      "evidence": "should support advanced metrics and minUpdatePercent (verifies averageRate is 15 when 30 bytes are loaded over 2 seconds)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`estimatedTotal`: The estimated total time in seconds for the entire request to complete (elapsed time + estimated remaining time). This should only be present if an estimate for remaining time is available.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assertion verifying the specific calculated value of `estimatedTotal` as the sum of elapsed time and estimated remaining time."
+    },
+    {
+      "claim_from_md": "`lastEventTime`: The millisecond timestamp (`Date.now()`) when the event was processed.",
+      "is_pinned": true,
+      "evidence": "should support advanced metrics and minUpdatePercent (verifies lastEventTime matches the mocked system time of 3000ms)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The existing `estimated` property (representing remaining time) should remain, but it should be calculated using the current instantaneous rate.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assertion verifying that the `estimated` property is calculated using the instantaneous rate from the speedometer rather than the average rate."
+    }
+  ],
+  "claims_total": 10,
+  "claims_pinned": 5,
+  "claims_unpinned": 5,
+  "cost": 0.19289,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

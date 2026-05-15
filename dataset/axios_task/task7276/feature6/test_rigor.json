@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Currently, when a request is rejected by the settle function because the status code fails validation, the resulting AxiosError always uses a hardcoded message: Request failed with status code [status].",
+      "is_pinned": true,
+      "evidence": "should use default error message when errorMessageGenerator is not provided",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The settle function should be updated to allow for dynamic error messages via a new errorMessageGenerator property in the request config.",
+      "is_pinned": true,
+      "evidence": "should use custom error message from errorMessageGenerator",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When this property is provided as a function, it should be invoked with the response object to determine the error message string.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test should verify that the errorMessageGenerator receives the full response object (e.g., by checking for the presence of data or headers), rather than just a subset of it."
+    },
+    {
+      "claim_from_md": "If errorMessageGenerator is not a function or is not provided, the logic should fall back to the existing default message.",
+      "is_pinned": true,
+      "evidence": "should use default error message when errorMessageGenerator is not a function",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Additionally, the implementation should handle cases where the response.config object might be missing or undefined without throwing an error.",
+      "is_pinned": true,
+      "evidence": "should handle missing config gracefully and resolve if validateStatus is missing",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 4,
+  "claims_unpinned": 1,
+  "cost": 0.058167500000000004,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

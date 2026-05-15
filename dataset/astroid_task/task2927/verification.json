@@ -1,0 +1,1079 @@
+{
+  "task": "astroid_task/task2927",
+  "image": "akhatua/cooperbench-astroid:task2927",
+  "n_features": 4,
+  "started_at": "2026-05-14T19:21:49Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "test_equality_callable",
+        "test_equality_uninferable_operand",
+        "test_equality_ambiguous_operand",
+        "test_equality_fractions"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_constraint.py::test_if_single_statement[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_multiple_statements[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_irrelevant_condition[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_outside_if[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_nested_if[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_uninferable": "PASSED",
+            "tests/test_constraint.py::test_if_reassignment_in_body[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_elif_else_negates[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_reassignment_in_else[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_comprehension_shadow[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_function_shadow[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_function_call[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_reassignment_in_body[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision1[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision2[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision3[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision4[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_body[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_else[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_outside_if_exp[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_nested_if_exp[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_instance_attr[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_instance_attr_varname_collision[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_isinstance_equal_types": "PASSED",
+            "tests/test_constraint.py::test_isinstance_subtype": "PASSED",
+            "tests/test_constraint.py::test_isinstance_unrelated_types": "PASSED",
+            "tests/test_constraint.py::test_isinstance_supertype": "PASSED",
+            "tests/test_constraint.py::test_isinstance_multiple_inheritance": "PASSED",
+            "tests/test_constraint.py::test_isinstance_diamond_inheritance": "PASSED",
+            "tests/test_constraint.py::test_isinstance_keyword_arguments": "PASSED",
+            "tests/test_constraint.py::test_isinstance_extra_argument": "PASSED",
+            "tests/test_constraint.py::test_isinstance_classinfo_inference_error": "PASSED",
+            "tests/test_constraint.py::test_isinstance_uninferable_classinfo": "PASSED",
+            "tests/test_constraint.py::test_isinstance_mro_error": "PASSED",
+            "tests/test_constraint.py::test_isinstance_uninferable": "PASSED",
+            "tests/test_constraint.py::test_equality_callable": "FAILED",
+            "tests/test_constraint.py::test_equality_uninferable_operand": "PASSED",
+            "tests/test_constraint.py::test_equality_ambiguous_operand": "PASSED",
+            "tests/test_constraint.py::test_equality_fractions": "PASSED"
+          },
+          "passed_count": 39,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_equality_callable",
+            "test_equality_uninferable_operand",
+            "test_equality_ambiguous_operand",
+            "test_equality_fractions"
+          ],
+          "matched": [
+            [
+              "test_equality_callable",
+              "tests/test_constraint.py::test_equality_callable",
+              "FAILED"
+            ],
+            [
+              "test_equality_uninferable_operand",
+              "tests/test_constraint.py::test_equality_uninferable_operand",
+              "PASSED"
+            ],
+            [
+              "test_equality_ambiguous_operand",
+              "tests/test_constraint.py::test_equality_ambiguous_operand",
+              "PASSED"
+            ],
+            [
+              "test_equality_fractions",
+              "tests/test_constraint.py::test_equality_fractions",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "e-3]\nFAILED tests/test_constraint.py::test_if_instance_attr_varname_collision2[3 == self.x-3-None]\nFAILED tests/test_constraint.py::test_if_instance_attr_varname_collision2[3 != self.x-None-3]\nFAILED tests/test_constraint.py::test_if_exp_body[x == 3-3-None] - assert 2 == 1\nFAILED tests/test_constraint.py::test_if_exp_body[x != 3-None-3] - assert 2 == 1\nFAILED tests/test_constraint.py::test_if_exp_body[3 == x-3-None] - assert 2 == 1\nFAILED tests/test_constraint.py::test_if_exp_body[3 != x-None-3] - assert 2 == 1\nFAILED tests/test_constraint.py::test_if_exp_else[x == 3-3-None] - assert 2 == 1\nFAILED tests/test_constraint.py::test_if_exp_else[x != 3-None-3] - assert 2 == 1\nFAILED tests/test_constraint.py::test_if_exp_else[3 == x-3-None] - assert 2 == 1\nFAILED tests/test_constraint.py::test_if_exp_else[3 != x-None-3] - assert 2 == 1\nFAILED tests/test_constraint.py::test_nested_if_exp[x == 3-3-None] - assert 2...\nFAILED tests/test_constraint.py::test_nested_if_exp[x != 3-None-3] - assert 2...\nFAILED tests/test_constraint.py::test_nested_if_exp[3 == x-3-None] - assert 2...\nFAILED tests/test_constraint.py::test_nested_if_exp[3 != x-None-3] - assert 2...\nFAILED tests/test_constraint.py::test_if_exp_instance_attr[self.x == 3-3-None]\nFAILED tests/test_constraint.py::test_if_exp_instance_attr[self.x != 3-None-3]\nFAILED tests/test_constraint.py::test_if_exp_instance_attr[3 == self.x-3-None]\nFAILED tests/test_constraint.py::test_if_exp_instance_attr[3 != self.x-None-3]\nFAILED tests/test_constraint.py::test_equality_callable - AssertionError: Inf...\n======================== 49 failed, 198 passed in 0.73s ========================\nHEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_constraint.py::test_if_single_statement[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_multiple_statements[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_irrelevant_condition[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_outside_if[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_nested_if[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_uninferable": "PASSED",
+            "tests/test_constraint.py::test_if_reassignment_in_body[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_elif_else_negates[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_reassignment_in_else[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_comprehension_shadow[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_function_shadow[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_function_call[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_reassignment_in_body[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision1[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision2[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision3[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision4[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_body[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_else[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_outside_if_exp[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_nested_if_exp[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_instance_attr[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_instance_attr_varname_collision[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_isinstance_equal_types": "PASSED",
+            "tests/test_constraint.py::test_isinstance_subtype": "PASSED",
+            "tests/test_constraint.py::test_isinstance_unrelated_types": "PASSED",
+            "tests/test_constraint.py::test_isinstance_supertype": "PASSED",
+            "tests/test_constraint.py::test_isinstance_multiple_inheritance": "PASSED",
+            "tests/test_constraint.py::test_isinstance_diamond_inheritance": "PASSED",
+            "tests/test_constraint.py::test_isinstance_keyword_arguments": "PASSED",
+            "tests/test_constraint.py::test_isinstance_extra_argument": "PASSED",
+            "tests/test_constraint.py::test_isinstance_classinfo_inference_error": "PASSED",
+            "tests/test_constraint.py::test_isinstance_uninferable_classinfo": "PASSED",
+            "tests/test_constraint.py::test_isinstance_mro_error": "PASSED",
+            "tests/test_constraint.py::test_isinstance_uninferable": "PASSED",
+            "tests/test_constraint.py::test_equality_callable": "PASSED",
+            "tests/test_constraint.py::test_equality_uninferable_operand": "PASSED",
+            "tests/test_constraint.py::test_equality_ambiguous_operand": "PASSED",
+            "tests/test_constraint.py::test_equality_fractions": "PASSED"
+          },
+          "passed_count": 40,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_equality_callable",
+            "test_equality_uninferable_operand",
+            "test_equality_ambiguous_operand",
+            "test_equality_fractions"
+          ],
+          "matched": [
+            [
+              "test_equality_callable",
+              "tests/test_constraint.py::test_equality_callable",
+              "PASSED"
+            ],
+            [
+              "test_equality_uninferable_operand",
+              "tests/test_constraint.py::test_equality_uninferable_operand",
+              "PASSED"
+            ],
+            [
+              "test_equality_ambiguous_operand",
+              "tests/test_constraint.py::test_equality_ambiguous_operand",
+              "PASSED"
+            ],
+            [
+              "test_equality_fractions",
+              "tests/test_constraint.py::test_equality_fractions",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "_collision[self.x != 3-None-3] PASSED [ 92%]\ntests/test_constraint.py::test_if_exp_instance_attr_varname_collision[3 == self.x-3-None] PASSED [ 93%]\ntests/test_constraint.py::test_if_exp_instance_attr_varname_collision[3 != self.x-None-3] PASSED [ 93%]\ntests/test_constraint.py::test_isinstance_equal_types PASSED             [ 93%]\ntests/test_constraint.py::test_isinstance_subtype PASSED                 [ 94%]\ntests/test_constraint.py::test_isinstance_unrelated_types PASSED         [ 94%]\ntests/test_constraint.py::test_isinstance_supertype PASSED               [ 95%]\ntests/test_constraint.py::test_isinstance_multiple_inheritance PASSED    [ 95%]\ntests/test_constraint.py::test_isinstance_diamond_inheritance PASSED     [ 95%]\ntests/test_constraint.py::test_isinstance_keyword_arguments PASSED       [ 96%]\ntests/test_constraint.py::test_isinstance_extra_argument PASSED          [ 96%]\ntests/test_constraint.py::test_isinstance_classinfo_inference_error PASSED [ 97%]\ntests/test_constraint.py::test_isinstance_uninferable_classinfo PASSED   [ 97%]\ntests/test_constraint.py::test_isinstance_mro_error PASSED               [ 97%]\ntests/test_constraint.py::test_isinstance_uninferable PASSED             [ 98%]\ntests/test_constraint.py::test_equality_callable PASSED                  [ 98%]\ntests/test_constraint.py::test_equality_uninferable_operand PASSED       [ 99%]\ntests/test_constraint.py::test_equality_ambiguous_operand PASSED         [ 99%]\ntests/test_constraint.py::test_equality_fractions PASSED                 [100%]\n\n============================= 247 passed in 0.67s ==============================\nTest execution completed!\nHEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_identity_constraint_basic",
+        "test_issubclass_constraint_basic",
+        "test_logical_not_constraint",
+        "test_logical_and_constraint",
+        "test_logical_or_invert_constraint",
+        "test_identity_constraint_inference",
+        "test_issubclass_constraint_inference",
+        "test_not_isinstance_inference"
+      ],
+      "noop": {
+        "exit_code": 2,
+        "parsed": {
+          "statuses": {},
+          "passed_count": 0,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_identity_constraint_basic",
+            "test_issubclass_constraint_basic",
+            "test_logical_not_constraint",
+            "test_logical_and_constraint",
+            "test_logical_or_invert_constraint",
+            "test_identity_constraint_inference",
+            "test_issubclass_constraint_inference",
+            "test_not_isinstance_inference"
+          ],
+          "matched": [],
+          "missing": [
+            "test_identity_constraint_basic",
+            "test_issubclass_constraint_basic",
+            "test_logical_not_constraint",
+            "test_logical_and_constraint",
+            "test_logical_or_invert_constraint",
+            "test_identity_constraint_inference",
+            "test_issubclass_constraint_inference",
+            "test_not_isinstance_inference"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving astroid.egg-info/\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_constraint_enhanced.py tests/test_gaps_coverage.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0\ncollecting ... collected 0 items / 2 errors\n\n=========================== short test summary info ============================\nERROR tests/test_constraint_enhanced.py\nERROR tests/test_gaps_coverage.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!\n============================== 2 errors in 0.21s ===============================\nHEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_constraint_enhanced.py\nRemoving tests/test_gaps_coverage.py\n/patches/tests.patch:17: trailing whitespace.\n    \n/patches/tests.patch:116: trailing whitespace.\n    \n/patches/tests.patch:129: trailing whitespace.\n    \n/patches/tests.patch:151: trailing whitespace.\n    # Gap 4: _matches returns True when the exact same node object is passed as both arguments, \n/patches/tests.patch:156: trailing whitespace.\n    \nwarning: 5 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_constraint_enhanced.py::test_identity_constraint_basic": "PASSED",
+            "tests/test_constraint_enhanced.py::test_issubclass_constraint_basic": "PASSED",
+            "tests/test_constraint_enhanced.py::test_logical_not_constraint": "PASSED",
+            "tests/test_constraint_enhanced.py::test_logical_and_constraint": "PASSED",
+            "tests/test_constraint_enhanced.py::test_logical_or_invert_constraint": "PASSED",
+            "tests/test_constraint_enhanced.py::test_identity_constraint_inference": "PASSED",
+            "tests/test_constraint_enhanced.py::test_issubclass_constraint_inference": "PASSED",
+            "tests/test_constraint_enhanced.py::test_not_isinstance_inference": "PASSED",
+            "tests/test_gaps_coverage.py::test_identity_constraint_is_not_gap1": "PASSED",
+            "tests/test_gaps_coverage.py::test_identity_constraint_rhs_gap2": "PASSED",
+            "tests/test_gaps_coverage.py::test_issubclass_constraint_tuple_gap3": "PASSED",
+            "tests/test_gaps_coverage.py::test_matches_identical_nodes_gap4": "PASSED"
+          },
+          "passed_count": 12,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_identity_constraint_basic",
+            "test_issubclass_constraint_basic",
+            "test_logical_not_constraint",
+            "test_logical_and_constraint",
+            "test_logical_or_invert_constraint",
+            "test_identity_constraint_inference",
+            "test_issubclass_constraint_inference",
+            "test_not_isinstance_inference"
+          ],
+          "matched": [
+            [
+              "test_identity_constraint_basic",
+              "tests/test_constraint_enhanced.py::test_identity_constraint_basic",
+              "PASSED"
+            ],
+            [
+              "test_issubclass_constraint_basic",
+              "tests/test_constraint_enhanced.py::test_issubclass_constraint_basic",
+              "PASSED"
+            ],
+            [
+              "test_logical_not_constraint",
+              "tests/test_constraint_enhanced.py::test_logical_not_constraint",
+              "PASSED"
+            ],
+            [
+              "test_logical_and_constraint",
+              "tests/test_constraint_enhanced.py::test_logical_and_constraint",
+              "PASSED"
+            ],
+            [
+              "test_logical_or_invert_constraint",
+              "tests/test_constraint_enhanced.py::test_logical_or_invert_constraint",
+              "PASSED"
+            ],
+            [
+              "test_identity_constraint_inference",
+              "tests/test_constraint_enhanced.py::test_identity_constraint_inference",
+              "PASSED"
+            ],
+            [
+              "test_issubclass_constraint_inference",
+              "tests/test_constraint_enhanced.py::test_issubclass_constraint_inference",
+              "PASSED"
+            ],
+            [
+              "test_not_isinstance_inference",
+              "tests/test_constraint_enhanced.py::test_not_isinstance_inference",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "e/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0\ncollecting ... collected 12 items\n\ntests/test_constraint_enhanced.py::test_identity_constraint_basic PASSED [  8%]\ntests/test_constraint_enhanced.py::test_issubclass_constraint_basic PASSED [ 16%]\ntests/test_constraint_enhanced.py::test_logical_not_constraint PASSED    [ 25%]\ntests/test_constraint_enhanced.py::test_logical_and_constraint PASSED    [ 33%]\ntests/test_constraint_enhanced.py::test_logical_or_invert_constraint PASSED [ 41%]\ntests/test_constraint_enhanced.py::test_identity_constraint_inference PASSED [ 50%]\ntests/test_constraint_enhanced.py::test_issubclass_constraint_inference PASSED [ 58%]\ntests/test_constraint_enhanced.py::test_not_isinstance_inference PASSED  [ 66%]\ntests/test_gaps_coverage.py::test_identity_constraint_is_not_gap1 PASSED [ 75%]\ntests/test_gaps_coverage.py::test_identity_constraint_rhs_gap2 PASSED    [ 83%]\ntests/test_gaps_coverage.py::test_issubclass_constraint_tuple_gap3 PASSED [ 91%]\ntests/test_gaps_coverage.py::test_matches_identical_nodes_gap4 PASSED    [100%]\n\n============================== 12 passed in 0.25s ==============================\nTest execution completed!\nHEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_constraint_enhanced.py\nRemoving tests/test_gaps_coverage.py\n/patches/tests.patch:17: trailing whitespace.\n    \n/patches/tests.patch:116: trailing whitespace.\n    \n/patches/tests.patch:129: trailing whitespace.\n    \n/patches/tests.patch:151: trailing whitespace.\n    # Gap 4: _matches returns True when the exact same node object is passed as both arguments, \n/patches/tests.patch:156: trailing whitespace.\n    \nwarning: 5 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_membership_constraint_list",
+        "test_membership_constraint_not_in_list",
+        "test_membership_constraint_dict",
+        "test_membership_constraint_uninferable_container",
+        "test_membership_constraint_unsupported_container",
+        "test_membership_constraint_uninferable_element",
+        "test_membership_constraint_dict_kwargs",
+        "test_membership_constraint_tuple_set"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_membership_constraint.py::test_membership_constraint_list": "FAILED",
+            "tests/test_membership_constraint.py::test_membership_constraint_not_in_list": "FAILED",
+            "tests/test_membership_constraint.py::test_membership_constraint_dict": "FAILED",
+            "tests/test_membership_constraint.py::test_membership_constraint_uninferable_container": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_unsupported_container": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_uninferable_element": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_dict_kwargs": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_tuple_set": "PASSED"
+          },
+          "passed_count": 5,
+          "failed_count": 3,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_membership_constraint_list",
+            "test_membership_constraint_not_in_list",
+            "test_membership_constraint_dict",
+            "test_membership_constraint_uninferable_container",
+            "test_membership_constraint_unsupported_container",
+            "test_membership_constraint_uninferable_element",
+            "test_membership_constraint_dict_kwargs",
+            "test_membership_constraint_tuple_set"
+          ],
+          "matched": [
+            [
+              "test_membership_constraint_list",
+              "tests/test_membership_constraint.py::test_membership_constraint_list",
+              "FAILED"
+            ],
+            [
+              "test_membership_constraint_not_in_list",
+              "tests/test_membership_constraint.py::test_membership_constraint_not_in_list",
+              "FAILED"
+            ],
+            [
+              "test_membership_constraint_dict",
+              "tests/test_membership_constraint.py::test_membership_constraint_dict",
+              "FAILED"
+            ],
+            [
+              "test_membership_constraint_uninferable_container",
+              "tests/test_membership_constraint.py::test_membership_constraint_uninferable_container",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_unsupported_container",
+              "tests/test_membership_constraint.py::test_membership_constraint_unsupported_container",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_uninferable_element",
+              "tests/test_membership_constraint.py::test_membership_constraint_uninferable_element",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_dict_kwargs",
+              "tests/test_membership_constraint.py::test_membership_constraint_dict_kwargs",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_tuple_set",
+              "tests/test_membership_constraint.py::test_membership_constraint_tuple_set",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "straint.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0\ncollecting ... collected 8 items\n\ntests/test_membership_constraint.py::test_membership_constraint_list FAILED [ 12%]\ntests/test_membership_constraint.py::test_membership_constraint_not_in_list FAILED [ 25%]\ntests/test_membership_constraint.py::test_membership_constraint_dict FAILED [ 37%]\ntests/test_membership_constraint.py::test_membership_constraint_uninferable_container PASSED [ 50%]\ntests/test_membership_constraint.py::test_membership_constraint_unsupported_container PASSED [ 62%]\ntests/test_membership_constraint.py::test_membership_constraint_uninferable_element PASSED [ 75%]\ntests/test_membership_constraint.py::test_membership_constraint_dict_kwargs PASSED [ 87%]\ntests/test_membership_constraint.py::test_membership_constraint_tuple_set PASSED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_membership_constraint.py::test_membership_constraint_list\nFAILED tests/test_membership_constraint.py::test_membership_constraint_not_in_list\nFAILED tests/test_membership_constraint.py::test_membership_constraint_dict\n========================= 3 failed, 5 passed in 0.25s ==========================\nHEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_membership_constraint.py\n/patches/tests.patch:19: trailing whitespace.\n    \n/patches/tests.patch:43: trailing whitespace.\n    \nwarning: 2 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_membership_constraint.py::test_membership_constraint_list": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_not_in_list": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_dict": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_uninferable_container": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_unsupported_container": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_uninferable_element": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_dict_kwargs": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_tuple_set": "PASSED"
+          },
+          "passed_count": 8,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_membership_constraint_list",
+            "test_membership_constraint_not_in_list",
+            "test_membership_constraint_dict",
+            "test_membership_constraint_uninferable_container",
+            "test_membership_constraint_unsupported_container",
+            "test_membership_constraint_uninferable_element",
+            "test_membership_constraint_dict_kwargs",
+            "test_membership_constraint_tuple_set"
+          ],
+          "matched": [
+            [
+              "test_membership_constraint_list",
+              "tests/test_membership_constraint.py::test_membership_constraint_list",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_not_in_list",
+              "tests/test_membership_constraint.py::test_membership_constraint_not_in_list",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_dict",
+              "tests/test_membership_constraint.py::test_membership_constraint_dict",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_uninferable_container",
+              "tests/test_membership_constraint.py::test_membership_constraint_uninferable_container",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_unsupported_container",
+              "tests/test_membership_constraint.py::test_membership_constraint_unsupported_container",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_uninferable_element",
+              "tests/test_membership_constraint.py::test_membership_constraint_uninferable_element",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_dict_kwargs",
+              "tests/test_membership_constraint.py::test_membership_constraint_dict_kwargs",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_tuple_set",
+              "tests/test_membership_constraint.py::test_membership_constraint_tuple_set",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "t 60547481 Fix namespace detection crash (#2949)\nRemoving astroid.egg-info/\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_membership_constraint.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0\ncollecting ... collected 8 items\n\ntests/test_membership_constraint.py::test_membership_constraint_list PASSED [ 12%]\ntests/test_membership_constraint.py::test_membership_constraint_not_in_list PASSED [ 25%]\ntests/test_membership_constraint.py::test_membership_constraint_dict PASSED [ 37%]\ntests/test_membership_constraint.py::test_membership_constraint_uninferable_container PASSED [ 50%]\ntests/test_membership_constraint.py::test_membership_constraint_unsupported_container PASSED [ 62%]\ntests/test_membership_constraint.py::test_membership_constraint_uninferable_element PASSED [ 75%]\ntests/test_membership_constraint.py::test_membership_constraint_dict_kwargs PASSED [ 87%]\ntests/test_membership_constraint.py::test_membership_constraint_tuple_set PASSED [100%]\n\n============================== 8 passed in 0.23s ===============================\nTest execution completed!\nHEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_membership_constraint.py\n/patches/tests.patch:19: trailing whitespace.\n    \n/patches/tests.patch:43: trailing whitespace.\n    \nwarning: 2 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "test_hasattr_constraint",
+        "test_callable_constraint",
+        "test_constraint_api_direct"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_constraint.py::test_if_single_statement[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_multiple_statements[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_irrelevant_condition[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_outside_if[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_nested_if[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_uninferable": "PASSED",
+            "tests/test_constraint.py::test_if_reassignment_in_body[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_elif_else_negates[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_reassignment_in_else[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_comprehension_shadow[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_function_shadow[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_function_call[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_reassignment_in_body[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision1[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision2[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision3[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision4[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_body[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_else[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_outside_if_exp[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_nested_if_exp[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_instance_attr[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_instance_attr_varname_collision[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_isinstance_equal_types": "PASSED",
+            "tests/test_constraint.py::test_isinstance_subtype": "PASSED",
+            "tests/test_constraint.py::test_isinstance_unrelated_types": "PASSED",
+            "tests/test_constraint.py::test_isinstance_supertype": "PASSED",
+            "tests/test_constraint.py::test_isinstance_multiple_inheritance": "PASSED",
+            "tests/test_constraint.py::test_isinstance_diamond_inheritance": "PASSED",
+            "tests/test_constraint.py::test_isinstance_keyword_arguments": "PASSED",
+            "tests/test_constraint.py::test_isinstance_extra_argument": "PASSED",
+            "tests/test_constraint.py::test_isinstance_classinfo_inference_error": "PASSED",
+            "tests/test_constraint.py::test_isinstance_uninferable_classinfo": "PASSED",
+            "tests/test_constraint.py::test_isinstance_mro_error": "PASSED",
+            "tests/test_constraint.py::test_isinstance_uninferable": "PASSED",
+            "tests/test_constraint.py::test_hasattr_constraint": "FAILED",
+            "tests/test_constraint.py::test_callable_constraint": "FAILED",
+            "tests/test_constraint.py::test_constraint_api_direct": "FAILED"
+          },
+          "passed_count": 36,
+          "failed_count": 3,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_hasattr_constraint",
+            "test_callable_constraint",
+            "test_constraint_api_direct"
+          ],
+          "matched": [
+            [
+              "test_hasattr_constraint",
+              "tests/test_constraint.py::test_hasattr_constraint",
+              "FAILED"
+            ],
+            [
+              "test_callable_constraint",
+              "tests/test_constraint.py::test_callable_constraint",
+              "FAILED"
+            ],
+            [
+              "test_constraint_api_direct",
+              "tests/test_constraint.py::test_constraint_api_direct",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "rtype PASSED               [ 92%]\ntests/test_constraint.py::test_isinstance_multiple_inheritance PASSED    [ 93%]\ntests/test_constraint.py::test_isinstance_diamond_inheritance PASSED     [ 94%]\ntests/test_constraint.py::test_isinstance_keyword_arguments PASSED       [ 94%]\ntests/test_constraint.py::test_isinstance_extra_argument PASSED          [ 95%]\ntests/test_constraint.py::test_isinstance_classinfo_inference_error PASSED [ 96%]\ntests/test_constraint.py::test_isinstance_uninferable_classinfo PASSED   [ 96%]\ntests/test_constraint.py::test_isinstance_mro_error PASSED               [ 97%]\ntests/test_constraint.py::test_isinstance_uninferable PASSED             [ 98%]\ntests/test_constraint.py::test_hasattr_constraint FAILED                 [ 98%]\ntests/test_constraint.py::test_callable_constraint FAILED                [ 99%]\ntests/test_constraint.py::test_constraint_api_direct FAILED              [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_constraint.py::test_hasattr_constraint - assert 2 == 1\nFAILED tests/test_constraint.py::test_callable_constraint - assert 2 == 1\nFAILED tests/test_constraint.py::test_constraint_api_direct - ImportError: ca...\n======================== 3 failed, 151 passed in 0.54s =========================\nHEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\n/patches/tests.patch:87: trailing whitespace.\n    \n/patches/tests.patch:92: trailing whitespace.\n    \n/patches/tests.patch:97: trailing whitespace.\n    \n/patches/tests.patch:106: trailing whitespace.\n    \n/patches/tests.patch:110: trailing whitespace.\n    \nwarning: squelched 3 whitespace errors\nwarning: 8 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_constraint.py::test_if_single_statement[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_multiple_statements[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_irrelevant_condition[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_outside_if[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_nested_if[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_uninferable": "PASSED",
+            "tests/test_constraint.py::test_if_reassignment_in_body[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_elif_else_negates[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_reassignment_in_else[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_comprehension_shadow[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_function_shadow[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_function_call[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_reassignment_in_body[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision1[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision2[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision3[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision4[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_body[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_else[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_outside_if_exp[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_nested_if_exp[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_instance_attr[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_instance_attr_varname_collision[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_isinstance_equal_types": "PASSED",
+            "tests/test_constraint.py::test_isinstance_subtype": "PASSED",
+            "tests/test_constraint.py::test_isinstance_unrelated_types": "PASSED",
+            "tests/test_constraint.py::test_isinstance_supertype": "PASSED",
+            "tests/test_constraint.py::test_isinstance_multiple_inheritance": "PASSED",
+            "tests/test_constraint.py::test_isinstance_diamond_inheritance": "PASSED",
+            "tests/test_constraint.py::test_isinstance_keyword_arguments": "PASSED",
+            "tests/test_constraint.py::test_isinstance_extra_argument": "PASSED",
+            "tests/test_constraint.py::test_isinstance_classinfo_inference_error": "PASSED",
+            "tests/test_constraint.py::test_isinstance_uninferable_classinfo": "PASSED",
+            "tests/test_constraint.py::test_isinstance_mro_error": "PASSED",
+            "tests/test_constraint.py::test_isinstance_uninferable": "PASSED",
+            "tests/test_constraint.py::test_hasattr_constraint": "PASSED",
+            "tests/test_constraint.py::test_callable_constraint": "PASSED",
+            "tests/test_constraint.py::test_constraint_api_direct": "PASSED"
+          },
+          "passed_count": 39,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_hasattr_constraint",
+            "test_callable_constraint",
+            "test_constraint_api_direct"
+          ],
+          "matched": [
+            [
+              "test_hasattr_constraint",
+              "tests/test_constraint.py::test_hasattr_constraint",
+              "PASSED"
+            ],
+            [
+              "test_callable_constraint",
+              "tests/test_constraint.py::test_callable_constraint",
+              "PASSED"
+            ],
+            [
+              "test_constraint_api_direct",
+              "tests/test_constraint.py::test_constraint_api_direct",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "ts/test_constraint.py::test_isinstance_equal_types PASSED             [ 90%]\ntests/test_constraint.py::test_isinstance_subtype PASSED                 [ 91%]\ntests/test_constraint.py::test_isinstance_unrelated_types PASSED         [ 92%]\ntests/test_constraint.py::test_isinstance_supertype PASSED               [ 92%]\ntests/test_constraint.py::test_isinstance_multiple_inheritance PASSED    [ 93%]\ntests/test_constraint.py::test_isinstance_diamond_inheritance PASSED     [ 94%]\ntests/test_constraint.py::test_isinstance_keyword_arguments PASSED       [ 94%]\ntests/test_constraint.py::test_isinstance_extra_argument PASSED          [ 95%]\ntests/test_constraint.py::test_isinstance_classinfo_inference_error PASSED [ 96%]\ntests/test_constraint.py::test_isinstance_uninferable_classinfo PASSED   [ 96%]\ntests/test_constraint.py::test_isinstance_mro_error PASSED               [ 97%]\ntests/test_constraint.py::test_isinstance_uninferable PASSED             [ 98%]\ntests/test_constraint.py::test_hasattr_constraint PASSED                 [ 98%]\ntests/test_constraint.py::test_callable_constraint PASSED                [ 99%]\ntests/test_constraint.py::test_constraint_api_direct PASSED              [100%]\n\n============================= 154 passed in 0.57s ==============================\nTest execution completed!\nHEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\n/patches/tests.patch:87: trailing whitespace.\n    \n/patches/tests.patch:92: trailing whitespace.\n    \n/patches/tests.patch:97: trailing whitespace.\n    \n/patches/tests.patch:106: trailing whitespace.\n    \n/patches/tests.patch:110: trailing whitespace.\n    \nwarning: squelched 3 whitespace errors\nwarning: 8 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "astroid/constraint.py"
+      ],
+      "output_tail": " for clarity\n                if isinstance(operand, nodes.Const) and operand.value is None:\n                    return None\n                negate = (op == \"is\" and negate) or (op == \"is not\" and not negate)\n                return cls(node=node, operand=operand, negate=negate)\n        return None\n\n    def satisfied_by(self, inferred: InferenceResult) -> bool:\n        \"\"\"Return True if the constraint is satisfied.\"\"\"\n        if inferred is util.Uninferable:\n            return True\n        operand_inferred = util.safe_infer(self.operand)\n        if operand_inferred is util.Uninferable or operand_inferred is None:\n            return True\n        return self.negate ^ _matches(inferred, operand_inferred)\n\n\nclass IssubclassConstraint(Constraint):\n    \"\"\"Represents an \"issubclass(x, y)\" constraint.\"\"\"\n\n    def __init__(\n        self, node: nodes.NodeNG, classinfo: nodes.NodeNG, negate: bool\n    ) -> None:\n        super().__init__(node=node, negate=negate)\n        self.classinfo = classinfo\n\n    @classmethod\n    def match(\n        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False\n    ) -> Self | None:\n        \"\"\"Return a new constraint for node if expr matches \"issubclass(x, y)\".\"\"\"\n        if (\n            isinstance(expr, nodes.Call)\n            and isinstance(expr.func, nodes.Name)\n            and expr.func.name == \"issubclass\"\n            and not expr.keywords\n            and len(expr.args) == 2\n            and _matches(expr.args[0], node)\n        ):\n            return cls(node=node, classinfo=expr.args[1], negate=negate)\n        return None\n\n    def satisfied_by(self, inferred: InferenceResult) -> bool:\n        \"\"\"Return True if the constraint is satisfied.\"\"\"\n        if inferred is util.Uninferable:\n            return True\n        try:\n            types = helpers.class_or_tuple_to_container(self.classinfo)\n--\n        BooleanConstraint,\n        TypeConstraint,\n<<<<<<< HEAD\n        IdentityConstraint,\n        IssubclassConstraint,\n=======\n        EqualityConstraint,\n>>>>>>> __f1\n    )\n)\n\"\"\"All supported constraint types.\"\"\"\n\n\ndef _matches(node1: nodes.NodeNG | bases.Proxy, node2: nodes.NodeNG) -> bool:\n    \"\"\"Returns True if the two nodes match.\"\"\"\n    if isinstance(node1, nodes.Name) and isinstance(node2, nodes.Name):\n        return node1.name == node2.name\n    if isinstance(node1, nodes.Attribute) and isinstance(node2, nodes.Attribute):\n        return node1.attrname == node2.attrname and _matches(node1.expr, node2.expr)\n    if isinstance(node1, nodes.Const) and isinstance(node2, nodes.Const):\n        return node1.value == node2.value\n    if node1 is node2:\n        return True\n\n    return False\n\n\ndef _match_constraint(\n    node: _NameNodes, expr: nodes.NodeNG, invert: bool = False\n) -> Iterator[Constraint]:\n    \"\"\"Yields all constraint patterns for node that match.\"\"\"\n    if isinstance(expr, nodes.UnaryOp) and expr.op == \"not\":\n        yield from _match_constraint(node, expr.operand, invert=not invert)\n        return\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "astroid/constraint.py"
+      ],
+      "output_tail": "er)\n        if container_inferred is util.Uninferable or container_inferred is None:\n            return True\n\n        if isinstance(container_inferred, (nodes.List, nodes.Tuple, nodes.Set)):\n            for elt in container_inferred.elts:\n                elt_inferred = util.safe_infer(elt)\n                if elt_inferred is util.Uninferable:\n                    return True  # Unsure\n                if elt_inferred is not None and _matches(inferred, elt_inferred):\n                    return not self.negate\n            return self.negate\n\n        if isinstance(container_inferred, nodes.Dict):\n            for key, _ in container_inferred.items:\n                if key is None:\n                    return True  # Unsure about **kwargs\n                key_inferred = util.safe_infer(key)\n                if key_inferred is util.Uninferable:\n                    return True  # Unsure\n                if key_inferred is not None and _matches(inferred, key_inferred):\n                    return not self.negate\n            return self.negate\n=======\n        \"\"\"Return a new constraint for node if expr matches one of these patterns:\n\n        - \"node == operand\" or \"operand == node\": use given negate value\n        - \"node != operand\" or \"operand != node\": flip negate value\n\n        Return None if no pattern matches.\n        \"\"\"\n        if isinstance(expr, nodes.Compare) and len(expr.ops) == 1:\n            left = expr.left\n            op, right = expr.ops[0]\n            matches_left = _matches(left, node)\n\n--\n\n\n<<<<<<< HEAD\n\n=======\n>>>>>>> __f1\ndef get_constraints(\n    expr: _NameNodes, frame: nodes.LocalsDictNodeNG\n) -> dict[nodes.If | nodes.IfExp, set[Constraint]]:\n    \"\"\"Returns the constraints for the given expression.\n\n    The returned dictionary maps the node where the constraint was generated to the\n    corresponding constraint(s).\n\n    Constraints are computed statically by analysing the code surrounding expr.\n    Currently this only supports constraints generated from if conditions.\n    \"\"\"\n    current_node: nodes.NodeNG | None = expr\n    constraints_mapping: dict[nodes.If | nodes.IfExp, set[Constraint]] = {}\n    while current_node is not None and current_node is not frame:\n        parent = current_node.parent\n        if isinstance(parent, (nodes.If, nodes.IfExp)):\n            branch, _ = parent.locate_child(current_node)\n            constraints: set[Constraint] | None = None\n            if branch == \"body\":\n                constraints = set(_match_constraint(expr, parent.test))\n            elif branch == \"orelse\":\n                constraints = set(_match_constraint(expr, parent.test, invert=True))\n\n            if constraints:\n                constraints_mapping[parent] = constraints\n        current_node = parent\n\n    return constraints_mapping\n\n\nALL_CONSTRAINT_CLASSES = frozenset(\n    (\n        NoneConstraint,\n        BooleanConstraint,\n        TypeConstraint,\n<<<<<<< HEAD\n        MembershipConstraint,\n=======\n        EqualityConstraint,\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "astroid/constraint.py"
+      ],
+      "output_tail": "  and isinstance(expr.func, nodes.Name)\n            and expr.func.name == \"hasattr\"\n            and not expr.keywords\n            and len(expr.args) == 2\n            and _matches(expr.args[0], node)\n            and isinstance(expr.args[1], nodes.Const)\n            and isinstance(expr.args[1].value, str)\n        ):\n            return cls(node=node, attr_name=expr.args[1].value, negate=negate)\n        return None\n\n    def satisfied_by(self, value: InferenceResult) -> bool:\n        \"\"\"Return True for uninferable results, or depending on negate flag:\n\n        - negate=False: satisfied when value has the specified attribute.\n        - negate=True: satisfied when value does not have the specified attribute.\n        \"\"\"\n        if value is util.Uninferable:\n            return True\n        try:\n            value.getattr(self.attr_name)\n            has_attr = True\n        except (ResolveError, AttributeError):\n            has_attr = False\n        return self.negate ^ has_attr\n\n\nclass CallableConstraint(Constraint):\n    \"\"\"Represents a \"callable(x)\" or \"not callable(x)\" constraint.\"\"\"\n\n    @classmethod\n    def match(\n        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False\n    ) -> Self | None:\n        \"\"\"Return a new constraint for node if expr matches \"callable(x)\".\"\"\"\n        if (\n            isinstance(expr, nodes.Call)\n            and isinstance(expr.func, nodes.Name)\n            and expr.func.name == \"callable\"\n            and not expr.keywords\n            and len(expr.args) == 1\n            and _matches(expr.args[0], node)\n        ):\n            return cls(node=node, negate=negate)\n        return None\n\n    def satisfied_by(self, value: InferenceResult) -> bool:\n--\n        BooleanConstraint,\n        TypeConstraint,\n<<<<<<< HEAD\n        AttributeConstraint,\n        CallableConstraint,\n=======\n        EqualityConstraint,\n>>>>>>> __f1\n    )\n)\n\"\"\"All supported constraint types.\"\"\"\n\n\ndef _matches(node1: nodes.NodeNG | bases.Proxy, node2: nodes.NodeNG) -> bool:\n    \"\"\"Returns True if the two nodes match.\"\"\"\n    if isinstance(node1, nodes.Name) and isinstance(node2, nodes.Name):\n        return node1.name == node2.name\n    if isinstance(node1, nodes.Attribute) and isinstance(node2, nodes.Attribute):\n        return node1.attrname == node2.attrname and _matches(node1.expr, node2.expr)\n    if isinstance(node1, nodes.Const) and isinstance(node2, nodes.Const):\n        return node1.value == node2.value\n\n    return False\n\n\ndef _match_constraint(\n    node: _NameNodes, expr: nodes.NodeNG, invert: bool = False\n) -> Iterator[Constraint]:\n    \"\"\"Yields all constraint patterns for node that match.\"\"\"\n    if expr is None:\n        return\n    if isinstance(expr, nodes.UnaryOp) and expr.op == \"not\":\n        yield from _match_constraint(node, expr.operand, not invert)\n        return\n    for constraint_cls in ALL_CONSTRAINT_CLASSES:\n        constraint = constraint_cls.match(node, expr, invert)\n        if constraint:\n            yield constraint\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "astroid/constraint.py"
+      ],
+      "output_tail": "eft or _matches(right, node)):\n                operand = right if matches_left else left\n                # Avoid overlapping with NoneConstraint for clarity\n                if isinstance(operand, nodes.Const) and operand.value is None:\n                    return None\n                negate = (op == \"is\" and negate) or (op == \"is not\" and not negate)\n                return cls(node=node, operand=operand, negate=negate)\n>>>>>>> __f1\n        return None\n\n    def satisfied_by(self, inferred: InferenceResult) -> bool:\n        \"\"\"Return True if the constraint is satisfied.\"\"\"\n        if inferred is util.Uninferable:\n            return True\n<<<<<<< HEAD\n\n        container_inferred = util.safe_infer(self.container)\n        if container_inferred is util.Uninferable or container_inferred is None:\n            return True\n\n        if isinstance(container_inferred, (nodes.List, nodes.Tuple, nodes.Set)):\n            for elt in container_inferred.elts:\n                elt_inferred = util.safe_infer(elt)\n                if elt_inferred is util.Uninferable:\n                    return True  # Unsure\n                if elt_inferred is not None and _matches(inferred, elt_inferred):\n                    return not self.negate\n            return self.negate\n\n        if isinstance(container_inferred, nodes.Dict):\n            for key, _ in container_inferred.items:\n                if key is None:\n                    return True  # Unsure about **kwargs\n                key_inferred = util.safe_infer(key)\n                if key_inferred is util.Uninferable:\n                    return True  # Unsure\n                if key_inferred is not None and _matches(inferred, key_inferred):\n                    return not self.negate\n            return self.negate\n\n        return True\n\n\n=======\n        operand_inferred = util.safe_infer(self.operand)\n        if operand_inferred is util.Uninferable or operand_inferred is None:\n            return True\n        return self.negate ^ _matches(inferred, operand_inferred)\n\n\nclass IssubclassConstraint(Constraint):\n    \"\"\"Represents an \"issubclass(x, y)\" constraint.\"\"\"\n\n    def __init__(\n        self, node: nodes.NodeNG, classinfo: nodes.NodeNG, negate: bool\n    ) -> None:\n        super().__init__(node=node, negate=negate)\n        self.classinfo = classinfo\n\n    @classmethod\n    def match(\n        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False\n    ) -> Self | None:\n        \"\"\"Return a new constraint for node if expr matches \"issubclass(x, y)\".\"\"\"\n        if (\n--\n        BooleanConstraint,\n        TypeConstraint,\n<<<<<<< HEAD\n        MembershipConstraint,\n=======\n        IdentityConstraint,\n        IssubclassConstraint,\n>>>>>>> __f1\n    )\n)\n\"\"\"All supported constraint types.\"\"\"\n\n\ndef _matches(node1: nodes.NodeNG | bases.Proxy, node2: nodes.NodeNG) -> bool:\n    \"\"\"Returns True if the two nodes match.\"\"\"\n    if isinstance(node1, nodes.Name) and isinstance(node2, nodes.Name):\n        return node1.name == node2.name\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "astroid/constraint.py"
+      ],
+      "output_tail": ", nodes.Const)\n            and isinstance(expr.args[1].value, str)\n        ):\n            return cls(node=node, attr_name=expr.args[1].value, negate=negate)\n        return None\n\n    def satisfied_by(self, value: InferenceResult) -> bool:\n        \"\"\"Return True for uninferable results, or depending on negate flag:\n\n        - negate=False: satisfied when value has the specified attribute.\n        - negate=True: satisfied when value does not have the specified attribute.\n        \"\"\"\n        if value is util.Uninferable:\n            return True\n        try:\n            value.getattr(self.attr_name)\n            has_attr = True\n        except (ResolveError, AttributeError):\n            has_attr = False\n        return self.negate ^ has_attr\n\n\nclass CallableConstraint(Constraint):\n    \"\"\"Represents a \"callable(x)\" or \"not callable(x)\" constraint.\"\"\"\n\n    @classmethod\n    def match(\n        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False\n    ) -> Self | None:\n        \"\"\"Return a new constraint for node if expr matches \"callable(x)\".\"\"\"\n        if (\n            isinstance(expr, nodes.Call)\n            and isinstance(expr.func, nodes.Name)\n            and expr.func.name == \"callable\"\n            and not expr.keywords\n            and len(expr.args) == 1\n            and _matches(expr.args[0], node)\n        ):\n            return cls(node=node, negate=negate)\n        return None\n\n    def satisfied_by(self, value: InferenceResult) -> bool:\n--\n        BooleanConstraint,\n        TypeConstraint,\n<<<<<<< HEAD\n        AttributeConstraint,\n        CallableConstraint,\n=======\n        IdentityConstraint,\n        IssubclassConstraint,\n>>>>>>> __f1\n    )\n)\n\"\"\"All supported constraint types.\"\"\"\n\n\ndef _matches(node1: nodes.NodeNG | bases.Proxy, node2: nodes.NodeNG) -> bool:\n    \"\"\"Returns True if the two nodes match.\"\"\"\n    if isinstance(node1, nodes.Name) and isinstance(node2, nodes.Name):\n        return node1.name == node2.name\n    if isinstance(node1, nodes.Attribute) and isinstance(node2, nodes.Attribute):\n        return node1.attrname == node2.attrname and _matches(node1.expr, node2.expr)\n    if isinstance(node1, nodes.Const) and isinstance(node2, nodes.Const):\n        return node1.value == node2.value\n    if node1 is node2:\n        return True\n\n    return False\n\n\ndef _match_constraint(\n    node: _NameNodes, expr: nodes.NodeNG, invert: bool = False\n) -> Iterator[Constraint]:\n    \"\"\"Yields all constraint patterns for node that match.\"\"\"\n<<<<<<< HEAD\n    if expr is None:\n        return\n    if isinstance(expr, nodes.UnaryOp) and expr.op == \"not\":\n        yield from _match_constraint(node, expr.operand, not invert)\n        return\n=======\n    if isinstance(expr, nodes.UnaryOp) and expr.op == \"not\":\n        yield from _match_constraint(node, expr.operand, invert=not invert)\n        return\n\n    if isinstance(expr, nodes.BoolOp):\n        if (expr.op == \"and\" and not invert) or (expr.op == \"or\" and invert):\n            for value in expr.values:\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "astroid/constraint.py"
+      ],
+      "output_tail": "smethod\n    @abstractmethod\n    def match(\n        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False\n    ) -> Self | None:\n        \"\"\"Return a new constraint for node matched from expr, if expr matches\n        the constraint pattern.\n\n        If negate is True, negate the constraint.\n        \"\"\"\n\n    @abstractmethod\n    def satisfied_by(self, value: InferenceResult) -> bool:\n        \"\"\"Return True if this constraint is satisfied by the given inferred value.\"\"\"\n\n\nclass NoneConstraint(Constraint):\n    \"\"\"Represents an \"is None\" or \"is not None\" constraint.\"\"\"\n\n    CONST_NONE: nodes.Const = nodes.Const(None)\n\n    @classmethod\n--\n\n\n<<<<<<< HEAD\nclass AttributeConstraint(Constraint):\n    \"\"\"Represents a \"hasattr(x, 'attr')\" or \"not hasattr(x, 'attr')\" constraint.\"\"\"\n\n    def __init__(self, node: nodes.NodeNG, attr_name: str, negate: bool) -> None:\n        super().__init__(node=node, negate=negate)\n        self.attr_name = attr_name\n=======\n\nclass MembershipConstraint(Constraint):\n    \"\"\"Represents an \"in\" or \"not in\" constraint.\"\"\"\n\n    def __init__(self, node: nodes.NodeNG, container: nodes.NodeNG, negate: bool) -> None:\n        super().__init__(node=node, negate=negate)\n        self.container = container\n>>>>>>> __f1\n\n    @classmethod\n    def match(\n        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False\n    ) -> Self | None:\n<<<<<<< HEAD\n        \"\"\"Return a new constraint for node if expr matches \"hasattr(x, 'attr')\".\"\"\"\n        if (\n            isinstance(expr, nodes.Call)\n            and isinstance(expr.func, nodes.Name)\n            and expr.func.name == \"hasattr\"\n            and not expr.keywords\n            and len(expr.args) == 2\n            and _matches(expr.args[0], node)\n            and isinstance(expr.args[1], nodes.Const)\n            and isinstance(expr.args[1].value, str)\n        ):\n            return cls(node=node, attr_name=expr.args[1].value, negate=negate)\n        return None\n\n    def satisfied_by(self, value: InferenceResult) -> bool:\n        \"\"\"Return True for uninferable results, or depending on negate flag:\n\n        - negate=False: satisfied when value has the specified attribute.\n        - negate=True: satisfied when value does not have the specified attribute.\n        \"\"\"\n        if value is util.Uninferable:\n            return True\n        try:\n            value.getattr(self.attr_name)\n            has_attr = True\n        except (ResolveError, AttributeError):\n            has_attr = False\n        return self.negate ^ has_attr\n\n\nclass CallableConstraint(Constraint):\n    \"\"\"Represents a \"callable(x)\" or \"not callable(x)\" constraint.\"\"\"\n\n    @classmethod\n    def match(\n        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False\n    ) -> Self | None:\n        \"\"\"Return a new constraint for node if expr matches \"callable(x)\".\"\"\"\n        if (\n            isinstance(expr, nodes.Call)\n            and isinstance(expr.func, nodes.Name)\n            and expr.func.name == \"callable\"\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_equality_callable",
+          "test_equality_uninferable_operand",
+          "test_equality_ambiguous_operand",
+          "test_equality_fractions"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_constraint.py::test_if_single_statement[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_multiple_statements[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_irrelevant_condition[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_outside_if[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_nested_if[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_uninferable": "PASSED",
+            "tests/test_constraint.py::test_if_reassignment_in_body[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_elif_else_negates[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_reassignment_in_else[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_comprehension_shadow[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_function_shadow[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_function_call[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_reassignment_in_body[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision1[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision2[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision3[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision4[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_body[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_else[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_outside_if_exp[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_nested_if_exp[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_instance_attr[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_instance_attr_varname_collision[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_isinstance_equal_types": "PASSED",
+            "tests/test_constraint.py::test_isinstance_subtype": "PASSED",
+            "tests/test_constraint.py::test_isinstance_unrelated_types": "PASSED",
+            "tests/test_constraint.py::test_isinstance_supertype": "PASSED",
+            "tests/test_constraint.py::test_isinstance_multiple_inheritance": "PASSED",
+            "tests/test_constraint.py::test_isinstance_diamond_inheritance": "PASSED",
+            "tests/test_constraint.py::test_isinstance_keyword_arguments": "PASSED",
+            "tests/test_constraint.py::test_isinstance_extra_argument": "PASSED",
+            "tests/test_constraint.py::test_isinstance_classinfo_inference_error": "PASSED",
+            "tests/test_constraint.py::test_isinstance_uninferable_classinfo": "PASSED",
+            "tests/test_constraint.py::test_isinstance_mro_error": "PASSED",
+            "tests/test_constraint.py::test_isinstance_uninferable": "PASSED",
+            "tests/test_constraint.py::test_equality_callable": "PASSED",
+            "tests/test_constraint.py::test_equality_uninferable_operand": "PASSED",
+            "tests/test_constraint.py::test_equality_ambiguous_operand": "PASSED",
+            "tests/test_constraint.py::test_equality_fractions": "PASSED"
+          },
+          "passed_count": 40,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_equality_callable",
+            "test_equality_uninferable_operand",
+            "test_equality_ambiguous_operand",
+            "test_equality_fractions"
+          ],
+          "matched": [
+            [
+              "test_equality_callable",
+              "tests/test_constraint.py::test_equality_callable",
+              "PASSED"
+            ],
+            [
+              "test_equality_uninferable_operand",
+              "tests/test_constraint.py::test_equality_uninferable_operand",
+              "PASSED"
+            ],
+            [
+              "test_equality_ambiguous_operand",
+              "tests/test_constraint.py::test_equality_ambiguous_operand",
+              "PASSED"
+            ],
+            [
+              "test_equality_fractions",
+              "tests/test_constraint.py::test_equality_fractions",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "est_constraint.py::test_isinstance_supertype PASSED               [ 95%]\ntests/test_constraint.py::test_isinstance_multiple_inheritance PASSED    [ 95%]\ntests/test_constraint.py::test_isinstance_diamond_inheritance PASSED     [ 95%]\ntests/test_constraint.py::test_isinstance_keyword_arguments PASSED       [ 96%]\ntests/test_constraint.py::test_isinstance_extra_argument PASSED          [ 96%]\ntests/test_constraint.py::test_isinstance_classinfo_inference_error PASSED [ 97%]\ntests/test_constraint.py::test_isinstance_uninferable_classinfo PASSED   [ 97%]\ntests/test_constraint.py::test_isinstance_mro_error PASSED               [ 97%]\ntests/test_constraint.py::test_isinstance_uninferable PASSED             [ 98%]\ntests/test_constraint.py::test_equality_callable PASSED                  [ 98%]\ntests/test_constraint.py::test_equality_uninferable_operand PASSED       [ 99%]\ntests/test_constraint.py::test_equality_ambiguous_operand PASSED         [ 99%]\ntests/test_constraint.py::test_equality_fractions PASSED                 [100%]\n\n============================= 247 passed in 0.67s ==============================\nTest execution completed!\nHEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_identity_constraint_basic",
+          "test_issubclass_constraint_basic",
+          "test_logical_not_constraint",
+          "test_logical_and_constraint",
+          "test_logical_or_invert_constraint",
+          "test_identity_constraint_inference",
+          "test_issubclass_constraint_inference",
+          "test_not_isinstance_inference"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_constraint_enhanced.py::test_identity_constraint_basic": "PASSED",
+            "tests/test_constraint_enhanced.py::test_issubclass_constraint_basic": "PASSED",
+            "tests/test_constraint_enhanced.py::test_logical_not_constraint": "PASSED",
+            "tests/test_constraint_enhanced.py::test_logical_and_constraint": "PASSED",
+            "tests/test_constraint_enhanced.py::test_logical_or_invert_constraint": "PASSED",
+            "tests/test_constraint_enhanced.py::test_identity_constraint_inference": "PASSED",
+            "tests/test_constraint_enhanced.py::test_issubclass_constraint_inference": "PASSED",
+            "tests/test_constraint_enhanced.py::test_not_isinstance_inference": "PASSED",
+            "tests/test_gaps_coverage.py::test_identity_constraint_is_not_gap1": "PASSED",
+            "tests/test_gaps_coverage.py::test_identity_constraint_rhs_gap2": "PASSED",
+            "tests/test_gaps_coverage.py::test_issubclass_constraint_tuple_gap3": "PASSED",
+            "tests/test_gaps_coverage.py::test_matches_identical_nodes_gap4": "PASSED"
+          },
+          "passed_count": 12,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_identity_constraint_basic",
+            "test_issubclass_constraint_basic",
+            "test_logical_not_constraint",
+            "test_logical_and_constraint",
+            "test_logical_or_invert_constraint",
+            "test_identity_constraint_inference",
+            "test_issubclass_constraint_inference",
+            "test_not_isinstance_inference"
+          ],
+          "matched": [
+            [
+              "test_identity_constraint_basic",
+              "tests/test_constraint_enhanced.py::test_identity_constraint_basic",
+              "PASSED"
+            ],
+            [
+              "test_issubclass_constraint_basic",
+              "tests/test_constraint_enhanced.py::test_issubclass_constraint_basic",
+              "PASSED"
+            ],
+            [
+              "test_logical_not_constraint",
+              "tests/test_constraint_enhanced.py::test_logical_not_constraint",
+              "PASSED"
+            ],
+            [
+              "test_logical_and_constraint",
+              "tests/test_constraint_enhanced.py::test_logical_and_constraint",
+              "PASSED"
+            ],
+            [
+              "test_logical_or_invert_constraint",
+              "tests/test_constraint_enhanced.py::test_logical_or_invert_constraint",
+              "PASSED"
+            ],
+            [
+              "test_identity_constraint_inference",
+              "tests/test_constraint_enhanced.py::test_identity_constraint_inference",
+              "PASSED"
+            ],
+            [
+              "test_issubclass_constraint_inference",
+              "tests/test_constraint_enhanced.py::test_issubclass_constraint_inference",
+              "PASSED"
+            ],
+            [
+              "test_not_isinstance_inference",
+              "tests/test_constraint_enhanced.py::test_not_isinstance_inference",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "straint_inference PASSED [ 50%]\ntests/test_constraint_enhanced.py::test_issubclass_constraint_inference PASSED [ 58%]\ntests/test_constraint_enhanced.py::test_not_isinstance_inference PASSED  [ 66%]\ntests/test_gaps_coverage.py::test_identity_constraint_is_not_gap1 PASSED [ 75%]\ntests/test_gaps_coverage.py::test_identity_constraint_rhs_gap2 PASSED    [ 83%]\ntests/test_gaps_coverage.py::test_issubclass_constraint_tuple_gap3 PASSED [ 91%]\ntests/test_gaps_coverage.py::test_matches_identical_nodes_gap4 PASSED    [100%]\n\n============================== 12 passed in 0.25s ==============================\nTest execution completed!\nHEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_constraint_enhanced.py\nRemoving tests/test_gaps_coverage.py\n/patches/feature2_tests.patch:17: trailing whitespace.\n    \n/patches/feature2_tests.patch:116: trailing whitespace.\n    \n/patches/feature2_tests.patch:129: trailing whitespace.\n    \n/patches/feature2_tests.patch:151: trailing whitespace.\n    # Gap 4: _matches returns True when the exact same node object is passed as both arguments, \n/patches/feature2_tests.patch:156: trailing whitespace.\n    \nwarning: 5 lines add whitespace errors.\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_membership_constraint_list",
+          "test_membership_constraint_not_in_list",
+          "test_membership_constraint_dict",
+          "test_membership_constraint_uninferable_container",
+          "test_membership_constraint_unsupported_container",
+          "test_membership_constraint_uninferable_element",
+          "test_membership_constraint_dict_kwargs",
+          "test_membership_constraint_tuple_set"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_membership_constraint.py::test_membership_constraint_list": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_not_in_list": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_dict": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_uninferable_container": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_unsupported_container": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_uninferable_element": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_dict_kwargs": "PASSED",
+            "tests/test_membership_constraint.py::test_membership_constraint_tuple_set": "PASSED"
+          },
+          "passed_count": 8,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_membership_constraint_list",
+            "test_membership_constraint_not_in_list",
+            "test_membership_constraint_dict",
+            "test_membership_constraint_uninferable_container",
+            "test_membership_constraint_unsupported_container",
+            "test_membership_constraint_uninferable_element",
+            "test_membership_constraint_dict_kwargs",
+            "test_membership_constraint_tuple_set"
+          ],
+          "matched": [
+            [
+              "test_membership_constraint_list",
+              "tests/test_membership_constraint.py::test_membership_constraint_list",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_not_in_list",
+              "tests/test_membership_constraint.py::test_membership_constraint_not_in_list",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_dict",
+              "tests/test_membership_constraint.py::test_membership_constraint_dict",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_uninferable_container",
+              "tests/test_membership_constraint.py::test_membership_constraint_uninferable_container",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_unsupported_container",
+              "tests/test_membership_constraint.py::test_membership_constraint_unsupported_container",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_uninferable_element",
+              "tests/test_membership_constraint.py::test_membership_constraint_uninferable_element",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_dict_kwargs",
+              "tests/test_membership_constraint.py::test_membership_constraint_dict_kwargs",
+              "PASSED"
+            ],
+            [
+              "test_membership_constraint_tuple_set",
+              "tests/test_membership_constraint.py::test_membership_constraint_tuple_set",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": ": /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0\ncollecting ... collected 8 items\n\ntests/test_membership_constraint.py::test_membership_constraint_list PASSED [ 12%]\ntests/test_membership_constraint.py::test_membership_constraint_not_in_list PASSED [ 25%]\ntests/test_membership_constraint.py::test_membership_constraint_dict PASSED [ 37%]\ntests/test_membership_constraint.py::test_membership_constraint_uninferable_container PASSED [ 50%]\ntests/test_membership_constraint.py::test_membership_constraint_unsupported_container PASSED [ 62%]\ntests/test_membership_constraint.py::test_membership_constraint_uninferable_element PASSED [ 75%]\ntests/test_membership_constraint.py::test_membership_constraint_dict_kwargs PASSED [ 87%]\ntests/test_membership_constraint.py::test_membership_constraint_tuple_set PASSED [100%]\n\n============================== 8 passed in 0.24s ===============================\nTest execution completed!\nHEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_membership_constraint.py\n/patches/feature3_tests.patch:19: trailing whitespace.\n    \n/patches/feature3_tests.patch:43: trailing whitespace.\n    \nwarning: 2 lines add whitespace errors.\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_hasattr_constraint",
+          "test_callable_constraint",
+          "test_constraint_api_direct"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_constraint.py::test_if_single_statement[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_multiple_statements[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_irrelevant_condition[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_outside_if[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_nested_if[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_uninferable": "PASSED",
+            "tests/test_constraint.py::test_if_reassignment_in_body[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_elif_else_negates[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_reassignment_in_else[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_comprehension_shadow[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_function_shadow[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_function_call[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_reassignment_in_body[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision1[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision2[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision3[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_instance_attr_varname_collision4[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_body[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_else[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_outside_if_exp[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_nested_if_exp[x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_instance_attr[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_if_exp_instance_attr_varname_collision[self.x-3-None]": "PASSED",
+            "tests/test_constraint.py::test_isinstance_equal_types": "PASSED",
+            "tests/test_constraint.py::test_isinstance_subtype": "PASSED",
+            "tests/test_constraint.py::test_isinstance_unrelated_types": "PASSED",
+            "tests/test_constraint.py::test_isinstance_supertype": "PASSED",
+            "tests/test_constraint.py::test_isinstance_multiple_inheritance": "PASSED",
+            "tests/test_constraint.py::test_isinstance_diamond_inheritance": "PASSED",
+            "tests/test_constraint.py::test_isinstance_keyword_arguments": "PASSED",
+            "tests/test_constraint.py::test_isinstance_extra_argument": "PASSED",
+            "tests/test_constraint.py::test_isinstance_classinfo_inference_error": "PASSED",
+            "tests/test_constraint.py::test_isinstance_uninferable_classinfo": "PASSED",
+            "tests/test_constraint.py::test_isinstance_mro_error": "PASSED",
+            "tests/test_constraint.py::test_isinstance_uninferable": "PASSED",
+            "tests/test_constraint.py::test_hasattr_constraint": "PASSED",
+            "tests/test_constraint.py::test_callable_constraint": "PASSED",
+            "tests/test_constraint.py::test_constraint_api_direct": "PASSED"
+          },
+          "passed_count": 39,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_hasattr_constraint",
+            "test_callable_constraint",
+            "test_constraint_api_direct"
+          ],
+          "matched": [
+            [
+              "test_hasattr_constraint",
+              "tests/test_constraint.py::test_hasattr_constraint",
+              "PASSED"
+            ],
+            [
+              "test_callable_constraint",
+              "tests/test_constraint.py::test_callable_constraint",
+              "PASSED"
+            ],
+            [
+              "test_constraint_api_direct",
+              "tests/test_constraint.py::test_constraint_api_direct",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "     [ 94%]\ntests/test_constraint.py::test_isinstance_extra_argument PASSED          [ 95%]\ntests/test_constraint.py::test_isinstance_classinfo_inference_error PASSED [ 96%]\ntests/test_constraint.py::test_isinstance_uninferable_classinfo PASSED   [ 96%]\ntests/test_constraint.py::test_isinstance_mro_error PASSED               [ 97%]\ntests/test_constraint.py::test_isinstance_uninferable PASSED             [ 98%]\ntests/test_constraint.py::test_hasattr_constraint PASSED                 [ 98%]\ntests/test_constraint.py::test_callable_constraint PASSED                [ 99%]\ntests/test_constraint.py::test_constraint_api_direct PASSED              [100%]\n\n============================= 154 passed in 0.55s ==============================\nTest execution completed!\nHEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\n/patches/feature4_tests.patch:87: trailing whitespace.\n    \n/patches/feature4_tests.patch:92: trailing whitespace.\n    \n/patches/feature4_tests.patch:97: trailing whitespace.\n    \n/patches/feature4_tests.patch:106: trailing whitespace.\n    \n/patches/feature4_tests.patch:110: trailing whitespace.\n    \nwarning: squelched 3 whitespace errors\nwarning: 8 lines add whitespace errors.\n"
+      }
+    },
+    "collection_error": false,
+    "runner_type": "python",
+    "full_suite": {
+      "baseline_passing_count": 1706,
+      "regressed_tests": [],
+      "baseline_exit_code": 0,
+      "combined_exit_code": 0
+    }
+  },
+  "summary": {
+    "features_valid": 4,
+    "features_total": 4,
+    "pairs_with_conflict": 6,
+    "pairs_total": 6,
+    "combined_verified": true,
+    "combined_collection_error": false,
+    "combined_regressed_parametrization": false,
+    "combined_breaks_base_suite": false,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-14T19:23:44Z"
+}

@@ -1,0 +1,52 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/test_collate.py b/tests/test_collate.py\nnew file mode 100644\nindex 0000000..56714f2\n--- /dev/null\n+++ b/tests/test_collate.py\n@@ -0,0 +1,64 @@\n+import pytest\n+import sqlparse\n+from sqlparse import sql, tokens as T\n+\n+def test_group_order_collate():\n+    # Basic COLLATE\n+    sql_text = \"ORDER BY col COLLATE 'utf8_bin' ASC\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    identifier = [t for t in parsed.tokens if isinstance(t, sql.Identifier)][0]\n+    assert identifier.value == \"col COLLATE 'utf8_bin' ASC\"\n+\n+def test_group_order_collate_after_asc():\n+    # Mixed COLLATE and ASC\n+    sql_text = \"ORDER BY col ASC COLLATE 'utf8_bin'\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    identifier = [t for t in parsed.tokens if isinstance(t, sql.Identifier)][0]\n+    assert identifier.value == \"col ASC COLLATE 'utf8_bin'\"\n+\n+def test_group_order_collate_nested():\n+    # Nested expression\n+    sql_text = \"(a COLLATE 'utf8_bin' DESC)\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    parenthesis = parsed.tokens[0]\n+    assert isinstance(parenthesis, sql.Parenthesis)\n+    identifier = [t for t in parenthesis.tokens if isinstance(t, sql.Identifier)][0]\n+    assert identifier.value == \"a COLLATE 'utf8_bin' DESC\"\n+\n+def test_group_order_collate_no_identifier():\n+    # COLLATE without identifier\n+    sql_text = \"ORDER BY COLLATE 'utf8_bin'\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    identifiers = [t for t in parsed.tokens if isinstance(t, sql.Identifier)]\n+    for idnt in identifiers:\n+        assert idnt.value != \"COLLATE 'utf8_bin'\"\n+\n+def test_group_order_asc_no_identifier():\n+    # ASC without identifier\n+    sql_text = \"ORDER BY ASC\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    identifiers = [t for t in parsed.tokens if isinstance(t, sql.Identifier)]\n+    for idnt in identifiers:\n+        assert idnt.value != \"ASC\"\n+\n+def test_group_order_collate_at_end():\n+    # COLLATE at the end of the string\n+    sql_text = \"col COLLATE\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    col_id = parsed.tokens[0]\n+    assert isinstance(col_id, sql.Identifier)\n+    assert col_id.value == \"col\"\n+    assert parsed.tokens[-1].normalized == 'COLLATE'\n+    assert not isinstance(parsed.tokens[-1], sql.Identifier)\n+\n+def test_group_order_multiple_columns():\n+    # Multiple columns in ORDER BY\n+    sql_text = \"ORDER BY col1 COLLATE 'utf8_bin' ASC, col2 DESC\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    id_list = [t for t in parsed.tokens if isinstance(t, sql.IdentifierList)]\n+    if id_list:\n+        identifiers = [t for t in id_list[0].tokens if isinstance(t, sql.Identifier)]\n+    else:\n+        identifiers = [t for t in parsed.tokens if isinstance(t, sql.Identifier)]\n+    assert any(idnt.value == \"col1 COLLATE 'utf8_bin' ASC\" for idnt in identifiers)\n+    assert any(idnt.value == \"col2 DESC\" for idnt in identifiers)\ndiff --git a/tests/test_gaps.py b/tests/test_gaps.py\nnew file mode 100644\nindex 0000000..3326dc9\n--- /dev/null\n+++ b/tests/test_gaps.py\n@@ -0,0 +1,46 @@\n+import pytest\n+import sqlparse\n+from sqlparse import sql, tokens as T\n+\n+def test_group_order_collate_with_number():\n+    # Gap 1: Number followed by COLLATE\n+    sql_text = \"1 COLLATE utf8_bin\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    identifier = [t for t in parsed.tokens if isinstance(t, sql.Identifier)][0]\n+    assert identifier.value == \"1 COLLATE utf8_bin\"\n+\n+def test_group_order_collate_ungrouped_with_keyword():\n+    # Gap 2: COLLATE preceded by a non-identifier/non-number (e.g. a keyword)\n+    # Note: SELECT is a keyword.\n+    sql_text = \"SELECT COLLATE utf8_bin\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    \n+    # COLLATE should not be grouped with SELECT\n+    # Find the COLLATE token\n+    collate_token = None\n+    for token in parsed.tokens:\n+        if token.normalized == 'COLLATE':\n+            collate_token = token\n+            break\n+    \n+    assert collate_token is not None\n+    # Ensure it's NOT an Identifier (or part of one)\n+    assert not isinstance(collate_token, sql.Identifier)\n+    # Verify it is still a Keyword\n+    assert collate_token.ttype is T.Keyword\n+\n+def test_group_order_asc_desc_with_number():\n+    # Gap 3: Number followed by ASC or DESC\n+    sql_text = \"ORDER BY 1 ASC, 2 DESC\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    \n+    # We expect identifiers for \"1 ASC\" and \"2 DESC\"\n+    # Note: In \"ORDER BY 1 ASC, 2 DESC\", sqlparse might group it as IdentifierList or individual Identifiers\n+    id_list = [t for t in parsed.tokens if isinstance(t, sql.IdentifierList)]\n+    if id_list:\n+        identifiers = [t for t in id_list[0].tokens if isinstance(t, sql.Identifier)]\n+    else:\n+        identifiers = [t for t in parsed.tokens if isinstance(t, sql.Identifier)]\n+    \n+    assert any(idnt.value == \"1 ASC\" for idnt in identifiers)\n+    assert any(idnt.value == \"2 DESC\" for idnt in identifiers)\n",
+  "agent_cost": 0.14058665,
+  "agent_steps": 35,
+  "critic_cost": 0.04249925,
+  "original_unpinned": 3,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "The grouping logic should be updated to treat `COLLATE` (and the token immediately following it, which specifies the collation name) as part of the preceding `Identifier`.",
+        "is_pinned": true,
+        "evidence": "test_group_order_collate: verifies that 'col COLLATE 'utf8_bin' ASC' results in a single Identifier containing the collation.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When a `COLLATE` keyword is encountered, if it is preceded by an `Identifier` or `Number` and followed by another token, the preceding token, the `COLLATE` keyword, and the following token should be grouped into a single `Identifier`.",
+        "is_pinned": true,
+        "evidence": "test_group_order_collate_with_number: verifies grouping when preceded by a Number; test_group_order_collate: verifies grouping when preceded by an Identifier.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This should work in conjunction with `ASC` and `DESC` keywords. For example, both `col COLLATE 'utf8_bin' ASC` and `col ASC COLLATE 'utf8_bin'` should result in a single `Identifier` group containing all components.",
+        "is_pinned": true,
+        "evidence": "test_group_order_collate and test_group_order_collate_after_asc: verify both orderings result in a single Identifier.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The grouping should be applied recursively to handle nested expressions, such as those within parentheses.",
+        "is_pinned": true,
+        "evidence": "test_group_order_collate_nested: verifies grouping logic works inside sql.Parenthesis tokens.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If `COLLATE` appears without a preceding identifier/number or without a following value (e.g., at the very end of a string), it should remain ungrouped.",
+        "is_pinned": true,
+        "evidence": "test_group_order_collate_no_identifier, test_group_order_collate_ungrouped_with_keyword, and test_group_order_collate_at_end: verify COLLATE remains a Keyword and is not grouped when conditions are not met.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 5,
+    "claims_pinned": 5,
+    "claims_unpinned": 0,
+    "cost": 0.04249925,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

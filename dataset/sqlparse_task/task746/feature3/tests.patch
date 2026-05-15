@@ -1,0 +1,93 @@
+diff --git a/tests/test_nulls_order.py b/tests/test_nulls_order.py
+new file mode 100644
+index 0000000..9db73b9
+--- /dev/null
++++ b/tests/test_nulls_order.py
+@@ -0,0 +1,87 @@
++import pytest
++import sqlparse
++from sqlparse import sql
++
++def is_in_identifier_with(token, keyword):
++    parent = token.parent
++    while parent:
++        if isinstance(parent, sql.Identifier) and keyword.upper() in parent.value.upper():
++            return True
++        parent = parent.parent
++    return False
++
++def test_group_nulls_first():
++    sql_text = "SELECT col1 FROM mytable ORDER BY col1 NULLS FIRST"
++    parsed = sqlparse.parse(sql_text)[0]
++    found = False
++    for token in parsed.flatten():
++        if token.value.upper() == "NULLS FIRST":
++            if is_in_identifier_with(token, "col1"):
++                found = True
++                break
++    assert found, "NULLS FIRST should be part of an Identifier containing col1"
++
++def test_group_nulls_last():
++    sql_text = "SELECT col1 FROM mytable ORDER BY col1 NULLS LAST"
++    parsed = sqlparse.parse(sql_text)[0]
++    found = False
++    for token in parsed.flatten():
++        if token.value.upper() == "NULLS LAST":
++            if is_in_identifier_with(token, "col1"):
++                found = True
++                break
++    assert found, "NULLS LAST should be part of an Identifier containing col1"
++
++def test_group_asc_nulls_first():
++    sql_text = "SELECT col1 FROM mytable ORDER BY col1 ASC NULLS FIRST"
++    parsed = sqlparse.parse(sql_text)[0]
++    found_asc = False
++    found_nulls = False
++    for token in parsed.flatten():
++        if token.value.upper() == "ASC":
++            if is_in_identifier_with(token, "NULLS FIRST"):
++                found_asc = True
++        if token.value.upper() == "NULLS FIRST":
++            if is_in_identifier_with(token, "ASC"):
++                found_nulls = True
++    assert found_asc and found_nulls
++
++def test_group_order_number_nulls():
++    sql_text = "SELECT col1 FROM mytable ORDER BY 1 NULLS LAST"
++    parsed = sqlparse.parse(sql_text)[0]
++    found = False
++    for token in parsed.flatten():
++        if token.value.upper() == "NULLS LAST":
++            if is_in_identifier_with(token, "1"):
++                found = True
++                break
++    assert found, "Number and NULLS LAST should be grouped into an Identifier"
++
++def test_nested_group_order_nulls():
++    sql_text = "SELECT * FROM (SELECT a FROM t ORDER BY a DESC NULLS LAST)"
++    parsed = sqlparse.parse(sql_text)[0]
++    found = False
++    for token in parsed.flatten():
++        if token.value.upper() == "NULLS LAST":
++            if is_in_identifier_with(token, "DESC") and is_in_identifier_with(token, "a"):
++                found = True
++                break
++    assert found, "NULLS LAST should be grouped in nested expressions"
++
++def test_nulls_first_no_identifier():
++    # NULLS FIRST without a preceding identifier should not be grouped into an Identifier
++    sql_text = "NULLS FIRST"
++    parsed = sqlparse.parse(sql_text)[0]
++    for token in parsed.tokens:
++        assert not isinstance(token, sql.Identifier)
++
++def test_group_order_number_nulls_first():
++    sql_text = "SELECT col1 FROM mytable ORDER BY 1 NULLS FIRST"
++    parsed = sqlparse.parse(sql_text)[0]
++    found = False
++    for token in parsed.flatten():
++        if token.value.upper() == "NULLS FIRST":
++            if is_in_identifier_with(token, "1"):
++                found = True
++                break
++    assert found, "Number and NULLS FIRST should be grouped into an Identifier"

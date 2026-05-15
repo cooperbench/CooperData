@@ -1,0 +1,80 @@
+{
+  "task": "typeguard_task/task543",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 63,
+      "test_lines": 28,
+      "files_modified": [
+        "docs/versionhistory.rst",
+        "src/typeguard/_utils.py",
+        "tests/dummymodule.py"
+      ],
+      "description": "**Title**: Fix forward reference resolution on Python 3.14 and support typing.Required\n\nOn Python 3.14, `ForwardRef.evaluate()` has become stricter, requiring all referenced names to be present in the provided globals and locals dictionaries. Currently, when resolving forward references, the caller'\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 97,
+      "test_lines": 75,
+      "files_modified": [
+        "src/typeguard/_config.py",
+        "src/typeguard/_utils.py"
+      ],
+      "description": "**Title**: Automatic resolution of \"Self\" in forward references and improved Annotated type naming\n\nCurrently, when type hints are provided as forward references (strings), the name `Self` is not automatically resolved unless it is explicitly present in the namespace. This can cause runtime type-che\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T13:22:04",
+      "cost": 0.16294820000000002,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target src/typeguard/_utils.py. Consider adding support for typing.NotRequired or improving the handling of PEP 647 (TypeGuard) / PEP 673 (Self) which might also involve type resolution logic in the same utility functions modified by feature 1.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-10T13:34:55",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "LLM error: litellm.APIConnectionError: GeminiException - [Errno 61] Connection refused",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.1646997,
+  "consecutive_failures": 0,
+  "final_feature_count": 2,
+  "conflict_pairs": 1,
+  "total_pairs": 1
+}

@@ -1,0 +1,97 @@
+diff --git a/src/ensure.rs b/src/ensure.rs
+index 9d0a676..f864016 100644
+--- a/src/ensure.rs
++++ b/src/ensure.rs
+@@ -103,6 +103,14 @@ fn render(msg: &'static str, lhs: &dyn Debug, rhs: &dyn Debug) -> Error {
+ #[doc(hidden)]
+ #[macro_export]
+ macro_rules! __parse_ensure {
++    (atom () $bail:tt $fuel:tt {($($rhs:tt)+) ($($lhs:tt)+) $op:tt} $dup:tt , error: $err:expr $(,)?) => {
++        $crate::__fancy_ensure!($($lhs)+, $op, $($rhs)+, error: $err)
++    };
++
++    (atom () $bail:tt $fuel:tt {($($rhs:tt)+) ($($lhs:tt)+) $op:tt} $dup:tt => $($args:tt)*) => {
++        $crate::__fancy_ensure!($($lhs)+, $op, $($rhs)+ => $($args)*)
++    };
++
+     (atom () $bail:tt $fuel:tt {($($rhs:tt)+) ($($lhs:tt)+) $op:tt} $dup:tt $(,)?) => {
+         $crate::__fancy_ensure!($($lhs)+, $op, $($rhs)+)
+     };
+@@ -151,10 +159,26 @@ macro_rules! __parse_ensure {
+         $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $lifetime $colon) $($parse)*} ($($rest)*) $($rest)*)
+     };
+ 
++    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($comma:tt $error:tt $colon:tt $($dup:tt)*) , error : $($rest:tt)*) => {
++        $crate::__fallback_ensure!($($bail)*)
++    };
++
++    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($fat_arrow:tt $($dup:tt)*) => $($rest:tt)*) => {
++        $crate::__fallback_ensure!($($bail)*)
++    };
++
+     (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($and:tt $mut:tt $($dup:tt)*) &mut $($rest:tt)*) => {
+         $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $and $mut) $($parse)*} ($($rest)*) $($rest)*)
+     };
+ 
++    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($and:tt $raw:tt $mut:tt $($dup:tt)*) &raw mut $($rest:tt)*) => {
++        $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $and $raw $mut) $($parse)*} ($($rest)*) $($rest)*)
++    };
++
++    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($and:tt $raw:tt $const:tt $($dup:tt)*) &raw const $($rest:tt)*) => {
++        $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $and $raw $const) $($parse)*} ($($rest)*) $($rest)*)
++    };
++
+     (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($and:tt $($dup:tt)*) & $($rest:tt)*) => {
+         $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $and) $($parse)*} ($($rest)*) $($rest)*)
+     };
+@@ -163,6 +187,14 @@ macro_rules! __parse_ensure {
+         $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $andand $mut) $($parse)*} ($($rest)*) $($rest)*)
+     };
+ 
++    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($andand:tt $raw:tt $mut:tt $($dup:tt)*) &&raw mut $($rest:tt)*) => {
++        $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $andand $raw $mut) $($parse)*} ($($rest)*) $($rest)*)
++    };
++
++    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($andand:tt $raw:tt $const:tt $($dup:tt)*) &&raw const $($rest:tt)*) => {
++        $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $andand $raw $const) $($parse)*} ($($rest)*) $($rest)*)
++    };
++
+     (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($andand:tt $($dup:tt)*) && $($rest:tt)*) => {
+         $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $andand) $($parse)*} ($($rest)*) $($rest)*)
+     };
+@@ -868,6 +900,17 @@ macro_rules! __parse_ensure {
+ #[doc(hidden)]
+ #[macro_export]
+ macro_rules! __fancy_ensure {
++    ($lhs:expr, $op:tt, $rhs:expr, error: $err:expr) => {
++        if !($lhs $op $rhs) {
++            return $crate::__private::Err($crate::__anyhow!($err));
++        }
++    };
++
++    ($lhs:expr, $op:tt, $rhs:expr => $($args:tt)*) => {
++        if !($lhs $op $rhs) {
++            return $crate::__private::Err($crate::__anyhow!($($args)*));
++        }
++    };
+     ($lhs:expr, $op:tt, $rhs:expr) => {
+         match (&$lhs, &$rhs) {
+             (lhs, rhs) => {
+@@ -894,6 +937,17 @@ macro_rules! __fancy_ensure {
+ #[doc(hidden)]
+ #[macro_export]
+ macro_rules! __fallback_ensure {
++    ($cond:expr, error: $err:expr $(,)?) => {
++        if $crate::__private::not($cond) {
++            return $crate::__private::Err($crate::__anyhow!($err));
++        }
++    };
++
++    ($cond:expr => $($args:tt)*) => {
++        if $crate::__private::not($cond) {
++            return $crate::__private::Err($crate::__anyhow!($($args)*));
++        }
++    };
+     ($cond:expr $(,)?) => {
+         if $crate::__private::not($cond) {
+             return $crate::__private::Err($crate::Error::msg(

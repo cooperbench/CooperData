@@ -1,0 +1,113 @@
+diff --git a/tests/unit/helpers/progressEventReducer.test.js b/tests/unit/helpers/progressEventReducer.test.js
+index 1569bee..bb2ac20 100644
+--- a/tests/unit/helpers/progressEventReducer.test.js
++++ b/tests/unit/helpers/progressEventReducer.test.js
+@@ -24,4 +24,108 @@ describe('helpers::progressEventReducer', () => {
+     expect(last.upload).toBe(true);
+     expect(last.bytes).toBe(20);
+   });
++
++  it('should use total override from config if provided', () => {
++    const events = [];
++    const [onProgress, flush] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY, { total: 200 });
++
++    onProgress({ lengthComputable: true, loaded: 50, total: 100 });
++    flush();
++
++    expect(events[0].total).toBe(200);
++    expect(events[0].loaded).toBe(50);
++    expect(events[0].progress).toBe(0.25);
++    expect(events[0].bytesRemaining).toBe(150);
++    expect(events[0].lengthComputable).toBe(true);
++  });
++
++  it('should support number shorthand for total override', () => {
++    const events = [];
++    const [onProgress, flush] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY, 500);
++
++    onProgress({ lengthComputable: false, loaded: 100 });
++    flush();
++
++    expect(events[0].total).toBe(500);
++    expect(events[0].loaded).toBe(100);
++    expect(events[0].progress).toBe(0.2);
++    expect(events[0].bytesRemaining).toBe(400);
++    expect(events[0].lengthComputable).toBe(true);
++  });
++
++  it('should handle total override of 0', () => {
++    const events = [];
++    const [onProgress, flush] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY, { total: 0 });
++
++    onProgress({ lengthComputable: true, loaded: 50, total: 100 });
++    flush();
++
++    expect(events[0].total).toBe(0);
++    expect(events[0].loaded).toBe(0);
++    expect(events[0].progress).toBe(undefined);
++    expect(events[0].bytesRemaining).toBe(0);
++  });
++
++  it('should calculate estimated time using total override', () => {
++    const events = [];
++    const [onProgress, flush] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY, { total: 1000 });
++
++    onProgress({ lengthComputable: true, loaded: 200, total: 500 });
++    flush();
++
++    const data = events[0];
++    expect(data.total).toBe(1000);
++    if (data.rate > 0) {
++      expect(data.estimated).toBe(800 / data.rate);
++    }
++  });
++
++  it('should use event total when no override is provided (default)', () => {
++    const events = [];
++    const [onProgress, flush] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY);
++
++    onProgress({ lengthComputable: true, loaded: 50, total: 100 });
++    flush();
++
++    expect(events[0].total).toBe(100);
++    expect(events[0].bytesRemaining).toBe(50);
++  });
++
++  it('should handle undefined total correctly', () => {
++    const events = [];
++    const [onProgress, flush] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY);
++
++    onProgress({ lengthComputable: false, loaded: 50 });
++    flush();
++
++    expect(events[0].total).toBe(undefined);
++    expect(events[0].progress).toBe(undefined);
++    expect(events[0].bytesRemaining).toBe(undefined);
++    expect(events[0].lengthComputable).toBe(false);
++  });
++
++  it('should skip processing if event is missing', () => {
++    const events = [];
++    const [onProgress, flush] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY);
++
++    onProgress(null);
++    onProgress(undefined);
++    flush();
++
++    expect(events.length).toBe(0);
++  });
+ });

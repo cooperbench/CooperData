@@ -63,6 +63,7 @@ class RepoConfig:
     runner_type: str            # "python" | "go" | "js" | "rust"
     install_cmd: str            # exec'd once per task in stage 3 (may be "")
     swesmith_image: str | None  # "jyangballin/swesmith.x86_64...."
+    test_cmd: str               # baked into per-task image's runner.sh
 
 
 def _default_repo_name(repo: str) -> str:
@@ -78,6 +79,12 @@ def _default_repo_url(repo: str) -> str:
 
 _REGISTRY_CACHE = None
 _PROFILE_CACHE: dict[str, object] = {}
+# Pipeline-level overrides for per-repo test_cmd, keyed by repo_name (e.g.
+# "axios_task"). Populated by resolve_repo_config when --test-cmd is passed.
+# Catches profile-drift: a repo whose SWE-smith profile pins commit X with
+# test_cmd Y, but the actual mineable PR window has a different runner (e.g.
+# axios: profile says mocha, PR base commits use vitest).
+_TEST_CMD_OVERRIDES: dict[str, str] = {}
 
 
 def _swesmith_image_from_base_label(repo_name: str, *, registry: str | None = None) -> str | None:
@@ -203,7 +210,18 @@ def runner_type_for_repo(*, repo: str | None = None, repo_name: str | None = Non
 
 
 def test_cmd_for_repo(*, repo: str | None = None, repo_name: str | None = None) -> str:
-    """The exact test command for a repo, from its SWE-smith profile."""
+    """The exact test command for a repo.
+
+    Order of resolution:
+      1. A pipeline-level override registered via :func:`resolve_repo_config`
+         with ``test_cmd=...`` (catches profile-drift, e.g. axios's mocha→
+         vitest→mocha churn where the profile pin says mocha but the PR
+         window is vitest-era).
+      2. The SWE-smith profile's ``test_cmd``.
+    """
+    rn = repo_name or (_default_repo_name(repo) if repo else None)
+    if rn and rn in _TEST_CMD_OVERRIDES:
+        return _TEST_CMD_OVERRIDES[rn]
     profile = find_swesmith_profile(repo=repo, repo_name=repo_name)
     if profile is None:
         raise LookupError(
@@ -215,6 +233,15 @@ def test_cmd_for_repo(*, repo: str | None = None, repo_name: str | None = None) 
     return cmd
 
 
+def register_test_cmd_override(repo_name: str, test_cmd: str) -> None:
+    """Pin a test_cmd for a repo, overriding the SWE-smith profile.
+
+    Used by the pipeline's ``--test-cmd`` CLI flag. Must be called before
+    any stage that reads ``test_cmd_for_repo``.
+    """
+    _TEST_CMD_OVERRIDES[repo_name] = test_cmd
+
+
 def resolve_repo_config(
     repo: str,
     *,
@@ -222,6 +249,7 @@ def resolve_repo_config(
     repo_url: str | None = None,
     install_cmd: str | None = None,
     swesmith_image: str | None = None,
+    test_cmd: str | None = None,
 ) -> RepoConfig:
     """Resolve all per-repo settings from a single ``owner/repo`` slug.
 
@@ -258,6 +286,17 @@ def resolve_repo_config(
             or getattr(profile, "image_name", None)
         )
 
+    if test_cmd:
+        register_test_cmd_override(resolved_name, test_cmd)
+        resolved_test_cmd = test_cmd
+    else:
+        profile_cmd = getattr(profile, "test_cmd", None)
+        if not profile_cmd:
+            raise LookupError(
+                f"SWE-smith profile for {repo} has no test_cmd; pass --test-cmd."
+            )
+        resolved_test_cmd = profile_cmd
+
     return RepoConfig(
         repo=repo,
         repo_name=resolved_name,
@@ -265,6 +304,7 @@ def resolve_repo_config(
         runner_type=runner_type,
         install_cmd=install_cmd or "",
         swesmith_image=swesmith_image,
+        test_cmd=resolved_test_cmd,
     )
 
 
@@ -282,4 +322,5 @@ __all__ = [
     "find_swesmith_profile",
     "runner_type_for_repo",
     "test_cmd_for_repo",
+    "register_test_cmd_override",
 ]

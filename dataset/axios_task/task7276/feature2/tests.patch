@@ -1,0 +1,95 @@
+diff --git a/tests/unit/core/settle.test.js b/tests/unit/core/settle.test.js
+new file mode 100644
+index 0000000..cbe46c1
+--- /dev/null
++++ b/tests/unit/core/settle.test.js
+@@ -0,0 +1,89 @@
++import { describe, expect, it, vi } from 'vitest';
++
++import settle from '../../../lib/core/settle.js';
++import AxiosError from '../../../lib/core/AxiosError.js';
++
++describe('core::settle', () => {
++  it('should use default error code when errorCodeMap is not provided', () => {
++    const resolve = vi.fn();
++    const reject = vi.fn();
++    const response = {
++      status: 404,
++      config: {
++        validateStatus: () => false
++      }
++    };
++    settle(resolve, reject, response);
++    const reason = reject.mock.calls[0][0];
++    expect(reason.code).toBe(AxiosError.ERR_BAD_REQUEST);
++  });
++
++  it('should use custom error code from errorCodeMap for specific status', () => {
++    const resolve = vi.fn();
++    const reject = vi.fn();
++    const response = {
++      status: 404,
++      config: {
++        validateStatus: () => false,
++        errorCodeMap: {
++          404: 'CUSTOM_NOT_FOUND'
++        }
++      }
++    };
++    settle(resolve, reject, response);
++    const reason = reject.mock.calls[0][0];
++    expect(reason.code).toBe('CUSTOM_NOT_FOUND');
++  });
++
++  it('should use custom error code from errorCodeMap for status group', () => {
++    const resolve = vi.fn();
++    const reject = vi.fn();
++    const response = {
++      status: 503,
++      config: {
++        validateStatus: () => false,
++        errorCodeMap: {
++          '5xx': 'CUSTOM_SERVER_ERROR'
++        }
++      }
++    };
++    settle(resolve, reject, response);
++    const reason = reject.mock.calls[0][0];
++    expect(reason.code).toBe('CUSTOM_SERVER_ERROR');
++  });
++
++  it('should prioritize specific status code over status group in errorCodeMap', () => {
++    const resolve = vi.fn();
++    const reject = vi.fn();
++    const response = {
++      status: 403,
++      config: {
++        validateStatus: () => false,
++        errorCodeMap: {
++          403: 'CUSTOM_FORBIDDEN',
++          '4xx': 'CUSTOM_BAD_REQUEST'
++        }
++      }
++    };
++    settle(resolve, reject, response);
++    const reason = reject.mock.calls[0][0];
++    expect(reason.code).toBe('CUSTOM_FORBIDDEN');
++  });
++
++  it('should fall back to default error code if status not in errorCodeMap', () => {
++    const resolve = vi.fn();
++    const reject = vi.fn();
++    const response = {
++      status: 500,
++      config: {
++        validateStatus: () => false,
++        errorCodeMap: {
++          404: 'NOT_FOUND'
++        }
++      }
++    };
++    settle(resolve, reject, response);
++    const reason = reject.mock.calls[0][0];
++    expect(reason.code).toBe(AxiosError.ERR_BAD_RESPONSE);
++  });
++});

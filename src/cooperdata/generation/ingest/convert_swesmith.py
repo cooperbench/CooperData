@@ -209,6 +209,37 @@ def convert_repo_base(
                     r.returncode, (r.stdout + r.stderr)[-800:],
                 )
 
+        # JS/TS: install a modern Node toolchain. The SWE-smith images ship
+        # Node 18, but post-2024 JS tooling (vitest's rolldown bundler,
+        # node:util.styleText, etc.) needs Node 20+. Install Node 22 LTS via
+        # NodeSource so the per-task __prepare_runtime hook has a Node binary
+        # capable of running the repo's tests. Idempotent: if Node 22 is
+        # already present, this is a no-op.
+        if runner_type == "js":
+            logger.info("Installing Node 22 LTS via NodeSource …")
+            # SWE-smith JS images often ship Node 18 at /usr/local/bin (ahead
+            # of /usr/bin in PATH). NodeSource installs Node 22 to /usr/bin,
+            # so without overriding the symlink the old binary still wins.
+            node_install = (
+                "set -e; "
+                "if ! /usr/bin/node -v 2>/dev/null | grep -q '^v22\\.'; then "
+                "  curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null 2>&1; "
+                "  DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends nodejs >/dev/null 2>&1; "
+                "fi; "
+                "for b in node npm npx; do "
+                "  if [ -e /usr/bin/$b ]; then ln -sf /usr/bin/$b /usr/local/bin/$b; fi; "
+                "done; "
+                "node -v; npm -v"
+            )
+            r = _exec_in_container(container_id, node_install, timeout=300)
+            if r.returncode != 0:
+                logger.warning(
+                    "Node 22 install returned %d; tail:\n%s",
+                    r.returncode, (r.stdout + r.stderr)[-800:],
+                )
+            else:
+                logger.info("Node toolchain ready: %s", r.stdout.strip().replace("\n", " / "))
+
         # Bake the env + test_cmd + runner.sh.
         logger.info("Baking runner bundle (env.sh + test_cmd + runner.sh) …")
         install_runner_bundle(container_id, runner_type, test_cmd)
@@ -419,6 +450,14 @@ def main() -> None:
                         help="Override the auto-resolved runner kind.")
     base_p.add_argument("--push", action="store_true")
     base_p.add_argument("--registry")
+    base_p.add_argument("--test-cmd", default=None,
+                        help="Override the test_cmd auto-resolved from the "
+                             "SWE-smith profile. Use when the profile pin "
+                             "predates a test-runner migration (e.g. axios "
+                             "profile says 'npm run test:mocha' but vitest-"
+                             "era PR bases need 'npm run test:vitest').")
+    base_p.add_argument("--install-cmd", default=None,
+                        help="Override install_cmd.")
 
     # --- task ---
     task_p = sub.add_parser("task", help="Tier 2: create a per-task image from base")
@@ -450,28 +489,26 @@ def main() -> None:
         logging.getLogger(name).setLevel(logging.WARNING)
 
     if args.command == "base":
-        from cooperdata.utils import resolve_repo_config, test_cmd_for_repo
+        from cooperdata.utils import resolve_repo_config
         rc = resolve_repo_config(
             args.repo,
             repo_name=args.repo_name,
             repo_url=args.github_url,
             swesmith_image=args.swesmith_image,
+            install_cmd=args.install_cmd,
+            test_cmd=args.test_cmd,
         )
         if not rc.swesmith_image:
             raise SystemExit(
                 f"Could not resolve a SWE-smith image for {args.repo}. "
                 f"Pass --swesmith-image explicitly."
             )
-        try:
-            test_cmd = test_cmd_for_repo(repo=args.repo)
-        except LookupError as e:
-            raise SystemExit(str(e))
         convert_repo_base(
             swesmith_image=rc.swesmith_image,
             github_url=rc.repo_url,
             repo_name=rc.repo_name,
             runner_type=args.runner_type or rc.runner_type,
-            test_cmd=test_cmd,
+            test_cmd=rc.test_cmd,
             install_cmd=rc.install_cmd,
             push=args.push,
             registry=args.registry,

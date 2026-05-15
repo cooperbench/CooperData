@@ -1,0 +1,71 @@
+diff --git a/tests/unit/helpers/progressEventReducer.test.js b/tests/unit/helpers/progressEventReducer.test.js
+index 1569bee..4ba0802 100644
+--- a/tests/unit/helpers/progressEventReducer.test.js
++++ b/tests/unit/helpers/progressEventReducer.test.js
+@@ -1,4 +1,4 @@
+-import { describe, it, expect } from 'vitest';
++import { describe, it, expect, vi } from 'vitest';
+ import { progressEventReducer } from '../../../lib/helpers/progressEventReducer.js';
+ 
+ describe('helpers::progressEventReducer', () => {
+@@ -24,4 +24,60 @@ describe('helpers::progressEventReducer', () => {
+     expect(last.upload).toBe(true);
+     expect(last.bytes).toBe(20);
+   });
++
++  it('should support advanced metrics and minUpdatePercent', async () => {
++    vi.useFakeTimers();
++    vi.setSystemTime(1000);
++    const events = [];
++    const [onProgress, flush] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY, 10); 
++
++    onProgress({ lengthComputable: true, loaded: 10, total: 100 }); 
++    vi.advanceTimersByTime(1000); 
++    onProgress({ lengthComputable: true, loaded: 15, total: 100 }); 
++    vi.advanceTimersByTime(1000); 
++    onProgress({ lengthComputable: true, loaded: 30, total: 100 }); 
++    vi.advanceTimersByTime(1000); 
++    onProgress({ lengthComputable: true, loaded: 100, total: 100 }); 
++    flush();
++
++    expect(events.length).toBe(3);
++    expect(events[0].percent).toBe(10);
++    expect(events[1].percent).toBe(30);
++    expect(events[2].percent).toBe(100);
++
++    expect(events[1].averageRate).toBe(15);
++    expect(events[1].lastEventTime).toBe(3000);
++    
++    expect(events[1].rate).toBeDefined();
++    expect(events[1].estimated).toBeDefined();
++    expect(events[1].estimatedTotal).toBeDefined();
++    
++    vi.useRealTimers();
++  });
++
++  it('should use default metrics when minUpdatePercent is not provided', () => {
++    const events = [];
++    const [onProgress] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY);
++
++    onProgress({ lengthComputable: true, loaded: 5, total: 100 });
++    onProgress({ lengthComputable: true, loaded: 6, total: 100 });
++
++    expect(events.length).toBe(2);
++  });
++
++  it('should handle missing total in metrics', () => {
++    const events = [];
++    const [onProgress] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY);
++
++    onProgress({ lengthComputable: false, loaded: 50 });
++    
++    expect(events[0].percent).toBe(0);
++    expect(events[0].estimatedTotal).toBeUndefined();
++  });
+ });

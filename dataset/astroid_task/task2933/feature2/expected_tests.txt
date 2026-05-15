@@ -1,0 +1,6 @@
+test_random_choice
+test_random_choices
+test_random_choice_empty_sequence
+test_random_sample_uninferable_elements
+test_random_choices_invalid_k
+test_random_choice_uninferable_sequence

@@ -1,0 +1,190 @@
+diff --git a/astroid/brain/brain_random.py b/astroid/brain/brain_random.py
+index d83fda1e..8a68c7bc 100644
+--- a/astroid/brain/brain_random.py
++++ b/astroid/brain/brain_random.py
+@@ -13,7 +13,7 @@ from astroid.inference_tip import inference_tip
+ from astroid.manager import AstroidManager
+ from astroid.util import UninferableBase, safe_infer
+ 
+-ACCEPTED_ITERABLES_FOR_SAMPLE = (nodes.List, nodes.Set, nodes.Tuple)
++ACCEPTED_ITERABLES_FOR_SAMPLE = (nodes.List, nodes.Set, nodes.Tuple, nodes.Const)
+ 
+ 
+ def _clone_node_with_lineno(node, parent, lineno):
+@@ -30,14 +30,35 @@ def _clone_node_with_lineno(node, parent, lineno):
+         "end_col_offset": node.end_col_offset,
+     }
+     postinit_params = {param: getattr(node, param) for param in _astroid_fields}
++    # We copy other_fields to the init_params to ensure the new node 
++    # has the same state as the original node.
+     if other_fields:
+-        init_params.update({param: getattr(node, param) for param in other_fields})
++        for field in other_fields:
++            init_params[field] = getattr(node, field)
+     new_node = cls(**init_params)
+     if hasattr(node, "postinit") and _astroid_fields:
+         new_node.postinit(**postinit_params)
+     return new_node
+ 
+ 
++def _get_elts(inferred_sequence):
++    if isinstance(inferred_sequence, (nodes.List, nodes.Set, nodes.Tuple)):
++        return inferred_sequence.elts
++    if isinstance(inferred_sequence, nodes.Const) and isinstance(inferred_sequence.value, str):
++        return [
++            nodes.Const(
++                value=c,
++                lineno=inferred_sequence.lineno,
++                col_offset=inferred_sequence.col_offset,
++                parent=inferred_sequence.parent,
++                end_lineno=inferred_sequence.end_lineno,
++                end_col_offset=inferred_sequence.end_col_offset,
++            )
++            for c in inferred_sequence.value
++        ]
++    return None
++
++
+ def infer_random_sample(node, context: InferenceContext | None = None):
+     if len(node.args) != 2:
+         raise UseInferenceDefault
+@@ -55,15 +76,19 @@ def infer_random_sample(node, context: InferenceContext | None = None):
+     if not isinstance(inferred_sequence, ACCEPTED_ITERABLES_FOR_SAMPLE):
+         raise UseInferenceDefault
+ 
+-    if inferred_length.value > len(inferred_sequence.elts):
++    elts = _get_elts(inferred_sequence)
++    if elts is None:
++        raise UseInferenceDefault
++
++    if inferred_length.value > len(elts):
+         # In this case, this will raise a ValueError
+         raise UseInferenceDefault
+ 
+-    if any(isinstance(elt, UninferableBase) for elt in inferred_sequence.elts):
++    if any(isinstance(elt, UninferableBase) for elt in elts):
+         raise UseInferenceDefault
+ 
+     try:
+-        elts = random.sample(inferred_sequence.elts, inferred_length.value)
++        selected_elts = random.sample(elts, inferred_length.value)
+     except ValueError as exc:
+         raise UseInferenceDefault from exc
+ 
+@@ -76,22 +101,111 @@ def infer_random_sample(node, context: InferenceContext | None = None):
+     )
+     new_elts = [
+         _clone_node_with_lineno(elt, parent=new_node, lineno=new_node.lineno)
+-        for elt in elts
++        for elt in selected_elts
+     ]
+     new_node.postinit(new_elts)
+     return iter((new_node,))
+ 
+ 
+-def _looks_like_random_sample(node) -> bool:
++def infer_random_choice(node, context: InferenceContext | None = None):
++    if len(node.args) != 1:
++        raise UseInferenceDefault
++
++    inferred_sequence = safe_infer(node.args[0], context=context)
++    if not inferred_sequence:
++        raise UseInferenceDefault
++
++    if not isinstance(inferred_sequence, ACCEPTED_ITERABLES_FOR_SAMPLE):
++        raise UseInferenceDefault
++
++    elts = _get_elts(inferred_sequence)
++    if not elts:
++        raise UseInferenceDefault
++
++    if any(isinstance(elt, UninferableBase) for elt in elts):
++        raise UseInferenceDefault
++
++    try:
++        selected_elt = random.choice(elts)
++    except (ValueError, IndexError) as exc:
++        raise UseInferenceDefault from exc
++
++    return iter((_clone_node_with_lineno(selected_elt, parent=node.scope(), lineno=node.lineno),))
++
++
++def infer_random_choices(node, context: InferenceContext | None = None):
++    # Only support the simplest case: choices(population, k=n)
++    if len(node.args) < 1:
++        raise UseInferenceDefault
++
++    inferred_sequence = safe_infer(node.args[0], context=context)
++    if not inferred_sequence:
++        raise UseInferenceDefault
++
++    if not isinstance(inferred_sequence, ACCEPTED_ITERABLES_FOR_SAMPLE):
++        raise UseInferenceDefault
++
++    elts = _get_elts(inferred_sequence)
++    if elts is None:
++        raise UseInferenceDefault
++
++    k = 1
++    if len(node.args) >= 2:
++        inferred_k = safe_infer(node.args[1], context=context)
++        if isinstance(inferred_k, nodes.Const) and isinstance(inferred_k.value, int):
++            k = inferred_k.value
++        else:
++            raise UseInferenceDefault
++    elif "k" in [kw.arg for kw in node.keywords]:
++        k_node = [kw.value for kw in node.keywords if kw.arg == "k"][0]
++        inferred_k = safe_infer(k_node, context=context)
++        if isinstance(inferred_k, nodes.Const) and isinstance(inferred_k.value, int):
++            k = inferred_k.value
++        else:
++            raise UseInferenceDefault
++
++    if any(isinstance(elt, UninferableBase) for elt in elts):
++        raise UseInferenceDefault
++
++    try:
++        selected_elts = random.choices(elts, k=k)
++    except ValueError as exc:
++        raise UseInferenceDefault from exc
++
++    new_node = nodes.List(
++        lineno=node.lineno,
++        col_offset=node.col_offset,
++        parent=node.scope(),
++        end_lineno=node.end_lineno,
++        end_col_offset=node.end_col_offset,
++    )
++    new_elts = [
++        _clone_node_with_lineno(elt, parent=new_node, lineno=new_node.lineno)
++        for elt in selected_elts
++    ]
++    new_node.postinit(new_elts)
++    return iter((new_node,))
++
++
++def _looks_like_random_func(node, func_name: str) -> bool:
+     func = node.func
+     if isinstance(func, nodes.Attribute):
+-        return func.attrname == "sample"
++        return func.attrname == func_name
+     if isinstance(func, nodes.Name):
+-        return func.name == "sample"
++        return func.name == func_name
+     return False
+ 
+ 
+ def register(manager: AstroidManager) -> None:
+     manager.register_transform(
+-        nodes.Call, inference_tip(infer_random_sample), _looks_like_random_sample
++        nodes.Call, inference_tip(infer_random_sample), 
++        lambda node: _looks_like_random_func(node, "sample")
++    )
++    manager.register_transform(
++        nodes.Call, inference_tip(infer_random_choice), 
++        lambda node: _looks_like_random_func(node, "choice")
++    )
++    manager.register_transform(
++        nodes.Call, inference_tip(infer_random_choices), 
++        lambda node: _looks_like_random_func(node, "choices")
+     )

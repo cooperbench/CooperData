@@ -19,6 +19,7 @@ import argparse
 import json
 import logging
 import os
+import re
 import time
 from pathlib import Path
 
@@ -158,11 +159,22 @@ def _gh_get(url: str, headers: dict) -> dict | list:
     return json.loads(body)
 
 
+# Matches a path that is a test file. Anchored on path segments so a
+# top-level `test/index.js` matches (the old substring `/test/` required a
+# leading slash and silently misclassified top-level test dirs as feature
+# code — see Qix-/color, every PR had an empty test_patch). Covers both the
+# directory convention (test/ tests/ __tests__/ spec/ at any depth) and the
+# suffix convention (_test.* / .spec.* / .test.*).
+_TEST_PATH_RE = re.compile(
+    r"(^|/)(tests?|__tests__|spec)/"          # test dir at any depth incl. top level
+    r"|(^|/)test_[^/]*$"                      # test_ prefixed file
+    r"|_test\.(py|go|ts|js|tsx|jsx|rs)$"      # _test.* suffix
+    r"|\.(spec|test)\.(ts|js|tsx|jsx)$"       # .spec/.test suffix
+)
+
+
 def _split_diff(full_diff: str) -> tuple[str, str]:
     """Split a unified diff into feature patch and test patch by filename."""
-    test_patterns = ("test_", "_test.py", "_test.go", "_test.ts", "_test.js",
-                     ".spec.ts", ".spec.js", ".test.ts", ".test.js",
-                     "/tests/", "/test/", "__tests__/")
     feature_lines: list[str] = []
     test_lines: list[str] = []
     current: list[str] = []
@@ -174,7 +186,7 @@ def _split_diff(full_diff: str) -> tuple[str, str]:
                 (test_lines if is_test else feature_lines).extend(current)
                 current = []
             filename = line.split(" b/", 1)[-1].strip()
-            is_test = any(p in filename for p in test_patterns)
+            is_test = bool(_TEST_PATH_RE.search(filename))
         current.append(line)
 
     if current:

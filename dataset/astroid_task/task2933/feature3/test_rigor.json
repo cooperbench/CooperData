@@ -1,0 +1,100 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Inference for shuffle should return a Const(None) node, reflecting the function's in-place operation.",
+      "is_pinned": true,
+      "evidence": "test_random_shuffle_return_none: asserts that the inferred value is a Const node with value None.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should only trigger when the argument is a list.",
+      "is_pinned": true,
+      "evidence": "test_random_shuffle_only_works_on_list: asserts that passing a tuple (non-list) returns Uninferable, which requires the transform to trigger and return Uninferable.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the argument is an immutable sequence (like a tuple or set), it should return Uninferable.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case verifying that random.shuffle(myset) returns Uninferable."
+    },
+    {
+      "claim_from_md": "It should validate that all elements in the list are inferable.",
+      "is_pinned": true,
+      "evidence": "test_random_shuffle_uninferable_elements: verifies that a list containing an uninferable variable causes the shuffle call to be uninferable.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If any element is uninferable, the result of the call should be Uninferable.",
+      "is_pinned": true,
+      "evidence": "test_random_shuffle_uninferable_elements: verifies that a list containing an uninferable variable causes the shuffle call to be uninferable.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Inference for randrange should return a Const integer node.",
+      "is_pinned": true,
+      "evidence": "test_random_randrange_one_arg: asserts that the inferred value is a Const integer.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should support 1, 2, or 3 arguments.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case verifying that random.randrange(start, stop) with exactly 2 arguments is correctly inferred."
+    },
+    {
+      "claim_from_md": "All arguments must be integers (or nodes that infer to integer constants).",
+      "is_pinned": true,
+      "evidence": "test_random_randrange_invalid_args: verifies that passing a string argument returns Uninferable.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If arguments are invalid (e.g., strings, missing, or out of range), it should return Uninferable.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add test cases for missing arguments (randrange()) or out-of-range arguments (randrange(20, 10)) returning Uninferable."
+    },
+    {
+      "claim_from_md": "The returned value should be a valid result of random.randrange given the provided arguments.",
+      "is_pinned": true,
+      "evidence": "test_random_randrange_three_args: verifies that the inferred value is within the expected range and respects the step.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should share sequence validation logic with shuffle.",
+      "is_pinned": true,
+      "evidence": "test_random_sample_uninferable_elements_returns_uninferable: demonstrates that sample now returns Uninferable for invalid elements, matching shuffle's behavior.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the population sequence contains uninferable elements, the filter should return Uninferable instead of falling back to default inference.",
+      "is_pinned": true,
+      "evidence": "test_random_sample_uninferable_elements_returns_uninferable: asserts that the result is Uninferable when elements are uninferable.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should continue to support list, set, and tuple as the population.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add test cases verifying that random.sample(mytuple, k) and random.sample(myset, k) are still correctly inferred."
+    },
+    {
+      "claim_from_md": "All three functions should be recognized whether called via the module (e.g., random.shuffle(l)) or imported directly (e.g., from random import shuffle; shuffle(l)).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add test cases using direct imports (e.g., from random import randrange) to verify they are recognized by the inference brain."
+    },
+    {
+      "claim_from_md": "Inference should be registered via the AstroidManager using appropriate call transforms.",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 15,
+  "claims_pinned": 10,
+  "claims_unpinned": 5,
+  "cost": 0.035923500000000004,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

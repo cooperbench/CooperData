@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The Options struct should include a new field RequiredTagName of type string.",
+      "is_pinned": true,
+      "evidence": "TestRequiredTag/Gap3: The test suite uses the RequiredTagName field in the Options struct, which would fail to compile if the field were missing or of an incompatible type.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This should default to \"envRequired\".",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An assertion that a field with the 'envRequired' tag set to 'true' is treated as required when no custom RequiredTagName is provided in Options."
+    },
+    {
+      "claim_from_md": "A field should be treated as required if RequiredIfNoDef is enabled",
+      "is_pinned": true,
+      "evidence": "TestRequiredTag/Gap1: Asserts that a field without a required tag is treated as required when RequiredIfNoDef is set to true.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "if the field contains a tag matching RequiredTagName with the value \"true\"",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An assertion that a field with a required tag set to a value other than \"true\" (e.g., \"false\" or \"yes\") is NOT treated as required when RequiredIfNoDef is false."
+    },
+    {
+      "claim_from_md": "If a field is required and the corresponding environment variable is missing (and no envDefault is provided), the parser should return an error.",
+      "is_pinned": true,
+      "evidence": "TestRequiredTag/Gap1 and TestRequiredTag/Gap3: Both tests assert that a VarIsNotSetError is returned when a required field's environment variable is missing. TestRequiredTag/Gap2 asserts that no error is returned if envDefault is present.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The RequiredTagName configuration should be respected and propagated across nested structs and slices, matching the behavior of the existing TagName option.",
+      "is_pinned": true,
+      "evidence": "TestRequiredTag/Gap3: The 'Nested struct' and 'Slice element' subtests verify that a custom RequiredTagName is correctly identified and enforced within nested structures and slice elements.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 4,
+  "claims_unpinned": 2,
+  "cost": 0.055442500000000006,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

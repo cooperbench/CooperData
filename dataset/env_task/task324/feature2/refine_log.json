@@ -1,0 +1,58 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/gaps_test.go b/gaps_test.go\nnew file mode 100644\nindex 0000000..ec5cd3d\n--- /dev/null\n+++ b/gaps_test.go\n@@ -0,0 +1,84 @@\n+package env_test\n+\n+import (\n+\t\"errors\"\n+\t\"testing\"\n+\t\"github.com/caarlos0/env/v11\"\n+)\n+\n+func TestRequiredTag(t *testing.T) {\n+\tt.Run(\"Gap1\", func(t *testing.T) {\n+\t\ttype config struct {\n+\t\t\tMissingTag string `env:\"MISSING\"`\n+\t\t\tFalseTag   string `env:\"FALSE\" envRequired:\"false\"`\n+\t\t}\n+\t\tvar cfg config\n+\t\terr := env.ParseWithOptions(&cfg, env.Options{\n+\t\t\tRequiredIfNoDef: true,\n+\t\t\tEnvironment:     map[string]string{},\n+\t\t})\n+\t\tif err == nil {\n+\t\t\tt.Fatal(\"expected error, got nil\")\n+\t\t}\n+\t\tif !errors.Is(err, env.VarIsNotSetError{}) {\n+\t\t\tt.Fatalf(\"expected VarIsNotSetError, got %T\", err)\n+\t\t}\n+\t})\n+\n+\tt.Run(\"Gap2\", func(t *testing.T) {\n+\t\ttype config struct {\n+\t\t\tRequiredWithDefault string `env:\"REQUIRED\" envRequired:\"true\" envDefault:\"default\"`\n+\t\t}\n+\t\tvar cfg config\n+\t\terr := env.ParseWithOptions(&cfg, env.Options{\n+\t\t\tEnvironment: map[string]string{},\n+\t\t})\n+\t\tif err != nil {\n+\t\t\tt.Fatal(err)\n+\t\t}\n+\t\tif cfg.RequiredWithDefault != \"default\" {\n+\t\t\tt.Fatalf(\"expected default, got %s\", cfg.RequiredWithDefault)\n+\t\t}\n+\t})\n+\n+\tt.Run(\"Gap3\", func(t *testing.T) {\n+\t\ttype Inner struct {\n+\t\t\tField string `env:\"INNER_FIELD\" mustHave:\"true\"`\n+\t\t}\n+\t\ttype config struct {\n+\t\t\tNested Inner   `envPrefix:\"NESTED_\"`\n+\t\t\tSlice  []Inner `envPrefix:\"SLICE_\"`\n+\t\t}\n+\n+\t\tt.Run(\"Nested struct\", func(t *testing.T) {\n+\t\t\tvar cfg config\n+\t\t\terr := env.ParseWithOptions(&cfg, env.Options{\n+\t\t\t\tRequiredTagName: \"mustHave\",\n+\t\t\t\tEnvironment:     map[string]string{},\n+\t\t\t})\n+\t\t\tif err == nil {\n+\t\t\t\tt.Fatal(\"expected error, got nil\")\n+\t\t\t}\n+\t\t\tif !errors.Is(err, env.VarIsNotSetError{}) {\n+\t\t\t\tt.Fatalf(\"expected VarIsNotSetError, got %T\", err)\n+\t\t\t}\n+\t\t})\n+\n+\t\tt.Run(\"Slice element\", func(t *testing.T) {\n+\t\t\tvar cfg config\n+\t\t\terr := env.ParseWithOptions(&cfg, env.Options{\n+\t\t\t\tRequiredTagName: \"mustHave\",\n+\t\t\t\tEnvironment: map[string]string{\n+\t\t\t\t\t\"NESTED_INNER_FIELD\": \"val1\",\n+\t\t\t\t\t\"SLICE_0_SOME_OTHER\": \"val2\",\n+\t\t\t\t},\n+\t\t\t})\n+\t\t\tif err == nil {\n+\t\t\t\tt.Fatal(\"expected error, got nil\")\n+\t\t\t}\n+\t\t\tif !errors.Is(err, env.VarIsNotSetError{}) {\n+\t\t\t\tt.Fatalf(\"expected VarIsNotSetError, got %T\", err)\n+\t\t\t}\n+\t\t})\n+\t})\n+}\n",
+  "agent_cost": 0.24944519999999998,
+  "agent_steps": 40,
+  "critic_cost": 0.055442500000000006,
+  "original_unpinned": 3,
+  "refined_unpinned": 2,
+  "originally_flagged_closed": 2,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "The Options struct should include a new field RequiredTagName of type string.",
+        "is_pinned": true,
+        "evidence": "TestRequiredTag/Gap3: The test suite uses the RequiredTagName field in the Options struct, which would fail to compile if the field were missing or of an incompatible type.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This should default to \"envRequired\".",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "An assertion that a field with the 'envRequired' tag set to 'true' is treated as required when no custom RequiredTagName is provided in Options."
+      },
+      {
+        "claim_from_md": "A field should be treated as required if RequiredIfNoDef is enabled",
+        "is_pinned": true,
+        "evidence": "TestRequiredTag/Gap1: Asserts that a field without a required tag is treated as required when RequiredIfNoDef is set to true.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "if the field contains a tag matching RequiredTagName with the value \"true\"",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "An assertion that a field with a required tag set to a value other than \"true\" (e.g., \"false\" or \"yes\") is NOT treated as required when RequiredIfNoDef is false."
+      },
+      {
+        "claim_from_md": "If a field is required and the corresponding environment variable is missing (and no envDefault is provided), the parser should return an error.",
+        "is_pinned": true,
+        "evidence": "TestRequiredTag/Gap1 and TestRequiredTag/Gap3: Both tests assert that a VarIsNotSetError is returned when a required field's environment variable is missing. TestRequiredTag/Gap2 asserts that no error is returned if envDefault is present.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The RequiredTagName configuration should be respected and propagated across nested structs and slices, matching the behavior of the existing TagName option.",
+        "is_pinned": true,
+        "evidence": "TestRequiredTag/Gap3: The 'Nested struct' and 'Slice element' subtests verify that a custom RequiredTagName is correctly identified and enforced within nested structures and slice elements.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 6,
+    "claims_pinned": 4,
+    "claims_unpinned": 2,
+    "cost": 0.055442500000000006,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

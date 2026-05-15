@@ -1,0 +1,54 @@
+diff --git a/tests/unit/fromDataURI.test.js b/tests/unit/fromDataURI.test.js
+index ef4f1e3..a37fe47 100644
+--- a/tests/unit/fromDataURI.test.js
++++ b/tests/unit/fromDataURI.test.js
+@@ -5,9 +5,47 @@ import fromDataURI from '../../lib/helpers/fromDataURI.js';
+ describe('helpers::fromDataURI', () => {
+   it('should return buffer from data uri', () => {
+     const buffer = Buffer.from('123');
+-
+     const dataURI = 'data:application/octet-stream;base64,' + buffer.toString('base64');
+-
+     assert.deepStrictEqual(fromDataURI(dataURI, false), buffer);
+   });
++
++  it('should support maxContentLength option', () => {
++    const dataURI = 'data:text/plain;base64,MTIz'; // "123"
++    assert.doesNotThrow(() => fromDataURI(dataURI, false, { maxContentLength: 3 }));
++    assert.throws(() => fromDataURI(dataURI, false, { maxContentLength: 2 }), (err) => {
++      return err.code === 'ERR_DATA_URI_TOO_LARGE' && err.message === 'Data URI exceeds maxContentLength';
++    });
++  });
++
++  it('should support forcedMimeType option', () => {
++    const dataURI = 'data:text/plain;base64,MTIz';
++    const blob = fromDataURI(dataURI, true, { forcedMimeType: 'image/png' });
++    assert.strictEqual(blob.type, 'image/png');
++  });
++
++  it('should handle optional whitespace around base64 marker', () => {
++    const dataURI = 'data:text/plain; base64 ,MTIz';
++    const expected = Buffer.from('123');
++    assert.deepStrictEqual(fromDataURI(dataURI, false), expected);
++  });
++
++  it('should trim mime type', () => {
++    const dataURI = 'data: text/plain ;base64,MTIz';
++    const blob = fromDataURI(dataURI, true);
++    assert.strictEqual(blob.type, 'text/plain');
++  });
++
++  it('should handle missing mime type', () => {
++    const dataURI = 'data:;base64,MTIz';
++    const blob = fromDataURI(dataURI, true);
++    assert.strictEqual(blob.type, '');
++  });
++
++  it('should work with default options', () => {
++    const dataURI = 'data:text/plain;base64,MTIz';
++    // Test default maxContentLength (no limit) and default mime type
++    const blob = fromDataURI(dataURI, true);
++    assert.strictEqual(blob.size, 3);
++    assert.strictEqual(blob.type, 'text/plain');
++  });
+ });

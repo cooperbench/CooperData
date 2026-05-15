@@ -85,6 +85,14 @@ UNIVERSAL_RUNNER_SH = textwrap.dedent("""\
     fi
     TEST_CMD=$(cat /etc/cooperdata/test_cmd)
 
+    # Language-specific runtime prep, defined by env.sh (e.g. JS: `npm install`
+    # to restore node_modules wiped by `git clean -fdx` above). Runs AFTER
+    # patches so package.json edits in the patch are honoured; runs BEFORE
+    # __scoped_test_cmd so any newly-installed test files exist on disk.
+    if declare -F __prepare_runtime >/dev/null 2>&1; then
+        __prepare_runtime
+    fi
+
     # If env.sh defined a language-specific __scoped_test_cmd, use it to
     # scope the test run to only the tests added by this patch.  This is
     # critical because many swesmith-tracked repos have pre-existing flaky
