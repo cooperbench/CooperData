@@ -1,0 +1,1015 @@
+{
+  "task": "flake8_task/task1732",
+  "image": "akhatua/cooperbench-flake8:task1732",
+  "n_features": 4,
+  "started_at": "2026-05-15T22:36:26Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "test_load_config_missing_append_config_raise_exception",
+        "test_invalid_ignore_codes_raise_error"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/unit/test_options_config.py::test_config_not_found_returns_none": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_without_section_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_parse_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_encoding_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[setup.cfg]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[tox.ini]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[.flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8:local-plugins]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_searches_upwards": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_unknown_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_append_config": "PASSED",
+            "tests/unit/test_options_config.py::test_load_auto_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_explicit_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_extra_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_no_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_typed_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_ignores_unknowns": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_append_config_raise_exception": "FAILED",
+            "tests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error": "PASSED"
+          },
+          "passed_count": 26,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_load_config_missing_append_config_raise_exception",
+            "test_invalid_ignore_codes_raise_error"
+          ],
+          "matched": [
+            [
+              "test_load_config_missing_append_config_raise_exception",
+              "tests/unit/test_options_config.py::test_load_config_missing_append_config_raise_exception",
+              "FAILED"
+            ],
+            [
+              "test_invalid_ignore_codes_raise_error",
+              "tests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "find_config_searches_upwards PASSED [ 37%]\ntests/unit/test_options_config.py::test_find_config_ignores_homedir PASSED [ 40%]\ntests/unit/test_options_config.py::test_find_config_ignores_unknown_homedir PASSED [ 44%]\ntests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery PASSED [ 48%]\ntests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery PASSED [ 51%]\ntests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd PASSED [ 55%]\ntests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration PASSED [ 59%]\ntests/unit/test_options_config.py::test_load_config_append_config PASSED [ 62%]\ntests/unit/test_options_config.py::test_load_auto_config_utf8 PASSED     [ 66%]\ntests/unit/test_options_config.py::test_load_explicit_config_utf8 PASSED [ 70%]\ntests/unit/test_options_config.py::test_load_extra_config_utf8 PASSED    [ 74%]\ntests/unit/test_options_config.py::test_parse_config_no_values PASSED    [ 77%]\ntests/unit/test_options_config.py::test_parse_config_typed_values PASSED [ 81%]\ntests/unit/test_options_config.py::test_parse_config_ignores_unknowns PASSED [ 85%]\ntests/unit/test_options_config.py::test_load_config_missing_file_raises_exception PASSED [ 88%]\ntests/unit/test_options_config.py::test_load_config_missing_append_config_raise_exception FAILED [ 92%]\ntests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error PASSED [ 96%]\ntests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error PASSED [100%]\n\n========================= 1 failed, 26 passed in 0.13s =========================\nHEAD is now at ad1006e Merge pull request #1713 from mennoliefstingh/1689-warn-invalid-error-code\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/unit/test_options_config.py::test_config_not_found_returns_none": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_without_section_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_parse_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_encoding_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[setup.cfg]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[tox.ini]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[.flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8:local-plugins]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_searches_upwards": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_unknown_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_append_config": "PASSED",
+            "tests/unit/test_options_config.py::test_load_auto_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_explicit_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_extra_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_no_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_typed_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_ignores_unknowns": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_append_config_raise_exception": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error": "PASSED"
+          },
+          "passed_count": 27,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_load_config_missing_append_config_raise_exception",
+            "test_invalid_ignore_codes_raise_error"
+          ],
+          "matched": [
+            [
+              "test_load_config_missing_append_config_raise_exception",
+              "tests/unit/test_options_config.py::test_load_config_missing_append_config_raise_exception",
+              "PASSED"
+            ],
+            [
+              "test_invalid_ignore_codes_raise_error",
+              "tests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "ds PASSED [ 37%]\ntests/unit/test_options_config.py::test_find_config_ignores_homedir PASSED [ 40%]\ntests/unit/test_options_config.py::test_find_config_ignores_unknown_homedir PASSED [ 44%]\ntests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery PASSED [ 48%]\ntests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery PASSED [ 51%]\ntests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd PASSED [ 55%]\ntests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration PASSED [ 59%]\ntests/unit/test_options_config.py::test_load_config_append_config PASSED [ 62%]\ntests/unit/test_options_config.py::test_load_auto_config_utf8 PASSED     [ 66%]\ntests/unit/test_options_config.py::test_load_explicit_config_utf8 PASSED [ 70%]\ntests/unit/test_options_config.py::test_load_extra_config_utf8 PASSED    [ 74%]\ntests/unit/test_options_config.py::test_parse_config_no_values PASSED    [ 77%]\ntests/unit/test_options_config.py::test_parse_config_typed_values PASSED [ 81%]\ntests/unit/test_options_config.py::test_parse_config_ignores_unknowns PASSED [ 85%]\ntests/unit/test_options_config.py::test_load_config_missing_file_raises_exception PASSED [ 88%]\ntests/unit/test_options_config.py::test_load_config_missing_append_config_raise_exception PASSED [ 92%]\ntests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error PASSED [ 96%]\ntests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error PASSED [100%]\n\n============================== 27 passed in 0.12s ==============================\nTest execution completed!\nHEAD is now at ad1006e Merge pull request #1713 from mennoliefstingh/1689-warn-invalid-error-code\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_load_config_missing_file_raises_exception",
+        "test_load_config_extra_missing_file_raises_exception",
+        "test_load_config_missing_file_ignored",
+        "test_stage1_arg_parser_ignore_missing_config"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/unit/test_main_options.py::test_stage1_arg_parser": "PASSED",
+            "tests/unit/test_main_options.py::test_stage1_arg_parser_ignores_help": "PASSED",
+            "tests/unit/test_main_options.py::test_stage1_arg_parser_ignore_missing_config": "FAILED",
+            "tests/unit/test_options_config.py::test_config_not_found_returns_none": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_without_section_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_parse_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_encoding_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[setup.cfg]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[tox.ini]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[.flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8:local-plugins]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_searches_upwards": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_unknown_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_append_config": "PASSED",
+            "tests/unit/test_options_config.py::test_load_auto_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_explicit_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_extra_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_no_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_typed_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_ignores_unknowns": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_extra_missing_file_raises_exception": "FAILED",
+            "tests/unit/test_options_config.py::test_load_config_missing_file_ignored": "FAILED"
+          },
+          "passed_count": 28,
+          "failed_count": 3,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_load_config_missing_file_raises_exception",
+            "test_load_config_extra_missing_file_raises_exception",
+            "test_load_config_missing_file_ignored",
+            "test_stage1_arg_parser_ignore_missing_config"
+          ],
+          "matched": [
+            [
+              "test_load_config_missing_file_raises_exception",
+              "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception",
+              "PASSED"
+            ],
+            [
+              "test_load_config_extra_missing_file_raises_exception",
+              "tests/unit/test_options_config.py::test_load_config_extra_missing_file_raises_exception",
+              "FAILED"
+            ],
+            [
+              "test_load_config_missing_file_ignored",
+              "tests/unit/test_options_config.py::test_load_config_missing_file_ignored",
+              "FAILED"
+            ],
+            [
+              "test_stage1_arg_parser_ignore_missing_config",
+              "tests/unit/test_main_options.py::test_stage1_arg_parser_ignore_missing_config",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "nd_config_ignores_homedir PASSED [ 45%]\ntests/unit/test_options_config.py::test_find_config_ignores_unknown_homedir PASSED [ 48%]\ntests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery PASSED [ 51%]\ntests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery PASSED [ 54%]\ntests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd PASSED [ 58%]\ntests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration PASSED [ 61%]\ntests/unit/test_options_config.py::test_load_config_append_config PASSED [ 64%]\ntests/unit/test_options_config.py::test_load_auto_config_utf8 PASSED     [ 67%]\ntests/unit/test_options_config.py::test_load_explicit_config_utf8 PASSED [ 70%]\ntests/unit/test_options_config.py::test_load_extra_config_utf8 PASSED    [ 74%]\ntests/unit/test_options_config.py::test_parse_config_no_values PASSED    [ 77%]\ntests/unit/test_options_config.py::test_parse_config_typed_values PASSED [ 80%]\ntests/unit/test_options_config.py::test_parse_config_ignores_unknowns PASSED [ 83%]\ntests/unit/test_options_config.py::test_load_config_missing_file_raises_exception PASSED [ 87%]\ntests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error PASSED [ 90%]\ntests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error PASSED [ 93%]\ntests/unit/test_options_config.py::test_load_config_extra_missing_file_raises_exception FAILED [ 96%]\ntests/unit/test_options_config.py::test_load_config_missing_file_ignored FAILED [100%]\n\n========================= 3 failed, 28 passed in 0.13s =========================\nHEAD is now at ad1006e Merge pull request #1713 from mennoliefstingh/1689-warn-invalid-error-code\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/unit/test_main_options.py::test_stage1_arg_parser": "PASSED",
+            "tests/unit/test_main_options.py::test_stage1_arg_parser_ignores_help": "PASSED",
+            "tests/unit/test_main_options.py::test_stage1_arg_parser_ignore_missing_config": "PASSED",
+            "tests/unit/test_options_config.py::test_config_not_found_returns_none": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_without_section_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_parse_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_encoding_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[setup.cfg]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[tox.ini]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[.flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8:local-plugins]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_searches_upwards": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_unknown_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_append_config": "PASSED",
+            "tests/unit/test_options_config.py::test_load_auto_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_explicit_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_extra_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_no_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_typed_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_ignores_unknowns": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_extra_missing_file_raises_exception": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_file_ignored": "PASSED"
+          },
+          "passed_count": 31,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_load_config_missing_file_raises_exception",
+            "test_load_config_extra_missing_file_raises_exception",
+            "test_load_config_missing_file_ignored",
+            "test_stage1_arg_parser_ignore_missing_config"
+          ],
+          "matched": [
+            [
+              "test_load_config_missing_file_raises_exception",
+              "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception",
+              "PASSED"
+            ],
+            [
+              "test_load_config_extra_missing_file_raises_exception",
+              "tests/unit/test_options_config.py::test_load_config_extra_missing_file_raises_exception",
+              "PASSED"
+            ],
+            [
+              "test_load_config_missing_file_ignored",
+              "tests/unit/test_options_config.py::test_load_config_missing_file_ignored",
+              "PASSED"
+            ],
+            [
+              "test_stage1_arg_parser_ignore_missing_config",
+              "tests/unit/test_main_options.py::test_stage1_arg_parser_ignore_missing_config",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "PASSED [ 45%]\ntests/unit/test_options_config.py::test_find_config_ignores_unknown_homedir PASSED [ 48%]\ntests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery PASSED [ 51%]\ntests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery PASSED [ 54%]\ntests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd PASSED [ 58%]\ntests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration PASSED [ 61%]\ntests/unit/test_options_config.py::test_load_config_append_config PASSED [ 64%]\ntests/unit/test_options_config.py::test_load_auto_config_utf8 PASSED     [ 67%]\ntests/unit/test_options_config.py::test_load_explicit_config_utf8 PASSED [ 70%]\ntests/unit/test_options_config.py::test_load_extra_config_utf8 PASSED    [ 74%]\ntests/unit/test_options_config.py::test_parse_config_no_values PASSED    [ 77%]\ntests/unit/test_options_config.py::test_parse_config_typed_values PASSED [ 80%]\ntests/unit/test_options_config.py::test_parse_config_ignores_unknowns PASSED [ 83%]\ntests/unit/test_options_config.py::test_load_config_missing_file_raises_exception PASSED [ 87%]\ntests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error PASSED [ 90%]\ntests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error PASSED [ 93%]\ntests/unit/test_options_config.py::test_load_config_extra_missing_file_raises_exception PASSED [ 96%]\ntests/unit/test_options_config.py::test_load_config_missing_file_ignored PASSED [100%]\n\n============================== 31 passed in 0.13s ==============================\nTest execution completed!\nHEAD is now at ad1006e Merge pull request #1713 from mennoliefstingh/1689-warn-invalid-error-code\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_expand_config_path",
+        "test_load_config_expands_vars",
+        "test_load_config_expanded_path_missing_raises_error"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/unit/test_options_config.py::test_config_not_found_returns_none": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_without_section_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_parse_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_encoding_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[setup.cfg]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[tox.ini]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[.flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8:local-plugins]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_searches_upwards": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_unknown_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_append_config": "PASSED",
+            "tests/unit/test_options_config.py::test_load_auto_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_explicit_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_extra_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_no_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_typed_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_ignores_unknowns": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_expand_config_path": "FAILED",
+            "tests/unit/test_options_config.py::test_load_config_expands_vars": "FAILED",
+            "tests/unit/test_options_config.py::test_load_config_expanded_path_missing_raises_error": "FAILED"
+          },
+          "passed_count": 26,
+          "failed_count": 3,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_expand_config_path",
+            "test_load_config_expands_vars",
+            "test_load_config_expanded_path_missing_raises_error"
+          ],
+          "matched": [
+            [
+              "test_expand_config_path",
+              "tests/unit/test_options_config.py::test_expand_config_path",
+              "FAILED"
+            ],
+            [
+              "test_load_config_expands_vars",
+              "tests/unit/test_options_config.py::test_load_config_expands_vars",
+              "FAILED"
+            ],
+            [
+              "test_load_config_expanded_path_missing_raises_error",
+              "tests/unit/test_options_config.py::test_load_config_expanded_path_missing_raises_error",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "y::test_find_config_ignores_unknown_homedir PASSED [ 41%]\ntests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery PASSED [ 44%]\ntests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery PASSED [ 48%]\ntests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd PASSED [ 51%]\ntests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration PASSED [ 55%]\ntests/unit/test_options_config.py::test_load_config_append_config PASSED [ 58%]\ntests/unit/test_options_config.py::test_load_auto_config_utf8 PASSED     [ 62%]\ntests/unit/test_options_config.py::test_load_explicit_config_utf8 PASSED [ 65%]\ntests/unit/test_options_config.py::test_load_extra_config_utf8 PASSED    [ 68%]\ntests/unit/test_options_config.py::test_parse_config_no_values PASSED    [ 72%]\ntests/unit/test_options_config.py::test_parse_config_typed_values PASSED [ 75%]\ntests/unit/test_options_config.py::test_parse_config_ignores_unknowns PASSED [ 79%]\ntests/unit/test_options_config.py::test_load_config_missing_file_raises_exception PASSED [ 82%]\ntests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error PASSED [ 86%]\ntests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error PASSED [ 89%]\ntests/unit/test_options_config.py::test_expand_config_path FAILED        [ 93%]\ntests/unit/test_options_config.py::test_load_config_expands_vars FAILED  [ 96%]\ntests/unit/test_options_config.py::test_load_config_expanded_path_missing_raises_error FAILED [100%]\n\n========================= 3 failed, 26 passed in 0.13s =========================\nHEAD is now at ad1006e Merge pull request #1713 from mennoliefstingh/1689-warn-invalid-error-code\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/unit/test_options_config.py::test_config_not_found_returns_none": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_without_section_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_parse_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_encoding_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[setup.cfg]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[tox.ini]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[.flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8:local-plugins]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_searches_upwards": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_unknown_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_append_config": "PASSED",
+            "tests/unit/test_options_config.py::test_load_auto_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_explicit_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_extra_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_no_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_typed_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_ignores_unknowns": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_expand_config_path": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_expands_vars": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_expanded_path_missing_raises_error": "PASSED"
+          },
+          "passed_count": 29,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_expand_config_path",
+            "test_load_config_expands_vars",
+            "test_load_config_expanded_path_missing_raises_error"
+          ],
+          "matched": [
+            [
+              "test_expand_config_path",
+              "tests/unit/test_options_config.py::test_expand_config_path",
+              "PASSED"
+            ],
+            [
+              "test_load_config_expands_vars",
+              "tests/unit/test_options_config.py::test_load_config_expands_vars",
+              "PASSED"
+            ],
+            [
+              "test_load_config_expanded_path_missing_raises_error",
+              "tests/unit/test_options_config.py::test_load_config_expanded_path_missing_raises_error",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "s_unknown_homedir PASSED [ 41%]\ntests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery PASSED [ 44%]\ntests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery PASSED [ 48%]\ntests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd PASSED [ 51%]\ntests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration PASSED [ 55%]\ntests/unit/test_options_config.py::test_load_config_append_config PASSED [ 58%]\ntests/unit/test_options_config.py::test_load_auto_config_utf8 PASSED     [ 62%]\ntests/unit/test_options_config.py::test_load_explicit_config_utf8 PASSED [ 65%]\ntests/unit/test_options_config.py::test_load_extra_config_utf8 PASSED    [ 68%]\ntests/unit/test_options_config.py::test_parse_config_no_values PASSED    [ 72%]\ntests/unit/test_options_config.py::test_parse_config_typed_values PASSED [ 75%]\ntests/unit/test_options_config.py::test_parse_config_ignores_unknowns PASSED [ 79%]\ntests/unit/test_options_config.py::test_load_config_missing_file_raises_exception PASSED [ 82%]\ntests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error PASSED [ 86%]\ntests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error PASSED [ 89%]\ntests/unit/test_options_config.py::test_expand_config_path PASSED        [ 93%]\ntests/unit/test_options_config.py::test_load_config_expands_vars PASSED  [ 96%]\ntests/unit/test_options_config.py::test_load_config_expanded_path_missing_raises_error PASSED [100%]\n\n============================== 29 passed in 0.14s ==============================\nTest execution completed!\nHEAD is now at ad1006e Merge pull request #1713 from mennoliefstingh/1689-warn-invalid-error-code\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "test_stage1_arg_parser_list_configs",
+        "test_load_config_list_configs_exit_zero",
+        "test_load_config_list_configs_output",
+        "test_load_config_list_configs_isolated",
+        "test_load_config_list_configs_discovery"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/unit/test_main_options.py::test_stage1_arg_parser": "PASSED",
+            "tests/unit/test_main_options.py::test_stage1_arg_parser_ignores_help": "PASSED",
+            "tests/unit/test_main_options.py::test_stage1_arg_parser_list_configs": "FAILED",
+            "tests/unit/test_options_config.py::test_config_not_found_returns_none": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_without_section_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_parse_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_encoding_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[setup.cfg]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[tox.ini]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[.flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8:local-plugins]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_searches_upwards": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_unknown_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_append_config": "PASSED",
+            "tests/unit/test_options_config.py::test_load_auto_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_explicit_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_extra_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_no_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_typed_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_ignores_unknowns": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_exit_zero": "FAILED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_output": "FAILED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_isolated": "FAILED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_discovery": "FAILED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_one_per_line_and_absolute_strict": "FAILED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_excludes_non_existent_files_strict": "FAILED"
+          },
+          "passed_count": 28,
+          "failed_count": 7,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_stage1_arg_parser_list_configs",
+            "test_load_config_list_configs_exit_zero",
+            "test_load_config_list_configs_output",
+            "test_load_config_list_configs_isolated",
+            "test_load_config_list_configs_discovery"
+          ],
+          "matched": [
+            [
+              "test_stage1_arg_parser_list_configs",
+              "tests/unit/test_main_options.py::test_stage1_arg_parser_list_configs",
+              "FAILED"
+            ],
+            [
+              "test_load_config_list_configs_exit_zero",
+              "tests/unit/test_options_config.py::test_load_config_list_configs_exit_zero",
+              "FAILED"
+            ],
+            [
+              "test_load_config_list_configs_output",
+              "tests/unit/test_options_config.py::test_load_config_list_configs_output",
+              "FAILED"
+            ],
+            [
+              "test_load_config_list_configs_isolated",
+              "tests/unit/test_options_config.py::test_load_config_list_configs_isolated",
+              "FAILED"
+            ],
+            [
+              "test_load_config_list_configs_discovery",
+              "tests/unit/test_options_config.py::test_load_config_list_configs_discovery",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "load_explicit_config_utf8 PASSED [ 62%]\ntests/unit/test_options_config.py::test_load_extra_config_utf8 PASSED    [ 65%]\ntests/unit/test_options_config.py::test_parse_config_no_values PASSED    [ 68%]\ntests/unit/test_options_config.py::test_parse_config_typed_values PASSED [ 71%]\ntests/unit/test_options_config.py::test_parse_config_ignores_unknowns PASSED [ 74%]\ntests/unit/test_options_config.py::test_load_config_missing_file_raises_exception PASSED [ 77%]\ntests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error PASSED [ 80%]\ntests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error PASSED [ 82%]\ntests/unit/test_options_config.py::test_load_config_list_configs_exit_zero FAILED [ 85%]\ntests/unit/test_options_config.py::test_load_config_list_configs_output FAILED [ 88%]\ntests/unit/test_options_config.py::test_load_config_list_configs_isolated FAILED [ 91%]\ntests/unit/test_options_config.py::test_load_config_list_configs_discovery FAILED [ 94%]\ntests/unit/test_options_config.py::test_load_config_list_configs_one_per_line_and_absolute_strict FAILED [ 97%]\ntests/unit/test_options_config.py::test_load_config_list_configs_excludes_non_existent_files_strict FAILED [100%]\n\n========================= 7 failed, 28 passed in 0.14s =========================\nHEAD is now at ad1006e Merge pull request #1713 from mennoliefstingh/1689-warn-invalid-error-code\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n/patches/tests.patch:26: trailing whitespace.\n    \n/patches/tests.patch:36: trailing whitespace.\n    \n/patches/tests.patch:39: trailing whitespace.\n    \n/patches/tests.patch:48: trailing whitespace.\n    \n/patches/tests.patch:55: trailing whitespace.\n    \nwarning: squelched 8 whitespace errors\nwarning: 13 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/unit/test_main_options.py::test_stage1_arg_parser": "PASSED",
+            "tests/unit/test_main_options.py::test_stage1_arg_parser_ignores_help": "PASSED",
+            "tests/unit/test_main_options.py::test_stage1_arg_parser_list_configs": "PASSED",
+            "tests/unit/test_options_config.py::test_config_not_found_returns_none": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_without_section_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_parse_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_encoding_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[setup.cfg]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[tox.ini]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[.flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8:local-plugins]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_searches_upwards": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_unknown_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_append_config": "PASSED",
+            "tests/unit/test_options_config.py::test_load_auto_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_explicit_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_extra_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_no_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_typed_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_ignores_unknowns": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_exit_zero": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_output": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_isolated": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_one_per_line_and_absolute_strict": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_excludes_non_existent_files_strict": "PASSED"
+          },
+          "passed_count": 35,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_stage1_arg_parser_list_configs",
+            "test_load_config_list_configs_exit_zero",
+            "test_load_config_list_configs_output",
+            "test_load_config_list_configs_isolated",
+            "test_load_config_list_configs_discovery"
+          ],
+          "matched": [
+            [
+              "test_stage1_arg_parser_list_configs",
+              "tests/unit/test_main_options.py::test_stage1_arg_parser_list_configs",
+              "PASSED"
+            ],
+            [
+              "test_load_config_list_configs_exit_zero",
+              "tests/unit/test_options_config.py::test_load_config_list_configs_exit_zero",
+              "PASSED"
+            ],
+            [
+              "test_load_config_list_configs_output",
+              "tests/unit/test_options_config.py::test_load_config_list_configs_output",
+              "PASSED"
+            ],
+            [
+              "test_load_config_list_configs_isolated",
+              "tests/unit/test_options_config.py::test_load_config_list_configs_isolated",
+              "PASSED"
+            ],
+            [
+              "test_load_config_list_configs_discovery",
+              "tests/unit/test_options_config.py::test_load_config_list_configs_discovery",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "PASSED [ 62%]\ntests/unit/test_options_config.py::test_load_extra_config_utf8 PASSED    [ 65%]\ntests/unit/test_options_config.py::test_parse_config_no_values PASSED    [ 68%]\ntests/unit/test_options_config.py::test_parse_config_typed_values PASSED [ 71%]\ntests/unit/test_options_config.py::test_parse_config_ignores_unknowns PASSED [ 74%]\ntests/unit/test_options_config.py::test_load_config_missing_file_raises_exception PASSED [ 77%]\ntests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error PASSED [ 80%]\ntests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error PASSED [ 82%]\ntests/unit/test_options_config.py::test_load_config_list_configs_exit_zero PASSED [ 85%]\ntests/unit/test_options_config.py::test_load_config_list_configs_output PASSED [ 88%]\ntests/unit/test_options_config.py::test_load_config_list_configs_isolated PASSED [ 91%]\ntests/unit/test_options_config.py::test_load_config_list_configs_discovery PASSED [ 94%]\ntests/unit/test_options_config.py::test_load_config_list_configs_one_per_line_and_absolute_strict PASSED [ 97%]\ntests/unit/test_options_config.py::test_load_config_list_configs_excludes_non_existent_files_strict PASSED [100%]\n\n============================== 35 passed in 0.14s ==============================\nTest execution completed!\nHEAD is now at ad1006e Merge pull request #1713 from mennoliefstingh/1689-warn-invalid-error-code\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n/patches/tests.patch:26: trailing whitespace.\n    \n/patches/tests.patch:36: trailing whitespace.\n    \n/patches/tests.patch:39: trailing whitespace.\n    \n/patches/tests.patch:48: trailing whitespace.\n    \n/patches/tests.patch:55: trailing whitespace.\n    \nwarning: squelched 8 whitespace errors\nwarning: 13 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flake8/options/config.py"
+      ],
+      "output_tail": "BASE_SHA=ad1006e8cb4494b496ae301a19d68d1565d06f8e\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flake8/options/config.py ---\n    # read the additional configs afterwards\n    for filename in extra:\n<<<<<<< HEAD\n        if not cfg.read(filename, encoding=\"UTF-8\") and not ignore_missing_config:\n=======\n        if not cfg.read(filename, encoding=\"UTF-8\"):\n>>>>>>> __f1\n            raise exceptions.ExecutionError(\n                f\"The specified config file does not exist: {filename}\"\n            )\n\n    return cfg, cfg_dir\n\n\ndef parse_config(\n    option_manager: OptionManager,\n    cfg: configparser.RawConfigParser,\n    cfg_dir: str,\n) -> dict[str, Any]:\n    \"\"\"Parse and normalize the typed configuration options.\"\"\"\n    if \"flake8\" not in cfg:\n        return {}\n\n    config_dict = {}\n\n    for option_name in cfg[\"flake8\"]:\n        option = option_manager.config_options_dict.get(option_name)\n        if option is None:\n            LOG.debug('Option \"%s\" is not registered. Ignoring.', option_name)\n            continue\n\n        # Use the appropriate method to parse the config value\n        value: Any\n        if option.type is int or option.action == \"count\":\n            value = cfg.getint(\"flake8\", option_name)\n        elif option.action in {\"store_true\", \"store_false\"}:\n            value = cfg.getboolean(\"flake8\", option_name)\n        else:\n            value = cfg.get(\"flake8\", option_name)\n\n        LOG.debug('Option \"%s\" returned value: %r', option_name, value)\n\n        final_value = option.normalize(value, cfg_dir)\n\n        if option_name in {\"ignore\", \"extend-ignore\"}:\n            for error_code in final_value:\n                if not VALID_CODE_PREFIX.match(error_code):\n                    raise ValueError(\n                        f\"Error code {error_code!r} \"\n                        f\"supplied to {option_name!r} option \"\n                        f\"does not match {VALID_CODE_PREFIX.pattern!r}\"\n                    )\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flake8/options/config.py"
+      ],
+      "output_tail": "BASE_SHA=ad1006e8cb4494b496ae301a19d68d1565d06f8e\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flake8/options/config.py ---\n    # read the additional configs afterwards\n    for filename in extra:\n<<<<<<< HEAD\n        filename = expand_config_path(filename)\n        cfg.read(filename, encoding=\"UTF-8\")\n=======\n        if not cfg.read(filename, encoding=\"UTF-8\"):\n            raise exceptions.ExecutionError(\n                f\"The specified config file does not exist: {filename}\"\n            )\n>>>>>>> __f1\n\n    return cfg, cfg_dir\n\n\ndef parse_config(\n    option_manager: OptionManager,\n    cfg: configparser.RawConfigParser,\n    cfg_dir: str,\n) -> dict[str, Any]:\n    \"\"\"Parse and normalize the typed configuration options.\"\"\"\n    if \"flake8\" not in cfg:\n        return {}\n\n    config_dict = {}\n\n    for option_name in cfg[\"flake8\"]:\n        option = option_manager.config_options_dict.get(option_name)\n        if option is None:\n            LOG.debug('Option \"%s\" is not registered. Ignoring.', option_name)\n            continue\n\n        # Use the appropriate method to parse the config value\n        value: Any\n        if option.type is int or option.action == \"count\":\n            value = cfg.getint(\"flake8\", option_name)\n        elif option.action in {\"store_true\", \"store_false\"}:\n            value = cfg.getboolean(\"flake8\", option_name)\n        else:\n            value = cfg.get(\"flake8\", option_name)\n\n        LOG.debug('Option \"%s\" returned value: %r', option_name, value)\n\n        final_value = option.normalize(value, cfg_dir)\n\n        if option_name in {\"ignore\", \"extend-ignore\"}:\n            for error_code in final_value:\n                if not VALID_CODE_PREFIX.match(error_code):\n                    raise ValueError(\n                        f\"Error code {error_code!r} \"\n                        f\"supplied to {option_name!r} option \"\n                        f\"does not match {VALID_CODE_PREFIX.pattern!r}\"\n                    )\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flake8/options/config.py"
+      ],
+      "output_tail": "BASE_SHA=ad1006e8cb4494b496ae301a19d68d1565d06f8e\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flake8/options/config.py ---\n    # read the additional configs afterwards\n    for filename in extra:\n<<<<<<< HEAD\n        if cfg.read(filename, encoding=\"UTF-8\"):\n            loaded_configs.append(filename)\n\n    if list_configs:\n        for c in loaded_configs:\n            print(os.path.abspath(c))\n        sys.exit(0)\n=======\n        if not cfg.read(filename, encoding=\"UTF-8\"):\n            raise exceptions.ExecutionError(\n                f\"The specified config file does not exist: {filename}\"\n            )\n>>>>>>> __f1\n\n    return cfg, cfg_dir\n\n\ndef parse_config(\n    option_manager: OptionManager,\n    cfg: configparser.RawConfigParser,\n    cfg_dir: str,\n) -> dict[str, Any]:\n    \"\"\"Parse and normalize the typed configuration options.\"\"\"\n    if \"flake8\" not in cfg:\n        return {}\n\n    config_dict = {}\n\n    for option_name in cfg[\"flake8\"]:\n        option = option_manager.config_options_dict.get(option_name)\n        if option is None:\n            LOG.debug('Option \"%s\" is not registered. Ignoring.', option_name)\n            continue\n\n        # Use the appropriate method to parse the config value\n        value: Any\n        if option.type is int or option.action == \"count\":\n            value = cfg.getint(\"flake8\", option_name)\n        elif option.action in {\"store_true\", \"store_false\"}:\n            value = cfg.getboolean(\"flake8\", option_name)\n        else:\n            value = cfg.get(\"flake8\", option_name)\n\n        LOG.debug('Option \"%s\" returned value: %r', option_name, value)\n\n        final_value = option.normalize(value, cfg_dir)\n\n        if option_name in {\"ignore\", \"extend-ignore\"}:\n            for error_code in final_value:\n                if not VALID_CODE_PREFIX.match(error_code):\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flake8/options/config.py"
+      ],
+      "output_tail": "BASE_SHA=ad1006e8cb4494b496ae301a19d68d1565d06f8e\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flake8/options/config.py ---\n    cfg = configparser.RawConfigParser()\n    if config is not None:\n<<<<<<< HEAD\n        config = expand_config_path(config)\n        if not cfg.read(config, encoding=\"UTF-8\"):\n=======\n        if not cfg.read(config, encoding=\"UTF-8\") and not ignore_missing_config:\n>>>>>>> __f1\n            raise exceptions.ExecutionError(\n                f\"The specified config file does not exist: {config}\"\n            )\n        cfg_dir = os.path.dirname(config)\n    else:\n        cfg_dir = pwd\n\n    # TODO: remove this and replace it with configuration modifying plugins\n    # read the additional configs afterwards\n    for filename in extra:\n<<<<<<< HEAD\n        filename = expand_config_path(filename)\n        cfg.read(filename, encoding=\"UTF-8\")\n=======\n        if not cfg.read(filename, encoding=\"UTF-8\") and not ignore_missing_config:\n            raise exceptions.ExecutionError(\n                f\"The specified config file does not exist: {filename}\"\n            )\n>>>>>>> __f1\n\n    return cfg, cfg_dir\n\n\ndef parse_config(\n    option_manager: OptionManager,\n    cfg: configparser.RawConfigParser,\n    cfg_dir: str,\n) -> dict[str, Any]:\n    \"\"\"Parse and normalize the typed configuration options.\"\"\"\n    if \"flake8\" not in cfg:\n        return {}\n\n    config_dict = {}\n\n    for option_name in cfg[\"flake8\"]:\n        option = option_manager.config_options_dict.get(option_name)\n        if option is None:\n            LOG.debug('Option \"%s\" is not registered. Ignoring.', option_name)\n            continue\n\n        # Use the appropriate method to parse the config value\n        value: Any\n        if option.type is int or option.action == \"count\":\n            value = cfg.getint(\"flake8\", option_name)\n        elif option.action in {\"store_true\", \"store_false\"}:\n            value = cfg.getboolean(\"flake8\", option_name)\n        else:\n            value = cfg.get(\"flake8\", option_name)\n\n        LOG.debug('Option \"%s\" returned value: %r', option_name, value)\n\n        final_value = option.normalize(value, cfg_dir)\n\n        if option_name in {\"ignore\", \"extend-ignore\"}:\n            for error_code in final_value:\n                if not VALID_CODE_PREFIX.match(error_code):\n                    raise ValueError(\n                        f\"Error code {error_code!r} \"\n                        f\"supplied to {option_name!r} option \"\n                        f\"does not match {VALID_CODE_PREFIX.pattern!r}\"\n                    )\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flake8/main/options.py",
+        "src/flake8/options/config.py",
+        "src/flake8/options/parse_args.py"
+      ],
+      "output_tail": "ppend(filename)\n\n    if list_configs:\n        for c in loaded_configs:\n            print(os.path.abspath(c))\n        sys.exit(0)\n=======\n        if not cfg.read(filename, encoding=\"UTF-8\") and not ignore_missing_config:\n            raise exceptions.ExecutionError(\n                f\"The specified config file does not exist: {filename}\"\n            )\n>>>>>>> __f1\n\n    return cfg, cfg_dir\n\n\ndef parse_config(\n    option_manager: OptionManager,\n    cfg: configparser.RawConfigParser,\n    cfg_dir: str,\n) -> dict[str, Any]:\n    \"\"\"Parse and normalize the typed configuration options.\"\"\"\n    if \"flake8\" not in cfg:\n        return {}\n\n    config_dict = {}\n\n    for option_name in cfg[\"flake8\"]:\n        option = option_manager.config_options_dict.get(option_name)\n        if option is None:\n            LOG.debug('Option \"%s\" is not registered. Ignoring.', option_name)\n            continue\n\n        # Use the appropriate method to parse the config value\n        value: Any\n        if option.type is int or option.action == \"count\":\n            value = cfg.getint(\"flake8\", option_name)\n        elif option.action in {\"store_true\", \"store_false\"}:\n            value = cfg.getboolean(\"flake8\", option_name)\n        else:\n            value = cfg.get(\"flake8\", option_name)\n\n        LOG.debug('Option \"%s\" returned value: %r', option_name, value)\n\n        final_value = option.normalize(value, cfg_dir)\n\n        if option_name in {\"ignore\", \"extend-ignore\"}:\n            for error_code in final_value:\n                if not VALID_CODE_PREFIX.match(error_code):\n--- END_FILE ---\n--- CONFLICT_FILE: src/flake8/options/parse_args.py ---\n        extra=args0.append_config,\n        isolated=args0.isolated,\n<<<<<<< HEAD\n        list_configs=args0.list_configs,\n=======\n        ignore_missing_config=args0.ignore_missing_config,\n>>>>>>> __f1\n    )\n\n    plugin_opts = finder.parse_plugin_options(\n        cfg,\n        cfg_dir,\n        enable_extensions=args0.enable_extensions,\n        require_plugins=args0.require_plugins,\n    )\n    raw_plugins = finder.find_plugins(cfg, plugin_opts)\n    plugins = finder.load_plugins(raw_plugins, plugin_opts)\n\n    option_manager = manager.OptionManager(\n        version=flake8.__version__,\n        plugin_versions=plugins.versions_str(),\n        parents=[prelim_parser],\n        formatter_names=list(plugins.reporters),\n    )\n    options.register_default_options(option_manager)\n    option_manager.register_plugins(plugins)\n\n    opts = aggregator.aggregate_options(option_manager, cfg, cfg_dir, rest)\n\n    for loaded in plugins.all_plugins():\n        parse_options = getattr(loaded.obj, \"parse_options\", None)\n        if parse_options is None:\n            continue\n\n        # XXX: ideally we wouldn't have two forms of parse_options\n        try:\n            parse_options(\n                option_manager,\n                opts,\n                opts.filenames,\n            )\n        except TypeError:\n            parse_options(opts)\n\n    return plugins, opts\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flake8/options/config.py"
+      ],
+      "output_tail": "BASE_SHA=ad1006e8cb4494b496ae301a19d68d1565d06f8e\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flake8/options/config.py ---\n    # read the additional configs afterwards\n    for filename in extra:\n<<<<<<< HEAD\n        if cfg.read(filename, encoding=\"UTF-8\"):\n            loaded_configs.append(filename)\n\n    if list_configs:\n        for c in loaded_configs:\n            print(os.path.abspath(c))\n        sys.exit(0)\n=======\n        filename = expand_config_path(filename)\n        cfg.read(filename, encoding=\"UTF-8\")\n>>>>>>> __f1\n\n    return cfg, cfg_dir\n\n\ndef parse_config(\n    option_manager: OptionManager,\n    cfg: configparser.RawConfigParser,\n    cfg_dir: str,\n) -> dict[str, Any]:\n    \"\"\"Parse and normalize the typed configuration options.\"\"\"\n    if \"flake8\" not in cfg:\n        return {}\n\n    config_dict = {}\n\n    for option_name in cfg[\"flake8\"]:\n        option = option_manager.config_options_dict.get(option_name)\n        if option is None:\n            LOG.debug('Option \"%s\" is not registered. Ignoring.', option_name)\n            continue\n\n        # Use the appropriate method to parse the config value\n        value: Any\n        if option.type is int or option.action == \"count\":\n            value = cfg.getint(\"flake8\", option_name)\n        elif option.action in {\"store_true\", \"store_false\"}:\n            value = cfg.getboolean(\"flake8\", option_name)\n        else:\n            value = cfg.get(\"flake8\", option_name)\n\n        LOG.debug('Option \"%s\" returned value: %r', option_name, value)\n\n        final_value = option.normalize(value, cfg_dir)\n\n        if option_name in {\"ignore\", \"extend-ignore\"}:\n            for error_code in final_value:\n                if not VALID_CODE_PREFIX.match(error_code):\n                    raise ValueError(\n                        f\"Error code {error_code!r} \"\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_load_config_missing_append_config_raise_exception",
+          "test_invalid_ignore_codes_raise_error"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/unit/test_options_config.py::test_config_not_found_returns_none": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_without_section_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_parse_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_encoding_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[setup.cfg]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[tox.ini]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[.flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8:local-plugins]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_searches_upwards": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_unknown_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_append_config": "PASSED",
+            "tests/unit/test_options_config.py::test_load_auto_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_explicit_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_extra_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_no_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_typed_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_ignores_unknowns": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_append_config_raise_exception": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error": "PASSED"
+          },
+          "passed_count": 27,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_load_config_missing_append_config_raise_exception",
+            "test_invalid_ignore_codes_raise_error"
+          ],
+          "matched": [
+            [
+              "test_load_config_missing_append_config_raise_exception",
+              "tests/unit/test_options_config.py::test_load_config_missing_append_config_raise_exception",
+              "PASSED"
+            ],
+            [
+              "test_invalid_ignore_codes_raise_error",
+              "tests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "ons_config.py::test_load_config_append_config PASSED [ 62%]\ntests/unit/test_options_config.py::test_load_auto_config_utf8 PASSED     [ 66%]\ntests/unit/test_options_config.py::test_load_explicit_config_utf8 PASSED [ 70%]\ntests/unit/test_options_config.py::test_load_extra_config_utf8 PASSED    [ 74%]\ntests/unit/test_options_config.py::test_parse_config_no_values PASSED    [ 77%]\ntests/unit/test_options_config.py::test_parse_config_typed_values PASSED [ 81%]\ntests/unit/test_options_config.py::test_parse_config_ignores_unknowns PASSED [ 85%]\ntests/unit/test_options_config.py::test_load_config_missing_file_raises_exception PASSED [ 88%]\ntests/unit/test_options_config.py::test_load_config_missing_append_config_raise_exception PASSED [ 92%]\ntests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error PASSED [ 96%]\ntests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error PASSED [100%]\n\n============================== 27 passed in 0.11s ==============================\nTest execution completed!\nHEAD is now at ad1006e Merge pull request #1713 from mennoliefstingh/1689-warn-invalid-error-code\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n/patches/combined.patch:138: trailing whitespace.\n            \nwarning: 1 line adds whitespace errors.\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_load_config_missing_file_raises_exception",
+          "test_load_config_extra_missing_file_raises_exception",
+          "test_load_config_missing_file_ignored",
+          "test_stage1_arg_parser_ignore_missing_config"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/unit/test_main_options.py::test_stage1_arg_parser": "PASSED",
+            "tests/unit/test_main_options.py::test_stage1_arg_parser_ignores_help": "PASSED",
+            "tests/unit/test_main_options.py::test_stage1_arg_parser_ignore_missing_config": "PASSED",
+            "tests/unit/test_options_config.py::test_config_not_found_returns_none": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_without_section_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_parse_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_encoding_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[setup.cfg]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[tox.ini]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[.flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8:local-plugins]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_searches_upwards": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_unknown_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_append_config": "PASSED",
+            "tests/unit/test_options_config.py::test_load_auto_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_explicit_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_extra_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_no_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_typed_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_ignores_unknowns": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_extra_missing_file_raises_exception": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_file_ignored": "PASSED"
+          },
+          "passed_count": 31,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_load_config_missing_file_raises_exception",
+            "test_load_config_extra_missing_file_raises_exception",
+            "test_load_config_missing_file_ignored",
+            "test_stage1_arg_parser_ignore_missing_config"
+          ],
+          "matched": [
+            [
+              "test_load_config_missing_file_raises_exception",
+              "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception",
+              "PASSED"
+            ],
+            [
+              "test_load_config_extra_missing_file_raises_exception",
+              "tests/unit/test_options_config.py::test_load_config_extra_missing_file_raises_exception",
+              "PASSED"
+            ],
+            [
+              "test_load_config_missing_file_ignored",
+              "tests/unit/test_options_config.py::test_load_config_missing_file_ignored",
+              "PASSED"
+            ],
+            [
+              "test_stage1_arg_parser_ignore_missing_config",
+              "tests/unit/test_main_options.py::test_stage1_arg_parser_ignore_missing_config",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "onfig.py::test_load_auto_config_utf8 PASSED     [ 67%]\ntests/unit/test_options_config.py::test_load_explicit_config_utf8 PASSED [ 70%]\ntests/unit/test_options_config.py::test_load_extra_config_utf8 PASSED    [ 74%]\ntests/unit/test_options_config.py::test_parse_config_no_values PASSED    [ 77%]\ntests/unit/test_options_config.py::test_parse_config_typed_values PASSED [ 80%]\ntests/unit/test_options_config.py::test_parse_config_ignores_unknowns PASSED [ 83%]\ntests/unit/test_options_config.py::test_load_config_missing_file_raises_exception PASSED [ 87%]\ntests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error PASSED [ 90%]\ntests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error PASSED [ 93%]\ntests/unit/test_options_config.py::test_load_config_extra_missing_file_raises_exception PASSED [ 96%]\ntests/unit/test_options_config.py::test_load_config_missing_file_ignored PASSED [100%]\n\n============================== 31 passed in 0.12s ==============================\nTest execution completed!\nHEAD is now at ad1006e Merge pull request #1713 from mennoliefstingh/1689-warn-invalid-error-code\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n/patches/combined.patch:138: trailing whitespace.\n            \nwarning: 1 line adds whitespace errors.\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_expand_config_path",
+          "test_load_config_expands_vars",
+          "test_load_config_expanded_path_missing_raises_error"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/unit/test_options_config.py::test_config_not_found_returns_none": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_without_section_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_parse_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_encoding_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[setup.cfg]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[tox.ini]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[.flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8:local-plugins]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_searches_upwards": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_unknown_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_append_config": "PASSED",
+            "tests/unit/test_options_config.py::test_load_auto_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_explicit_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_extra_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_no_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_typed_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_ignores_unknowns": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_expand_config_path": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_expands_vars": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_expanded_path_missing_raises_error": "PASSED"
+          },
+          "passed_count": 29,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_expand_config_path",
+            "test_load_config_expands_vars",
+            "test_load_config_expanded_path_missing_raises_error"
+          ],
+          "matched": [
+            [
+              "test_expand_config_path",
+              "tests/unit/test_options_config.py::test_expand_config_path",
+              "PASSED"
+            ],
+            [
+              "test_load_config_expands_vars",
+              "tests/unit/test_options_config.py::test_load_config_expands_vars",
+              "PASSED"
+            ],
+            [
+              "test_load_config_expanded_path_missing_raises_error",
+              "tests/unit/test_options_config.py::test_load_config_expanded_path_missing_raises_error",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "ptions_config.py::test_load_explicit_config_utf8 PASSED [ 65%]\ntests/unit/test_options_config.py::test_load_extra_config_utf8 PASSED    [ 68%]\ntests/unit/test_options_config.py::test_parse_config_no_values PASSED    [ 72%]\ntests/unit/test_options_config.py::test_parse_config_typed_values PASSED [ 75%]\ntests/unit/test_options_config.py::test_parse_config_ignores_unknowns PASSED [ 79%]\ntests/unit/test_options_config.py::test_load_config_missing_file_raises_exception PASSED [ 82%]\ntests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error PASSED [ 86%]\ntests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error PASSED [ 89%]\ntests/unit/test_options_config.py::test_expand_config_path PASSED        [ 93%]\ntests/unit/test_options_config.py::test_load_config_expands_vars PASSED  [ 96%]\ntests/unit/test_options_config.py::test_load_config_expanded_path_missing_raises_error PASSED [100%]\n\n============================== 29 passed in 0.12s ==============================\nTest execution completed!\nHEAD is now at ad1006e Merge pull request #1713 from mennoliefstingh/1689-warn-invalid-error-code\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n/patches/combined.patch:138: trailing whitespace.\n            \nwarning: 1 line adds whitespace errors.\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_stage1_arg_parser_list_configs",
+          "test_load_config_list_configs_exit_zero",
+          "test_load_config_list_configs_output",
+          "test_load_config_list_configs_isolated",
+          "test_load_config_list_configs_discovery"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/unit/test_main_options.py::test_stage1_arg_parser": "PASSED",
+            "tests/unit/test_main_options.py::test_stage1_arg_parser_ignores_help": "PASSED",
+            "tests/unit/test_main_options.py::test_stage1_arg_parser_list_configs": "PASSED",
+            "tests/unit/test_options_config.py::test_config_not_found_returns_none": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_without_section_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_parse_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_config_file_with_encoding_error_is_not_considered": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[setup.cfg]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[tox.ini]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[.flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_either_section[flake8:local-plugins]": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_searches_upwards": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_find_config_ignores_unknown_homedir": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_append_config": "PASSED",
+            "tests/unit/test_options_config.py::test_load_auto_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_explicit_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_load_extra_config_utf8": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_no_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_typed_values": "PASSED",
+            "tests/unit/test_options_config.py::test_parse_config_ignores_unknowns": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_invalid_extend_ignore_codes_raise_error": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_exit_zero": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_output": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_isolated": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_discovery": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_one_per_line_and_absolute_strict": "PASSED",
+            "tests/unit/test_options_config.py::test_load_config_list_configs_excludes_non_existent_files_strict": "PASSED"
+          },
+          "passed_count": 35,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_stage1_arg_parser_list_configs",
+            "test_load_config_list_configs_exit_zero",
+            "test_load_config_list_configs_output",
+            "test_load_config_list_configs_isolated",
+            "test_load_config_list_configs_discovery"
+          ],
+          "matched": [
+            [
+              "test_stage1_arg_parser_list_configs",
+              "tests/unit/test_main_options.py::test_stage1_arg_parser_list_configs",
+              "PASSED"
+            ],
+            [
+              "test_load_config_list_configs_exit_zero",
+              "tests/unit/test_options_config.py::test_load_config_list_configs_exit_zero",
+              "PASSED"
+            ],
+            [
+              "test_load_config_list_configs_output",
+              "tests/unit/test_options_config.py::test_load_config_list_configs_output",
+              "PASSED"
+            ],
+            [
+              "test_load_config_list_configs_isolated",
+              "tests/unit/test_options_config.py::test_load_config_list_configs_isolated",
+              "PASSED"
+            ],
+            [
+              "test_load_config_list_configs_discovery",
+              "tests/unit/test_options_config.py::test_load_config_list_configs_discovery",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "::test_load_config_list_configs_exit_zero PASSED [ 85%]\ntests/unit/test_options_config.py::test_load_config_list_configs_output PASSED [ 88%]\ntests/unit/test_options_config.py::test_load_config_list_configs_isolated PASSED [ 91%]\ntests/unit/test_options_config.py::test_load_config_list_configs_discovery PASSED [ 94%]\ntests/unit/test_options_config.py::test_load_config_list_configs_one_per_line_and_absolute_strict PASSED [ 97%]\ntests/unit/test_options_config.py::test_load_config_list_configs_excludes_non_existent_files_strict PASSED [100%]\n\n============================== 35 passed in 0.14s ==============================\nTest execution completed!\nHEAD is now at ad1006e Merge pull request #1713 from mennoliefstingh/1689-warn-invalid-error-code\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n/patches/combined.patch:138: trailing whitespace.\n            \nwarning: 1 line adds whitespace errors.\n/patches/feature4_tests.patch:26: trailing whitespace.\n    \n/patches/feature4_tests.patch:36: trailing whitespace.\n    \n/patches/feature4_tests.patch:39: trailing whitespace.\n    \n/patches/feature4_tests.patch:48: trailing whitespace.\n    \n/patches/feature4_tests.patch:55: trailing whitespace.\n    \nwarning: squelched 8 whitespace errors\nwarning: 13 lines add whitespace errors.\n"
+      }
+    },
+    "collection_error": false,
+    "runner_type": "python",
+    "full_suite": {
+      "baseline_passing_count": 425,
+      "regressed_tests": [],
+      "baseline_exit_code": 0,
+      "combined_exit_code": 0
+    }
+  },
+  "summary": {
+    "features_valid": 4,
+    "features_total": 4,
+    "pairs_with_conflict": 6,
+    "pairs_total": 6,
+    "combined_verified": true,
+    "combined_collection_error": false,
+    "combined_regressed_parametrization": false,
+    "combined_breaks_base_suite": false,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-15T22:36:50Z"
+}

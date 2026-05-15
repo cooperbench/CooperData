@@ -1,0 +1,5 @@
+test_stage1_arg_parser_list_configs
+test_load_config_list_configs_exit_zero
+test_load_config_list_configs_output
+test_load_config_list_configs_isolated
+test_load_config_list_configs_discovery

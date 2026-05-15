@@ -1,0 +1,98 @@
+diff --git a/tests/unit/test_main_options.py b/tests/unit/test_main_options.py
+index 7c1feba..69e59f1 100644
+--- a/tests/unit/test_main_options.py
++++ b/tests/unit/test_main_options.py
+@@ -17,3 +17,8 @@ def test_stage1_arg_parser_ignores_help():
+     stage1_parser = options.stage1_arg_parser()
+     _, args = stage1_parser.parse_known_args(["--help", "-h"])
+     assert args == ["--help", "-h"]
++
++def test_stage1_arg_parser_list_configs():
++    stage1_parser = options.stage1_arg_parser()
++    opts, args = stage1_parser.parse_known_args(["--list-configs"])
++    assert opts.list_configs is True
+diff --git a/tests/unit/test_options_config.py b/tests/unit/test_options_config.py
+index 43d8104..8615fef 100644
+--- a/tests/unit/test_options_config.py
++++ b/tests/unit/test_options_config.py
+@@ -252,3 +252,80 @@ def test_invalid_extend_ignore_codes_raise_error(tmpdir, opt_manager):
+     )
+     (msg,) = excinfo.value.args
+     assert msg == expected
++
++def test_load_config_list_configs_exit_zero(tmpdir):
++    cfg_file = tmpdir.join("setup.cfg")
++    cfg_file.write("[flake8]")
++    
++    with tmpdir.as_cwd(), mock.patch("sys.exit") as mocked_exit:
++        config.load_config(str(cfg_file), [], list_configs=True)
++        mocked_exit.assert_called_once_with(0)
++
++def test_load_config_list_configs_output(tmpdir, capsys):
++    cfg_file = tmpdir.join("setup.cfg")
++    cfg_file.write("[flake8]")
++    extra_file = tmpdir.join("extra.cfg")
++    extra_file.write("[flake8]")
++    
++    with tmpdir.as_cwd(), mock.patch("sys.exit"):
++        config.load_config(str(cfg_file), [str(extra_file)], list_configs=True)
++    
++    out, _ = capsys.readouterr()
++    assert os.path.abspath(str(cfg_file)) in out
++    assert os.path.abspath(str(extra_file)) in out
++
++def test_load_config_list_configs_isolated(tmpdir, capsys):
++    with tmpdir.as_cwd(), mock.patch("sys.exit") as mocked_exit:
++        config.load_config(None, [], isolated=True, list_configs=True)
++        mocked_exit.assert_called_once_with(0)
++    
++    out, _ = capsys.readouterr()
++    assert out == ""
++
++def test_load_config_list_configs_discovery(tmpdir, capsys):
++    cfg_file = tmpdir.join(".flake8")
++    cfg_file.write("[flake8]")
++    
++    with tmpdir.as_cwd(), mock.patch("sys.exit"):
++        config.load_config(None, [], list_configs=True)
++    
++    out, _ = capsys.readouterr()
++    assert os.path.abspath(str(cfg_file)) in out
++
++def test_load_config_list_configs_one_per_line_and_absolute_strict(tmpdir, capsys):
++    # Setup some config files
++    cfg_file = tmpdir.join("setup.cfg")
++    cfg_file.write("[flake8]")
++    extra_file = tmpdir.join("extra.cfg")
++    extra_file.write("[flake8]")
++    
++    # We will use relative paths to verify they are converted to absolute
++    with tmpdir.as_cwd(), mock.patch("sys.exit"):
++        # load_config(config, extra, isolated, list_configs)
++        config.load_config("setup.cfg", ["extra.cfg"], list_configs=True)
++    
++    out, _ = capsys.readouterr()
++    lines = out.strip().splitlines()
++    
++    expected = [
++        os.path.abspath(str(cfg_file)),
++        os.path.abspath(str(extra_file))
++    ]
++    
++    assert lines == expected
++
++def test_load_config_list_configs_excludes_non_existent_files_strict(tmpdir, capsys):
++    cfg_file = tmpdir.join("setup.cfg")
++    cfg_file.write("[flake8]")
++    non_existent = tmpdir.join("non_existent.cfg")
++    
++    with tmpdir.as_cwd(), mock.patch("sys.exit"):
++        config.load_config(str(cfg_file), [str(non_existent)], list_configs=True)
++    
++    out, _ = capsys.readouterr()
++    lines = out.strip().splitlines()
++    
++    # Only the existing setup.cfg should be in the output
++    assert os.path.abspath(str(cfg_file)) in lines
++    assert os.path.abspath(str(non_existent)) not in lines
++    assert len(lines) == 1
