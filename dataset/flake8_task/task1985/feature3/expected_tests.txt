@@ -1,0 +1,3 @@
+test_all_pyflakes_messages_have_flake8_codes_assigned
+test_undefined_local_code
+test_pyflakes_custom_options

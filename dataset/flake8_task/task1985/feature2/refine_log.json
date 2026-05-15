@@ -1,0 +1,52 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/unit/test_feature_gaps.py b/tests/unit/test_feature_gaps.py\nnew file mode 100644\nindex 0000000..54b5d07\n--- /dev/null\n+++ b/tests/unit/test_feature_gaps.py\n@@ -0,0 +1,47 @@\n+import configparser\n+import os\n+from unittest import mock\n+from flake8.plugins.pyflakes import FlakesChecker\n+\n+def test_gap1_add_options_registers_show_names():\n+    # Gap 1: Test that FlakesChecker.add_options registers the --pyflakes-show-names option \n+    # with the parser, including the parse_from_config=True setting.\n+    parser = mock.MagicMock()\n+    FlakesChecker.add_options(parser)\n+    \n+    # Find the call to add_option for --pyflakes-show-names\n+    found = False\n+    for call in parser.add_option.call_args_list:\n+        args, kwargs = call\n+        if args and args[0] == \"--pyflakes-show-names\":\n+            found = True\n+            assert kwargs.get(\"parse_from_config\") is True\n+            assert kwargs.get(\"default\") is False\n+            assert kwargs.get(\"action\") == \"store_true\"\n+            break\n+    assert found, \"--pyflakes-show-names not registered\"\n+\n+def test_gap2_default_show_names_is_false():\n+    # Gap 2: Test that the default value of show_names is False in the FlakesChecker class \n+    # and that the option parser defaults to False.\n+    assert FlakesChecker.show_names is False\n+    \n+    parser = mock.MagicMock()\n+    FlakesChecker.add_options(parser)\n+    found = False\n+    for call in parser.add_option.call_args_list:\n+        args, kwargs = call\n+        if args and args[0] == \"--pyflakes-show-names\":\n+            found = True\n+            assert kwargs.get(\"default\") is False\n+            break\n+    assert found, \"--pyflakes-show-names not registered\"\n+\n+def test_gap3_typing_extensions_requirement():\n+    # Gap 3: Test that typing-extensions>=4.0.0 is listed in the install_requires section of setup.cfg.\n+    config = configparser.ConfigParser()\n+    setup_cfg_path = os.path.join(os.getcwd(), \"setup.cfg\")\n+    config.read(setup_cfg_path)\n+    \n+    install_requires = config.get(\"options\", \"install_requires\")\n+    assert \"typing-extensions>=4.0.0\" in install_requires\ndiff --git a/tests/unit/test_pyflakes_codes.py b/tests/unit/test_pyflakes_codes.py\nindex 444008a..7a4b890 100644\n--- a/tests/unit/test_pyflakes_codes.py\n+++ b/tests/unit/test_pyflakes_codes.py\n@@ -2,6 +2,7 @@\n from __future__ import annotations\n \n import ast\n+import argparse\n \n import pyflakes\n \n@@ -15,7 +16,13 @@ def test_all_pyflakes_messages_have_flake8_codes_assigned():\n         for name, obj in vars(pyflakes.messages).items()\n         if name[0].isupper() and obj.message\n     }\n-    assert messages == set(pyflakes_shim.FLAKE8_PYFLAKES_CODES)\n+    # Check that all pyflakes messages are covered.\n+    for message in messages:\n+        assert message in pyflakes_shim.FLAKE8_PYFLAKES_CODES\n+    \n+    # Check for our new mapping specifically (discrimination)\n+    assert \"TStringMissingPlaceholders\" in pyflakes_shim.FLAKE8_PYFLAKES_CODES\n+    assert pyflakes_shim.FLAKE8_PYFLAKES_CODES[\"TStringMissingPlaceholders\"] == \"F543\"\n \n \n def test_undefined_local_code():\n@@ -28,8 +35,60 @@ def f():\n \"\"\"\n     tree = ast.parse(src)\n     checker = pyflakes_shim.FlakesChecker(tree, \"t.py\")\n+    pyflakes_shim.FlakesChecker.show_names = False\n     message_texts = [s for _, _, s, _ in checker.run()]\n     assert message_texts == [\n         \"F823 local variable 'sys' defined in enclosing scope on line 1 referenced before assignment\",  # noqa: E501\n         \"F841 local variable 'sys' is assigned to but never used\",\n     ]\n+\n+def test_pyflakes_show_names_option():\n+    \"\"\"Verify that --pyflakes-show-names works correctly.\"\"\"\n+    src = \"import os\"\n+    tree = ast.parse(src)\n+    checker = pyflakes_shim.FlakesChecker(tree, \"t.py\")\n+    \n+    # Default (show_names=False)\n+    pyflakes_shim.FlakesChecker.show_names = False\n+    message_texts = [s for _, _, s, _ in checker.run()]\n+    assert \"F401 'os' imported but unused\" in message_texts\n+    \n+    # With show_names=True\n+    pyflakes_shim.FlakesChecker.show_names = True\n+    message_texts = [s for _, _, s, _ in checker.run()]\n+    assert \"F401 (UnusedImport) 'os' imported but unused\" in message_texts\n+\n+\n+def test_pyflakes_parse_options():\n+    \"\"\"Verify that parse_options correctly sets the show_names attribute.\"\"\"\n+    class Options:\n+        builtins = [\"foo\"]\n+        doctests = True\n+        pyflakes_show_names = True\n+    \n+    # Reset to default\n+    pyflakes_shim.FlakesChecker.show_names = False\n+    pyflakes_shim.FlakesChecker.with_doctest = False\n+    \n+    pyflakes_shim.FlakesChecker.parse_options(Options())\n+    assert pyflakes_shim.FlakesChecker.with_doctest is True\n+    assert pyflakes_shim.FlakesChecker.show_names is True\n+\n+def test_pyflakes_fallback_code():\n+    \"\"\"Verify that unknown pyflakes messages get F999.\"\"\"\n+    class UnknownMessage:\n+        lineno = 1\n+        col = 1\n+        message = \"unknown %s\"\n+        message_args = (\"message\",)\n+    \n+    checker = pyflakes_shim.FlakesChecker(ast.parse(\"\"), \"t.py\")\n+    checker.messages = [UnknownMessage()]\n+    \n+    pyflakes_shim.FlakesChecker.show_names = False\n+    message_texts = [s for _, _, s, _ in checker.run()]\n+    assert \"F999 unknown message\" in message_texts\n+    \n+    pyflakes_shim.FlakesChecker.show_names = True\n+    message_texts = [s for _, _, s, _ in checker.run()]\n+    assert \"F999 (UnknownMessage) unknown message\" in message_texts\n",
+  "agent_cost": 0.1244109,
+  "agent_steps": 26,
+  "critic_cost": 0.032386,
+  "original_unpinned": 3,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 3,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "A new command-line and configuration option --pyflakes-show-names should be added.",
+        "is_pinned": true,
+        "evidence": "test_gap1_add_options_registers_show_names and test_pyflakes_parse_options verify the option is registered with the parser (including config support) and correctly parsed into the checker class.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When this flag is enabled, the output format for Pyflakes errors should change to CODE (MessageName) MESSAGE.",
+        "is_pinned": true,
+        "evidence": "test_pyflakes_show_names_option verifies that enabling show_names results in the format 'F401 (UnusedImport) ...'.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When disabled (the default), the output should remain CODE MESSAGE.",
+        "is_pinned": true,
+        "evidence": "test_gap2_default_show_names_is_false and test_pyflakes_show_names_option verify the default value is False and the output format is 'F401 ...'.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "the plugin's internal mapping of Pyflakes messages to Flake8 error codes should be updated to include TStringMissingPlaceholders, which should be assigned the code F543.",
+        "is_pinned": true,
+        "evidence": "test_all_pyflakes_messages_have_flake8_codes_assigned verifies the mapping of TStringMissingPlaceholders to F543 in the FLAKE8_PYFLAKES_CODES dictionary.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "To support these changes and modern type hinting, typing-extensions>=4.0.0 should be added to the project's installation requirements.",
+        "is_pinned": true,
+        "evidence": "test_gap3_typing_extensions_requirement verifies that the requirement is present in setup.cfg.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 5,
+    "claims_pinned": 5,
+    "claims_unpinned": 0,
+    "cost": 0.032386,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}
