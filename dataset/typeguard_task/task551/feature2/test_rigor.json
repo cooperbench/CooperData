@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new configuration option `strict_signature_checks` (boolean, defaulting to `False`) should be added to `TypeCheckConfiguration`",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An assertion checking that `TypeCheckConfiguration().strict_signature_checks` exists and is `False` by default."
+    },
+    {
+      "claim_from_md": "and as an argument to `check_type()`.",
+      "is_pinned": true,
+      "evidence": "test_strict_signature_checks_extra_pos: calls check_type with strict_signature_checks=True",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a positional (or positional-or-keyword) parameter has a default in the protocol but not in the subject, a `TypeCheckError` should be raised: `parameter '<name>' must have a default value`.",
+      "is_pinned": true,
+      "evidence": "test_default_value_compatibility: asserts error message when positional-or-keyword parameter lacks default",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a keyword-only parameter has a default in the protocol but not in the subject, a `TypeCheckError` should be raised: `keyword-only argument '<name>' must have a default value`.",
+      "is_pinned": true,
+      "evidence": "test_default_value_compatibility_kwonly: asserts error message when keyword-only parameter lacks default",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "By default, subjects are allowed to have extra parameters not defined in the protocol as long as those parameters have default values.",
+      "is_pinned": true,
+      "evidence": "test_strict_signature_checks_extra_pos: first check_type call verifies success with extra optional parameter",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When `strict_signature_checks` is enabled: If the subject has extra positional parameters (even with defaults) beyond what the protocol defines, it should raise a `TypeCheckError`: `has extra positional arguments`.",
+      "is_pinned": true,
+      "evidence": "test_strict_signature_checks_extra_pos: asserts error when strict_signature_checks=True and extra positional param exists",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When `strict_signature_checks` is enabled: If the subject has extra keyword-only parameters (even with defaults) not present in the protocol, it should raise a `TypeCheckError`: `has keyword-only arguments not present in the protocol: <names>`.",
+      "is_pinned": true,
+      "evidence": "test_strict_signature_checks_extra_kw: asserts error when strict_signature_checks=True and extra keyword-only param exists",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A keyword-only argument in a protocol can be satisfied by a `POSITIONAL_OR_KEYWORD` argument in the subject, provided it doesn't violate positional argument counts.",
+      "is_pinned": true,
+      "evidence": "test_pos_or_kw_with_default_satisfies_kw_only: verifies success when POSITIONAL_OR_KEYWORD satisfies KEYWORD_ONLY",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a subject uses a positional-or-keyword parameter where the protocol expects keyword-only, and that parameter results in the subject having more positional parameters than the protocol, it should continue to raise `has too many mandatory positional arguments`.",
+      "is_pinned": true,
+      "evidence": "test_pos_or_kw_satisfies_kw_only: asserts error when POSITIONAL_OR_KEYWORD exceeds positional count",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 9,
+  "claims_pinned": 8,
+  "claims_unpinned": 1,
+  "cost": 0.041479,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
