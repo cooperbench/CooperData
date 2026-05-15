@@ -506,9 +506,20 @@ Add (highest-leverage first):
    fall back to "accept refinement, skip re-grade" rather than reject the feature.
 8. **Don't rmtree on controller exception.** Stage-4 prune counts on-disk features
    when `r.get("features")` is None.
-9. **Language-aware test extraction everywhere.** `_extract_new_test_functions`
-   and `__scoped_test_cmd` should dispatch by `runner_type`, mirroring the
-   `TEST_FILE_REGEX` machinery in `eval/languages/`.
+9. **(partially shipped)** Language-aware test extraction. Rust
+   `__scoped_test_cmd` (`eval/languages/rust.py`) now arms on an added
+   `#[test]` / `#[<path>::test]` attribute line and takes the fn name from
+   the following added line, instead of matching a `test_`/`it_` name
+   prefix that idiomatic Rust never uses — surfaced by the
+   `console-rs/indicatif` pre-flight (2026-05-14): indicatif's tests are
+   `fn basic_progress_bar()`, so the old regex extracted zero names and
+   every validation fell back to recompiling the full cargo suite.
+   `_extract_new_test_functions` (`validator.py`) is still Python-only but
+   is now **vestigial**: the universal `runner.sh` (`runners.py`) ignores
+   its `$3` output entirely and scopes solely via `__scoped_test_cmd`, so
+   the Rust gap is closed by the `env.sh` fix alone. Go/JS still want the
+   attribute/`describe`-aware treatment if their `__scoped_test_cmd`s
+   prove brittle.
 10. **cargo result parser correctness regression test.** Add a unit test for
     `_parse_results` against captured cargo-test output with multiple `test result:`
     lines, since the existing test suite didn't catch the silent 0-passed bug.
@@ -558,6 +569,69 @@ Add (highest-leverage first):
     typing/typing\_extensions twin-drop class deterministically (validated
     against the stored task544 verification.json: feature1 has 2 regressions,
     feature3 has 27, all matching the diagnosis).
+
+### v1.3 — additional cons surfaced from `console-rs/indicatif` (2nd Rust run, 2026-05-14)
+
+Second Rust repo after `dtolnay/anyhow`. Pre-flight + a one-task smoke
+test caught a *cluster* of four readiness gaps before they could waste a
+full run — exactly the pattern the operating notes predict for a new
+repo. Each recurs on the next repo of its kind unless fixed.
+
+| Class | What broke | Where | Fix |
+|---|---|---|---|
+| Rust `__scoped_test_cmd` name-prefix matching | matched `^\+\s*fn\s+(test_\|it_)…`; idiomatic Rust marks tests with a `#[test]` attribute on an arbitrarily-named `fn` (indicatif: `fn basic_progress_bar()`). Extracted **zero** names → every validation fell back to recompiling the full cargo suite. (`it_` is Mocha, not Rust — copy-paste from JS) | `eval/languages/rust.py` | awk that arms on an added `#[test]` / `#[<path>::test]` line and takes the fn name from the next added line. POSIX-only (runs under the container's mawk). Goal #9, shipped. |
+| Profile `test_cmd` omits `--all-features`; test file is feature-gated | indicatif's `tests/render.rs` is `#![cfg(feature = "in_memory")]`; the `Indicatifdbd26eb18` profile inherits the bare `RustProfile.test_cmd = "cargo test --verbose"` (other Rust profiles in the same file *do* set `--all-features`). Result: `tests/render.rs` compiled to **`running 0 tests`** — 12 of 14 candidates put their tests there, so noop and oracle were byte-identical "ok" and the suite could not discriminate the feature. The seed smoke test caught it; without it, 8 tasks would have shipped to Stage 5 and *all* failed the v1.0 "test compiles, doesn't exercise feature" class. **Reusability impact: any repo whose feature-gated test files aren't reached by the profile's `test_cmd`.** | profile is authoritative; no per-repo override in CooperData | Ran with `--test-cmd "cargo test --verbose --all-features"` (matches indicatif's own CI). v1.4 candidate: probe the repo for `#![cfg(feature = …)]` at the top of test files and warn when the profile `test_cmd` wouldn't enable them. |
+| Login-shell PATH reset hides the toolchain from the agent | mini-swe-agent runs the generation/refine/combine agent's commands via `bash -lc`; `/etc/profile` resets `PATH`, dropping `/usr/local/cargo/bin`. `runner.sh` already sources `env.sh` so the *test run* worked — but the agent's **own** `cargo build`/`cargo check` calls hit `cargo: command not found`, so it could never iterate and burned all 50 steps → `LimitsExceeded` with an empty submission. 6 agents/~$1.40 wasted before the run was paused. **Reusability impact: every non-Python language whose toolchain lives off the default PATH — Rust (cargo), Go (`/usr/local/go/bin`), possibly JS — the agent's dev loop is broken even though Python's conda-on-PATH masked it.** | `eval/runners.py:install_runner_bundle` wrote env.sh + test_cmd + runner.sh but nothing for login shells | **(shipped)** `install_runner_bundle` now also bakes `/etc/profile.d/cooperdata.sh`, which sources `/etc/cooperdata/env.sh` — so login shells get the same language env runner.sh already had. Language-agnostic; baked at Stage 0. |
+| **`cargo` exit 101 conflated: collection-error vs test-failure** | `verify.py:COLLECTION_ERROR_EXIT_CODES` maps `cargo → 101` as "tests didn't load" (goal #15). But `cargo test` returns **101 for *both*** a compile/collection error **and** an ordinary test-assertion failure. So every Rust combine test-failure is tagged `combined_collection_error` — which goal #13 deliberately makes **not** strong-retry-eligible. Net effect: **Rust combine failures never get the strong-model retry**, even the ones that are genuine `combined_test_failure`s. Caught on task671: feature2's `orphan_limit` test *ran and failed an assertion* under the merge (`error: test failed, to rerun pass --test orphan_limit`) but was reported as `combined_collection_error`. | `eval/verify.py` exit-code classification | **(not yet shipped — proposed)** For `cargo`, don't classify on exit code alone; inspect output: `error[E\d+]` / `could not compile` / `running 0 tests` ⇒ collection error; `test result: FAILED` / `error: test failed, to rerun` ⇒ test failure. Then `combined_test_failure` becomes retry-eligible for Rust as intended. |
+
+#### Other indicatif observations
+
+- **Seed yield 8/13 = 62%** (5 failed: 4× exit 101, 1× exit 1 — oracle's
+  `cargo test --all-features` not green at those base commits; thin
+  1-line test patches over-represented among the failures). Healthy for
+  a first run.
+- **`_extract_new_test_functions` (`validator.py`) is still Python-only
+  but confirmed vestigial** — the universal `runner.sh` ignores its `$3`
+  output entirely; scoping is 100% `__scoped_test_cmd`. (See goal #9.)
+- **Smoke-test ROI, quantified.** The one-task smoke test (~15 min) caught
+  the `--all-features` discrimination gap *and* validated the cargo
+  parser. The `LimitsExceeded` PATH bug slipped past it only because the
+  smoke test exercised `runner.sh` directly, not the agent loop — worth
+  adding a one-step "agent can run the toolchain" check to the smoke
+  procedure.
+
+#### Empirical results — `console-rs/indicatif`, `--max-tasks 8 --target-features 3`
+
+```
+Stage 1 collect:  332 PRs → 324 instances (16 with non-empty test_patch)
+Stage 2 filter:   14 candidates (all touch tests/render.rs|multi-autodrop.rs)
+Stage 3 seed:     8/13 validated (62%)
+Stage 4 generate: 8 tasks → 3 survive with 2 features each; 5 pruned
+                  (single-feature). 13 Submitted / 66 agent runs (~20%,
+                  matches anyhow Rust-on-flash). $6.74.
+Stage 5 combine:  0/3 verified.
+                  - task395: combined ≡ feature2 → §5a subset-reject
+                    (feature1 ⊂ feature2 — both make the identical
+                    `use std::{fmt, mem}` edit; generate-stage distinctness
+                    miss, gate worked)
+                  - task628: all_features_valid=False + non-compiling merge
+                  - task671: both features valid + conflicting, but the
+                    merged Drop impl (f1) × max_orphan_lines cap (f2)
+                    genuinely changes behaviour → f2's orphan_limit test
+                    fails under the merge. Flash AND gemini-3-pro retries
+                    both fail; not a model-quality bug, a real feature
+                    interaction the spec/tests don't accommodate.
+Promotable:       0/8.  ~$10 total, ~2h wall.
+```
+
+**Takeaway.** Every quality gate fired correctly — subset-reject, per-feature
+validation, combined verification all did their job; they rejected
+everything because flash-on-Rust produces low-distinctness features and
+fragile merges. The two *blocking* bugs (Rust `__scoped_test_cmd`,
+login-shell PATH) are shipped. The remaining yield problem is model
+quality on Rust, not pipeline correctness — consistent with the anyhow
+run. For Rust, either budget for `gemini-3-pro` as the **generate** model
+(not just the combine retry) or accept ~0–1 promotable per 8 mined.
 
 ---
 
