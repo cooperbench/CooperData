@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Windows: %APPDATA%\\flake8\\config",
+      "is_pinned": true,
+      "evidence": "test_get_user_config_file_windows: verifies the path construction when APPDATA is set on Windows.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the APPDATA environment variable is not set, it should fallback to ~\\AppData\\Roaming\\flake8\\config",
+      "is_pinned": true,
+      "evidence": "test_get_user_config_file_windows_fallback: verifies the fallback path construction when APPDATA is missing.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Other platforms (POSIX): $XDG_CONFIG_HOME/flake8/config",
+      "is_pinned": true,
+      "evidence": "test_get_user_config_file_linux_xdg: verifies the path construction when XDG_CONFIG_HOME is set on POSIX.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the XDG_CONFIG_HOME environment variable is not set, it should fallback to ~/.config/flake8/config",
+      "is_pinned": true,
+      "evidence": "test_get_user_config_file_linux_default: verifies the fallback path construction when XDG_CONFIG_HOME is missing.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If isolated is True, the user configuration file must be ignored.",
+      "is_pinned": true,
+      "evidence": "test_load_config_isolated_ignores_user_config: asserts that the user config discovery function is not called when isolated is True.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a user configuration file exists at the platform-specific path, it should be loaded first.",
+      "is_pinned": true,
+      "evidence": "test_load_config_user_config_overridden_by_project: verifies that user config values are present and can be overridden by project config.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Project-specific configuration files (discovered via the working directory) should be loaded after the user configuration. This ensures that project-level settings override user-level settings.",
+      "is_pinned": true,
+      "evidence": "test_load_config_user_config_overridden_by_project: asserts that project-level settings override user-level settings.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "All configuration files should be read using UTF-8 encoding.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test should verify that project-specific configuration files (e.g., .flake8) containing non-ASCII characters are correctly read using UTF-8 encoding."
+    },
+    {
+      "claim_from_md": "The configuration discovery logic should handle cases where the provided search path is empty or null without error.",
+      "is_pinned": true,
+      "evidence": "test_find_config_file_empty_path and test_find_config_file_none_path: verify that empty and null paths return None without raising exceptions.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 9,
+  "claims_pinned": 8,
+  "claims_unpinned": 1,
+  "cost": 0.1919113,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
