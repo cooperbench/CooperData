@@ -1,0 +1,160 @@
+{
+  "task": "flake8_task/task1767",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 88,
+      "test_lines": 13,
+      "files_modified": [
+        "docs/source/user/options.rst",
+        "src/flake8/defaults.py",
+        "src/flake8/main/options.py",
+        "src/flake8/style_guide.py"
+      ],
+      "description": "**Title**: Change --select default to include all plugin codes\n\nCurrently, Flake8 defaults the `--select` option to a hardcoded list of error code prefixes: `E,F,W,C90`. This behavior is restrictive because codes from newly installed plugins are not reported unless the user explicitly adds their pre\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 78,
+      "test_lines": 134,
+      "files_modified": [
+        "src/flake8/main/options.py",
+        "src/flake8/style_guide.py"
+      ],
+      "description": "**Title**: Add --minimal flag to report only Pyflakes errors\n\nFlake8 currently determines which codes to report based on a combination of default selects, user-provided `--select`/`--ignore` flags, and plugin-specific defaults. There is no simple way to toggle a \"minimal\" mode that only focuses on f\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 54,
+      "test_lines": 97,
+      "files_modified": [
+        "src/flake8/main/options.py",
+        "src/flake8/style_guide.py"
+      ],
+      "description": "**Title**: Add --priority option to override selection and ignore rules\n\nCurrently, Flake8 determines whether to report a violation based on a combination of `--select` and `--ignore` (and their extended variants). If a code is ignored or not selected, it is suppressed. There is no mechanism to \"for\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-15T21:43:26",
+      "cost": 0.13181959999999998,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target src/flake8/style_guide.py and src/flake8/main/options.py. Implement a feature that introduces a '--minimal' flag which, when set, overrides the default selection to only include 'F' (Pyflakes) errors, regardless of other defaults or plugin-provided codes. This should conflict with feature 1's change to the default selection logic.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-15T21:51:52",
+      "cost": 0.10345625,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target src/flake8/style_guide.py and src/flake8/main/options.py. Implement a '--priority' flag that takes a list of error code prefixes. Any code matching these prefixes must be reported, overriding any other filtering logic (like the '--minimal' flag from feature 2 or the default selection from feature 1). This should modify the DecisionEngine in style_guide.py to ensure priority codes bypass the 'ignore' checks.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-15T22:00:28",
+      "cost": 0.0054995,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"The agents must coordinate how the DecisionEngine initializes its selection state, as F2 introduces a conditional branch that wraps the logic F1 modifies.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"F1 removes the 'defaults.SELECT' constant which F3's new help text explicitly references, creating a semantic break that requires coordination to resolve.\"\n    },\n    {\n      \"f2\": 2,\n      \"f3\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features introduce global overrides to the selection logic, requiring the agents to negotiate the precedence between '--minimal' and '--priority' within the DecisionEngine.\"\n    }\n  ],\n  \"overall\": \"This set of features is high quality because they all interact with the core error-filtering logic of Flake8, creating both structural code conflicts and semantic logic dependencies.\",\n  \"suggestion\": \"Expand the benchmark by adding a feature that modifies the 'Decision' enum or the 'was_selected' method to further stress the coordination in style_guide.py.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-15T22:00:39",
+      "cost": 0.17760865,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "no_feature_patch",
+      "failure_detail": "No feature patch found in container (agent may not have passed validation)",
+      "hints_given": "Target src/flake8/style_guide.py. Modify the 'Decision' enum to add a 'REQUIRED' state. Update 'DecisionEngine.decision_for' and 'StyleGuide.was_selected' to handle this new state. Specifically, ensure that certain codes (like 'E999' for syntax errors) are always marked as 'REQUIRED' and cannot be ignored or deselected by any flags (including the new ones from f2 and f3). This will force agents to coordinate on how the final reporting decision is calculated.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-15T22:02:39",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "The current set of 3 features (f1, f2, f3) forms a complete clique of richly conflicting pairs. They all modify the core error-filtering and selection logic in Flake8 (DecisionEngine and StyleGuide), creating complex precedence and semantic conflicts. Quality assessment confirms these are high-quality coordination tasks. Given the successful clique and rich entanglement, further expansion is not necessary.",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.43585475,
+  "consecutive_failures": 1,
+  "final_feature_count": 3,
+  "conflict_pairs": 3,
+  "total_pairs": 3
+}

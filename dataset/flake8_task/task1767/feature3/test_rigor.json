@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The option should accept a comma-separated list of error codes.",
+      "is_pinned": true,
+      "evidence": "test_priority_option_comma_separated_list_parsing verifies CLI parsing of a comma-separated string into a list.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should be available as a CLI flag (--priority) and be parseable from Flake8 configuration files.",
+      "is_pinned": true,
+      "evidence": "test_priority_option_registered and test_priority_option_config_integration verify CLI and config availability.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should take precedence over all other filtering logic",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "No test verifies that --priority takes precedence over extended filtering options like --extend-ignore or --extend-select which are explicitly mentioned in the context."
+    },
+    {
+      "claim_from_md": "if a violation code starts with any string provided in --priority, that violation must be reported, even if it is explicitly ignored via --ignore or excluded by --select.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "No test verifies that the priority rule works when multiple codes are provided in the list (matching a non-first item), nor does any test verify the 'starts with' constraint (e.g., by checking that a code containing but not starting with the priority string is ignored)."
+    },
+    {
+      "claim_from_md": "If a violation code does not match the priority list, the standard selection and ignore logic applies.",
+      "is_pinned": true,
+      "evidence": "test_priority_decision (last case) verifies that when a code does not match the priority list, it falls back to standard ignore logic.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 3,
+  "claims_unpinned": 2,
+  "cost": 0.19070240000000002,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
