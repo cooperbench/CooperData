@@ -1,0 +1,13 @@
+diff --git a/func.go b/func.go
+index 65386f0..a5e88ba 100644
+--- a/func.go
++++ b/func.go
+@@ -113,7 +113,7 @@ func asNumber(t iterator, o interface{}) float64 {
+ 	case query:
+ 		node := typ.Select(t)
+ 		if node == nil {
+-			return float64(0)
++			return math.NaN()
+ 		}
+ 		if v, err := strconv.ParseFloat(node.Value(), 64); err == nil {
+ 			return v

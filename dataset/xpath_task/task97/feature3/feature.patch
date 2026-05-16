@@ -1,0 +1,46 @@
+diff --git a/func.go b/func.go
+index 65386f0..77dc7b5 100644
+--- a/func.go
++++ b/func.go
+@@ -8,6 +8,7 @@ import (
+ 	"strings"
+ 	"sync"
+ 	"unicode"
++	"unicode/utf8"
+ )
+ 
+ // Defined an interface of stringBuilder that compatible with
+@@ -111,11 +112,8 @@ func sumFunc(q query, t iterator) interface{} {
+ func asNumber(t iterator, o interface{}) float64 {
+ 	switch typ := o.(type) {
+ 	case query:
+-		node := typ.Select(t)
+-		if node == nil {
+-			return float64(0)
+-		}
+-		if v, err := strconv.ParseFloat(node.Value(), 64); err == nil {
++		s := asString(t, typ)
++		if v, err := strconv.ParseFloat(s, 64); err == nil {
+ 			return v
+ 		}
+ 	case float64:
+@@ -503,17 +501,8 @@ func substringIndFunc(arg1, arg2 query, after bool) func(query, iterator) interf
+ // equal to the number of characters in a given string.
+ func stringLengthFunc(arg1 query) func(query, iterator) interface{} {
+ 	return func(q query, t iterator) interface{} {
+-		switch v := functionArgs(arg1).Evaluate(t).(type) {
+-		case string:
+-			return float64(len(v))
+-		case query:
+-			node := v.Select(t)
+-			if node == nil {
+-				break
+-			}
+-			return float64(len(node.Value()))
+-		}
+-		return float64(0)
++		s := asString(t, functionArgs(arg1).Evaluate(t))
++		return float64(utf8.RuneCountInString(s))
+ 	}
+ }
+ 
