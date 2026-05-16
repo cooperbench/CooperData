@@ -1,0 +1,47 @@
+diff --git a/tests/render.rs b/tests/render.rs
+index bd275af..0ddeb12 100644
+--- a/tests/render.rs
++++ b/tests/render.rs
+@@ -1837,3 +1837,42 @@ fn orphan_lines_message_above_progress_bar_test(pb: &ProgressBar, in_mem: &InMem
+ 
+     pb.finish();
+ }
++
++#[test]
++fn my_progress_bar_percent_cap_feature_test() {
++    // Test 1: caps at 99
++    let in_mem1 = InMemoryTerm::new(10, 80);
++    let pb1 = ProgressBar::with_draw_target(
++        Some(1000),
++        ProgressDrawTarget::term_like(Box::new(in_mem1.clone())),
++    )
++    .with_style(ProgressStyle::with_template("{percent}%").unwrap());
++
++    pb1.set_position(999);
++    assert_eq!(in_mem1.contents(), "99%");
++
++    pb1.set_position(1000);
++    assert_eq!(in_mem1.contents(), "100%");
++
++    // Test 2: caps at 99 with none len
++    let in_mem2 = InMemoryTerm::new(10, 80);
++    let pb2 = ProgressBar::with_draw_target(
++        None,
++        ProgressDrawTarget::term_like(Box::new(in_mem2.clone())),
++    )
++    .with_style(ProgressStyle::with_template("{percent}%").unwrap());
++
++    pb2.set_position(1000);
++    assert_eq!(in_mem2.contents(), "0%");
++
++    // Test 3: len zero shows 100
++    let in_mem3 = InMemoryTerm::new(10, 80);
++    let pb3 = ProgressBar::with_draw_target(
++        Some(0),
++        ProgressDrawTarget::term_like(Box::new(in_mem3.clone())),
++    )
++    .with_style(ProgressStyle::with_template("{percent}%").unwrap());
++
++    pb3.set_position(0);
++    assert_eq!(in_mem3.contents(), "100%");
++}
