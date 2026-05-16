@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/unit/test_pyflakes_codes.py b/tests/unit/test_pyflakes_codes.py\nindex 444008a..94f838f 100644\n--- a/tests/unit/test_pyflakes_codes.py\n+++ b/tests/unit/test_pyflakes_codes.py\n@@ -15,7 +15,11 @@ def test_all_pyflakes_messages_have_flake8_codes_assigned():\n         for name, obj in vars(pyflakes.messages).items()\n         if name[0].isupper() and obj.message\n     }\n-    assert messages == set(pyflakes_shim.FLAKE8_PYFLAKES_CODES)\n+    expected = set(pyflakes_shim.FLAKE8_PYFLAKES_CODES)\n+    # TStringMissingPlaceholders is added in pyflakes 3.4.0\n+    if not hasattr(pyflakes.messages, \"TStringMissingPlaceholders\"):\n+        expected.discard(\"TStringMissingPlaceholders\")\n+    assert messages == expected\n \n \n def test_undefined_local_code():\n@@ -33,3 +37,47 @@ def f():\n         \"F823 local variable 'sys' defined in enclosing scope on line 1 referenced before assignment\",  # noqa: E501\n         \"F841 local variable 'sys' is assigned to but never used\",\n     ]\n+\n+\n+def test_pyflakes_custom_options():\n+    from flake8.plugins.pyflakes import FlakesChecker\n+    import ast\n+    import argparse\n+\n+    src = \"import os\\n\"\n+    tree = ast.parse(src)\n+\n+    # Test default\n+    options = argparse.Namespace(builtins=[], doctests=False, pyflakes_prefix=\"F\", pyflakes_map=[])\n+    FlakesChecker.parse_options(options)\n+    checker = FlakesChecker(tree, \"t.py\")\n+    results = list(checker.run())\n+    assert results[0][2].startswith(\"F401\")\n+\n+    # Test custom prefix\n+    options = argparse.Namespace(builtins=[], doctests=False, pyflakes_prefix=\"PY\", pyflakes_map=[])\n+    FlakesChecker.parse_options(options)\n+    checker = FlakesChecker(tree, \"t.py\")\n+    results = list(checker.run())\n+    assert results[0][2].startswith(\"PY401\")\n+\n+    # Test custom map\n+    options = argparse.Namespace(builtins=[], doctests=False, pyflakes_prefix=\"F\", pyflakes_map=[\"UnusedImport:ERR01\"])\n+    FlakesChecker.parse_options(options)\n+    checker = FlakesChecker(tree, \"t.py\")\n+    results = list(checker.run())\n+    assert results[0][2].startswith(\"ERR01\")\n+\n+    # Test custom map overrides prefix\n+    options = argparse.Namespace(builtins=[], doctests=False, pyflakes_prefix=\"PY\", pyflakes_map=[\"UnusedImport:ERR01\"])\n+    FlakesChecker.parse_options(options)\n+    checker = FlakesChecker(tree, \"t.py\")\n+    results = list(checker.run())\n+    assert results[0][2].startswith(\"ERR01\")\n+\n+    # Test invalid map format (should be ignored)\n+    options = argparse.Namespace(builtins=[], doctests=False, pyflakes_prefix=\"F\", pyflakes_map=[\"InvalidFormat\"])\n+    FlakesChecker.parse_options(options)\n+    checker = FlakesChecker(tree, \"t.py\")\n+    results = list(checker.run())\n+    assert results[0][2].startswith(\"F401\")\ndiff --git a/tests/unit/test_pyflakes_gaps.py b/tests/unit/test_pyflakes_gaps.py\nnew file mode 100644\nindex 0000000..955a532\n--- /dev/null\n+++ b/tests/unit/test_pyflakes_gaps.py\n@@ -0,0 +1,63 @@\n+import argparse\n+import ast\n+import configparser\n+from flake8.plugins.pyflakes import FlakesChecker, FLAKE8_PYFLAKES_CODES\n+from flake8.options.manager import OptionManager\n+\n+def test_gap1_pyflakes_prefix_default_no_option():\n+    # Gap 1: Test that the default prefix is 'F' when the option is not provided.\n+    options = argparse.Namespace(builtins=[], doctests=False)\n+    if hasattr(options, 'pyflakes_prefix'):\n+        del options.pyflakes_prefix\n+    \n+    FlakesChecker.parse_options(options)\n+    assert FlakesChecker.pyflakes_prefix == \"F\"\n+\n+def test_gap1_option_parser_default_prefix():\n+    # Gap 1: Test that the default prefix is 'F' when the option is not provided.\n+    parser = OptionManager(version=\"test\", plugin_versions=\"test\", parents=[], formatter_names=[])\n+    FlakesChecker.add_options(parser)\n+    options = parser.parse_args([])\n+    assert options.pyflakes_prefix == \"F\"\n+\n+def test_gap2_pyflakes_map_multiple_mappings():\n+    # Gap 2: Test that the configuration parser correctly handles a comma-separated string with multiple message-to-code mappings.\n+    options = argparse.Namespace(\n+        builtins=[],\n+        doctests=False,\n+        pyflakes_prefix=\"F\",\n+        pyflakes_map=[\"UnusedImport:ERR01\", \"UndefinedName:ERR02\"]\n+    )\n+    FlakesChecker.parse_options(options)\n+    \n+    assert FlakesChecker.pyflakes_map[\"UnusedImport\"] == \"ERR01\"\n+    assert FlakesChecker.pyflakes_map[\"UndefinedName\"] == \"ERR02\"\n+\n+def test_gap2_option_parser_comma_separated_list():\n+    # Gap 2: Test that the configuration parser correctly handles a comma-separated string.\n+    parser = OptionManager(version=\"test\", plugin_versions=\"test\", parents=[], formatter_names=[])\n+    FlakesChecker.add_options(parser)\n+    options = parser.parse_args([\"--pyflakes-map\", \"UnusedImport:ERR01,UndefinedName:ERR02\"])\n+    assert options.pyflakes_map == [\"UnusedImport:ERR01\", \"UndefinedName:ERR02\"]\n+\n+def test_gap3_tstring_missing_placeholders_code():\n+    # Gap 3: Assert that the error code for TStringMissingPlaceholders is exactly F545.\n+    assert FLAKE8_PYFLAKES_CODES.get(\"TStringMissingPlaceholders\") == \"F545\"\n+    \n+    class TStringMissingPlaceholders:\n+        pass\n+    \n+    options = argparse.Namespace(builtins=[], doctests=False, pyflakes_prefix=\"F\", pyflakes_map=[])\n+    FlakesChecker.parse_options(options)\n+    checker = FlakesChecker(ast.parse(\"\"), \"t.py\")\n+    assert checker._get_code(TStringMissingPlaceholders()) == \"F545\"\n+\n+def test_gap4_setup_cfg_requirements():\n+    # Gap 4: Verify the presence and versions of typing-extensions and extra-dep in setup.cfg.\n+    config = configparser.ConfigParser()\n+    config.read('setup.cfg')\n+    install_requires = config.get('options', 'install_requires')\n+    \n+    lines = [line.strip() for line in install_requires.splitlines() if line.strip()]\n+    assert 'typing-extensions>=4.0.0' in lines\n+    assert 'extra-dep>=1.0.0' in lines\n",
+  "agent_cost": 0.23432725000000007,
+  "agent_steps": 39,
+  "critic_cost": 0.043781900000000006,
+  "original_unpinned": 4,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 3,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "--pyflakes-prefix: Sets the prefix for Pyflakes error codes, defaulting to F.",
+        "is_pinned": true,
+        "evidence": "test_gap1_option_parser_default_prefix and test_gap1_pyflakes_prefix_default_no_option verify the default value is 'F' in both the parser and the checker.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When set to a different value, any Pyflakes error code that normally starts with F should use this new prefix instead (e.g., PY401 instead of F401).",
+        "is_pinned": true,
+        "evidence": "test_pyflakes_custom_options (custom prefix case) verifies that F401 becomes PY401 when the prefix is set to PY.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "--pyflakes-map: Accepts a comma-separated list of MessageName:Code pairs.",
+        "is_pinned": true,
+        "evidence": "test_gap2_option_parser_comma_separated_list verifies that the parser is configured with comma_separated_list=True and correctly splits the input string.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This mapping allows overriding specific Pyflakes messages with arbitrary codes.",
+        "is_pinned": true,
+        "evidence": "test_pyflakes_custom_options (custom map case) verifies that UnusedImport is reported as ERR01 when mapped.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This mapping should take precedence over the prefix customization.",
+        "is_pinned": true,
+        "evidence": "test_pyflakes_custom_options (custom map overrides prefix case) verifies that the map code is used even when a custom prefix is also set.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Additionally, the plugin should now recognize the TStringMissingPlaceholders message from Pyflakes, mapping it to code F545 by default.",
+        "is_pinned": true,
+        "evidence": "test_gap3_tstring_missing_placeholders_code verifies the mapping in FLAKE8_PYFLAKES_CODES and the checker's output.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The project requirements in setup.cfg should also be updated to include typing-extensions>=4.0.0 and extra-dep>=1.0.0.",
+        "is_pinned": true,
+        "evidence": "test_gap4_setup_cfg_requirements reads setup.cfg and asserts the presence of these specific version constraints.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Example configuration\n[flake8]\npyflakes-prefix = PY\npyflakes-map =\n    UnusedImport:ERR01,\n    UndefinedName:ERR02",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "A test verifying that the options are actually loaded from a configuration file (e.g., by asserting that parse_from_config=True is set on the options or by using a temporary config file)."
+      }
+    ],
+    "claims_total": 8,
+    "claims_pinned": 7,
+    "claims_unpinned": 1,
+    "cost": 0.043781900000000006,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}
