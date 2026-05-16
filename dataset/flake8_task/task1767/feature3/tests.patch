@@ -1,0 +1,97 @@
+diff --git a/tests/unit/test_priority.py b/tests/unit/test_priority.py
+new file mode 100644
+index 0000000..596dff0
+--- /dev/null
++++ b/tests/unit/test_priority.py
+@@ -0,0 +1,48 @@
++import argparse
++import pytest
++from flake8 import style_guide
++
++def create_options(**kwargs):
++    """Create and return an instance of argparse.Namespace."""
++    kwargs.setdefault("select", None)
++    kwargs.setdefault("ignore", None)
++    kwargs.setdefault("extend_select", None)
++    kwargs.setdefault("extend_ignore", None)
++    kwargs.setdefault("extended_default_select", [])
++    kwargs.setdefault("extended_default_ignore", [])
++    kwargs.setdefault("disable_noqa", False)
++    kwargs.setdefault("priority", [])
++    return argparse.Namespace(**kwargs)
++
++@pytest.mark.parametrize(
++    "priority_list,ignore_list,select_list,error_code,expected",
++    [
++        (["E1"], ["E"], None, "E111", style_guide.Decision.Selected),
++        (["E1"], ["E111"], None, "E111", style_guide.Decision.Selected),
++        (["E1"], None, ["F"], "E111", style_guide.Decision.Selected),
++        ([], ["E"], None, "E111", style_guide.Decision.Ignored),
++        (["E12"], ["E1"], None, "E121", style_guide.Decision.Selected),
++        (["E12"], ["E1"], None, "E111", style_guide.Decision.Ignored),
++    ],
++)
++def test_priority_decision(priority_list, ignore_list, select_list, error_code, expected):
++    options = create_options(
++        priority=priority_list,
++        ignore=ignore_list,
++        select=select_list,
++    )
++    decider = style_guide.DecisionEngine(options)
++    assert decider.decision_for(error_code) is expected
++
++def test_priority_empty_default():
++    # Test with default value (None or empty list)
++    options = create_options(priority=None)
++    decider = style_guide.DecisionEngine(options)
++    assert decider.priority == ()
++
++def test_priority_non_default():
++    # Test with non-default value
++    options = create_options(priority=["W5"])
++    decider = style_guide.DecisionEngine(options)
++    assert decider.priority == ("W5",)
++    assert decider.decision_for("W503") is style_guide.Decision.Selected
+diff --git a/tests/unit/test_priority_option_gaps.py b/tests/unit/test_priority_option_gaps.py
+new file mode 100644
+index 0000000..0fb2694
+--- /dev/null
++++ b/tests/unit/test_priority_option_gaps.py
+@@ -0,0 +1,37 @@
++import pytest
++import configparser
++import argparse
++from flake8.main.options import register_default_options
++from flake8.options.manager import OptionManager
++from flake8.options import config
++
++@pytest.fixture
++def opt_manager():
++    manager = OptionManager(version="1.0.0", plugin_versions="", parents=[], formatter_names=[])
++    register_default_options(manager)
++    return manager
++
++def test_priority_option_registered(opt_manager):
++    # Gap 1: Test that the --priority option is registered
++    option_names = [opt.long_option_name for opt in opt_manager.options]
++    assert "--priority" in option_names
++
++def test_priority_option_comma_separated_list_parsing(opt_manager):
++    # Gap 2: Test that a comma-separated string provided to --priority is parsed into a list
++    opts = opt_manager.parse_args(["--priority", "E101,W202,F303"])
++    assert opts.priority == ["E101", "W202", "F303"]
++
++def test_priority_option_config_integration(opt_manager, tmp_path):
++    # Gap 3: Test that --priority is parseable from Flake8 configuration files
++    cfg = configparser.RawConfigParser()
++    cfg.add_section("flake8")
++    cfg.set("flake8", "priority", "E404,W505")
++    
++    parsed_config = config.parse_config(opt_manager, cfg, str(tmp_path))
++    assert "priority" in parsed_config
++    assert parsed_config["priority"] == ["E404", "W505"]
++
++def test_priority_option_cli_integration(opt_manager):
++    # Gap 3: Test that --priority is integrated into CLI parser
++    opts = opt_manager.parse_args(["--priority", "E123"])
++    assert opts.priority == ["E123"]

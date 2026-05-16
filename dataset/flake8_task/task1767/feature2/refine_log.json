@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/unit/test_decision_engine.py b/tests/unit/test_decision_engine.py\nindex 27ced3f..1950cae 100644\n--- a/tests/unit/test_decision_engine.py\n+++ b/tests/unit/test_decision_engine.py\n@@ -17,6 +17,7 @@ def create_options(**kwargs):\n     kwargs.setdefault(\"extended_default_select\", [])\n     kwargs.setdefault(\"extended_default_ignore\", [])\n     kwargs.setdefault(\"disable_noqa\", False)\n+    kwargs.setdefault(\"minimal\", False)\n     return argparse.Namespace(**kwargs)\n \n \n@@ -243,3 +244,23 @@ def test_plugin_extends_default_ignore_but_extend_selected():\n     )\n \n     assert decider.decision_for(\"P002\") is style_guide.Decision.Selected\n+\n+def test_minimal_overrides_everything():\n+    \"\"\"Verify that --minimal overrides all other selection options.\"\"\"\n+    decider = style_guide.DecisionEngine(\n+        create_options(\n+            minimal=True,\n+            select=[\"E\"],\n+            ignore=[\"F\"],\n+            extend_select=[\"W\"],\n+            extend_ignore=[\"F401\"],\n+        )\n+    )\n+\n+    assert decider.decision_for(\"F401\") is style_guide.Decision.Selected\n+    assert decider.decision_for(\"F821\") is style_guide.Decision.Selected\n+    assert decider.decision_for(\"E111\") is style_guide.Decision.Ignored\n+    assert decider.decision_for(\"W503\") is style_guide.Decision.Ignored\n+\n+    assert decider.was_selected(\"F401\") is style_guide.Selected.Explicitly\n+    assert decider.was_ignored(\"F401\") is style_guide.Selected.Implicitly\ndiff --git a/tests/unit/test_minimal_option_registration.py b/tests/unit/test_minimal_option_registration.py\nnew file mode 100644\nindex 0000000..48e50f3\n--- /dev/null\n+++ b/tests/unit/test_minimal_option_registration.py\n@@ -0,0 +1,43 @@\n+from __future__ import annotations\n+import configparser\n+import pytest\n+from flake8.main.options import register_default_options\n+from flake8.options.manager import OptionManager\n+from flake8.options import config\n+\n+@pytest.fixture\n+def opt_manager():\n+    ret = OptionManager(\n+        version=\"123\", plugin_versions=\"\", parents=[], formatter_names=[]\n+    )\n+    register_default_options(ret)\n+    return ret\n+\n+def test_minimal_option_registration(opt_manager):\n+    # Verify --minimal is registered in OptionManager (Gap 1)\n+    minimal_option = next((opt for opt in opt_manager.options if opt.long_option_name == \"--minimal\"), None)\n+    assert minimal_option is not None\n+    assert minimal_option.default is False\n+    assert minimal_option.action == \"store_true\"\n+    assert minimal_option.parse_from_config is True\n+\n+def test_minimal_option_cli_parsing(opt_manager):\n+    # Verify --minimal is correctly parsed from CLI arguments (Gap 2 part 1)\n+    options = opt_manager.parse_args([\"--minimal\"])\n+    assert options.minimal is True\n+    \n+    options = opt_manager.parse_args([])\n+    assert options.minimal is False\n+\n+def test_minimal_option_config_parsing(tmp_path, opt_manager):\n+    # Verify --minimal is correctly parsed from config files (Gap 2 part 2)\n+    cfg = configparser.RawConfigParser()\n+    cfg.add_section(\"flake8\")\n+    cfg.set(\"flake8\", \"minimal\", \"true\")\n+    \n+    parsed_config = config.parse_config(opt_manager, cfg, str(tmp_path))\n+    assert parsed_config[\"minimal\"] is True\n+    \n+    cfg.set(\"flake8\", \"minimal\", \"false\")\n+    parsed_config = config.parse_config(opt_manager, cfg, str(tmp_path))\n+    assert parsed_config[\"minimal\"] is False\ndiff --git a/tests/unit/test_style_guide.py b/tests/unit/test_style_guide.py\nindex 94fcb26..f683f0a 100644\n--- a/tests/unit/test_style_guide.py\n+++ b/tests/unit/test_style_guide.py\n@@ -23,6 +23,7 @@ def create_options(**kwargs):\n     kwargs.setdefault(\"disable_noqa\", False)\n     kwargs.setdefault(\"enable_extensions\", [])\n     kwargs.setdefault(\"per_file_ignores\", [])\n+    kwargs.setdefault(\"minimal\", False)\n     return argparse.Namespace(**kwargs)\n \n \n@@ -145,3 +146,36 @@ def test_style_guide_manager_style_guide_for(filename, expected):\n \n     file_guide = guide.style_guide_for(filename)\n     assert file_guide.filename == expected\n+\n+def test_minimal_selects_only_f_errors():\n+    \"\"\"Verify that --minimal only selects F errors.\"\"\"\n+    formatter = mock.create_autospec(base.BaseFormatter, instance=True)\n+    # Test with default minimal=True\n+    options = create_options(minimal=True, select=['E', 'W'], ignore=['F401'])\n+    guide = style_guide.StyleGuide(\n+        options,\n+        formatter=formatter,\n+        stats=statistics.Statistics(),\n+    )\n+\n+    # F errors should be selected even if ignored in options\n+    assert 1 == guide.handle_error(\"F401\", \"file.py\", 1, 1, \"error\", \"\")\n+    assert 1 == guide.handle_error(\"F821\", \"file.py\", 1, 1, \"error\", \"\")\n+\n+    # E and W errors should be ignored even if selected in options\n+    assert 0 == guide.handle_error(\"E123\", \"file.py\", 1, 1, \"error\", \"\")\n+    assert 0 == guide.handle_error(\"W503\", \"file.py\", 1, 1, \"error\", \"\")\n+\n+def test_no_minimal_preserves_behavior():\n+    \"\"\"Verify that without --minimal, behavior is normal.\"\"\"\n+    formatter = mock.create_autospec(base.BaseFormatter, instance=True)\n+    # Test with minimal=False\n+    options = create_options(minimal=False, select=['E'], ignore=['F'])\n+    guide = style_guide.StyleGuide(\n+        options,\n+        formatter=formatter,\n+        stats=statistics.Statistics(),\n+    )\n+\n+    assert 1 == guide.handle_error(\"E123\", \"file.py\", 1, 1, \"error\", \"\")\n+    assert 0 == guide.handle_error(\"F401\", \"file.py\", 1, 1, \"error\", \"\")\n",
+  "agent_cost": 0.16198284999999998,
+  "agent_steps": 40,
+  "critic_cost": 0.19151955,
+  "original_unpinned": 2,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 1,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "A new --minimal boolean option should be introduced.",
+        "is_pinned": true,
+        "evidence": "test_minimal_option_registration: verifies the option is registered with action='store_true' and default=False.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When this flag is enabled, Flake8 should exclusively report Pyflakes (F) errors.",
+        "is_pinned": true,
+        "evidence": "test_minimal_selects_only_f_errors: asserts that F codes are selected while E and W codes are ignored.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This flag should override all other selection-related configuration:",
+        "is_pinned": true,
+        "evidence": "test_minimal_overrides_everything: verifies that --minimal takes precedence over select, ignore, extend_select, and extend_ignore.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Only codes starting with F are selected.",
+        "is_pinned": true,
+        "evidence": "test_minimal_overrides_everything: asserts that F codes are selected and non-F codes (E, W) are ignored.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Any other codes (e.g., E, W) are ignored, regardless of whether they appear in --select or --extend-select.",
+        "is_pinned": true,
+        "evidence": "test_minimal_overrides_everything: asserts E and W codes are ignored even when explicitly selected or extend-selected.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Any existing ignores (e.g., --ignore, --extend-ignore) are bypassed for F codes.",
+        "is_pinned": true,
+        "evidence": "test_minimal_overrides_everything: asserts F codes are selected even when explicitly ignored or extend-ignored.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The option should be available via the command line",
+        "is_pinned": true,
+        "evidence": "test_minimal_option_cli_parsing: verifies that --minimal is correctly parsed from CLI arguments.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "supported in configuration files.",
+        "is_pinned": true,
+        "evidence": "test_minimal_option_config_parsing: verifies that minimal=true is correctly parsed from config files.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 8,
+    "claims_pinned": 8,
+    "claims_unpinned": 0,
+    "cost": 0.19151955,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}
