@@ -702,6 +702,39 @@ from working.
     ~10× per-task wall-clock win in Stage 4. Skipped here because the
     always-reinstall path is simpler and correct.
 
+### v1.3 — repo suitability: entanglement, not size, predicts yield (surfaced from `Qix-/color`, 2026-05-14)
+
+The previous v1.3 cons are **readiness** problems — pipeline broken on
+a repo until fixed. The `Qix-/color` run surfaced a different category:
+the pipeline ran *correctly* end-to-end but the repo still yielded 0
+promotable tasks. Documenting this as a class so future runs don't
+re-discover it by spending Stage-4 budget on a poor-fit repo.
+
+| Class | What broke | Why size/file-count misled | Real predictor |
+|---|---|---|---|
+| Low-entanglement repo: features can't conflict | `Qix-/color` (one source file `index.js`, 48 merged PRs, 11 candidates after filter, 8 seeded) had **0 conflict pairs across all 8 tasks** in Stage 4 — every expand-agent's feature2 patch landed in a different method than feature1 and `git merge --no-ff` resolved cleanly. All 8 pruned at the `<2 features → drop` gate. $3.77 wasted on Stage 4 expand. | "Single file" sounded like "everything conflicts." It doesn't: `Color.prototype.hue() / .mix() / .lighten() / ...` are line-disjoint helpers. Adding a method touches different lines from modifying another method, so the conflict gate never fires regardless of how much the agent is prompted to "overlap with feature 1". The repo is a *bag of independent functions*, not a hot path. | **Entanglement**: do real PRs *churn the same regions* in the same files/functions? Skim `git log -p --follow <hot file>` for overlapping hunks across PRs. axios (rich entanglement around `dispatchRequest`, `mergeConfig`, interceptors) yielded 3 promotable tasks of 10; color (line-disjoint methods) yielded 0 of 8 with the same flags. |
+
+**This is a suitability finding, not a readiness one.** No code fix
+unlocks color — the all-pairs-conflict gate is a deliberate design
+contract (PIPELINE.md §"Design principles") and the agent really did
+its job (it submitted 8 feature.patches, each individually valid). The
+gate just isn't satisfiable on repos where source naturally factors
+into independent pieces.
+
+**Pre-flight predictor for future runs.** Before kicking off
+`--max-tasks 10` on a new repo, eyeball 2-3 random merged PRs and ask:
+do they touch overlapping line ranges in the same files (good), or
+each edit an independent helper / method / module (bad)? If most PRs
+are line-disjoint, the all-pairs-conflict gate can't be satisfied no
+matter how much you spend on expand — pick a more entangled repo or
+expect 0 yield. **Now documented in the pipeline skill's pre-flight
+checklist alongside the readiness items.**
+
+**Possible future work (not yet a v1.4 goal):** relax the conflict
+gate for low-entanglement repos — e.g. accept tasks where features
+merely *interact* (one feature's tests reference another's
+identifiers) without requiring textual conflict. Would broaden the
+addressable repo set but dilute the design contract; defer.
 
 ---
 
