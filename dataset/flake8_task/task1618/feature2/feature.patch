@@ -1,0 +1,99 @@
+diff --git a/src/flake8/options/config.py b/src/flake8/options/config.py
+index 9756e7d..61ff1d8 100644
+--- a/src/flake8/options/config.py
++++ b/src/flake8/options/config.py
+@@ -8,17 +8,43 @@ from typing import List
+ from typing import Optional
+ from typing import Tuple
+ 
++try:
++    import tomli
++except ImportError:
++    tomli = None  # type: ignore
++
+ from flake8 import exceptions
+ from flake8.options.manager import OptionManager
+ 
+ LOG = logging.getLogger(__name__)
+ 
+ 
++def is_pyproject_toml_supported() -> bool:
++    """Return True if pyproject.toml support is available."""
++    return tomli is not None
++
++
++def _is_pyproject_config(path: str) -> bool:
++    if tomli is None or not os.path.isfile(path):
++        return False
++    try:
++        with open(path, "rb") as f:
++            data = tomli.load(f)
++        return "flake8" in data.get("tool", {})
++    except Exception:
++        return False
++
++
+ def _find_config_file(path: str) -> Optional[str]:
+-    cfg = configparser.RawConfigParser()
+     while True:
+-        for candidate in ("setup.cfg", "tox.ini", ".flake8"):
++        for candidate in ("setup.cfg", "tox.ini", ".flake8", "pyproject.toml"):
+             cfg_path = os.path.join(path, candidate)
++            if candidate == "pyproject.toml":
++                if _is_pyproject_config(cfg_path):
++                    return cfg_path
++                continue
++
++            cfg = configparser.RawConfigParser()
+             try:
+                 cfg.read(cfg_path, encoding="UTF-8")
+             except (UnicodeDecodeError, configparser.ParsingError) as e:
+@@ -48,7 +74,7 @@ def load_config(
+ 
+     - in ``isolated`` mode, return an empty configuration
+     - if a config file is given in ``config`` use that, otherwise attempt to
+-      discover a configuration using ``tox.ini`` / ``setup.cfg`` / ``.flake8``
++      discover a configuration using ``tox.ini`` / ``setup.cfg`` / `` .flake8``
+     - finally, load any ``extra`` configuration files
+     """
+     pwd = os.path.abspath(".")
+@@ -61,11 +87,37 @@ def load_config(
+ 
+     cfg = configparser.RawConfigParser()
+     if config is not None:
+-        if not cfg.read(config, encoding="UTF-8"):
++        if config.endswith(".toml"):
++            if tomli is None:
++                raise exceptions.ExecutionError(
++                    f"tomli is required to parse {config}"
++                )
++            try:
++                with open(config, "rb") as f:
++                    data = tomli.load(f)
++                flake8_data = data.get("tool", {}).get("flake8", {})
++                if not isinstance(flake8_data, dict):
++                    raise exceptions.ExecutionError(
++                        f"tool.flake8 section in {config} must be a dictionary"
++                    )
++                cfg.add_section("flake8")
++                for k, v in flake8_data.items():
++                    if isinstance(v, list):
++                        v = ",".join(str(i) for i in v)
++                    cfg.set("flake8", k, str(v))
++            except Exception as e:
++                if isinstance(e, exceptions.ExecutionError):
++                    raise
++                raise exceptions.ExecutionError(
++                    f"Error parsing {config}: {e}"
++                )
++            cfg_dir = os.path.dirname(config)
++        elif not cfg.read(config, encoding="UTF-8"):
+             raise exceptions.ExecutionError(
+                 f"The specified config file does not exist: {config}"
+             )
+-        cfg_dir = os.path.dirname(config)
++        else:
++            cfg_dir = os.path.dirname(config)
+     else:
+         cfg_dir = pwd
+ 

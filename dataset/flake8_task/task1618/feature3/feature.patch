@@ -1,0 +1,50 @@
+diff --git a/src/flake8/options/config.py b/src/flake8/options/config.py
+index 9756e7d..8fb16ba 100644
+--- a/src/flake8/options/config.py
++++ b/src/flake8/options/config.py
+@@ -14,7 +14,29 @@ from flake8.options.manager import OptionManager
+ LOG = logging.getLogger(__name__)
+ 
+ 
++def _get_user_config_file() -> Optional[str]:
++    """Get the platform-specific user configuration file path."""
++    if os.name == "nt":
++        appdata = os.environ.get("APPDATA")
++        if appdata:
++            path = os.path.join(appdata, "flake8", "config")
++        else:
++            path = os.path.expanduser("~\\AppData\\Roaming\\flake8\\config")
++    else:
++        xdg_config_home = os.environ.get("XDG_CONFIG_HOME")
++        if xdg_config_home:
++            path = os.path.join(xdg_config_home, "flake8", "config")
++        else:
++            path = os.path.expanduser("~/.config/flake8/config")
++
++    if os.path.isfile(path):
++        return path
++    return None
++
++
+ def _find_config_file(path: str) -> Optional[str]:
++    if not path:
++        return None
+     cfg = configparser.RawConfigParser()
+     while True:
+         for candidate in ("setup.cfg", "tox.ini", ".flake8"):
+@@ -56,10 +78,15 @@ def load_config(
+     if isolated:
+         return configparser.RawConfigParser(), pwd
+ 
++    user_config = _get_user_config_file()
++
+     if config is None:
+         config = _find_config_file(pwd)
+ 
+     cfg = configparser.RawConfigParser()
++    if user_config:
++        cfg.read(user_config, encoding="UTF-8")
++
+     if config is not None:
+         if not cfg.read(config, encoding="UTF-8"):
+             raise exceptions.ExecutionError(

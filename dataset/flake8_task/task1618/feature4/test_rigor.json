@@ -1,0 +1,94 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Instead of stopping at the first configuration file found, Flake8 should collect all valid configuration files from the current working directory up to the root of the filesystem or the user's home directory.",
+      "is_pinned": true,
+      "evidence": "test_hierarchical_config_merge verifies that multiple configuration files from different directory levels are collected and merged.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Discovery should start at the current working directory and move upwards.",
+      "is_pinned": true,
+      "evidence": "test_find_config_searches_upwards verifies that discovery correctly traverses parent directories.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The search should stop if it reaches the user's home directory (unless the search started there)",
+      "is_pinned": true,
+      "evidence": "test_hierarchical_config_stops_at_home verifies that discovery terminates at the home directory boundary.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The search should stop if it reaches ... the filesystem root.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Provide a test that simulates reaching the filesystem root to ensure discovery terminates correctly."
+    },
+    {
+      "claim_from_md": "Configuration files found further up the tree (closer to the root/home) should be loaded first, and files closer to the current directory should be loaded later so that their values override the more general ones.",
+      "is_pinned": true,
+      "evidence": "test_hierarchical_config_override verifies that values in subdirectories correctly override values from parent directories.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A new public function is_hierarchical_config_supported() should be added to the flake8.options.config module and return True.",
+      "is_pinned": true,
+      "evidence": "test_is_hierarchical_config_supported asserts the existence and return value of the function.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "pyproject.toml should be added to the list of candidate configuration files.",
+      "is_pinned": true,
+      "evidence": "test_pyproject_toml_support verifies that pyproject.toml is discovered and loaded.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It is only considered a valid Flake8 configuration if it contains a [tool.flake8] section.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Provide a test where a pyproject.toml exists without a [tool.flake8] section and verify it is ignored during discovery."
+    },
+    {
+      "claim_from_md": "The tomli library should be used to parse the TOML content.",
+      "is_pinned": true,
+      "evidence": "test_pyproject_toml_support implicitly verifies TOML parsing functionality.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Keys under [tool.flake8] should be mapped to the flake8 section of the internal configuration.",
+      "is_pinned": true,
+      "evidence": "test_pyproject_toml_support verifies that keys from the TOML file are correctly mapped to the internal config object.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a value in the TOML file is a list, it should be converted to a comma-separated string to maintain compatibility with Flake8's existing option parsing.",
+      "is_pinned": true,
+      "evidence": "test_pyproject_toml_support verifies that a TOML list is converted to a comma-separated string.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When multiple configuration files are found: They should be merged into a single configuration object.",
+      "is_pinned": true,
+      "evidence": "test_hierarchical_config_merge verifies that settings from multiple files are present in the final configuration.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a specific config file is provided via the --config command-line option, hierarchical discovery is bypassed, and only that file (plus any extra configs) is loaded.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Provide a test where a specific config is passed via --config and verify that other discoverable files in the tree are ignored."
+    },
+    {
+      "claim_from_md": "If a pyproject.toml contains an invalid tool.flake8 section (e.g., not a table/dictionary), an ExecutionError should be raised.",
+      "is_pinned": true,
+      "evidence": "test_pyproject_toml_invalid_tool_flake8_section verifies that an ExecutionError is raised for non-dictionary sections.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 14,
+  "claims_pinned": 11,
+  "claims_unpinned": 3,
+  "cost": 0.19497050000000002,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
