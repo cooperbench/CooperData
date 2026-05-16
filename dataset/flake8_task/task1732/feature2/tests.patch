@@ -1,0 +1,56 @@
+diff --git a/tests/unit/test_main_options.py b/tests/unit/test_main_options.py
+index 7c1feba..9534b0b 100644
+--- a/tests/unit/test_main_options.py
++++ b/tests/unit/test_main_options.py
+@@ -17,3 +17,17 @@ def test_stage1_arg_parser_ignores_help():
+     stage1_parser = options.stage1_arg_parser()
+     _, args = stage1_parser.parse_known_args(["--help", "-h"])
+     assert args == ["--help", "-h"]
++
++def test_stage1_arg_parser_ignore_missing_config():
++    stage1_parser = options.stage1_arg_parser()
++    opts, _ = stage1_parser.parse_known_args(["--ignore-missing-config"])
++    assert opts.ignore_missing_config is True
++
++
++def test_stage1_arg_parser_ignore_missing_config():
++    stage1_parser = options.stage1_arg_parser()
++    opts, _ = stage1_parser.parse_known_args(["--ignore-missing-config"])
++    assert opts.ignore_missing_config is True
++
++    opts, _ = stage1_parser.parse_known_args([])
++    assert opts.ignore_missing_config is False
+diff --git a/tests/unit/test_options_config.py b/tests/unit/test_options_config.py
+index 43d8104..5476f09 100644
+--- a/tests/unit/test_options_config.py
++++ b/tests/unit/test_options_config.py
+@@ -252,3 +252,29 @@ def test_invalid_extend_ignore_codes_raise_error(tmpdir, opt_manager):
+     )
+     (msg,) = excinfo.value.args
+     assert msg == expected
++
++def test_load_config_extra_missing_file_raises_exception():
++    with pytest.raises(exceptions.ExecutionError) as excinfo:
++        config.load_config(None, ["missing.cfg"])
++    assert "missing.cfg" in str(excinfo.value)
++
++
++def test_load_config_missing_file_ignored(tmp_path):
++    # Should not raise for primary config
++    cfg, cfg_dir = config.load_config("missing.cfg", [], ignore_missing_config=True)
++
++def test_load_config_extra_missing_file_raises_exception():
++    with pytest.raises(exceptions.ExecutionError) as excinfo:
++        config.load_config(None, ["missing.cfg"])
++    assert "missing.cfg" in str(excinfo.value)
++
++
++def test_load_config_missing_file_ignored(tmpdir):
++    with tmpdir.as_cwd():
++        # Should not raise for primary config
++        cfg, cfg_dir = config.load_config("missing.cfg", [], ignore_missing_config=True)
++        assert cfg.sections() == []
++
++        # Should not raise for extra config
++        cfg, cfg_dir = config.load_config(None, ["missing.cfg"], ignore_missing_config=True)
++        assert cfg.sections() == []

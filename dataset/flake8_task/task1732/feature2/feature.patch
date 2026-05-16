@@ -1,0 +1,64 @@
+diff --git a/src/flake8/main/options.py b/src/flake8/main/options.py
+index 891bae9..8a9c00e 100644
+--- a/src/flake8/main/options.py
++++ b/src/flake8/main/options.py
+@@ -47,6 +47,14 @@ def stage1_arg_parser() -> argparse.ArgumentParser:
+         "provide the same option.",
+     )
+ 
++    parser.add_argument(
++        "--ignore-missing-config",
++        default=False,
++        action="store_true",
++        help="Do not raise an error if a configuration file specified via "
++        "--config or --append-config does not exist.",
++    )
++
+     parser.add_argument(
+         "--config",
+         default=None,
+diff --git a/src/flake8/options/config.py b/src/flake8/options/config.py
+index a9ced1b..e002749 100644
+--- a/src/flake8/options/config.py
++++ b/src/flake8/options/config.py
+@@ -58,6 +58,7 @@ def load_config(
+     extra: list[str],
+     *,
+     isolated: bool = False,
++    ignore_missing_config: bool = False,
+ ) -> tuple[configparser.RawConfigParser, str]:
+     """Load the configuration given the user options.
+ 
+@@ -76,7 +77,7 @@ def load_config(
+ 
+     cfg = configparser.RawConfigParser()
+     if config is not None:
+-        if not cfg.read(config, encoding="UTF-8"):
++        if not cfg.read(config, encoding="UTF-8") and not ignore_missing_config:
+             raise exceptions.ExecutionError(
+                 f"The specified config file does not exist: {config}"
+             )
+@@ -87,7 +88,10 @@ def load_config(
+     # TODO: remove this and replace it with configuration modifying plugins
+     # read the additional configs afterwards
+     for filename in extra:
+-        cfg.read(filename, encoding="UTF-8")
++        if not cfg.read(filename, encoding="UTF-8") and not ignore_missing_config:
++            raise exceptions.ExecutionError(
++                f"The specified config file does not exist: {filename}"
++            )
+ 
+     return cfg, cfg_dir
+ 
+diff --git a/src/flake8/options/parse_args.py b/src/flake8/options/parse_args.py
+index e3f8795..bd0b390 100644
+--- a/src/flake8/options/parse_args.py
++++ b/src/flake8/options/parse_args.py
+@@ -30,6 +30,7 @@ def parse_args(
+         config=args0.config,
+         extra=args0.append_config,
+         isolated=args0.isolated,
++        ignore_missing_config=args0.ignore_missing_config,
+     )
+ 
+     plugin_opts = finder.parse_plugin_options(
