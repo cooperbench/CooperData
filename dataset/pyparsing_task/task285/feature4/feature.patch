@@ -1,0 +1,55 @@
+diff --git a/pyparsing/helpers.py b/pyparsing/helpers.py
+index a5bc2cc..48860aa 100644
+--- a/pyparsing/helpers.py
++++ b/pyparsing/helpers.py
+@@ -6,7 +6,7 @@ from .util import _bslash, _flatten, _escapeRegexRangeChars
+ #
+ # global helpers
+ #
+-def delimitedList(expr, delim=",", combine=False):
++def delimitedList(expr, delim=",", combine=False, *, ignore=None):
+     """Helper to define a delimited list of expressions - the delimiter
+     defaults to ','. By default, the list elements and delimiters can
+     have intervening whitespace, and comments, but this can be
+@@ -16,18 +16,37 @@ def delimitedList(expr, delim=",", combine=False):
+     otherwise, the matching tokens are returned as a list of tokens,
+     with the delimiters suppressed.
+ 
++    If ``ignore`` is specified, it should be a pyparsing expression.
++    Any matched tokens will be skipped between the list elements
++    and delimiters.
++
+     Example::
+ 
+         delimitedList(Word(alphas)).parseString("aa,bb,cc") # -> ['aa', 'bb', 'cc']
+         delimitedList(Word(hexnums), delim=':', combine=True).parseString("AA:BB:CC:DD:EE") # -> ['AA:BB:CC:DD:EE']
+     """
+-    dlName = str(expr) + " [" + str(delim) + " " + str(expr) + "]..."
+-    if combine:
+-        return Combine(expr + ZeroOrMore(delim + expr)).setName(dlName)
++    dlName = "{expr} [{delim} {expr}]...{ignore}".format(
++        expr=str(expr),
++        delim=str(delim),
++        ignore=" (ignore={})".format(str(ignore)) if ignore is not None else ""
++    )
++
++    if not combine:
++        inner_delim = Suppress(delim)
+     else:
+-        return (expr + ZeroOrMore(Suppress(delim) + expr)).setName(dlName)
++        inner_delim = delim
+ 
++    res = expr + ZeroOrMore(inner_delim + expr)
+ 
++    if ignore is not None:
++        res.ignore(ignore)
++
++    if combine:
++        if ignore is not None:
++            return Combine(res, adjacent=False).setName(dlName)
++        return Combine(res).setName(dlName)
++    else:
++        return res.setName(dlName)
+ def countedArray(expr, intExpr=None):
+     """Helper to define a counted list of expressions.
+ 

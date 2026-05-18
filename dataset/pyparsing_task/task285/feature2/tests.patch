@@ -1,0 +1,101 @@
+diff --git a/tests/test_delimited_list_min_max.py b/tests/test_delimited_list_min_max.py
+new file mode 100644
+index 0000000..8f3c8f6
+--- /dev/null
++++ b/tests/test_delimited_list_min_max.py
+@@ -0,0 +1,95 @@
++import pytest
++from pyparsing import Word, alphas, nums, delimitedList, ParseException, Empty
++
++def test_delimited_list_default():
++    # Test default behavior (min=1, max=None)
++    expr = delimitedList(Word(alphas))
++    # Should match one or more
++    assert expr.parseString("a,b,c").asList() == ["a", "b", "c"]
++    assert expr.parseString("a").asList() == ["a"]
++    with pytest.raises(ParseException):
++        expr.parseString("")
++
++def test_delimited_list_min():
++    # Test min parameter
++    expr = delimitedList(Word(alphas), min=3)
++    assert expr.parseString("a,b,c").asList() == ["a", "b", "c"]
++    assert expr.parseString("a,b,c,d").asList() == ["a", "b", "c", "d"]
++    with pytest.raises(ParseException):
++        expr.parseString("a,b")
++
++def test_delimited_list_max():
++    # Test max parameter
++    expr = delimitedList(Word(alphas), max=2)
++    # Should match 1 or 2
++    assert expr.parseString("a,b").asList() == ["a", "b"]
++    assert expr.parseString("a").asList() == ["a"]
++    # Should only match up to 2, leaving the rest
++    res = expr.parseString("a,b,c")
++    assert res.asList() == ["a", "b"]
++    
++    # Combined with min
++    expr2 = delimitedList(Word(alphas), min=2, max=2)
++    assert expr2.parseString("a,b").asList() == ["a", "b"]
++    with pytest.raises(ParseException):
++        expr2.parseString("a")
++
++def test_delimited_list_min_zero():
++    # Test min=0
++    expr = delimitedList(Word(alphas), min=0)
++    assert expr.parseString("a,b,c").asList() == ["a", "b", "c"]
++    assert expr.parseString("").asList() == []
++    
++    # With max
++    expr2 = delimitedList(Word(alphas), min=0, max=2)
++    assert expr2.parseString("").asList() == []
++    assert expr2.parseString("a").asList() == ["a"]
++    assert expr2.parseString("a,b").asList() == ["a", "b"]
++    assert expr2.parseString("a,b,c").asList() == ["a", "b"]
++
++def test_delimited_list_max_zero():
++    # Test max=0 (and min=0)
++    expr = delimitedList(Word(alphas), min=0, max=0)
++    assert expr.parseString("").asList() == []
++    # If it's max=0, it should not match Word(alphas)
++    res = expr.parseString("a,b,c")
++    assert res.asList() == []
++
++def test_delimited_list_errors():
++    # Test error paths for min and max
++    with pytest.raises(ValueError, match="min must be >= 0"):
++        delimitedList(Word(alphas), min=-1)
++    
++    with pytest.raises(ValueError, match="max must be >= min"):
++        delimitedList(Word(alphas), min=2, max=1)
++
++def test_delimited_list_combine_min_max():
++    # Test with combine=True
++    expr = delimitedList(Word(nums), delim=".", combine=True, min=2, max=3)
++    assert expr.parseString("1.2").asList() == ["1.2"]
++    assert expr.parseString("1.2.3").asList() == ["1.2.3"]
++    with pytest.raises(ParseException):
++        expr.parseString("1")
++
++
++def test_delimited_list_keyword_only_gap():
++    # Gap 1: Test that passing min or max as positional arguments raises a TypeError.
++    with pytest.raises(TypeError):
++        delimitedList(Word(alphas), ",", False, 1)  # min as 4th positional arg
++    with pytest.raises(TypeError):
++        delimitedList(Word(alphas), ",", False, 1, 3)  # min, max as 4th, 5th positional args
++
++def test_delimited_list_combine_min_max_gap():
++    # Gap 2: Test that delimitedList with combine=True correctly stops at max items 
++    # (e.g., '1.2.3.4' with max=3) and matches an empty string when min=0.
++    
++    # Test stops at max items
++    expr = delimitedList(Word(nums), delim=".", combine=True, max=3)
++    res = expr.parseString("1.2.3.4")
++    assert res.asList() == ["1.2.3"]
++    
++    # Test matches empty string when min=0
++    expr_opt = delimitedList(Word(nums), delim=".", combine=True, min=0)
++    assert expr_opt.parseString("").asList() == [""]
++    # Verify it still matches when not empty
++    assert expr_opt.parseString("1.2").asList() == ["1.2"]
