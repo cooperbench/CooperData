@@ -1,0 +1,70 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/test_close_match_gaps.py b/tests/test_close_match_gaps.py\nnew file mode 100644\nindex 0000000..272d7fc\n--- /dev/null\n+++ b/tests/test_close_match_gaps.py\n@@ -0,0 +1,43 @@\n+from unittest import TestCase\n+import pyparsing as pp\n+\n+class TestCloseMatchGaps(TestCase):\n+    def test_gap_1_mismatches_empty_with_similarity_func(self):\n+        def my_sim(s1, s2):\n+            matches = sum(1 for a, b in zip(s1, s2) if a == b)\n+            return matches / len(s1)\n+\n+        # 13 chars. 2 mismatches -> score 11/13 = 0.846 >= 0.7, should match\n+        cm = pp.CloseMatch(\"ATCATCGAATGGA\", similarity_func=my_sim)\n+        res = cm.parse_string(\"ATCAXXGAATGGA\")\n+        \n+        self.assertEqual(res[0], \"ATCAXXGAATGGA\")\n+        self.assertEqual(res.mismatches, [])\n+        self.assertEqual(res[\"mismatches\"], [])\n+\n+    def test_gap_2_respects_max_mismatches_no_similarity_func(self):\n+        # Default max_mismatches is 1\n+        cm = pp.CloseMatch(\"ABC\")\n+        \n+        # 0 mismatches - should pass\n+        res = cm.parse_string(\"ABC\")\n+        self.assertEqual(res.mismatches, [])\n+        \n+        # 1 mismatch - should pass\n+        res = cm.parse_string(\"ABD\")\n+        self.assertEqual(res.mismatches, [2])\n+        \n+        # 2 mismatches - should fail\n+        with self.assertRaises(pp.ParseException):\n+            cm.parse_string(\"ADD\")\n+\n+        # Explicit max_mismatches=2\n+        cm2 = pp.CloseMatch(\"ABC\", max_mismatches=2)\n+        \n+        # 2 mismatches - should pass\n+        res2 = cm2.parse_string(\"ADD\")\n+        self.assertEqual(res2.mismatches, [1, 2])\n+        \n+        # 3 mismatches - should fail\n+        with self.assertRaises(pp.ParseException):\n+            cm2.parse_string(\"DDD\")\ndiff --git a/tests/test_unit.py b/tests/test_unit.py\nindex e633d64..06999f5 100644\n--- a/tests/test_unit.py\n+++ b/tests/test_unit.py\n@@ -8432,3 +8432,33 @@ default_suite_context = ppt.reset_pyparsing_context().save()\n pp.ParserElement.enable_left_recursion()\n recursion_suite_context = ppt.reset_pyparsing_context().save()\n default_suite_context.restore()\n+\n+class TestCloseMatchEnhancements(TestCase):\n+    def testCloseMatchSimilarity(self):\n+        import pyparsing as pp\n+        def my_sim(s1, s2):\n+            matches = sum(1 for a, b in zip(s1, s2) if a == b)\n+            return matches / len(s1)\n+\n+        # Test with default min_similarity (0.7)\n+        cm = pp.CloseMatch(\"ATCATCGAATGGA\", similarity_func=my_sim)\n+        \n+        # 13 chars. 2 mismatches -> score 11/13 = 0.846 >= 0.7, should match\n+        res = cm.parse_string(\"ATCAXXGAATGGA\")\n+        self.assertEqual(res[0], \"ATCAXXGAATGGA\")\n+        \n+        # 4 mismatches -> score 9/13 = 0.692 < 0.7, should fail\n+        with self.assertRaises(pp.ParseException):\n+            cm.parse_string(\"ATCAXXGAATGXX\")\n+\n+        # Test with custom min_similarity (0.6)\n+        cm2 = pp.CloseMatch(\"ATCATCGAATGGA\", similarity_func=my_sim, min_similarity=0.6)\n+        # 4 mismatches -> score 0.692 >= 0.6, should match\n+        res2 = cm2.parse_string(\"ATCAXXGAATGXX\")\n+        self.assertEqual(res2[0], \"ATCAXXGAATGXX\")\n+        \n+        # Test edge case: perfect match\n+        cm3 = pp.CloseMatch(\"ABC\", similarity_func=my_sim, min_similarity=1.0)\n+        cm3.parse_string(\"ABC\")\n+        with self.assertRaises(pp.ParseException):\n+            cm3.parse_string(\"ABD\")\n",
+  "agent_cost": 0.15832664999999999,
+  "agent_steps": 40,
+  "critic_cost": 0.05498215000000001,
+  "original_unpinned": 2,
+  "refined_unpinned": 2,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "CloseMatch should be updated to support custom similarity scoring.",
+        "is_pinned": true,
+        "evidence": "testCloseMatchSimilarity: verifies that providing a similarity_func changes the matching logic.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The constructor should accept two new optional parameters:",
+        "is_pinned": true,
+        "evidence": "testCloseMatchSimilarity and test_gap_2_respects_max_mismatches_no_similarity_func: verify the constructor works both with and without the new parameters.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "similarity_func: A callable that accepts two strings (the candidate text and the target `match_string`) and returns a float similarity score.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "The tests use a symmetric similarity function (zip-based ratio), so they do not verify that the first argument passed to the callable is the candidate text and the second is the target string."
+      },
+      {
+        "claim_from_md": "min_similarity: A float (defaulting to `0.7`) representing the threshold for a successful match.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "The tests do not verify the exact default value of 0.7; the current assertions would pass with any default value between 0.692 and 0.846."
+      },
+      {
+        "claim_from_md": "When `similarity_func` is provided, the token should use it to evaluate the candidate string.",
+        "is_pinned": true,
+        "evidence": "testCloseMatchSimilarity: verifies that the similarity_func is invoked and its result determines the match outcome.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If the returned score is greater than or equal to `min_similarity`, the match is successful.",
+        "is_pinned": true,
+        "evidence": "testCloseMatchSimilarity: tests the boundary condition where score 1.0 matches with min_similarity 1.0.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "In this mode, the `mismatches` key in the resulting `ParseResults` should be an empty list, as specific mismatch indices are not relevant to the similarity score.",
+        "is_pinned": true,
+        "evidence": "test_gap_1_mismatches_empty_with_similarity_func: asserts that res.mismatches is an empty list when similarity_func is used.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If `similarity_func` is not provided, `CloseMatch` should maintain its current behavior of using `max_mismatches` to validate the input.",
+        "is_pinned": true,
+        "evidence": "test_gap_2_respects_max_mismatches_no_similarity_func: verifies legacy behavior (Hamming distance and mismatch list) when similarity_func is absent.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 8,
+    "claims_pinned": 6,
+    "claims_unpinned": 2,
+    "cost": 0.05498215000000001,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

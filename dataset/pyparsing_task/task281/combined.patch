@@ -1,0 +1,165 @@
+diff --git a/CHANGES b/CHANGES
+index c074435..55147ee 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -56,6 +56,9 @@ Version 3.0.0c1 -
+ - Fixed bug in QuotedString class when the escaped quote string is not a
+   repeated character. (Issue #263)
+ 
++- Added a caseless parameter to the `CloseMatch` class to allow for casing to be ignored when checking for close matches
++
++
+ 
+ Version 3.0.0b3 - August, 2021
+ ------------------------------
+diff --git a/pyparsing/core.py b/pyparsing/core.py
+index 1bb13b8..07df7ca 100644
+--- a/pyparsing/core.py
++++ b/pyparsing/core.py
+@@ -2383,8 +2383,12 @@ class CloseMatch(Token):
+     :class:`CloseMatch` takes parameters:
+ 
+      - ``match_string`` - string to be matched
+-     - ``max_mismatches`` - (``default=1``) maximum number of
+-       mismatches allowed to count as a match
++     - ``caseless`` - a boolean indicating whether to ignore casing when comparing characters
++     - ``similarity_func`` - a callable taking two strings and returning a float similarity score
++     - ``min_similarity`` - (default=0.7) minimum similarity score required for a match
++     - ``max_mismatches`` - (``default=1``) maximum number of mismatches allowed to count as a match
++     - ``include_score`` - a boolean indicating whether to include the similarity score in the results
++     - ``show_best`` - a boolean indicating whether to show the best match in the error message
+ 
+     The results from a successful parse will contain the matched text
+     from the input string and the following named results:
+@@ -2393,6 +2397,7 @@ class CloseMatch(Token):
+        match_string where mismatches were found
+      - ``original`` - the original match_string used to compare
+        against the input string
++     - ``score`` - the similarity score calculated during matching (if ``include_score`` is True)
+ 
+     If ``mismatches`` is an empty list, then the match was an exact
+     match.
+@@ -2412,12 +2417,28 @@ class CloseMatch(Token):
+     """
+ 
+     def __init__(
+-        self, match_string: str, max_mismatches: int = None, *, maxMismatches: int = 1
++        self,
++        match_string: str,
++        max_mismatches: int = None,
++        *,
++        maxMismatches: int = 1,
++        caseless: bool = False,
++        similarity_func: Callable[[str, str], float] = None,
++        min_similarity: float = 0.7,
++        include_score: bool = False,
++        show_best: bool = False,
+     ):
+-        maxMismatches = max_mismatches if max_mismatches is not None else maxMismatches
++        maxMismatches = (
++            max_mismatches if max_mismatches is not None else maxMismatches
++        )
+         super().__init__()
+         self.match_string = match_string
+         self.maxMismatches = maxMismatches
++        self.caseless = caseless
++        self.similarity_func = similarity_func
++        self.min_similarity = min_similarity
++        self.include_score = include_score
++        self.show_best = show_best
+         self.errmsg = "Expected {!r} (with up to {} mismatches)".format(
+             self.match_string, self.maxMismatches
+         )
+@@ -2429,33 +2450,69 @@ class CloseMatch(Token):
+ 
+     def parseImpl(self, instring, loc, doActions=True):
+         start = loc
+-        instrlen = len(instring)
+-        maxloc = start + len(self.match_string)
+-
+-        if maxloc <= instrlen:
+-            match_string = self.match_string
+-            match_stringloc = 0
+-            mismatches = []
+-            maxMismatches = self.maxMismatches
+-
+-            for match_stringloc, s_m in enumerate(
+-                zip(instring[loc:maxloc], match_string)
+-            ):
+-                src, mat = s_m
+-                if src != mat:
+-                    mismatches.append(match_stringloc)
+-                    if len(mismatches) > maxMismatches:
+-                        break
++        match_string = self.match_string
++        maxMismatches = self.maxMismatches
++        maxloc = start + len(match_string)
++
++        if maxloc <= len(instring):
++            candidate = instring[start:maxloc]
++
++            # Feature 2 similarity function
++            if self.similarity_func is not None:
++                score = self.similarity_func(candidate, match_string)
++                if score >= self.min_similarity:
++                    results = ParseResults([candidate])
++                    results["original"] = match_string
++                    results["mismatches"] = []
++                    if self.include_score:
++                        results["score"] = score
++                    return maxloc, results
++
++                if self.show_best:
++                    msg = self.errmsg + "; best match {!r} has score {:.2f}".format(
++                        candidate, score
++                    )
++                    raise ParseException(instring, loc, msg, self)
+             else:
+-                loc = start + match_stringloc + 1
+-                results = ParseResults([instring[start:loc]])
+-                results["original"] = match_string
+-                results["mismatches"] = mismatches
+-                return loc, results
++                # Default mismatch-based matching
++                mismatches = []
++                for i, (src, mat) in enumerate(zip(candidate, match_string)):
++                    if self.caseless:
++                        src_cmp, mat_cmp = src.lower(), mat.lower()
++                    else:
++                        src_cmp, mat_cmp = src, mat
++
++                    if src_cmp != mat_cmp:
++                        mismatches.append(i)
++                        if not self.show_best and len(mismatches) > maxMismatches:
++                            break
++
++                if len(mismatches) <= maxMismatches:
++                    results = ParseResults([candidate])
++                    results["original"] = match_string
++                    results["mismatches"] = mismatches
++                    if self.include_score:
++                        if len(match_string) > 0:
++                            results["score"] = (
++                                len(match_string) - len(mismatches)
++                            ) / len(match_string)
++                        else:
++                            results["score"] = 1.0
++                    return maxloc, results
++
++                if self.show_best:
++                    score = (
++                        (len(match_string) - len(mismatches)) / len(match_string)
++                        if match_string
++                        else 1.0
++                    )
++                    msg = self.errmsg + "; best match {!r} has score {:.2f}".format(
++                        candidate, score
++                    )
++                    raise ParseException(instring, loc, msg, self)
+ 
+         raise ParseException(instring, loc, self.errmsg, self)
+ 
+-
+ class Word(Token):
+     """Token for matching words composed of allowed character sets.
+     Parameters:
