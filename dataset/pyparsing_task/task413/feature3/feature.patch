@@ -1,0 +1,35 @@
+diff --git a/pyparsing/core.py b/pyparsing/core.py
+index d35923f..5b69dde 100644
+--- a/pyparsing/core.py
++++ b/pyparsing/core.py
+@@ -2315,10 +2315,11 @@ class Literal(Token):
+     use :class:`Keyword` or :class:`CaselessKeyword`.
+     """
+ 
+-    def __init__(self, match_string: str = "", *, matchString: str = ""):
++    def __init__(self, match_string: str = "", *, matchString: str = "", strip_whitespace: bool = False):
+         super().__init__()
+         match_string = matchString or match_string
+         self.match = match_string
++        self.strip_whitespace = strip_whitespace
+         self.matchLen = len(match_string)
+         try:
+             self.firstMatchChar = match_string[0]
+@@ -2330,7 +2331,7 @@ class Literal(Token):
+ 
+         # Performance tuning: modify __class__ to select
+         # a parseImpl optimized for single-character check
+-        if self.matchLen == 1 and type(self) is Literal:
++        if self.matchLen == 1 and type(self) is Literal and not strip_whitespace:
+             self.__class__ = _SingleCharLiteral
+ 
+     def _generateDefaultName(self) -> str:
+@@ -2340,6 +2341,8 @@ class Literal(Token):
+         if instring[loc] == self.firstMatchChar and instring.startswith(
+             self.match, loc
+         ):
++            if self.strip_whitespace:
++                return loc + self.matchLen, self.match.strip()
+             return loc + self.matchLen, self.match
+         raise ParseException(instring, loc, self.errmsg, self)
+ 

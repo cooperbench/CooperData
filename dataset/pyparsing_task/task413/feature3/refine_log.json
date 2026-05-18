@@ -1,0 +1,46 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/test_gaps.py b/tests/test_gaps.py\nnew file mode 100644\nindex 0000000..6809f42\n--- /dev/null\n+++ b/tests/test_gaps.py\n@@ -0,0 +1,23 @@\n+import unittest\n+import pyparsing as pp\n+\n+class TestLiteralGaps(unittest.TestCase):\n+    def test_strip_whitespace_keyword_only(self):\n+        # Gap 1: strip_whitespace must be keyword-only\n+        with self.assertRaises(TypeError):\n+            pp.Literal(\"ABC\", True)\n+\n+    def test_single_char_literal_strip_whitespace(self):\n+        # Gap 2: single-character literal with strip_whitespace=True\n+        lit_space = pp.Literal(\" \", strip_whitespace=True).leave_whitespace()\n+        results = lit_space.parse_string(\" \")\n+        self.assertEqual(results[0], \"\")\n+        \n+        lit_a = pp.Literal(\"A\", strip_whitespace=True)\n+        results = lit_a.parse_string(\"A\")\n+        self.assertEqual(results[0], \"A\")\n+\n+        self.assertIs(type(lit_a), pp.Literal)\n+        \n+        lit_no_strip = pp.Literal(\"B\")\n+        self.assertIsNot(type(lit_no_strip), pp.Literal)\ndiff --git a/tests/test_unit.py b/tests/test_unit.py\nindex 4733029..6d0cb34 100644\n--- a/tests/test_unit.py\n+++ b/tests/test_unit.py\n@@ -9614,3 +9614,34 @@ default_suite_context = ppt.reset_pyparsing_context().save()\n pp.ParserElement.enable_left_recursion()\n recursion_suite_context = ppt.reset_pyparsing_context().save()\n default_suite_context.restore()\n+\n+class TestLiteralStripWhitespace(unittest.TestCase):\n+    def test_strip_whitespace(self):\n+        # Default behavior: no stripping\n+        lit_default = pp.Literal(\"  ABC  \").leave_whitespace()\n+        self.assertEqual(lit_default.parse_string(\"  ABC  \")[0], \"  ABC  \")\n+\n+        # Explicitly disabled stripping\n+        lit_no_strip = pp.Literal(\"  ABC  \", strip_whitespace=False).leave_whitespace()\n+        self.assertEqual(lit_no_strip.parse_string(\"  ABC  \")[0], \"  ABC  \")\n+\n+        # Enabled stripping\n+        lit_strip = pp.Literal(\"  ABC  \", strip_whitespace=True).leave_whitespace()\n+        self.assertEqual(lit_strip.parse_string(\"  ABC  \")[0], \"ABC\")\n+\n+        # Stripping with only leading whitespace\n+        lit_leading = pp.Literal(\"  ABC\", strip_whitespace=True).leave_whitespace()\n+        self.assertEqual(lit_leading.parse_string(\"  ABC\")[0], \"ABC\")\n+\n+        # Stripping with only trailing whitespace\n+        lit_trailing = pp.Literal(\"ABC  \", strip_whitespace=True).leave_whitespace()\n+        self.assertEqual(lit_trailing.parse_string(\"ABC  \")[0], \"ABC\")\n+\n+        # Stripping with no whitespace\n+        lit_none = pp.Literal(\"ABC\", strip_whitespace=True)\n+        self.assertEqual(lit_none.parse_string(\"ABC\")[0], \"ABC\")\n+\n+        # Verify it still matches exactly\n+        lit_exact = pp.Literal(\"  ABC  \", strip_whitespace=True).leave_whitespace()\n+        with self.assertRaises(pp.ParseException):\n+            lit_exact.parse_string(\"ABC\")\n",
+  "agent_cost": 0.17311764999999996,
+  "agent_steps": 30,
+  "critic_cost": 0.023209999999999998,
+  "original_unpinned": 2,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 2,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "Literal should support stripping whitespace from matched results",
+        "is_pinned": true,
+        "evidence": "TestLiteralStripWhitespace.test_strip_whitespace: verifies that Literal can return stripped results when configured.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The Literal constructor should accept a new keyword-only argument strip_whitespace (defaulting to False).",
+        "is_pinned": true,
+        "evidence": "TestLiteralGaps.test_strip_whitespace_keyword_only and TestLiteralStripWhitespace.test_strip_whitespace (lit_default)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When strip_whitespace=True, the parser should still require an exact match of the literal string in the input, but the value returned in the results should be the stripped version of that string.",
+        "is_pinned": true,
+        "evidence": "TestLiteralStripWhitespace.test_strip_whitespace: verifies both the exact match requirement (lit_exact) and the stripped return value (lit_strip).",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This behavior should apply to standard literals as well as any internal optimizations used for single-character literals.",
+        "is_pinned": true,
+        "evidence": "TestLiteralGaps.test_single_char_literal_strip_whitespace: verifies that single-character literals correctly strip whitespace and that the internal optimization (_SingleCharLiteral) is bypassed when stripping is enabled.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 4,
+    "claims_pinned": 4,
+    "claims_unpinned": 0,
+    "cost": 0.023209999999999998,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}
