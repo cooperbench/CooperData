@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "`Literal` should accept a new boolean keyword argument `caseless`, defaulting to `False`.",
+      "is_pinned": true,
+      "evidence": "test_literal_caseless: verifies Literal accepts caseless=True and that the default behavior (no argument) remains case-sensitive (caseless=False).",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When `caseless=True`, the parser should match the input string regardless of case.",
+      "is_pinned": true,
+      "evidence": "test_literal_caseless: verifies that \"abc\" and \"AbC\" match a Literal defined as \"ABC\" when caseless=True.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When a match is found in caseless mode, the returned token should be the original string defined in the `Literal` constructor, not the specific casing found in the input text.",
+      "is_pinned": true,
+      "evidence": "test_literal_caseless: asserts that the result of parsing \"abc\" with Literal(\"ABC\", caseless=True) is exactly \"ABC\".",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This behavior should be consistent whether the match string is passed as a positional argument or via the `matchString` keyword argument.",
+      "is_pinned": true,
+      "evidence": "test_literal_caseless_matchString_kwarg: verifies that the caseless matching and return-value behavior work correctly when using the matchString keyword argument.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The implementation should ensure that existing performance optimizations for single-character literals do not interfere with case-insensitive matching.",
+      "is_pinned": true,
+      "evidence": "test_literal_caseless_single_char: verifies that a single-character Literal(\"A\", caseless=True) correctly matches \"a\", which would fail if the case-sensitive _SingleCharLiteral optimization were incorrectly applied.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 5,
+  "claims_unpinned": 0,
+  "cost": 0.050636499999999994,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

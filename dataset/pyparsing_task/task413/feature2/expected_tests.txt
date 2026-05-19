@@ -1,0 +1,4 @@
+test_literal_caseless
+test_literal_caseless_single_char
+test_literal_caseless_matchString_kwarg
+test_literal_caseless_copy
