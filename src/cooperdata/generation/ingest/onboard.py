@@ -285,6 +285,7 @@ def generate_feature_md(
 ) -> str:
     """Use an LLM to produce a feature.md from PR data."""
     import litellm
+    from cooperdata.utils import llm_completion
 
     parts: list[str] = []
     parts.append(
@@ -334,7 +335,7 @@ def generate_feature_md(
     # max_tokens=4000: the v1.1 feature.md format has more sections
     # (Behavioural contract, New public surface, Branches and edge cases)
     # so the typical response is longer than the original 1500-token cap.
-    response = litellm.completion(
+    response = llm_completion(
         model=model_name,
         messages=messages,
         temperature=0.3,
