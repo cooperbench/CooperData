@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new formatting token Q should be supported, representing the quarter of the year (1 through 4).",
+      "is_pinned": true,
+      "evidence": "test_quarter_token verifies that the Q token returns '1', '2', '3', and '4' for months in each respective quarter.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "For example, January through March should return \"1\", April through June \"2\", and so on.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Tests for months other than the first month of each quarter (e.g., February, March, May, June) are missing to ensure the entire range maps to the correct quarter."
+    },
+    {
+      "claim_from_md": "A new modifier prefix !t should be supported for any formatting token.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The tests only verify the !t modifier for MMMM, YYYY, and a; other tokens like d, dddd, or Do are not tested to ensure global support."
+    },
+    {
+      "claim_from_md": "When a token is prefixed with !t, the resulting string for that specific token should be capitalized (title-cased).",
+      "is_pinned": true,
+      "evidence": "test_title_case_with_lowercase_custom asserts that '!ta' transforms 'am' to 'Am'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A new global constant FORMAT_QUARTERLY should be added with the value \"YYYY-[Q]Q\".",
+      "is_pinned": true,
+      "evidence": "test_format_quarterly_constant verifies that arrow.FORMAT_QUARTERLY results in the expected '2023-Q2' string.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This constant should be available both in the arrow.formatter module and exported at the package root in arrow/__init__.py.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "There is no test asserting that FORMAT_QUARTERLY is accessible via the arrow.formatter module."
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 3,
+  "claims_unpinned": 3,
+  "cost": 0.051984,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

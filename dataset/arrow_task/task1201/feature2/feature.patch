@@ -1,0 +1,66 @@
+diff --git a/arrow/__init__.py b/arrow/__init__.py
+index bc59709..8b62243 100644
+--- a/arrow/__init__.py
++++ b/arrow/__init__.py
+@@ -11,6 +11,8 @@ from .formatter import (
+     FORMAT_RFC1123,
+     FORMAT_RFC2822,
+     FORMAT_RFC3339,
++    FORMAT_HTTP,
++    FORMAT_HTTP,
+     FORMAT_RSS,
+     FORMAT_W3C,
+ )
+@@ -33,6 +35,8 @@ __all__ = [
+     "FORMAT_RFC1123",
+     "FORMAT_RFC2822",
+     "FORMAT_RFC3339",
++    "FORMAT_HTTP",
++    "FORMAT_HTTP",
+     "FORMAT_RSS",
+     "FORMAT_W3C",
+     "ParserError",
+diff --git a/arrow/formatter.py b/arrow/formatter.py
+index 8cd61e9..be5828a 100644
+--- a/arrow/formatter.py
++++ b/arrow/formatter.py
+@@ -17,6 +17,8 @@ FORMAT_RFC1036: Final[str] = "ddd, DD MMM YY HH:mm:ss Z"
+ FORMAT_RFC1123: Final[str] = "ddd, DD MMM YYYY HH:mm:ss Z"
+ FORMAT_RFC2822: Final[str] = "ddd, DD MMM YYYY HH:mm:ss Z"
+ FORMAT_RFC3339: Final[str] = "YYYY-MM-DD HH:mm:ssZZ"
++FORMAT_HTTP: Final[str] = "ddd, DD MMM YYYY HH:mm:ss ZZZZ"
++FORMAT_HTTP: Final[str] = "ddd, DD MMM YYYY HH:mm:ss ZZZZ"
+ FORMAT_RSS: Final[str] = "ddd, DD MMM YYYY HH:mm:ss Z"
+ FORMAT_W3C: Final[str] = "YYYY-MM-DD HH:mm:ssZZ"
+ 
+@@ -27,7 +29,7 @@ class DateTimeFormatter:
+     # emulated in Python's re library, see https://stackoverflow.com/a/13577411/2701578
+ 
+     _FORMAT_RE: Final[Pattern[str]] = re.compile(
+-        r"(\[(?:(?=(?P<literal>[^]]))(?P=literal))*\]|YYY?Y?|MM?M?M?|Do|DD?D?D?|d?dd?d?|HH?|hh?|mm?|ss?|SS?S?S?S?S?|ZZ?Z?|a|A|X|x|W)"
++        r"(\[(?:(?=(?P<literal>[^]]))(?P=literal))*\]|YYY?Y?|MM?M?M?|Do|DD?D?D?|d?dd?d?|HH?|hh?|mm?|ss?|SS?S?S?S?S?|ZZ?Z?Z?|a|A|X|x|W)"
+     )
+ 
+     locale: locales.Locale
+@@ -119,7 +121,7 @@ class DateTimeFormatter:
+         if token == "ZZZ":
+             return dt.tzname()
+ 
+-        if token in ["ZZ", "Z"]:
++        if token in ["ZZZZ", "ZZ", "Z"]:
+             separator = ":" if token == "ZZ" else ""
+             tz = dateutil_tz.tzutc() if dt.tzinfo is None else dt.tzinfo
+             # `dt` must be aware object. Otherwise, this line will raise AttributeError
+@@ -127,6 +129,12 @@ class DateTimeFormatter:
+             # datetime awareness: https://docs.python.org/3/library/datetime.html#aware-and-naive-objects
+             total_minutes = int(cast(timedelta, tz.utcoffset(dt)).total_seconds() / 60)
+ 
++            if token == "ZZZZ" and total_minutes == 0:
++                return "GMT"
++
++            if token == "ZZZZ" and total_minutes == 0:
++                return "GMT"
++
+             sign = "+" if total_minutes >= 0 else "-"
+             total_minutes = abs(total_minutes)
+             hour, minute = divmod(total_minutes, 60)

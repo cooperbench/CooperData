@@ -1,0 +1,49 @@
+diff --git a/tests/test_formatter.py b/tests/test_formatter.py
+index b09b778..186d01c 100644
+--- a/tests/test_formatter.py
++++ b/tests/test_formatter.py
+@@ -1,3 +1,4 @@
++import arrow
+ try:
+     import zoneinfo
+ except ImportError:
+@@ -269,3 +270,39 @@ class TestFormatterBuiltinFormats:
+             self.formatter.format(self.datetime, FORMAT_W3C)
+             == "1975-12-25 14:15:16-05:00"
+         )
++
++class TestNewFeature:
++    def test_iso8601_basic(self):
++        dt = datetime(2023, 1, 1, 12, 34, 56)
++        # We use a timezone-aware arrow object to test the full format including ZZ
++        result = arrow.get(dt, 'UTC').format(arrow.FORMAT_ISO8601_BASIC)
++        assert result == "20230101T123456+0000"
++
++    def test_case_modifiers(self):
++        dt = datetime(2023, 1, 1, 12, 34, 56)
++        a = arrow.get(dt)
++        
++        # Uppercase modifier
++        assert a.format("!uMMM") == "JAN"
++        assert a.format("!uMMMM") == "JANUARY"
++        
++        # Lowercase modifier
++        assert a.format("!lMMM") == "jan"
++        assert a.format("!lMMMM") == "january"
++
++    def test_case_modifiers_escaped(self):
++        a = arrow.get(2023, 1, 1)
++        # Escaped modifiers should be literal
++        assert a.format("[!uMMM]") == "!uMMM"
++
++    def test_case_modifiers_non_alpha(self):
++        a = arrow.get(2023, 1, 1)
++        # Numeric tokens should not be affected but should still work
++        assert a.format("!uYYYY") == "2023"
++        assert a.format("!lMM") == "01"
++
++    def test_case_modifiers_with_locale(self):
++        a = arrow.get(2023, 1, 1)
++        # Test with a different locale
++        assert a.format("!uMMMM", locale="fr") == "JANVIER"
++        assert a.format("!lMMMM", locale="fr") == "janvier"

@@ -1,0 +1,103 @@
+diff --git a/tests/test_formatter.py b/tests/test_formatter.py
+index b09b778..f1ee8ba 100644
+--- a/tests/test_formatter.py
++++ b/tests/test_formatter.py
+@@ -269,3 +269,98 @@ class TestFormatterBuiltinFormats:
+             self.formatter.format(self.datetime, FORMAT_W3C)
+             == "1975-12-25 14:15:16-05:00"
+         )
++
++def test_quarter_token():
++    # Test Q token for quarters
++    dt = datetime(2023, 1, 1)
++    from arrow.formatter import DateTimeFormatter
++    formatter = DateTimeFormatter()
++    assert formatter.format(dt, "Q") == "1"
++    
++    dt = datetime(2023, 4, 1)
++    assert formatter.format(dt, "Q") == "2"
++    
++    dt = datetime(2023, 7, 1)
++    assert formatter.format(dt, "Q") == "3"
++    
++    dt = datetime(2023, 10, 1)
++    assert formatter.format(dt, "Q") == "4"
++
++def test_title_case_modifier():
++    # Test !t modifier for Title Case
++    # We'll use a month name and check if it's capitalized correctly
++    # Note: Arrow's English locale month names are already capitalized (e.g. "January")
++    # So capitalize() will keep it as is.
++    # To properly test this, we should ideally have a lowercase string.
++    dt = datetime(2023, 1, 1)
++    from arrow.formatter import DateTimeFormatter
++    formatter = DateTimeFormatter()
++    
++    # MMMM is "January"
++    assert formatter.format(dt, "!tMMMM") == "January"
++    
++    # We can test with something that would normally be numeric but is affected by capitalize
++    # though capitalize doesn't change numbers.
++    assert formatter.format(dt, "!tYYYY") == "2023"
++
++def test_format_quarterly_constant():
++    # Test FORMAT_QUARTERLY constant
++    import arrow
++    dt = arrow.get(2023, 5, 1)
++    assert dt.format(arrow.FORMAT_QUARTERLY) == "2023-Q2"
++
++def test_title_case_with_lowercase_custom():
++    # If we could force a lowercase month, we would test it.
++    # Since we can't easily change the locale here, we can test !t with a token that returns lowercase.
++    # Currently, none of the default English tokens return lowercase alphabetic strings.
++    # But wait, 'a' and 'A' return 'am'/'pm' and 'AM'/'PM'.
++    dt = datetime(2023, 1, 1, 10, 0)
++    from arrow.formatter import DateTimeFormatter
++    formatter = DateTimeFormatter()
++    # 'a' in English returns 'am' or 'pm'
++    assert formatter.format(dt, "a") == "am"
++    assert formatter.format(dt, "!ta") == "Am"
++
++
++def test_quarter_token():
++    # Test Q token for quarters
++    dt = datetime(2023, 1, 1)
++    from arrow.formatter import DateTimeFormatter
++    formatter = DateTimeFormatter()
++    assert formatter.format(dt, "Q") == "1"
++    
++    dt = datetime(2023, 4, 1)
++    assert formatter.format(dt, "Q") == "2"
++    
++    dt = datetime(2023, 7, 1)
++    assert formatter.format(dt, "Q") == "3"
++    
++    dt = datetime(2023, 10, 1)
++    assert formatter.format(dt, "Q") == "4"
++
++def test_title_case_modifier():
++    # Test !t modifier for Title Case
++    dt = datetime(2023, 1, 1)
++    from arrow.formatter import DateTimeFormatter
++    formatter = DateTimeFormatter()
++    
++    # MMMM is "January"
++    assert formatter.format(dt, "!tMMMM") == "January"
++    
++    # We can test with something that would normally be numeric but is affected by capitalize
++    assert formatter.format(dt, "!tYYYY") == "2023"
++
++def test_format_quarterly_constant():
++    # Test FORMAT_QUARTERLY constant
++    import arrow
++    dt = arrow.get(2023, 5, 1)
++    assert dt.format(arrow.FORMAT_QUARTERLY) == "2023-Q2"
++
++def test_title_case_with_lowercase_custom():
++    dt = datetime(2023, 1, 1, 10, 0)
++    from arrow.formatter import DateTimeFormatter
++    formatter = DateTimeFormatter()
++    # 'a' in English returns 'am' or 'pm'
++    assert formatter.format(dt, "a") == "am"
++    assert formatter.format(dt, "!ta") == "Am"
++
