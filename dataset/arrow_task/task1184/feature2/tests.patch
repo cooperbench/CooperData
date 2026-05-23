@@ -1,0 +1,86 @@
+diff --git a/tests/test_feature_relative_dict.py b/tests/test_feature_relative_dict.py
+new file mode 100644
+index 0000000..294ba5f
+--- /dev/null
++++ b/tests/test_feature_relative_dict.py
+@@ -0,0 +1,80 @@
++import pytest
++import arrow
++from arrow import locales
++from arrow.locales import GreekLocale, EnglishLocale
++
++class TestRelativeDict:
++    def test_greek_past_dict(self):
++        # This will use the new dictionary-based past in GreekLocale
++        arw = arrow.get(2023, 1, 1)
++        present = arrow.get(2023, 1, 2)
++        # 1 day ago
++        result = arw.humanize(present, locale="el")
++        # In Greek, "μία μέρα πριν" or "πριν από μία μέρα".
++        # Feature 1 wanted "πριν από μία μέρα".
++        assert result == "πριν από μία μέρα"
++
++    def test_custom_locale_with_dict(self):
++        class CustomLocale(locales.Locale):
++            names = ["test-custom"]
++            past = {"default": "past {0}", "day": "{0} ago"}
++            future = {"default": "in {0}", "day": "{0} hence"}
++            timeframes = {
++                "now": "now",
++                "second": "a second",
++                "seconds": "{0} seconds",
++                "minute": "a minute",
++                "minutes": "{0} minutes",
++                "hour": "an hour",
++                "hours": "{0} hours",
++                "day": "a day",
++                "days": "{0} days",
++                "week": "a week",
++                "weeks": "{0} weeks",
++                "month": "a month",
++                "months": "{0} months",
++                "year": "a year",
++                "years": "{0} years",
++            }
++        
++        loc = CustomLocale()
++        # Test default
++        assert loc.describe("hour", -1) == "past an hour"
++        # Test specific override
++        assert loc.describe("day", -1) == "a day ago"
++        # Test future default
++        assert loc.describe("hour", 1) == "in an hour"
++        # Test future specific override
++        assert loc.describe("day", 1) == "a day hence"
++
++    def test_dict_missing_default(self):
++        class BadLocale(locales.Locale):
++            names = ["test-bad"]
++            past = {"day": "{0} ago"}
++            future = "in {0}"
++            timeframes = {
++                "now": "now",
++                "second": "a second",
++                "seconds": "{0} seconds",
++                "minute": "a minute",
++                "minutes": "{0} minutes",
++                "hour": "an hour",
++                "hours": "{0} hours",
++                "day": "a day",
++                "days": "{0} days",
++                "week": "a week",
++                "weeks": "{0} weeks",
++                "month": "a month",
++                "months": "{0} months",
++                "year": "a year",
++                "years": "{0} years",
++            }
++
++        loc = BadLocale()
++        with pytest.raises(ValueError, match="Relative format for hour or 'default' not found"):
++            loc.describe("hour", -1)
++
++    def test_greek_month_abbreviations_dots(self):
++        loc = GreekLocale()
++        assert loc.month_abbreviation(1) == "Ιαν."
++        assert loc.month_abbreviation(5) == "Μαϊ."
