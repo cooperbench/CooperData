@@ -1,0 +1,73 @@
+diff --git a/tests/test_pluralization_feature.py b/tests/test_pluralization_feature.py
+new file mode 100644
+index 0000000..0111119
+--- /dev/null
++++ b/tests/test_pluralization_feature.py
+@@ -0,0 +1,67 @@
++import arrow
++from arrow.locales import Locale, EnglishLocale, InuktitutLocale
++import pytest
++
++def test_iu_pluralization():
++    loc = InuktitutLocale()
++    
++    # 1 hour
++    assert loc.describe("hour", delta=-1) == "1 ᐃᑲᕐᕋᖅ ᐊᓂᒍᖅᑎᓪᓗᒍ"
++    # 2 hours
++    assert loc.describe("hour", delta=-2) == "2 ᐃᑲᕐᕌᒃ ᐊᓂᒍᖅᑎᓪᓗᒍ"
++    # 3 hours
++    assert loc.describe("hour", delta=-3) == "3 ᐃᑲᕐᕋᐃᑦ ᐊᓂᒍᖅᑎᓪᓗᒍ"
++
++def test_callable_pluralization():
++    class CallableLocale(EnglishLocale):
++        names = ["test-callable"]
++        timeframes = {
++            "now": "now",
++            "second": lambda n: "a few seconds" if n < 10 else f"{n} seconds",
++            "seconds": lambda n: "a few seconds" if n < 10 else f"{n} seconds",
++            "minute": "a minute",
++            "minutes": "{0} minutes",
++            "hour": "an hour",
++            "hours": "{0} hours",
++            "day": "a day",
++            "days": "{0} days",
++            "week": "a week",
++            "weeks": "{0} weeks",
++            "month": "a month",
++            "months": "{0} months",
++            "year": "a year",
++            "years": "{0} years",
++        }
++    
++    loc = CallableLocale()
++    assert loc._format_timeframe("seconds", 5) == "a few seconds"
++    assert loc._format_timeframe("seconds", 15) == "15 seconds"
++
++def test_get_plural_key_default():
++    loc = EnglishLocale()
++    # Test default _get_plural_key (one if n==1 else other)
++    assert loc._get_plural_key(1) == "one"
++    assert loc._get_plural_key(2) == "other"
++    assert loc._get_plural_key(0) == "other"
++
++def test_post_process_humanized():
++    class PostProcessLocale(EnglishLocale):
++        names = ["test-postprocess"]
++        def _post_process_humanized(self, humanized):
++            return humanized.upper()
++    
++    loc = PostProcessLocale()
++    # EnglishLocale.describe("hour", delta=-1) returns "an hour ago"
++    assert loc.describe("hour", delta=-1) == "AN HOUR AGO"
++
++def test_missing_other_key():
++    class MissingOtherLocale(EnglishLocale):
++        names = ["test-missing-other"]
++        # Update timeframes with a dict that lacks 'other'
++        new_tf = dict(EnglishLocale.timeframes)
++        new_tf["second"] = {"one": "one second"}
++        timeframes = new_tf
++    
++    loc = MissingOtherLocale()
++    # Should return empty string or whatever fallback we have (we use .get("other", ""))
++    assert loc._format_timeframe("second", 2) == ""

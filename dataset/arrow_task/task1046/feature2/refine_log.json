@@ -1,0 +1,94 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/test_divehi_locale_gaps.py b/tests/test_divehi_locale_gaps.py\nnew file mode 100644\nindex 0000000..6b3a29c\n--- /dev/null\n+++ b/tests/test_divehi_locale_gaps.py\n@@ -0,0 +1,49 @@\n+import pytest\n+import arrow\n+from arrow import locales\n+\n+class TestDivehiLocaleGaps:\n+    def setup_method(self):\n+        self.locale = locales.get_locale(\"dv\")\n+\n+    def test_get_locale_dv_mv(self):\n+        # Gap 1: Names: dv, dv-mv\n+        dv_mv = locales.get_locale(\"dv-mv\")\n+        assert isinstance(dv_mv, locales.DivehiLocale)\n+\n+    def test_and_word(self):\n+        # Gap 2: and_word: \u0787\u07a6\u078b\u07a8\n+        assert self.locale.and_word == \"\u0787\u07a6\u078b\u07a8\"\n+\n+    def test_timeframes(self):\n+        # Gap 2: timeframe units\n+        assert self.locale.describe(\"now\", 0) == \"\\u200f\u0789\u07a8\u0780\u07a7\u0783\u07aa\"\n+        assert self.locale.describe(\"second\", 1, only_distance=True) == \"\\u200f\u0790\u07a8\u0786\u07aa\u0782\u07b0\u078c\u07ac\u0787\u07b0\"\n+        assert self.locale.describe(\"seconds\", 42, only_distance=True) == \"\\u200f42 \u0790\u07a8\u0786\u07aa\u0782\u07b0\u078c\u07aa\"\n+        assert self.locale.describe(\"minute\", 1, only_distance=True) == \"\\u200f\u0789\u07a8\u0782\u07ac\u0793\u07ac\u0787\u07b0\"\n+        assert self.locale.describe(\"minutes\", 42, only_distance=True) == \"\\u200f42 \u0789\u07a8\u0782\u07ac\u0793\u07aa\"\n+        assert self.locale.describe(\"hour\", 1, only_distance=True) == \"\\u200f\u078e\u07a6\u0791\u07a8\u0787\u07a8\u0783\u07ac\u0787\u07b0\"\n+        assert self.locale.describe(\"hours\", 42, only_distance=True) == \"\\u200f42 \u078e\u07a6\u0791\u07a8\u0787\u07a8\u0783\u07aa\"\n+        assert self.locale.describe(\"day\", 1, only_distance=True) == \"\\u200f\u078b\u07aa\u0788\u07a6\u0780\u07ac\u0787\u07b0\"\n+        assert self.locale.describe(\"days\", 42, only_distance=True) == \"\\u200f42 \u078b\u07aa\u0788\u07a6\u0790\u07b0\"\n+        assert self.locale.describe(\"week\", 1, only_distance=True) == \"\\u200f\u0780\u07a6\u078a\u07b0\u078c\u07a7\u0787\u07ac\u0787\u07b0\"\n+        assert self.locale.describe(\"weeks\", 42, only_distance=True) == \"\\u200f42 \u0780\u07a6\u078a\u07b0\u078c\u07a7\"\n+        assert self.locale.describe(\"month\", 1, only_distance=True) == \"\\u200f\u0789\u07a6\u0780\u07ac\u0787\u07b0\"\n+        assert self.locale.describe(\"months\", 42, only_distance=True) == \"\\u200f42 \u0789\u07a6\u0790\u07b0\"\n+        assert self.locale.describe(\"year\", 1, only_distance=True) == \"\\u200f\u0787\u07a6\u0780\u07a6\u0783\u07ac\u0787\u07b0\"\n+        assert self.locale.describe(\"years\", 42, only_distance=True) == \"\\u200f42 \u0787\u07a6\u0780\u07a6\u0783\u07aa\"\n+\n+    def test_month_names(self):\n+        # Gap 3: Month Names\n+        months = [\n+            \"\u0796\u07ac\u0782\u07aa\u0787\u07a6\u0783\u07a9\", \"\u078a\u07ac\u0784\u07b0\u0783\u07aa\u0787\u07a6\u0783\u07a9\", \"\u0789\u07a7\u0783\u07a8\u0797\u07aa\", \"\u0787\u07ad\u0795\u07b0\u0783\u07a9\u078d\u07b0\", \"\u0789\u07ad\", \"\u0796\u07ab\u0782\u07b0\",\n+            \"\u0796\u07aa\u078d\u07a6\u0787\u07a8\", \"\u0787\u07af\u078e\u07a6\u0790\u07b0\u0793\u07aa\", \"\u0790\u07ac\u0795\u07b0\u0793\u07ac\u0789\u07b0\u0784\u07a6\u0783\u07aa\", \"\u0787\u07ae\u0786\u07b0\u0793\u07af\u0784\u07a6\u0783\u07aa\", \"\u0782\u07ae\u0788\u07ac\u0789\u07b0\u0784\u07a6\u0783\u07aa\", \"\u0791\u07a8\u0790\u07ac\u0789\u07b0\u0784\u07a6\u0783\u07aa\"\n+        ]\n+        for i, name in enumerate(months, 1):\n+            assert self.locale.month_name(i) == name\n+\n+    def test_day_names(self):\n+        # Gap 4: Day Names\n+        days = [\"\u0780\u07af\u0789\u07a6\", \"\u0787\u07a6\u0782\u07b0\u078e\u07a7\u0783\u07a6\", \"\u0784\u07aa\u078b\u07a6\", \"\u0784\u07aa\u0783\u07a7\u0790\u07b0\u078a\u07a6\u078c\u07a8\", \"\u0780\u07aa\u0786\u07aa\u0783\u07aa\", \"\u0780\u07ae\u0782\u07a8\u0780\u07a8\u0783\u07aa\", \"\u0787\u07a7\u078b\u07a9\u0787\u07b0\u078c\u07a6\"]\n+        for i, name in enumerate(days, 1):\n+            assert self.locale.day_name(i) == name\ndiff --git a/tests/test_locales.py b/tests/test_locales.py\nindex f7aa17a..3d7d1b3 100644\n--- a/tests/test_locales.py\n+++ b/tests/test_locales.py\n@@ -1996,3 +1996,41 @@ class TestSinhalaLocale:\n         dt = arrow.Arrow(2015, 4, 11, 17, 30, 00)\n         assert self.locale.day_name(dt.isoweekday()) == \"\u0dc3\u0dd9\u0db1\u0dc3\u0dd4\u0dbb\u0dcf\u0daf\u0dcf\"\n         assert self.locale.day_abbreviation(dt.isoweekday()) == \"\u0d85\"\n+\n+\n+class TestLocaleDirection:\n+    def test_direction(self):\n+        # Default should be ltr\n+        assert locales.get_locale(\"en\").direction == \"ltr\"\n+        # Specified should be rtl\n+        assert locales.get_locale(\"ar\").direction == \"rtl\"\n+        assert locales.get_locale(\"fa\").direction == \"rtl\"\n+        assert locales.get_locale(\"he\").direction == \"rtl\"\n+        assert locales.get_locale(\"dv\").direction == \"rtl\"\n+\n+    def test_humanize_rtl_prefix(self):\n+        # RTL locales should have \\u200f prefix\n+        ar_now = locales.get_locale(\"ar\").describe(\"now\")\n+        assert ar_now.startswith(\"\\u200f\")\n+        \n+        en_now = locales.get_locale(\"en\").describe(\"now\")\n+        assert not en_now.startswith(\"\\u200f\")\n+\n+    def test_describe_multi_rtl_prefix(self):\n+        ar_multi = locales.get_locale(\"ar\").describe_multi([(\"hour\", 1), (\"minute\", 1)])\n+        assert ar_multi.startswith(\"\\u200f\")\n+\n+    def test_only_distance_rtl_prefix(self):\n+        ar_dist = locales.get_locale(\"ar\").describe(\"hour\", 1, only_distance=True)\n+        assert ar_dist.startswith(\"\\u200f\")\n+\n+    def test_divehi_locale(self):\n+        dv = locales.get_locale(\"dv\")\n+        assert dv.describe(\"now\") == \"\\u200f\u0789\u07a8\u0780\u07a7\u0783\u07aa\"\n+        assert dv.describe(\"hour\", 1) == \"\\u200f\u078e\u07a6\u0791\u07a8\u0787\u07a8\u0783\u07ac\u0787\u07b0 \u078a\u07a6\u0780\u07aa\u0782\u07b0\"\n+        assert dv.describe(\"hour\", -1) == \"\\u200f\u078e\u07a6\u0791\u07a8\u0787\u07a8\u0783\u07ac\u0787\u07b0 \u0786\u07aa\u0783\u07a8\u0782\u07b0\"\n+\n+    def test_divehi_dehumanize_supported(self):\n+        from arrow.constants import DEHUMANIZE_LOCALES\n+        assert \"dv\" in DEHUMANIZE_LOCALES\n+        assert \"dv-mv\" in DEHUMANIZE_LOCALES\n",
+  "agent_cost": 0.194052,
+  "agent_steps": 24,
+  "critic_cost": 0.19471,
+  "original_unpinned": 4,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 3,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "Locales currently lack a way to specify text direction, which is necessary for correct rendering of humanized strings in Right-to-Left (RTL) languages.",
+        "is_pinned": true,
+        "evidence": "non-testable",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Additionally, the Divehi (Maldivian) locale is missing.",
+        "is_pinned": true,
+        "evidence": "non-testable",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The `Locale` base class should include a `direction` attribute, defaulting to `\"ltr\"`.",
+        "is_pinned": true,
+        "evidence": "test_direction: checks that EnglishLocale (inheriting from Locale) defaults to 'ltr'.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The existing `ArabicLocale`, `FarsiLocale`, and `HebrewLocale` should be updated to set `direction = \"rtl\"`.",
+        "is_pinned": true,
+        "evidence": "test_direction: explicitly asserts direction is 'rtl' for ar, fa, and he locales.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When a locale's direction is `\"rtl\"`, the `describe()` and `describe_multi()` methods should prepend the Unicode Right-to-Left Mark (RLM) character (`\\u200f`) to the resulting string.",
+        "is_pinned": true,
+        "evidence": "test_humanize_rtl_prefix and test_describe_multi_rtl_prefix: verify RLM prefix for both methods in RTL locales.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This should occur regardless of whether `only_distance` is true or false.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "An assertion that describe_multi prepends the RLM character when only_distance is set to True."
+      },
+      {
+        "claim_from_md": "Names: `dv`, `dv-mv` (for DivehiLocale)",
+        "is_pinned": true,
+        "evidence": "test_get_locale_dv_mv: verifies both names return the DivehiLocale class.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Direction: `rtl` (for DivehiLocale)",
+        "is_pinned": true,
+        "evidence": "test_direction: asserts direction is 'rtl' for the dv locale.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Translations: past: {0} \u0786\u07aa\u0783\u07a8\u0782\u07b0, future: {0} \u078a\u07a6\u0780\u07aa\u0782\u07b0, and_word: \u0787\u07a6\u078b\u07a8, timeframes: now (\u0789\u07a8\u0780\u07a7\u0783\u07aa), second (\u0790\u07a8\u0786\u07aa\u0782\u07b0\u078c\u07ac\u0787\u07b0), seconds ({0} \u0790\u07a8\u0786\u07aa\u0782\u07b0\u078c\u07aa), minute (\u0789\u07a8\u0782\u07ac\u0793\u07ac\u0787\u07b0), minutes ({0} \u0789\u07a8\u0782\u07ac\u0793\u07aa), hour (\u078e\u07a6\u0791\u07a8\u0787\u07a8\u0783\u07ac\u0787\u07b0), hours ({0} \u078e\u07a6\u0791\u07a8\u0787\u07a8\u0783\u07aa), day (\u078b\u07aa\u0788\u07a6\u0780\u07ac\u0787\u07b0), days ({0} \u078b\u07aa\u0788\u07a6\u0790\u07b0), week (\u0780\u07a6\u078a\u07b0\u078c\u07a7\u0787\u07ac\u0787\u07b0), weeks ({0} \u0780\u07a6\u078a\u07b0\u078c\u07a7), month (\u0789\u07a6\u0780\u07ac\u0787\u07b0), months ({0} \u0789\u07a6\u0790\u07b0), year (\u0787\u07a6\u0780\u07a6\u0783\u07ac\u0787\u07b0), years ({0} \u0787\u07a6\u0780\u07a6\u0783\u07aa).",
+        "is_pinned": true,
+        "evidence": "test_and_word, test_timeframes, and test_divehi_locale: verify all timeframe units and relative formatting strings.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Month Names: \u0796\u07ac\u0782\u07aa\u0787\u07a6\u0783\u07a9, \u078a\u07ac\u0784\u07b0\u0783\u07aa\u0787\u07a6\u0783\u07a9, \u0789\u07a7\u0783\u07a8\u0797\u07aa, \u0787\u07ad\u0795\u07b0\u0783\u07a9\u078d\u07b0, \u0789\u07ad, \u0796\u07ab\u0782\u07b0, \u0796\u07aa\u078d\u07a6\u0787\u07a8, \u0787\u07af\u078e\u07a6\u0790\u07b0\u0793\u07aa, \u0790\u07ac\u0795\u07b0\u0793\u07ac\u0789\u07b0\u0784\u07a6\u0783\u07aa, \u0787\u07ae\u0786\u07b0\u0793\u07af\u0784\u07a6\u0783\u07aa, \u0782\u07ae\u0788\u07ac\u0789\u07b0\u0784\u07a6\u0783\u07aa, \u0791\u07a8\u0790\u07ac\u0789\u07b0\u0784\u07a6\u0783\u07aa.",
+        "is_pinned": true,
+        "evidence": "test_month_names: iterates through and asserts all 12 month names.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Day Names: \u0780\u07af\u0789\u07a6, \u0787\u07a6\u0782\u07b0\u078e\u07a7\u0783\u07a6, \u0784\u07aa\u078b\u07a6, \u0784\u07aa\u0783\u07a7\u0790\u07b0\u078a\u07a6\u078c\u07a8, \u0780\u07aa\u0786\u07aa\u0783\u07aa, \u0780\u07ae\u0782\u07a8\u0780\u07a8\u0783\u07aa, \u0787\u07a7\u078b\u07a9\u0787\u07b0\u078c\u07a6.",
+        "is_pinned": true,
+        "evidence": "test_day_names: iterates through and asserts all 7 day names.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "`dv` and `dv-mv` should be added to the set of locales that support dehumanization.",
+        "is_pinned": true,
+        "evidence": "test_divehi_dehumanize_supported: asserts presence of both names in DEHUMANIZE_LOCALES.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 12,
+    "claims_pinned": 11,
+    "claims_unpinned": 1,
+    "cost": 0.19471,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}
