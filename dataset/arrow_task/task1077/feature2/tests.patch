@@ -1,0 +1,85 @@
+diff --git a/tests/test_fractional_dehumanize.py b/tests/test_fractional_dehumanize.py
+new file mode 100644
+index 0000000..e52666a
+--- /dev/null
++++ b/tests/test_fractional_dehumanize.py
+@@ -0,0 +1,79 @@
++import pytest
++import arrow
++import arrow.locales
++from datetime import datetime
++
++class TestFractionalDehumanize:
++    def test_fractional_hours(self):
++        arw = arrow.get(datetime(2023, 1, 1, 12, 0, 0))
++        # 1.5 hours ago is 1 hour and 30 minutes ago
++        result = arw.dehumanize("1.5 hours ago", normalize_fractions=True)
++        expected = arw.shift(hours=-1, minutes=-30)
++        assert result == expected
++
++    def test_fractional_minutes(self):
++        arw = arrow.get(datetime(2023, 1, 1, 12, 0, 0))
++        # 2.5 minutes ago is 2 minutes and 30 seconds ago
++        result = arw.dehumanize("2.5 minutes ago")
++        expected = arw.shift(minutes=-2, seconds=-30)
++        assert result == expected
++
++    def test_comma_separator(self):
++        arw = arrow.get(datetime(2023, 1, 1, 12, 0, 0))
++        # Support comma as decimal separator
++        result = arw.dehumanize("1,5 hours ago")
++        expected = arw.shift(hours=-1, minutes=-30)
++        assert result == expected
++
++    def test_fractional_days(self):
++        arw = arrow.get(datetime(2023, 1, 1, 12, 0, 0))
++        result = arw.dehumanize("0.5 days ago")
++        expected = arw.shift(days=-0.5)
++        assert result == expected
++
++    def test_fractional_years_conversion(self):
++        arw = arrow.get(datetime(2023, 1, 1, 12, 0, 0))
++        # 1.5 years ago -> 1 year and 6 months ago
++        result = arw.dehumanize("1.5 years ago")
++        expected = arw.shift(years=-1, months=-6)
++        assert result == expected
++
++    def test_fractional_months_rounding(self):
++        arw = arrow.get(datetime(2023, 1, 1, 12, 0, 0))
++        # 1.2 months ago -> rounded to 1 month ago
++        result = arw.dehumanize("1.2 months ago")
++        expected = arw.shift(months=-1)
++        assert result == expected
++        
++        # 1.7 months ago -> rounded to 2 months ago
++        result = arw.dehumanize("1.7 months ago")
++        expected = arw.shift(months=-2)
++        assert result == expected
++
++    def test_normalize_fractions_false(self):
++        arw = arrow.get(datetime(2023, 1, 1, 12, 0, 0))
++        # With normalize_fractions=False, it should handle it as before
++        result = arw.dehumanize("2 hours ago", normalize_fractions=False)
++        expected = arw.shift(hours=-2)
++        assert result == expected
++
++    def test_no_number_match(self):
++        arw = arrow.get(datetime(2023, 1, 1, 12, 0, 0))
++        # "an hour ago" normally doesn't have a number, it uses the timeframe's default
++        result = arw.dehumanize("an hour ago")
++        expected = arw.shift(hours=-1)
++        assert result == expected
++
++    def test_korean_locale_support(self):
++        # Test the newly added Korean locale support in DEHUMANIZE_LOCALES
++        arw = arrow.get(datetime(2023, 1, 1, 12, 0, 0))
++        # 1.5 hours ago in Korean is "1.5시간 전"
++        result = arw.dehumanize("1.5시간 전", locale="ko")
++        expected = arw.shift(hours=-1, minutes=-30)
++        assert result == expected
++
++    def test_invalid_input(self):
++        arw = arrow.utcnow()
++        with pytest.raises(ValueError):
++            arw.dehumanize("not a time")
++

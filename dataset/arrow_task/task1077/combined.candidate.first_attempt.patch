@@ -1,0 +1,144 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index fef66c1..49008cd 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -1312,13 +1312,14 @@ class Arrow:
+                 "Please consider making a contribution to this locale."
+             )
+ 
+-    def dehumanize(self, input_string: str, locale: str = "en_us") -> "Arrow":
++    def dehumanize(self, input_string: str, locale: str = "en_us", normalize_fractions: bool = True) -> "Arrow":
+         """Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, that represents
+         the time difference relative to the attrbiutes of the
+         :class:`Arrow <arrow.arrow.Arrow>` object.
+ 
+-        :param timestring: a ``str`` representing a humanized relative time.
++        :param input_string: a ``str`` representing a humanized relative time.
+         :param locale: (optional) a ``str`` specifying a locale.  Defaults to 'en-us'.
++        :param normalize_fractions: (optional) a ``bool`` specifying whether to normalize fractions.  Defaults to True.
+ 
+         Usage::
+ 
+@@ -1363,7 +1364,7 @@ class Arrow:
+         )
+ 
+         # Create a regex pattern object for numbers
+-        num_pattern = re.compile(r"\d+")
++        num_pattern = re.compile(r"\d+(?:[\.,]\d+)?")
+ 
+         # Search input string for each time unit within locale
+         for unit, unit_object in locale_obj.timeframes.items():
+@@ -1381,27 +1382,34 @@ class Arrow:
+ 
+                 # Replace {0} with regex \d representing digits
+                 search_string = str(time_string)
+-                search_string = search_string.format(r"\d+")
++                if normalize_fractions:
++                    search_string = search_string.format(r"\d+(?:[\.,]\d+)?")
++                else:
++                    search_string = search_string.format(r"\d+")
+ 
+                 # Create search pattern and find within string
+-                pattern = re.compile(fr"{search_string}")
++                pattern = re.compile(fr"(^|\b|\d)(?P<value>{search_string})")
+                 match = pattern.search(input_string)
+ 
+                 # If there is no match continue to next iteration
+                 if not match:
+                     continue
+ 
+-                match_string = match.group()
++                match_string = match.group("value")
+                 num_match = num_pattern.search(match_string)
+ 
+                 # If no number matches
+                 # Need for absolute value as some locales have signs included in their objects
+                 if not num_match:
+-                    change_value = (
+-                        1 if not time_delta.isnumeric() else abs(int(time_delta))
+-                    )
++                    if not time_delta.isnumeric():
++                        change_value = 1.0
++                    else:
++                        change_value = abs(float(time_delta))
+                 else:
+-                    change_value = int(num_match.group())
++                    if normalize_fractions:
++                        change_value = float(num_match.group().replace(",", "."))
++                    else:
++                        change_value = int(num_match.group())
+ 
+                 # No time to update if now is the unit
+                 if unit == "now":
+@@ -1451,10 +1459,19 @@ class Arrow:
+ 
+         time_changes = {k: sign_val * v for k, v in time_object_info.items()}
+ 
+-        return current_time.shift(**time_changes)
+-
+-    # query functions
++        if normalize_fractions:
++            for unit in ["years", "months"]:
++                if unit in time_changes and isinstance(time_changes[unit], (float,)):
++                    if unit == "years":
++                        years = int(time_changes["years"])
++                        months = int((time_changes["years"] - years) * 12)
++                        time_changes["years"] = years
++                        time_changes.setdefault("months", 0)
++                        time_changes["months"] += months
++                    else:
++                        time_changes["months"] = int(round(time_changes["months"]))
+ 
++        return current_time.shift(**time_changes)
+     def is_between(
+         self,
+         start: "Arrow",
+diff --git a/arrow/constants.py b/arrow/constants.py
+index 008e8b7..9db276c 100644
+--- a/arrow/constants.py
++++ b/arrow/constants.py
+@@ -73,7 +73,22 @@ DEHUMANIZE_LOCALES = {
+     "zh-hk",
+     "nl",
+     "nl-nl",
++    "he",
++    "he-il",
++    "be",
++    "be-by",
++    "pl",
++    "pl-pl",
++    "ru",
++    "ru-ru",
+     "af",
++    "bg",
++    "bg-bg",
++    "ua",
++    "uk",
++    "uk-ua",
++    "mk",
++    "mk-mk",
+     "de",
+     "de-de",
+     "de-ch",
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 2698074..6b1627e 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -172,7 +172,16 @@ class Locale:
+         humanized = " ".join(parts)
+ 
+         if not only_distance:
+-            humanized = self._format_relative(humanized, *timeframes[-1])
++            # Needed to determine the correct relative string to use
++            timeframe_value = 0
++
++            for _unit_name, unit_value in timeframes:
++                if trunc(unit_value) != 0:
++                    timeframe_value = trunc(unit_value)
++                    break
++
++            # Note it doesn't matter the timeframe unit we use on the call, only the value
++            humanized = self._format_relative(humanized, "seconds", timeframe_value)
+ 
+         return humanized
+ 
