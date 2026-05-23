@@ -1,0 +1,49 @@
+diff --git a/context_test.go b/context_test.go
+index 3080015..b90aace 100644
+--- a/context_test.go
++++ b/context_test.go
+@@ -3708,3 +3708,44 @@ func BenchmarkGetMapFromFormData(b *testing.B) {
+ 		})
+ 	}
+ }
++
++func TestContextClientIPWithTrustedProxyCheck(t *testing.T) {
++	c, _ := CreateTestContext(httptest.NewRecorder())
++	c.Request, _ = http.NewRequest(http.MethodPost, "/", nil)
++	c.Request.RemoteAddr = "15.15.15.15:12345"
++	c.Request.Header.Set("X-Forwarded-For", "30.30.30.30")
++	c.engine.ForwardedByClientIP = true
++	c.engine.RemoteIPHeaders = []string{"X-Forwarded-For"}
++
++	// 1. Default: TrustedProxyCheck is nil, 15.15.15.15 is not trusted by default
++	_ = c.engine.SetTrustedProxies([]string{})
++	if got := c.ClientIP(); got != "15.15.15.15" {
++		t.Errorf("ClientIP() with nil TrustedProxyCheck = %v, want %v", got, "15.15.15.15")
++	}
++
++	// 2. Non-default: TrustedProxyCheck returns false for this IP
++	c.engine.TrustedProxyCheck = func(ip string) bool {
++		return ip == "1.1.1.1"
++	}
++	if got := c.ClientIP(); got != "15.15.15.15" {
++		t.Errorf("ClientIP() with non-matching TrustedProxyCheck = %v, want %v", got, "15.15.15.15")
++	}
++
++	// 3. Non-default: TrustedProxyCheck returns true for the remote addr
++	c.engine.TrustedProxyCheck = func(ip string) bool {
++		return ip == "15.15.15.15"
++	}
++	if got := c.ClientIP(); got != "30.30.30.30" {
++		t.Errorf("ClientIP() with matching TrustedProxyCheck = %v, want %v", got, "30.30.30.30")
++	}
++
++	// 4. Test multiple hops where an intermediate proxy is trusted via TrustedProxyCheck
++	c.Request.Header.Set("X-Forwarded-For", "100.100.100.100, 200.200.200.200")
++	c.Request.RemoteAddr = "15.15.15.15:12345"
++	c.engine.TrustedProxyCheck = func(ip string) bool {
++		return ip == "15.15.15.15" || ip == "200.200.200.200"
++	}
++	if got := c.ClientIP(); got != "100.100.100.100" {
++		t.Errorf("ClientIP() with intermediate TrustedProxyCheck = %v, want %v", got, "100.100.100.100")
++	}
++}
