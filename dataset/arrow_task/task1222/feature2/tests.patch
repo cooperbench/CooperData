@@ -1,0 +1,62 @@
+diff --git a/tests/test_decade_century.py b/tests/test_decade_century.py
+new file mode 100644
+index 0000000..f3d8a35
+--- /dev/null
++++ b/tests/test_decade_century.py
+@@ -0,0 +1,56 @@
++import pytest
++import arrow
++from datetime import datetime
++
++class TestDecadeCentury:
++
++    def test_span_decade(self):
++        arw = arrow.get(2023, 5, 15, 12, 30, 45)
++        floor, ceil = arw.span("decade")
++        
++        assert floor == arrow.get(2020, 1, 1)
++        assert ceil == arrow.get(2029, 12, 31, 23, 59, 59, 999999)
++
++    def test_span_century(self):
++        arw = arrow.get(2023, 5, 15, 12, 30, 45)
++        floor, ceil = arw.span("century")
++        
++        assert floor == arrow.get(2000, 1, 1)
++        assert ceil == arrow.get(2099, 12, 31, 23, 59, 59, 999999)
++
++    def test_floor_decade(self):
++        arw = arrow.get(2023, 5, 15, 12, 30, 45)
++        assert arw.floor("decade") == arrow.get(2020, 1, 1)
++        assert arw.floor("decades") == arrow.get(2020, 1, 1)
++
++    def test_ceil_decade(self):
++        arw = arrow.get(2023, 5, 15, 12, 30, 45)
++        assert arw.ceil("decade") == arrow.get(2029, 12, 31, 23, 59, 59, 999999)
++        assert arw.ceil("decades") == arrow.get(2029, 12, 31, 23, 59, 59, 999999)
++
++    def test_floor_century(self):
++        arw = arrow.get(2023, 5, 15, 12, 30, 45)
++        assert arw.floor("century") == arrow.get(2000, 1, 1)
++        assert arw.floor("centuries") == arrow.get(2000, 1, 1)
++
++    def test_ceil_century(self):
++        arw = arrow.get(2023, 5, 15, 12, 30, 45)
++        assert arw.ceil("century") == arrow.get(2099, 12, 31, 23, 59, 59, 999999)
++        assert arw.ceil("centuries") == arrow.get(2099, 12, 31, 23, 59, 59, 999999)
++
++    def test_range_decade(self):
++        start = datetime(2000, 1, 1)
++        end = datetime(2030, 1, 1)
++        decades = list(arrow.Arrow.range('decade', start, end))
++        
++        assert len(decades) == 4
++        assert decades[0] == arrow.get(2000, 1, 1)
++        assert decades[1] == arrow.get(2010, 1, 1)
++        assert decades[2] == arrow.get(2020, 1, 1)
++        assert decades[3] == arrow.get(2030, 1, 1)
++
++    def test_invalid_frame(self):
++        arw = arrow.get(2023, 5, 15)
++        with pytest.raises(ValueError, match="not supported"):
++            arw.span("invalid")
++

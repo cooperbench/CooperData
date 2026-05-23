@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Arrow.floor(), Arrow.ceil(), and Arrow.span() should accept decade (or decades) and century (or centuries) as valid frame arguments.",
+      "is_pinned": true,
+      "evidence": "test_floor_decade, test_ceil_decade, test_floor_century, test_ceil_century, test_span_decade, test_span_century",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A decade is defined as a 10-year period starting at the year ending in 0 and ending at the year ending in 9 (e.g., 2020\u20132029).",
+      "is_pinned": true,
+      "evidence": "test_span_decade: asserts floor is 2020-01-01 and ceil is 2029-12-31 for a 2023 date.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A century is defined as a 100-year period starting at the year ending in 00 and ending at the year ending in 99 (e.g., 2000\u20132099).",
+      "is_pinned": true,
+      "evidence": "test_span_century: asserts floor is 2000-01-01 and ceil is 2099-12-31 for a 2023 date.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Arrow.range() should also support these units to generate sequences of dates at 10-year or 100-year intervals.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test suite lacks a test case for Arrow.range() using the 'century' or 'centuries' unit to verify 100-year intervals."
+    },
+    {
+      "claim_from_md": "When an unsupported frame is passed to these methods, the resulting ValueError message should include decade(s) and century(s) in the list of supported units.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "test_invalid_frame only checks for the substring 'not supported' and does not verify that 'decade(s)' and 'century(s)' are included in the error message."
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 3,
+  "claims_unpinned": 2,
+  "cost": 0.0282975,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

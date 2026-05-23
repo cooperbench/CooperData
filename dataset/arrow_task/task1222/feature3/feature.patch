@@ -1,0 +1,156 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index d3d476e..49d5726 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -58,6 +58,8 @@ _T_FRAMES = Literal[
+     "weeks",
+     "quarter",
+     "quarters",
++    "semester",
++    "semesters",
+ ]
+ 
+ _BOUNDS = Literal["[)", "()", "(]", "[]"]
+@@ -71,6 +73,7 @@ _GRANULARITY = Literal[
+     "week",
+     "month",
+     "quarter",
++    "semester",
+     "year",
+ ]
+ 
+@@ -123,6 +126,7 @@ class Arrow:
+     ]
+     _ATTRS_PLURAL: Final[List[str]] = [f"{a}s" for a in _ATTRS]
+     _MONTHS_PER_QUARTER: Final[int] = 3
++    _MONTHS_PER_SEMESTER: Final[int] = 6
+     _MONTHS_PER_YEAR: Final[int] = 12
+     _SECS_PER_MINUTE: Final[int] = 60
+     _SECS_PER_HOUR: Final[int] = 60 * 60
+@@ -130,6 +134,7 @@ class Arrow:
+     _SECS_PER_WEEK: Final[int] = 60 * 60 * 24 * 7
+     _SECS_PER_MONTH: Final[float] = 60 * 60 * 24 * 30.5
+     _SECS_PER_QUARTER: Final[float] = 60 * 60 * 24 * 30.5 * 3
++    _SECS_PER_SEMESTER: Final[float] = 60 * 60 * 24 * 30.5 * 6
+     _SECS_PER_YEAR: Final[int] = 60 * 60 * 24 * 365
+ 
+     _SECS_MAP: Final[Mapping[TimeFrameLiteral, float]] = {
+@@ -140,6 +145,7 @@ class Arrow:
+         "week": _SECS_PER_WEEK,
+         "month": _SECS_PER_MONTH,
+         "quarter": _SECS_PER_QUARTER,
++        "semester": _SECS_PER_SEMESTER,
+         "year": _SECS_PER_YEAR,
+     }
+ 
+@@ -495,7 +501,7 @@ class Arrow:
+                 check_imaginary=True, **{frame_relative: relative_steps}
+             )
+ 
+-            if frame in ["month", "quarter", "year"] and current.day < original_day:
++            if frame in ["month", "quarter", "semester", "year"] and current.day < original_day:
+                 day_is_clipped = True
+ 
+             if day_is_clipped and not cls._is_last_day_of_month(current):
+@@ -524,7 +530,7 @@ class Arrow:
+         :param week_start: (optional) only used in combination with the week timeframe. Follows isoweekday() where
+             Monday is 1 and Sunday is 7.
+ 
+-        Supported frame values: year, quarter, month, week, day, hour, minute, second.
++        Supported frame values: year, quarter, semester, month, week, day, hour, minute, second.
+ 
+         Usage::
+ 
+@@ -551,7 +557,7 @@ class Arrow:
+ 
+         """
+         if not 1 <= week_start <= 7:
+-            raise ValueError("week_start argument must be between 1 and 7.")
++            raise ValueError("week_start must be between 1 and 7.")
+ 
+         util.validate_bounds(bounds)
+ 
+@@ -559,7 +565,7 @@ class Arrow:
+ 
+         if frame_absolute == "week":
+             attr = "day"
+-        elif frame_absolute == "quarter":
++        elif frame_absolute == "quarter" or frame_absolute == "semester":
+             attr = "month"
+         else:
+             attr = frame_absolute
+@@ -582,6 +588,8 @@ class Arrow:
+                 floor = floor.shift(days=-(self.isoweekday() - week_start) - delta)
+             elif frame_absolute == "quarter":
+                 floor = floor.shift(months=-((self.month - 1) % 3))
++            elif frame_absolute == "semester":
++                floor = floor.shift(months=-((self.month - 1) % 6))
+ 
+         ceil = floor.shift(
+             check_imaginary=True, **{frame_relative: count * relative_steps}
+@@ -595,7 +603,7 @@ class Arrow:
+ 
+         return floor, ceil
+ 
+-    def floor(self, frame: _T_FRAMES) -> "Arrow":
++    def floor(self, frame: _T_FRAMES, **kwargs: Any) -> "Arrow":
+         """Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, representing the "floor"
+         of the timespan of the :class:`Arrow <arrow.arrow.Arrow>` object in a given timeframe.
+         Equivalent to the first element in the 2-tuple returned by
+@@ -610,9 +618,9 @@ class Arrow:
+ 
+         """
+ 
+-        return self.span(frame)[0]
++        return self.span(frame, **kwargs)[0]
+ 
+-    def ceil(self, frame: _T_FRAMES) -> "Arrow":
++    def ceil(self, frame: _T_FRAMES, **kwargs: Any) -> "Arrow":
+         """Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, representing the "ceiling"
+         of the timespan of the :class:`Arrow <arrow.arrow.Arrow>` object in a given timeframe.
+         Equivalent to the second element in the 2-tuple returned by
+@@ -627,7 +635,7 @@ class Arrow:
+ 
+         """
+ 
+-        return self.span(frame)[1]
++        return self.span(frame, **kwargs)[1]
+ 
+     @classmethod
+     def span_range(
+@@ -1019,7 +1027,7 @@ class Arrow:
+         """
+ 
+         relative_kwargs = {}
+-        additional_attrs = ["weeks", "quarters", "weekday"]
++        additional_attrs = ["weeks", "quarters", "semesters", "weekday"]
+ 
+         for key, value in kwargs.items():
+             if key in self._ATTRS_PLURAL or key in additional_attrs:
+@@ -1035,6 +1043,9 @@ class Arrow:
+         relative_kwargs["months"] += (
+             relative_kwargs.pop("quarters", 0) * self._MONTHS_PER_QUARTER
+         )
++        relative_kwargs["months"] += (
++            relative_kwargs.pop("semesters", 0) * self._MONTHS_PER_SEMESTER
++        )
+ 
+         current = self._datetime + relativedelta(**relative_kwargs)
+ 
+@@ -1851,6 +1862,8 @@ class Arrow:
+             return "week", "weeks", 1
+         elif name in ["quarter", "quarters"]:
+             return "quarter", "months", 3
++        elif name in ["semester", "semesters"]:
++            return "semester", "months", 6
+         else:
+             supported = ", ".join(
+                 [
+@@ -1863,6 +1876,7 @@ class Arrow:
+                     "microsecond(s)",
+                     "week(s)",
+                     "quarter(s)",
++                    "semester(s)",
+                 ]
+             )
+             raise ValueError(
