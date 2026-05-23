@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new global boolean EnableBindingTagSkip should be added to the binding package, defaulting to false.",
+      "is_pinned": true,
+      "evidence": "TestEnableBindingTagSkip/Gap1_DefaultIsFalse verifies the default value is false.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When this is set to true, the mapping logic should ignore any struct field tagged with binding:\"-\".",
+      "is_pinned": true,
+      "evidence": "TestEnableBindingTagSkip/Mapping verifies that fields are skipped when the tag is present and the global flag is true.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This allows fields to have mapping tags (like form or json) for other purposes while being excluded from the binding process.",
+      "is_pinned": true,
+      "evidence": "TestEnableBindingTagSkip/Gap1_MappingSkipWithTagSpec verifies that a field with both form and binding:\"-\" tags is correctly skipped.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should return nil immediately if the value passed to it is a nil pointer.",
+      "is_pinned": true,
+      "evidence": "TestEnableBindingTagSkip/Gap2_ImprovedNilPointerValidation/ValidateStructNilPointer verifies that passing a typed nil pointer returns no error.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When validating slices and EnableBindingTagSkip is true, it should skip any elements that are nil pointers rather than attempting to validate them.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test that verifies slice elements are skipped at the iteration level when EnableBindingTagSkip is true, distinct from the general nil-pointer handling in ValidateStruct."
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 4,
+  "claims_unpinned": 1,
+  "cost": 0.19133050000000001,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -1,0 +1,52 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/binding/feature_test.go b/binding/feature_test.go\nnew file mode 100644\nindex 0000000..f2d40bf\n--- /dev/null\n+++ b/binding/feature_test.go\n@@ -0,0 +1,73 @@\n+package binding\n+\n+import (\n+\t\"reflect\"\n+\t\"testing\"\n+\t\"github.com/stretchr/testify/assert\"\n+)\n+\n+func TestEnableBindingTagSkip(t *testing.T) {\n+\ttype User struct {\n+\t\tName string `form:\"name\" binding:\"-\"`\n+\t}\n+\t\n+\tt.Run(\"Gap1_DefaultIsFalse\", func(t *testing.T) {\n+\t\tassert.False(t, EnableBindingTagSkip)\n+\t})\n+\n+\tt.Run(\"Mapping\", func(t *testing.T) {\n+\t\tEnableBindingTagSkip = false\n+\t\tvar user1 User\n+\t\tmapping(reflect.ValueOf(&user1), reflect.StructField{}, formSource{\"name\": {\"guest\"}}, \"form\")\n+\t\tassert.Equal(t, \"guest\", user1.Name)\n+\t\t\n+\t\tEnableBindingTagSkip = true\n+\t\tdefer func() { EnableBindingTagSkip = false }()\n+\t\tvar user2 User\n+\t\tmapping(reflect.ValueOf(&user2), reflect.StructField{}, formSource{\"name\": {\"guest\"}}, \"form\")\n+\t\tassert.Equal(t, \"\", user2.Name)\n+\t})\n+\n+\tt.Run(\"Validation\", func(t *testing.T) {\n+\t\tv := &defaultValidator{}\n+\t\tEnableBindingTagSkip = false\n+\t\tslice1 := []*struct{ Name string }{nil}\n+\t\terr1 := v.ValidateStruct(slice1)\n+\t\tassert.NoError(t, err1)\n+\t\t\n+\t\tEnableBindingTagSkip = true\n+\t\tdefer func() { EnableBindingTagSkip = false }()\n+\t\tslice2 := []*struct{ Name string }{nil}\n+\t\terr2 := v.ValidateStruct(slice2)\n+\t\tassert.NoError(t, err2)\n+\t})\n+\n+\tt.Run(\"Gap2_ImprovedNilPointerValidation\", func(t *testing.T) {\n+\t\tv := &defaultValidator{}\n+\t\tt.Run(\"ValidateStructNilPointer\", func(t *testing.T) {\n+\t\t\tvar u *User\n+\t\t\terr := v.ValidateStruct(u)\n+\t\t\tassert.NoError(t, err)\n+\t\t})\n+\t\tt.Run(\"ValidateStructSliceWithNilPointers\", func(t *testing.T) {\n+\t\t\tEnableBindingTagSkip = true\n+\t\t\tdefer func() { EnableBindingTagSkip = false }()\n+\t\t\tslice := []*User{nil, nil}\n+\t\t\terr := v.ValidateStruct(slice)\n+\t\t\tassert.NoError(t, err)\n+\t\t})\n+\t})\n+\t\n+\tt.Run(\"Gap1_MappingSkipWithTagSpec\", func(t *testing.T) {\n+\t\ttype UserWithTag struct {\n+\t\t\tInternalCode string `form:\"code\" binding:\"-\"`\n+\t\t}\n+\t\tvar user UserWithTag\n+\t\tEnableBindingTagSkip = true\n+\t\tmapping(reflect.ValueOf(&user), reflect.StructField{}, formSource{\"code\": {\"123\"}}, \"form\")\n+\t\tassert.Equal(t, \"\", user.InternalCode)\n+\t\tEnableBindingTagSkip = false\n+\t\tmapping(reflect.ValueOf(&user), reflect.StructField{}, formSource{\"code\": {\"123\"}}, \"form\")\n+\t\tassert.Equal(t, \"123\", user.InternalCode)\n+\t})\n+}\n",
+  "agent_cost": 0.2623757,
+  "agent_steps": 38,
+  "critic_cost": 0.19133050000000001,
+  "original_unpinned": 2,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 1,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "A new global boolean EnableBindingTagSkip should be added to the binding package, defaulting to false.",
+        "is_pinned": true,
+        "evidence": "TestEnableBindingTagSkip/Gap1_DefaultIsFalse verifies the default value is false.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When this is set to true, the mapping logic should ignore any struct field tagged with binding:\"-\".",
+        "is_pinned": true,
+        "evidence": "TestEnableBindingTagSkip/Mapping verifies that fields are skipped when the tag is present and the global flag is true.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This allows fields to have mapping tags (like form or json) for other purposes while being excluded from the binding process.",
+        "is_pinned": true,
+        "evidence": "TestEnableBindingTagSkip/Gap1_MappingSkipWithTagSpec verifies that a field with both form and binding:\"-\" tags is correctly skipped.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "It should return nil immediately if the value passed to it is a nil pointer.",
+        "is_pinned": true,
+        "evidence": "TestEnableBindingTagSkip/Gap2_ImprovedNilPointerValidation/ValidateStructNilPointer verifies that passing a typed nil pointer returns no error.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When validating slices and EnableBindingTagSkip is true, it should skip any elements that are nil pointers rather than attempting to validate them.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "A test that verifies slice elements are skipped at the iteration level when EnableBindingTagSkip is true, distinct from the general nil-pointer handling in ValidateStruct."
+      }
+    ],
+    "claims_total": 5,
+    "claims_pinned": 4,
+    "claims_unpinned": 1,
+    "cost": 0.19133050000000001,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

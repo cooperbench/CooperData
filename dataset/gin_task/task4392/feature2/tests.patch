@@ -1,0 +1,65 @@
+diff --git a/binding/form_mapping_test.go b/binding/form_mapping_test.go
+index c78f739..49443fe 100644
+--- a/binding/form_mapping_test.go
++++ b/binding/form_mapping_test.go
+@@ -1144,3 +1144,60 @@ func TestMappingEmptyValues(t *testing.T) {
+ 		assert.Equal(t, []int{1, 2, 3}, s.SliceCsv)
+ 	})
+ }
++
++func TestFormBindingDefaultTagSupport(t *testing.T) {
++	t.Run("basic types", func(t *testing.T) {
++		type DefaultStruct struct {
++			Name string `form:"name" default:"guest"`
++			Age  int    `form:"age" default:"18"`
++		}
++		var s DefaultStruct
++		err := mapFormByTag(&s, map[string][]string{}, "form")
++		assert.NoError(t, err)
++		assert.Equal(t, "guest", s.Name)
++		assert.Equal(t, 18, s.Age)
++	})
++
++	t.Run("slice types", func(t *testing.T) {
++		type DefaultSliceStruct struct {
++			Colors []string `form:"colors" default:"red;blue;green"`
++		}
++		var s DefaultSliceStruct
++		err := mapFormByTag(&s, map[string][]string{}, "form")
++		assert.NoError(t, err)
++		assert.Equal(t, []string{"red", "blue", "green"}, s.Colors)
++	})
++
++	t.Run("override default tag", func(t *testing.T) {
++		type DefaultStruct struct {
++			Name string `form:"name" default:"guest"`
++		}
++		var s DefaultStruct
++		err := mapFormByTag(&s, map[string][]string{"name": {"admin"}}, "form")
++		assert.NoError(t, err)
++		assert.Equal(t, "admin", s.Name)
++	})
++
++	t.Run("form tag default has priority", func(t *testing.T) {
++		type PriorityStruct struct {
++			Name string `form:"name,default=formDefault" default:"tagDefault"`
++		}
++		var s PriorityStruct
++		err := mapFormByTag(&s, map[string][]string{}, "form")
++		assert.NoError(t, err)
++		assert.Equal(t, "formDefault", s.Name)
++	})
++	
++	t.Run("struct default", func(t *testing.T) {
++		type Inner struct {
++			Foo string `json:"foo"`
++		}
++		type Outer struct {
++			Inner Inner `form:"inner" default:"{\"foo\":\"bar\"}"`
++		}
++		var s Outer
++		err := mapFormByTag(&s, map[string][]string{}, "form")
++		assert.NoError(t, err)
++		assert.Equal(t, "bar", s.Inner.Foo)
++	})
++}

@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new global configuration variable `EnableFormTagFallback` should be added to the `binding` package.",
+      "is_pinned": true,
+      "evidence": "TestFormBindingJsonFallback (accesses the variable)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should default to `false` to preserve existing behavior.",
+      "is_pinned": true,
+      "evidence": "TestFormBindingJsonFallback/default_no_fallback (asserts false and verifies no binding occurs)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a struct field has a `form` tag, that tag is used (standard behavior).",
+      "is_pinned": true,
+      "evidence": "TestFormBindingJsonFallback/form_priority (verifies form tag is used when present)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a struct field lacks a `form` tag but possesses a `json` tag, the `json` tag's value should be used as the key for form mapping.",
+      "is_pinned": true,
+      "evidence": "TestFormBindingJsonFallback/enabled_fallback (verifies json tag is used when form tag is missing)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If both tags are present, the `form` tag takes precedence.",
+      "is_pinned": true,
+      "evidence": "TestFormBindingJsonFallback/form_priority (verifies form tag value is used over json tag value)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If neither tag is present, or if the fallback is disabled, the field is handled according to existing rules (usually mapping by field name or ignoring if unexported).",
+      "is_pinned": false,
+      "evidence": "TestFormBindingJsonFallback/no_tags (pins mapping by name), TestFormBindingJsonFallback/default_no_fallback (pins disabled state)",
+      "missing_test": "A test should verify that unexported fields with JSON tags are still ignored when EnableFormTagFallback is true, ensuring the fallback doesn't bypass existing visibility rules."
+    },
+    {
+      "claim_from_md": "This fallback should apply throughout the recursive mapping of nested structs.",
+      "is_pinned": true,
+      "evidence": "TestFormBindingJsonFallback/nested_fallback (verifies fallback logic applies to fields within nested structs)",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 7,
+  "claims_pinned": 6,
+  "claims_unpinned": 1,
+  "cost": 0.06533800000000001,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

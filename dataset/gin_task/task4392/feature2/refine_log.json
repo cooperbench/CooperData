@@ -1,0 +1,52 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/binding/form_mapping_test.go b/binding/form_mapping_test.go\nindex c78f739..3368e0d 100644\n--- a/binding/form_mapping_test.go\n+++ b/binding/form_mapping_test.go\n@@ -1144,3 +1144,96 @@ func TestMappingEmptyValues(t *testing.T) {\n \t\tassert.Equal(t, []int{1, 2, 3}, s.SliceCsv)\n \t})\n }\n+\n+func TestFormBindingDefaultTagSupport(t *testing.T) {\n+\tt.Run(\"basic types\", func(t *testing.T) {\n+\t\ttype DefaultStruct struct {\n+\t\t\tName string `form:\"name\" default:\"guest\"`\n+\t\t\tAge  int    `form:\"age\" default:\"18\"`\n+\t\t}\n+\t\tvar s DefaultStruct\n+\t\terr := mapFormByTag(&s, map[string][]string{}, \"form\")\n+\t\tassert.NoError(t, err)\n+\t\tassert.Equal(t, \"guest\", s.Name)\n+\t\tassert.Equal(t, 18, s.Age)\n+\t})\n+\n+\tt.Run(\"slice types\", func(t *testing.T) {\n+\t\ttype DefaultSliceStruct struct {\n+\t\t\tColors []string `form:\"colors\" default:\"red;blue;green\"`\n+\t\t}\n+\t\tvar s DefaultSliceStruct\n+\t\terr := mapFormByTag(&s, map[string][]string{}, \"form\")\n+\t\tassert.NoError(t, err)\n+\t\tassert.Equal(t, []string{\"red\", \"blue\", \"green\"}, s.Colors)\n+\t})\n+\n+\tt.Run(\"override default tag\", func(t *testing.T) {\n+\t\ttype DefaultStruct struct {\n+\t\t\tName string `form:\"name\" default:\"guest\"`\n+\t\t}\n+\t\tvar s DefaultStruct\n+\t\terr := mapFormByTag(&s, map[string][]string{\"name\": {\"admin\"}}, \"form\")\n+\t\tassert.NoError(t, err)\n+\t\tassert.Equal(t, \"admin\", s.Name)\n+\t})\n+\n+\tt.Run(\"form tag default has priority\", func(t *testing.T) {\n+\t\ttype PriorityStruct struct {\n+\t\t\tName string `form:\"name,default=formDefault\" default:\"tagDefault\"`\n+\t\t}\n+\t\tvar s PriorityStruct\n+\t\terr := mapFormByTag(&s, map[string][]string{}, \"form\")\n+\t\tassert.NoError(t, err)\n+\t\tassert.Equal(t, \"formDefault\", s.Name)\n+\t})\n+\t\n+\tt.Run(\"struct default\", func(t *testing.T) {\n+\t\ttype Inner struct {\n+\t\t\tFoo string `json:\"foo\"`\n+\t\t}\n+\t\ttype Outer struct {\n+\t\t\tInner Inner `form:\"inner\" default:\"{\\\"foo\\\":\\\"bar\\\"}\"`\n+\t\t}\n+\t\tvar s Outer\n+\t\terr := mapFormByTag(&s, map[string][]string{}, \"form\")\n+\t\tassert.NoError(t, err)\n+\t\tassert.Equal(t, \"bar\", s.Inner.Foo)\n+\t})\n+\tt.Run(\"gap1_slice\", func(t *testing.T) {\n+\t\ttype S struct {\n+\t\t\tA []string `form:\"a,default=x;y\"`\n+\t\t}\n+\t\tvar s S\n+\t\terr := mapFormByTag(&s, map[string][]string{}, \"form\")\n+\t\tassert.NoError(t, err)\n+\t\tassert.Equal(t, []string{\"x\", \"y\"}, s.A)\n+\t})\n+\tt.Run(\"gap1_array\", func(t *testing.T) {\n+\t\ttype S struct {\n+\t\t\tA [2]string `form:\"a,default=x;y\"`\n+\t\t}\n+\t\tvar s S\n+\t\terr := mapFormByTag(&s, map[string][]string{}, \"form\")\n+\t\tassert.NoError(t, err)\n+\t\tassert.Equal(t, [2]string{\"x\", \"y\"}, s.A)\n+\t})\n+\tt.Run(\"gap2_multi\", func(t *testing.T) {\n+\t\ttype S struct {\n+\t\t\tA []string `form:\"a\" default:\"x;y\" collection_format:\"multi\"`\n+\t\t}\n+\t\tvar s S\n+\t\terr := mapFormByTag(&s, map[string][]string{}, \"form\")\n+\t\tassert.NoError(t, err)\n+\t\tassert.Equal(t, []string{\"x\", \"y\"}, s.A)\n+\t})\n+\tt.Run(\"gap2_csv\", func(t *testing.T) {\n+\t\ttype S struct {\n+\t\t\tA []string `form:\"a\" default:\"x;y\" collection_format:\"csv\"`\n+\t\t}\n+\t\tvar s S\n+\t\terr := mapFormByTag(&s, map[string][]string{}, \"form\")\n+\t\tassert.NoError(t, err)\n+\t\tassert.Equal(t, []string{\"x\", \"y\"}, s.A)\n+\t})\n+}\n",
+  "agent_cost": 0.24056910000000004,
+  "agent_steps": 40,
+  "critic_cost": 0.0649235,
+  "original_unpinned": 2,
+  "refined_unpinned": 2,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "The binder should be updated to support a standalone default tag on struct fields.",
+        "is_pinned": true,
+        "evidence": "TestFormBindingDefaultTagSupport/basic types - verifies standalone default tag for string and int fields.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When a field is missing from the form data, the binder should look for a default value using the following priority:\n1. The default key within the form tag (legacy behavior).\n2. The value of a standalone default tag on the struct field.",
+        "is_pinned": true,
+        "evidence": "TestFormBindingDefaultTagSupport/form tag default has priority - verifies that the form tag value is used when both are present.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If a default value is found (from either source) and the target field is a slice or an array, semicolon-separated values (e.g., default:\"red;blue;green\") should be converted to comma-separated values to ensure they are processed correctly by the underlying collection parsers.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "No test verifies that semicolon-separated values in a standalone default tag are converted when the target field is an array (only slices are tested for the standalone tag)."
+      },
+      {
+        "claim_from_md": "This conversion should occur if the collection_format tag is empty, \"multi\", or \"csv\".",
+        "is_pinned": true,
+        "evidence": "TestFormBindingDefaultTagSupport/gap2_multi and gap2_csv - verifies conversion for multi and csv formats on slices.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This behavior should apply to all supported types, including basic types, slices, and nested structs.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "The standalone default tag support is not verified for all supported types, such as bool, float, or array fields."
+      }
+    ],
+    "claims_total": 5,
+    "claims_pinned": 3,
+    "claims_unpinned": 2,
+    "cost": 0.0649235,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

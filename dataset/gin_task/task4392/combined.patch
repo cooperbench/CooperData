@@ -1,0 +1,141 @@
+diff --git a/binding/binding.go b/binding/binding.go
+index 702d0e8..7ee496f 100644
+--- a/binding/binding.go
++++ b/binding/binding.go
+@@ -8,6 +8,8 @@ package binding
+ 
+ import "net/http"
+ 
++var EnableBindingTagSkip = false
++
+ // Content-Type MIME of the most common data formats.
+ const (
+ 	MIMEJSON              = "application/json"
+diff --git a/binding/default_validator.go b/binding/default_validator.go
+index 44b7a2a..a7d8bd1 100644
+--- a/binding/default_validator.go
++++ b/binding/default_validator.go
+@@ -27,7 +27,7 @@ func (err SliceValidationError) Error() string {
+ 	}
+ 
+ 	var b strings.Builder
+-	for i := 0; i < len(err); i++ {
++	for i := range len(err) {
+ 		if err[i] != nil {
+ 			if b.Len() > 0 {
+ 				b.WriteString("\n")
+@@ -47,6 +47,10 @@ func (v *defaultValidator) ValidateStruct(obj any) error {
+ 	}
+ 
+ 	value := reflect.ValueOf(obj)
++	if value.Kind() == reflect.Ptr && value.IsNil() {
++		return nil
++	}
++
+ 	switch value.Kind() {
+ 	case reflect.Ptr:
+ 		if value.Elem().Kind() != reflect.Struct {
+@@ -58,8 +62,12 @@ func (v *defaultValidator) ValidateStruct(obj any) error {
+ 	case reflect.Slice, reflect.Array:
+ 		count := value.Len()
+ 		validateRet := make(SliceValidationError, 0)
+-		for i := 0; i < count; i++ {
+-			if err := v.ValidateStruct(value.Index(i).Interface()); err != nil {
++		for i := range count {
++			elem := value.Index(i)
++			if EnableBindingTagSkip && elem.Kind() == reflect.Ptr && elem.IsNil() {
++				continue
++			}
++			if err := v.ValidateStruct(elem.Interface()); err != nil {
+ 				validateRet = append(validateRet, err)
+ 			}
+ 		}
+diff --git a/binding/form_mapping.go b/binding/form_mapping.go
+index db6aa0d..b7d67cf 100644
+--- a/binding/form_mapping.go
++++ b/binding/form_mapping.go
+@@ -20,6 +20,7 @@ import (
+ )
+ 
+ var (
++	EnableFormTagFallback = false
+ 	errUnknownType = errors.New("unknown type")
+ 
+ 	// ErrConvertMapStringSlice can not convert to map[string][]string
+@@ -119,12 +120,27 @@ func mapping(value reflect.Value, field reflect.StructField, setter setter, tag
+ 		tValue := value.Type()
+ 
+ 		var isSet bool
+-		for i := 0; i < value.NumField(); i++ {
++		numField := value.NumField()
++		for i := range numField {
+ 			sf := tValue.Field(i)
++			if EnableBindingTagSkip && sf.Tag.Get("binding") == "-" {
++				continue
++			}
+ 			if sf.PkgPath != "" && !sf.Anonymous { // unexported
+ 				continue
+ 			}
+-			ok, err := mapping(value.Field(i), sf, setter, tag)
++
++			actualTag := tag
++			if EnableFormTagFallback && tag == "form" {
++				if _, ok := sf.Tag.Lookup(tag); !ok {
++					if _, ok := sf.Tag.Lookup("json"); ok {
++						actualTag = "json"
++					}
++				}
++			}
++
++			val := value.Field(i)
++			ok, err := mapping(val, sf, setter, actualTag)
+ 			if err != nil {
+ 				return false, err
+ 			}
+@@ -163,19 +179,25 @@ func tryToSetValue(value reflect.Value, field reflect.StructField, setter setter
+ 		if k, v := head(opt, "="); k == "default" {
+ 			setOpt.isDefaultExists = true
+ 			setOpt.defaultValue = v
+-
+-			// convert semicolon-separated default values to csv-separated values for processing in setByForm
+-			if field.Type.Kind() == reflect.Slice || field.Type.Kind() == reflect.Array {
+-				cfTag := field.Tag.Get("collection_format")
+-				if cfTag == "" || cfTag == "multi" || cfTag == "csv" {
+-					setOpt.defaultValue = strings.ReplaceAll(v, ";", ",")
+-				}
+-			}
+ 		} else if k, v = head(opt, "="); k == "parser" {
+ 			setOpt.parser = v
+ 		}
+ 	}
+ 
++	if !setOpt.isDefaultExists {
++		if v, ok := field.Tag.Lookup("default"); ok {
++			setOpt.isDefaultExists = true
++			setOpt.defaultValue = v
++		}
++	}
++
++	if setOpt.isDefaultExists && (field.Type.Kind() == reflect.Slice || field.Type.Kind() == reflect.Array) {
++		cfTag := field.Tag.Get("collection_format")
++		if cfTag == "" || cfTag == "multi" || cfTag == "csv" {
++			setOpt.defaultValue = strings.ReplaceAll(setOpt.defaultValue, ";", ",")
++		}
++	}
++
+ 	return setter.TrySet(value, field, tagValue, setOpt)
+ }
+ 
+diff --git a/utils.go b/utils.go
+index 6251778..2fecce4 100644
+--- a/utils.go
++++ b/utils.go
+@@ -162,7 +162,7 @@ func resolveAddress(addr []string) string {
+ 
+ // https://stackoverflow.com/questions/53069040/checking-a-string-contains-only-ascii-characters
+ func isASCII(s string) bool {
+-	for i := 0; i < len(s); i++ {
++	for i := range len(s) {
+ 		if s[i] > unicode.MaxASCII {
+ 			return false
+ 		}
