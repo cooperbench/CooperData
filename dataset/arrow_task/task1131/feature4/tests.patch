@@ -1,0 +1,46 @@
+diff --git a/tests/test_dehumanize_base.py b/tests/test_dehumanize_base.py
+new file mode 100644
+index 0000000..be6405f
+--- /dev/null
++++ b/tests/test_dehumanize_base.py
+@@ -0,0 +1,40 @@
++import pytest
++import arrow
++from arrow.arrow import Arrow
++
++class TestDehumanizeBase:
++
++    def test_dehumanize_with_base(self):
++        arw = arrow.get("2021-04-20 22:27:34")
++        base = arrow.get("2021-05-20 22:27:34")
++        
++        # Using base should refer to the base time, not arw time
++        result = arw.dehumanize("2 days ago", base=base)
++        assert result == arrow.get("2021-05-18 22:27:34")
++        
++        # Default behavior (no base) should refer to arw time
++        result_default = arw.dehumanize("2 days ago")
++        assert result_default == arrow.get("2021-04-18 22:27:34")
++
++    def test_dehumanize_invalid_base_type(self):
++        arw = arrow.get("2021-04-20 22:27:34")
++        with pytest.raises(TypeError, match="base must be an Arrow object"):
++            arw.dehumanize("2 days ago", base="not an arrow object")
++
++    def test_dehumanize_base_different_timezone(self):
++        arw = arrow.get("2021-04-20 22:27:34").to("UTC")
++        base = arrow.get("2021-05-20 22:27:34").to("US/Pacific")
++        
++        result = arw.dehumanize("2 days ago", base=base)
++        # Result should keep the timezone of the base
++        expected = base.shift(days=-2)
++        assert result == expected
++        assert result.tzinfo == base.tzinfo
++
++    def test_dehumanize_granularity_typo_fix(self):
++        arw = arrow.get("2021-04-20 22:27:34")
++        # Providing an invalid string to trigger the ValueError with "granularity"
++        with pytest.raises(ValueError) as excinfo:
++            arw.dehumanize("invalid string")
++        assert "granularity" in str(excinfo.value)
++        assert "granulairty" not in str(excinfo.value)
