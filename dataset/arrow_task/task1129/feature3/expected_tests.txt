@@ -1,0 +1,3 @@
+tests/test_mypy_config.py::TestMypyConfig::test_mypy_version_updated
+tests/test_mypy_config.py::TestMypyConfig::test_mypy_config_options_added
+tests/test_mypy_config.py::TestMypyConfig::test_arrow_type_ignores_refined

@@ -1,0 +1,28 @@
+diff --git a/tests/test_mypy_config.py b/tests/test_mypy_config.py
+new file mode 100644
+index 0000000..68644bd
+--- /dev/null
++++ b/tests/test_mypy_config.py
+@@ -0,0 +1,22 @@
++import configparser
++import re
++from pathlib import Path
++
++class TestMypyConfig:
++    def test_mypy_version_updated(self):
++        content = Path(".pre-commit-config.yaml").read_text()
++        # Check that the mypy mirror rev is updated to v0.982
++        assert re.search(r"repo: https://github.com/pre-commit/mirrors-mypy\s+rev: ['\"]v0.982['\"]", content)
++
++    def test_mypy_config_options_added(self):
++        config = configparser.ConfigParser()
++        config.read("setup.cfg")
++        assert config.has_section("mypy")
++        # Check that both are set to True, regardless of order
++        assert config.getboolean("mypy", "show_error_codes") is True
++        assert config.getboolean("mypy", "pretty") is True
++
++    def test_arrow_type_ignores_refined(self):
++        content = Path("arrow/arrow.py").read_text()
++        assert "current = cls(*values, tzinfo=tzinfo).shift(  # type: ignore[misc]" in content
++        assert "floor = self.__class__(*values, tzinfo=self.tzinfo)  # type: ignore[misc]" in content

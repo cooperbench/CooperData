@@ -1,0 +1,34 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The Mypy hook in .pre-commit-config.yaml should be updated from v0.950 to v0.982.",
+      "is_pinned": true,
+      "evidence": "test_mypy_version_updated: verifies the rev string in .pre-commit-config.yaml matches v0.982",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "pretty: Enables colorized and more readable error output.",
+      "is_pinned": true,
+      "evidence": "test_mypy_config_options_added: verifies the 'pretty' key is set to True in setup.cfg",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "show_error_codes: Displays the specific error code (e.g., [attr-defined]) for each type violation.",
+      "is_pinned": true,
+      "evidence": "test_mypy_config_options_added: verifies the 'show_error_codes' key is set to True in setup.cfg",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "In arrow/arrow.py, existing generic # type: ignore comments should be refined. Specifically, where Arrow instances are dynamically created using cls(*values, ...) or self.__class__(*values, ...) (such as in range generation or floor calculations), the ignore comments should specifically target the [misc] error code.",
+      "is_pinned": true,
+      "evidence": "test_arrow_type_ignores_refined: verifies the presence of '# type: ignore[misc]' in both the range generation and floor calculation logic",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 4,
+  "claims_pinned": 4,
+  "claims_unpinned": 0,
+  "cost": 0.19092800000000001,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

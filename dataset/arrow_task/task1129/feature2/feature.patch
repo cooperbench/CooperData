@@ -1,0 +1,13 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index ec6af72..5c60b73 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -4121,7 +4121,7 @@ class BengaliLocale(Locale):
+             return f"{n}র্থ"
+         if n == 6:
+             return f"{n}ষ্ঠ"
+-
++        return ''
+ 
+ class RomanshLocale(Locale):
+     names = ["rm", "rm-ch"]
