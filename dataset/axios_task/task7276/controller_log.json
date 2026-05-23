@@ -1,0 +1,561 @@
+{
+  "task": "axios_task/task7276",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 28,
+      "test_lines": 136,
+      "files_modified": [
+        "lib/core/settle.js"
+      ],
+      "description": "**Title**: settle() produces undefined error codes for status codes outside 4xx/5xx range\n\nThe `settle` function currently determines the error code for a rejected request using an array index based on the HTTP status code: `[ERR_BAD_REQUEST, ERR_BAD_RESPONSE][Math.floor(status / 100) - 4]`. \n\nThis \u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 41,
+      "test_lines": 95,
+      "files_modified": [
+        "lib/core/settle.js"
+      ],
+      "description": "**Title**: Support custom error codes via errorCodeMap in request config\n\nCurrently, when a request fails status code validation, `AxiosError` is initialized with a hardcoded error code based solely on the status class: `ERR_BAD_REQUEST` for 4xx statuses and `ERR_BAD_RESPONSE` for 5xx statuses. This\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 21,
+      "test_lines": 150,
+      "files_modified": [
+        "lib/core/settle.js"
+      ],
+      "description": "**Title**: validateStatus should support returning custom error codes\n\nCurrently, the `validateStatus` configuration option is treated as a boolean predicate. If it returns `false`, the request is rejected with a generic `AxiosError` code: `ERR_BAD_REQUEST` for 4xx status codes or `ERR_BAD_RESPONSE`\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 57,
+      "test_lines": 77,
+      "files_modified": [
+        "lib/core/settle.js",
+        "lib/defaults/transitional.js"
+      ],
+      "description": "**Title**: Support standardized AxiosError codes via transitional configuration\n\nAxios currently appends the HTTP status code to the error code when a request fails status validation (e.g., `ERR_BAD_REQUEST_403` or `ERR_BAD_RESPONSE_500`). This makes it difficult to catch broad categories of errors \u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 5,
+      "patch_lines": 27,
+      "test_lines": 98,
+      "files_modified": [
+        "lib/core/settle.js"
+      ],
+      "description": "**Title**: settle() should support custom error classes via config\n\nCurrently, when a response fails the `validateStatus` check, the `settle` utility always rejects the promise with a standard `AxiosError`. This prevents consumers from using domain-specific error types for HTTP failures without manu\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 6,
+      "patch_lines": 32,
+      "test_lines": 68,
+      "files_modified": [
+        "lib/core/settle.js"
+      ],
+      "description": "**Title**: settle() should support custom error messages via errorMessageGenerator\n\nCurrently, when a request is rejected by the `settle` function because the status code fails validation, the resulting `AxiosError` always uses a hardcoded message: `Request failed with status code [status]`.\n\nThe `s\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 7,
+      "patch_lines": 60,
+      "test_lines": 180,
+      "files_modified": [
+        "lib/core/settle.js"
+      ],
+      "description": "**Title**: validateStatus should support asynchronous functions\n\nThe `validateStatus` configuration option currently only supports synchronous functions that return a boolean. If a user provides an `async` function or a function that returns a Promise, the request is resolved immediately because the\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 8,
+      "patch_lines": 42,
+      "test_lines": 66,
+      "files_modified": [
+        "lib/core/settle.js"
+      ],
+      "description": "**Title**: settle() should support custom error data and handle missing config\n\nCurrently, the `settle` function assumes `response.config` is always present, which can lead to runtime errors if a response object is malformed or manually constructed without a config. Furthermore, when a request fails\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 5,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 5,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 5,
+      "has_conflict": true
+    },
+    {
+      "f1": 4,
+      "f2": 5,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 6,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 6,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 6,
+      "has_conflict": true
+    },
+    {
+      "f1": 4,
+      "f2": 6,
+      "has_conflict": true
+    },
+    {
+      "f1": 5,
+      "f2": 6,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 7,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 7,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 7,
+      "has_conflict": true
+    },
+    {
+      "f1": 4,
+      "f2": 7,
+      "has_conflict": true
+    },
+    {
+      "f1": 5,
+      "f2": 7,
+      "has_conflict": true
+    },
+    {
+      "f1": 6,
+      "f2": 7,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 8,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 8,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 8,
+      "has_conflict": true
+    },
+    {
+      "f1": 4,
+      "f2": 8,
+      "has_conflict": true
+    },
+    {
+      "f1": 5,
+      "f2": 8,
+      "has_conflict": true
+    },
+    {
+      "f1": 6,
+      "f2": 8,
+      "has_conflict": true
+    },
+    {
+      "f1": 7,
+      "f2": 8,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-13T23:00:53",
+      "cost": 0.09710174999999999,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target lib/core/settle.js. Implement a feature that allows users to provide a custom mapping of status codes to error codes via a new config option 'errorCodeMap'. This should be used in settle() to determine the error code when a request is rejected due to status code validation failure. This will overlap with the logic in feature1 which also deals with determining error codes in settle().",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-13T23:06:23",
+      "cost": 0.11073430000000002,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target lib/core/settle.js. Modify the behavior of validateStatus. If validateStatus returns a string instead of a boolean, use that string as the error code in the rejected promise. This overlaps with feature1 and feature2's logic for determining the error code in settle().",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-13T23:12:33",
+      "cost": 0.0051795,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Agents must integrate the new errorCodeMap lookup logic with the safer fallback logic for status codes outside the 4xx/5xx range.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"The agents need to reconcile how the error code is derived when validateStatus returns a string versus when it falls back to the improved status-class logic.\"\n    },\n    {\n      \"f1\": 2,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"This pair introduces a semantic conflict regarding the precedence of error code sources: whether a string returned by validateStatus should override the errorCodeMap or vice versa.\"\n    }\n  ],\n  \"overall\": \"This set of features is exceptionally well-designed for CooperBench because all three features compete to define the 'code' property of the same AxiosError instance. Each pair requires the agents to establish a hierarchy of logic or merge conditional branches that determine the final error behavior.\",\n  \"suggestion\": \"Stop and proceed with these features; they provide a high-density area of conflict in a single critical function, which is ideal for testing coordination without excessive boilerplate.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-13T23:12:44",
+      "cost": 0.15437875,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 3,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target lib/core/settle.js and possibly lib/defaults/index.js. Add a 'transitional.useStandardErrorCodes' option (defaulting to false). When true, it should change the default error codes used in settle() to a more standard set (e.g., ERR_BAD_REQUEST instead of ERR_BAD_REQUEST_400). This should interact with the logic in feature1, feature2, and feature3 by providing another layer of logic for determining the final error code.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-13T23:22:32",
+      "cost": 0.08193224999999998,
+      "succeeded": true,
+      "accepted_features": [
+        5
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 5,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 5,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 5,
+          "has_conflict": true
+        },
+        {
+          "f1": 4,
+          "f2": 5,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 4,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target lib/core/settle.js. Add a new config option 'errorClass' that allows users to provide a custom constructor for the error object created when a request fails status validation. If provided, settle() should use 'new config.errorClass(...)' instead of 'new AxiosError(...)'. This will conflict with all existing features (f1, f2, f3, f4) because they all modify the arguments or the call to the AxiosError constructor in settle().",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-13T23:32:21",
+      "cost": 0.0144035,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both modify the logic for determining the error code string, requiring a decision on whether the map should override the new range-based default.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both change how the error code is derived (range check vs. function return), requiring coordination on which mechanism takes precedence.\"\n    },\n    {\n      \"f2\": 2,\n      \"f3\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both introduce competing mechanisms for custom error codes (map vs. return value), necessitating a priority hierarchy for the final code.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 4,\n      \"verdict\": \"rich\",\n      \"justification\": \"Feature 4 introduces a toggle for the very logic Feature 1 is fixing, requiring the fix to be integrated into the new conditional paths.\"\n    },\n    {\n      \"f2\": 2,\n      \"f4\": 4,\n      \"verdict\": \"rich\",\n      \"justification\": \"Coordination is needed to decide if custom mapped codes from Feature 2 should also receive the transitional status suffixes from Feature 4.\"\n    },\n    {\n      \"f3\": 3,\n      \"f4\": 4,\n      \"verdict\": \"rich\",\n      \"justification\": \"Agents must decide if a code returned by validateStatus should be subject to the transitional formatting logic introduced in Feature 4.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 5,\n      \"verdict\": \"trivial\",\n      \"justification\": \"The changes are largely orthogonal as one modifies an argument value while the other changes the constructor name, requiring only basic syntax merging.\"\n    },\n    {\n      \"f2\": 5,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features refactor the same block to extract data from the config object, requiring a shared approach to variable initialization and scope.\"\n    },\n    {\n      \"f3\": 3,\n      \"f2\": 5,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features significantly alter the control flow and the structure of the reject call within the same small function.\"\n    },\n    {\n      \"f4\": 4,\n      \"f2\": 5,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features introduce complex conditional logic and significant refactoring to the same core block of code in settle.js.\"\n    }\n  ],\n  \"overall\": \"The features are highly concentrated on a single critical logic block in settle.js, creating high-density conflicts that require semantic agreement on error-handling precedence and configuration hierarchy.\",\n  \"suggestion\": \"This set is excellent for testing coordination due to the overlapping logic; proceed to verify these pairs to confirm solvability.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-13T23:32:46",
+      "cost": 0.09203995,
+      "succeeded": true,
+      "accepted_features": [
+        6
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 6,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 6,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 6,
+          "has_conflict": true
+        },
+        {
+          "f1": 4,
+          "f2": 6,
+          "has_conflict": true
+        },
+        {
+          "f1": 5,
+          "f2": 6,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 5,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target lib/core/settle.js. Implement a new config option 'errorMessageGenerator' which is a function that takes the response object and returns a custom error message string. This message should be used when creating the error object in settle(). This will conflict with feature5 (which changes the error constructor) and other features that might touch the error creation logic.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-13T23:39:18",
+      "cost": 0.14432605,
+      "succeeded": true,
+      "accepted_features": [
+        7
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 7,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 7,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 7,
+          "has_conflict": true
+        },
+        {
+          "f1": 4,
+          "f2": 7,
+          "has_conflict": true
+        },
+        {
+          "f1": 5,
+          "f2": 7,
+          "has_conflict": true
+        },
+        {
+          "f1": 6,
+          "f2": 7,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 6,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target lib/core/settle.js. Modify settle() to support an asynchronous 'validateStatus' function. If 'validateStatus' returns a Promise, settle() must wait for it to resolve before deciding whether to resolve or reject the request. This will change the signature/return-type behavior of settle() and create deep structural conflicts with all other features that modify the logic inside settle().",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-13T23:49:13",
+      "cost": 0.13483394999999995,
+      "succeeded": true,
+      "accepted_features": [
+        8
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 8,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 8,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 8,
+          "has_conflict": true
+        },
+        {
+          "f1": 4,
+          "f2": 8,
+          "has_conflict": true
+        },
+        {
+          "f1": 5,
+          "f2": 8,
+          "has_conflict": true
+        },
+        {
+          "f1": 6,
+          "f2": 8,
+          "has_conflict": true
+        },
+        {
+          "f1": 7,
+          "f2": 8,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 7,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target lib/core/settle.js. Add a 'errorData' config option. This should be an object whose properties are merged into the error instance created when a request fails validation. This will conflict with feature5 (custom error class) and feature6 (custom error message) as it adds a new step to the error object initialization, and with feature7 because it must be integrated into the potentially asynchronous flow.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-13T23:52:25",
+      "cost": 0.009415,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the logic for determining the error code, requiring coordination to integrate the status-based fix with the new mapping override.\"\n    },\n    {\n      \"f1\": 1,\n      \"f4\": 4,\n      \"verdict\": \"rich\",\n      \"justification\": \"Feature 4 introduces a 'standard' code path that should logically incorporate the bug fix from Feature 1, requiring agents to align on the definition of standard codes.\"\n    },\n    {\n      \"f2\": 2,\n      \"f3\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features provide alternative ways to specify custom error codes (map vs. function return), necessitating a decision on precedence when both are provided.\"\n    },\n    {\n      \"f5\": 5,\n      \"f6\": 6,\n      \"verdict\": \"rich\",\n      \"justification\": \"These features modify different arguments of the same constructor call (class vs. message), requiring a combined implementation of the instantiation logic.\"\n    },\n    {\n      \"f7\": 7,\n      \"f1\": 1,\n      \"verdict\": \"rich\",\n      \"justification\": \"Feature 7 refactors the entire function into an asynchronous callback structure, forcing Feature 1's logic to be relocated and integrated into the new 'onSettled' scope.\"\n    },\n    {\n      \"f7\": 7,\n      \"f8\": 8,\n      \"verdict\": \"rich\",\n      \"justification\": \"Feature 8 introduces variable assignment and property merging (Object.assign) which must be carefully integrated into the async flow and callback introduced by Feature 7.\"\n    },\n    {\n      \"f3\": 3,\n      \"f4\": 4,\n      \"verdict\": \"rich\",\n      \"justification\": \"The agents must coordinate how the string return value from validateStatus (F3) interacts with the transitional legacy/standard flag logic (F4).\"\n    },\n    {\n      \"f5\": 5,\n      \"f8\": 8,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify how the error object is created and initialized, requiring coordination to ensure the custom class is instantiated before properties are assigned.\"\n    }\n  ],\n  \"overall\": \"The features are highly concentrated in the 'settle' function, specifically targeting the error instantiation logic. This creates high-density semantic conflicts where agents must agree on constructor arguments, variable scoping, and the order of precedence for multiple configuration-driven overrides.\",\n  \"suggestion\": \"The current set is excellent for testing coordination. To expand, consider adding a feature that modifies the 'resolve' path (e.g., response interceptor logic) to create conflicts outside the error-handling block.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-13T23:52:48",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "The current set of 8 features provides a high-density area of conflict within the 'settle' function of Axios. All 28 possible feature pairs are conflicting, and the quality assessment confirms that these conflicts are semantically rich, requiring agents to coordinate on precedence, control flow (especially with the introduction of asynchronous validation), and error object construction. The budget usage is efficient, and the feature set is diverse, covering logic fixes, new configuration options, structural changes, and robustness.",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.8889044499999998,
+  "consecutive_failures": 0,
+  "final_feature_count": 8,
+  "conflict_pairs": 28,
+  "total_pairs": 28
+}

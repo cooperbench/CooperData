@@ -27,6 +27,16 @@ These are operational lessons from running the pipeline; they aren't in PIPELINE
 
 **`SWESMITH_PATH` must point at the SWE-smith checkout** (typically set in `.env`). Without it the registry lookup silently returns None and the pipeline log shows `swesmith=(none)`.
 
+**New-repo / new-language onboarding: expect a *cluster* of readiness gaps, not one.** The first run on an unexercised language (the axios run, 2026-05-13, was the first JS repo) surfaces several independent breakages, each hidden behind the previous — budget for it and pre-flight before a big `--max-tasks` run:
+- *Profile drift.* The SWE-smith profile pins one `test_cmd` at one commit. If the repo's test infra has churned (axios: mocha→vitest→mocha), that command is wrong for the candidate PR base commits. Check the profile's `test_cmd` against `package.json`/build config at a *sample of candidate base commits*, not just the pin. Override with the pipeline's `--test-cmd` flag if they diverge.
+- *runner.sh `git clean -fdx`.* It wipes the repo dir before each test run. Python (deps in site-packages) and Rust (`cargo` rebuilds on demand) self-heal; JS (`node_modules` in-repo, gitignored) does not. Any language whose deps live *in the repo dir* and aren't regenerated on demand needs a `__prepare_runtime` hook in that language's `env.sh`.
+- *Base-image toolchain age.* SWE-smith images can ship an old toolchain (Node 18 vs. vitest 4.x needing Node 20+). Silent until tests won't even start.
+- *Parser format.* `eval/test_parsers.py` dispatches profile parser → regex fallback. Confirm one of them recognises the runner's actual output format before trusting Stage-5 verdicts.
+
+**Smoke-test ONE task end-to-end before the full run.** Build a task image, run `runner.sh` with real patches, eyeball the output. ~5 min, and it surfaces toolchain + parser gaps that otherwise cost a full ~1h Stage-5 pass *each* to discover serially.
+
+**Pre-flight: entanglement is the real yield predictor, not size or PR count.** Even after every readiness gap is closed, a repo can still yield 0 promotable tasks if its source is internally modular. The all-pairs-conflict gate requires features whose patches touch *overlapping line ranges*. A repo where most PRs each edit an independent helper/method (e.g. `Qix-/color`: one file `index.js`, but a bag of line-disjoint `Color.prototype.*` methods — 8 seeded → 0 conflict pairs across all 8, $3.77 wasted in Stage 4) fails the gate no matter how small or how "single-file" it looks. Before a `--max-tasks 10` run, eyeball 2-3 random merged PRs and ask: do they touch overlapping line ranges in the same files (good), or each edit an independent helper/method (bad)? If most PRs are line-disjoint, the repo is a poor fit regardless of file count. axios (rich entanglement around `dispatchRequest`/`mergeConfig`) yielded 3/10 promotable; color (line-disjoint methods) yielded 0/8 with the same flags.
+
 **`--max-tasks N` counts new validations *including cached* ones.** If K tasks already exist on disk, the seed stage validates them instantly (cached) and they each count toward N. To mine M genuinely new tasks, pass `--max-tasks (K+M)`.
 
 **Stage 5 re-verifies every task with ≥2 features in `dataset_unverified/<repo>/`,** not just newly-added ones. The post-v1.3 full-suite check can demote a previously-promoted task. If you want previously-promoted tasks left untouched, move them aside (`mv dataset_unverified/<repo>/task<N> dataset_unverified/<repo>.preserved/`) before re-running.
@@ -52,7 +62,17 @@ These are operational lessons from running the pipeline; they aren't in PIPELINE
 
 **Don't pass `/pipeline` as a `ScheduleWakeup` prompt.** The slash command only resolves on branches that have `.claude/skills/pipeline/` (i.e. `pipeline-v1.3-rust-fixes` and descendants). If the user switches branches mid-conversation, scheduled wakeups fire `/pipeline ...` and produce "Unknown command: /pipeline" spam in the chat. Use `Monitor` for event-driven check-ins; ditch self-scheduled status pings.
 
-**`promote_tasks.py` requires a clean working tree** because it does `git checkout main` internally. If the tree is dirty, `git stash -u` first; the task PR is cut off main on a new branch (`task/<repo>-<id>`), so unstash after switching back to your working branch.
+**`promote_tasks.py` requires a clean working tree** because it does `git checkout main` internally. If the tree is dirty, `git stash -u` first; the task PR is cut off main on a new branch (`task/<repo>-<id>`), so unstash after switching back to your working branch. It is idempotent — re-running skips tasks with an existing PR or no verified `combined.patch` — so it's safe to invoke repeatedly. Note `git worktree` does **not** help here: `git checkout main` fails if main is already checked out in another worktree.
+
+**`promote_tasks.py` viability gate = `all_features_valid AND any_pair_conflict AND combined_verified`** (the `summary` block of `verification.json`). One broken feature (`some_feature_invalid`) blocks the whole task even when `combined.patch` itself verifies. Typical first-run yield ≈ 30% of mined tasks promote.
+
+**`features=0/N` uniformly across all tasks ⇒ parser miss, not broken features.** When every task's Stage-5 verification reports zero valid features, suspect `eval/test_parsers.py` returning empty over the features actually being broken. Two traps seen on JS: the runner needs a verbose/per-test reporter flag (default reporters print only file-level summaries the parser can't match against `expected_tests`), and ANSI colour codes break bullet-anchored regexes (strip ANSI before matching).
+
+**Docker contention causes `start_container` / `exec_in_container` timeouts.** `start_container` has a 120s timeout; under `--concurrency 8` plus any competing `docker pull` (even from another session) it times out and tasks die mid-Stage-5 with `subprocess.TimeoutExpired`. For big-image repos use `--concurrency 2`. When you see container timeouts, check `docker ps` and `pgrep -f "docker pull"` for a competing job before assuming a pipeline bug.
+
+**Combine synthesis degrades with feature count.** Tasks with ~5 features tend to combine cleanly; 8-11 feature tasks often fail `combined.patch` synthesis even with the strong-model retry — the features are all individually valid, the MSA just can't stitch that many conflicting patches into one. If yield matters more than conflict density, lower `--target-features`.
+
+**Re-running `--stage combine` is cheap but re-verifies *everything*.** `combined.patch` and Stage-4 outputs survive a stop, so a retry pass picks up where it left off — but it re-runs noop/oracle on every task, not just the failed ones. Expect the wasted work; don't expect it to skip already-verified tasks.
 
 **Cost / wall rough numbers** (gemini-3-flash-preview default, concurrency 8):
 - Stage 0 (one-time per repo): ~3-10 min if pulling x86_64 image under Rosetta, free.

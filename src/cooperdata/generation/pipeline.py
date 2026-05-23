@@ -882,6 +882,15 @@ def main() -> None:
     # SWE-smith-backed images)
     parser.add_argument("--swesmith-image",
                         help="Override the auto-resolved SWE-smith source image.")
+    parser.add_argument("--test-cmd",
+                        default=None,
+                        help="Override the test_cmd auto-resolved from the "
+                             "SWE-smith profile. Use when the profile pin "
+                             "predates a test-runner migration in the repo "
+                             "and the actual PR window uses a different "
+                             "runner (e.g. axios profile says "
+                             "'npm run test:mocha' but vitest-era PR bases "
+                             "need 'npm run test:vitest').")
     parser.add_argument("--install-cmd",
                         help="Per-task install command run once in stage 3.  "
                              "Default is derived from the repo's SWE-smith profile.")
@@ -919,11 +928,13 @@ def main() -> None:
         repo_url=args.repo_url,
         install_cmd=args.install_cmd,
         swesmith_image=args.swesmith_image,
+        test_cmd=args.test_cmd,
     )
     logger.info(
-        "Resolved: %s -> repo_name=%s, runner=%s, swesmith=%s, install_cmd=%r",
+        "Resolved: %s -> repo_name=%s, runner=%s, swesmith=%s, install_cmd=%r, test_cmd=%r%s",
         args.repo, rc.repo_name, rc.runner_type,
-        rc.swesmith_image or "(none)", rc.install_cmd,
+        rc.swesmith_image or "(none)", rc.install_cmd, rc.test_cmd,
+        " (overridden)" if args.test_cmd else "",
     )
 
     config = {

@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "random.uniform(a, b) should infer to a nodes.Const float value when both arguments are numeric constants (int or float).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case for random.uniform with integer arguments to ensure they are correctly inferred as float constants."
+    },
+    {
+      "claim_from_md": "If the call does not have exactly two arguments, or if the arguments cannot be inferred as numeric constants, the result should be Uninferable.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case for random.uniform with three or more arguments to ensure it returns Uninferable."
+    },
+    {
+      "claim_from_md": "random.random() should infer to a nodes.Const float value between 0.0 and 1.0.",
+      "is_pinned": true,
+      "evidence": "test_random_random_inference: asserts result is a Const float between 0.0 and 1.0",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If any arguments are provided to the call, it should return Uninferable.",
+      "is_pinned": true,
+      "evidence": "test_random_random_with_args: asserts Uninferable when an argument is passed to random.random()",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The logic used to identify calls to random.sample should be generalized to support these new functions during registration.",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 3,
+  "claims_unpinned": 2,
+  "cost": 0.0334295,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The progressEventReducer function should accept an optional config object as its fourth argument.",
+      "is_pinned": true,
+      "evidence": "it('should include stalled property and detect stalled progress') and it('should support default stalledThreshold') verify the function handles both the presence and absence of the fourth argument.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This object should support a stalledThreshold property (integer, milliseconds)",
+      "is_pinned": true,
+      "evidence": "it('should include stalled property and detect stalled progress') passes a custom stalledThreshold of 100 and verifies the logic uses it.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "which defaults to 1000.",
+      "is_pinned": true,
+      "evidence": "it('should support default stalledThreshold') verifies that the stall occurs exactly at the 1000ms mark when no config is provided.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The progress data object passed to the listener should include a new stalled boolean property.",
+      "is_pinned": true,
+      "evidence": "it('should include stalled property and detect stalled progress') checks that the data object contains a stalled property with boolean values (true/false).",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A transfer should be marked as stalled: true if the time elapsed since the last time loaded bytes increased is greater than or equal to the stalledThreshold.",
+      "is_pinned": true,
+      "evidence": "it('should support default stalledThreshold') pins the 'equal to' boundary (1000ms) and it('should include stalled property and detect stalled progress') pins the 'greater than' case (150ms > 100ms).",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the loaded value increases in a subsequent event, the transfer is no longer considered stalled.",
+      "is_pinned": true,
+      "evidence": "it('should include stalled property and detect stalled progress') verifies that increasing loaded from 50 to 60 resets the stalled property to false.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 6,
+  "claims_unpinned": 0,
+  "cost": 0.19175399999999998,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

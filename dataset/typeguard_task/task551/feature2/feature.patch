@@ -1,0 +1,250 @@
+diff --git a/src/typeguard/_checkers.py b/src/typeguard/_checkers.py
+index 6fe087f..653826d 100644
+--- a/src/typeguard/_checkers.py
++++ b/src/typeguard/_checkers.py
+@@ -676,7 +676,9 @@ def check_io(
+         raise TypeCheckError("is not an I/O object")
+ 
+ 
+-def check_signature_compatible(subject: type, protocol: type, attrname: str) -> None:
++def check_signature_compatible(
++    subject: type, protocol: type, attrname: str, memo: TypeCheckMemo
++) -> None:
+     subject_attr = getattr(subject, attrname)
+     try:
+         subject_sig = inspect.signature(subject_attr)
+@@ -718,66 +720,54 @@ def check_signature_compatible(subject: type, protocol: type, attrname: str) ->
+             f"should be a {protocol_type} method but it's an instance method"
+         )
+ 
+-    expected_varargs = any(
+-        param
+-        for param in protocol_sig.parameters.values()
+-        if param.kind is Parameter.VAR_POSITIONAL
+-    )
+-    has_varargs = any(
+-        param
+-        for param in subject_sig.parameters.values()
+-        if param.kind is Parameter.VAR_POSITIONAL
+-    )
++    protocol_params = list(protocol_sig.parameters.values())
++    if protocol_type == "instance" and protocol_params:
++        protocol_params.pop(0)
++
++    subject_params = list(subject_sig.parameters.values())
++    if subject_type == "instance" and subject_params:
++        subject_params.pop(0)
++
++    expected_varargs = any(p.kind is Parameter.VAR_POSITIONAL for p in protocol_params)
++    has_varargs = any(p.kind is Parameter.VAR_POSITIONAL for p in subject_params)
+     if expected_varargs and not has_varargs:
+         raise TypeCheckError("should accept variable positional arguments but doesn't")
+ 
+-    protocol_has_varkwargs = any(
+-        param
+-        for param in protocol_sig.parameters.values()
+-        if param.kind is Parameter.VAR_KEYWORD
+-    )
+-    subject_has_varkwargs = any(
+-        param
+-        for param in subject_sig.parameters.values()
+-        if param.kind is Parameter.VAR_KEYWORD
+-    )
++    protocol_has_varkwargs = any(p.kind is Parameter.VAR_KEYWORD for p in protocol_params)
++    subject_has_varkwargs = any(p.kind is Parameter.VAR_KEYWORD for p in subject_params)
+     if protocol_has_varkwargs and not subject_has_varkwargs:
+         raise TypeCheckError("should accept variable keyword arguments but doesn't")
+ 
+-    # Check that the callable has at least the expect amount of positional-only
+-    # arguments (and no extra positional-only arguments without default values)
++    protocol_pos_args = [
++        p for p in protocol_params
++        if p.kind in (Parameter.POSITIONAL_ONLY, Parameter.POSITIONAL_OR_KEYWORD)
++    ]
++    subject_pos_args = [
++        p for p in subject_params
++        if p.kind in (Parameter.POSITIONAL_ONLY, Parameter.POSITIONAL_OR_KEYWORD)
++    ]
++
+     if not has_varargs:
+-        protocol_args = [
+-            param
+-            for param in protocol_sig.parameters.values()
+-            if param.kind
+-            in (Parameter.POSITIONAL_ONLY, Parameter.POSITIONAL_OR_KEYWORD)
+-        ]
+-        subject_args = [
+-            param
+-            for param in subject_sig.parameters.values()
+-            if param.kind
+-            in (Parameter.POSITIONAL_ONLY, Parameter.POSITIONAL_OR_KEYWORD)
+-        ]
+-
+-        # Remove the "self" parameter from the protocol arguments to match
+-        if protocol_type == "instance":
+-            protocol_args.pop(0)
+-
+-        # Remove the "self" parameter from the subject arguments to match
+-        if subject_type == "instance":
+-            subject_args.pop(0)
+-
+-        for protocol_arg, subject_arg in zip_longest(protocol_args, subject_args):
++        for protocol_arg, subject_arg in zip_longest(protocol_pos_args, subject_pos_args):
+             if protocol_arg is None:
+                 if subject_arg.default is Parameter.empty:
+                     raise TypeCheckError("has too many mandatory positional arguments")
++                elif memo.config.strict_signature_checks:
++                    raise TypeCheckError("has extra positional arguments")
+ 
+                 break
+ 
+             if subject_arg is None:
+                 raise TypeCheckError("has too few positional arguments")
+ 
++            if (
++                protocol_arg.default is not Parameter.empty
++                and subject_arg.default is Parameter.empty
++            ):
++                raise TypeCheckError(
++                    f"parameter {protocol_arg.name!r} must have a default value"
++                )
++
+             if (
+                 protocol_arg.kind is Parameter.POSITIONAL_OR_KEYWORD
+                 and subject_arg.kind is Parameter.POSITIONAL_ONLY
+@@ -797,40 +787,56 @@ def check_signature_compatible(subject: type, protocol: type, attrname: str) ->
+                 )
+ 
+     protocol_kwonlyargs = {
+-        param.name: param
+-        for param in protocol_sig.parameters.values()
+-        if param.kind is Parameter.KEYWORD_ONLY
++        p.name: p for p in protocol_params if p.kind is Parameter.KEYWORD_ONLY
+     }
+-    subject_kwonlyargs = {
+-        param.name: param
+-        for param in subject_sig.parameters.values()
+-        if param.kind is Parameter.KEYWORD_ONLY
++    subject_kw_compatible_args = {
++        p.name: p
++        for p in subject_params
++        if p.kind in (Parameter.KEYWORD_ONLY, Parameter.POSITIONAL_OR_KEYWORD)
+     }
++
+     if not subject_has_varkwargs:
+-        # Check that the signature has at least the required keyword-only arguments, and
+-        # no extra mandatory keyword-only arguments
+         if missing_kwonlyargs := [
+-            param.name
+-            for param in protocol_kwonlyargs.values()
+-            if param.name not in subject_kwonlyargs
++            name
++            for name, p in protocol_kwonlyargs.items()
++            if name not in subject_kw_compatible_args
+         ]:
+             raise TypeCheckError(
+                 "is missing keyword-only arguments: " + ", ".join(missing_kwonlyargs)
+             )
+ 
++    for name, p_param in protocol_kwonlyargs.items():
++        if name in subject_kw_compatible_args:
++            s_param = subject_kw_compatible_args[name]
++            if (
++                p_param.default is not Parameter.empty
++                and s_param.default is Parameter.empty
++            ):
++                raise TypeCheckError(
++                    f"keyword-only argument {name!r} must have a default value"
++                )
++
+     if not protocol_has_varkwargs:
+-        if extra_kwonlyargs := [
+-            param.name
+-            for param in subject_kwonlyargs.values()
+-            if param.default is Parameter.empty
+-            and param.name not in protocol_kwonlyargs
+-        ]:
++        extra_kw_args = []
++        for name, s_param in subject_kw_compatible_args.items():
++            if name not in protocol_kwonlyargs:
++                # Check if it was already covered by positional arguments
++                if any(p.name == name for p in protocol_pos_args):
++                    continue
++
++                if s_param.default is Parameter.empty:
++                    extra_kw_args.append(name)
++                elif memo.config.strict_signature_checks:
++                    extra_kw_args.append(name)
++
++        if extra_kw_args:
+             raise TypeCheckError(
+-                "has mandatory keyword-only arguments not present in the protocol: "
+-                + ", ".join(extra_kwonlyargs)
++                "has keyword-only arguments not present in the protocol: "
++                + ", ".join(extra_kw_args)
+             )
+ 
+ 
++
+ def check_protocol(
+     value: Any,
+     origin_type: Any,
+@@ -874,7 +880,7 @@ def check_protocol(
+             #  annotations
+             subject = value if isclass(value) else value.__class__
+             try:
+-                check_signature_compatible(subject, origin_type, attrname)
++                check_signature_compatible(subject, origin_type, attrname, memo)
+             except TypeCheckError as exc:
+                 raise TypeCheckError(
+                     f"is not compatible with the {origin_type.__qualname__} "
+diff --git a/src/typeguard/_config.py b/src/typeguard/_config.py
+index c309764..aa2561a 100644
+--- a/src/typeguard/_config.py
++++ b/src/typeguard/_config.py
+@@ -101,6 +101,7 @@ class TypeCheckConfiguration:
+         CollectionCheckStrategy.FIRST_ITEM
+     )
+     debug_instrumentation: bool = False
++    strict_signature_checks: bool = False
+ 
+ 
+ global_config = TypeCheckConfiguration()
+diff --git a/src/typeguard/_functions.py b/src/typeguard/_functions.py
+index 8617b86..6c62966 100644
+--- a/src/typeguard/_functions.py
++++ b/src/typeguard/_functions.py
+@@ -34,6 +34,7 @@ def check_type(
+     forward_ref_policy: ForwardRefPolicy = ...,
+     typecheck_fail_callback: TypeCheckFailCallback | None = ...,
+     collection_check_strategy: CollectionCheckStrategy = ...,
++    strict_signature_checks: bool = ...,
+ ) -> T: ...
+ 
+ 
+@@ -45,6 +46,7 @@ def check_type(
+     forward_ref_policy: ForwardRefPolicy = ...,
+     typecheck_fail_callback: TypeCheckFailCallback | None = ...,
+     collection_check_strategy: CollectionCheckStrategy = ...,
++    strict_signature_checks: bool = ...,
+ ) -> Any: ...
+ 
+ 
+@@ -56,6 +58,9 @@ def check_type(
+     typecheck_fail_callback: TypeCheckFailCallback | None = (
+         TypeCheckConfiguration().typecheck_fail_callback
+     ),
++    strict_signature_checks: bool = (
++        TypeCheckConfiguration().strict_signature_checks
++    ),
+     collection_check_strategy: CollectionCheckStrategy = (
+         TypeCheckConfiguration().collection_check_strategy
+     ),
+@@ -97,6 +102,7 @@ def check_type(
+         forward_ref_policy=forward_ref_policy,
+         typecheck_fail_callback=typecheck_fail_callback,
+         collection_check_strategy=collection_check_strategy,
++        strict_signature_checks=strict_signature_checks,
+     )
+ 
+     if _suppression.type_checks_suppressed or expected_type is Any:

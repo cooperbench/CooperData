@@ -1,0 +1,113 @@
+diff --git a/tests/unit/test_options_config.py b/tests/unit/test_options_config.py
+index 02dd218..d947336 100644
+--- a/tests/unit/test_options_config.py
++++ b/tests/unit/test_options_config.py
+@@ -195,3 +195,79 @@ def test_parse_config_ignores_unknowns(tmp_path, opt_manager, caplog):
+ def test_load_config_missing_file_raises_exception(capsys):
+     with pytest.raises(exceptions.ExecutionError):
+         config.load_config("foo.cfg", [])
++
++def test_is_pyproject_toml_supported():
++    # This should return True since tomli is installed in this environment
++    assert config.is_pyproject_toml_supported() is True
++
++
++def test_find_config_file_pyproject_toml(tmp_path):
++    expected = tmp_path.joinpath("pyproject.toml")
++    expected.write_text("[tool.flake8]\n")
++
++    assert config._find_config_file(str(tmp_path)) == str(expected)
++
++
++def test_find_config_file_pyproject_toml_no_section(tmp_path):
++    tmp_path.joinpath("pyproject.toml").write_text("[tool.other]\n")
++
++    assert config._find_config_file(str(tmp_path)) is None
++
++
++def test_load_config_pyproject_toml(tmpdir):
++    pyproject = tmpdir.join("pyproject.toml")
++    pyproject.write(
++        "[tool.flake8]\n"
++        "indent-size = 8\n"
++        "max-line-length = 88\n"
++        "show-source = true\n"
++        "ignore = ['E123', 'W503']\n"
++    )
++
++    with tmpdir.as_cwd():
++        cfg, cfg_dir = config.load_config(str(pyproject), [], isolated=False)
++
++    assert cfg.get("flake8", "indent-size") == "8"
++    assert cfg.getint("flake8", "max-line-length") == 88
++    assert cfg.getboolean("flake8", "show-source") is True
++    assert cfg.get("flake8", "ignore") == "E123,W503"
++    assert cfg_dir == str(tmpdir)
++
++
++def test_load_config_pyproject_toml_malformed(tmpdir):
++    pyproject = tmpdir.join("pyproject.toml")
++    pyproject.write("[tool.flake8]\nindent-size = ")
++
++    with tmpdir.as_cwd():
++        with pytest.raises(exceptions.ExecutionError) as excinfo:
++            config.load_config(str(pyproject), [], isolated=False)
++    assert "Error parsing" in str(excinfo.value)
++
++
++def test_load_config_pyproject_toml_not_dict(tmpdir):
++    pyproject = tmpdir.join("pyproject.toml")
++    pyproject.write("[tool]\nflake8 = 1\n")
++
++    with tmpdir.as_cwd():
++        with pytest.raises(exceptions.ExecutionError) as excinfo:
++            config.load_config(str(pyproject), [], isolated=False)
++    assert "must be a dictionary" in str(excinfo.value)
++
++
++def test_is_pyproject_config_no_tomli(tmp_path, monkeypatch):
++    monkeypatch.setattr(config, "tomli", None)
++    pyproject = tmp_path.joinpath("pyproject.toml")
++    pyproject.write_text("[tool.flake8]\n")
++
++    assert config._is_pyproject_config(str(pyproject)) is False
++
++
++def test_load_config_pyproject_no_tomli(tmpdir, monkeypatch):
++    monkeypatch.setattr(config, "tomli", None)
++    pyproject = tmpdir.join("pyproject.toml")
++    pyproject.write("[tool.flake8]\n")
++
++    with tmpdir.as_cwd():
++        with pytest.raises(exceptions.ExecutionError) as excinfo:
++            config.load_config(str(pyproject), [], isolated=False)
++    assert "tomli is required" in str(excinfo.value)
+diff --git a/tests/unit/test_pyproject_search.py b/tests/unit/test_pyproject_search.py
+new file mode 100644
+index 0000000..2814c36
+--- /dev/null
++++ b/tests/unit/test_pyproject_search.py
+@@ -0,0 +1,23 @@
++import os
++import pytest
++from flake8.options import config
++
++def test_find_config_file_pyproject_no_section_continues_to_parent(tmp_path):
++    parent = tmp_path
++    child = parent / "child"
++    child.mkdir()
++    parent_config = parent / ".flake8"
++    parent_config.write_text("[flake8]\nmax-line-length = 99\n")
++    child_pyproject = child / "pyproject.toml"
++    child_pyproject.write_text("[tool.other]\n")
++    found_config = config._find_config_file(str(child))
++    assert found_config == str(parent_config)
++
++def test_find_config_file_pyproject_no_section_continues_in_same_dir(tmp_path):
++    directory = tmp_path
++    setup_cfg = directory / "setup.cfg"
++    setup_cfg.write_text("[flake8]\nmax-line-length = 99\n")
++    pyproject = directory / "pyproject.toml"
++    pyproject.write_text("[tool.other]\n")
++    found_config = config._find_config_file(str(directory))
++    assert found_config == str(setup_cfg)

@@ -1,0 +1,103 @@
+diff --git a/lib/helpers/progressEventReducer.js b/lib/helpers/progressEventReducer.js
+index 85f109b..9dd17d3 100644
+--- a/lib/helpers/progressEventReducer.js
++++ b/lib/helpers/progressEventReducer.js
+@@ -1,32 +1,81 @@
+-import speedometer from './speedometer.js';
++import speedometerFactory from './speedometer.js';
+ import throttle from './throttle.js';
+ import utils from '../utils.js';
+ 
+-export const progressEventReducer = (listener, isDownloadStream, freq = 3) => {
+-  let bytesNotified = 0;
+-  const _speedometer = speedometer(50, 250);
++/**
++ * Internal ProgressTracker class to manage progress state and calculations.
++ */
++class ProgressTracker {
++  constructor(options = {}) {
++    this._speedometer = speedometerFactory(options.samplesCount || 50, options.minSampleInterval || 250);
++    this.startTime = options.startTime || Date.now();
++    this.bytesNotified = 0;
++    this.lastRate = undefined;
++  }
+ 
+-  return throttle((e) => {
+-    const rawLoaded = e.loaded;
+-    const total = e.lengthComputable ? e.total : undefined;
++  /**
++   * Update the tracker with a new progress event.
++   * @param {Object} e The progress event
++   * @param {Number} [totalOverride] Optional total bytes override
++   * @returns {Object} Enriched progress data
++   */
++  next(e, totalOverride) {
++    const rawLoaded = (e && e.loaded) || 0;
++    const total = totalOverride != null ? totalOverride : (e && e.lengthComputable ? e.total : undefined);
+     const loaded = total != null ? Math.min(rawLoaded, total) : rawLoaded;
+-    const progressBytes = Math.max(0, loaded - bytesNotified);
+-    const rate = _speedometer(progressBytes);
++    const bytes = Math.max(0, loaded - this.bytesNotified);
++    const rate = this._speedometer(bytes);
++    this.bytesNotified = Math.max(this.bytesNotified, loaded);
+ 
+-    bytesNotified = Math.max(bytesNotified, loaded);
++    const now = Date.now();
++    const elapsed = (now - this.startTime) / 1000;
++    const estimated = rate && total ? (total - loaded) / rate : undefined;
++    
++    let trend;
++    if (rate !== undefined) {
++      if (this.lastRate !== undefined) {
++        if (rate > this.lastRate * 1.1) trend = 'accelerating';
++        else if (rate < this.lastRate * 0.9) trend = 'slowing';
++        else trend = 'stable';
++      } else {
++        trend = rate === 0 ? 'stagnant' : 'stable';
++      }
++    }
++    this.lastRate = rate;
+ 
+-    const data = {
++    return {
+       loaded,
+       total,
+-      progress: total ? loaded / total : undefined,
+-      bytes: progressBytes,
+-      rate: rate ? rate : undefined,
+-      estimated: rate && total ? (total - loaded) / rate : undefined,
++      progress: total ? (loaded / total) : undefined,
++      bytes,
++      rate: rate || undefined,
++      estimated,
++      estimatedArrival: estimated !== undefined ? new Date(now + estimated * 1000) : undefined,
++      totalDuration: estimated !== undefined ? elapsed + estimated : undefined,
++      trend,
++      elapsed,
+       event: e,
+-      lengthComputable: total != null,
+-      [isDownloadStream ? 'download' : 'upload']: true,
++      lengthComputable: total != null
+     };
++  }
++}
++
++/**
++ * Creates a progress event reducer that throttles calls to a listener.
++ * @param {Function} listener
++ * @param {Boolean} isDownloadStream
++ * @param {Number} freq
++ * @param {Object|Number} options
++ * @returns {Array} [onProgress, flush]
++ */
++export const progressEventReducer = (listener, isDownloadStream, freq = 3, options = {}) => {
++  const config = typeof options === 'number' ? { total: options } : options;
++  const tracker = new ProgressTracker(config);
+ 
++  return throttle((e) => {
++    if (!e) return;
++    const data = tracker.next(e, config.total);
++    data[isDownloadStream ? 'download' : 'upload'] = true;
+     listener(data);
+   }, freq);
+ };

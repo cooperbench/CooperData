@@ -1,0 +1,34 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Safely handle cases where `response.config` is missing.",
+      "is_pinned": true,
+      "evidence": "it('should handle missing config and edge case errorData types') - verifies that a response object without a config property does not cause a runtime error and resolves correctly.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Support a new `errorData` property in the request configuration.",
+      "is_pinned": true,
+      "evidence": "it('should support errorData and differentiate from default behavior') - verifies that a custom property defined in errorData is present on the resulting error object.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If `config.errorData` is provided and is an object, its properties should be merged into the `AxiosError` instance before the promise is rejected.",
+      "is_pinned": true,
+      "evidence": "it('should support errorData and differentiate from default behavior') - asserts that the specific value from the errorData object is correctly assigned to the error instance.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If `errorData` is not an object or is missing, the error should be created with standard properties only.",
+      "is_pinned": true,
+      "evidence": "it('should handle missing config and edge case errorData types') - verifies that a string value for errorData is not merged into the error object by checking for index properties.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 4,
+  "claims_pinned": 4,
+  "claims_unpinned": 0,
+  "cost": 0.021314000000000003,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

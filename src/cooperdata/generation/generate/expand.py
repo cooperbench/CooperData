@@ -372,6 +372,45 @@ def _test_file_regex(repo_name: str) -> str:
     return test_file_regex_for(runner_type_for_repo(repo_name=repo_name))
 
 
+def _expected_tests_format_hint(repo_name: str) -> str:
+    """Language-specific guidance for writing /patches/expected_tests.txt.
+
+    Cargo reports test IDs as `module::fn_name`; bare prose descriptions
+    silently fail the substring match in load_expected_tests, leaving
+    oracle_is_valid=False even when tests pass. Issue surfaced on
+    lightningcss (2026-05-11) — agent wrote `['custom at rules', ...]`.
+    """
+    from cooperdata.utils import runner_type_for_repo
+
+    runner = runner_type_for_repo(repo_name=repo_name)
+    if runner == "rust":
+        return (
+            "  Rust: use the FULL test path as cargo reports it "
+            "(`module::fn_name`, e.g. `tests::test_calc`, "
+            "`bundler::tests::test_bundle`). Run `cargo test -- --list` "
+            "or `cargo test 2>&1 | grep '^test '` to see the names. "
+            "Prose descriptions like `custom at rules` or `parses flag` "
+            "will NOT match — they are not test identifiers."
+        )
+    if runner == "go":
+        return (
+            "  Go: use the test function name as `go test -v` reports it "
+            "(`TestFoo`, or `TestFoo/subname` for `t.Run` subtests)."
+        )
+    if runner == "python":
+        return (
+            "  Python: use the bare pytest function name (`test_foo`); "
+            "module prefix is not needed — the grader substring-matches "
+            "against `path/to/test.py::test_foo`."
+        )
+    if runner in ("javascript", "typescript", "js", "ts"):
+        return (
+            "  JS/TS: use the `it`/`test` label as the runner reports it "
+            "(jest/mocha format: `describe-label test-label`)."
+        )
+    return ""
+
+
 def _preseed_generation_container(
     env,
     task_dir: Path,
@@ -445,6 +484,7 @@ def _build_generation_prompt(
     task_dir: Path,
     existing_feature_ids: list[int],
     hints: str | None = None,
+    repo_name: str | None = None,
 ) -> str:
     """Construct the MSA prompt for the generation agent.
 
@@ -466,6 +506,10 @@ def _build_generation_prompt(
     patch_listing = "\n".join(
         f"- `/patches/existing/feature{fid}/feature.patch`"
         for fid in existing_feature_ids
+    )
+
+    expected_tests_format_hint = (
+        _expected_tests_format_hint(repo_name) if repo_name else ""
     )
 
     return f"""You are a software engineer generating a NEW feature for this codebase.
@@ -571,12 +615,16 @@ Forbidden:
 
 Declaring which tests to grade:
 - Before running validate_feature.sh, write `/patches/expected_tests.txt`
-  with one test name per line. Include EVERY test the grader should run
-  to verify your feature -- both newly added test functions AND existing
-  test functions you modified (added cases to a table, added assertions).
-- Use the test name the framework reports (e.g. `test_foo` for pytest,
-  `TestFoo` for Go, the it/test label for JS). Lines starting with `#`
-  are ignored.
+  with one test identifier per line. Include EVERY test the grader should
+  run to verify your feature -- both newly added test functions AND
+  existing test functions you modified (added cases to a table, added
+  assertions).
+- Each entry must be a test IDENTIFIER as the runner emits it, NOT a
+  prose description. The grader substring-matches each entry against
+  the parsed test status table; entries that match no test ID are
+  treated as missing → oracle_is_valid=False even when tests passed.
+{expected_tests_format_hint}
+- Lines starting with `#` are ignored.
 - validate_feature.sh will reject submission if this file is missing or
   empty.
 
@@ -685,7 +733,9 @@ def expand_task(
     )
 
     # -- Step 1: Build prompt -----------------------------------------------
-    prompt = _build_generation_prompt(task_dir, existing_ids, hints=hints)
+    prompt = _build_generation_prompt(
+        task_dir, existing_ids, hints=hints, repo_name=repo_name,
+    )
 
     # -- Step 2: Invoke standalone mini-swe-agent ----------------------------
     logger.info(

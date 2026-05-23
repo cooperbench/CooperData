@@ -1,0 +1,58 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/test_gaps.py b/tests/test_gaps.py\nnew file mode 100644\nindex 0000000..4d575c9\n--- /dev/null\n+++ b/tests/test_gaps.py\n@@ -0,0 +1,66 @@\n+import pytest\n+import sqlparse\n+from sqlparse.sql import Function, Parenthesis\n+import sqlparse.tokens as T\n+\n+def get_function_from_query(sql, name='LEAD'):\n+    parsed = sqlparse.parse(sql)[0]\n+    for token in parsed.flatten():\n+        if token.value.upper() == name:\n+            t = token\n+            while t:\n+                if isinstance(t, Function):\n+                    return t\n+                t = t.parent\n+    return None\n+\n+def test_gap1_grouping_lowercase():\n+    # Gap 1: The grouping logic should be updated to include IGNORE NULLS or \n+    # RESPECT NULLS (case-insensitive) as part of the Function token.\n+    sql = \"SELECT LEAD(col1) ignore nulls FROM table1\"\n+    func = get_function_from_query(sql)\n+    assert func is not None\n+    assert 'ignore nulls' in func.value.lower()\n+    # Check that it's grouped - 'ignore' should not be a separate token in parsed.tokens\n+    parsed = sqlparse.parse(sql)[0]\n+    assert not any(t.value.lower() == 'ignore' for t in parsed.tokens)\n+\n+def test_gap2_over_clause_in_function():\n+    # Gap 2: If an OVER clause follows these, the entire sequence should be \n+    # grouped into the Function token.\n+    sql = \"SELECT LEAD(col1) IGNORE NULLS OVER (PARTITION BY col2) FROM table1\"\n+    func = get_function_from_query(sql)\n+    assert func is not None\n+    assert 'OVER' in func.value.upper()\n+    assert any(isinstance(t, sqlparse.sql.Over) for t in func.tokens)\n+\n+def test_gap3_get_parameters_with_over():\n+    # Gap 3: get_parameters() should work correctly when an OVER clause is \n+    # grouped into the Function token.\n+    sql = \"SELECT LEAD(col1, 1) IGNORE NULLS OVER (PARTITION BY col2) FROM table1\"\n+    func = get_function_from_query(sql)\n+    assert func is not None\n+    params = list(func.get_parameters())\n+    assert len(params) == 2\n+    assert params[0].value == 'col1'\n+    assert params[1].value.strip() == '1'\n+\n+def test_gap4_get_ignore_respect_nulls_normalization():\n+    # Gap 4: get_ignore_respect_nulls() returns normalized uppercase.\n+    sql = \"SELECT LEAD(col1) respect nulls FROM table1\"\n+    func = get_function_from_query(sql)\n+    assert func is not None\n+    assert func.get_ignore_respect_nulls() == 'RESPECT NULLS'\n+\n+def test_gap5_respect_not_followed_by_nulls():\n+    # Gap 5: The IGNORE or RESPECT keywords should only be grouped as part \n+    # of this clause if they are immediately followed by the NULLS keyword.\n+    sql = \"SELECT LEAD(col1) RESPECT col2 FROM table1\"\n+    func = get_function_from_query(sql)\n+    assert func is not None\n+    assert 'RESPECT' not in func.value.upper()\n+    assert func.get_ignore_respect_nulls() is None\n+    \n+    # Verify 'RESPECT' is still in the query but not in the Function\n+    parsed = sqlparse.parse(sql)[0]\n+    assert any(t.value.upper() == 'RESPECT' for t in parsed.tokens)\ndiff --git a/tests/test_nulls.py b/tests/test_nulls.py\nnew file mode 100644\nindex 0000000..35b2aed\n--- /dev/null\n+++ b/tests/test_nulls.py\n@@ -0,0 +1,60 @@\n+import pytest\n+import sqlparse\n+from sqlparse.sql import Function\n+\n+def test_get_ignore_nulls():\n+    sql = \"SELECT LEAD(col1) IGNORE NULLS OVER (PARTITION BY col2) FROM table1\"\n+    parsed = sqlparse.parse(sql)[0]\n+    func = [t for t in parsed.flatten() if t.value.upper() == 'LEAD'][0]\n+    # Find the Function object\n+    while func and not isinstance(func, Function):\n+        func = func.parent\n+    \n+    assert func is not None\n+    assert func.get_ignore_respect_nulls() == 'IGNORE NULLS'\n+    params = list(func.get_parameters())\n+    assert len(params) == 1\n+    assert params[0].value == 'col1'\n+\n+def test_get_respect_nulls():\n+    sql = \"SELECT LAG(col1) RESPECT NULLS OVER (ORDER BY col2) FROM table1\"\n+    parsed = sqlparse.parse(sql)[0]\n+    func = [t for t in parsed.flatten() if t.value.upper() == 'LAG'][0]\n+    while func and not isinstance(func, Function):\n+        func = func.parent\n+    \n+    assert func is not None\n+    assert func.get_ignore_respect_nulls() == 'RESPECT NULLS'\n+\n+def test_no_nulls_clause():\n+    sql = \"SELECT COUNT(*) FROM table1\"\n+    parsed = sqlparse.parse(sql)[0]\n+    func = [t for t in parsed.flatten() if t.value.upper() == 'COUNT'][0]\n+    while func and not isinstance(func, Function):\n+        func = func.parent\n+    \n+    assert func is not None\n+    assert func.get_ignore_respect_nulls() is None\n+\n+def test_get_parameters_with_ignore_nulls():\n+    # This test ensures get_parameters still works when IGNORE NULLS is present\n+    sql = \"SELECT my_func(a, b) IGNORE NULLS\"\n+    parsed = sqlparse.parse(sql)[0]\n+    func = next(t for t in parsed.tokens if isinstance(t, Function))\n+    assert func.get_ignore_respect_nulls() == 'IGNORE NULLS'\n+    params = list(func.get_parameters())\n+    assert len(params) == 2\n+    assert params[0].value == 'a'\n+    assert params[1].value == 'b'\n+\n+def test_incomplete_ignore_nulls():\n+    sql = \"SELECT LEAD(col1) IGNORE FROM table1\"\n+    parsed = sqlparse.parse(sql)[0]\n+    func = [t for t in parsed.flatten() if t.value.upper() == 'LEAD'][0]\n+    while func and not isinstance(func, Function):\n+        func = func.parent\n+    \n+    assert func is not None\n+    # IGNORE should not be part of the function if NULLS is missing\n+    assert 'IGNORE' not in func.value.upper()\n+    assert func.get_ignore_respect_nulls() is None\n",
+  "agent_cost": 0.20346880000000003,
+  "agent_steps": 32,
+  "critic_cost": 0.060436500000000004,
+  "original_unpinned": 5,
+  "refined_unpinned": 2,
+  "originally_flagged_closed": 3,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "The grouping logic should be updated to include IGNORE NULLS or RESPECT NULLS (case-insensitive) as part of the Function token when they follow the function's arguments.",
+        "is_pinned": true,
+        "evidence": "test_gap1_grouping_lowercase and test_gap4_get_ignore_respect_nulls_normalization verify grouping and case-insensitivity for both keywords.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If an OVER clause follows these, the entire sequence should be grouped into the Function token.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "An assertion that the OVER clause is grouped into the Function token when it follows a RESPECT NULLS clause (currently only IGNORE NULLS is tested for OVER grouping)."
+      },
+      {
+        "claim_from_md": "This method should be updated to correctly locate the function's parameters (within the parentheses) even when the function includes a NULLS clause or an OVER clause.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "An assertion that get_parameters() correctly locates parameters when the function includes an OVER clause without a NULLS clause, or when it includes a RESPECT NULLS clause."
+      },
+      {
+        "claim_from_md": "It should no longer assume the parentheses are the final tokens in the list.",
+        "is_pinned": true,
+        "evidence": "test_get_parameters_with_ignore_nulls verifies parameters are found even when IGNORE NULLS follows the parenthesis.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "get_ignore_respect_nulls(): A new public method that returns the string \"IGNORE NULLS\" or \"RESPECT NULLS\" (normalized to uppercase) if the clause is present in the function, or None otherwise.",
+        "is_pinned": true,
+        "evidence": "test_gap4_get_ignore_respect_nulls_normalization and test_no_nulls_clause verify the return values and normalization.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The IGNORE or RESPECT keywords should only be grouped as part of this clause if they are immediately followed by the NULLS keyword.",
+        "is_pinned": true,
+        "evidence": "test_gap5_respect_not_followed_by_nulls and test_incomplete_ignore_nulls verify that keywords are not grouped without NULLS.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 6,
+    "claims_pinned": 4,
+    "claims_unpinned": 2,
+    "cost": 0.060436500000000004,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

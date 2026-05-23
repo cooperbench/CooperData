@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The reducer should recognize events with type: 'pause' and type: 'resume'.",
+      "is_pinned": true,
+      "evidence": "it('should support pause and resume functionality...') - verifies that events with these types trigger state changes and listener calls.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When a pause event is received, the reducer should set an isPaused flag to true.",
+      "is_pinned": true,
+      "evidence": "it('should support pause and resume functionality...') - asserts expect(events[2].isPaused).toBe(true) after a pause event.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When a resume event is received, the reducer should set isPaused to false.",
+      "is_pinned": true,
+      "evidence": "it('should support pause and resume functionality...') - asserts expect(events[3].isPaused).toBe(false) after a resume event.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Both pause and resume events should trigger an immediate call to the listener with the current state, bypassing the usual throttle frequency.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify that pause/resume events trigger the listener even when the throttle would normally block a standard progress event (the current implementation actually fails this as the logic is inside the throttled function)."
+    },
+    {
+      "claim_from_md": "While isPaused is true, any standard progress events (those containing loaded data) should be ignored.",
+      "is_pinned": true,
+      "evidence": "it('should support pause and resume functionality...') - verifies that a progress event sent while paused does not increase the listener call count.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "elapsed: The total time in seconds spent actively transferring (excluding time spent in a paused state).",
+      "is_pinned": true,
+      "evidence": "it('should support pause and resume functionality...') - verifies elapsed time correctly subtracts the 2-second pause duration (T=5, elapsed=3).",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "duration: The total wall-clock time in seconds since the first progress event was received.",
+      "is_pinned": true,
+      "evidence": "it('should support pause and resume functionality...') - verifies duration matches total wall-clock time regardless of pauses (T=5, duration=5).",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "isPaused: A boolean indicating the current pause state.",
+      "is_pinned": true,
+      "evidence": "it('should support pause and resume functionality...') - asserts the isPaused property in the data object matches the expected state.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The start time for these calculations should be established when the first valid progress event is processed.",
+      "is_pinned": true,
+      "evidence": "it('should handle edge cases...') - verifies that pause/resume events are ignored and no listener calls occur until a valid progress event is received.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 9,
+  "claims_pinned": 8,
+  "claims_unpinned": 1,
+  "cost": 0.0356135,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

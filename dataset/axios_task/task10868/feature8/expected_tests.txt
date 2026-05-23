@@ -1,0 +1,6 @@
+should clamp loaded/progress and avoid negative bytes for out-of-order events
+should support estimatedArrival and totalDuration
+should detect trend changes
+should support custom startTime
+should support total override as a number
+should handle malformed events gracefully

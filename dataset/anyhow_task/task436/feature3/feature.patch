@@ -1,0 +1,53 @@
+diff --git a/src/error.rs b/src/error.rs
+index b15c383..f675b6e 100644
+--- a/src/error.rs
++++ b/src/error.rs
+@@ -19,6 +19,17 @@ use core::ptr::NonNull;
+ #[cfg(all(feature = "std", anyhow_no_core_unwind_safe))]
+ use std::panic::{RefUnwindSafe, UnwindSafe};
+ 
++impl Error {
++    #[doc(hidden)]
++    pub fn __anyhow_ptr_modernization_check() {
++        let i = 0;
++        let p: *const i32 = &i;
++        let _ = p.cast_mut();
++        let m: *mut i32 = p.cast_mut();
++        let _ = m.cast_const();
++    }
++}
++
+ impl Error {
+     /// Create a new error object from any error type.
+     ///
+@@ -782,7 +793,7 @@ where
+     // Attach E's native StdError vtable onto a pointer to self._object.
+     let unerased_ref = e.cast::<ErrorImpl<E>>();
+     Ref::from_raw(unsafe {
+-        NonNull::new_unchecked(ptr::addr_of!((*unerased_ref.as_ptr())._object) as *mut E)
++        NonNull::new_unchecked(ptr::addr_of!((*unerased_ref.as_ptr())._object) .cast_mut())
+     })
+ }
+ 
+@@ -819,7 +830,7 @@ where
+         let unerased_ref = e.cast::<ErrorImpl<E>>();
+         Some(
+             Ref::from_raw(unsafe {
+-                NonNull::new_unchecked(ptr::addr_of!((*unerased_ref.as_ptr())._object) as *mut E)
++                NonNull::new_unchecked(ptr::addr_of!((*unerased_ref.as_ptr())._object) .cast_mut())
+             })
+             .cast::<()>(),
+         )
+diff --git a/src/ptr.rs b/src/ptr.rs
+index 6a5ac8c..5144837 100644
+--- a/src/ptr.rs
++++ b/src/ptr.rs
+@@ -113,7 +113,7 @@ where
+     }
+ 
+     pub fn as_ptr(self) -> *const T {
+-        self.ptr.as_ptr() as *const T
++        self.ptr.as_ptr() .cast_const()
+     }
+ 
+     pub unsafe fn deref(self) -> &'a T {

@@ -1,0 +1,34 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "If a Protocol defines a method where an argument has a default value, the implementing class must also provide a default value for that argument to be considered compatible.",
+      "is_pinned": true,
+      "evidence": "test_protocol_default_value_mismatch and test_protocol_kwonly_default_value_mismatch verify that missing defaults in the subject cause a TypeCheckError.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a parameter in the protocol method has a default value, but the corresponding parameter in the subject's method does not, a TypeCheckError should be raised.",
+      "is_pinned": true,
+      "evidence": "test_protocol_default_value_mismatch and test_protocol_kwonly_default_value_mismatch assert that TypeCheckError is raised in these scenarios.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This validation must apply to both standard (positional-or-keyword) parameters and keyword-only parameters.",
+      "is_pinned": true,
+      "evidence": "test_protocol_default_value_mismatch covers positional-or-keyword; test_protocol_kwonly_default_value_mismatch covers keyword-only.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The error message should clearly identify the parameter that is missing the required default value.",
+      "is_pinned": true,
+      "evidence": "Both tests use .match() to verify that the parameter name 'x' is present in the error message.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 4,
+  "claims_pinned": 4,
+  "claims_unpinned": 0,
+  "cost": 0.19081300000000004,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

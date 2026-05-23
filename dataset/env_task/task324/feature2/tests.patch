@@ -1,0 +1,90 @@
+diff --git a/gaps_test.go b/gaps_test.go
+new file mode 100644
+index 0000000..ec5cd3d
+--- /dev/null
++++ b/gaps_test.go
+@@ -0,0 +1,84 @@
++package env_test
++
++import (
++	"errors"
++	"testing"
++	"github.com/caarlos0/env/v11"
++)
++
++func TestRequiredTag(t *testing.T) {
++	t.Run("Gap1", func(t *testing.T) {
++		type config struct {
++			MissingTag string `env:"MISSING"`
++			FalseTag   string `env:"FALSE" envRequired:"false"`
++		}
++		var cfg config
++		err := env.ParseWithOptions(&cfg, env.Options{
++			RequiredIfNoDef: true,
++			Environment:     map[string]string{},
++		})
++		if err == nil {
++			t.Fatal("expected error, got nil")
++		}
++		if !errors.Is(err, env.VarIsNotSetError{}) {
++			t.Fatalf("expected VarIsNotSetError, got %T", err)
++		}
++	})
++
++	t.Run("Gap2", func(t *testing.T) {
++		type config struct {
++			RequiredWithDefault string `env:"REQUIRED" envRequired:"true" envDefault:"default"`
++		}
++		var cfg config
++		err := env.ParseWithOptions(&cfg, env.Options{
++			Environment: map[string]string{},
++		})
++		if err != nil {
++			t.Fatal(err)
++		}
++		if cfg.RequiredWithDefault != "default" {
++			t.Fatalf("expected default, got %s", cfg.RequiredWithDefault)
++		}
++	})
++
++	t.Run("Gap3", func(t *testing.T) {
++		type Inner struct {
++			Field string `env:"INNER_FIELD" mustHave:"true"`
++		}
++		type config struct {
++			Nested Inner   `envPrefix:"NESTED_"`
++			Slice  []Inner `envPrefix:"SLICE_"`
++		}
++
++		t.Run("Nested struct", func(t *testing.T) {
++			var cfg config
++			err := env.ParseWithOptions(&cfg, env.Options{
++				RequiredTagName: "mustHave",
++				Environment:     map[string]string{},
++			})
++			if err == nil {
++				t.Fatal("expected error, got nil")
++			}
++			if !errors.Is(err, env.VarIsNotSetError{}) {
++				t.Fatalf("expected VarIsNotSetError, got %T", err)
++			}
++		})
++
++		t.Run("Slice element", func(t *testing.T) {
++			var cfg config
++			err := env.ParseWithOptions(&cfg, env.Options{
++				RequiredTagName: "mustHave",
++				Environment: map[string]string{
++					"NESTED_INNER_FIELD": "val1",
++					"SLICE_0_SOME_OTHER": "val2",
++				},
++			})
++			if err == nil {
++				t.Fatal("expected error, got nil")
++			}
++			if !errors.Is(err, env.VarIsNotSetError{}) {
++				t.Fatalf("expected VarIsNotSetError, got %T", err)
++			}
++		})
++	})
++}

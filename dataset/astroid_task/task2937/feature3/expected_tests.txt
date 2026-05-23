@@ -1,0 +1,7 @@
+test_randint_inference
+test_randint_range_inference
+test_randrange_inference
+test_randrange_single_arg
+test_randrange_step
+test_random_errors
+test_random_invalid_types

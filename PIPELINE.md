@@ -506,9 +506,20 @@ Add (highest-leverage first):
    fall back to "accept refinement, skip re-grade" rather than reject the feature.
 8. **Don't rmtree on controller exception.** Stage-4 prune counts on-disk features
    when `r.get("features")` is None.
-9. **Language-aware test extraction everywhere.** `_extract_new_test_functions`
-   and `__scoped_test_cmd` should dispatch by `runner_type`, mirroring the
-   `TEST_FILE_REGEX` machinery in `eval/languages/`.
+9. **(partially shipped)** Language-aware test extraction. Rust
+   `__scoped_test_cmd` (`eval/languages/rust.py`) now arms on an added
+   `#[test]` / `#[<path>::test]` attribute line and takes the fn name from
+   the following added line, instead of matching a `test_`/`it_` name
+   prefix that idiomatic Rust never uses — surfaced by the
+   `console-rs/indicatif` pre-flight (2026-05-14): indicatif's tests are
+   `fn basic_progress_bar()`, so the old regex extracted zero names and
+   every validation fell back to recompiling the full cargo suite.
+   `_extract_new_test_functions` (`validator.py`) is still Python-only but
+   is now **vestigial**: the universal `runner.sh` (`runners.py`) ignores
+   its `$3` output entirely and scopes solely via `__scoped_test_cmd`, so
+   the Rust gap is closed by the `env.sh` fix alone. Go/JS still want the
+   attribute/`describe`-aware treatment if their `__scoped_test_cmd`s
+   prove brittle.
 10. **cargo result parser correctness regression test.** Add a unit test for
     `_parse_results` against captured cargo-test output with multiple `test result:`
     lines, since the existing test suite didn't catch the silent 0-passed bug.
@@ -558,6 +569,172 @@ Add (highest-leverage first):
     typing/typing\_extensions twin-drop class deterministically (validated
     against the stored task544 verification.json: feature1 has 2 regressions,
     feature3 has 27, all matching the diagnosis).
+
+### v1.3 — additional cons surfaced from `console-rs/indicatif` (2nd Rust run, 2026-05-14)
+
+Second Rust repo after `dtolnay/anyhow`. Pre-flight + a one-task smoke
+test caught a *cluster* of four readiness gaps before they could waste a
+full run — exactly the pattern the operating notes predict for a new
+repo. Each recurs on the next repo of its kind unless fixed.
+
+| Class | What broke | Where | Fix |
+|---|---|---|---|
+| Rust `__scoped_test_cmd` name-prefix matching | matched `^\+\s*fn\s+(test_\|it_)…`; idiomatic Rust marks tests with a `#[test]` attribute on an arbitrarily-named `fn` (indicatif: `fn basic_progress_bar()`). Extracted **zero** names → every validation fell back to recompiling the full cargo suite. (`it_` is Mocha, not Rust — copy-paste from JS) | `eval/languages/rust.py` | awk that arms on an added `#[test]` / `#[<path>::test]` line and takes the fn name from the next added line. POSIX-only (runs under the container's mawk). Goal #9, shipped. |
+| Profile `test_cmd` omits `--all-features`; test file is feature-gated | indicatif's `tests/render.rs` is `#![cfg(feature = "in_memory")]`; the `Indicatifdbd26eb18` profile inherits the bare `RustProfile.test_cmd = "cargo test --verbose"` (other Rust profiles in the same file *do* set `--all-features`). Result: `tests/render.rs` compiled to **`running 0 tests`** — 12 of 14 candidates put their tests there, so noop and oracle were byte-identical "ok" and the suite could not discriminate the feature. The seed smoke test caught it; without it, 8 tasks would have shipped to Stage 5 and *all* failed the v1.0 "test compiles, doesn't exercise feature" class. **Reusability impact: any repo whose feature-gated test files aren't reached by the profile's `test_cmd`.** | profile is authoritative; no per-repo override in CooperData | Ran with `--test-cmd "cargo test --verbose --all-features"` (matches indicatif's own CI). v1.4 candidate: probe the repo for `#![cfg(feature = …)]` at the top of test files and warn when the profile `test_cmd` wouldn't enable them. |
+| Login-shell PATH reset hides the toolchain from the agent | mini-swe-agent runs the generation/refine/combine agent's commands via `bash -lc`; `/etc/profile` resets `PATH`, dropping `/usr/local/cargo/bin`. `runner.sh` already sources `env.sh` so the *test run* worked — but the agent's **own** `cargo build`/`cargo check` calls hit `cargo: command not found`, so it could never iterate and burned all 50 steps → `LimitsExceeded` with an empty submission. 6 agents/~$1.40 wasted before the run was paused. **Reusability impact: every non-Python language whose toolchain lives off the default PATH — Rust (cargo), Go (`/usr/local/go/bin`), possibly JS — the agent's dev loop is broken even though Python's conda-on-PATH masked it.** | `eval/runners.py:install_runner_bundle` wrote env.sh + test_cmd + runner.sh but nothing for login shells | **(shipped)** `install_runner_bundle` now also bakes `/etc/profile.d/cooperdata.sh`, which sources `/etc/cooperdata/env.sh` — so login shells get the same language env runner.sh already had. Language-agnostic; baked at Stage 0. |
+| **`cargo` exit 101 conflated: collection-error vs test-failure** | `verify.py:COLLECTION_ERROR_EXIT_CODES` maps `cargo → 101` as "tests didn't load" (goal #15). But `cargo test` returns **101 for *both*** a compile/collection error **and** an ordinary test-assertion failure. So every Rust combine test-failure is tagged `combined_collection_error` — which goal #13 deliberately makes **not** strong-retry-eligible. Net effect: **Rust combine failures never get the strong-model retry**, even the ones that are genuine `combined_test_failure`s. Caught on task671: feature2's `orphan_limit` test *ran and failed an assertion* under the merge (`error: test failed, to rerun pass --test orphan_limit`) but was reported as `combined_collection_error`. | `eval/verify.py` exit-code classification | **(not yet shipped — proposed)** For `cargo`, don't classify on exit code alone; inspect output: `error[E\d+]` / `could not compile` / `running 0 tests` ⇒ collection error; `test result: FAILED` / `error: test failed, to rerun` ⇒ test failure. Then `combined_test_failure` becomes retry-eligible for Rust as intended. |
+
+#### Other indicatif observations
+
+- **Seed yield 8/13 = 62%** (5 failed: 4× exit 101, 1× exit 1 — oracle's
+  `cargo test --all-features` not green at those base commits; thin
+  1-line test patches over-represented among the failures). Healthy for
+  a first run.
+- **`_extract_new_test_functions` (`validator.py`) is still Python-only
+  but confirmed vestigial** — the universal `runner.sh` ignores its `$3`
+  output entirely; scoping is 100% `__scoped_test_cmd`. (See goal #9.)
+- **Smoke-test ROI, quantified.** The one-task smoke test (~15 min) caught
+  the `--all-features` discrimination gap *and* validated the cargo
+  parser. The `LimitsExceeded` PATH bug slipped past it only because the
+  smoke test exercised `runner.sh` directly, not the agent loop — worth
+  adding a one-step "agent can run the toolchain" check to the smoke
+  procedure.
+
+#### Empirical results — `console-rs/indicatif`, `--max-tasks 8 --target-features 3`
+
+```
+Stage 1 collect:  332 PRs → 324 instances (16 with non-empty test_patch)
+Stage 2 filter:   14 candidates (all touch tests/render.rs|multi-autodrop.rs)
+Stage 3 seed:     8/13 validated (62%)
+Stage 4 generate: 8 tasks → 3 survive with 2 features each; 5 pruned
+                  (single-feature). 13 Submitted / 66 agent runs (~20%,
+                  matches anyhow Rust-on-flash). $6.74.
+Stage 5 combine:  0/3 verified.
+                  - task395: combined ≡ feature2 → §5a subset-reject
+                    (feature1 ⊂ feature2 — both make the identical
+                    `use std::{fmt, mem}` edit; generate-stage distinctness
+                    miss, gate worked)
+                  - task628: all_features_valid=False + non-compiling merge
+                  - task671: both features valid + conflicting, but the
+                    merged Drop impl (f1) × max_orphan_lines cap (f2)
+                    genuinely changes behaviour → f2's orphan_limit test
+                    fails under the merge. Flash AND gemini-3-pro retries
+                    both fail; not a model-quality bug, a real feature
+                    interaction the spec/tests don't accommodate.
+Promotable:       0/8.  ~$10 total, ~2h wall.
+```
+
+**Takeaway.** Every quality gate fired correctly — subset-reject, per-feature
+validation, combined verification all did their job; they rejected
+everything because flash-on-Rust produces low-distinctness features and
+fragile merges. The two *blocking* bugs (Rust `__scoped_test_cmd`,
+login-shell PATH) are shipped. The remaining yield problem is model
+quality on Rust, not pipeline correctness — consistent with the anyhow
+run. For Rust, either budget for `gemini-3-pro` as the **generate** model
+(not just the combine retry) or accept ~0–1 promotable per 8 mined.
+
+### v1.3 — profile-drift class surfaced from `axios/axios` (2026-05-13)
+
+First run on `axios/axios` exposed a structural readiness gap that PIPELINE.md
+hadn't enumerated. Documenting here so v1.3 doesn't regress and future JS/TS
+runs have an escape hatch ready.
+
+| Class | What broke | Where | Fix |
+|---|---|---|---|
+| Profile-drift: `test_cmd` valid at profile pin but wrong for the actual PR window | SWE-smith profile for `axios/axios` pins commit `ef36347fb559` (2025-06-27) with `test_cmd="npm run test:mocha -- --verbose"`. axios's test infra churns mocha → vitest → mocha; the profile sits at a mocha-rollback commit, but **51 of 54 candidate PR base commits are vitest-era**. Every seed validation failed with `npm error Missing script: "test:mocha"`. **Reusability impact: any churn-y JS/TS repo will trip this — the profile's `test_cmd` is a constant string, but the per-PR-commit `package.json` evolves independently.** | profile is authoritative at `cooperdata.utils.test_cmd_for_repo` with no override path; pipeline CLI had no escape hatch | `--test-cmd` flag on both `convert_swesmith base` and the pipeline CLI; threads through `RepoConfig.test_cmd` and a module-level override registry (`utils._TEST_CMD_OVERRIDES`) so `test_cmd_for_repo(repo_name=...)` returns the pinned value. v1.4 candidate: per-PR-base auto-detect (probe `package.json` for known runners — mocha / vitest / jest / jasmine — and pick the first one present) |
+
+#### v1.3 goals updated
+
+18. **(shipped)** `--test-cmd` override at both `convert_swesmith base`
+    and pipeline CLI. Resolution order in `test_cmd_for_repo`: pipeline
+    override → SWE-smith `profile.test_cmd`. Documented in `RepoConfig`
+    and surfaced in the Stage 1 "Resolved:" log line with `(overridden)`
+    marker so reviewers see the deviation.
+19. **(future)** Per-PR-base test-runner auto-detect. Probe
+    `package.json` at `base_commit` for `test:mocha` / `test:vitest` /
+    `test:jest` (priority order); pick the first present script and skip
+    the candidate entirely if none match. Removes the need to pass
+    `--test-cmd` manually on churn-y repos.
+
+### v1.3 — JS-readiness gaps surfaced from `axios/axios` (2026-05-13)
+
+First run on a JavaScript repo exposed two structural blockers that
+PIPELINE.md hadn't enumerated. Fixed in this commit; documenting so
+v1.3 doesn't regress them and the next JS/TS repo run is one flag away
+from working.
+
+| Class | What broke | Where | Fix |
+|---|---|---|---|
+| JS runner.sh wipes `node_modules` on every invocation, with no install hook | `runner.sh` runs `git clean -fdx` between checkout and patches. `node_modules` is .gitignored, so it gets wiped on every run. Python repos survive (`pip install -e` lands in site-packages); Rust survives (`cargo test` rebuilds on demand); **JS has no equivalent self-heal** — `npm run <script>` does not install missing deps. Even with the right `test_cmd`, the test-runner binary isn't on disk. **Reusability impact: this is a flat blocker for every JS/TS repo until fixed.** | `cooperdata.eval.runners.UNIVERSAL_RUNNER_SH` had no install hook between patches and `eval $TEST_CMD`; `cooperdata.eval.languages.js.ENV_SETUP` had no `__prepare_runtime` function | Add `__prepare_runtime` shell-function hook in runner.sh, called after patches and before `__scoped_test_cmd`. JS env.sh implements it as `npm ci --no-audit --no-fund --silent` (fall back to `npm install --legacy-peer-deps` when the lockfile drifts from package.json — common after a test/feature patch). ~5-30s warm (`~/.npm` cache survives `git clean`), ~30-60s cold |
+| SWE-smith JS base image ships Node 18; modern vitest/rolldown needs Node 20+ | `vitest` 4.x's rolldown bundler imports `styleText` from `node:util`, which was added in Node 20.12. axios's vitest-era PR bases pin vitest 4.x. With the Node 18 binary at `/usr/local/bin/node` ahead of `/usr/bin/node` in PATH, even installing Node 22 from NodeSource leaves the old binary winning. **Reusability impact: every JS/TS repo whose pinned dev deps post-date Node 20 is blocked.** | `convert_repo_base` made no provision for the SWE-smith images' Node version vs. the repo's actual toolchain need | Stage 0 installs Node 22 LTS via NodeSource for `runner_type == "js"`, then symlinks `node`/`npm`/`npx` from `/usr/bin` → `/usr/local/bin` so the new binary wins PATH resolution. Idempotent (no-op if `/usr/bin/node` is already v22). |
+
+#### Other axios observations
+
+- **Per-task npm-install cost compounds in Stage 4.** Every validation
+  round in expand/decompose triggers a fresh `__prepare_runtime`. On
+  warm npm cache (`~/.npm` survives `git clean`) this is ~5-10s; cold
+  is ~30-60s. Stage 4 burns this 10-30× per task. Could be mitigated
+  by baking `node_modules` into the per-task image at Tier 2 *and*
+  relaxing `git clean` to preserve it — left for follow-up; the
+  always-reinstall path ships here.
+- **`install_cmd` from the JavaScriptProfile is `None`** (axios profile
+  has no `install_cmds` field). Stage 0's `convert_repo_base` therefore
+  does **not** pre-install deps in the cooperbench base image, even
+  though it could. Could shave the cold-cache cost off the first
+  per-task install by defaulting `install_cmd` to `npm install` for
+  JS profiles with empty `install_cmds`.
+
+#### v1.3 goals updated
+
+20. **(shipped)** `__prepare_runtime` hook in `UNIVERSAL_RUNNER_SH`,
+    called between patches and `__scoped_test_cmd`. JS env.sh
+    implements it as `npm ci || npm install --legacy-peer-deps`.
+    Pattern is language-agnostic — Rust/Go/Python don't define the
+    function, so `declare -F` skips it (no behaviour change for
+    shipping Python/Rust tasks).
+21. **(shipped)** Stage 0 installs Node 22 LTS via NodeSource for
+    `runner_type == "js"` and overrides `/usr/local/bin/node` to point
+    at the new binary, so JS tooling that needs Node 20+ (vitest 4.x,
+    rolldown, etc.) actually runs.
+22. **(future)** Bake `node_modules` into per-task image at Tier 2
+    (one `npm install` per task image, ~30-60s) AND teach `runner.sh`
+    to preserve `node_modules/` through `git clean`. Trades disk for a
+    ~10× per-task wall-clock win in Stage 4. Skipped here because the
+    always-reinstall path is simpler and correct.
+
+### v1.3 — repo suitability: entanglement, not size, predicts yield (surfaced from `Qix-/color`, 2026-05-14)
+
+The previous v1.3 cons are **readiness** problems — pipeline broken on
+a repo until fixed. The `Qix-/color` run surfaced a different category:
+the pipeline ran *correctly* end-to-end but the repo still yielded 0
+promotable tasks. Documenting this as a class so future runs don't
+re-discover it by spending Stage-4 budget on a poor-fit repo.
+
+| Class | What broke | Why size/file-count misled | Real predictor |
+|---|---|---|---|
+| Low-entanglement repo: features can't conflict | `Qix-/color` (one source file `index.js`, 48 merged PRs, 11 candidates after filter, 8 seeded) had **0 conflict pairs across all 8 tasks** in Stage 4 — every expand-agent's feature2 patch landed in a different method than feature1 and `git merge --no-ff` resolved cleanly. All 8 pruned at the `<2 features → drop` gate. $3.77 wasted on Stage 4 expand. | "Single file" sounded like "everything conflicts." It doesn't: `Color.prototype.hue() / .mix() / .lighten() / ...` are line-disjoint helpers. Adding a method touches different lines from modifying another method, so the conflict gate never fires regardless of how much the agent is prompted to "overlap with feature 1". The repo is a *bag of independent functions*, not a hot path. | **Entanglement**: do real PRs *churn the same regions* in the same files/functions? Skim `git log -p --follow <hot file>` for overlapping hunks across PRs. axios (rich entanglement around `dispatchRequest`, `mergeConfig`, interceptors) yielded 3 promotable tasks of 10; color (line-disjoint methods) yielded 0 of 8 with the same flags. |
+
+**This is a suitability finding, not a readiness one.** No code fix
+unlocks color — the all-pairs-conflict gate is a deliberate design
+contract (PIPELINE.md §"Design principles") and the agent really did
+its job (it submitted 8 feature.patches, each individually valid). The
+gate just isn't satisfiable on repos where source naturally factors
+into independent pieces.
+
+**Pre-flight predictor for future runs.** Before kicking off
+`--max-tasks 10` on a new repo, eyeball 2-3 random merged PRs and ask:
+do they touch overlapping line ranges in the same files (good), or
+each edit an independent helper / method / module (bad)? If most PRs
+are line-disjoint, the all-pairs-conflict gate can't be satisfied no
+matter how much you spend on expand — pick a more entangled repo or
+expect 0 yield. **Now documented in the pipeline skill's pre-flight
+checklist alongside the readiness items.**
+
+**Possible future work (not yet a v1.4 goal):** relax the conflict
+gate for low-entanglement repos — e.g. accept tasks where features
+merely *interact* (one feature's tests reference another's
+identifiers) without requiring textual conflict. Would broaden the
+addressable repo set but dilute the design contract; defer.
 
 ---
 

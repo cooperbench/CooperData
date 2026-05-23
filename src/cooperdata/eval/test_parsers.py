@@ -88,16 +88,36 @@ def _fallback_parse(output: str) -> dict[str, Status]:
 # Public API
 # ---------------------------------------------------------------------------
 
+# ANSI CSI escape sequences (SGR colours, cursor moves, etc). Vitest, mocha,
+# and most modern Node runners emit colour by default — `[32m✓[39m` wraps the
+# bullet that our regexes anchor on, so unstripped output silently parses
+# as zero matched tests. Strip these before regex matching.
+_ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+
+
+def _strip_ansi(s: str) -> str:
+    return _ANSI_RE.sub("", s)
+
+
 def parse_test_output(repo_name: str, output: str) -> dict[str, Status]:
     """Parse test output into {test_name: Status}.
 
     Uses SWE-smith's per-repo parser when available, falls back to regex.
+    ANSI escape codes are stripped before either parser runs.
     """
+    output = _strip_ansi(output)
     profile = find_swesmith_profile(repo_name=repo_name)
     if profile is not None:
         try:
             raw = profile.log_parser(output)
-            return {name: _normalize_status(v) for name, v in raw.items()}
+            if raw:
+                return {name: _normalize_status(v) for name, v in raw.items()}
+            # Empty result: profile parser exists but didn't recognise the
+            # output format (e.g. axios's mocha profile fed vitest verbose
+            # output). Fall through to the regex parser rather than reporting
+            # zero tests.
+            logger.debug("swesmith log_parser for %s returned empty — falling back",
+                         repo_name)
         except Exception as e:
             logger.warning("swesmith log_parser for %s failed: %s — falling back",
                            repo_name, e)

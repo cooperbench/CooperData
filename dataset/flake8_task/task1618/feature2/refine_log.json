@@ -1,0 +1,100 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/unit/test_options_config.py b/tests/unit/test_options_config.py\nindex 02dd218..d947336 100644\n--- a/tests/unit/test_options_config.py\n+++ b/tests/unit/test_options_config.py\n@@ -195,3 +195,79 @@ def test_parse_config_ignores_unknowns(tmp_path, opt_manager, caplog):\n def test_load_config_missing_file_raises_exception(capsys):\n     with pytest.raises(exceptions.ExecutionError):\n         config.load_config(\"foo.cfg\", [])\n+\n+def test_is_pyproject_toml_supported():\n+    # This should return True since tomli is installed in this environment\n+    assert config.is_pyproject_toml_supported() is True\n+\n+\n+def test_find_config_file_pyproject_toml(tmp_path):\n+    expected = tmp_path.joinpath(\"pyproject.toml\")\n+    expected.write_text(\"[tool.flake8]\\n\")\n+\n+    assert config._find_config_file(str(tmp_path)) == str(expected)\n+\n+\n+def test_find_config_file_pyproject_toml_no_section(tmp_path):\n+    tmp_path.joinpath(\"pyproject.toml\").write_text(\"[tool.other]\\n\")\n+\n+    assert config._find_config_file(str(tmp_path)) is None\n+\n+\n+def test_load_config_pyproject_toml(tmpdir):\n+    pyproject = tmpdir.join(\"pyproject.toml\")\n+    pyproject.write(\n+        \"[tool.flake8]\\n\"\n+        \"indent-size = 8\\n\"\n+        \"max-line-length = 88\\n\"\n+        \"show-source = true\\n\"\n+        \"ignore = ['E123', 'W503']\\n\"\n+    )\n+\n+    with tmpdir.as_cwd():\n+        cfg, cfg_dir = config.load_config(str(pyproject), [], isolated=False)\n+\n+    assert cfg.get(\"flake8\", \"indent-size\") == \"8\"\n+    assert cfg.getint(\"flake8\", \"max-line-length\") == 88\n+    assert cfg.getboolean(\"flake8\", \"show-source\") is True\n+    assert cfg.get(\"flake8\", \"ignore\") == \"E123,W503\"\n+    assert cfg_dir == str(tmpdir)\n+\n+\n+def test_load_config_pyproject_toml_malformed(tmpdir):\n+    pyproject = tmpdir.join(\"pyproject.toml\")\n+    pyproject.write(\"[tool.flake8]\\nindent-size = \")\n+\n+    with tmpdir.as_cwd():\n+        with pytest.raises(exceptions.ExecutionError) as excinfo:\n+            config.load_config(str(pyproject), [], isolated=False)\n+    assert \"Error parsing\" in str(excinfo.value)\n+\n+\n+def test_load_config_pyproject_toml_not_dict(tmpdir):\n+    pyproject = tmpdir.join(\"pyproject.toml\")\n+    pyproject.write(\"[tool]\\nflake8 = 1\\n\")\n+\n+    with tmpdir.as_cwd():\n+        with pytest.raises(exceptions.ExecutionError) as excinfo:\n+            config.load_config(str(pyproject), [], isolated=False)\n+    assert \"must be a dictionary\" in str(excinfo.value)\n+\n+\n+def test_is_pyproject_config_no_tomli(tmp_path, monkeypatch):\n+    monkeypatch.setattr(config, \"tomli\", None)\n+    pyproject = tmp_path.joinpath(\"pyproject.toml\")\n+    pyproject.write_text(\"[tool.flake8]\\n\")\n+\n+    assert config._is_pyproject_config(str(pyproject)) is False\n+\n+\n+def test_load_config_pyproject_no_tomli(tmpdir, monkeypatch):\n+    monkeypatch.setattr(config, \"tomli\", None)\n+    pyproject = tmpdir.join(\"pyproject.toml\")\n+    pyproject.write(\"[tool.flake8]\\n\")\n+\n+    with tmpdir.as_cwd():\n+        with pytest.raises(exceptions.ExecutionError) as excinfo:\n+            config.load_config(str(pyproject), [], isolated=False)\n+    assert \"tomli is required\" in str(excinfo.value)\ndiff --git a/tests/unit/test_pyproject_search.py b/tests/unit/test_pyproject_search.py\nnew file mode 100644\nindex 0000000..2814c36\n--- /dev/null\n+++ b/tests/unit/test_pyproject_search.py\n@@ -0,0 +1,23 @@\n+import os\n+import pytest\n+from flake8.options import config\n+\n+def test_find_config_file_pyproject_no_section_continues_to_parent(tmp_path):\n+    parent = tmp_path\n+    child = parent / \"child\"\n+    child.mkdir()\n+    parent_config = parent / \".flake8\"\n+    parent_config.write_text(\"[flake8]\\nmax-line-length = 99\\n\")\n+    child_pyproject = child / \"pyproject.toml\"\n+    child_pyproject.write_text(\"[tool.other]\\n\")\n+    found_config = config._find_config_file(str(child))\n+    assert found_config == str(parent_config)\n+\n+def test_find_config_file_pyproject_no_section_continues_in_same_dir(tmp_path):\n+    directory = tmp_path\n+    setup_cfg = directory / \"setup.cfg\"\n+    setup_cfg.write_text(\"[flake8]\\nmax-line-length = 99\\n\")\n+    pyproject = directory / \"pyproject.toml\"\n+    pyproject.write_text(\"[tool.other]\\n\")\n+    found_config = config._find_config_file(str(directory))\n+    assert found_config == str(setup_cfg)\n",
+  "agent_cost": 0.1365457,
+  "agent_steps": 28,
+  "critic_cost": 0.1932902,
+  "original_unpinned": 1,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 1,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "It should be updated to support pyproject.toml as well",
+        "is_pinned": true,
+        "evidence": "test_find_config_file_pyproject_toml: verifies that pyproject.toml is recognized as a config file.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "specifically looking for configuration under the [tool.flake8] table.",
+        "is_pinned": true,
+        "evidence": "test_load_config_pyproject_toml: verifies that settings are correctly extracted from the [tool.flake8] table.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When searching for a configuration file automatically, pyproject.toml should be included in the search order.",
+        "is_pinned": true,
+        "evidence": "test_find_config_file_pyproject_toml: verifies that the automatic search finds pyproject.toml.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "A pyproject.toml file should only be considered a valid Flake8 configuration if it contains a [tool.flake8] section.",
+        "is_pinned": true,
+        "evidence": "test_find_config_file_pyproject_toml_no_section: verifies that a file without the section is ignored.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If the file exists but lacks this section, the search should continue to the next candidate or parent directory as usual.",
+        "is_pinned": true,
+        "evidence": "test_find_config_file_pyproject_no_section_continues_to_parent: verifies that search moves to parent directory if the section is missing.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "TOML parsing should be handled by the tomli library.",
+        "is_pinned": true,
+        "evidence": "test_load_config_pyproject_no_tomli: verifies that the system explicitly checks for tomli and fails with a specific message if it is missing.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The [tool.flake8] table should be mapped to a flake8 section in the config parser.",
+        "is_pinned": true,
+        "evidence": "test_load_config_pyproject_toml: verifies that settings are accessed via the 'flake8' section in the resulting config object.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "TOML lists should be converted to comma-separated strings (e.g., ignore = [\"E123\", \"W503\"] becomes ignore = E123,W503).",
+        "is_pinned": true,
+        "evidence": "test_load_config_pyproject_toml: verifies that the 'ignore' list is converted to a CSV string.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Other types (booleans, integers) should be converted to their string representations to maintain compatibility with existing option handling.",
+        "is_pinned": true,
+        "evidence": "test_load_config_pyproject_toml: verifies that integers are stored as strings (cfg.get returns '8').",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If a .toml file is explicitly provided via the --config command line option but tomli is not installed, an ExecutionError should be raised.",
+        "is_pinned": true,
+        "evidence": "test_load_config_pyproject_no_tomli: verifies ExecutionError is raised when tomli is missing for an explicit config.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If the [tool.flake8] entry in a TOML file is not a table (dictionary), an ExecutionError should be raised.",
+        "is_pinned": true,
+        "evidence": "test_load_config_pyproject_not_dict: verifies ExecutionError when tool.flake8 is an integer instead of a table.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Any syntax errors encountered while parsing a TOML file should result in an ExecutionError with a descriptive message.",
+        "is_pinned": true,
+        "evidence": "test_load_config_pyproject_toml_malformed: verifies ExecutionError and descriptive message for malformed TOML.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "A new helper function is_pyproject_toml_supported() should be available to indicate whether the environment has the necessary dependencies (tomli) to process TOML configuration.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Add a test that mocks tomli as None and asserts that is_pyproject_toml_supported() returns False."
+      }
+    ],
+    "claims_total": 13,
+    "claims_pinned": 12,
+    "claims_unpinned": 1,
+    "cost": 0.1932902,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

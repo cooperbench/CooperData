@@ -1,0 +1,170 @@
+{
+  "task": "pyparsing_task/task413",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 90,
+      "test_lines": 33,
+      "files_modified": [
+        "pyparsing/core.py"
+      ],
+      "description": "**Title**: Literal should use __new__ as a factory for optimized subclasses\n\nCurrently, `Literal` performs performance optimization for single-character strings by manually overwriting its `__class__` attribute during initialization. This logic should be moved into `__new__` to allow `Literal` to ac\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 54,
+      "test_lines": 59,
+      "files_modified": [
+        "pyparsing/core.py"
+      ],
+      "description": "**Title**: Literal class should support case-insensitive matching\n\nThe `Literal` class is currently always case-sensitive. While `CaselessLiteral` exists in some contexts, the base `Literal` class lacks a built-in toggle to ignore case during matching.\n\n`Literal` should accept a new boolean keyword \u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 35,
+      "test_lines": 68,
+      "files_modified": [
+        "pyparsing/core.py"
+      ],
+      "description": "**Title**: Literal should support stripping whitespace from matched results\n\nCurrently, `Literal` matches a string exactly and returns the matched text as-is. In scenarios where `leave_whitespace()` is used, literals that include padding whitespace return that padding in the resulting tokens.\n\nThe `\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-18T14:43:49",
+      "cost": 0.1085079,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Add a 'caseless' parameter to the Literal class in pyparsing/core.py. This should modify Literal.__init__ to accept the new parameter and Literal.parseImpl to perform case-insensitive matching when caseless=True.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-18T14:47:41",
+      "cost": 0.0042455,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": \"feature 1\",\n      \"f2\": \"feature 2\",\n      \"verdict\": \"rich\",\n      \"justification\": \"The agents must coordinate on the signature and logic of the new __new__ factory method, as the caseless flag introduced by Feature 2 directly impacts the subclass selection logic moved to __new__ by Feature 1.\"\n    }\n  ],\n  \"overall\": \"The pair presents a strong architectural conflict where a new functional parameter (caseless) must be integrated into a structural refactoring (factory pattern via __new__).\",\n  \"suggestion\": \"Expand the benchmark with this pair as it requires agents to communicate about API changes and internal logic migration.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-18T14:47:51",
+      "cost": 0.037361599999999995,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "weak_tests_after_refinement",
+      "failure_detail": "Conflicts with: [1, 2]",
+      "hints_given": "Add a 'full_word' parameter to the Literal class in pyparsing/core.py. This should modify Literal.__init__ to accept the new parameter and Literal.parseImpl to ensure the match is not immediately followed by an alphanumeric character (i.e., it's a complete word). This will require updating the logic in parseImpl to check the character following the match.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-18T14:53:48",
+      "cost": 0.13903844999999998,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Add a 'strip_whitespace' boolean parameter to the Literal class in pyparsing/core.py. This should modify Literal.__init__ to accept the parameter and Literal.parseImpl to strip leading/trailing whitespace from the matched string if strip_whitespace=True. Ensure that the tests verify both the matching behavior and the returned string value. This will conflict with Feature 1's __new__ factory and Feature 2's caseless logic in parseImpl.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-18T15:03:47",
+      "cost": 0.0084665,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Feature 1 refactors Literal into a factory using __new__, which fundamentally changes where the optimization logic modified by Feature 2 must reside.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Feature 1's structural move to a factory pattern forces Feature 3 to integrate its new 'strip_whitespace' flag into the __new__ method instead of the original __init__ logic.\"\n    },\n    {\n      \"f2\": 2,\n      \"f3\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features introduce new parameters that must be merged into the same constructor and combined within the core parseImpl logic to support both caseless matching and result stripping.\"\n    }\n  ],\n  \"overall\": \"This set of features is highly effective for testing coordination because it combines a major structural refactor (factory pattern) with multiple functional extensions that all target the same optimization and execution paths.\",\n  \"suggestion\": \"The current features are strong; you could expand the benchmark by applying similar logic-heavy flags to the 'Keyword' or 'CaselessKeyword' classes to test if agents can maintain consistency across related classes.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-18T15:04:02",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "The current set of 3 features provides 3 high-quality, 'rich' conflicting pairs. All features modify the same core logic in the Literal class, combining a structural refactoring (factory pattern via __new__) with functional extensions (caseless matching and whitespace stripping). This creates dense, semantic conflicts that require genuine coordination between agents. The quality assessment confirms the richness of these interactions, and the feature count meets the target.",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.31547544999999994,
+  "consecutive_failures": 0,
+  "final_feature_count": 3,
+  "conflict_pairs": 3,
+  "total_pairs": 3
+}

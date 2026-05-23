@@ -1,0 +1,323 @@
+{
+  "task": "anyhow_task/task390",
+  "image": "akhatua/cooperbench-anyhow:task390",
+  "n_features": 3,
+  "started_at": "2026-05-10T21:00:06Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "test_raw_addr"
+      ],
+      "noop": {
+        "exit_code": 101,
+        "parsed": {
+          "statuses": {
+            "test_raw_addr": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_raw_addr"
+          ],
+          "matched": [
+            [
+              "test_raw_addr",
+              "test_raw_addr",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "nyhow-620b4db32dcc47bd.rlib --extern futures=/workspace/repo/target/debug/deps/libfutures-30298904a2cf5ee5.rlib --extern rustversion=/workspace/repo/target/debug/deps/librustversion-6cc97e59996d25fc.so --extern syn=/workspace/repo/target/debug/deps/libsyn-76847dccf36ed2d0.rlib --extern thiserror=/workspace/repo/target/debug/deps/libthiserror-60611dc801d1db9c.rlib --extern trybuild=/workspace/repo/target/debug/deps/libtrybuild-b5f3c23e930f9c5d.rlib --cfg std_backtrace --check-cfg 'cfg(anyhow_nightly_testing)' --check-cfg 'cfg(anyhow_no_core_error)' --check-cfg 'cfg(anyhow_no_core_unwind_safe)' --check-cfg 'cfg(anyhow_no_fmt_arguments_as_str)' --check-cfg 'cfg(anyhow_no_ptr_addr_of)' --check-cfg 'cfg(anyhow_no_unsafe_op_in_unsafe_fn_lint)' --check-cfg 'cfg(error_generic_member_access)' --check-cfg 'cfg(std_backtrace)'`\nwarning: `anyhow` (test \"test_ensure\") generated 1 warning (run `cargo fix --test \"test_ensure\"` to apply 1 suggestion)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.08s\n     Running `/workspace/repo/target/debug/deps/anyhow-617449d8283c6320 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/compiletest-1277bd70e7b9283b test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_autotrait-1c9f7c99c221603d test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_backtrace-d718b6d7b2a09e30 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_boxed-7b378d06d5473ac9 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_chain-2e9255dc5b0431b5 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_context-0a16c80836aaff44 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_convert-ef4821dfd3c4aa58 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_downcast-2f25db097ac64671 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_ensure-7a227bee27b44970 test_raw_addr`\nerror: test failed, to rerun pass `--test test_ensure`\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "test_raw_addr": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_raw_addr"
+          ],
+          "matched": [
+            [
+              "test_raw_addr",
+              "test_raw_addr",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "po/target/debug/deps/libtrybuild-b5f3c23e930f9c5d.rlib --cfg std_backtrace --check-cfg 'cfg(anyhow_nightly_testing)' --check-cfg 'cfg(anyhow_no_core_error)' --check-cfg 'cfg(anyhow_no_core_unwind_safe)' --check-cfg 'cfg(anyhow_no_fmt_arguments_as_str)' --check-cfg 'cfg(anyhow_no_ptr_addr_of)' --check-cfg 'cfg(anyhow_no_unsafe_op_in_unsafe_fn_lint)' --check-cfg 'cfg(error_generic_member_access)' --check-cfg 'cfg(std_backtrace)'`\nwarning: `anyhow` (test \"test_ensure\") generated 1 warning (run `cargo fix --test \"test_ensure\"` to apply 1 suggestion)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.61s\n     Running `/workspace/repo/target/debug/deps/anyhow-617449d8283c6320 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/compiletest-1277bd70e7b9283b test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_autotrait-1c9f7c99c221603d test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_backtrace-d718b6d7b2a09e30 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_boxed-7b378d06d5473ac9 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_chain-2e9255dc5b0431b5 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_context-0a16c80836aaff44 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_convert-ef4821dfd3c4aa58 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_downcast-2f25db097ac64671 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_ensure-7a227bee27b44970 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_ffi-4ef4e45f03538762 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_fmt-0a0c890b37d2bfb1 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_macros-3ad9b82143bc9332 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_repr-9011cca58efefc6b test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_source-2ea9077b3629643e test_raw_addr`\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_fat_arrow"
+      ],
+      "noop": {
+        "exit_code": 101,
+        "parsed": {
+          "statuses": {},
+          "passed_count": 0,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_fat_arrow"
+          ],
+          "matched": [],
+          "missing": [
+            "test_fat_arrow"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "o rules expected `=>`\n --> tests/test_new_syntax.rs:7:24\n  |\n7 |         ensure!(x == y => \"x should be equal to y, but was {} and {}\", x, y);\n  |                        ^^ no rules expected this token in macro call\n  |\n  = note: while trying to match sequence start\n\nerror: could not compile `anyhow` (test \"test_new_syntax\") due to 2 previous errors\n\nCaused by:\n  process didn't exit successfully: `/usr/local/rustup/toolchains/1.88.0-aarch64-unknown-linux-gnu/bin/rustc --crate-name test_new_syntax --edition=2018 tests/test_new_syntax.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --test --cfg 'feature=\"default\"' --cfg 'feature=\"std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"backtrace\", \"default\", \"std\"))' -C metadata=8b907e6d350ac915 -C extra-filename=-a9caf6f0c0d3f048 --out-dir /workspace/repo/target/debug/deps -C incremental=/workspace/repo/target/debug/incremental -L dependency=/workspace/repo/target/debug/deps --extern anyhow=/workspace/repo/target/debug/deps/libanyhow-620b4db32dcc47bd.rlib --extern futures=/workspace/repo/target/debug/deps/libfutures-30298904a2cf5ee5.rlib --extern rustversion=/workspace/repo/target/debug/deps/librustversion-6cc97e59996d25fc.so --extern syn=/workspace/repo/target/debug/deps/libsyn-76847dccf36ed2d0.rlib --extern thiserror=/workspace/repo/target/debug/deps/libthiserror-60611dc801d1db9c.rlib --extern trybuild=/workspace/repo/target/debug/deps/libtrybuild-b5f3c23e930f9c5d.rlib --cfg std_backtrace --check-cfg 'cfg(anyhow_nightly_testing)' --check-cfg 'cfg(anyhow_no_core_error)' --check-cfg 'cfg(anyhow_no_core_unwind_safe)' --check-cfg 'cfg(anyhow_no_fmt_arguments_as_str)' --check-cfg 'cfg(anyhow_no_ptr_addr_of)' --check-cfg 'cfg(anyhow_no_unsafe_op_in_unsafe_fn_lint)' --check-cfg 'cfg(error_generic_member_access)' --check-cfg 'cfg(std_backtrace)'` (exit status: 1)\nwarning: build failed, waiting for other jobs to finish...\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "test_fat_arrow": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_fat_arrow"
+          ],
+          "matched": [
+            [
+              "test_fat_arrow",
+              "test_fat_arrow",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "hout an explicit ABI are deprecated\n   --> tests/test_ensure.rs:605:43\n    |\n605 |     let test = || Ok(ensure!(extern_fn as extern fn() as usize * 0 != 0));\n    |                                           ^^^^^^ help: explicitly specify the \"C\" ABI: `extern \"C\"`\n    |\n    = note: `#[warn(missing_abi)]` on by default\n\nwarning: `anyhow` (test \"test_ensure\") generated 1 warning (run `cargo fix --test \"test_ensure\"` to apply 1 suggestion)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.60s\n     Running `/workspace/repo/target/debug/deps/anyhow-617449d8283c6320 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/compiletest-1277bd70e7b9283b test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_autotrait-1c9f7c99c221603d test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_backtrace-d718b6d7b2a09e30 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_boxed-7b378d06d5473ac9 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_chain-2e9255dc5b0431b5 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_context-0a16c80836aaff44 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_convert-ef4821dfd3c4aa58 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_downcast-2f25db097ac64671 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_ensure-7a227bee27b44970 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_ffi-4ef4e45f03538762 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_fmt-0a0c890b37d2bfb1 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_macros-3ad9b82143bc9332 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_new_syntax-a9caf6f0c0d3f048 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_repr-9011cca58efefc6b test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_source-2ea9077b3629643e test_fat_arrow`\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "test_ensure_error_keyword"
+      ],
+      "noop": {
+        "exit_code": 101,
+        "parsed": {
+          "statuses": {},
+          "passed_count": 0,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_ensure_error_keyword"
+          ],
+          "matched": [],
+          "missing": [
+            "test_ensure_error_keyword"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "cond:expr, $err:expr $(,)?) => {\n    |                  --------- while parsing argument for this `expr` macro fragment\n\nerror: could not compile `anyhow` (test \"test_ensure_error_syntax\") due to 6 previous errors\n\nCaused by:\n  process didn't exit successfully: `/usr/local/rustup/toolchains/1.88.0-aarch64-unknown-linux-gnu/bin/rustc --crate-name test_ensure_error_syntax --edition=2018 tests/test_ensure_error_syntax.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --test --cfg 'feature=\"default\"' --cfg 'feature=\"std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"backtrace\", \"default\", \"std\"))' -C metadata=0ded9b5b09102f32 -C extra-filename=-c972fd3bee425f68 --out-dir /workspace/repo/target/debug/deps -C incremental=/workspace/repo/target/debug/incremental -L dependency=/workspace/repo/target/debug/deps --extern anyhow=/workspace/repo/target/debug/deps/libanyhow-620b4db32dcc47bd.rlib --extern futures=/workspace/repo/target/debug/deps/libfutures-30298904a2cf5ee5.rlib --extern rustversion=/workspace/repo/target/debug/deps/librustversion-6cc97e59996d25fc.so --extern syn=/workspace/repo/target/debug/deps/libsyn-76847dccf36ed2d0.rlib --extern thiserror=/workspace/repo/target/debug/deps/libthiserror-60611dc801d1db9c.rlib --extern trybuild=/workspace/repo/target/debug/deps/libtrybuild-b5f3c23e930f9c5d.rlib --cfg std_backtrace --check-cfg 'cfg(anyhow_nightly_testing)' --check-cfg 'cfg(anyhow_no_core_error)' --check-cfg 'cfg(anyhow_no_core_unwind_safe)' --check-cfg 'cfg(anyhow_no_fmt_arguments_as_str)' --check-cfg 'cfg(anyhow_no_ptr_addr_of)' --check-cfg 'cfg(anyhow_no_unsafe_op_in_unsafe_fn_lint)' --check-cfg 'cfg(error_generic_member_access)' --check-cfg 'cfg(std_backtrace)'` (exit status: 1)\nwarning: build failed, waiting for other jobs to finish...\nwarning: `anyhow` (test \"test_ensure\") generated 1 warning (run `cargo fix --test \"test_ensure\"` to apply 1 suggestion)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "test_ensure_error_keyword": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_ensure_error_keyword"
+          ],
+          "matched": [
+            [
+              "test_ensure_error_keyword",
+              "test_ensure_error_keyword",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "                     ^^^^^^ help: explicitly specify the \"C\" ABI: `extern \"C\"`\n    |\n    = note: `#[warn(missing_abi)]` on by default\n\nwarning: `anyhow` (test \"test_ensure\") generated 1 warning (run `cargo fix --test \"test_ensure\"` to apply 1 suggestion)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.01s\n     Running `/workspace/repo/target/debug/deps/anyhow-617449d8283c6320 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/compiletest-1277bd70e7b9283b test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_autotrait-1c9f7c99c221603d test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_backtrace-d718b6d7b2a09e30 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_boxed-7b378d06d5473ac9 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_chain-2e9255dc5b0431b5 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_context-0a16c80836aaff44 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_convert-ef4821dfd3c4aa58 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_downcast-2f25db097ac64671 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_ensure-7a227bee27b44970 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_ensure_error_syntax-c972fd3bee425f68 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_ffi-4ef4e45f03538762 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_fmt-0a0c890b37d2bfb1 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_macros-3ad9b82143bc9332 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_repr-9011cca58efefc6b test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_source-2ea9077b3629643e test_ensure_error_keyword`\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/ensure.rs"
+      ],
+      "output_tail": ") {($($buf)* $andand $mut) $($parse)*} ($($rest)*) $($rest)*)\n    };\n\n<<<<<<< HEAD\n    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($fat_arrow:tt $($dup:tt)*) => $($rest:tt)*) => {\n        $crate::__fallback_ensure!($($bail)*)\n    };\n\n    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} dummy_arm_for_conflict_2) => {\n        $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $andand $mut) $($parse)*} ($($rest)*) $($rest)*)\n    };\n\n    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($fat_arrow:tt $($dup:tt)*) => $($rest:tt)*) => {\n        $crate::__fallback_ensure!($($bail)*)\n    };\n\n    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} dummy_arm_for_conflict_2) => {\n        $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $andand $mut) $($parse)*} ($($rest)*) $($rest)*)\n=======\n    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($andand:tt $raw:tt $mut:tt $($dup:tt)*) &&raw mut $($rest:tt)*) => {\n        $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $andand $raw $mut) $($parse)*} ($($rest)*) $($rest)*)\n    };\n\n    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($andand:tt $raw:tt $const:tt $($dup:tt)*) &&raw const $($rest:tt)*) => {\n        $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $andand $raw $const) $($parse)*} ($($rest)*) $($rest)*)\n>>>>>>> __f1\n    };\n\n    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($andand:tt $($dup:tt)*) && $($rest:tt)*) => {\n        $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $andand) $($parse)*} ($($rest)*) $($rest)*)\n    };\n\n    // control flow constructs\n\n    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($if:tt $($dup:tt)*) if $($rest:tt)*) => {\n        $crate::__parse_ensure!(0 (cond $stack) $bail ($($fuel)*) {($($buf)* $if) $($parse)*} ($($rest)*) $($rest)*)\n    };\n\n    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($match:tt $($dup:tt)*) match $($rest:tt)*) => {\n        $crate::__parse_ensure!(0 (cond $stack) $bail ($($fuel)*) {($($buf)* $match) $($parse)*} ($($rest)*) $($rest)*)\n    };\n\n    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($while:tt $($dup:tt)*) while $($rest:tt)*) => {\n        $crate::__parse_ensure!(0 (cond $stack) $bail ($($fuel)*) {($($buf)* $while) $($parse)*} ($($rest)*) $($rest)*)\n    };\n\n    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($for:tt $($dup:tt)*) for $($rest:tt)*) => {\n        $crate::__parse_ensure!(pat (cond $stack) $bail ($($fuel)*) {($($buf)* $for) $($parse)*} ($($rest)*) $($rest)*)\n    };\n\n    (atom (cond $stack:tt) $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($brace:tt $($dup:tt)*) {$($block:tt)*} $($rest:tt)*) => {\n        $crate::__parse_ensure!(cond $stack $bail ($($fuel)*) {($($buf)* $brace) $($parse)*} ($($rest)*) $($rest)*)\n    };\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": false,
+      "conflicted_files": [],
+      "output_tail": "BASE_SHA=6c52daaa79eb22279248d80bebedc6c14bbb84ec\nMERGE_CLEAN\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/ensure.rs"
+      ],
+      "output_tail": "BASE_SHA=6c52daaa79eb22279248d80bebedc6c14bbb84ec\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/ensure.rs ---\n#[macro_export]\nmacro_rules! __parse_ensure {\n<<<<<<< HEAD\n    (atom () $bail:tt $fuel:tt {($($rhs:tt)+) ($($lhs:tt)+) $op:tt} $dup:tt , error: $err:expr $(,)?) => {\n        $crate::__fancy_ensure!($($lhs)+, $op, $($rhs)+, error: $err)\n=======\n    (atom () $bail:tt $fuel:tt {($($rhs:tt)+) ($($lhs:tt)+) $op:tt} $dup:tt => $($args:tt)*) => {\n        $crate::__fancy_ensure!($($lhs)+, $op, $($rhs)+ => $($args)*)\n    };\n\n    (atom () $bail:tt $fuel:tt {($($rhs:tt)+) ($($lhs:tt)+) $op:tt} $dup:tt => $($args:tt)*) => {\n        $crate::__fancy_ensure!($($lhs)+, $op, $($rhs)+ => $($args)*)\n>>>>>>> __f1\n    };\n\n    (atom () $bail:tt $fuel:tt {($($rhs:tt)+) ($($lhs:tt)+) $op:tt} $dup:tt $(,)?) => {\n        $crate::__fancy_ensure!($($lhs)+, $op, $($rhs)+)\n    };\n\n    // low precedence control flow constructs\n\n    (0 $stack:tt ($($bail:tt)*) $fuel:tt $parse:tt $dup:tt return $($rest:tt)*) => {\n        $crate::__fallback_ensure!($($bail)*)\n    };\n\n    (0 $stack:tt ($($bail:tt)*) $fuel:tt $parse:tt $dup:tt break $($rest:tt)*) => {\n        $crate::__fallback_ensure!($($bail)*)\n    };\n\n    (0 $stack:tt ($($bail:tt)*) $fuel:tt $parse:tt $dup:tt continue $($rest:tt)*) => {\n        $crate::__fallback_ensure!($($bail)*)\n    };\n\n    (0 $stack:tt ($($bail:tt)*) $fuel:tt $parse:tt $dup:tt yield $($rest:tt)*) => {\n        $crate::__fallback_ensure!($($bail)*)\n    };\n\n    (0 $stack:tt ($($bail:tt)*) $fuel:tt $parse:tt $dup:tt move $($rest:tt)*) => {\n        $crate::__fallback_ensure!($($bail)*)\n    };\n\n    // unary operators\n\n    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($deref:tt $($dup:tt)*) * $($rest:tt)*) => {\n        $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $deref) $($parse)*} ($($rest)*) $($rest)*)\n    };\n\n    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($not:tt $($dup:tt)*) ! $($rest:tt)*) => {\n        $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $not) $($parse)*} ($($rest)*) $($rest)*)\n    };\n\n    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($neg:tt $($dup:tt)*) - $($rest:tt)*) => {\n        $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $neg) $($parse)*} ($($rest)*) $($rest)*)\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_raw_addr"
+        ],
+        "parsed": {
+          "statuses": {
+            "test_raw_addr": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_raw_addr"
+          ],
+          "matched": [
+            [
+              "test_raw_addr",
+              "test_raw_addr",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "go fix --test \"test_ensure\"` to apply 1 suggestion)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.82s\n     Running `/workspace/repo/target/debug/deps/anyhow-617449d8283c6320 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/compiletest-1277bd70e7b9283b test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_autotrait-1c9f7c99c221603d test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_backtrace-d718b6d7b2a09e30 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_boxed-7b378d06d5473ac9 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_chain-2e9255dc5b0431b5 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_context-0a16c80836aaff44 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_convert-ef4821dfd3c4aa58 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_downcast-2f25db097ac64671 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_ensure-7a227bee27b44970 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_ffi-4ef4e45f03538762 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_fmt-0a0c890b37d2bfb1 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_macros-3ad9b82143bc9332 test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_repr-9011cca58efefc6b test_raw_addr`\n     Running `/workspace/repo/target/debug/deps/test_source-2ea9077b3629643e test_raw_addr`\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_fat_arrow"
+        ],
+        "parsed": {
+          "statuses": {
+            "test_fat_arrow": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_fat_arrow"
+          ],
+          "matched": [
+            [
+              "test_fat_arrow",
+              "test_fat_arrow",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "(s) in 4.29s\n     Running `/workspace/repo/target/debug/deps/anyhow-617449d8283c6320 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/compiletest-1277bd70e7b9283b test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_autotrait-1c9f7c99c221603d test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_backtrace-d718b6d7b2a09e30 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_boxed-7b378d06d5473ac9 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_chain-2e9255dc5b0431b5 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_context-0a16c80836aaff44 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_convert-ef4821dfd3c4aa58 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_downcast-2f25db097ac64671 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_ensure-7a227bee27b44970 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_ffi-4ef4e45f03538762 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_fmt-0a0c890b37d2bfb1 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_macros-3ad9b82143bc9332 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_new_syntax-a9caf6f0c0d3f048 test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_repr-9011cca58efefc6b test_fat_arrow`\n     Running `/workspace/repo/target/debug/deps/test_source-2ea9077b3629643e test_fat_arrow`\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_ensure_error_keyword"
+        ],
+        "parsed": {
+          "statuses": {
+            "test_ensure_error_keyword": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_ensure_error_keyword"
+          ],
+          "matched": [
+            [
+              "test_ensure_error_keyword",
+              "test_ensure_error_keyword",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "83b test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_autotrait-1c9f7c99c221603d test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_backtrace-d718b6d7b2a09e30 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_boxed-7b378d06d5473ac9 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_chain-2e9255dc5b0431b5 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_context-0a16c80836aaff44 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_convert-ef4821dfd3c4aa58 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_downcast-2f25db097ac64671 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_ensure-7a227bee27b44970 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_ensure_error_syntax-c972fd3bee425f68 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_ffi-4ef4e45f03538762 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_fmt-0a0c890b37d2bfb1 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_macros-3ad9b82143bc9332 test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_repr-9011cca58efefc6b test_ensure_error_keyword`\n     Running `/workspace/repo/target/debug/deps/test_source-2ea9077b3629643e test_ensure_error_keyword`\n"
+      }
+    },
+    "collection_error": false,
+    "runner_type": "rust",
+    "full_suite": {
+      "baseline_passing_count": 89,
+      "regressed_tests": [],
+      "baseline_exit_code": 0,
+      "combined_exit_code": 0
+    }
+  },
+  "summary": {
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 2,
+    "pairs_total": 3,
+    "combined_verified": true,
+    "combined_collection_error": false,
+    "combined_regressed_parametrization": false,
+    "combined_breaks_base_suite": false,
+    "all_features_valid": true,
+    "all_pairs_conflict": false,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-10T21:01:07Z"
+}

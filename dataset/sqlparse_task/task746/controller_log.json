@@ -1,0 +1,155 @@
+{
+  "task": "sqlparse_task/task746",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 12,
+      "test_lines": 19,
+      "files_modified": [
+        "sqlparse/engine/grouping.py"
+      ],
+      "description": "**Title**: group_order fails to group identifiers with ASC/DESC keywords in nested expressions\n\nThe `group_order` logic currently groups identifiers and their associated ordering keywords (`ASC` or `DESC`) at the top level of a token list, but it fails to do so when they appear inside nested structu\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 36,
+      "test_lines": 70,
+      "files_modified": [
+        "sqlparse/engine/grouping.py"
+      ],
+      "description": "**Title**: group_order should include COLLATE tokens in Identifier groups\n\nCurrently, the grouping engine identifies `ASC` and `DESC` keywords and groups them with their preceding identifiers or numbers. However, it does not handle the `COLLATE` keyword. This results in fragmented tokens when a coll\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 23,
+      "test_lines": 93,
+      "files_modified": [
+        "sqlparse/engine/grouping.py"
+      ],
+      "description": "**Title**: Group NULLS FIRST and NULLS LAST keywords in ORDER BY clauses\n\nIn SQL, `ORDER BY` clauses can include `NULLS FIRST` or `NULLS LAST` to specify how null values are sorted. Currently, `sqlparse` only groups identifiers with ordering keywords like `ASC` and `DESC`. It should be updated to al\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T21:01:35",
+      "cost": 0.21319200000000005,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "weak_tests_after_refinement",
+      "failure_detail": "Conflicts with: [1]",
+      "hints_given": "Target sqlparse/engine/grouping.py, specifically the group_order function or related logic that handles ORDER BY clauses. Consider adding support for NULLS FIRST/LAST keywords which often appear alongside ASC/DESC in ORDER BY expressions. This should overlap with the logic modified by feature1.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T21:10:39",
+      "cost": 0.20529044999999999,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target sqlparse/engine/grouping.py. Modify the group_order function to support the COLLATE keyword within ORDER BY clauses (e.g., \"ORDER BY column COLLATE 'utf8_bin' ASC\"). This should involve the same token-scanning loop that feature 1 modifies for ASC/DESC. Ensure the implementation handles COLLATE appearing before or after ASC/DESC and within nested expressions. Provide comprehensive tests including complex ORDER BY clauses with multiple columns and mixed COLLATE/ASC/DESC keywords.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-10T21:20:34",
+      "cost": 0.002615,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the same function's decorator and internal logic, requiring agents to reconcile different recursion strategies and keyword handling within the same grouping pass.\"\n    }\n  ],\n  \"overall\": \"The pair presents a strong semantic conflict where both the function signature (decorator) and the core logic are modified for different but related purposes within the sqlparse engine.\",\n  \"suggestion\": \"This is a high-quality pair; expand by looking for other utility functions in sqlparse where one feature might add a structural change (like recursion or error handling) while another adds domain-specific logic (like new SQL keywords).\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T21:20:42",
+      "cost": 0.09480055000000001,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target sqlparse/engine/grouping.py. Modify the group_order function to support 'NULLS FIRST' and 'NULLS LAST' keywords in ORDER BY clauses. These keywords should be grouped into the Identifier along with the column name and any ASC/DESC/COLLATE keywords. This will require updating the token-scanning loop in group_order. Ensure that the implementation correctly handles the sequence: Identifier + [COLLATE] + [ASC/DESC] + [NULLS FIRST/LAST]. The tests must include cases with and without these keywords, and nested expressions to ensure compatibility with the recursion logic.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-10T21:27:56",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (3)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.52496805,
+  "consecutive_failures": 0,
+  "final_feature_count": 3,
+  "conflict_pairs": 3,
+  "total_pairs": 3
+}

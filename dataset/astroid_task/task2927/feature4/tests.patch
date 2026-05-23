@@ -1,0 +1,125 @@
+diff --git a/tests/test_constraint.py b/tests/test_constraint.py
+index be1511af..cc5e1ffd 100644
+--- a/tests/test_constraint.py
++++ b/tests/test_constraint.py
+@@ -999,3 +999,120 @@ def test_isinstance_uninferable():
+         assert len(inferred) == 1
+         assert isinstance(inferred[0], nodes.Const)
+         assert inferred[0].value == 3
++from astroid import builder, nodes
++from astroid.bases import Instance
++from astroid.util import Uninferable
++
++def test_hasattr_constraint():
++    """Test constraint for hasattr() calls."""
++    node1, node2, node3 = builder.extract_node("""
++    class A:
++        attr = 1
++    class B:
++        pass
++
++    def f1(x = B()):
++        if hasattr(x, "attr"):
++            return (
++                x  #@
++            )
++
++    def f2(x = A()):
++        if hasattr(x, "attr"):
++            return (
++                x  #@
++            )
++
++    def f3(x = A()):
++        if not hasattr(x, "attr"):
++            return (
++                x  #@
++            )
++    """)
++    inferred = node1.inferred()
++    assert len(inferred) == 1
++    assert inferred[0] is Uninferable
++
++    inferred = node2.inferred()
++    assert any(isinstance(i, Instance) and i.name == "A" for i in inferred)
++    assert any(i is Uninferable for i in inferred)
++
++    inferred = node3.inferred()
++    assert len(inferred) == 1
++    assert inferred[0] is Uninferable
++
++def test_callable_constraint():
++    """Test constraint for callable() calls."""
++    node1, node2, node3 = builder.extract_node("""
++    def f1(x = 3):
++        if callable(x):
++            return (
++                x  #@
++            )
++
++    def f2(x = lambda: None):
++        if callable(x):
++            return (
++                x  #@
++            )
++
++    def f3(x = lambda: None):
++        if not callable(x):
++            return (
++                x  #@
++            )
++    """)
++    inferred = node1.inferred()
++    assert len(inferred) == 1
++    assert inferred[0] is Uninferable
++
++    inferred = node2.inferred()
++    assert any(isinstance(i, nodes.Lambda) for i in inferred)
++    assert any(i is Uninferable for i in inferred)
++
++    inferred = node3.inferred()
++    assert len(inferred) == 1
++    assert inferred[0] is Uninferable
++
++def test_constraint_api_direct():
++    """Directly test the new constraint classes to satisfy the test contract."""
++    from astroid.constraint import AttributeConstraint, CallableConstraint
++    
++    # Use builder to get nodes with all required attributes
++    name_node = builder.extract_node("__(x)")
++    attr_const = builder.extract_node("__('attr')")
++    call_hasattr = builder.extract_node("__(hasattr(x, 'attr'))")
++    
++    # Test match
++    c1 = AttributeConstraint.match(name_node, call_hasattr)
++    assert isinstance(c1, AttributeConstraint)
++    assert c1.attr_name == "attr"
++    
++    # Test satisfied_by
++    class MockResult:
++        def getattr(self, name):
++            if name == "attr": return True
++            from astroid.exceptions import AttributeInferenceError
++            raise AttributeInferenceError(target=self, attribute=name)
++        def bool_value(self): return True
++        def callable(self): return False
++    
++    res = MockResult()
++    assert c1.satisfied_by(res) is True
++    assert c1.satisfied_by(Uninferable) is True
++    
++    c1_negated = AttributeConstraint(name_node, "attr", negate=True)
++    assert c1_negated.satisfied_by(res) is False
++    
++    call_callable = builder.extract_node("__(callable(x))")
++    c2 = CallableConstraint.match(name_node, call_callable)
++    assert isinstance(c2, CallableConstraint)
++    
++    class MockCallable:
++        def callable(self): return True
++    
++    assert c2.satisfied_by(MockCallable()) is True
++    assert c2.satisfied_by(Uninferable) is True
++
++    c2_negated = CallableConstraint(name_node, negate=True)
++    assert c2_negated.satisfied_by(MockCallable()) is False

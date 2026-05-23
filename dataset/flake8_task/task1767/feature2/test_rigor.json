@@ -1,0 +1,58 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new --minimal boolean option should be introduced.",
+      "is_pinned": true,
+      "evidence": "test_minimal_option_registration: verifies the option is registered with action='store_true' and default=False.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When this flag is enabled, Flake8 should exclusively report Pyflakes (F) errors.",
+      "is_pinned": true,
+      "evidence": "test_minimal_selects_only_f_errors: asserts that F codes are selected while E and W codes are ignored.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This flag should override all other selection-related configuration:",
+      "is_pinned": true,
+      "evidence": "test_minimal_overrides_everything: verifies that --minimal takes precedence over select, ignore, extend_select, and extend_ignore.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Only codes starting with F are selected.",
+      "is_pinned": true,
+      "evidence": "test_minimal_overrides_everything: asserts that F codes are selected and non-F codes (E, W) are ignored.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Any other codes (e.g., E, W) are ignored, regardless of whether they appear in --select or --extend-select.",
+      "is_pinned": true,
+      "evidence": "test_minimal_overrides_everything: asserts E and W codes are ignored even when explicitly selected or extend-selected.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Any existing ignores (e.g., --ignore, --extend-ignore) are bypassed for F codes.",
+      "is_pinned": true,
+      "evidence": "test_minimal_overrides_everything: asserts F codes are selected even when explicitly ignored or extend-ignored.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The option should be available via the command line",
+      "is_pinned": true,
+      "evidence": "test_minimal_option_cli_parsing: verifies that --minimal is correctly parsed from CLI arguments.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "supported in configuration files.",
+      "is_pinned": true,
+      "evidence": "test_minimal_option_config_parsing: verifies that minimal=true is correctly parsed from config files.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 8,
+  "claims_pinned": 8,
+  "claims_unpinned": 0,
+  "cost": 0.19151955,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

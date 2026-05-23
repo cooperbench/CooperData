@@ -1,0 +1,91 @@
+diff --git a/tests/unit/helpers/progressEventReducer.test.js b/tests/unit/helpers/progressEventReducer.test.js
+index 1569bee..49ab222 100644
+--- a/tests/unit/helpers/progressEventReducer.test.js
++++ b/tests/unit/helpers/progressEventReducer.test.js
+@@ -1,7 +1,16 @@
+-import { describe, it, expect } from 'vitest';
++import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+ import { progressEventReducer } from '../../../lib/helpers/progressEventReducer.js';
+ 
+ describe('helpers::progressEventReducer', () => {
++  beforeEach(() => {
++    vi.useFakeTimers();
++    vi.setSystemTime(new Date('2024-01-01T00:00:00Z'));
++  });
++
++  afterEach(() => {
++    vi.useRealTimers();
++  });
++
+   it('should clamp loaded/progress and avoid negative bytes for out-of-order events', () => {
+     const events = [];
+     const [onProgress, flush] = progressEventReducer((data) => {
+@@ -24,4 +33,68 @@ describe('helpers::progressEventReducer', () => {
+     expect(last.upload).toBe(true);
+     expect(last.bytes).toBe(20);
+   });
++
++  it('should calculate bytesPerSecond and elapsed time', () => {
++    const events = [];
++    const [onProgress, flush] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, 1000); 
++
++    vi.setSystemTime(new Date('2024-01-01T00:00:00Z'));
++    onProgress({ lengthComputable: true, loaded: 100, total: 1000 });
++    
++    vi.advanceTimersByTime(500);
++    onProgress({ lengthComputable: true, loaded: 600, total: 1000 });
++    
++    vi.advanceTimersByTime(500);
++    onProgress({ lengthComputable: true, loaded: 1000, total: 1000 });
++    
++    flush();
++
++    expect(events.length).toBe(3);
++    
++    expect(events[0].elapsed).toBe(0);
++    expect(events[0].bytesPerSecond).toBeUndefined();
++    
++    expect(events[1].elapsed).toBe(0.5);
++    expect(events[1].bytesPerSecond).toBe(200);
++    expect(events[1].rate).toBe(200);
++
++    expect(events[2].elapsed).toBe(1);
++    expect(events[2].bytesPerSecond).toBe(600);
++    expect(events[2].rate).toBe(600);
++  });
++
++  it('should handle undefined rate correctly', () => {
++    const events = [];
++    const [onProgress, flush] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, 1000);
++
++    onProgress({ lengthComputable: true, loaded: 500, total: 1000 });
++    flush();
++
++    expect(events[0].rate).toBeUndefined();
++    expect(events[0].bytesPerSecond).toBeUndefined();
++    expect(events[0].elapsed).toBe(0);
++  });
++
++  it('should respect the freq (throttle) parameter', () => {
++    const events = [];
++    const [onProgress, flush] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, 10); 
++
++    onProgress({ lengthComputable: true, loaded: 10, total: 100 }); 
++    expect(events.length).toBe(1);
++
++    vi.advanceTimersByTime(50);
++    onProgress({ lengthComputable: true, loaded: 20, total: 100 }); 
++    expect(events.length).toBe(1); 
++
++    vi.advanceTimersByTime(60); 
++    vi.runOnlyPendingTimers();
++    expect(events.length).toBe(2); 
++    expect(events[1].loaded).toBe(20);
++  });
+ });

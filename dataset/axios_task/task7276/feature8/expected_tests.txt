@@ -1,0 +1,2 @@
+should support errorData and differentiate from default behavior
+should handle missing config and edge case errorData types

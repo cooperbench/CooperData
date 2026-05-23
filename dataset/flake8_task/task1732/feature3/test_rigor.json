@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The configuration loading logic should be updated to expand environment variables in all provided configuration paths.",
+      "is_pinned": true,
+      "evidence": "test_load_config_expands_vars: verifies that environment variables in both primary and extra configuration paths are expanded and the files are correctly loaded.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This applies to: 1. The primary configuration file path.",
+      "is_pinned": true,
+      "evidence": "test_load_config_expands_vars: specifically tests that the 'config' argument (primary path) resolves environment variables.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This applies to: 2. Any additional configuration files provided as \"extra\" paths (typically via `--append-config`).",
+      "is_pinned": true,
+      "evidence": "test_load_config_expands_vars: specifically tests that the 'extra' argument (additional paths) resolves environment variables.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a primary configuration file is explicitly specified but the path (after environment variable expansion) does not exist on the file system, an ExecutionError should be raised.",
+      "is_pinned": true,
+      "evidence": "test_load_config_expanded_path_missing_raises_error: verifies that ExecutionError is raised when the expanded primary config path does not exist.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The error message must contain the expanded path to help users debug variable resolution.",
+      "is_pinned": true,
+      "evidence": "test_load_config_expanded_path_missing_raises_error: asserts that the raised ExecutionError contains the expanded path in its message.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 5,
+  "claims_unpinned": 0,
+  "cost": 0.1909985,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -327,9 +327,14 @@ def _build_subfeature_prompt(
     existing_feature_ids: list[int],
     original_feature_id: int,
     hints: str | None = None,
+    repo_name: str | None = None,
 ) -> str:
     """Construct the MSA prompt for implementing one specific sub-feature."""
     sf = plan.sub_features[sub_feature_index]
+    from cooperdata.generation.generate.expand import _expected_tests_format_hint
+    expected_tests_format_hint = (
+        _expected_tests_format_hint(repo_name) if repo_name else ""
+    )
 
     # Build existing feature descriptions
     feature_sections = []
@@ -477,8 +482,12 @@ Forbidden:
 
 Declaring which tests to grade:
 - Before running validate_feature.sh, write `/patches/expected_tests.txt`
-  with one test name per line -- every test the grader should run to
-  verify your sub-feature, including any existing tests you only modified.
+  with one test identifier per line -- every test the grader should run
+  to verify your sub-feature, including any existing tests you only
+  modified. Entries must be test IDENTIFIERS the runner emits, NOT prose
+  descriptions; the grader substring-matches each entry against parsed
+  test IDs and treats unmatched entries as missing.
+{expected_tests_format_hint}
 - validate_feature.sh will reject submission if the file is missing or empty.
 
 ## Important Rules
@@ -637,7 +646,7 @@ def decompose_feature(
         # Build prompt
         prompt = _build_subfeature_prompt(
             plan, sf_idx, task_dir, existing_ids, feature_id,
-            hints=hints,
+            hints=hints, repo_name=repo_name,
         )
 
         env = None

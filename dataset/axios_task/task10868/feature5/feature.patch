@@ -1,0 +1,34 @@
+diff --git a/lib/helpers/progressEventReducer.js b/lib/helpers/progressEventReducer.js
+index 85f109b..b14aafd 100644
+--- a/lib/helpers/progressEventReducer.js
++++ b/lib/helpers/progressEventReducer.js
+@@ -2,14 +2,18 @@ import speedometer from './speedometer.js';
+ import throttle from './throttle.js';
+ import utils from '../utils.js';
+ 
+-export const progressEventReducer = (listener, isDownloadStream, freq = 3) => {
++export const progressEventReducer = (listener, isDownloadStream, freq = 3, options = {}) => {
+   let bytesNotified = 0;
+   const _speedometer = speedometer(50, 250);
++  const {total: totalOverride} = (typeof options === 'number' ? {total: options} : options);
+ 
+   return throttle((e) => {
++    if (!e) {
++      return;
++    }
+     const rawLoaded = e.loaded;
+-    const total = e.lengthComputable ? e.total : undefined;
+-    const loaded = total != null ? Math.min(rawLoaded, total) : rawLoaded;
++    const total = totalOverride !== undefined ? totalOverride : (e.lengthComputable ? e.total : undefined);
++    const loaded = total !== undefined ? Math.min(rawLoaded, total) : rawLoaded;
+     const progressBytes = Math.max(0, loaded - bytesNotified);
+     const rate = _speedometer(progressBytes);
+ 
+@@ -22,6 +26,7 @@ export const progressEventReducer = (listener, isDownloadStream, freq = 3) => {
+       bytes: progressBytes,
+       rate: rate ? rate : undefined,
+       estimated: rate && total ? (total - loaded) / rate : undefined,
++      bytesRemaining: total !== undefined ? total - loaded : undefined,
+       event: e,
+       lengthComputable: total != null,
+       [isDownloadStream ? 'download' : 'upload']: true,

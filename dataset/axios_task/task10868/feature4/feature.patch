@@ -1,0 +1,59 @@
+diff --git a/lib/helpers/progressEventReducer.js b/lib/helpers/progressEventReducer.js
+index 85f109b..5586d73 100644
+--- a/lib/helpers/progressEventReducer.js
++++ b/lib/helpers/progressEventReducer.js
+@@ -2,18 +2,31 @@ import speedometer from './speedometer.js';
+ import throttle from './throttle.js';
+ import utils from '../utils.js';
+ 
+-export const progressEventReducer = (listener, isDownloadStream, freq = 3) => {
+-  let bytesNotified = 0;
+-  const _speedometer = speedometer(50, 250);
++export const progressEventReducer = (listener, isDownloadStream, freq = 3, config = {}) => {
++  const stalledThreshold = (config && typeof config === 'object' ? config.stalledThreshold : null) || 1000;
++  const state = {
++    bytesNotified: 0,
++    _speedometer: speedometer(50, 250),
++    lastLoadedTime: Date.now()
++  };
+ 
+-  return throttle((e) => {
+-    const rawLoaded = e.loaded;
+-    const total = e.lengthComputable ? e.total : undefined;
++  const throttled = throttle((e) => {
++    if (!e) {
++      return;
++    }
++    const now = Date.now();
++    const {loaded: rawLoaded, total: rawTotal, lengthComputable} = e;
++    const total = lengthComputable ? rawTotal : undefined;
+     const loaded = total != null ? Math.min(rawLoaded, total) : rawLoaded;
+-    const progressBytes = Math.max(0, loaded - bytesNotified);
+-    const rate = _speedometer(progressBytes);
++    const progressBytes = Math.max(0, loaded - state.bytesNotified);
+ 
+-    bytesNotified = Math.max(bytesNotified, loaded);
++    if (progressBytes > 0) {
++      state.lastLoadedTime = now;
++    }
++
++    const rate = state._speedometer(progressBytes);
++
++    state.bytesNotified = Math.max(state.bytesNotified, loaded);
+ 
+     const data = {
+       loaded,
+@@ -25,10 +38,13 @@ export const progressEventReducer = (listener, isDownloadStream, freq = 3) => {
+       event: e,
+       lengthComputable: total != null,
+       [isDownloadStream ? 'download' : 'upload']: true,
++      stalled: (now - state.lastLoadedTime) >= stalledThreshold
+     };
+ 
+     listener(data);
+   }, freq);
++
++  return throttled;
+ };
+ 
+ export const progressEventDecorator = (total, throttled) => {
