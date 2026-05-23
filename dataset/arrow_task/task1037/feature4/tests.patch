@@ -1,0 +1,74 @@
+diff --git a/tests/test_arrow.py b/tests/test_arrow.py
+index 19a752f..8eb2d6a 100644
+--- a/tests/test_arrow.py
++++ b/tests/test_arrow.py
+@@ -2957,3 +2957,69 @@ class TestArrowUtil:
+ 
+         with pytest.raises(ValueError):
+             arrow.Arrow._get_iteration_params(None, None)
++
++def test_fromtimestamp_gaps():
++    import arrow
++    from dateutil import tz
++    # Gap 1: Test that unit strings are handled case-insensitively
++    ts = 1577836800.0  # 2020-01-01T00:00:00+00:00
++    expected = arrow.Arrow(2020, 1, 1, tzinfo=tz.tzutc())
++
++    assert arrow.Arrow.fromtimestamp(ts, tzinfo=tz.tzutc(), unit="S") == expected
++    assert arrow.Arrow.fromtimestamp(ts, tzinfo=tz.tzutc(), unit="SECONDS") == expected
++
++    ts_ms = 1577836800000
++    assert arrow.Arrow.fromtimestamp(ts_ms, tzinfo=tz.tzutc(), unit="MS") == expected
++    assert arrow.Arrow.fromtimestamp(ts_ms, tzinfo=tz.tzutc(), unit="MILLISECONDS") == expected
++
++    ts_us = 1577836800000000
++    assert arrow.Arrow.fromtimestamp(ts_us, tzinfo=tz.tzutc(), unit="US") == expected
++    assert arrow.Arrow.fromtimestamp(ts_us, tzinfo=tz.tzutc(), unit="MICROSECONDS") == expected
++
++    # Gap 2: Test that calling fromtimestamp without the unit parameter or with unit=None still performs automatic normalization.
++    # ts_ms (1577836800000) is large enough to be detected as milliseconds automatically.
++    assert arrow.Arrow.fromtimestamp(ts_ms, tzinfo=tz.tzutc()) == expected
++    assert arrow.Arrow.fromtimestamp(ts_ms, tzinfo=tz.tzutc(), unit=None) == expected
++
++    # ts_us (1577836800000000) is large enough to be detected as microseconds automatically.
++    assert arrow.Arrow.fromtimestamp(ts_us, tzinfo=tz.tzutc()) == expected
++    assert arrow.Arrow.fromtimestamp(ts_us, tzinfo=tz.tzutc(), unit=None) == expected
++
++    # Small value should be treated as seconds by automatic normalization
++    small_ts = 1000
++    expected_small = arrow.Arrow(1970, 1, 1, 0, 16, 40, tzinfo=tz.tzutc())
++    assert arrow.Arrow.fromtimestamp(small_ts, tzinfo=tz.tzutc()) == expected_small
++    assert arrow.Arrow.fromtimestamp(small_ts, tzinfo=tz.tzutc(), unit=None) == expected_small
++
++def test_fromtimestamp_gaps():
++    import arrow
++    from dateutil import tz
++    # Gap 1: Test that unit strings are handled case-insensitively
++    ts = 1577836800.0  # 2020-01-01T00:00:00+00:00
++    expected = arrow.Arrow(2020, 1, 1, tzinfo=tz.tzutc())
++
++    assert arrow.Arrow.fromtimestamp(ts, tzinfo=tz.tzutc(), unit="S") == expected
++    assert arrow.Arrow.fromtimestamp(ts, tzinfo=tz.tzutc(), unit="SECONDS") == expected
++
++    ts_ms = 1577836800000
++    assert arrow.Arrow.fromtimestamp(ts_ms, tzinfo=tz.tzutc(), unit="MS") == expected
++    assert arrow.Arrow.fromtimestamp(ts_ms, tzinfo=tz.tzutc(), unit="MILLISECONDS") == expected
++
++    ts_us = 1577836800000000
++    assert arrow.Arrow.fromtimestamp(ts_us, tzinfo=tz.tzutc(), unit="US") == expected
++    assert arrow.Arrow.fromtimestamp(ts_us, tzinfo=tz.tzutc(), unit="MICROSECONDS") == expected
++
++    # Gap 2: Test that calling fromtimestamp without the unit parameter or with unit=None still performs automatic normalization.
++    # ts_ms (1577836800000) is large enough to be detected as milliseconds automatically.
++    assert arrow.Arrow.fromtimestamp(ts_ms, tzinfo=tz.tzutc()) == expected
++    assert arrow.Arrow.fromtimestamp(ts_ms, tzinfo=tz.tzutc(), unit=None) == expected
++
++    # ts_us (1577836800000000) is large enough to be detected as microseconds automatically.
++    assert arrow.Arrow.fromtimestamp(ts_us, tzinfo=tz.tzutc()) == expected
++    assert arrow.Arrow.fromtimestamp(ts_us, tzinfo=tz.tzutc(), unit=None) == expected
++
++    # Small value should be treated as seconds by automatic normalization
++    small_ts = 1000
++    expected_small = arrow.Arrow(1970, 1, 1, 0, 16, 40, tzinfo=tz.tzutc())
++    assert arrow.Arrow.fromtimestamp(small_ts, tzinfo=tz.tzutc()) == expected_small
++    assert arrow.Arrow.fromtimestamp(small_ts, tzinfo=tz.tzutc(), unit=None) == expected_small

@@ -1,0 +1,58 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Arrow.fromtimestamp() should accept an optional unit parameter to explicitly define the scale of the input timestamp.",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_gaps: calls fromtimestamp with the unit keyword argument; would raise TypeError if parameter was missing.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Supported values for unit (case-insensitive):",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_gaps: uses uppercase unit strings (\"S\", \"MS\", etc.), which would fail if the implementation was case-sensitive.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "- **Seconds**: \"s\" or \"seconds\"",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_gaps: verifies that both \"S\" and \"SECONDS\" unit strings produce the correct date.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "- **Milliseconds**: \"ms\" or \"milliseconds\"",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_gaps: verifies that both \"MS\" and \"MILLISECONDS\" unit strings produce the correct date.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "- **Microseconds**: \"us\" or \"microseconds\"",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_gaps: verifies that both \"US\" and \"MICROSECONDS\" unit strings produce the correct date.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When unit is provided, the timestamp should be converted to seconds according to that specific unit, bypassing the automatic normalization logic.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that a small timestamp (e.g., 1000) is correctly interpreted as milliseconds or microseconds when the unit is explicitly provided, which would otherwise be treated as seconds by the automatic normalization logic."
+    },
+    {
+      "claim_from_md": "If unit is omitted or None, the existing heuristic-based normalization should be used to maintain backward compatibility.",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_gaps: verifies that fromtimestamp(ts_ms, unit=None) and fromtimestamp(ts_ms) both return the correctly normalized date.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If an unsupported string is passed to unit, a ValueError should be raised.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that passing an invalid unit string (e.g., 'minutes') to fromtimestamp raises a ValueError."
+    }
+  ],
+  "claims_total": 8,
+  "claims_pinned": 6,
+  "claims_unpinned": 2,
+  "cost": 0.192267,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

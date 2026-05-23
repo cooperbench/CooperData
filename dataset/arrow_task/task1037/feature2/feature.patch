@@ -1,0 +1,44 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index 874f96e..3d15a7e 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -158,6 +158,7 @@ class Arrow:
+         tzinfo: Optional[TZ_EXPR] = None,
+         **kwargs: Any,
+     ) -> None:
++
+         if tzinfo is None:
+             tzinfo = dateutil_tz.tzutc()
+         # detect that tzinfo is a pytz object (issue #626)
+@@ -241,15 +242,23 @@ class Arrow:
+         cls,
+         timestamp: Union[int, float, str],
+         tzinfo: Optional[TZ_EXPR] = None,
++        tz: Optional[TZ_EXPR] = None,
+     ) -> "Arrow":
+         """Constructs an :class:`Arrow <arrow.arrow.Arrow>` object from a timestamp, converted to
+         the given timezone.
+ 
+         :param timestamp: an ``int`` or ``float`` timestamp, or a ``str`` that converts to either.
+         :param tzinfo: (optional) a ``tzinfo`` object.  Defaults to UTC time.
++        :param tz: (optional) a ``tzinfo`` object or timezone string.  Defaults to UTC time.
+ 
+         """
+ 
++        if tzinfo is not None and tz is not None:
++            raise TypeError("fromtimestamp() received both tzinfo and tz arguments")
++
++        if tzinfo is None and tz is not None:
++            tzinfo = tz
++
+         if tzinfo is None:
+             tzinfo = dateutil_tz.tzutc()
+         elif isinstance(tzinfo, str):
+@@ -345,6 +354,7 @@ class Arrow:
+ 
+         """
+ 
++
+         if tzinfo is None:
+             tzinfo = dateutil_tz.tzutc()
+ 
