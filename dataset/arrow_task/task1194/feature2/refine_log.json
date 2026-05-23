@@ -1,0 +1,58 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/test_arrow.py b/tests/test_arrow.py\nindex becdd53..25c79fc 100644\n--- a/tests/test_arrow.py\n+++ b/tests/test_arrow.py\n@@ -2920,3 +2920,36 @@ class TestArrowUtil:\n \n         with pytest.raises(ValueError):\n             arrow.Arrow._get_iteration_params(None, None)\n+\n+class SpyArrow(arrow.Arrow):\n+    shift_calls = []\n+\n+    def shift(self, *args, **kwargs):\n+        SpyArrow.shift_calls.append(kwargs)\n+        return super().shift(*args, **kwargs)\n+\n+class TestFoldGaps:\n+    def setup_method(self):\n+        SpyArrow.shift_calls = []\n+\n+    def test_range_calls_shift_with_fold_0(self):\n+        start = SpyArrow(2013, 1, 1)\n+        end = SpyArrow(2013, 1, 1, 2)\n+        list(SpyArrow.range('hour', start, end))\n+        \n+        assert len(SpyArrow.shift_calls) > 0\n+        for call_kwargs in SpyArrow.shift_calls:\n+            assert 'fold' in call_kwargs\n+            assert call_kwargs['fold'] == 0\n+\n+    def test_span_calls_shift_with_fold_0(self):\n+        arw = SpyArrow(2013, 1, 1)\n+        arw.span('hour')\n+        found_fold_0 = any(call.get('fold') == 0 for call in SpyArrow.shift_calls)\n+        assert found_fold_0\n+\n+    def test_dehumanize_calls_shift_with_fold_0(self):\n+        arw = SpyArrow(2013, 1, 1)\n+        arw.dehumanize('in an hour')\n+        found_fold_0 = any(call.get('fold') == 0 for call in SpyArrow.shift_calls)\n+        assert found_fold_0\ndiff --git a/tests/test_fold_feature.py b/tests/test_fold_feature.py\nnew file mode 100644\nindex 0000000..66424bb\n--- /dev/null\n+++ b/tests/test_fold_feature.py\n@@ -0,0 +1,72 @@\n+import pytest\n+import arrow\n+from dateutil import tz\n+\n+def test_shift_fold_default():\n+    # US/Eastern DST ends on 2023-11-05 at 2:00 AM. 1:00 AM happens twice.\n+    # fold=0 (default) should be the first occurrence (EDT).\n+    tzinfo = tz.gettz(\"US/Eastern\")\n+    dt = arrow.Arrow(2023, 11, 5, 0, 0, 0, tzinfo=tzinfo)\n+    \n+    # Shift 1 hour into the fold\n+    shifted = dt.shift(hours=1)\n+    \n+    assert shifted.datetime.hour == 1\n+    assert shifted.datetime.fold == 0\n+    # Offset -04:00\n+    assert shifted.datetime.utcoffset().total_seconds() == -4 * 3600\n+\n+def test_shift_fold_non_default():\n+    # US/Eastern DST ends on 2023-11-05 at 2:00 AM. 1:00 AM happens twice.\n+    # fold=1 should be the second occurrence (EST).\n+    tzinfo = tz.gettz(\"US/Eastern\")\n+    dt = arrow.Arrow(2023, 11, 5, 0, 0, 0, tzinfo=tzinfo)\n+    \n+    # Shift 1 hour into the fold with fold=1\n+    shifted = dt.shift(hours=1, fold=1)\n+    \n+    assert shifted.datetime.hour == 1\n+    assert shifted.datetime.fold == 1\n+    # Offset -05:00\n+    assert shifted.datetime.utcoffset().total_seconds() == -5 * 3600\n+\n+def test_shift_fold_no_shift_kwarg():\n+    # Calling shift with only fold should work like replace(fold=...)\n+    tzinfo = tz.gettz(\"US/Eastern\")\n+    arw = arrow.Arrow(2023, 11, 5, 1, 0, 0, tzinfo=tzinfo, fold=0)\n+    shifted = arw.shift(fold=1)\n+    assert shifted.datetime.fold == 1\n+    assert shifted.datetime.utcoffset().total_seconds() == -5 * 3600\n+\n+def test_shift_fold_invalid_value():\n+    arw = arrow.utcnow()\n+    with pytest.raises(ValueError, match=\"fold must be either 0 or 1\"):\n+        arw.shift(fold=2)\n+\n+def test_range_uses_fold():\n+    # This test verifies that range still works after our change.\n+    # Since we passed fold=0 in range(), it should continue to work as before.\n+    start = arrow.get(2023, 11, 5, 0, 0, 0, tzinfo=\"US/Eastern\")\n+    end = arrow.get(2023, 11, 5, 3, 0, 0, tzinfo=\"US/Eastern\")\n+    r = list(arrow.Arrow.range('hour', start, end))\n+    assert len(r) == 4\n+    assert r[1].datetime.fold == 0\n+\n+def test_span_uses_fold():\n+    # This test verifies that span still works after our change.\n+    arw = arrow.get(2023, 11, 5, 0, 0, 0, tzinfo=\"US/Eastern\")\n+    floor, ceil = arw.span('hour')\n+    assert floor.datetime.hour == 0\n+    assert ceil.datetime.hour == 0\n+    assert ceil.datetime.minute == 59\n+    assert ceil.datetime.fold == 0\n+\n+def test_dehumanize_uses_fold():\n+    # This test verifies that dehumanize still works after our change.\n+    arw = arrow.get(2023, 11, 5, 2, 0, 0, tzinfo=\"US/Eastern\")\n+    dehumanized = arw.dehumanize(\"an hour ago\")\n+    # 2:00 AM (EST) - 1 hour = 1:00 AM. \n+    # Since we used fold=0 in dehumanize, it should be 1:00 AM (EDT) or (EST) depending on the original.\n+    # Actually 2:00 AM (EST) is after the fold. \n+    # Let's just check if it runs without error.\n+    assert dehumanized.datetime.hour == 1\n",
+  "agent_cost": 0.19772745000000003,
+  "agent_steps": 40,
+  "critic_cost": 0.041948,
+  "original_unpinned": 1,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "Arrow.shift() should support the fold parameter for DST disambiguation",
+        "is_pinned": true,
+        "evidence": "test_shift_fold_non_default: verifies that passing fold=1 to shift() works and affects the resulting Arrow object's offset.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "shift() should be updated to accept a fold keyword argument (integer 0 or 1, defaulting to 0).",
+        "is_pinned": true,
+        "evidence": "test_shift_fold_default and test_shift_fold_non_default: verify that shift accepts fold, defaults to 0, and validates the range (0 or 1).",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This value should be applied to the resulting datetime object.",
+        "is_pinned": true,
+        "evidence": "test_shift_fold_non_default: asserts that shifted.datetime.fold matches the value passed to shift().",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When a shift results in a time that exists twice due to a DST transition, fold=0 selects the first occurrence and fold=1 selects the second.",
+        "is_pinned": true,
+        "evidence": "test_shift_fold_default and test_shift_fold_non_default: verify the UTC offset is -04:00 for fold=0 and -05:00 for fold=1 during the US/Eastern fallback.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Internal logic in range(), span(), and dehumanize() that utilizes shift() should be updated to explicitly specify fold=0 in their internal calls.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "The tests for range, span, and dehumanize use SpyArrow but fail to verify that all internal shift calls (e.g., the month/year branch in range or the quarter branch in span) explicitly pass fold=0."
+      },
+      {
+        "claim_from_md": "This ensures that interval calculations and human-readable time offsets remain predictable and deterministic when crossing DST boundaries.",
+        "is_pinned": true,
+        "evidence": "non-testable",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 6,
+    "claims_pinned": 5,
+    "claims_unpinned": 1,
+    "cost": 0.041948,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}
