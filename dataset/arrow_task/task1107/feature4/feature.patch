@@ -1,0 +1,54 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index 21b0347..41ac736 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -1131,6 +1131,7 @@ class Arrow:
+         :param other: (optional) an :class:`Arrow <arrow.arrow.Arrow>` or ``datetime`` object.
+             Defaults to now in the current :class:`Arrow <arrow.arrow.Arrow>` object's timezone.
+         :param locale: (optional) a ``str`` specifying a locale.  Defaults to 'en-us'.
++        :param use_exact_provider: (optional) a ``bool`` specifying whether to use more precise year/month durations. Defaults to False.
+         :param only_distance: (optional) returns only time difference eg: "11 seconds" without "in" or "ago" part.
+         :param granularity: (optional) defines the precision of the output. Set it to strings 'second', 'minute',
+                            'hour', 'day', 'week', 'month' or 'year' or a list of any combination of these strings
+@@ -1312,13 +1313,14 @@ class Arrow:
+                 "Please consider making a contribution to this locale."
+             )
+ 
+-    def dehumanize(self, input_string: str, locale: str = "en_us") -> "Arrow":
++    def dehumanize(self, input_string: str, locale: str = "en_us", use_exact_provider: bool = False) -> "Arrow":
+         """Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, that represents
+         the time difference relative to the attrbiutes of the
+         :class:`Arrow <arrow.arrow.Arrow>` object.
+ 
+         :param timestring: a ``str`` representing a humanized relative time.
+         :param locale: (optional) a ``str`` specifying a locale.  Defaults to 'en-us'.
++        :param use_exact_provider: (optional) a ``bool`` specifying whether to use more precise year/month durations. Defaults to False.
+ 
+         Usage::
+ 
+@@ -1449,6 +1451,11 @@ class Arrow:
+                 "Ex: 'in 5 seconds' or '5 seconds ago'."
+             )
+ 
++        if use_exact_provider:
++            from arrow.constants import AVG_DAYS_PER_MONTH
++            time_object_info["days"] += time_object_info.pop("months") * AVG_DAYS_PER_MONTH
++            time_object_info["days"] += time_object_info.pop("years") * AVG_DAYS_PER_MONTH * 12
++
+         time_changes = {k: sign_val * v for k, v in time_object_info.items()}
+ 
+         return current_time.shift(**time_changes)
+diff --git a/arrow/constants.py b/arrow/constants.py
+index 4c6fa5c..a492ac7 100644
+--- a/arrow/constants.py
++++ b/arrow/constants.py
+@@ -35,6 +35,9 @@ MAX_TIMESTAMP_US: Final[float] = MAX_TIMESTAMP * 1_000_000
+ MAX_ORDINAL: Final[int] = datetime.max.toordinal()
+ MIN_ORDINAL: Final[int] = 1
+ 
++AVG_DAYS_PER_MONTH = 30.436875
++AVG_DAYS_PER_YEAR = 365.2425
++
+ DEFAULT_LOCALE: Final[str] = "en-us"
+ 
+ # Supported dehumanize locales

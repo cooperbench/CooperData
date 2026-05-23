@@ -1,0 +1,166 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index 21b0347..c552e52 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -1131,6 +1131,7 @@ class Arrow:
+         :param other: (optional) an :class:`Arrow <arrow.arrow.Arrow>` or ``datetime`` object.
+             Defaults to now in the current :class:`Arrow <arrow.arrow.Arrow>` object's timezone.
+         :param locale: (optional) a ``str`` specifying a locale.  Defaults to 'en-us'.
++        :param sum_units: (optional) a ``bool`` specifying whether to sum multiple occurrences of the same unit. Defaults to True.
+         :param only_distance: (optional) returns only time difference eg: "11 seconds" without "in" or "ago" part.
+         :param granularity: (optional) defines the precision of the output. Set it to strings 'second', 'minute',
+                            'hour', 'day', 'week', 'month' or 'year' or a list of any combination of these strings
+@@ -1312,13 +1313,14 @@ class Arrow:
+                 "Please consider making a contribution to this locale."
+             )
+ 
+-    def dehumanize(self, input_string: str, locale: str = "en_us") -> "Arrow":
+-        """Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, that represents
++    def dehumanize(self, input_string: str, locale: str = "en_us", sum_units: bool = True) -> "Arrow":
++        """Returns a new :class: object, that represents
+         the time difference relative to the attrbiutes of the
+-        :class:`Arrow <arrow.arrow.Arrow>` object.
++        :class: object.
+ 
+         :param timestring: a ``str`` representing a humanized relative time.
+         :param locale: (optional) a ``str`` specifying a locale.  Defaults to 'en-us'.
++        :param sum_units: (optional) a ``bool`` specifying whether to sum multiple occurrences of the same unit. Defaults to True.
+ 
+         Usage::
+ 
+@@ -1353,7 +1355,7 @@ class Arrow:
+ 
+         # Create an object containing the relative time info
+         time_object_info = dict.fromkeys(
+-            ["seconds", "minutes", "hours", "days", "weeks", "months", "years"], 0
++            ["seconds", "minutes", "hours", "days", "weeks", "months", "years"], 0.0
+         )
+ 
+         # Create an object representing if unit has been seen
+@@ -1363,7 +1365,7 @@ class Arrow:
+         )
+ 
+         # Create a regex pattern object for numbers
+-        num_pattern = re.compile(r"\d+")
++        num_pattern = re.compile(r"\d+(?:\.\d+)?")
+ 
+         # Search input string for each time unit within locale
+         for unit, unit_object in locale_obj.timeframes.items():
+@@ -1374,47 +1376,49 @@ class Arrow:
+             else:
+                 strings_to_search = {unit: str(unit_object)}
+ 
+-            # Search for any matches that exist for that locale's unit.
+-            # Needs to cycle all through strings as some locales have strings that
+-            # could overlap in a regex match, since input validation isn't being performed.
+             for time_delta, time_string in strings_to_search.items():
+ 
+-                # Replace {0} with regex \d representing digits
++                # Replace {0} with regex representing digits (including fractions)
+                 search_string = str(time_string)
+-                search_string = search_string.format(r"\d+")
++                search_string = search_string.format(r"\d+(?:\.\d+)?")
+ 
+                 # Create search pattern and find within string
+                 pattern = re.compile(fr"(^|\b|\d){search_string}")
+-                match = pattern.search(input_string)
++                matches = list(pattern.finditer(input_string))
+ 
+                 # If there is no match continue to next iteration
+-                if not match:
++                if not matches:
+                     continue
+ 
+-                match_string = match.group()
+-                num_match = num_pattern.search(match_string)
++                for match in matches:
++                    match_string = match.group()
++                    num_match = num_pattern.search(match_string)
++
++                    # If no number matches
++                    # Need for absolute value as some locales have signs included in their objects
++                    if not num_match:
++                        change_value = (
++                            1.0 if not time_delta.isnumeric() else float(abs(int(time_delta)))
++                        )
++                    else:
++                        change_value = float(num_match.group())
++
++                    # No time to update if now is the unit
++                    if unit == "now":
++                        unit_visited[unit] = True
++                        continue
+ 
+-                # If no number matches
+-                # Need for absolute value as some locales have signs included in their objects
+-                if not num_match:
+-                    change_value = (
+-                        1 if not time_delta.isnumeric() else abs(int(time_delta))
++                    # Add change value to the correct unit (incorporates the plurality that exists within timeframe i.e second v.s seconds)
++                    time_unit_to_change = str(unit)
++                    time_unit_to_change += (
++                        "s" if (str(time_unit_to_change)[-1] != "s") else ""
+                     )
+-                else:
+-                    change_value = int(num_match.group())
+-
+-                # No time to update if now is the unit
+-                if unit == "now":
+-                    unit_visited[unit] = True
+-                    continue
+-
+-                # Add change value to the correct unit (incorporates the plurality that exists within timeframe i.e second v.s seconds)
+-                time_unit_to_change = str(unit)
+-                time_unit_to_change += (
+-                    "s" if (str(time_unit_to_change)[-1] != "s") else ""
+-                )
+-                time_object_info[time_unit_to_change] = change_value
+-                unit_visited[time_unit_to_change] = True
++                    
++                    if sum_units:
++                        time_object_info[time_unit_to_change] += change_value
++                    else:
++                        time_object_info[time_unit_to_change] = change_value
++                    unit_visited[time_unit_to_change] = True
+ 
+         # Assert error if string does not modify any units
+         if not any([True for k, v in unit_visited.items() if v]):
+@@ -1449,10 +1453,23 @@ class Arrow:
+                 "Ex: 'in 5 seconds' or '5 seconds ago'."
+             )
+ 
++        # Handle fractional years and months as relativedelta doesn't support them
++        if time_object_info["years"] % 1 != 0:
++            years = time_object_info["years"]
++            time_object_info["years"] = int(years)
++            time_object_info["months"] += (years % 1) * 12
++
++        if time_object_info["months"] % 1 != 0:
++            months = time_object_info["months"]
++            time_object_info["months"] = int(months)
++            # Use average days per month
++            time_object_info["days"] += (months % 1) * 30.436875
++
+         time_changes = {k: sign_val * v for k, v in time_object_info.items()}
+ 
+         return current_time.shift(**time_changes)
+ 
++
+     # query functions
+ 
+     def is_between(
+diff --git a/arrow/constants.py b/arrow/constants.py
+index 4c6fa5c..b473120 100644
+--- a/arrow/constants.py
++++ b/arrow/constants.py
+@@ -21,7 +21,10 @@ except (OverflowError, ValueError, OSError):  # pragma: no cover
+     # Must get max value of ctime on Windows based on architecture (x32 vs x64)
+     # https://docs.microsoft.com/en-us/cpp/c-runtime-library/reference/ctime-ctime32-ctime64-wctime-wctime32-wctime64
+     # Note: this may occur on both 32-bit Linux systems (issue #930) along with Windows systems
++        # Calculate if we are on a 64-bit platform for timestamp limitations.
+     is_64bits = sys.maxsize > 2 ** 32
++    AVG_DAYS_PER_MONTH = 30.436875
++    AVG_DAYS_PER_YEAR = 365.2425
+     _MAX_TIMESTAMP = (
+         datetime(3000, 1, 1, 23, 59, 59, 999999).timestamp()
+         if is_64bits

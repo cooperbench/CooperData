@@ -1,0 +1,81 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index 21b0347..72c26d1 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -631,6 +631,29 @@ class Arrow:
+ 
+         return self.span(frame)[1]
+ 
++    def round(self, frame: _T_FRAMES) -> "Arrow":
++        """Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, representing the
++        rounding of the :class:`Arrow <arrow.arrow.Arrow>` object to the nearest timespan
++        in a given timeframe.
++
++        :param frame: the timeframe. Can be any ``datetime`` property (day, hour, minute...).
++
++        Usage::
++
++            >>> arrow.get(2021, 1, 1, 12, 40).round('hour')
++            <Arrow [2021-01-01T13:00:00+00:00]>
++            >>> arrow.get(2021, 1, 1, 12, 20).round('hour')
++            <Arrow [2021-01-01T12:00:00+00:00]>
++
++        """
++        start, end = self.span(frame)
++        next_start = end.shift(microseconds=1)
++
++        if (self - start) < (next_start - self):
++            return start
++        else:
++            return next_start
++
+     @classmethod
+     def span_range(
+         cls,
+@@ -1312,7 +1335,9 @@ class Arrow:
+                 "Please consider making a contribution to this locale."
+             )
+ 
+-    def dehumanize(self, input_string: str, locale: str = "en_us") -> "Arrow":
++    def dehumanize(
++        self, input_string: str, locale: str = "en_us", rounding: Optional[_T_FRAMES] = None
++    ) -> "Arrow":
+         """Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, that represents
+         the time difference relative to the attrbiutes of the
+         :class:`Arrow <arrow.arrow.Arrow>` object.
+@@ -1384,7 +1409,8 @@ class Arrow:
+                 search_string = search_string.format(r"\d+")
+ 
+                 # Create search pattern and find within string
+-                pattern = re.compile(fr"(^|\b|\d){search_string}")
++                # Added (?P<prefix>) for better group tracking (conflicts with feature1)
++                pattern = re.compile(fr"(^|\b|(?P<prefix>\d)){search_string}")
+                 match = pattern.search(input_string)
+ 
+                 # If there is no match continue to next iteration
+@@ -1450,8 +1476,12 @@ class Arrow:
+             )
+ 
+         time_changes = {k: sign_val * v for k, v in time_object_info.items()}
++        result = current_time.shift(**time_changes)
++
++        if rounding is not None:
++            result = result.round(rounding)
+ 
+-        return current_time.shift(**time_changes)
++        return result
+ 
+     # query functions
+ 
+diff --git a/arrow/constants.py b/arrow/constants.py
+index 4c6fa5c..89e887a 100644
+--- a/arrow/constants.py
++++ b/arrow/constants.py
+@@ -21,6 +21,7 @@ except (OverflowError, ValueError, OSError):  # pragma: no cover
+     # Must get max value of ctime on Windows based on architecture (x32 vs x64)
+     # https://docs.microsoft.com/en-us/cpp/c-runtime-library/reference/ctime-ctime32-ctime64-wctime-wctime32-wctime64
+     # Note: this may occur on both 32-bit Linux systems (issue #930) along with Windows systems
++    # Check if we are on a 64-bit system
+     is_64bits = sys.maxsize > 2 ** 32
+     _MAX_TIMESTAMP = (
+         datetime(3000, 1, 1, 23, 59, 59, 999999).timestamp()
