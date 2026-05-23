@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "`arrow.get()` (and the underlying `ArrowFactory.get()`) should accept a new keyword argument `return_original`, defaulting to `False`.",
+      "is_pinned": true,
+      "evidence": "test_return_original_default and test_return_original_false verify the parameter exists and defaults to False.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When set to `True`, the return value should change from a single `Arrow` object to a tuple of `(Arrow, original_input)`.",
+      "is_pinned": true,
+      "evidence": "test_return_original_true_no_args, test_return_original_true_one_arg, test_return_original_true_multiple_args, and test_return_original_true_two_args verify the return type is a tuple when return_original is True.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If no positional arguments are provided (e.g., `arrow.get(return_original=True)`), the original input is `None`.",
+      "is_pinned": true,
+      "evidence": "test_return_original_true_no_args verifies the original input is None when no positional arguments are provided.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If exactly one positional argument is provided, the original input is that specific argument.",
+      "is_pinned": true,
+      "evidence": "test_return_original_true_one_arg verifies the original input is the single argument provided.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If two or more positional arguments are provided, the original input is a tuple containing all those positional arguments.",
+      "is_pinned": true,
+      "evidence": "test_return_original_true_multiple_args and test_return_original_true_two_args verify the original input is a tuple of all positional arguments.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "All type hints and overloads for `ArrowFactory.get` should be updated to reflect the new parameter and the conditional return type.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test suite does not verify the presence or correctness of type hints or overloads for the new parameter."
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 5,
+  "claims_unpinned": 1,
+  "cost": 0.033701,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -1,0 +1,181 @@
+diff --git a/arrow/factory.py b/arrow/factory.py
+index 5787dcf..c8e4d7c 100644
+--- a/arrow/factory.py
++++ b/arrow/factory.py
+@@ -40,7 +40,8 @@ class ArrowFactory:
+         locale: str = DEFAULT_LOCALE,
+         tzinfo: Optional[TZ_EXPR] = None,
+         normalize_whitespace: bool = False,
+-    ) -> Arrow:
++        return_original: bool = False,
++    ) -> Union[Arrow, Tuple[Arrow, Any]]:
+         ...  # pragma: no cover
+ 
+     @overload
+@@ -61,7 +62,8 @@ class ArrowFactory:
+         locale: str = DEFAULT_LOCALE,
+         tzinfo: Optional[TZ_EXPR] = None,
+         normalize_whitespace: bool = False,
+-    ) -> Arrow:
++        return_original: bool = False,
++    ) -> Union[Arrow, Tuple[Arrow, Any]]:
+         ...  # pragma: no cover
+ 
+     @overload
+@@ -73,7 +75,8 @@ class ArrowFactory:
+         locale: str = DEFAULT_LOCALE,
+         tzinfo: Optional[TZ_EXPR] = None,
+         normalize_whitespace: bool = False,
+-    ) -> Arrow:
++        return_original: bool = False,
++    ) -> Union[Arrow, Tuple[Arrow, Any]]:
+         ...  # pragma: no cover
+ 
+     @overload
+@@ -85,10 +88,11 @@ class ArrowFactory:
+         locale: str = DEFAULT_LOCALE,
+         tzinfo: Optional[TZ_EXPR] = None,
+         normalize_whitespace: bool = False,
+-    ) -> Arrow:
++        return_original: bool = False,
++    ) -> Union[Arrow, Tuple[Arrow, Any]]:
+         ...  # pragma: no cover
+ 
+-    def get(self, *args: Any, **kwargs: Any) -> Arrow:
++    def get(self, *args: Any, **kwargs: Any) -> Union[Arrow, Tuple[Arrow, Any]]:
+         """Returns an :class:`Arrow <arrow.arrow.Arrow>` object based on flexible inputs.
+ 
+         :param locale: (optional) a ``str`` specifying a locale for the parser. Defaults to 'en-us'.
+@@ -192,6 +196,7 @@ class ArrowFactory:
+ 
+         """
+ 
++        return_original = kwargs.pop("return_original", False)
+         arg_count = len(args)
+         locale = kwargs.pop("locale", DEFAULT_LOCALE)
+         tz = kwargs.get("tzinfo", None)
+@@ -209,15 +214,15 @@ class ArrowFactory:
+         if arg_count == 0:
+             if isinstance(tz, str):
+                 tz = parser.TzinfoParser.parse(tz)
+-                return self.type.now(tzinfo=tz)
++                return self._make_ret(self.type.now(tzinfo=tz), return_original, None)
+ 
+             if isinstance(tz, dt_tzinfo):
+-                return self.type.now(tzinfo=tz)
++                return self._make_ret(self.type.now(tzinfo=tz), return_original, None)
+ 
+-            return self.type.utcnow()
++            return self._make_ret(self.type.utcnow(), return_original, None)
+ 
+         if arg_count == 1:
+-            arg = args[0]
++            arg = original = args[0]
+ 
+             # (None) -> raises an exception
+             if arg is None:
+@@ -228,50 +233,50 @@ class ArrowFactory:
+                 if tz is None:
+                     # set to UTC by default
+                     tz = dateutil_tz.tzutc()
+-                return self.type.fromtimestamp(arg, tzinfo=tz)
++                return self._make_ret(self.type.fromtimestamp(arg, tzinfo=tz), return_original, original)
+ 
+             # (Arrow) -> from the object's datetime @ tzinfo
+             elif isinstance(arg, Arrow):
+-                return self.type.fromdatetime(arg.datetime, tzinfo=tz)
++                return self._make_ret(self.type.fromdatetime(arg.datetime, tzinfo=tz), return_original, original)
+ 
+             # (datetime) -> from datetime @ tzinfo
+             elif isinstance(arg, datetime):
+-                return self.type.fromdatetime(arg, tzinfo=tz)
++                return self._make_ret(self.type.fromdatetime(arg, tzinfo=tz), return_original, original)
+ 
+             # (date) -> from date @ tzinfo
+             elif isinstance(arg, date):
+-                return self.type.fromdate(arg, tzinfo=tz)
++                return self._make_ret(self.type.fromdate(arg, tzinfo=tz), return_original, original)
+ 
+             # (tzinfo) -> now @ tzinfo
+             elif isinstance(arg, dt_tzinfo):
+-                return self.type.now(tzinfo=arg)
++                return self._make_ret(self.type.now(tzinfo=arg), return_original, original)
+ 
+             # (str) -> parse @ tzinfo
+             elif isinstance(arg, str):
+                 dt = parser.DateTimeParser(locale).parse_iso(arg, normalize_whitespace)
+-                return self.type.fromdatetime(dt, tzinfo=tz)
++                return self._make_ret(self.type.fromdatetime(dt, tzinfo=tz), return_original, original)
+ 
+             # (struct_time) -> from struct_time
+             elif isinstance(arg, struct_time):
+-                return self.type.utcfromtimestamp(calendar.timegm(arg))
++                return self._make_ret(self.type.utcfromtimestamp(calendar.timegm(arg)), return_original, original)
+ 
+             # (iso calendar) -> convert then from date @ tzinfo
+             elif isinstance(arg, tuple) and len(arg) == 3:
+                 d = iso_to_gregorian(*arg)
+-                return self.type.fromdate(d, tzinfo=tz)
++                return self._make_ret(self.type.fromdate(d, tzinfo=tz), return_original, original)
+ 
+             else:
+                 raise TypeError(f"Cannot parse single argument of type {type(arg)!r}.")
+ 
+         elif arg_count == 2:
+ 
+-            arg_1, arg_2 = args[0], args[1]
++            arg_1, arg_2 = original = args[0], args[1]
+ 
+             if isinstance(arg_1, datetime):
+ 
+                 # (datetime, tzinfo/str) -> fromdatetime @ tzinfo
+                 if isinstance(arg_2, (dt_tzinfo, str)):
+-                    return self.type.fromdatetime(arg_1, tzinfo=arg_2)
++                    return self._make_ret(self.type.fromdatetime(arg_1, tzinfo=arg_2), return_original, original)
+                 else:
+                     raise TypeError(
+                         f"Cannot parse two arguments of types 'datetime', {type(arg_2)!r}."
+@@ -281,7 +286,7 @@ class ArrowFactory:
+ 
+                 # (date, tzinfo/str) -> fromdate @ tzinfo
+                 if isinstance(arg_2, (dt_tzinfo, str)):
+-                    return self.type.fromdate(arg_1, tzinfo=arg_2)
++                    return self._make_ret(self.type.fromdate(arg_1, tzinfo=arg_2), return_original, original)
+                 else:
+                     raise TypeError(
+                         f"Cannot parse two arguments of types 'date', {type(arg_2)!r}."
+@@ -292,7 +297,7 @@ class ArrowFactory:
+                 dt = parser.DateTimeParser(locale).parse(
+                     args[0], args[1], normalize_whitespace
+                 )
+-                return self.type.fromdatetime(dt, tzinfo=tz)
++                return self._make_ret(self.type.fromdatetime(dt, tzinfo=tz), return_original, original)
+ 
+             else:
+                 raise TypeError(
+@@ -301,7 +306,15 @@ class ArrowFactory:
+ 
+         # 3+ args -> datetime-like via constructor
+         else:
+-            return self.type(*args, **kwargs)
++            return self._make_ret(self.type(*args, **kwargs), return_original, args)
++
++
++    def _make_ret(
++        self, result: Arrow, return_original: bool, original: Any
++    ) -> Union[Arrow, Tuple[Arrow, Any]]:
++        if return_original:
++            return result, original
++        return result
+ 
+     def utcnow(self) -> Arrow:
+         """Returns an :class:`Arrow <arrow.arrow.Arrow>` object, representing "now" in UTC time.
+@@ -313,7 +326,7 @@ class ArrowFactory:
+             <Arrow [2013-05-08T05:19:07.018993+00:00]>
+         """
+ 
+-        return self.type.utcnow()
++        return self._make_ret(self.type.utcnow(), return_original, None)
+ 
+     def now(self, tz: Optional[TZ_EXPR] = None) -> Arrow:
+         """Returns an :class:`Arrow <arrow.arrow.Arrow>` object, representing "now" in the given

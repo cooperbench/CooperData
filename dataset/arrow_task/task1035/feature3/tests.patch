@@ -1,0 +1,52 @@
+diff --git a/tests/test_factory_return_original.py b/tests/test_factory_return_original.py
+new file mode 100644
+index 0000000..96cd6a4
+--- /dev/null
++++ b/tests/test_factory_return_original.py
+@@ -0,0 +1,46 @@
++import unittest
++import arrow
++from datetime import datetime
++
++class TestFactoryReturnOriginal(unittest.TestCase):
++    def test_return_original_default(self):
++        # Default value should be False, returning only the Arrow object
++        result = arrow.get(2023, 1, 1)
++        self.assertIsInstance(result, arrow.Arrow)
++        self.assertEqual(result.year, 2023)
++
++    def test_return_original_true_no_args(self):
++        # return_original=True with no positional args
++        result, original = arrow.get(return_original=True)
++        self.assertIsInstance(result, arrow.Arrow)
++        self.assertIsNone(original)
++
++    def test_return_original_true_one_arg(self):
++        # return_original=True with one positional arg
++        arg = "2023-01-01"
++        result, original = arrow.get(arg, return_original=True)
++        self.assertIsInstance(result, arrow.Arrow)
++        self.assertEqual(original, arg)
++        self.assertEqual(result.year, 2023)
++
++    def test_return_original_true_multiple_args(self):
++        # return_original=True with multiple positional args
++        args = (2023, 1, 1)
++        result, original = arrow.get(*args, return_original=True)
++        self.assertIsInstance(result, arrow.Arrow)
++        self.assertEqual(original, args)
++        self.assertEqual(result.year, 2023)
++
++    def test_return_original_true_two_args(self):
++        # return_original=True with two positional args
++        arg1, arg2 = "2023-01-01", "YYYY-MM-DD"
++        result, original = arrow.get(arg1, arg2, return_original=True)
++        self.assertIsInstance(result, arrow.Arrow)
++        self.assertEqual(original, (arg1, arg2))
++        self.assertEqual(result.year, 2023)
++
++    def test_return_original_false(self):
++        # Explicitly setting return_original=False
++        result = arrow.get("2023-01-01", return_original=False)
++        self.assertIsInstance(result, arrow.Arrow)
++        self.assertEqual(result.year, 2023)
