@@ -1,0 +1,67 @@
+diff --git a/tests/test_feature_3.py b/tests/test_feature_3.py
+new file mode 100644
+index 0000000..53b3755
+--- /dev/null
++++ b/tests/test_feature_3.py
+@@ -0,0 +1,61 @@
++import pytest
++import arrow
++from dateutil import tz
++
++def test_get_with_fold_timestamp():
++    # Test arrow.get with fold parameter for timestamp (int)
++    # 1699165800 is 2023-11-05 01:30:00 EST (fold=1)
++    # 1699162200 is 2023-11-05 01:30:00 EDT (fold=0)
++    ts = 1699165800
++    tz_us = tz.gettz("US/Eastern")
++    
++    # Test fold=1
++    a1 = arrow.get(ts, tzinfo=tz_us, fold=1)
++    assert a1.fold == 1
++    assert a1.hour == 1
++    assert a1.minute == 30
++    
++    # Test fold=0
++    a0 = arrow.get(ts, tzinfo=tz_us, fold=0)
++    assert a0.fold == 0
++    assert a0.hour == 1
++    assert a0.minute == 30
++
++def test_get_with_fold_float_timestamp():
++    # Test arrow.get with fold parameter for float timestamp
++    ts = 1699165800.0
++    tz_us = tz.gettz("US/Eastern")
++    
++    a1 = arrow.get(ts, tzinfo=tz_us, fold=1)
++    assert a1.fold == 1
++
++def test_factory_get_with_fold():
++    # Test ArrowFactory().get with fold parameter
++    factory = arrow.ArrowFactory()
++    ts = 1699165800
++    tz_us = tz.gettz("US/Eastern")
++    
++    a1 = factory.get(ts, tzinfo=tz_us, fold=1)
++    assert a1.fold == 1
++    
++    a0 = factory.get(ts, tzinfo=tz_us, fold=0)
++    assert a0.fold == 0
++
++def test_get_fold_default():
++    # Test arrow.get with fold default (None)
++    ts = 1699165800
++    tz_us = tz.gettz("US/Eastern")
++    a = arrow.get(ts, tzinfo=tz_us)
++    # Default fold for this timestamp in this timezone is 1
++    assert a.fold == 1
++
++def test_fromtimestamp_signature_and_fold():
++    # Test Arrow.fromtimestamp directly
++    ts = 1699165800
++    tz_us = tz.gettz("US/Eastern")
++    
++    a1 = arrow.Arrow.fromtimestamp(ts, tzinfo=tz_us, fold=1)
++    assert a1.fold == 1
++    
++    a0 = arrow.Arrow.fromtimestamp(ts, tzinfo=tz_us, fold=0)
++    assert a0.fold == 0

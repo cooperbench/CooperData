@@ -1,0 +1,45 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index d01fa89..b85a75e 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -241,6 +241,7 @@ class Arrow:
+         cls,
+         timestamp: Union[int, float, str],
+         tzinfo: Optional[TZ_EXPR] = None,
++        fold: Optional[int] = None, # SUBFEATURE 2
+     ) -> "Arrow":
+         """Constructs an :class:`Arrow <arrow.arrow.Arrow>` object from a timestamp, converted to
+         the given timezone.
+@@ -259,8 +260,14 @@ class Arrow:
+             raise ValueError(f"The provided timestamp {timestamp!r} is invalid.")
+ 
+         timestamp = util.normalize_timestamp(float(timestamp))
++        if fold is not None and fold not in [0, 1]:
++            raise ValueError("fold must be 0 or 1.")
++
+         dt = dt_datetime.fromtimestamp(timestamp, tzinfo)
+ 
++        if fold is None:
++            fold = getattr(dt, "fold", 0)
++
+         return cls(
+             dt.year,
+             dt.month,
+@@ -270,7 +277,7 @@ class Arrow:
+             dt.second,
+             dt.microsecond,
+             dt.tzinfo,
+-            fold=getattr(dt, "fold", 0),
++            fold=fold,
+         )
+ 
+     @classmethod
+@@ -296,7 +303,7 @@ class Arrow:
+             dt.second,
+             dt.microsecond,
+             dateutil_tz.tzutc(),
+-            fold=getattr(dt, "fold", 0),
++            fold=fold,
+         )
+ 
+     @classmethod

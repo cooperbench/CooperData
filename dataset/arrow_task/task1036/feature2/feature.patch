@@ -1,0 +1,117 @@
+diff --git a/apply_feature.py b/apply_feature.py
+new file mode 100644
+index 0000000..c4c0ae0
+--- /dev/null
++++ b/apply_feature.py
+@@ -0,0 +1,45 @@
++import sys
++
++with open('arrow/arrow.py', 'r') as f:
++    lines = f.readlines()
++
++new_lines = []
++in_fromtimestamp = False
++skip = 0
++for i, line in enumerate(lines):
++    if skip > 0:
++        skip -= 1
++        continue
++    
++    if 'def fromtimestamp(' in line and 'cls,' in lines[i+1]:
++        in_fromtimestamp = True
++        new_lines.append('    def fromtimestamp(\n')
++        new_lines.append('        cls,\n')
++        new_lines.append('        timestamp: Union[int, float, str],\n')
++        new_lines.append('        tzinfo: Optional[TZ_EXPR] = None,\n')
++        new_lines.append('        fold: Optional[int] = None,\n')
++        new_lines.append('    ) -> "Arrow":\n')
++        skip = 4
++        continue
++
++    if in_fromtimestamp and 'def ' in line:
++        in_fromtimestamp = False
++
++    if in_fromtimestamp:
++        if ':param tzinfo: (optional) a ``tzinfo`` object.  Defaults to local time.' in line:
++            new_lines.append(line)
++            new_lines.append('        :param fold: (optional) 0 or 1, used to disambiguate repeated wall times.\n')
++        elif 'dt = dt_datetime.fromtimestamp(timestamp, tzinfo)' in line:
++            new_lines.append(line)
++            new_lines.append('\n')
++            new_lines.append('        if fold is None:\n')
++            new_lines.append('            fold = getattr(dt, "fold", 0)\n')
++        elif 'fold=getattr(dt, "fold", 0),' in line:
++            new_lines.append('            fold=fold,\n')
++        else:
++            new_lines.append(line)
++    else:
++        new_lines.append(line)
++
++with open('arrow/arrow.py', 'w') as f:
++    f.writelines(new_lines)
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index d01fa89..8843156 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -241,12 +241,14 @@ class Arrow:
+         cls,
+         timestamp: Union[int, float, str],
+         tzinfo: Optional[TZ_EXPR] = None,
++        fold: Optional[int] = None,
+     ) -> "Arrow":
+         """Constructs an :class:`Arrow <arrow.arrow.Arrow>` object from a timestamp, converted to
+         the given timezone.
+ 
+         :param timestamp: an ``int`` or ``float`` timestamp, or a ``str`` that converts to either.
+         :param tzinfo: (optional) a ``tzinfo`` object.  Defaults to local time.
++        :param fold: (optional) 0 or 1, used to disambiguate repeated wall times.
+ 
+         """
+ 
+@@ -261,6 +263,9 @@ class Arrow:
+         timestamp = util.normalize_timestamp(float(timestamp))
+         dt = dt_datetime.fromtimestamp(timestamp, tzinfo)
+ 
++        if fold is None:
++            fold = getattr(dt, "fold", 0)
++
+         return cls(
+             dt.year,
+             dt.month,
+@@ -270,7 +275,7 @@ class Arrow:
+             dt.second,
+             dt.microsecond,
+             dt.tzinfo,
+-            fold=getattr(dt, "fold", 0),
++            fold=fold,
+         )
+ 
+     @classmethod
+diff --git a/new_test.txt b/new_test.txt
+new file mode 100644
+index 0000000..910de3a
+--- /dev/null
++++ b/new_test.txt
+@@ -0,0 +1,22 @@
++
++    def test_fromtimestamp_fold(self):
++        tz_us = tz.gettz("US/Eastern")
++
++        # Case 1: Default behavior (no fold provided)
++        # 1:30am EST (fold 1) -> 06:30 UTC (timestamp 1699165800)
++        t_fold1 = 1699165800
++        result = arrow.Arrow.fromtimestamp(t_fold1, tzinfo=tz_us)
++        assert result.fold == 1
++
++        # Case 2: Explicitly provide fold (different from what it would be)
++        # t_fold1 naturally has fold=1. We force fold=0.
++        result = arrow.Arrow.fromtimestamp(t_fold1, tzinfo=tz_us, fold=0)
++        assert result.fold == 0
++
++        # Case 3: Explicitly provide fold (same as what it would be)
++        result = arrow.Arrow.fromtimestamp(t_fold1, tzinfo=tz_us, fold=1)
++        assert result.fold == 1
++
++        # Case 4: Invalid fold value
++        with pytest.raises(ValueError, match="fold must be either 0 or 1"):
++            arrow.Arrow.fromtimestamp(t_fold1, fold=2)
