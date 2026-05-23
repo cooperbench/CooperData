@@ -1,0 +1,5 @@
+test_singles_mn
+test_describe_mn
+test_relative_mn
+test_months_mn
+test_days_mn

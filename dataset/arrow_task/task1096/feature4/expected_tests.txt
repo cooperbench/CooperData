@@ -1,0 +1,4 @@
+test_locale_validation
+test_mandatory_native_name
+test_native_name_values
+test_custom_locale_subclass

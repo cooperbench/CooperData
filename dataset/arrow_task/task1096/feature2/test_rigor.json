@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new locale should be implemented to support humanizing and dehumanizing dates in Mongolian using the identifiers `mn` and `mn-mn`.",
+      "is_pinned": true,
+      "evidence": "test_identifiers and test_dehumanize_registration verify that both identifiers map to the MongolianLocale and that dehumanization is functional.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Singular and plural forms for 'now' (\u043e\u0434\u043e\u043e), 'second' (\u0441\u0435\u043a\u0443\u043d\u0434), 'minute' (\u043c\u0438\u043d\u0443\u0442), 'hour' (\u0446\u0430\u0433), 'day' (\u04e9\u0434\u04e9\u0440), 'week' (7 \u0445\u043e\u043d\u043e\u0433), 'month' (\u0441\u0430\u0440), and 'year' (\u0436\u0438\u043b).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The translation for 'now' (\u043e\u0434\u043e\u043e) is never asserted; test_relative_mn contains a tautology that passes regardless of the actual translation in the locale."
+    },
+    {
+      "claim_from_md": "Plural forms should follow the pattern `{0} [unit]`.",
+      "is_pinned": true,
+      "evidence": "test_plurals asserts the formatted output for all units (seconds, minutes, hours, days, weeks, months, years) follows this pattern.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Relative Time: Past expressions should use the suffix \"\u04e9\u043c\u043d\u04e9\" (e.g., \"5 \u043c\u0438\u043d\u0443\u0442 \u04e9\u043c\u043d\u04e9\") and future expressions should use the suffix \"\u0434\u0430\u0440\u0430\u0430\" (e.g., \"5 \u043c\u0438\u043d\u0443\u0442 \u0434\u0430\u0440\u0430\u0430\").",
+      "is_pinned": true,
+      "evidence": "test_relative_mn and test_describe_mn verify the use of '\u04e9\u043c\u043d\u04e9' for past and '\u0434\u0430\u0440\u0430\u0430' for future deltas.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Conjunction: The word for \"and\" should be \"\u0431\u0430\".",
+      "is_pinned": true,
+      "evidence": "test_and_word asserts that self.locale.and_word == \"\u0431\u0430\".",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Months: Full names from \"\u043d\u044d\u0433\u0434\u04af\u0433\u044d\u044d\u0440 \u0441\u0430\u0440\" (January) to \"\u0430\u0440\u0432\u0430\u043d \u0445\u043e\u0451\u0440\u0434\u0443\u0433\u0430\u0430\u0440 \u0441\u0430\u0440\" (December).",
+      "is_pinned": true,
+      "evidence": "test_month_names iterates through all 12 months and asserts their full names.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Abbreviations should follow the format \"1-\u0440 \u0441\u0430\u0440\" through \"12-\u0440 \u0441\u0430\u0440\".",
+      "is_pinned": true,
+      "evidence": "test_month_abbreviations iterates through all 12 months and asserts their abbreviations.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Days: Full names starting from \"\u0434\u0430\u0432\u0430\u0430\" (Monday) to \"\u043d\u044f\u043c\" (Sunday).",
+      "is_pinned": true,
+      "evidence": "test_day_names iterates through all 7 days and asserts their full names.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Abbreviations should be \"\u0434\u0430\u0432\", \"\u043c\u044f\u0433\", \"\u043b\u0445\u0430\", \"\u043f\u04af\u0440\", \"\u0431\u0430\u0430\", \"\u0431\u044f\u043c\", \"\u043d\u044f\u043c\".",
+      "is_pinned": true,
+      "evidence": "test_day_abbreviations iterates through all 7 days and asserts their abbreviations.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The `mn` and `mn-mn` locale codes should also be added to the registry of locales that support dehumanization (parsing relative strings back into datetime objects).",
+      "is_pinned": true,
+      "evidence": "test_dehumanize_registration verifies both codes are in DEHUMANIZE_LOCALES and that dehumanization works for the locale.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 10,
+  "claims_pinned": 9,
+  "claims_unpinned": 1,
+  "cost": 0.051432500000000006,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
