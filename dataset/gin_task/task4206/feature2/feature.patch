@@ -1,0 +1,20 @@
+diff --git a/render/data.go b/render/data.go
+index a653ea3..b4aac0a 100644
+--- a/render/data.go
++++ b/render/data.go
+@@ -10,11 +10,15 @@ import "net/http"
+ type Data struct {
+ 	ContentType string
+ 	Data        []byte
++	Headers     http.Header
+ }
+ 
+ // Render (Data) writes data with custom ContentType.
+ func (r Data) Render(w http.ResponseWriter) (err error) {
+ 	r.WriteContentType(w)
++	for k, v := range r.Headers {
++		w.Header()[k] = v
++	}
+ 	_, err = w.Write(r.Data)
+ 	return
+ }

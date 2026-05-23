@@ -1,0 +1,29 @@
+diff --git a/render/render_test.go b/render/render_test.go
+index 40e7e7b..66583e8 100644
+--- a/render/render_test.go
++++ b/render/render_test.go
+@@ -652,3 +652,24 @@ func TestRenderWriteError(t *testing.T) {
+ 	require.Error(t, err)
+ 	assert.Equal(t, `write "my-prefix:" error`, err.Error())
+ }
++
++func TestRenderDataWithHeaders(t *testing.T) {
++	w := httptest.NewRecorder()
++	data := []byte("#!PNG some raw data")
++	headers := http.Header{}
++	headers.Set("X-Custom-Header", "value")
++	headers.Add("X-Multi", "v1")
++	headers.Add("X-Multi", "v2")
++
++	err := (Data{
++		ContentType: "image/png",
++		Data:        data,
++		Headers:     headers,
++	}).Render(w)
++
++	require.NoError(t, err)
++	assert.Equal(t, "#!PNG some raw data", w.Body.String())
++	assert.Equal(t, "image/png", w.Header().Get("Content-Type"))
++	assert.Equal(t, "value", w.Header().Get("X-Custom-Header"))
++	assert.Equal(t, []string{"v1", "v2"}, w.Header()["X-Multi"])
++}
