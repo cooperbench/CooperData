@@ -1,0 +1,4 @@
+test_precise_humanize
+test_precise_humanize_all_zeroes
+test_precise_humanize_default_value
+test_precise_humanize_invalid_granularity

@@ -1,0 +1,67 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index d6ed7a8..5fb5701 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -1125,6 +1125,8 @@ class Arrow:
+         locale: str = DEFAULT_LOCALE,
+         only_distance: bool = False,
+         granularity: Union[_GRANULARITY, List[_GRANULARITY]] = "auto",
++        depth: Optional[int] = None,
++        precise: bool = False,
+     ) -> str:
+         """Returns a localized, humanized representation of a relative difference in time.
+ 
+@@ -1134,6 +1136,8 @@ class Arrow:
+         :param only_distance: (optional) returns only time difference eg: "11 seconds" without "in" or "ago" part.
+         :param granularity: (optional) defines the precision of the output. Set it to strings 'second', 'minute',
+                            'hour', 'day', 'week', 'month' or 'year' or a list of any combination of these strings
++        :param depth: (optional) limits the number of units returned when ``granularity`` is a list.
++        :param precise: (optional) if True and granularity is a list, include units with a value of zero.
+ 
+         Usage::
+ 
+@@ -1263,11 +1267,22 @@ class Arrow:
+                 return locale.describe(granularity, delta, only_distance=only_distance)
+ 
+             else:
++                if not granularity:
++                    raise ValueError(
++                        "Empty granularity list provided. "
++                        "Please select one or more from 'second', 'minute', 'hour', 'day', 'week', 'month', 'quarter', 'year'."
++                    )
++
++                if depth is not None and depth < 1:
++                    raise ValueError("depth must be greater than or equal to 1.")
++
+                 timeframes: List[Tuple[TimeFrameLiteral, float]] = []
+ 
+                 def gather_timeframes(_delta: float, _frame: TimeFrameLiteral) -> float:
+                     if _frame in granularity:
+-                        value = sign * _delta / self._SECS_MAP[_frame]
++                        value = sign * (_delta // self._SECS_MAP[_frame])
++                        if not precise and value == 0:
++                            return _delta
+                         _delta %= self._SECS_MAP[_frame]
+                         if trunc(abs(value)) != 1:
+                             timeframes.append(
+@@ -1290,13 +1305,19 @@ class Arrow:
+                 )
+                 for frame in frames:
+                     delta = gather_timeframes(delta, frame)
++                    if frame in granularity and depth is not None and len(timeframes) >= depth:
++                        break
+ 
+-                if len(timeframes) < len(granularity):
++                if not all(g in frames for g in granularity):
+                     raise ValueError(
+                         "Invalid level of granularity. "
+                         "Please select between 'second', 'minute', 'hour', 'day', 'week', 'month', 'quarter' or 'year'."
+                     )
+ 
++                if len(timeframes) == 1:
++                    frame, value = timeframes[0]
++                    return locale.describe(frame, value, only_distance=only_distance)
++
+                 return locale.describe_multi(timeframes, only_distance=only_distance)
+ 
+         except KeyError as e:
