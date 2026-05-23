@@ -1,0 +1,64 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/utils_test.go b/utils_test.go\nindex 893ebc8..0f8c4ca 100644\n--- a/utils_test.go\n+++ b/utils_test.go\n@@ -6,9 +6,11 @@ package gin\n \n import (\n \t\"bytes\"\n+\t\"errors\"\n \t\"encoding/xml\"\n \t\"fmt\"\n \t\"math\"\n+\t\"net\"\n \t\"net/http\"\n \t\"testing\"\n \n@@ -159,3 +161,98 @@ func TestSafeUint16(t *testing.T) {\n \tassert.Equal(t, uint16(100), safeUint16(100))\n \tassert.Equal(t, uint16(math.MaxUint16), safeUint16(int(math.MaxUint16)+123))\n }\n+\n+type mockAddr struct {\n+\taddr string\n+}\n+func (a *mockAddr) Network() string { return \"ip\" }\n+func (a *mockAddr) String() string { return a.addr }\n+\n+func TestGetLocalIPs(t *testing.T) {\n+\t// 1. Test real execution\n+\tt.Run(\"Real\", func(t *testing.T) {\n+\t\tips, err := GetLocalIPs()\n+\t\tassert.NoError(t, err)\n+\t\tfor _, ip := range ips {\n+\t\t\tassert.NotEqual(t, \"127.0.0.1\", ip)\n+\t\t\tassert.NotEqual(t, \"::1\", ip)\n+\t\t\tassert.NotNil(t, net.ParseIP(ip))\n+\t\t}\n+\t})\n+\n+\t// 2. Mocked execution for discrimination and branch coverage\n+\tt.Run(\"Mocked\", func(t *testing.T) {\n+\t\toldInterfaceAddrs := interfaceAddrs\n+\t\tdefer func() { interfaceAddrs = oldInterfaceAddrs }()\n+\n+\t\tinterfaceAddrs = func() ([]net.Addr, error) {\n+\t\t\treturn []net.Addr{\n+\t\t\t\t&net.IPNet{IP: net.ParseIP(\"127.0.0.1\"), Mask: net.CIDRMask(8, 32)},\n+\t\t\t\t&net.IPNet{IP: net.ParseIP(\"::1\"), Mask: net.CIDRMask(128, 128)},\n+\t\t\t\t&net.IPNet{IP: net.ParseIP(\"192.168.1.1\"), Mask: net.CIDRMask(24, 32)},\n+\t\t\t\t&net.IPNet{IP: net.ParseIP(\"fe80::1\"), Mask: net.CIDRMask(64, 128)},\n+\t\t\t\t&mockAddr{addr: \"not-an-ip\"},\n+\t\t\t}, nil\n+\t\t}\n+\n+\t\tips, err := GetLocalIPs()\n+\t\tassert.NoError(t, err)\n+\t\tassert.ElementsMatch(t, []string{\"192.168.1.1\", \"fe80::1\"}, ips)\n+\t})\n+\n+\tt.Run(\"IPv4Only\", func(t *testing.T) {\n+\t\toldInterfaceAddrs := interfaceAddrs\n+\t\tdefer func() { interfaceAddrs = oldInterfaceAddrs }()\n+\t\toldIPv4Only := LocalIPsIPv4Only\n+\t\tdefer func() { LocalIPsIPv4Only = oldIPv4Only }()\n+\n+\t\tinterfaceAddrs = func() ([]net.Addr, error) {\n+\t\t\treturn []net.Addr{\n+\t\t\t\t&net.IPNet{IP: net.ParseIP(\"192.168.1.1\"), Mask: net.CIDRMask(24, 32)},\n+\t\t\t\t&net.IPNet{IP: net.ParseIP(\"fe80::1\"), Mask: net.CIDRMask(64, 128)},\n+\t\t\t}, nil\n+\t\t}\n+\n+\t\t// Default (false)\n+\t\tLocalIPsIPv4Only = false\n+\t\tipsDefault, errDefault := GetLocalIPs()\n+\t\tassert.NoError(t, errDefault)\n+\t\tassert.Contains(t, ipsDefault, \"192.168.1.1\")\n+\t\tassert.Contains(t, ipsDefault, \"fe80::1\")\n+\n+\t\t// IPv4 Only (true)\n+\t\tLocalIPsIPv4Only = true\n+\t\tipsIPv4, errIPv4 := GetLocalIPs()\n+\t\tassert.NoError(t, errIPv4)\n+\t\tassert.Contains(t, ipsIPv4, \"192.168.1.1\")\n+\t\tassert.NotContains(t, ipsIPv4, \"fe80::1\")\n+\t})\n+\n+\tt.Run(\"Error\", func(t *testing.T) {\n+\t\toldInterfaceAddrs := interfaceAddrs\n+\t\tdefer func() { interfaceAddrs = oldInterfaceAddrs }()\n+\n+\t\tinterfaceAddrs = func() ([]net.Addr, error) {\n+\t\t\treturn nil, errors.New(\"test error\")\n+\t\t}\n+\t\tips, err := GetLocalIPs()\n+\t\tassert.Error(t, err)\n+\t\tassert.Nil(t, ips)\n+\t\tassert.Equal(t, \"test error\", err.Error())\n+\t})\n+\tt.Run(\"IPAddr\", func(t *testing.T) {\n+\t\toldInterfaceAddrs := interfaceAddrs\n+\t\tdefer func() { interfaceAddrs = oldInterfaceAddrs }()\n+\n+\t\tinterfaceAddrs = func() ([]net.Addr, error) {\n+\t\t\treturn []net.Addr{\n+\t\t\t\t&net.IPAddr{IP: net.ParseIP(\"10.0.0.1\")},\n+\t\t\t\t&net.IPAddr{IP: net.ParseIP(\"fd00::1\")},\n+\t\t\t}, nil\n+\t\t}\n+\n+\t\tips, err := GetLocalIPs()\n+\t\tassert.NoError(t, err)\n+\t\tassert.ElementsMatch(t, []string{\"10.0.0.1\", \"fd00::1\"}, ips)\n+\t})\n+}\n",
+  "agent_cost": 0.15335785,
+  "agent_steps": 35,
+  "critic_cost": 0.042379,
+  "original_unpinned": 1,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "A new function GetLocalIPs() should be added to return a slice of strings containing all non-loopback IP addresses assigned to the machine's network interfaces.",
+        "is_pinned": true,
+        "evidence": "TestGetLocalIPs/Mocked: verifies that non-loopback IPs are returned as a slice of strings from the interface addresses.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The function should filter out standard loopback addresses (specifically 127.0.0.1 and ::1).",
+        "is_pinned": true,
+        "evidence": "TestGetLocalIPs/Mocked: includes 127.0.0.1 and ::1 in the mock data and asserts their absence in the output.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "To support environments where only IPv4 connectivity is relevant, a global configuration variable LocalIPsIPv4Only should be introduced.",
+        "is_pinned": true,
+        "evidence": "TestGetLocalIPs/IPv4Only: demonstrates the existence and usage of the LocalIPsIPv4Only variable.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "It should be a boolean defaulting to false.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "An assertion that checks the value of LocalIPsIPv4Only before it is modified by any tests, or a test that fails if the initial value is true."
+      },
+      {
+        "claim_from_md": "When this flag is set to true, GetLocalIPs() should exclude any IPv6 addresses from the resulting list.",
+        "is_pinned": true,
+        "evidence": "TestGetLocalIPs/IPv4Only: sets LocalIPsIPv4Only to true and asserts that the IPv6 address fe80::1 is excluded.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The implementation should handle various network address types provided by the system and skip any entries that do not resolve to a valid IP address.",
+        "is_pinned": true,
+        "evidence": "TestGetLocalIPs/Mocked and TestGetLocalIPs/IPAddr: verify handling of *net.IPNet and *net.IPAddr, and skipping of an unknown mockAddr type.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If the underlying system call to retrieve interface addresses fails, GetLocalIPs() should return that error.",
+        "is_pinned": true,
+        "evidence": "TestGetLocalIPs/Error: mocks a failure of interfaceAddrs and asserts the error is returned.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 7,
+    "claims_pinned": 6,
+    "claims_unpinned": 1,
+    "cost": 0.042379,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

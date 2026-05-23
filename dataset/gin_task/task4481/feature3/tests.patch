@@ -1,0 +1,100 @@
+diff --git a/utils_test.go b/utils_test.go
+index 893ebc8..33f9300 100644
+--- a/utils_test.go
++++ b/utils_test.go
+@@ -6,9 +6,11 @@ package gin
+ 
+ import (
+ 	"bytes"
++	"errors"
+ 	"encoding/xml"
+ 	"fmt"
+ 	"math"
++	"net"
+ 	"net/http"
+ 	"testing"
+ 
+@@ -159,3 +161,83 @@ func TestSafeUint16(t *testing.T) {
+ 	assert.Equal(t, uint16(100), safeUint16(100))
+ 	assert.Equal(t, uint16(math.MaxUint16), safeUint16(int(math.MaxUint16)+123))
+ }
++
++type mockAddr struct {
++	addr string
++}
++func (a *mockAddr) Network() string { return "ip" }
++func (a *mockAddr) String() string { return a.addr }
++
++func TestGetLocalIPs(t *testing.T) {
++	// 1. Test real execution
++	t.Run("Real", func(t *testing.T) {
++		ips, err := GetLocalIPs()
++		assert.NoError(t, err)
++		for _, ip := range ips {
++			assert.NotEqual(t, "127.0.0.1", ip)
++			assert.NotEqual(t, "::1", ip)
++			assert.NotNil(t, net.ParseIP(ip))
++		}
++	})
++
++	// 2. Mocked execution for discrimination and branch coverage
++	t.Run("Mocked", func(t *testing.T) {
++		oldInterfaceAddrs := interfaceAddrs
++		defer func() { interfaceAddrs = oldInterfaceAddrs }()
++
++		interfaceAddrs = func() ([]net.Addr, error) {
++			return []net.Addr{
++				&net.IPNet{IP: net.ParseIP("127.0.0.1"), Mask: net.CIDRMask(8, 32)},
++				&net.IPNet{IP: net.ParseIP("::1"), Mask: net.CIDRMask(128, 128)},
++				&net.IPNet{IP: net.ParseIP("192.168.1.1"), Mask: net.CIDRMask(24, 32)},
++				&net.IPNet{IP: net.ParseIP("fe80::1"), Mask: net.CIDRMask(64, 128)},
++				&mockAddr{addr: "not-an-ip"},
++			}, nil
++		}
++
++		ips, err := GetLocalIPs()
++		assert.NoError(t, err)
++		assert.ElementsMatch(t, []string{"192.168.1.1", "fe80::1"}, ips)
++	})
++
++	t.Run("IPv4Only", func(t *testing.T) {
++		oldInterfaceAddrs := interfaceAddrs
++		defer func() { interfaceAddrs = oldInterfaceAddrs }()
++		oldIPv4Only := LocalIPsIPv4Only
++		defer func() { LocalIPsIPv4Only = oldIPv4Only }()
++
++		interfaceAddrs = func() ([]net.Addr, error) {
++			return []net.Addr{
++				&net.IPNet{IP: net.ParseIP("192.168.1.1"), Mask: net.CIDRMask(24, 32)},
++				&net.IPNet{IP: net.ParseIP("fe80::1"), Mask: net.CIDRMask(64, 128)},
++			}, nil
++		}
++
++		// Default (false)
++		LocalIPsIPv4Only = false
++		ipsDefault, errDefault := GetLocalIPs()
++		assert.NoError(t, errDefault)
++		assert.Contains(t, ipsDefault, "192.168.1.1")
++		assert.Contains(t, ipsDefault, "fe80::1")
++
++		// IPv4 Only (true)
++		LocalIPsIPv4Only = true
++		ipsIPv4, errIPv4 := GetLocalIPs()
++		assert.NoError(t, errIPv4)
++		assert.Contains(t, ipsIPv4, "192.168.1.1")
++		assert.NotContains(t, ipsIPv4, "fe80::1")
++	})
++
++	t.Run("Error", func(t *testing.T) {
++		oldInterfaceAddrs := interfaceAddrs
++		defer func() { interfaceAddrs = oldInterfaceAddrs }()
++
++		interfaceAddrs = func() ([]net.Addr, error) {
++			return nil, errors.New("test error")
++		}
++		ips, err := GetLocalIPs()
++		assert.Error(t, err)
++		assert.Nil(t, ips)
++		assert.Equal(t, "test error", err.Error())
++	})
++}
