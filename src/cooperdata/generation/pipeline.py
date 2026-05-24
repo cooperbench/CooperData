@@ -40,11 +40,14 @@ import shutil
 import time
 from pathlib import Path
 
+import litellm
 from dotenv import load_dotenv
 
 from cooperdata.utils import DEFAULT_DATASET_DIR
 
 load_dotenv()
+
+litellm.num_retries = 5
 
 logger = logging.getLogger(__name__)
 

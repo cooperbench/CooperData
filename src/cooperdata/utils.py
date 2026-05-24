@@ -8,6 +8,8 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+import litellm
+import tenacity
 from rich.console import Console
 
 console = Console()
@@ -308,6 +310,16 @@ def resolve_repo_config(
     )
 
 
+@tenacity.retry(
+    retry=tenacity.retry_if_exception_type(litellm.RateLimitError),
+    wait=tenacity.wait_exponential(multiplier=2, min=30, max=300),
+    stop=tenacity.stop_after_attempt(5),
+    before_sleep=tenacity.before_sleep_log(logger, logging.WARNING),
+)
+def llm_completion(**kwargs):
+    return litellm.completion(**kwargs)
+
+
 __all__ = [
     "console",
     "REGISTRY",
@@ -322,5 +334,6 @@ __all__ = [
     "find_swesmith_profile",
     "runner_type_for_repo",
     "test_cmd_for_repo",
+    "llm_completion",
     "register_test_cmd_override",
 ]

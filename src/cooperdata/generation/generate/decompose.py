@@ -50,7 +50,7 @@ from cooperdata.generation.validate.verify import (
     check_conflicts,
     check_tests,
 )
-from cooperdata.utils import DEFAULT_DATASET_DIR, get_image_name
+from cooperdata.utils import DEFAULT_DATASET_DIR, get_image_name, llm_completion
 
 logger = logging.getLogger(__name__)
 
@@ -206,7 +206,7 @@ def _generate_decomposition_plan(
 
 Analyse this patch and return the JSON decomposition plan."""
 
-    resp = litellm.completion(
+    resp = llm_completion(
         model=model_name,
         messages=[
             {"role": "system", "content": _PLAN_SYSTEM_PROMPT},
