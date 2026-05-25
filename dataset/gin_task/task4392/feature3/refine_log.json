@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/binding/form_mapping_test.go b/binding/form_mapping_test.go\nindex c78f739..7606199 100644\n--- a/binding/form_mapping_test.go\n+++ b/binding/form_mapping_test.go\n@@ -1144,3 +1144,135 @@ func TestMappingEmptyValues(t *testing.T) {\n \t\tassert.Equal(t, []int{1, 2, 3}, s.SliceCsv)\n \t})\n }\n+\n+func TestFormBindingJsonFallback(t *testing.T) {\n+\ttype JsonFallbackStruct struct {\n+\t\tName string `json:\"json_name\"`\n+\t\tAge  int    `json:\"json_age\"`\n+\t}\n+\n+\t// 1. Default value (false) - should not fallback\n+\tt.Run(\"default_no_fallback\", func(t *testing.T) {\n+\t\tassert.False(t, EnableFormTagFallback)\n+\t\tvar s JsonFallbackStruct\n+\t\tform := map[string][]string{\n+\t\t\t\"json_name\": {\"alice\"},\n+\t\t\t\"json_age\":  {\"25\"},\n+\t\t}\n+\t\terr := mapForm(&s, form)\n+\t\tassert.NoError(t, err)\n+\t\tassert.Equal(t, \"\", s.Name) // Should not be bound\n+\t\tassert.Equal(t, 0, s.Age)   // Should not be bound\n+\t})\n+\n+\t// 2. Enabled (true) - should fallback\n+\tt.Run(\"enabled_fallback\", func(t *testing.T) {\n+\t\tEnableFormTagFallback = true\n+\t\tdefer func() { EnableFormTagFallback = false }()\n+\t\t\n+\t\tvar s JsonFallbackStruct\n+\t\tform := map[string][]string{\n+\t\t\t\"json_name\": {\"alice\"},\n+\t\t\t\"json_age\":  {\"25\"},\n+\t\t}\n+\t\terr := mapForm(&s, form)\n+\t\tassert.NoError(t, err)\n+\t\tassert.Equal(t, \"alice\", s.Name)\n+\t\tassert.Equal(t, 25, s.Age)\n+\t})\n+\n+\t// 3. Form tag priority\n+\tt.Run(\"form_priority\", func(t *testing.T) {\n+\t\tEnableFormTagFallback = true\n+\t\tdefer func() { EnableFormTagFallback = false }()\n+\n+\t\ttype PriorityStruct struct {\n+\t\t\tName string `form:\"form_name\" json:\"json_name\"`\n+\t\t}\n+\t\tvar s PriorityStruct\n+\t\tform := map[string][]string{\n+\t\t\t\"form_name\": {\"alice\"},\n+\t\t\t\"json_name\": {\"bob\"},\n+\t\t}\n+\t\terr := mapForm(&s, form)\n+\t\tassert.NoError(t, err)\n+\t\tassert.Equal(t, \"alice\", s.Name)\n+\t})\n+\n+\t// 4. No tags at all\n+\tt.Run(\"no_tags\", func(t *testing.T) {\n+\t\tEnableFormTagFallback = true\n+\t\tdefer func() { EnableFormTagFallback = false }()\n+\n+\t\ttype NoTagStruct struct {\n+\t\t\tName string\n+\t\t}\n+\t\tvar s NoTagStruct\n+\t\tform := map[string][]string{\n+\t\t\t\"Name\": {\"alice\"},\n+\t\t}\n+\t\terr := mapForm(&s, form)\n+\t\tassert.NoError(t, err)\n+\t\tassert.Equal(t, \"alice\", s.Name)\n+\t})\n+\n+\t// 5. JSON tag is \"-\"\n+\tt.Run(\"json_ignore\", func(t *testing.T) {\n+\t\tEnableFormTagFallback = true\n+\t\tdefer func() { EnableFormTagFallback = false }()\n+\n+\t\ttype IgnoreStruct struct {\n+\t\t\tName string `json:\"-\"`\n+\t\t}\n+\t\tvar s IgnoreStruct\n+\t\tform := map[string][]string{\n+\t\t\t\"Name\": {\"alice\"},\n+\t\t}\n+\t\terr := mapForm(&s, form)\n+\t\tassert.NoError(t, err)\n+\t\tassert.Equal(t, \"\", s.Name)\n+\t})\n+\n+\t// 6. tag != \"form\" (e.g. \"uri\")\n+\tt.Run(\"not_form_tag\", func(t *testing.T) {\n+\t\tEnableFormTagFallback = true\n+\t\tdefer func() { EnableFormTagFallback = false }()\n+\t\t\n+\t\ttype UriStruct struct {\n+\t\t\tID string `json:\"id_json\"`\n+\t\t}\n+\t\tvar s UriStruct\n+\t\tparams := map[string][]string{\n+\t\t\t\"id_json\": {\"123\"},\n+\t\t}\n+\t\terr := mapURI(&s, params)\n+\t\tassert.NoError(t, err)\n+\t\tassert.Equal(t, \"\", s.ID)\n+\t})\n+\n+\t// Gap 1: Recursive fallback for nested structs\n+\tt.Run(\"nested_fallback\", func(t *testing.T) {\n+\t\tEnableFormTagFallback = true\n+\t\tdefer func() { EnableFormTagFallback = false }()\n+\n+\t\ttype Inner struct {\n+\t\t\tField string `json:\"inner_field\"`\n+\t\t}\n+\t\ttype Outer struct {\n+\t\t\tInnerStruct Inner\n+\t\t\tNested      struct {\n+\t\t\t\tField int `json:\"nested_field\"`\n+\t\t\t}\n+\t\t}\n+\n+\t\tvar s Outer\n+\t\tform := map[string][]string{\n+\t\t\t\"inner_field\":  {\"hello\"},\n+\t\t\t\"nested_field\": {\"42\"},\n+\t\t}\n+\t\terr := mapForm(&s, form)\n+\t\tassert.NoError(t, err)\n+\t\tassert.Equal(t, \"hello\", s.InnerStruct.Field)\n+\t\tassert.Equal(t, 42, s.Nested.Field)\n+\t})\n+}\n",
+  "agent_cost": 0.11021769999999999,
+  "agent_steps": 23,
+  "critic_cost": 0.06533800000000001,
+  "original_unpinned": 1,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 1,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "A new global configuration variable `EnableFormTagFallback` should be added to the `binding` package.",
+        "is_pinned": true,
+        "evidence": "TestFormBindingJsonFallback (accesses the variable)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "It should default to `false` to preserve existing behavior.",
+        "is_pinned": true,
+        "evidence": "TestFormBindingJsonFallback/default_no_fallback (asserts false and verifies no binding occurs)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If a struct field has a `form` tag, that tag is used (standard behavior).",
+        "is_pinned": true,
+        "evidence": "TestFormBindingJsonFallback/form_priority (verifies form tag is used when present)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If a struct field lacks a `form` tag but possesses a `json` tag, the `json` tag's value should be used as the key for form mapping.",
+        "is_pinned": true,
+        "evidence": "TestFormBindingJsonFallback/enabled_fallback (verifies json tag is used when form tag is missing)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If both tags are present, the `form` tag takes precedence.",
+        "is_pinned": true,
+        "evidence": "TestFormBindingJsonFallback/form_priority (verifies form tag value is used over json tag value)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If neither tag is present, or if the fallback is disabled, the field is handled according to existing rules (usually mapping by field name or ignoring if unexported).",
+        "is_pinned": false,
+        "evidence": "TestFormBindingJsonFallback/no_tags (pins mapping by name), TestFormBindingJsonFallback/default_no_fallback (pins disabled state)",
+        "missing_test": "A test should verify that unexported fields with JSON tags are still ignored when EnableFormTagFallback is true, ensuring the fallback doesn't bypass existing visibility rules."
+      },
+      {
+        "claim_from_md": "This fallback should apply throughout the recursive mapping of nested structs.",
+        "is_pinned": true,
+        "evidence": "TestFormBindingJsonFallback/nested_fallback (verifies fallback logic applies to fields within nested structs)",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 7,
+    "claims_pinned": 6,
+    "claims_unpinned": 1,
+    "cost": 0.06533800000000001,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

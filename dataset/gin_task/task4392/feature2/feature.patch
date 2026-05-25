@@ -1,0 +1,55 @@
+diff --git a/binding/form_mapping.go b/binding/form_mapping.go
+index db6aa0d..5e521ea 100644
+--- a/binding/form_mapping.go
++++ b/binding/form_mapping.go
+@@ -119,12 +119,14 @@ func mapping(value reflect.Value, field reflect.StructField, setter setter, tag
+ 		tValue := value.Type()
+ 
+ 		var isSet bool
+-		for i := 0; i < value.NumField(); i++ {
++		numField := value.NumField()
++		for i := 0; i < numField; i++ {
+ 			sf := tValue.Field(i)
+ 			if sf.PkgPath != "" && !sf.Anonymous { // unexported
+ 				continue
+ 			}
+-			ok, err := mapping(value.Field(i), sf, setter, tag)
++			val := value.Field(i)
++			ok, err := mapping(val, sf, setter, tag)
+ 			if err != nil {
+ 				return false, err
+ 			}
+@@ -163,19 +165,25 @@ func tryToSetValue(value reflect.Value, field reflect.StructField, setter setter
+ 		if k, v := head(opt, "="); k == "default" {
+ 			setOpt.isDefaultExists = true
+ 			setOpt.defaultValue = v
+-
+-			// convert semicolon-separated default values to csv-separated values for processing in setByForm
+-			if field.Type.Kind() == reflect.Slice || field.Type.Kind() == reflect.Array {
+-				cfTag := field.Tag.Get("collection_format")
+-				if cfTag == "" || cfTag == "multi" || cfTag == "csv" {
+-					setOpt.defaultValue = strings.ReplaceAll(v, ";", ",")
+-				}
+-			}
+ 		} else if k, v = head(opt, "="); k == "parser" {
+ 			setOpt.parser = v
+ 		}
+ 	}
+ 
++	if !setOpt.isDefaultExists {
++		if v, ok := field.Tag.Lookup("default"); ok {
++			setOpt.isDefaultExists = true
++			setOpt.defaultValue = v
++		}
++	}
++
++	if setOpt.isDefaultExists && (field.Type.Kind() == reflect.Slice || field.Type.Kind() == reflect.Array) {
++		cfTag := field.Tag.Get("collection_format")
++		if cfTag == "" || cfTag == "multi" || cfTag == "csv" {
++			setOpt.defaultValue = strings.ReplaceAll(setOpt.defaultValue, ";", ",")
++		}
++	}
++
+ 	return setter.TrySet(value, field, tagValue, setOpt)
+ }
+ 

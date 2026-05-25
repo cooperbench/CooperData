@@ -1,0 +1,31 @@
+diff --git a/binding/form_mapping.go b/binding/form_mapping.go
+index db6aa0d..e7c3575 100644
+--- a/binding/form_mapping.go
++++ b/binding/form_mapping.go
+@@ -20,6 +20,7 @@ import (
+ )
+ 
+ var (
++	EnableFormTagFallback = false
+ 	errUnknownType = errors.New("unknown type")
+ 
+ 	// ErrConvertMapStringSlice can not convert to map[string][]string
+@@ -124,7 +125,17 @@ func mapping(value reflect.Value, field reflect.StructField, setter setter, tag
+ 			if sf.PkgPath != "" && !sf.Anonymous { // unexported
+ 				continue
+ 			}
+-			ok, err := mapping(value.Field(i), sf, setter, tag)
++
++			actualTag := tag
++			if EnableFormTagFallback && tag == "form" {
++				if _, ok := sf.Tag.Lookup(tag); !ok {
++					if _, ok := sf.Tag.Lookup("json"); ok {
++						actualTag = "json"
++					}
++				}
++			}
++
++			ok, err := mapping(value.Field(i), sf, setter, actualTag)
+ 			if err != nil {
+ 				return false, err
+ 			}
