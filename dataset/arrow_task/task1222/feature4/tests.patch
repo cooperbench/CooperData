@@ -1,0 +1,75 @@
+diff --git a/tests/test_millennium.py b/tests/test_millennium.py
+new file mode 100644
+index 0000000..9b381e1
+--- /dev/null
++++ b/tests/test_millennium.py
+@@ -0,0 +1,69 @@
++import pytest
++from datetime import datetime
++from arrow import Arrow
++from dateutil import tz
++
++class TestMillennium:
++    def test_span_millennium(self):
++        arw = Arrow(2023, 5, 15)
++        floor, ceil = arw.span("millennium")
++        assert floor == Arrow(2000, 1, 1)
++        assert ceil == Arrow(2999, 12, 31, 23, 59, 59, 999999)
++
++    def test_span_millennium_count(self):
++        arw = Arrow(2023, 5, 15)
++        floor, ceil = arw.span("millennium", count=2)
++        assert floor == Arrow(2000, 1, 1)
++        assert ceil == Arrow(3999, 12, 31, 23, 59, 59, 999999)
++
++    def test_floor_millennium(self):
++        arw = Arrow(2023, 5, 15)
++        assert arw.floor("millennium") == Arrow(2000, 1, 1)
++
++    def test_ceil_millennium(self):
++        arw = Arrow(1023, 5, 15)
++        assert arw.ceil("millennium") == Arrow(1999, 12, 31, 23, 59, 59, 999999)
++
++    def test_shift_millennia(self):
++        arw = Arrow(2023, 5, 15)
++        shifted = arw.shift(millennia=1)
++        assert shifted == Arrow(3023, 5, 15)
++        
++        shifted_neg = arw.shift(millennia=-1)
++        assert shifted_neg == Arrow(1023, 5, 15)
++
++    def test_range_millennium(self):
++        start = Arrow(1000, 1, 1)
++        end = Arrow(4000, 1, 1)
++        r = list(Arrow.range("millennium", start, end))
++        assert r == [
++            Arrow(1000, 1, 1),
++            Arrow(2000, 1, 1),
++            Arrow(3000, 1, 1),
++            Arrow(4000, 1, 1),
++        ]
++
++    def test_invalid_frame_error_message(self):
++        arw = Arrow(2023, 5, 15)
++        with pytest.raises(ValueError, match="millennium\(s\)"):
++            arw.span("invalid")
++
++    def test_shift_invalid_frame_error_message(self):
++        arw = Arrow(2023, 5, 15)
++        # In shift, the error message shows plural names
++        with pytest.raises(ValueError, match="millennia"):
++            arw.shift(invalid=1)
++
++    def test_floor_ceil_kwargs(self):
++        # Test passing week_start to floor/ceil via kwargs
++        # Feb 24 2021 is a Wednesday (3)
++        arw = Arrow(2021, 2, 24)
++        
++        # Default week start is Monday (1)
++        assert arw.floor("week").isoweekday() == 1
++        assert arw.floor("week") == Arrow(2021, 2, 22)
++        
++        # Sunday (7) week start
++        # Feb 21 2021 was a Sunday
++        assert arw.floor("week", week_start=7) == Arrow(2021, 2, 21)
++        assert arw.ceil("week", week_start=7) == Arrow(2021, 2, 27, 23, 59, 59, 999999)

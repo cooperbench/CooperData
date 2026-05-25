@@ -1,0 +1,76 @@
+diff --git a/starlette/middleware/sessions.py b/starlette/middleware/sessions.py
+index 1b95db4..b9fd6bc 100644
+--- a/starlette/middleware/sessions.py
++++ b/starlette/middleware/sessions.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import json
++import typing
+ from base64 import b64decode, b64encode
+ from typing import Literal
+ 
+@@ -23,6 +24,8 @@ class SessionMiddleware:
+         same_site: Literal["lax", "strict", "none"] = "lax",
+         https_only: bool = False,
+         domain: str | None = None,
++        version: int = 1,
++        on_version_mismatch: typing.Callable[[dict[str, typing.Any], int, int], dict[str, typing.Any]] | None = None,
+     ) -> None:
+         self.app = app
+         self.signer = itsdangerous.TimestampSigner(str(secret_key))
+@@ -34,6 +37,8 @@ class SessionMiddleware:
+             self.security_flags += "; secure"
+         if domain is not None:
+             self.security_flags += f"; domain={domain}"
++        self.version = version
++        self.on_version_mismatch = on_version_mismatch
+ 
+     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+         if scope["type"] not in ("http", "websocket"):  # pragma: no cover
+@@ -47,8 +52,18 @@ class SessionMiddleware:
+             data = connection.cookies[self.session_cookie].encode("utf-8")
+             try:
+                 data = self.signer.unsign(data, max_age=self.max_age)
+-                scope["session"] = json.loads(b64decode(data))
+-                initial_session_was_empty = False
++                session_data = json.loads(b64decode(data))
++                
++                # Check version
++                current_v = session_data.pop("_v", 0)
++                if current_v != self.version:
++                    if self.on_version_mismatch:
++                        session_data = self.on_version_mismatch(session_data, current_v, self.version)
++                    else:
++                        session_data = {}
++                
++                scope["session"] = session_data
++                initial_session_was_empty = not session_data
+             except BadSignature:
+                 scope["session"] = {}
+         else:
+@@ -58,7 +73,9 @@ class SessionMiddleware:
+             if message["type"] == "http.response.start":
+                 if scope["session"]:
+                     # We have session data to persist.
+-                    data = b64encode(json.dumps(scope["session"]).encode("utf-8"))
++                    session_data = dict(scope["session"])
++                    session_data["_v"] = self.version
++                    data = b64encode(json.dumps(session_data).encode("utf-8"))
+                     data = self.signer.sign(data)
+                     headers = MutableHeaders(scope=message)
+                     header_value = "{session_cookie}={data}; path={path}; {max_age}{security_flags}".format(
+diff --git a/starlette/requests.py b/starlette/requests.py
+index 716f293..83c5bd1 100644
+--- a/starlette/requests.py
++++ b/starlette/requests.py
+@@ -167,7 +167,8 @@ class HTTPConnection(Mapping[str, Any], Generic[StateT]):
+     @property
+     def session(self) -> dict[str, Any]:
+         assert "session" in self.scope, "SessionMiddleware must be installed to access request.session"
+-        return self.scope["session"]  # type: ignore[no-any-return]
++        session = self.scope["session"]
++        return session  # type: ignore[no-any-return]
+ 
+     @property
+     def auth(self) -> Any:

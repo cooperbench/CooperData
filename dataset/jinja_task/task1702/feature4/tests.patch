@@ -1,0 +1,171 @@
+diff --git a/tests/test_block_tracking.py b/tests/test_block_tracking.py
+new file mode 100644
+index 00000000..d9fd3b9a
+--- /dev/null
++++ b/tests/test_block_tracking.py
+@@ -0,0 +1,79 @@
++import pytest
++from jinja2 import Environment, DictLoader, TemplateRuntimeError, pass_context
++from jinja2.nativetypes import NativeEnvironment
++
++def test_block_execution_tracking():
++    env = Environment()
++    contexts = []
++    
++    @pass_context
++    def capture_context(ctx):
++        contexts.append(ctx)
++        return ""
++    
++    env.globals['capture'] = capture_context
++    # Blocks called via self.block() should be tracked
++    t = env.from_string('{% block a %}A{% endblock %}{% block b %}B{% endblock %}{{ self.a() }}{{ self.b() }}{{ capture() }}')
++    t.render()
++    ctx = contexts[0]
++    assert 'a' in ctx.blocks_executed
++    assert 'b' in ctx.blocks_executed
++    assert ctx.blocks_executed == ['a', 'b']
++
++def test_block_initial_render_not_tracked():
++    env = Environment()
++    contexts = []
++    @pass_context
++    def capture_context(ctx):
++        contexts.append(ctx)
++        return ""
++    env.globals['capture'] = capture_context
++    # Initial block render is not a call via BlockReference, so not tracked
++    t = env.from_string('{% block a %}A{% endblock %}{{ capture() }}')
++    t.render()
++    ctx = contexts[0]
++    assert ctx.blocks_executed == []
++
++def test_block_call_depth():
++    env = Environment()
++    
++    @pass_context
++    def get_depth(ctx):
++        return ctx.block_call_depth
++
++    env.globals['get_depth'] = get_depth
++
++    # Nested calls should increment depth
++    t = env.from_string('''
++        {%- block a -%}
++            [{{ get_depth() }}]
++            {%- if get_depth() < 2 -%}
++                {{ self.a() }}
++            {%- endif -%}
++        {%- endblock -%}
++        {{ self.a() }}
++    ''')
++    rv = t.render().strip()
++    assert '[1]' in rv
++    assert '[2]' in rv
++
++def test_block_max_depth():
++    env = Environment()
++    env.max_block_depth = 2
++    # This should fail as it would reach depth 3
++    t = env.from_string('{% block a %}{{ self.a() }}{% endblock %}{{ self.a() }}')
++    with pytest.raises(TemplateRuntimeError) as excinfo:
++        t.render()
++    assert 'maximum block depth exceeded' in str(excinfo.value).lower()
++
++def test_block_reference_args_conflict():
++    env = Environment()
++    # Passing arguments to blocks
++    t = env.from_string('{% block a %}{{ val }}{% endblock %}{{ self.a(val="hello") }}')
++    assert t.render() == "hello"
++
++def test_block_execution_tracking_native():
++    env = NativeEnvironment()
++    # Ensure it works correctly with NativeEnvironment (returns native types)
++    t = env.from_string('{% block a %}1{% endblock %}')
++    assert t.render() == 1
+diff --git a/tests/test_block_tracking_gaps.py b/tests/test_block_tracking_gaps.py
+new file mode 100644
+index 00000000..e0213be2
+--- /dev/null
++++ b/tests/test_block_tracking_gaps.py
+@@ -0,0 +1,80 @@
++import asyncio
++import pytest
++from jinja2 import Environment, pass_context, TemplateRuntimeError
++
++def _asyncio_run(async_fn, *args):
++    return asyncio.run(async_fn(*args))
++
++def test_gap1_block_call_depth_restored():
++    """Gap 1: Verify block_call_depth is restored after call."""
++    env = Environment()
++    depths = []
++    @pass_context
++    def capture_depth(ctx):
++        depths.append(ctx.block_call_depth)
++        return ""
++    env.globals['capture_depth'] = capture_depth
++    
++    t = env.from_string('{% block a %}{{ capture_depth() }}{% endblock %}{{ self.a() }}{{ capture_depth() }}')
++    t.render()
++    assert depths == [0, 1, 0]
++
++def test_gap2_block_call_context_isolation():
++    """Gap 2: Verify derived context for block execution provides isolation."""
++    env = Environment()
++    t = env.from_string(
++        '{% set x = "outer" %}'
++        '{% block a %}{{ x }}{% endblock %}'
++        '{{ self.a(x="inner") }}'
++        '{{ x }}'
++    )
++    assert t.render() == "outerinnerouter"
++    
++    t = env.from_string(
++        '{% block b %}{{ y }}{% endblock %}'
++        '{{ self.b(y="should-not-leak") }}'
++        '{{ "leaked" if y is defined else "no-leak" }}'
++    )
++    assert t.render() == "should-not-leakno-leak"
++
++def test_gap3_async_block_call_with_kwargs():
++    """Gap 3: Verify asynchronous counterpart (_async_call) handles keyword arguments."""
++    env = Environment(enable_async=True)
++    t = env.from_string('{% block a %}{{ val }}{% endblock %}{{ self.a(val="hello") }}')
++    
++    async def func():
++        return await t.render_async()
++    
++    assert _asyncio_run(func) == "hello"
++
++def test_gap4_initial_render_no_depth_increment():
++    """Gap 4: Verify initial rendering of a block does not increment depth counter."""
++    env = Environment()
++    depths = []
++    @pass_context
++    def capture_depth(ctx):
++        depths.append(ctx.block_call_depth)
++        return ""
++    env.globals['capture_depth'] = capture_depth
++    
++    t = env.from_string('{% block a %}{{ capture_depth() }}{% endblock %}')
++    t.render()
++    assert depths == [0]
++
++def test_gap3_async_block_call_depth_tracking():
++    """Additional check for Gap 3: Verify depth tracking in async calls."""
++    env = Environment(enable_async=True)
++    depths = []
++    @pass_context
++    def capture_depth(ctx):
++        depths.append(ctx.block_call_depth)
++        return ""
++    env.globals['capture_depth'] = capture_depth
++    
++    t = env.from_string('{% block a %}{{ capture_depth() }}{% endblock %}{{ self.a() }}{{ capture_depth() }}')
++    
++    async def func():
++        return await t.render_async()
++    
++    _asyncio_run(func)
++    assert depths == [0, 1, 0]

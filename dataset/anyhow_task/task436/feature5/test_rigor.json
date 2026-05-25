@@ -1,0 +1,88 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "pub fn location(&self) -> Option<&'static core::panic::Location<'static>>",
+      "is_pinned": true,
+      "evidence": "test_location: calls the method and verifies it returns Some.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "access the specific source code location (file, line, and column)",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assert that loc.line() and loc.column() return the expected values in addition to the file."
+    },
+    {
+      "claim_from_md": "anyhow! ... should capture the site of the macro expansion.",
+      "is_pinned": true,
+      "evidence": "test_location: verifies location file for anyhow! macro.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "bail! should capture the site of the macro expansion.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case using the bail! macro and verify the captured location."
+    },
+    {
+      "claim_from_md": "Error::new",
+      "is_pinned": true,
+      "evidence": "test_location: verifies location file for Error::new.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Error::msg",
+      "is_pinned": true,
+      "evidence": "test_location: verifies location file for Error::msg.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The From implementation that converts standard library errors or other compatible types into anyhow::Error.",
+      "is_pinned": true,
+      "evidence": "test_location: verifies location file for io_err.into().",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": ".context()",
+      "is_pinned": true,
+      "evidence": "test_location: verifies location file after calling .context().",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": ".with_context()",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case using .with_context() and verify the captured location."
+    },
+    {
+      "claim_from_md": "internal machinery used by the Context trait",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case using the Context trait on a Result (e.g., result.context(...)) and verify the captured location."
+    },
+    {
+      "claim_from_md": "When context is added to an error, the location returned by location() should be updated to the call site of the context method.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify that the location line number matches the .context() call site rather than the original error site."
+    },
+    {
+      "claim_from_md": "The captured location must be preserved even as the error is moved or converted.",
+      "is_pinned": true,
+      "evidence": "test_location: verifies location is accessible after chaining (move) and into() (conversion).",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the internal representation of the error relies on specific memory layouts (such as pointer casting to access vtables), these must be maintained or updated to ensure that adding location metadata does not corrupt the error object's state.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify that other error properties like the message and backtrace remain valid and uncorrupted after adding location metadata."
+    }
+  ],
+  "claims_total": 13,
+  "claims_pinned": 7,
+  "claims_unpinned": 6,
+  "cost": 0.1931185,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

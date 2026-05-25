@@ -1,0 +1,118 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new base class `DbtMockObject` should be introduced to provide \"infinite\" attribute and item access for dbt-like objects.",
+      "is_pinned": true,
+      "evidence": "test_dbt_mock_object_behavior: asserts obj.any_attribute and obj['any_key'] return the object itself.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Return itself when called as a function.",
+      "is_pinned": true,
+      "evidence": "test_dbt_mock_object_behavior: asserts obj() is obj.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Return itself when an attribute is accessed, unless the attribute starts with `is_`, in which case it returns `True`.",
+      "is_pinned": true,
+      "evidence": "test_dbt_mock_object_behavior: asserts obj.any_attribute is obj and obj.is_incremental is True.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Return itself when subscripted (item access).",
+      "is_pinned": true,
+      "evidence": "test_dbt_mock_object_behavior: asserts obj['any_key'] is obj.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Be marked as safe for Jinja (not altering data, safe callable).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assert that `unsafe_callable` and `alters_data` are set to False on the mock classes."
+    },
+    {
+      "claim_from_md": "RelationEmulator should inherit from this base",
+      "is_pinned": true,
+      "evidence": "test_relation_emulator_behavior: asserts rel2.any_attr is rel2, verifying inherited mock behavior.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Support `identifier`, `schema`, and `database` as initialization arguments.",
+      "is_pinned": true,
+      "evidence": "test_relation_emulator_behavior: asserts custom values passed to constructor are correctly assigned.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Provide a `.table` property as an alias for `.identifier`.",
+      "is_pinned": true,
+      "evidence": "test_relation_emulator_behavior: asserts rel.table == 'this_model'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Return the `identifier` when cast to a string.",
+      "is_pinned": true,
+      "evidence": "test_relation_emulator_behavior: asserts str(rel) == 'this_model'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A `DbtMockString` class should be created that inherits from both `str` and `DbtMockObject`.",
+      "is_pinned": true,
+      "evidence": "test_dbt_mock_string_behavior: asserts both string methods (upper) and mock behavior (attr access) work.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should behave like a normal string for integer indexing or slicing, but behave like a `DbtMockObject for non-integer keys or attribute access.",
+      "is_pinned": true,
+      "evidence": "test_dbt_mock_string_behavior: asserts s[0], s[0:2], s['key'], and s.attr all return expected values.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Its default string value should be `\"item\"`.",
+      "is_pinned": true,
+      "evidence": "test_dbt_mock_string_behavior: asserts DbtMockString() == 'item'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`ref` should map its first argument to `database` if two arguments are provided (cross-project ref)",
+      "is_pinned": true,
+      "evidence": "test_dbt_builtins_integration: asserts ref('my_db', 'my_model').database returns 'my_db'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "and its last argument to `identifier`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assert that `ref('my_db', 'my_model').identifier` returns 'my_model' in a templating test."
+    },
+    {
+      "claim_from_md": "If only one argument is provided, `database` should default to `\"this_database\"`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assert that `ref('my_model').database` returns 'this_database' in a templating test."
+    },
+    {
+      "claim_from_md": "`source` should map the first argument to `schema`",
+      "is_pinned": true,
+      "evidence": "test_dbt_builtins_integration: asserts source('my_schema', 'my_table').schema returns 'my_schema'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "and the second to `identifier`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assert that `source('my_schema', 'my_table').identifier` returns 'my_table' in a templating test."
+    },
+    {
+      "claim_from_md": "`var` should return a `DbtMockString` instead of a standard string.",
+      "is_pinned": true,
+      "evidence": "test_dbt_builtins_integration: asserts var('my_var').attr['key'].other renders as 'item'.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 18,
+  "claims_pinned": 14,
+  "claims_unpinned": 4,
+  "cost": 0.1949535,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

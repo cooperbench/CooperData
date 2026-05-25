@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Arrow.fromtimestamp should accept an optional fold parameter (0 or 1).",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_with_fold: verifies that fold is accepted and correctly assigned to the resulting Arrow object.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Arrow.fromtimestamp should default its tzinfo to UTC instead of local time.",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_default_utc: asserts that the resulting object's tzinfo is tzutc() when no timezone is provided.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "arrow.get() (and the underlying ArrowFactory.get) should accept an optional fold parameter.",
+      "is_pinned": true,
+      "evidence": "test_get_timestamp_with_fold: verifies that arrow.get accepts the fold keyword argument.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When arrow.get() is used to create an object from a timestamp (integer, float, or string), it should pass the fold value through to the creation logic.",
+      "is_pinned": false,
+      "evidence": "test_get_timestamp_with_fold",
+      "missing_test": "The test suite only verifies fold pass-through for integer timestamps, leaving float and string timestamps unverified."
+    },
+    {
+      "claim_from_md": "If a fold value other than 0 or 1 is provided, it should raise a ValueError.",
+      "is_pinned": false,
+      "evidence": "test_get_invalid_fold",
+      "missing_test": "The test suite only verifies the ValueError for arrow.get() with fold=2, but does not verify it for Arrow.fromtimestamp() or for other invalid fold values."
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 3,
+  "claims_unpinned": 2,
+  "cost": 0.043249,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

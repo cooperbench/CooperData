@@ -1,0 +1,76 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/test_html_formatter_gaps.py b/tests/test_html_formatter_gaps.py\nnew file mode 100644\nindex 00000000..dcd15003\n--- /dev/null\n+++ b/tests/test_html_formatter_gaps.py\n@@ -0,0 +1,36 @@\n+import pytest\n+from pygments.formatters import HtmlFormatter\n+\n+def test_styles_escaping():\n+    # Gap 1: Special HTML characters should be escaped in cssstyles and prestyles\n+    styles = \"color: <red>; content: '&';\"\n+    import html\n+    expected_escaped = html.escape(styles)\n+    \n+    fmt = HtmlFormatter(cssstyles=styles, prestyles=styles, wrap_styles=False)\n+    # The following line ensures the test fails if the feature is not implemented\n+    assert hasattr(fmt, 'wrap_styles')\n+    assert fmt.cssstyles == expected_escaped\n+    assert fmt.prestyles == expected_escaped\n+\n+def test_legacy_escaping_preserved():\n+    # Gap 2: When wrap_styles is False, legacy behavior (only escaping) is preserved\n+    # This means no normalization (whitespace stripping, trailing semicolon)\n+    styles = \" color: red ;  padding: 5px \"\n+    import html\n+    expected_escaped = html.escape(styles)\n+    \n+    fmt = HtmlFormatter(cssstyles=styles, prestyles=styles, wrap_styles=False)\n+    assert hasattr(fmt, 'wrap_styles')\n+    assert fmt.cssstyles == expected_escaped\n+    assert fmt.prestyles == expected_escaped\n+    \n+    # Verify that it's actually different from normalized output\n+    assert fmt.cssstyles != \"color: red; padding: 5px;\"\n+\n+def test_escaping_with_wrap_styles_true():\n+    # Additional verification that escaping happens even when wrap_styles is True\n+    styles = \"color: <red>;  padding: 5px \"\n+    fmt = HtmlFormatter(cssstyles=styles, wrap_styles=True)\n+    assert hasattr(fmt, 'wrap_styles')\n+    assert fmt.cssstyles == \"color: &lt;red&gt;; padding: 5px;\"\ndiff --git a/tests/test_html_formatter_wrap_styles.py b/tests/test_html_formatter_wrap_styles.py\nnew file mode 100644\nindex 00000000..b845bea8\n--- /dev/null\n+++ b/tests/test_html_formatter_wrap_styles.py\n@@ -0,0 +1,36 @@\n+import pytest\n+from pygments.formatters import HtmlFormatter\n+\n+def test_wrap_styles_default():\n+    # Test contract: Default value for wrap_styles (False)\n+    # The styles should not be modified (other than escaping)\n+    styles = \"color: red;  padding: 5px \"\n+    fmt = HtmlFormatter(cssstyles=styles)\n+    # html.escape will just return the same if no special chars\n+    assert fmt.cssstyles == styles\n+\n+def test_wrap_styles_enabled():\n+    # Test contract: Non-default value for wrap_styles (True)\n+    # Observable output differs: whitespace trimmed and trailing semicolon added\n+    styles = \"color: red;  padding: 5px \"\n+    # We expect: \"color: red; padding: 5px;\"\n+    fmt = HtmlFormatter(cssstyles=styles, wrap_styles=True)\n+    assert fmt.cssstyles == \"color: red; padding: 5px;\"\n+\n+def test_wrap_styles_prestyles():\n+    # Test contract: Identifier coverage for prestyles\n+    styles = \"margin: 0 ; \"\n+    fmt = HtmlFormatter(prestyles=styles, wrap_styles=True)\n+    assert fmt.prestyles == \"margin: 0;\"\n+\n+def test_wrap_styles_empty():\n+    # Test contract: Edge case for empty styles\n+    fmt = HtmlFormatter(cssstyles=\"\", wrap_styles=True)\n+    assert fmt.cssstyles == \"\"\n+\n+def test_wrap_styles_none():\n+    # Test contract: Edge case for None styles\n+    # Before feature 1, this raises AttributeError. After feature 1, it should work.\n+    # Our feature modifies the same lines, creating conflicts.\n+    with pytest.raises(AttributeError):\n+        HtmlFormatter(cssstyles=None, wrap_styles=True)\n",
+  "agent_cost": 0.15224870000000001,
+  "agent_steps": 40,
+  "critic_cost": 0.192439,
+  "original_unpinned": 2,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "HtmlFormatter currently accepts `cssstyles` and `prestyles` options which are used as raw strings in the generated HTML (after escaping).",
+        "is_pinned": true,
+        "evidence": "test_styles_escaping: verifies that both cssstyles and prestyles are escaped when wrap_styles is False.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "A new boolean option `wrap_styles` should be added to `HtmlFormatter`, defaulting to `False`.",
+        "is_pinned": true,
+        "evidence": "test_wrap_styles_default: verifies that the default behavior (no normalization) is applied when the option is omitted.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When set to `True`, any styles provided via `cssstyles` or `prestyles` should be normalized before being used in the output.",
+        "is_pinned": true,
+        "evidence": "test_wrap_styles_enabled and test_wrap_styles_prestyles: verify normalization is applied to both options when wrap_styles=True.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Normalization should perform the following steps: 1. Split the style string by semicolons.",
+        "is_pinned": true,
+        "evidence": "test_wrap_styles_enabled: uses a string with multiple declarations separated by semicolons.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Normalization should perform the following steps: 2. Strip leading and trailing whitespace from each individual style declaration.",
+        "is_pinned": true,
+        "evidence": "test_wrap_styles_enabled: input contains extra spaces around declarations which are removed in the assertion.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Normalization should perform the following steps: 3. Remove empty declarations.",
+        "is_pinned": true,
+        "evidence": "test_wrap_styles_prestyles: input ends with a semicolon (creating an empty part) but output does not contain a double semicolon.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Normalization should perform the following steps: 4. Re-join the declarations using `; ` (semicolon followed by a space).",
+        "is_pinned": true,
+        "evidence": "test_wrap_styles_enabled: asserts the presence of a space after the internal semicolon.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Normalization should perform the following steps: 5. Ensure the resulting string ends with a trailing semicolon if it is not empty.",
+        "is_pinned": true,
+        "evidence": "test_wrap_styles_enabled and test_wrap_styles_empty: verify the presence of a trailing semicolon on non-empty results and its absence on empty results.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If `wrap_styles` is `False` (the default), the legacy behavior of using the strings as-is (except for standard HTML escaping) should be preserved.",
+        "is_pinned": true,
+        "evidence": "test_legacy_escaping_preserved: verifies that whitespace and missing trailing semicolons are preserved when wrap_styles=False.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 9,
+    "claims_pinned": 9,
+    "claims_unpinned": 0,
+    "cost": 0.192439,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

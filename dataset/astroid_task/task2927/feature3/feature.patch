@@ -1,0 +1,82 @@
+diff --git a/astroid/constraint.py b/astroid/constraint.py
+index 68f8248a..5631617e 100644
+--- a/astroid/constraint.py
++++ b/astroid/constraint.py
+@@ -11,7 +11,7 @@ from abc import ABC, abstractmethod
+ from collections.abc import Iterator
+ from typing import TYPE_CHECKING
+ 
+-from astroid import helpers, nodes, util
++from astroid import helpers, nodes, util, bases
+ from astroid.exceptions import AstroidTypeError, InferenceError, MroError
+ from astroid.typing import InferenceResult
+ 
+@@ -174,6 +174,60 @@ class TypeConstraint(Constraint):
+             return True
+ 
+ 
++
++class MembershipConstraint(Constraint):
++    """Represents an "in" or "not in" constraint."""
++
++    def __init__(self, node: nodes.NodeNG, container: nodes.NodeNG, negate: bool) -> None:
++        super().__init__(node=node, negate=negate)
++        self.container = container
++
++    @classmethod
++    def match(
++        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False
++    ) -> Self | None:
++        """Return a new constraint for node if expr matches "in" or "not in" pattern."""
++        if isinstance(expr, nodes.Compare) and len(expr.ops) == 1:
++            left = expr.left
++            op, right = expr.ops[0]
++            if op in {"in", "not in"} and _matches(left, node):
++                negate = (op == "in" and negate) or (op == "not in" and not negate)
++                return cls(node=node, container=right, negate=negate)
++        return None
++
++    def satisfied_by(self, inferred: InferenceResult) -> bool:
++        """Return True if the constraint is satisfied."""
++        if inferred is util.Uninferable:
++            return True
++
++        container_inferred = util.safe_infer(self.container)
++        if container_inferred is util.Uninferable or container_inferred is None:
++            return True
++
++        if isinstance(container_inferred, (nodes.List, nodes.Tuple, nodes.Set)):
++            for elt in container_inferred.elts:
++                elt_inferred = util.safe_infer(elt)
++                if elt_inferred is util.Uninferable:
++                    return True  # Unsure
++                if elt_inferred is not None and _matches(inferred, elt_inferred):
++                    return not self.negate
++            return self.negate
++
++        if isinstance(container_inferred, nodes.Dict):
++            for key, _ in container_inferred.items:
++                if key is None:
++                    return True  # Unsure about **kwargs
++                key_inferred = util.safe_infer(key)
++                if key_inferred is util.Uninferable:
++                    return True  # Unsure
++                if key_inferred is not None and _matches(inferred, key_inferred):
++                    return not self.negate
++            return self.negate
++
++        return True
++
++
++
+ def get_constraints(
+     expr: _NameNodes, frame: nodes.LocalsDictNodeNG
+ ) -> dict[nodes.If | nodes.IfExp, set[Constraint]]:
+@@ -209,6 +263,7 @@ ALL_CONSTRAINT_CLASSES = frozenset(
+         NoneConstraint,
+         BooleanConstraint,
+         TypeConstraint,
++        MembershipConstraint,
+     )
+ )
+ """All supported constraint types."""

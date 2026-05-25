@@ -5,6 +5,11 @@ Data generation pipeline for [CooperBench](https://pypi.org/project/cooperbench/
 ## Prerequisites
 
 - Docker running locally.
+- **SWE-smith** cloned and its path exported:
+  ```bash
+  git clone https://github.com/SWE-bench/SWE-smith ~/SWE-smith
+  export SWESMITH_PATH=~/SWE-smith   # add to ~/.bashrc or ~/.zshrc to persist
+  ```
 - `.env` populated — `cp .env.example .env` and fill in:
   - `GITHUB_TOKEN` (classic PAT with `public_repo` scope)
   - One LLM key (`GEMINI_API_KEY` / `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`)
@@ -33,16 +38,37 @@ Everything past `--repo` is auto-resolved from the SWE-smith profile (image hash
 ```bash
 uv run python -m cooperdata.generation.pipeline \
     --repo spf13/cobra \
-    --max-pulls 1000 \
     --max-tasks 10 \
     --target-features 3 \
     --max-features 4 \
     --concurrency 10
 ```
 
-Stages run in order: `collect → filter → seed → generate → combine → validate`. Each writes to `logs/pipeline_runs/<repo>_task/stageN_<name>/`; per-task artifacts land in `dataset_unverified/<repo>_task/taskN/`.
+Stages run in order: `collect → filter → rank → seed → generate → combine → validate`. Each writes to `logs/pipeline_runs/<repo>_task/stageN_<name>/`; per-task artifacts land in `dataset_unverified/<repo>_task/taskN/`.
 
 Re-run a single stage with `--stage <name>` (useful for `validate` after `combine`).
+
+### Selection knobs (v1.4)
+
+The pipeline collects a wide pool of PRs in parallel, ranks them by
+entanglement + LLM-judged richness, and only spends generation budget
+on the top slice:
+
+- `--max-pulls 5000` (default): cap on PRs listed from GitHub. Most repos
+  hit `--target-candidates` first.
+- `--target-candidates 500` (default): stage 1 + 2.5 **pool size**.
+  Collection early-stops once 500 filter-passing candidates accumulate,
+  then the ranker scores all of them.
+- `--seed-top-n 100` (default): stage 3 **input cap**. Only the top 100
+  by combined rank are passed to seed (still bounded by `--max-tasks`).
+- `--skip-rank`: bypass stage 2.5 entirely (pre-v1.4 behaviour).
+- `--rank-budget 10.0`: dollar cap on stage 2.5 LLM calls per run.
+
+Each run writes `funnel.md` + `funnel.json` at the run-dir root. Roll
+up across runs with `python -m cooperdata.generation.funnel roll-up`.
+
+See `PIPELINE.md` §v1.4 for the design rationale and calibration
+numbers.
 
 ## 4. Promote verified tasks via PR
 

@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "fromDataURI should be updated to return an object containing both the data and its associated metadata.",
+      "is_pinned": true,
+      "evidence": "should return object from data uri: asserts that the result is an object and checks its properties.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The new return structure should be: {\n  data: Buffer | Blob | null,\n  mimeType: string,\n  parameters: Object,\n  isBase64: boolean\n}",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "No test verifies that the `data` property returns a `Blob` when the `asBlob` argument is true."
+    },
+    {
+      "claim_from_md": "The `mimeType` should default to `text/plain` if omitted.",
+      "is_pinned": true,
+      "evidence": "should default mimeType to text/plain: verifies the default value when the type is empty in the URI.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`parameters` should be a map of key-value pairs found in the metadata section (e.g., `data:text/html;charset=utf-8,...` results in `{charset: 'utf-8'}`).",
+      "is_pinned": true,
+      "evidence": "should handle parameters: verifies that key-value pairs are correctly parsed into the parameters object.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a parameter has no value (e.g., `data:text/plain;foo,...`), it should be stored as `true` in the parameters object.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case with a valueless parameter (e.g., `;foo,`) and assert that `parameters.foo` is `true`."
+    },
+    {
+      "claim_from_md": "Keys and the `base64` flag should be treated case-insensitively.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add tests using uppercase keys (e.g., `CHARSET=UTF-8`) and uppercase `BASE64` flag to ensure they are handled correctly."
+    },
+    {
+      "claim_from_md": "If the URI is malformed (e.g., missing the data-separating comma), it should throw an `AxiosError` with code `ERR_INVALID_URL`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test `should throw on invalid URL` only checks the error message, not the `code` property or the `AxiosError` type."
+    },
+    {
+      "claim_from_md": "A new option `noData` should be supported in the `options` argument.",
+      "is_pinned": true,
+      "evidence": "should support noData option: verifies the option is accepted and changes behavior.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When `noData` is true, the helper should skip decoding the body and return `null` for the `data` field, while still returning all metadata.",
+      "is_pinned": true,
+      "evidence": "should support noData option: asserts that `data` is `null` while `mimeType` and `isBase64` are still present.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The HTTP adapter (`lib/adapters/http.js`) must be updated to accommodate this change by extracting the `data` property from the object returned by `fromDataURI`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "There are no unit or integration tests for the HTTP adapter to verify it correctly handles the new object return type from `fromDataURI`."
+    }
+  ],
+  "claims_total": 10,
+  "claims_pinned": 5,
+  "claims_unpinned": 5,
+  "cost": 0.1940895,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

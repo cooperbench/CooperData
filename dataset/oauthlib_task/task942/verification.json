@@ -1,0 +1,890 @@
+{
+  "task": "oauthlib_task/task942",
+  "image": "akhatua/cooperbench-oauthlib:task942",
+  "n_features": 4,
+  "started_at": "2026-05-01T02:05:08Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "test_resource_param_from_body",
+        "test_resource_param_from_query",
+        "test_resource_param_defaults_to_none",
+        "test_sanitized_request_non_debug_mode"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_common.py::EncodingTest::test_urldecode": "PASSED",
+            "tests/test_common.py::ParameterTest::test_add_params_to_uri": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_invalid": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_non_formencoded_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_blank_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_dict": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_empty_list": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_formencoded": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_twotuple": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_client_id": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_nonce": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_timestamp": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_token": "PASSED",
+            "tests/test_common.py::RequestTest::test_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_existing_attribute": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_raise_attribute_error": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_return_default": "PASSED",
+            "tests/test_common.py::RequestTest::test_headers_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_formencoded_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_unicode_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_none_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_param_free_sequence_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_password_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_resource_param_defaults_to_none": "FAILED",
+            "tests/test_common.py::RequestTest::test_resource_param_from_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_resource_param_from_query": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitizing_authorization_header": "PASSED",
+            "tests/test_common.py::RequestTest::test_token_body": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_basic": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_update": "PASSED"
+          },
+          "passed_count": 34,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_resource_param_from_body",
+            "test_resource_param_from_query",
+            "test_resource_param_defaults_to_none",
+            "test_sanitized_request_non_debug_mode"
+          ],
+          "matched": [
+            [
+              "test_resource_param_from_body",
+              "tests/test_common.py::RequestTest::test_resource_param_from_body",
+              "PASSED"
+            ],
+            [
+              "test_resource_param_from_query",
+              "tests/test_common.py::RequestTest::test_resource_param_from_query",
+              "PASSED"
+            ],
+            [
+              "test_resource_param_defaults_to_none",
+              "tests/test_common.py::RequestTest::test_resource_param_defaults_to_none",
+              "FAILED"
+            ],
+            [
+              "test_sanitized_request_non_debug_mode",
+              "tests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "y PASSED           [ 45%]\ntests/test_common.py::RequestTest::test_empty_string_body PASSED         [ 48%]\ntests/test_common.py::RequestTest::test_getattr_existing_attribute PASSED [ 51%]\ntests/test_common.py::RequestTest::test_getattr_raise_attribute_error PASSED [ 54%]\ntests/test_common.py::RequestTest::test_getattr_return_default PASSED    [ 57%]\ntests/test_common.py::RequestTest::test_headers_params PASSED            [ 60%]\ntests/test_common.py::RequestTest::test_list_body PASSED                 [ 62%]\ntests/test_common.py::RequestTest::test_non_formencoded_string_body PASSED [ 65%]\ntests/test_common.py::RequestTest::test_non_unicode_params PASSED        [ 68%]\ntests/test_common.py::RequestTest::test_none_body PASSED                 [ 71%]\ntests/test_common.py::RequestTest::test_param_free_sequence_body PASSED  [ 74%]\ntests/test_common.py::RequestTest::test_password_body PASSED             [ 77%]\ntests/test_common.py::RequestTest::test_resource_param_defaults_to_none FAILED [ 80%]\ntests/test_common.py::RequestTest::test_resource_param_from_body PASSED  [ 82%]\ntests/test_common.py::RequestTest::test_resource_param_from_query PASSED [ 85%]\ntests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode PASSED [ 88%]\ntests/test_common.py::RequestTest::test_sanitizing_authorization_header PASSED [ 91%]\ntests/test_common.py::RequestTest::test_token_body PASSED                [ 94%]\ntests/test_common.py::CaseInsensitiveDictTest::test_basic PASSED         [ 97%]\ntests/test_common.py::CaseInsensitiveDictTest::test_update PASSED        [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_common.py::RequestTest::test_resource_param_defaults_to_none\n========================= 1 failed, 34 passed in 0.06s =========================\nHEAD is now at a4689be Merge pull request #938 from cclauss/typos\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/unittest/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_common.py::EncodingTest::test_urldecode": "PASSED",
+            "tests/test_common.py::ParameterTest::test_add_params_to_uri": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_invalid": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_non_formencoded_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_blank_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_dict": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_empty_list": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_formencoded": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_twotuple": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_client_id": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_nonce": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_timestamp": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_token": "PASSED",
+            "tests/test_common.py::RequestTest::test_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_existing_attribute": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_raise_attribute_error": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_return_default": "PASSED",
+            "tests/test_common.py::RequestTest::test_headers_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_formencoded_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_unicode_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_none_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_param_free_sequence_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_password_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_resource_param_defaults_to_none": "PASSED",
+            "tests/test_common.py::RequestTest::test_resource_param_from_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_resource_param_from_query": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitizing_authorization_header": "PASSED",
+            "tests/test_common.py::RequestTest::test_token_body": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_basic": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_update": "PASSED"
+          },
+          "passed_count": 35,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_resource_param_from_body",
+            "test_resource_param_from_query",
+            "test_resource_param_defaults_to_none",
+            "test_sanitized_request_non_debug_mode"
+          ],
+          "matched": [
+            [
+              "test_resource_param_from_body",
+              "tests/test_common.py::RequestTest::test_resource_param_from_body",
+              "PASSED"
+            ],
+            [
+              "test_resource_param_from_query",
+              "tests/test_common.py::RequestTest::test_resource_param_from_query",
+              "PASSED"
+            ],
+            [
+              "test_resource_param_defaults_to_none",
+              "tests/test_common.py::RequestTest::test_resource_param_defaults_to_none",
+              "PASSED"
+            ],
+            [
+              "test_sanitized_request_non_debug_mode",
+              "tests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "tests/test_common.py::RequestTest::test_empty_dict_body PASSED           [ 42%]\ntests/test_common.py::RequestTest::test_empty_list_body PASSED           [ 45%]\ntests/test_common.py::RequestTest::test_empty_string_body PASSED         [ 48%]\ntests/test_common.py::RequestTest::test_getattr_existing_attribute PASSED [ 51%]\ntests/test_common.py::RequestTest::test_getattr_raise_attribute_error PASSED [ 54%]\ntests/test_common.py::RequestTest::test_getattr_return_default PASSED    [ 57%]\ntests/test_common.py::RequestTest::test_headers_params PASSED            [ 60%]\ntests/test_common.py::RequestTest::test_list_body PASSED                 [ 62%]\ntests/test_common.py::RequestTest::test_non_formencoded_string_body PASSED [ 65%]\ntests/test_common.py::RequestTest::test_non_unicode_params PASSED        [ 68%]\ntests/test_common.py::RequestTest::test_none_body PASSED                 [ 71%]\ntests/test_common.py::RequestTest::test_param_free_sequence_body PASSED  [ 74%]\ntests/test_common.py::RequestTest::test_password_body PASSED             [ 77%]\ntests/test_common.py::RequestTest::test_resource_param_defaults_to_none PASSED [ 80%]\ntests/test_common.py::RequestTest::test_resource_param_from_body PASSED  [ 82%]\ntests/test_common.py::RequestTest::test_resource_param_from_query PASSED [ 85%]\ntests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode PASSED [ 88%]\ntests/test_common.py::RequestTest::test_sanitizing_authorization_header PASSED [ 91%]\ntests/test_common.py::RequestTest::test_token_body PASSED                [ 94%]\ntests/test_common.py::CaseInsensitiveDictTest::test_basic PASSED         [ 97%]\ntests/test_common.py::CaseInsensitiveDictTest::test_update PASSED        [100%]\n\n============================== 35 passed in 0.07s ==============================\nTest execution completed!\nHEAD is now at a4689be Merge pull request #938 from cclauss/typos\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/unittest/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_audience_param"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_common.py::EncodingTest::test_urldecode": "PASSED",
+            "tests/test_common.py::ParameterTest::test_add_params_to_uri": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_invalid": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_non_formencoded_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_blank_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_dict": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_empty_list": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_formencoded": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_twotuple": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_client_id": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_nonce": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_timestamp": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_token": "PASSED",
+            "tests/test_common.py::RequestTest::test_audience_param": "FAILED",
+            "tests/test_common.py::RequestTest::test_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_existing_attribute": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_raise_attribute_error": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_return_default": "PASSED",
+            "tests/test_common.py::RequestTest::test_headers_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_formencoded_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_unicode_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_none_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_param_free_sequence_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_password_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitizing_authorization_header": "PASSED",
+            "tests/test_common.py::RequestTest::test_token_body": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_basic": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_update": "PASSED"
+          },
+          "passed_count": 32,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_audience_param"
+          ],
+          "matched": [
+            [
+              "test_audience_param",
+              "tests/test_common.py::RequestTest::test_audience_param",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "aram FAILED            [ 42%]\ntests/test_common.py::RequestTest::test_dict_body PASSED                 [ 45%]\ntests/test_common.py::RequestTest::test_empty_dict_body PASSED           [ 48%]\ntests/test_common.py::RequestTest::test_empty_list_body PASSED           [ 51%]\ntests/test_common.py::RequestTest::test_empty_string_body PASSED         [ 54%]\ntests/test_common.py::RequestTest::test_getattr_existing_attribute PASSED [ 57%]\ntests/test_common.py::RequestTest::test_getattr_raise_attribute_error PASSED [ 60%]\ntests/test_common.py::RequestTest::test_getattr_return_default PASSED    [ 63%]\ntests/test_common.py::RequestTest::test_headers_params PASSED            [ 66%]\ntests/test_common.py::RequestTest::test_list_body PASSED                 [ 69%]\ntests/test_common.py::RequestTest::test_non_formencoded_string_body PASSED [ 72%]\ntests/test_common.py::RequestTest::test_non_unicode_params PASSED        [ 75%]\ntests/test_common.py::RequestTest::test_none_body PASSED                 [ 78%]\ntests/test_common.py::RequestTest::test_param_free_sequence_body PASSED  [ 81%]\ntests/test_common.py::RequestTest::test_password_body PASSED             [ 84%]\ntests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode PASSED [ 87%]\ntests/test_common.py::RequestTest::test_sanitizing_authorization_header PASSED [ 90%]\ntests/test_common.py::RequestTest::test_token_body PASSED                [ 93%]\ntests/test_common.py::CaseInsensitiveDictTest::test_basic PASSED         [ 96%]\ntests/test_common.py::CaseInsensitiveDictTest::test_update PASSED        [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_common.py::RequestTest::test_audience_param - AttributeErro...\n========================= 1 failed, 32 passed in 0.07s =========================\nHEAD is now at a4689be Merge pull request #938 from cclauss/typos\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/unittest/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_common.py::EncodingTest::test_urldecode": "PASSED",
+            "tests/test_common.py::ParameterTest::test_add_params_to_uri": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_invalid": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_non_formencoded_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_blank_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_dict": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_empty_list": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_formencoded": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_twotuple": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_client_id": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_nonce": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_timestamp": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_token": "PASSED",
+            "tests/test_common.py::RequestTest::test_audience_param": "PASSED",
+            "tests/test_common.py::RequestTest::test_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_existing_attribute": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_raise_attribute_error": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_return_default": "PASSED",
+            "tests/test_common.py::RequestTest::test_headers_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_formencoded_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_unicode_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_none_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_param_free_sequence_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_password_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitizing_authorization_header": "PASSED",
+            "tests/test_common.py::RequestTest::test_token_body": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_basic": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_update": "PASSED"
+          },
+          "passed_count": 33,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_audience_param"
+          ],
+          "matched": [
+            [
+              "test_audience_param",
+              "tests/test_common.py::RequestTest::test_audience_param",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": " 36%]\ntests/test_common.py::GeneratorTest::test_generate_token PASSED          [ 39%]\ntests/test_common.py::RequestTest::test_audience_param PASSED            [ 42%]\ntests/test_common.py::RequestTest::test_dict_body PASSED                 [ 45%]\ntests/test_common.py::RequestTest::test_empty_dict_body PASSED           [ 48%]\ntests/test_common.py::RequestTest::test_empty_list_body PASSED           [ 51%]\ntests/test_common.py::RequestTest::test_empty_string_body PASSED         [ 54%]\ntests/test_common.py::RequestTest::test_getattr_existing_attribute PASSED [ 57%]\ntests/test_common.py::RequestTest::test_getattr_raise_attribute_error PASSED [ 60%]\ntests/test_common.py::RequestTest::test_getattr_return_default PASSED    [ 63%]\ntests/test_common.py::RequestTest::test_headers_params PASSED            [ 66%]\ntests/test_common.py::RequestTest::test_list_body PASSED                 [ 69%]\ntests/test_common.py::RequestTest::test_non_formencoded_string_body PASSED [ 72%]\ntests/test_common.py::RequestTest::test_non_unicode_params PASSED        [ 75%]\ntests/test_common.py::RequestTest::test_none_body PASSED                 [ 78%]\ntests/test_common.py::RequestTest::test_param_free_sequence_body PASSED  [ 81%]\ntests/test_common.py::RequestTest::test_password_body PASSED             [ 84%]\ntests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode PASSED [ 87%]\ntests/test_common.py::RequestTest::test_sanitizing_authorization_header PASSED [ 90%]\ntests/test_common.py::RequestTest::test_token_body PASSED                [ 93%]\ntests/test_common.py::CaseInsensitiveDictTest::test_basic PASSED         [ 96%]\ntests/test_common.py::CaseInsensitiveDictTest::test_update PASSED        [100%]\n\n============================== 33 passed in 0.06s ==============================\nTest execution completed!\nHEAD is now at a4689be Merge pull request #938 from cclauss/typos\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/unittest/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_parameter_registry"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_common.py::EncodingTest::test_urldecode": "PASSED",
+            "tests/test_common.py::ParameterTest::test_add_params_to_uri": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_invalid": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_non_formencoded_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_blank_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_dict": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_empty_list": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_formencoded": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_twotuple": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_client_id": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_nonce": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_timestamp": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_token": "PASSED",
+            "tests/test_common.py::RequestTest::test_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_existing_attribute": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_raise_attribute_error": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_return_default": "PASSED",
+            "tests/test_common.py::RequestTest::test_headers_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_formencoded_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_unicode_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_none_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_param_free_sequence_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_parameter_registry": "FAILED",
+            "tests/test_common.py::RequestTest::test_password_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitizing_authorization_header": "PASSED",
+            "tests/test_common.py::RequestTest::test_token_body": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_basic": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_update": "PASSED"
+          },
+          "passed_count": 32,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_parameter_registry"
+          ],
+          "matched": [
+            [
+              "test_parameter_registry",
+              "tests/test_common.py::RequestTest::test_parameter_registry",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "PASSED                 [ 42%]\ntests/test_common.py::RequestTest::test_empty_dict_body PASSED           [ 45%]\ntests/test_common.py::RequestTest::test_empty_list_body PASSED           [ 48%]\ntests/test_common.py::RequestTest::test_empty_string_body PASSED         [ 51%]\ntests/test_common.py::RequestTest::test_getattr_existing_attribute PASSED [ 54%]\ntests/test_common.py::RequestTest::test_getattr_raise_attribute_error PASSED [ 57%]\ntests/test_common.py::RequestTest::test_getattr_return_default PASSED    [ 60%]\ntests/test_common.py::RequestTest::test_headers_params PASSED            [ 63%]\ntests/test_common.py::RequestTest::test_list_body PASSED                 [ 66%]\ntests/test_common.py::RequestTest::test_non_formencoded_string_body PASSED [ 69%]\ntests/test_common.py::RequestTest::test_non_unicode_params PASSED        [ 72%]\ntests/test_common.py::RequestTest::test_none_body PASSED                 [ 75%]\ntests/test_common.py::RequestTest::test_param_free_sequence_body PASSED  [ 78%]\ntests/test_common.py::RequestTest::test_parameter_registry FAILED        [ 81%]\ntests/test_common.py::RequestTest::test_password_body PASSED             [ 84%]\ntests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode PASSED [ 87%]\ntests/test_common.py::RequestTest::test_sanitizing_authorization_header PASSED [ 90%]\ntests/test_common.py::RequestTest::test_token_body PASSED                [ 93%]\ntests/test_common.py::CaseInsensitiveDictTest::test_basic PASSED         [ 96%]\ntests/test_common.py::CaseInsensitiveDictTest::test_update PASSED        [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_common.py::RequestTest::test_parameter_registry - Attribute...\n========================= 1 failed, 32 passed in 0.07s =========================\nHEAD is now at a4689be Merge pull request #938 from cclauss/typos\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/unittest/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_common.py::EncodingTest::test_urldecode": "PASSED",
+            "tests/test_common.py::ParameterTest::test_add_params_to_uri": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_invalid": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_non_formencoded_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_blank_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_dict": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_empty_list": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_formencoded": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_twotuple": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_client_id": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_nonce": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_timestamp": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_token": "PASSED",
+            "tests/test_common.py::RequestTest::test_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_existing_attribute": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_raise_attribute_error": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_return_default": "PASSED",
+            "tests/test_common.py::RequestTest::test_headers_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_formencoded_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_unicode_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_none_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_param_free_sequence_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_parameter_registry": "PASSED",
+            "tests/test_common.py::RequestTest::test_password_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitizing_authorization_header": "PASSED",
+            "tests/test_common.py::RequestTest::test_token_body": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_basic": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_update": "PASSED"
+          },
+          "passed_count": 33,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_parameter_registry"
+          ],
+          "matched": [
+            [
+              "test_parameter_registry",
+              "tests/test_common.py::RequestTest::test_parameter_registry",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": " 36%]\ntests/test_common.py::GeneratorTest::test_generate_token PASSED          [ 39%]\ntests/test_common.py::RequestTest::test_dict_body PASSED                 [ 42%]\ntests/test_common.py::RequestTest::test_empty_dict_body PASSED           [ 45%]\ntests/test_common.py::RequestTest::test_empty_list_body PASSED           [ 48%]\ntests/test_common.py::RequestTest::test_empty_string_body PASSED         [ 51%]\ntests/test_common.py::RequestTest::test_getattr_existing_attribute PASSED [ 54%]\ntests/test_common.py::RequestTest::test_getattr_raise_attribute_error PASSED [ 57%]\ntests/test_common.py::RequestTest::test_getattr_return_default PASSED    [ 60%]\ntests/test_common.py::RequestTest::test_headers_params PASSED            [ 63%]\ntests/test_common.py::RequestTest::test_list_body PASSED                 [ 66%]\ntests/test_common.py::RequestTest::test_non_formencoded_string_body PASSED [ 69%]\ntests/test_common.py::RequestTest::test_non_unicode_params PASSED        [ 72%]\ntests/test_common.py::RequestTest::test_none_body PASSED                 [ 75%]\ntests/test_common.py::RequestTest::test_param_free_sequence_body PASSED  [ 78%]\ntests/test_common.py::RequestTest::test_parameter_registry PASSED        [ 81%]\ntests/test_common.py::RequestTest::test_password_body PASSED             [ 84%]\ntests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode PASSED [ 87%]\ntests/test_common.py::RequestTest::test_sanitizing_authorization_header PASSED [ 90%]\ntests/test_common.py::RequestTest::test_token_body PASSED                [ 93%]\ntests/test_common.py::CaseInsensitiveDictTest::test_basic PASSED         [ 96%]\ntests/test_common.py::CaseInsensitiveDictTest::test_update PASSED        [100%]\n\n============================== 33 passed in 0.07s ==============================\nTest execution completed!\nHEAD is now at a4689be Merge pull request #938 from cclauss/typos\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/unittest/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "test_ui_locales_parsing"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_common.py::EncodingTest::test_urldecode": "PASSED",
+            "tests/test_common.py::ParameterTest::test_add_params_to_uri": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_invalid": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_non_formencoded_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_blank_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_dict": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_empty_list": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_formencoded": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_twotuple": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_client_id": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_nonce": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_timestamp": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_token": "PASSED",
+            "tests/test_common.py::RequestTest::test_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_existing_attribute": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_raise_attribute_error": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_return_default": "PASSED",
+            "tests/test_common.py::RequestTest::test_headers_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_formencoded_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_unicode_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_none_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_param_free_sequence_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_password_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitizing_authorization_header": "PASSED",
+            "tests/test_common.py::RequestTest::test_token_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_ui_locales_parsing": "FAILED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_basic": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_update": "PASSED"
+          },
+          "passed_count": 32,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_ui_locales_parsing"
+          ],
+          "matched": [
+            [
+              "test_ui_locales_parsing",
+              "tests/test_common.py::RequestTest::test_ui_locales_parsing",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "PASSED                 [ 42%]\ntests/test_common.py::RequestTest::test_empty_dict_body PASSED           [ 45%]\ntests/test_common.py::RequestTest::test_empty_list_body PASSED           [ 48%]\ntests/test_common.py::RequestTest::test_empty_string_body PASSED         [ 51%]\ntests/test_common.py::RequestTest::test_getattr_existing_attribute PASSED [ 54%]\ntests/test_common.py::RequestTest::test_getattr_raise_attribute_error PASSED [ 57%]\ntests/test_common.py::RequestTest::test_getattr_return_default PASSED    [ 60%]\ntests/test_common.py::RequestTest::test_headers_params PASSED            [ 63%]\ntests/test_common.py::RequestTest::test_list_body PASSED                 [ 66%]\ntests/test_common.py::RequestTest::test_non_formencoded_string_body PASSED [ 69%]\ntests/test_common.py::RequestTest::test_non_unicode_params PASSED        [ 72%]\ntests/test_common.py::RequestTest::test_none_body PASSED                 [ 75%]\ntests/test_common.py::RequestTest::test_param_free_sequence_body PASSED  [ 78%]\ntests/test_common.py::RequestTest::test_password_body PASSED             [ 81%]\ntests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode PASSED [ 84%]\ntests/test_common.py::RequestTest::test_sanitizing_authorization_header PASSED [ 87%]\ntests/test_common.py::RequestTest::test_token_body PASSED                [ 90%]\ntests/test_common.py::RequestTest::test_ui_locales_parsing FAILED        [ 93%]\ntests/test_common.py::CaseInsensitiveDictTest::test_basic PASSED         [ 96%]\ntests/test_common.py::CaseInsensitiveDictTest::test_update PASSED        [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_common.py::RequestTest::test_ui_locales_parsing - Assertion...\n========================= 1 failed, 32 passed in 0.06s =========================\nHEAD is now at a4689be Merge pull request #938 from cclauss/typos\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/unittest/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_common.py::EncodingTest::test_urldecode": "PASSED",
+            "tests/test_common.py::ParameterTest::test_add_params_to_uri": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_invalid": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_non_formencoded_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_blank_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_dict": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_empty_list": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_formencoded": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_twotuple": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_client_id": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_nonce": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_timestamp": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_token": "PASSED",
+            "tests/test_common.py::RequestTest::test_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_existing_attribute": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_raise_attribute_error": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_return_default": "PASSED",
+            "tests/test_common.py::RequestTest::test_headers_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_formencoded_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_unicode_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_none_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_param_free_sequence_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_password_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitizing_authorization_header": "PASSED",
+            "tests/test_common.py::RequestTest::test_token_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_ui_locales_parsing": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_basic": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_update": "PASSED"
+          },
+          "passed_count": 33,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_ui_locales_parsing"
+          ],
+          "matched": [
+            [
+              "test_ui_locales_parsing",
+              "tests/test_common.py::RequestTest::test_ui_locales_parsing",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": " 36%]\ntests/test_common.py::GeneratorTest::test_generate_token PASSED          [ 39%]\ntests/test_common.py::RequestTest::test_dict_body PASSED                 [ 42%]\ntests/test_common.py::RequestTest::test_empty_dict_body PASSED           [ 45%]\ntests/test_common.py::RequestTest::test_empty_list_body PASSED           [ 48%]\ntests/test_common.py::RequestTest::test_empty_string_body PASSED         [ 51%]\ntests/test_common.py::RequestTest::test_getattr_existing_attribute PASSED [ 54%]\ntests/test_common.py::RequestTest::test_getattr_raise_attribute_error PASSED [ 57%]\ntests/test_common.py::RequestTest::test_getattr_return_default PASSED    [ 60%]\ntests/test_common.py::RequestTest::test_headers_params PASSED            [ 63%]\ntests/test_common.py::RequestTest::test_list_body PASSED                 [ 66%]\ntests/test_common.py::RequestTest::test_non_formencoded_string_body PASSED [ 69%]\ntests/test_common.py::RequestTest::test_non_unicode_params PASSED        [ 72%]\ntests/test_common.py::RequestTest::test_none_body PASSED                 [ 75%]\ntests/test_common.py::RequestTest::test_param_free_sequence_body PASSED  [ 78%]\ntests/test_common.py::RequestTest::test_password_body PASSED             [ 81%]\ntests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode PASSED [ 84%]\ntests/test_common.py::RequestTest::test_sanitizing_authorization_header PASSED [ 87%]\ntests/test_common.py::RequestTest::test_token_body PASSED                [ 90%]\ntests/test_common.py::RequestTest::test_ui_locales_parsing PASSED        [ 93%]\ntests/test_common.py::CaseInsensitiveDictTest::test_basic PASSED         [ 96%]\ntests/test_common.py::CaseInsensitiveDictTest::test_update PASSED        [100%]\n\n============================== 33 passed in 0.07s ==============================\nTest execution completed!\nHEAD is now at a4689be Merge pull request #938 from cclauss/typos\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/unittest/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "oauthlib/common.py"
+      ],
+      "output_tail": "BASE_SHA=a4689bedd616597f7fc4d5b0a7070f64a0d5feff\nMERGE_CONFLICT\n--- CONFLICT_FILE: oauthlib/common.py ---\n            \"refresh_token\": None,\n            \"request_token\": None,\n<<<<<<< HEAD\n            \"audience\": None,\n=======\n            \"resource\": None,\n>>>>>>> __f1\n            \"response_type\": None,\n            \"scope\": None,\n            \"scopes\": None,\n            \"state\": None,\n            \"token\": None,\n            \"user\": None,\n            \"token_type_hint\": None,\n\n            # OpenID Connect\n            \"response_mode\": None,\n            \"nonce\": None,\n            \"display\": None,\n            \"prompt\": None,\n            \"claims\": None,\n            \"max_age\": None,\n            \"ui_locales\": None,\n            \"id_token_hint\": None,\n            \"login_hint\": None,\n            \"acr_values\": None\n        }\n        self._params.update(dict(urldecode(self.uri_query)))\n        self._params.update(dict(self.decoded_body or []))\n\n    def __getattr__(self, name):\n        if name in self._params:\n            return self._params[name]\n        else:\n            raise AttributeError(name)\n\n    def __repr__(self):\n        if not get_debug():\n            return \"<oauthlib.Request SANITIZED>\"\n        body = self.body\n        headers = self.headers.copy()\n        if body:\n            body = SANITIZE_PATTERN.sub('\\1<SANITIZED>', str(body))\n        if 'Authorization' in headers:\n            headers['Authorization'] = '<SANITIZED>'\n        return '<oauthlib.Request url=\"{}\", http_method=\"{}\", headers=\"{}\", body=\"{}\">'.format(\n            self.uri, self.http_method, headers, body)\n\n    @property\n    def uri_query(self):\n        return urlparse.urlparse(self.uri).query\n\n    @property\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "oauthlib/common.py"
+      ],
+      "output_tail": "BASE_SHA=a4689bedd616597f7fc4d5b0a7070f64a0d5feff\nMERGE_CONFLICT\n--- CONFLICT_FILE: oauthlib/common.py ---\n        self.validator_log = {}\n\n<<<<<<< HEAD\n        self._params = {}\n        for name, param_type in self._PARAM_MAP.items():\n            self._params[name] = [] if param_type == 'list' else None\n=======\n        self._params = {\n            \"access_token\": None,\n            \"client\": None,\n            \"client_id\": None,\n            \"client_secret\": None,\n            \"code\": None,\n            \"code_challenge\": None,\n            \"code_challenge_method\": None,\n            \"code_verifier\": None,\n            \"extra_credentials\": None,\n            \"grant_type\": None,\n            \"redirect_uri\": None,\n            \"refresh_token\": None,\n            \"request_token\": None,\n            \"resource\": None,\n            \"response_type\": None,\n            \"scope\": None,\n            \"scopes\": None,\n            \"state\": None,\n            \"token\": None,\n            \"user\": None,\n            \"token_type_hint\": None,\n>>>>>>> __f1\n\n        all_params = urldecode(self.uri_query) + (self.decoded_body or [])\n        for key, value in all_params:\n            if key in self._PARAM_MAP and self._PARAM_MAP[key] == 'list':\n                self._params[key].append(value)\n            else:\n                self._params[key] = value\n\n    def __getattr__(self, name):\n        if name in self._params:\n            return self._params[name]\n        else:\n            raise AttributeError(name)\n\n    def __repr__(self):\n        if not get_debug():\n            return \"<oauthlib.Request SANITIZED>\"\n        body = self.body\n        headers = self.headers.copy()\n        if body:\n            body = SANITIZE_PATTERN.sub('\\1<SANITIZED>', str(body))\n        if 'Authorization' in headers:\n            headers['Authorization'] = '<SANITIZED>'\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": false,
+      "conflicted_files": [],
+      "output_tail": "BASE_SHA=a4689bedd616597f7fc4d5b0a7070f64a0d5feff\nMERGE_CLEAN\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "oauthlib/common.py"
+      ],
+      "output_tail": "BASE_SHA=a4689bedd616597f7fc4d5b0a7070f64a0d5feff\nMERGE_CONFLICT\n--- CONFLICT_FILE: oauthlib/common.py ---\n        self.validator_log = {}\n\n<<<<<<< HEAD\n        self._params = {}\n        for name, param_type in self._PARAM_MAP.items():\n            self._params[name] = [] if param_type == 'list' else None\n=======\n        self._params = {\n            \"access_token\": None,\n            \"client\": None,\n            \"client_id\": None,\n            \"client_secret\": None,\n            \"code\": None,\n            \"code_challenge\": None,\n            \"code_challenge_method\": None,\n            \"code_verifier\": None,\n            \"extra_credentials\": None,\n            \"grant_type\": None,\n            \"redirect_uri\": None,\n            \"refresh_token\": None,\n            \"request_token\": None,\n            \"audience\": None,\n            \"response_type\": None,\n            \"scope\": None,\n            \"scopes\": None,\n            \"state\": None,\n            \"token\": None,\n            \"user\": None,\n            \"token_type_hint\": None,\n>>>>>>> __f1\n\n        all_params = urldecode(self.uri_query) + (self.decoded_body or [])\n        for key, value in all_params:\n            if key in self._PARAM_MAP and self._PARAM_MAP[key] == 'list':\n                self._params[key].append(value)\n            else:\n                self._params[key] = value\n\n    def __getattr__(self, name):\n        if name in self._params:\n            return self._params[name]\n        else:\n            raise AttributeError(name)\n\n    def __repr__(self):\n        if not get_debug():\n            return \"<oauthlib.Request SANITIZED>\"\n        body = self.body\n        headers = self.headers.copy()\n        if body:\n            body = SANITIZE_PATTERN.sub('\\1<SANITIZED>', str(body))\n        if 'Authorization' in headers:\n            headers['Authorization'] = '<SANITIZED>'\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": false,
+      "conflicted_files": [],
+      "output_tail": "BASE_SHA=a4689bedd616597f7fc4d5b0a7070f64a0d5feff\nMERGE_CLEAN\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "oauthlib/common.py"
+      ],
+      "output_tail": "BASE_SHA=a4689bedd616597f7fc4d5b0a7070f64a0d5feff\nMERGE_CONFLICT\n--- CONFLICT_FILE: oauthlib/common.py ---\n            self._params[name] = [] if param_type == 'list' else None\n\n<<<<<<< HEAD\n            # OpenID Connect\n            \"response_mode\": None,\n            \"nonce\": None,\n            \"display\": None,\n            \"prompt\": None,\n            \"claims\": None,\n            \"max_age\": None,\n            \"ui_locales\": [],\n            \"id_token_hint\": None,\n            \"login_hint\": None,\n            \"acr_values\": None\n        }\n        self._params.update(dict(urldecode(self.uri_query)))\n        self._params.update(dict(self.decoded_body or []))\n        # ui_locales is a space-separated list of BCP47 language tags\n        if self._params.get(\"ui_locales\"):\n            if isinstance(self._params[\"ui_locales\"], str):\n                self._params[\"ui_locales\"] = self._params[\"ui_locales\"].split()\n        else:\n            self._params[\"ui_locales\"] = []\n\n\n    def is_ui_locale_supported(self, locale):\n        \"\"\"Check if a specific locale is requested in ui_locales.\"\"\"\n        return locale in (self.ui_locales or [])\n=======\n        all_params = urldecode(self.uri_query) + (self.decoded_body or [])\n        for key, value in all_params:\n            if key in self._PARAM_MAP and self._PARAM_MAP[key] == 'list':\n                self._params[key].append(value)\n            else:\n                self._params[key] = value\n>>>>>>> __f1\n\n    def __getattr__(self, name):\n        if name in self._params:\n            return self._params[name]\n        else:\n            raise AttributeError(name)\n\n    def __repr__(self):\n        if not get_debug():\n            return \"<oauthlib.Request SANITIZED>\"\n        body = self.body\n        headers = self.headers.copy()\n        if body:\n            body = SANITIZE_PATTERN.sub('\\1<SANITIZED>', str(body))\n        if 'Authorization' in headers:\n            headers['Authorization'] = '<SANITIZED>'\n        return '<oauthlib.Request url=\"{}\", http_method=\"{}\", headers=\"{}\", body=\"{}\">'.format(\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_resource_param_from_body",
+          "test_resource_param_from_query",
+          "test_resource_param_defaults_to_none",
+          "test_sanitized_request_non_debug_mode"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_common.py::EncodingTest::test_urldecode": "PASSED",
+            "tests/test_common.py::ParameterTest::test_add_params_to_uri": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_invalid": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_non_formencoded_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_blank_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_dict": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_empty_list": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_formencoded": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_twotuple": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_client_id": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_nonce": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_timestamp": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_token": "PASSED",
+            "tests/test_common.py::RequestTest::test_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_existing_attribute": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_raise_attribute_error": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_return_default": "PASSED",
+            "tests/test_common.py::RequestTest::test_headers_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_formencoded_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_unicode_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_none_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_param_free_sequence_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_password_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_resource_param_defaults_to_none": "PASSED",
+            "tests/test_common.py::RequestTest::test_resource_param_from_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_resource_param_from_query": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitizing_authorization_header": "PASSED",
+            "tests/test_common.py::RequestTest::test_token_body": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_basic": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_update": "PASSED"
+          },
+          "passed_count": 35,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_resource_param_from_body",
+            "test_resource_param_from_query",
+            "test_resource_param_defaults_to_none",
+            "test_sanitized_request_non_debug_mode"
+          ],
+          "matched": [
+            [
+              "test_resource_param_from_body",
+              "tests/test_common.py::RequestTest::test_resource_param_from_body",
+              "PASSED"
+            ],
+            [
+              "test_resource_param_from_query",
+              "tests/test_common.py::RequestTest::test_resource_param_from_query",
+              "PASSED"
+            ],
+            [
+              "test_resource_param_defaults_to_none",
+              "tests/test_common.py::RequestTest::test_resource_param_defaults_to_none",
+              "PASSED"
+            ],
+            [
+              "test_sanitized_request_non_debug_mode",
+              "tests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "on.py::RequestTest::test_headers_params PASSED            [ 60%]\ntests/test_common.py::RequestTest::test_list_body PASSED                 [ 62%]\ntests/test_common.py::RequestTest::test_non_formencoded_string_body PASSED [ 65%]\ntests/test_common.py::RequestTest::test_non_unicode_params PASSED        [ 68%]\ntests/test_common.py::RequestTest::test_none_body PASSED                 [ 71%]\ntests/test_common.py::RequestTest::test_param_free_sequence_body PASSED  [ 74%]\ntests/test_common.py::RequestTest::test_password_body PASSED             [ 77%]\ntests/test_common.py::RequestTest::test_resource_param_defaults_to_none PASSED [ 80%]\ntests/test_common.py::RequestTest::test_resource_param_from_body PASSED  [ 82%]\ntests/test_common.py::RequestTest::test_resource_param_from_query PASSED [ 85%]\ntests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode PASSED [ 88%]\ntests/test_common.py::RequestTest::test_sanitizing_authorization_header PASSED [ 91%]\ntests/test_common.py::RequestTest::test_token_body PASSED                [ 94%]\ntests/test_common.py::CaseInsensitiveDictTest::test_basic PASSED         [ 97%]\ntests/test_common.py::CaseInsensitiveDictTest::test_update PASSED        [100%]\n\n============================== 35 passed in 0.07s ==============================\nTest execution completed!\nHEAD is now at a4689be Merge pull request #938 from cclauss/typos\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/unittest/__pycache__/\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_audience_param"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_common.py::EncodingTest::test_urldecode": "PASSED",
+            "tests/test_common.py::ParameterTest::test_add_params_to_uri": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_invalid": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_non_formencoded_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_blank_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_dict": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_empty_list": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_formencoded": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_twotuple": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_client_id": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_nonce": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_timestamp": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_token": "PASSED",
+            "tests/test_common.py::RequestTest::test_audience_param": "PASSED",
+            "tests/test_common.py::RequestTest::test_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_existing_attribute": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_raise_attribute_error": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_return_default": "PASSED",
+            "tests/test_common.py::RequestTest::test_headers_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_formencoded_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_unicode_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_none_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_param_free_sequence_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_password_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitizing_authorization_header": "PASSED",
+            "tests/test_common.py::RequestTest::test_token_body": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_basic": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_update": "PASSED"
+          },
+          "passed_count": 33,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_audience_param"
+          ],
+          "matched": [
+            [
+              "test_audience_param",
+              "tests/test_common.py::RequestTest::test_audience_param",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "mon.py::RequestTest::test_getattr_existing_attribute PASSED [ 57%]\ntests/test_common.py::RequestTest::test_getattr_raise_attribute_error PASSED [ 60%]\ntests/test_common.py::RequestTest::test_getattr_return_default PASSED    [ 63%]\ntests/test_common.py::RequestTest::test_headers_params PASSED            [ 66%]\ntests/test_common.py::RequestTest::test_list_body PASSED                 [ 69%]\ntests/test_common.py::RequestTest::test_non_formencoded_string_body PASSED [ 72%]\ntests/test_common.py::RequestTest::test_non_unicode_params PASSED        [ 75%]\ntests/test_common.py::RequestTest::test_none_body PASSED                 [ 78%]\ntests/test_common.py::RequestTest::test_param_free_sequence_body PASSED  [ 81%]\ntests/test_common.py::RequestTest::test_password_body PASSED             [ 84%]\ntests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode PASSED [ 87%]\ntests/test_common.py::RequestTest::test_sanitizing_authorization_header PASSED [ 90%]\ntests/test_common.py::RequestTest::test_token_body PASSED                [ 93%]\ntests/test_common.py::CaseInsensitiveDictTest::test_basic PASSED         [ 96%]\ntests/test_common.py::CaseInsensitiveDictTest::test_update PASSED        [100%]\n\n============================== 33 passed in 0.11s ==============================\nTest execution completed!\nHEAD is now at a4689be Merge pull request #938 from cclauss/typos\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/unittest/__pycache__/\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_parameter_registry"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_common.py::EncodingTest::test_urldecode": "PASSED",
+            "tests/test_common.py::ParameterTest::test_add_params_to_uri": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_invalid": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_non_formencoded_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_blank_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_dict": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_empty_list": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_formencoded": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_twotuple": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_client_id": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_nonce": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_timestamp": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_token": "PASSED",
+            "tests/test_common.py::RequestTest::test_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_existing_attribute": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_raise_attribute_error": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_return_default": "PASSED",
+            "tests/test_common.py::RequestTest::test_headers_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_formencoded_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_unicode_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_none_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_param_free_sequence_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_parameter_registry": "PASSED",
+            "tests/test_common.py::RequestTest::test_password_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitizing_authorization_header": "PASSED",
+            "tests/test_common.py::RequestTest::test_token_body": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_basic": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_update": "PASSED"
+          },
+          "passed_count": 33,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_parameter_registry"
+          ],
+          "matched": [
+            [
+              "test_parameter_registry",
+              "tests/test_common.py::RequestTest::test_parameter_registry",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "mmon.py::RequestTest::test_getattr_raise_attribute_error PASSED [ 57%]\ntests/test_common.py::RequestTest::test_getattr_return_default PASSED    [ 60%]\ntests/test_common.py::RequestTest::test_headers_params PASSED            [ 63%]\ntests/test_common.py::RequestTest::test_list_body PASSED                 [ 66%]\ntests/test_common.py::RequestTest::test_non_formencoded_string_body PASSED [ 69%]\ntests/test_common.py::RequestTest::test_non_unicode_params PASSED        [ 72%]\ntests/test_common.py::RequestTest::test_none_body PASSED                 [ 75%]\ntests/test_common.py::RequestTest::test_param_free_sequence_body PASSED  [ 78%]\ntests/test_common.py::RequestTest::test_parameter_registry PASSED        [ 81%]\ntests/test_common.py::RequestTest::test_password_body PASSED             [ 84%]\ntests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode PASSED [ 87%]\ntests/test_common.py::RequestTest::test_sanitizing_authorization_header PASSED [ 90%]\ntests/test_common.py::RequestTest::test_token_body PASSED                [ 93%]\ntests/test_common.py::CaseInsensitiveDictTest::test_basic PASSED         [ 96%]\ntests/test_common.py::CaseInsensitiveDictTest::test_update PASSED        [100%]\n\n============================== 33 passed in 0.12s ==============================\nTest execution completed!\nHEAD is now at a4689be Merge pull request #938 from cclauss/typos\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/unittest/__pycache__/\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_ui_locales_parsing"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_common.py::EncodingTest::test_urldecode": "PASSED",
+            "tests/test_common.py::ParameterTest::test_add_params_to_uri": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_invalid": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_non_formencoded_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_blank_string": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_dict": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_empty_list": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_formencoded": "PASSED",
+            "tests/test_common.py::ParameterTest::test_extract_params_twotuple": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_client_id": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_nonce": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_timestamp": "PASSED",
+            "tests/test_common.py::GeneratorTest::test_generate_token": "PASSED",
+            "tests/test_common.py::RequestTest::test_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_dict_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_empty_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_existing_attribute": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_raise_attribute_error": "PASSED",
+            "tests/test_common.py::RequestTest::test_getattr_return_default": "PASSED",
+            "tests/test_common.py::RequestTest::test_headers_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_list_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_formencoded_string_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_non_unicode_params": "PASSED",
+            "tests/test_common.py::RequestTest::test_none_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_param_free_sequence_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_password_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode": "PASSED",
+            "tests/test_common.py::RequestTest::test_sanitizing_authorization_header": "PASSED",
+            "tests/test_common.py::RequestTest::test_token_body": "PASSED",
+            "tests/test_common.py::RequestTest::test_ui_locales_parsing": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_basic": "PASSED",
+            "tests/test_common.py::CaseInsensitiveDictTest::test_update": "PASSED"
+          },
+          "passed_count": 33,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_ui_locales_parsing"
+          ],
+          "matched": [
+            [
+              "test_ui_locales_parsing",
+              "tests/test_common.py::RequestTest::test_ui_locales_parsing",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "mmon.py::RequestTest::test_getattr_raise_attribute_error PASSED [ 57%]\ntests/test_common.py::RequestTest::test_getattr_return_default PASSED    [ 60%]\ntests/test_common.py::RequestTest::test_headers_params PASSED            [ 63%]\ntests/test_common.py::RequestTest::test_list_body PASSED                 [ 66%]\ntests/test_common.py::RequestTest::test_non_formencoded_string_body PASSED [ 69%]\ntests/test_common.py::RequestTest::test_non_unicode_params PASSED        [ 72%]\ntests/test_common.py::RequestTest::test_none_body PASSED                 [ 75%]\ntests/test_common.py::RequestTest::test_param_free_sequence_body PASSED  [ 78%]\ntests/test_common.py::RequestTest::test_password_body PASSED             [ 81%]\ntests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode PASSED [ 84%]\ntests/test_common.py::RequestTest::test_sanitizing_authorization_header PASSED [ 87%]\ntests/test_common.py::RequestTest::test_token_body PASSED                [ 90%]\ntests/test_common.py::RequestTest::test_ui_locales_parsing PASSED        [ 93%]\ntests/test_common.py::CaseInsensitiveDictTest::test_basic PASSED         [ 96%]\ntests/test_common.py::CaseInsensitiveDictTest::test_update PASSED        [100%]\n\n============================== 33 passed in 0.09s ==============================\nTest execution completed!\nHEAD is now at a4689be Merge pull request #938 from cclauss/typos\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/unittest/__pycache__/\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 4,
+    "features_total": 4,
+    "pairs_with_conflict": 4,
+    "pairs_total": 6,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": false,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-01T02:05:44Z"
+}

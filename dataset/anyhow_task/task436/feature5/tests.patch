@@ -1,0 +1,36 @@
+diff --git a/tests/test_location.rs b/tests/test_location.rs
+new file mode 100644
+index 0000000..0fe0dcb
+--- /dev/null
++++ b/tests/test_location.rs
+@@ -0,0 +1,30 @@
++use anyhow::{anyhow, Error};
++
++#[test]
++fn test_location() {
++    // anyhow!
++    let e = anyhow!("test");
++    let loc = e.location().expect("should have anyhow location");
++    assert_eq!(loc.file(), "tests/test_location.rs");
++
++    // Error::new
++    let e = Error::new(std::io::Error::new(std::io::ErrorKind::Other, "test"));
++    let loc = e.location().expect("should have Error::new location");
++    assert_eq!(loc.file(), "tests/test_location.rs");
++
++    // Error::msg
++    let e = Error::msg("test");
++    let loc = e.location().expect("should have Error::msg location");
++    assert_eq!(loc.file(), "tests/test_location.rs");
++
++    // context
++    let e = anyhow!("test").context("context");
++    let loc = e.location().expect("should have context location");
++    assert_eq!(loc.file(), "tests/test_location.rs");
++
++    // from
++    let io_err = std::io::Error::new(std::io::ErrorKind::Other, "test");
++    let e: Error = io_err.into();
++    let loc = e.location().expect("should have from location");
++    assert_eq!(loc.file(), "tests/test_location.rs");
++}

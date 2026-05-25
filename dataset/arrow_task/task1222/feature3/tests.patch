@@ -1,0 +1,95 @@
+diff --git a/tests/my_feature_test.py b/tests/my_feature_test.py
+new file mode 100644
+index 0000000..8317dd9
+--- /dev/null
++++ b/tests/my_feature_test.py
+@@ -0,0 +1,89 @@
++import pytest
++import arrow
++from datetime import datetime
++
++def test_semester_floor():
++    # Test semester floor
++    # Semester 1: Jan-Jun, Semester 2: Jul-Dec
++    arw = arrow.get(2023, 5, 15)
++    floor = arw.floor("semester")
++    assert floor == arrow.get(2023, 1, 1)
++    
++    arw = arrow.get(2023, 11, 15)
++    floor = arw.floor("semester")
++    assert floor == arrow.get(2023, 7, 1)
++
++def test_semester_ceil():
++    # Test semester ceil
++    arw = arrow.get(2023, 5, 15)
++    ceil = arw.ceil("semester")
++    assert ceil == arrow.get(2023, 6, 30, 23, 59, 59, 999999)
++    
++    arw = arrow.get(2023, 11, 15)
++    ceil = arw.ceil("semester")
++    assert ceil == arrow.get(2023, 12, 31, 23, 59, 59, 999999)
++
++def test_semester_span():
++    # Test semester span
++    arw = arrow.get(2023, 3, 10)
++    floor, ceil = arw.span("semester")
++    assert floor == arrow.get(2023, 1, 1)
++    assert ceil == arrow.get(2023, 6, 30, 23, 59, 59, 999999)
++
++def test_semester_range():
++    # Test semester range
++    start = arrow.get(2023, 1, 1)
++    end = arrow.get(2024, 1, 1)
++    # Using plural 'semesters'
++    results = list(arrow.Arrow.range("semesters", start, end))
++    assert results == [
++        arrow.get(2023, 1, 1),
++        arrow.get(2023, 7, 1),
++        arrow.get(2024, 1, 1),
++    ]
++
++def test_floor_ceil_with_week_start():
++    # Test floor and ceil with week_start (proves **kwargs passing)
++    # 2023-05-15 is a Monday (isoweekday 1)
++    arw = arrow.get(2023, 5, 15)
++    
++    # Default floor (Monday) - default value of week_start is 1
++    assert arw.floor("week") == arrow.get(2023, 5, 15)
++    
++    # Sunday floor (week_start=7) - non-default value
++    # Should go back to 2023-05-14
++    assert arw.floor("week", week_start=7) == arrow.get(2023, 5, 14)
++    
++    # Default ceil (Sunday) - default value
++    assert arw.ceil("week") == arrow.get(2023, 5, 21, 23, 59, 59, 999999)
++    
++    # Saturday ceil (week_start=7) - non-default value
++    # Should be 2023-05-20
++    assert arw.ceil("week", week_start=7) == arrow.get(2023, 5, 20, 23, 59, 59, 999999)
++
++def test_invalid_frame_message():
++    # This test ensures that 'semester(s)' is in the supported frames list in the ValueError
++    with pytest.raises(ValueError, match=r".*semester\(s\).*"):
++        arrow.get(2023, 1, 1).span("invalid_frame")
++
++def test_semester_shift_boundary():
++    # Test shift boundary for semester (similar to month/year)
++    # 2023-08-31 shifted back by 1 semester (6 months) would be 2023-02-28
++    arw = arrow.get(2023, 8, 31)
++    # This hits the 'if frame in ["month", "quarter", "semester", "year"]' branch in shift()
++    shifted = arw.shift(months=-6)
++    assert shifted == arrow.get(2023, 2, 28)
++
++
++def test_semester_shift():
++    # Test shifting by semesters
++    arw = arrow.get(2023, 1, 1)
++    shifted = arw.shift(semesters=1)
++    assert shifted == arrow.get(2023, 7, 1)
++    
++    shifted = arw.shift(semesters=-1)
++    assert shifted == arrow.get(2022, 7, 1)
++
++def test_week_start_validation_message():
++    with pytest.raises(ValueError, match="week_start must be between 1 and 7."):
++        arrow.get(2023, 1, 1).span("week", week_start=0)

@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "SessionMiddleware should accept an optional idle_timeout parameter (integer seconds).",
+      "is_pinned": true,
+      "evidence": "test_session_idle_timeout: verifies the middleware accepts and uses the idle_timeout parameter.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When this is set, the middleware should manage a _last_activity timestamp within the session data to track usage.",
+      "is_pinned": true,
+      "evidence": "test_session_idle_timeout: asserts that _last_activity is present in the session data.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When a request is processed, if the session contains a _last_activity timestamp and the duration since that timestamp exceeds idle_timeout, the session should be cleared.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assertion that the session cookie is actually cleared or expired on the client (e.g., checking for a Set-Cookie header with max-age=0) when the idle timeout is reached."
+    },
+    {
+      "claim_from_md": "For active or new sessions, the _last_activity timestamp must be updated to the current time.",
+      "is_pinned": true,
+      "evidence": "test_session_idle_timeout: verifies the timestamp is updated to the mocked current time for both new and active sessions.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "To prevent excessive \"Set-Cookie\" headers and cookie churn, the _last_activity timestamp should only be updated in the session (triggering a cookie refresh) if a significant interval has passed since the last recorded activity (e.g., 10% of the idle_timeout value).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assertion that the Set-Cookie header is NOT present in the response when the activity update threshold (10% of idle_timeout) has not been reached."
+    },
+    {
+      "claim_from_md": "The _last_activity key will be visible to the underlying application within the session dictionary.",
+      "is_pinned": true,
+      "evidence": "test_session_idle_timeout: verifies the application endpoint sees the _last_activity key in the session dictionary.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 4,
+  "claims_unpinned": 2,
+  "cost": 0.1919805,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -1,0 +1,76 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The sequence must be a List, Set, or Tuple.",
+      "is_pinned": true,
+      "evidence": "test_random_choice pins List support; however, Set and Tuple support and the rejection of other types like Dict are not explicitly tested.",
+      "missing_test": "Verify that random.choice and random.choices correctly handle Set and Tuple literals and reject other collection types like Dict."
+    },
+    {
+      "claim_from_md": "If the sequence ... contains uninferable elements, the inference should fall back to the default.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify that random.choice returns Uninferable when the input sequence contains an element that cannot be statically inferred."
+    },
+    {
+      "claim_from_md": "defaulting to 1 if omitted",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify that random.choices infers a list of length 1 when the k argument is not provided."
+    },
+    {
+      "claim_from_md": "All elements within that collection are themselves inferable.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify that random.choices returns Uninferable when the population contains an element that cannot be statically inferred."
+    },
+    {
+      "claim_from_md": "If these conditions are not met, or if an exception (like IndexError on an empty sequence in choice) would occur, the agent should signal that inference is not possible.",
+      "is_pinned": true,
+      "evidence": "test_random_choice_empty_sequence pins the IndexError case for choice.",
+      "missing_test": "Verify that random.sample returns Uninferable when k is greater than the population length, as implemented in the patch."
+    },
+    {
+      "claim_from_md": "Should infer a single element from the provided sequence.",
+      "is_pinned": true,
+      "evidence": "test_random_choice",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Should infer a nodes.List of k elements sampled from the population (with replacement).",
+      "is_pinned": true,
+      "evidence": "test_random_choices",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should support the k keyword argument",
+      "is_pinned": true,
+      "evidence": "test_random_choices",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The input sequence/population is a literal List, Set, or Tuple.",
+      "is_pinned": true,
+      "evidence": "test_random_choice_uninferable_sequence pins that the input must be a literal collection rather than a name.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "For choices, the k argument (if provided) is an integer.",
+      "is_pinned": true,
+      "evidence": "test_random_choices_invalid_k",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The existing implementation for random.sample should also be hardened to ensure it rejects sequences containing uninferable elements, matching the new behavior for choice and choices.",
+      "is_pinned": true,
+      "evidence": "test_random_sample_uninferable_elements",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 11,
+  "claims_pinned": 8,
+  "claims_unpinned": 3,
+  "cost": 0.19320849999999998,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

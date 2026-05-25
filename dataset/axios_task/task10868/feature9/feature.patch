@@ -1,0 +1,88 @@
+diff --git a/lib/helpers/progressEventReducer.js b/lib/helpers/progressEventReducer.js
+index 85f109b..069ad2a 100644
+--- a/lib/helpers/progressEventReducer.js
++++ b/lib/helpers/progressEventReducer.js
+@@ -2,32 +2,59 @@ import speedometer from './speedometer.js';
+ import throttle from './throttle.js';
+ import utils from '../utils.js';
+ 
+-export const progressEventReducer = (listener, isDownloadStream, freq = 3) => {
+-  let bytesNotified = 0;
+-  const _speedometer = speedometer(50, 250);
++export const progressEventReducer = (listener, isDownloadStream, freq = 3, options = {}) => {
++  let bytesLastNotified = 0;
++  let bytesLastEvent = 0;
++  const config = typeof options === 'number' ? { total: options } : (options || {});
++  const _speedometer = speedometer(config.samplesCount || 50, config.minSampleInterval || 250);
++  
++  let lastNotificationTime = 0;
++  let batchCount = 0;
+ 
+   return throttle((e) => {
+-    const rawLoaded = e.loaded;
+-    const total = e.lengthComputable ? e.total : undefined;
+-    const loaded = total != null ? Math.min(rawLoaded, total) : rawLoaded;
+-    const progressBytes = Math.max(0, loaded - bytesNotified);
+-    const rate = _speedometer(progressBytes);
+-
+-    bytesNotified = Math.max(bytesNotified, loaded);
+-
+-    const data = {
+-      loaded,
+-      total,
+-      progress: total ? loaded / total : undefined,
+-      bytes: progressBytes,
+-      rate: rate ? rate : undefined,
+-      estimated: rate && total ? (total - loaded) / rate : undefined,
+-      event: e,
+-      lengthComputable: total != null,
+-      [isDownloadStream ? 'download' : 'upload']: true,
+-    };
+-
+-    listener(data);
++    if (!e) return;
++
++    const rawLoaded = e.loaded || 0;
++    const total = config.total !== undefined ? config.total : (e.lengthComputable ? e.total : undefined);
++    const loaded = total !== undefined ? Math.min(rawLoaded, total) : rawLoaded;
++    
++    const bytesSinceLastEvent = Math.max(0, loaded - bytesLastEvent);
++    bytesLastEvent = loaded;
++    
++    const rate = _speedometer(bytesSinceLastEvent);
++    batchCount++;
++
++    const now = Date.now();
++    const isFinal = total !== undefined && loaded >= total;
++    const isFirst = lastNotificationTime === 0;
++    const timeSinceLastNotify = now - lastNotificationTime;
++    const accumulatedBytes = Math.max(0, loaded - bytesLastNotified);
++
++    const shouldNotify = isFirst || isFinal ||
++      (config.batchSize > 0 && accumulatedBytes >= config.batchSize) ||
++      (config.batchDelay > 0 && timeSinceLastNotify >= config.batchDelay) ||
++      (!config.batchSize && !config.batchDelay);
++
++    if (shouldNotify) {
++      const data = {
++        loaded,
++        total,
++        progress: total ? loaded / total : undefined,
++        bytes: accumulatedBytes,
++        rate: rate ? rate : undefined,
++        estimated: rate && total ? (total - loaded) / rate : undefined,
++        event: e,
++        lengthComputable: total != null,
++        [isDownloadStream ? 'download' : 'upload']: true,
++        batchCount
++      };
++
++      bytesLastNotified = loaded;
++      lastNotificationTime = now;
++      batchCount = 0;
++
++      listener(data);
++    }
+   }, freq);
+ };
+ 

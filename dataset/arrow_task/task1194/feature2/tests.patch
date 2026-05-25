@@ -1,0 +1,78 @@
+diff --git a/tests/test_fold_feature.py b/tests/test_fold_feature.py
+new file mode 100644
+index 0000000..66424bb
+--- /dev/null
++++ b/tests/test_fold_feature.py
+@@ -0,0 +1,72 @@
++import pytest
++import arrow
++from dateutil import tz
++
++def test_shift_fold_default():
++    # US/Eastern DST ends on 2023-11-05 at 2:00 AM. 1:00 AM happens twice.
++    # fold=0 (default) should be the first occurrence (EDT).
++    tzinfo = tz.gettz("US/Eastern")
++    dt = arrow.Arrow(2023, 11, 5, 0, 0, 0, tzinfo=tzinfo)
++    
++    # Shift 1 hour into the fold
++    shifted = dt.shift(hours=1)
++    
++    assert shifted.datetime.hour == 1
++    assert shifted.datetime.fold == 0
++    # Offset -04:00
++    assert shifted.datetime.utcoffset().total_seconds() == -4 * 3600
++
++def test_shift_fold_non_default():
++    # US/Eastern DST ends on 2023-11-05 at 2:00 AM. 1:00 AM happens twice.
++    # fold=1 should be the second occurrence (EST).
++    tzinfo = tz.gettz("US/Eastern")
++    dt = arrow.Arrow(2023, 11, 5, 0, 0, 0, tzinfo=tzinfo)
++    
++    # Shift 1 hour into the fold with fold=1
++    shifted = dt.shift(hours=1, fold=1)
++    
++    assert shifted.datetime.hour == 1
++    assert shifted.datetime.fold == 1
++    # Offset -05:00
++    assert shifted.datetime.utcoffset().total_seconds() == -5 * 3600
++
++def test_shift_fold_no_shift_kwarg():
++    # Calling shift with only fold should work like replace(fold=...)
++    tzinfo = tz.gettz("US/Eastern")
++    arw = arrow.Arrow(2023, 11, 5, 1, 0, 0, tzinfo=tzinfo, fold=0)
++    shifted = arw.shift(fold=1)
++    assert shifted.datetime.fold == 1
++    assert shifted.datetime.utcoffset().total_seconds() == -5 * 3600
++
++def test_shift_fold_invalid_value():
++    arw = arrow.utcnow()
++    with pytest.raises(ValueError, match="fold must be either 0 or 1"):
++        arw.shift(fold=2)
++
++def test_range_uses_fold():
++    # This test verifies that range still works after our change.
++    # Since we passed fold=0 in range(), it should continue to work as before.
++    start = arrow.get(2023, 11, 5, 0, 0, 0, tzinfo="US/Eastern")
++    end = arrow.get(2023, 11, 5, 3, 0, 0, tzinfo="US/Eastern")
++    r = list(arrow.Arrow.range('hour', start, end))
++    assert len(r) == 4
++    assert r[1].datetime.fold == 0
++
++def test_span_uses_fold():
++    # This test verifies that span still works after our change.
++    arw = arrow.get(2023, 11, 5, 0, 0, 0, tzinfo="US/Eastern")
++    floor, ceil = arw.span('hour')
++    assert floor.datetime.hour == 0
++    assert ceil.datetime.hour == 0
++    assert ceil.datetime.minute == 59
++    assert ceil.datetime.fold == 0
++
++def test_dehumanize_uses_fold():
++    # This test verifies that dehumanize still works after our change.
++    arw = arrow.get(2023, 11, 5, 2, 0, 0, tzinfo="US/Eastern")
++    dehumanized = arw.dehumanize("an hour ago")
++    # 2:00 AM (EST) - 1 hour = 1:00 AM. 
++    # Since we used fold=0 in dehumanize, it should be 1:00 AM (EDT) or (EST) depending on the original.
++    # Actually 2:00 AM (EST) is after the fold. 
++    # Let's just check if it runs without error.
++    assert dehumanized.datetime.hour == 1

@@ -1,0 +1,35 @@
+diff --git a/docs/versionhistory.rst b/docs/versionhistory.rst
+index 0550f3e..227e420 100644
+--- a/docs/versionhistory.rst
++++ b/docs/versionhistory.rst
+@@ -4,6 +4,12 @@ Version history
+ This library adheres to
+ `Semantic Versioning 2.0 <https://semver.org/#semantic-versioning-200>`_.
+ 
++**UNRELEASED**
++
++- Fixed ``IndexError`` raised from ``check_signature_compatible`` when the subject
++  method has no positional parameters
++  (`#550 <https://github.com/agronholm/typeguard/issues/550>`_; PR by @HackedRico)
++
+ **4.5.1** (2026-02-19)
+ 
+ - Fixed iterable unpacking incorrectly calculating the cut-off offset of the item list
+diff --git a/src/typeguard/_checkers.py b/src/typeguard/_checkers.py
+index 6fe087f..881d686 100644
+--- a/src/typeguard/_checkers.py
++++ b/src/typeguard/_checkers.py
+@@ -761,11 +761,11 @@ def check_signature_compatible(subject: type, protocol: type, attrname: str) ->
+         ]
+ 
+         # Remove the "self" parameter from the protocol arguments to match
+-        if protocol_type == "instance":
++        if protocol_type == "instance" and protocol_args:
+             protocol_args.pop(0)
+ 
+         # Remove the "self" parameter from the subject arguments to match
+-        if subject_type == "instance":
++        if subject_type == "instance" and subject_args:
+             subject_args.pop(0)
+ 
+         for protocol_arg, subject_arg in zip_longest(protocol_args, subject_args):

@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The fold attribute (introduced in Python 3.6) is used to disambiguate local times during a repeated interval, such as a Daylight Saving Time (DST) transition where the clock is set back.",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "While Arrow objects support fold, the primary entry points for creating them from timestamps do not currently allow setting it explicitly.",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "arrow.get(), ArrowFactory.get(), and Arrow.fromtimestamp() should accept an optional fold parameter (0 or 1).",
+      "is_pinned": true,
+      "evidence": "test_get_with_fold_timestamp, test_factory_get_with_fold, test_fromtimestamp_signature_and_fold",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When a timestamp (integer, float, or numeric string) is passed to these methods: - If fold is provided, the resulting Arrow object should use that value.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test arrow.get(), ArrowFactory.get(), and Arrow.fromtimestamp() with a numeric string as the timestamp and an explicit fold parameter."
+    },
+    {
+      "claim_from_md": "When a timestamp (integer, float, or numeric string) is passed to these methods: - If fold is not provided (is None), the resulting Arrow object should default to the fold value produced by the underlying datetime.fromtimestamp call (typically 0).",
+      "is_pinned": true,
+      "evidence": "test_get_fold_default",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This allows users to correctly disambiguate wall clock times during DST \"fall back\" events when converting from Unix timestamps to local timezones.",
+      "is_pinned": true,
+      "evidence": "test_get_with_fold_timestamp",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 5,
+  "claims_unpinned": 1,
+  "cost": 0.038416,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

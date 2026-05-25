@@ -1,0 +1,3 @@
+should clamp loaded/progress and avoid negative bytes for out-of-order events
+should support pause and resume functionality and track elapsed/duration
+should handle edge cases for pause/resume and malformed events

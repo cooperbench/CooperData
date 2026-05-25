@@ -1,0 +1,142 @@
+{
+  "task": "avro_task/task574",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 239,
+      "test_lines": 35,
+      "files_modified": [
+        "cmd/avrogen/main.go",
+        "gen/gen.go",
+        "gen/output_template.tmpl",
+        "gen/testdata/golden_enum.go"
+      ],
+      "description": "**Title**: Support for generating Go enums from Avro enums\n\nCurrently, the `avrogen` tool and the `gen` package map Avro `enum` types directly to Go `string` types. This loses type safety and makes it difficult to discover valid symbols for a field.\n\nThe generator should be updated to optionally gen\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 78,
+      "test_lines": 36,
+      "files_modified": [
+        "cmd/avrogen/main.go",
+        "cmd/avrogen/testdata/enums_test.tmpl",
+        "gen/gen.go"
+      ],
+      "description": "**Title**: avrogen should support optional Go enum generation\n\n`avrogen` currently lacks a way to toggle the generation of Go enums for Avro enums. This should be implemented as a CLI flag and a generator option, exposing the preference to the underlying template.\n\nThe `avrogen` command-line tool sh\u2026",
+      "provenance": "decomposed_from:1"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-01T02:07:19",
+      "cost": 0.20981305,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Target `gen/gen.go` and `gen/output_template.tmpl` to add support for Avro 'fixed' types as named Go types, similar to how feature 1 added support for 'enum' types. This should include generating a specific type definition for the fixed-size byte array.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "decompose",
+      "timestamp": "2026-05-01T02:09:46",
+      "cost": 0.6915373999999999,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Split feature 1 into:\n1. Core enum generation: The basic mapping of Avro enums to Go types and constants in `gen/gen.go` and `gen/output_template.tmpl`.\n2. Enum helper methods and CLI integration: Add `String()`/`UnmarshalText()` methods for the generated enums and expose the enum generation via a CLI flag in `cmd/avrogen/main.go`.",
+      "attempted_sub_features": 3,
+      "accepted_sub_features": 1
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-01T02:18:42",
+      "cost": 0.2600294,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "no_feature_patch",
+      "failure_detail": "No feature patch found in container (agent may not have passed validation)",
+      "hints_given": "Add support for generating Go comments from Avro 'doc' fields. This should modify `gen/gen.go` to extract documentation from the schema and `gen/output_template.tmpl` to render these comments above the generated Go types and fields. It should specifically handle documentation for the new Enum types introduced in feature 1/4.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-01T02:21:26",
+      "cost": 0.18580059999999993,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "no_feature_patch",
+      "failure_detail": "No feature patch found in container (agent may not have passed validation)",
+      "hints_given": "Add support for the Avro `decimal` logical type. Modify `gen/gen.go` to recognize the `decimal` logical type on `bytes` and `fixed` fields, and update `gen/output_template.tmpl` to import `math/big` and use `*big.Rat` for these fields. This should overlap with the type mapping and template logic used for enums in feature 1.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-01T02:23:38",
+      "cost": 0.3068972,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Add a new CLI flag `--tags` to `avrogen` that allows users to specify additional Go struct tags (e.g., `json`, `xml`) to be generated alongside the default `avro` tags. This requires:\n1. Updating `cmd/avrogen/main.go` to parse the new flag.\n2. Updating the `Config` struct in `gen/gen.go` to include these tags.\n3. Updating `gen/output_template.tmpl` to render the additional tags in the struct field definitions.\nThis should create a hard conflict with feature 4 (which adds a flag) and feature 1 (which modifies the template and generation logic).",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-01T02:26:49",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "too many consecutive failures (3 >= 3)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 1.67426815,
+  "consecutive_failures": 3,
+  "final_feature_count": 2,
+  "conflict_pairs": 1,
+  "total_pairs": 1
+}

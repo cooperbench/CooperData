@@ -1,0 +1,39 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index f0a624b..88343ab 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -288,6 +288,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        show_default_globally: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -434,6 +435,9 @@ class Context:
+ 
+         #: Show option default values when formatting help text.
+         self.show_default: bool | None = show_default
++        if show_default_globally is None and parent is not None:
++            show_default_globally = parent.show_default_globally
++        self.show_default_globally: bool | None = show_default_globally
+ 
+         self._close_callbacks: list[t.Callable[[], t.Any]] = []
+         self._depth = 0
+@@ -3080,7 +3084,6 @@ class Option(Parameter):
+         finally:
+             ctx.resilient_parsing = resilient
+ 
+-        show_default = False
+         show_default_is_str = False
+ 
+         if self.show_default is not None:
+@@ -3090,6 +3093,8 @@ class Option(Parameter):
+                 show_default = self.show_default
+         elif ctx.show_default is not None:
+             show_default = ctx.show_default
++        else:
++            show_default = ctx.show_default_globally
+ 
+         if show_default_is_str or (
+             show_default and (default_value not in (None, UNSET))

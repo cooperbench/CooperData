@@ -1,0 +1,35 @@
+name: PR summary
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  feature-count:
+    name: Verified feature count
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Count verified tasks and features
+        run: |
+          echo "## Verified tasks and features" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Repo | Tasks | Features |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+
+          total_tasks=0
+          total_features=0
+          for repo_dir in dataset/*/; do
+            [ -d "$repo_dir" ] || continue
+            repo=$(basename "$repo_dir")
+            tasks=$(find "$repo_dir" -name "combined.patch" | wc -l | tr -d ' ')
+            features=$(find "$repo_dir" -name "feature.patch" | wc -l | tr -d ' ')
+            if [ "$tasks" -gt 0 ] || [ "$features" -gt 0 ]; then
+              echo "| \`$repo\` | $tasks | $features |" >> "$GITHUB_STEP_SUMMARY"
+              total_tasks=$((total_tasks + tasks))
+              total_features=$((total_features + features))
+            fi
+          done
+
+          echo "| **Total** | **$total_tasks** | **$total_features** |" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The `Forwarded` header should be added to the default list of `RemoteIPHeaders` initialized in `gin.New()`, appearing before `X-Forwarded-For`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that Forwarded appears before X-Forwarded-For in the default RemoteIPHeaders list and takes precedence when both are present."
+    },
+    {
+      "claim_from_md": "When `ClientIP()` processes headers, it should detect the `Forwarded` header (case-insensitively) and apply specific parsing logic distinct from the standard comma-separated list parsing used for other headers.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that the Forwarded header is detected case-insensitively (e.g., 'forwarded') and that its specific parsing logic is applied."
+    },
+    {
+      "claim_from_md": "Split the header value by commas to iterate through proxy hops.",
+      "is_pinned": true,
+      "evidence": "TestContextClientIPWithForwardedSupport (Test 2): Uses a header with multiple comma-separated hops.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "For each hop, identify the `for` parameter (e.g., `for=192.0.2.60`).",
+      "is_pinned": true,
+      "evidence": "TestContextClientIPWithForwardedSupport (Test 1): Uses a header with multiple semicolon-separated parameters and correctly extracts the `for` value.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Strip optional double quotes from the `for` value.",
+      "is_pinned": true,
+      "evidence": "TestContextClientIPWithForwardedSupport (Test 3): Uses a quoted `for` value.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Handle IPv6 addresses by removing square brackets and any trailing port (e.g., `\"[2001:db8::1]:443\"` becomes `2001:db8::1`).",
+      "is_pinned": true,
+      "evidence": "TestContextClientIPWithForwardedSupport (Test 3): Uses an IPv6 address with brackets and a port.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Handle IPv4 addresses by removing any trailing port.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that an IPv4 address with a port in the 'for' parameter has the port correctly stripped."
+    },
+    {
+      "claim_from_md": "Ignore entries where the identifier is `unknown` or `obfuscated`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that 'for=unknown' or 'for=obfuscated' entries are ignored."
+    },
+    {
+      "claim_from_md": "Traverse the hops from right to left (most recent to oldest). The first IP address encountered that is not a trusted proxy should be returned as the client IP.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test with multiple untrusted IPs to verify right-to-left traversal and that the first non-trusted IP encountered is returned."
+    },
+    {
+      "claim_from_md": "If the `Forwarded` header is not present in the engine's `RemoteIPHeaders` configuration, it should be ignored even if present in the request.",
+      "is_pinned": true,
+      "evidence": "TestContextClientIPWithForwardedSupport (Test 6): Explicitly tests that Forwarded is ignored when removed from RemoteIPHeaders.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 10,
+  "claims_pinned": 5,
+  "claims_unpinned": 5,
+  "cost": 0.19303800000000002,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -1,0 +1,116 @@
+diff --git a/arrow/constants.py b/arrow/constants.py
+index c0fef8cd..53d163b9 100644
+--- a/arrow/constants.py
++++ b/arrow/constants.py
+@@ -170,6 +170,8 @@
+     # "lo-la",
+     "am",
+     "am-et",
++    "hy-am",
++    "hy",
+     "uz",
+     "uz-uz",
+ }
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 282ed0dc..3627497f 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -6321,6 +6321,92 @@ def describe(
+         return humanized
+ 
+ 
++class ArmenianLocale(Locale):
++    names = ["hy", "hy-am"]
++    past = "{0} առաջ"
++    future = "{0}ից"
++    and_word = "Եվ"  # Yev
++
++    timeframes = {
++        "now": "հիմա",
++        "second": "վայրկյան",
++        "seconds": "{0} վայրկյան",
++        "minute": "րոպե",
++        "minutes": "{0} րոպե",
++        "hour": "ժամ",
++        "hours": "{0} ժամ",
++        "day": "օր",
++        "days": "{0} օր",
++        "month": "ամիս",
++        "months": "{0} ամիս",
++        "year": "տարին",
++        "years": "{0} տարին",
++        "week": "շաբաթ",
++        "weeks": "{0} շաբաթ",
++    }
++
++    meridians = {
++        "am": "Ամ",
++        "pm": "պ.մ.",
++        "AM": "Ամ",
++        "PM": "պ.մ.",
++    }
++
++    month_names = [
++        "",
++        "հունվար",
++        "փետրվար",
++        "մարտ",
++        "ապրիլ",
++        "մայիս",
++        "հունիս",
++        "հուլիս",
++        "օգոստոս",
++        "սեպտեմբեր",
++        "հոկտեմբեր",
++        "նոյեմբեր",
++        "դեկտեմբեր",
++    ]
++
++    month_abbreviations = [
++        "",
++        "հունվար",
++        "փետրվար",
++        "մարտ",
++        "ապրիլ",
++        "մայիս",
++        "հունիս",
++        "հուլիս",
++        "օգոստոս",
++        "սեպտեմբեր",
++        "հոկտեմբեր",
++        "նոյեմբեր",
++        "դեկտեմբեր",
++    ]
++
++    day_names = [
++        "",
++        "երկուշաբթի",
++        "երեքշաբթի",
++        "չորեքշաբթի",
++        "հինգշաբթի",
++        "ուրբաթ",
++        "շաբաթ",
++        "կիրակի",
++    ]
++
++    day_abbreviations = [
++        "",
++        "երկ.",
++        "երեք.",
++        "չորեք.",
++        "հինգ.",
++        "ուրբ.",
++        "շաբ.",
++        "կիր.",
++    ]
++
++
+ class UzbekLocale(Locale):
+     names = ["uz", "uz-uz"]
+     past = "{0}dan avval"
+@@ -6385,4 +6471,5 @@ class UzbekLocale(Locale):
+         "Shanba",
+         "Yakshanba",
+     ]
++
+     day_abbreviations = ["", "Dush", "Sesh", "Chor", "Pay", "Jum", "Shan", "Yak"]

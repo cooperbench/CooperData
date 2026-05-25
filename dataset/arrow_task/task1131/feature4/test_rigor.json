@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "dehumanize() should accept an optional base keyword argument:",
+      "is_pinned": true,
+      "evidence": "test_dehumanize_with_base: calls dehumanize with base=base",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If base is None (default), the method should continue to use self as the reference point.",
+      "is_pinned": true,
+      "evidence": "test_dehumanize_with_base: asserts result_default == arrow.get(\"2021-04-18 22:27:34\") when no base is provided",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If base is an Arrow instance, the relative time described in input_string should be applied to base instead of self.",
+      "is_pinned": true,
+      "evidence": "test_dehumanize_with_base: asserts result == arrow.get(\"2021-05-18 22:27:34\") when base is provided",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If base is provided but is not an Arrow instance, a TypeError should be raised.",
+      "is_pinned": true,
+      "evidence": "test_dehumanize_invalid_base_type: asserts TypeError is raised with correct message when base is a string",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The resulting Arrow object should inherit the timezone and properties of the reference point used.",
+      "is_pinned": true,
+      "evidence": "test_dehumanize_base_different_timezone: asserts result.tzinfo == base.tzinfo and result == expected",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Additionally, the ValueError raised when an input string fails to modify any units contains a typo (\"granulairty\"). This should be corrected to \"granularity\".",
+      "is_pinned": true,
+      "evidence": "test_dehumanize_granularity_typo_fix: asserts \"granularity\" in ValueError message and \"granulairty\" not in it",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 6,
+  "claims_unpinned": 0,
+  "cost": 0.0593125,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

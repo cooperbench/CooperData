@@ -1,0 +1,158 @@
+diff --git a/tests/test_constraint_enhanced.py b/tests/test_constraint_enhanced.py
+new file mode 100644
+index 00000000..9add0881
+--- /dev/null
++++ b/tests/test_constraint_enhanced.py
+@@ -0,0 +1,92 @@
++import pytest
++from astroid import builder, nodes, util
++from astroid.constraint import IdentityConstraint, IssubclassConstraint, _match_constraint
++
++def test_identity_constraint_basic():
++    expr = builder.extract_node("x is True")
++    name_node = expr.left
++    constraint = IdentityConstraint.match(name_node, expr)
++    assert constraint is not None
++    assert constraint.negate is False
++    
++    true_node = nodes.Const(True)
++    false_node = nodes.Const(False)
++    assert constraint.satisfied_by(true_node) is True
++    assert constraint.satisfied_by(false_node) is False
++
++def test_issubclass_constraint_basic():
++    class_def, call_node = builder.extract_node("""
++    class A: pass #@
++    issubclass(x, A) #@
++    """)
++    name_node = call_node.args[0]
++    constraint = IssubclassConstraint.match(name_node, call_node)
++    assert constraint is not None
++    assert constraint.satisfied_by(class_def) is True
++
++def test_logical_not_constraint():
++    if_node = builder.extract_node("if not isinstance(x, int): pass")
++    x_node = if_node.test.operand.args[0]
++    constraints = list(_match_constraint(x_node, if_node.test))
++    assert len(constraints) == 1
++    assert constraints[0].negate is True
++
++def test_logical_and_constraint():
++    if_node = builder.extract_node("if isinstance(x, int) and x is not None: pass")
++    x_node = if_node.test.values[0].args[0]
++    constraints = list(_match_constraint(x_node, if_node.test))
++    assert len(constraints) == 2
++
++def test_logical_or_invert_constraint():
++    if_node = builder.extract_node("if x is None or isinstance(x, int): pass")
++    x_node = if_node.test.values[0].left
++    constraints = list(_match_constraint(x_node, if_node.test, invert=True))
++    assert len(constraints) == 2
++    for c in constraints:
++        assert c.negate is True
++
++def test_identity_constraint_inference():
++    code = """
++    def f(some_val):
++        x = True
++        if some_val:
++            x = False
++        if x is True:
++            return x #@
++    """
++    return_node = builder.extract_node(code)
++    inferred = list(return_node.value.infer())
++    assert len(inferred) == 1
++    assert isinstance(inferred[0], nodes.Const)
++    assert inferred[0].value is True
++
++def test_issubclass_constraint_inference():
++    code = """
++    class A: pass
++    class B: pass
++    def f(some_val):
++        x = A
++        if some_val:
++            x = B
++        if issubclass(x, A):
++            return x #@
++    """
++    return_node = builder.extract_node(code)
++    inferred = list(return_node.value.infer())
++    assert len(inferred) == 1
++    assert inferred[0].name == "A"
++
++def test_not_isinstance_inference():
++    code = """
++    def f(some_val):
++        x = 1
++        if some_val:
++            x = "a"
++        if not isinstance(x, int):
++            return x #@
++    """
++    return_node = builder.extract_node(code)
++    inferred = list(return_node.value.infer())
++    assert len(inferred) == 1
++    assert isinstance(inferred[0], nodes.Const)
++    assert inferred[0].value == "a"
+diff --git a/tests/test_gaps_coverage.py b/tests/test_gaps_coverage.py
+new file mode 100644
+index 00000000..259a0d1b
+--- /dev/null
++++ b/tests/test_gaps_coverage.py
+@@ -0,0 +1,54 @@
++import pytest
++from astroid import builder, nodes, util
++from astroid.constraint import IdentityConstraint, IssubclassConstraint, _matches
++
++def test_identity_constraint_is_not_gap1():
++    # Gap 1: IdentityConstraint using the 'is not' operator with a non-None operand.
++    expr = builder.extract_node("x is not True")
++    name_node = expr.left
++    constraint = IdentityConstraint.match(name_node, expr)
++    assert constraint is not None
++    assert constraint.negate is True
++    
++    true_node = nodes.Const(True)
++    false_node = nodes.Const(False)
++    assert constraint.satisfied_by(true_node) is False
++    assert constraint.satisfied_by(false_node) is True
++
++def test_identity_constraint_rhs_gap2():
++    # Gap 2: Target node is on the right-hand side of an 'is' or 'is not' expression.
++    expr = builder.extract_node("True is x")
++    name_node = expr.ops[0][1] # x
++    constraint = IdentityConstraint.match(name_node, expr)
++    assert constraint is not None
++    assert constraint.negate is False
++    
++    true_node = nodes.Const(True)
++    false_node = nodes.Const(False)
++    assert constraint.satisfied_by(true_node) is True
++    assert constraint.satisfied_by(false_node) is False
++
++def test_issubclass_constraint_tuple_gap3():
++    # Gap 3: IssubclassConstraint where the classinfo argument is a tuple of classes.
++    class_def_a, class_def_b, class_def_c, call_node = builder.extract_node("""
++    class A: pass #@
++    class B: pass #@
++    class C: pass #@
++    issubclass(x, (A, B)) #@
++    """)
++    name_node = call_node.args[0]
++    constraint = IssubclassConstraint.match(name_node, call_node)
++    assert constraint is not None
++    assert constraint.satisfied_by(class_def_a) is True
++    assert constraint.satisfied_by(class_def_b) is True
++    assert constraint.satisfied_by(class_def_c) is False
++
++def test_matches_identical_nodes_gap4():
++    # Gap 4: _matches returns True when the exact same node object is passed as both arguments, 
++    # even if structural equality checks are bypassed.
++    node = builder.extract_node("f(1)")
++    # _matches doesn't have a case for Call nodes other than the 'node1 is node2' check at the end.
++    assert _matches(node, node) is True
++    
++    other_node = builder.extract_node("f(1)")
++    assert _matches(node, other_node) is False

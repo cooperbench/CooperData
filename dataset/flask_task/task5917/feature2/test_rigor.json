@@ -1,0 +1,58 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new strict_methods parameter (boolean) should be added to add_url_rule and the route decorator.",
+      "is_pinned": true,
+      "evidence": "test_strict_methods_true and test_strict_methods_false_overrides_attribute: uses the parameter in both @app.route and add_url_rule.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When set to True, the rule must use only the methods explicitly provided in the methods argument.",
+      "is_pinned": true,
+      "evidence": "test_strict_methods_true: asserts rule.methods is exactly {'GET'} when only GET is provided.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Automatic addition of HEAD and OPTIONS is disabled.",
+      "is_pinned": true,
+      "evidence": "test_strict_methods_true: asserts rule.methods == {'GET'}, confirming HEAD and OPTIONS were not added.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The required_methods attribute on the view function is ignored.",
+      "is_pinned": true,
+      "evidence": "test_strict_methods_ignores_required_methods: asserts that a method in required_methods is not present in rule.methods when strict_methods=True.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "provide_automatic_options is effectively forced to False.",
+      "is_pinned": true,
+      "evidence": "test_strict_methods_wins_over_options_true: asserts OPTIONS is not in rule.methods even when provide_automatic_options=True is passed.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The strict_methods behavior can also be configured by setting a strict_methods attribute on the view function itself.",
+      "is_pinned": true,
+      "evidence": "test_strict_methods_attribute: verifies strict behavior when the attribute is set on the view function.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The keyword argument passed to the route registration takes precedence over the function attribute.",
+      "is_pinned": true,
+      "evidence": "test_strict_methods_false_overrides_attribute: verifies that strict_methods=False kwarg overrides strict_methods=True attribute.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If neither is provided, the behavior defaults to False (preserving legacy behavior).",
+      "is_pinned": true,
+      "evidence": "test_strict_methods_default: verifies that HEAD and OPTIONS are added by default.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 8,
+  "claims_pinned": 8,
+  "claims_unpinned": 0,
+  "cost": 0.027475,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

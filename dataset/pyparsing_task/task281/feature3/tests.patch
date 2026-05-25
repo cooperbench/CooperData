@@ -1,0 +1,39 @@
+diff --git a/tests/test_unit.py b/tests/test_unit.py
+index e633d64..98f39af 100644
+--- a/tests/test_unit.py
++++ b/tests/test_unit.py
+@@ -5857,6 +5857,34 @@ class Test02_WithoutPackrat(ppt.TestParseResultsAsserts, TestCase):
+                 else ("no match", "match")[r[1].mismatches == exp],
+             )
+ 
++
++    def testCloseMatchScore(self):
++        # Test default (include_score=False)
++        cm1 = pp.CloseMatch("ATCATCGAATGGA", max_mismatches=2)
++        res1 = cm1.parse_string("ATCATCGAATGGA")
++        self.assertNotIn("score", res1)
++
++        # Test include_score=True, perfect match
++        cm2 = pp.CloseMatch("ATCATCGAATGGA", max_mismatches=2, include_score=True)
++        res2 = cm2.parse_string("ATCATCGAATGGA")
++        self.assertIn("score", res2)
++        self.assertEqual(res2["score"], 1.0)
++
++        # Test include_score=True, 1 mismatch
++        res3 = cm2.parse_string("ATCATCGXATGGA")
++        self.assertIn("score", res3)
++        self.assertAlmostEqual(res3["score"], (13 - 1) / 13)
++
++        # Test include_score=True, 2 mismatches
++        res4 = cm2.parse_string("ATCATCGXXTGGA")
++        self.assertIn("score", res4)
++        self.assertAlmostEqual(res4["score"], (13 - 2) / 13)
++
++        # Edge case: empty match_string
++        cm3 = pp.CloseMatch("", include_score=True)
++        res5 = cm3.parse_string("A")
++        self.assertIn("score", res5)
++        self.assertEqual(res5["score"], 1.0)
+     def testDefaultKeywordChars(self):
+ 
+         with self.assertRaisesParseException(

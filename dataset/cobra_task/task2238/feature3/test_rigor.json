@@ -1,0 +1,58 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "`CompletionOptions` should include a new boolean field `DisableDefaultCompletion`",
+      "is_pinned": true,
+      "evidence": "TestDisableDefaultCompletion (Case 2) verifies the field can be set and read.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "and a corresponding setter method `SetDisableDefaultCompletion(bool)`.",
+      "is_pinned": true,
+      "evidence": "TestDisableDefaultCompletion (Case 2 and 3) calls the setter method.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When this option is set to `true` on a command, ... the completion engine should return an empty list of completions and the `ShellCompDirectiveNoFileComp` directive.",
+      "is_pinned": true,
+      "evidence": "TestDisableDefaultCompletion (Case 2 and 3) verify that when the option is set on the target command, completions are empty and the directive is correct.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "or is set to `true` on any of its parent commands, the completion engine should return an empty list of completions and the `ShellCompDirectiveNoFileComp` directive.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assert that completions are suppressed for a child command when the option is set on its parent command."
+    },
+    {
+      "claim_from_md": "This ensures that the suppression is inherited down the command hierarchy.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assert that the suppression state is inherited by subcommands."
+    },
+    {
+      "claim_from_md": "If a parent has it disabled, all children are affected;",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assert that disabling completions on a parent command affects its children."
+    },
+    {
+      "claim_from_md": "if only a child has it disabled, the parent's own completions (like suggesting that child) remain active,",
+      "is_pinned": true,
+      "evidence": "TestDisableDefaultCompletion (Case 3) verifies that the root command still suggests the child command even when the child has completions disabled.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "but completions attempted while \"inside\" that child command are suppressed.",
+      "is_pinned": true,
+      "evidence": "TestDisableDefaultCompletion (Case 3) verifies that completions attempted for the disabled child command return an empty list.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 8,
+  "claims_pinned": 5,
+  "claims_unpinned": 3,
+  "cost": 0.1916965,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

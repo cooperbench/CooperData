@@ -1,0 +1,54 @@
+diff --git a/env_test.go b/env_test.go
+index 55d2fb6..6eb1ba5 100644
+--- a/env_test.go
++++ b/env_test.go
+@@ -2177,3 +2177,49 @@ func TestIssue320(t *testing.T) {
+ 	isEqual(t, cfg.Bar, nil)
+ 	isEqual(t, cfg.Baz, nil)
+ }
++
++func TestPrefixTagName(t *testing.T) {
++	t.Run("custom prefix tag name", func(t *testing.T) {
++		type Inner struct {
++			Foo string `env:"FOO"`
++		}
++		type Outer struct {
++			Inner Inner `pfx:"PFX_"`
++		}
++
++		os.Clearenv()
++		os.Setenv("PFX_FOO", "bar")
++
++		var cfg Outer
++		err := ParseWithOptions(&cfg, Options{
++			PrefixTagName: "pfx",
++		})
++		if err != nil {
++			t.Fatalf("unexpected error: %v", err)
++		}
++		if cfg.Inner.Foo != "bar" {
++			t.Errorf("expected bar, got %s", cfg.Inner.Foo)
++		}
++	})
++
++	t.Run("default prefix tag name", func(t *testing.T) {
++		type Inner struct {
++			Foo string `env:"FOO"`
++		}
++		type Outer struct {
++			Inner Inner `envPrefix:"PFX_"`
++		}
++
++		os.Clearenv()
++		os.Setenv("PFX_FOO", "bar")
++
++		var cfg Outer
++		err := Parse(&cfg)
++		if err != nil {
++			t.Fatalf("unexpected error: %v", err)
++		}
++		if cfg.Inner.Foo != "bar" {
++			t.Errorf("expected bar, got %s", cfg.Inner.Foo)
++		}
++	})
++}

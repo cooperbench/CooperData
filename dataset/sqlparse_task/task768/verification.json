@@ -1,0 +1,487 @@
+{
+  "task": "sqlparse_task/task768",
+  "image": "akhatua/cooperbench-sqlparse:task768",
+  "n_features": 2,
+  "started_at": "2026-05-10T19:50:08Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_grouping.py::test_grouping_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_grouping_comments": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifiers": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_wildcard": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_name_wildcard": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_invalid": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_invalid_in_middle": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_as_invalid": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_operation[foo+100]": "PASSED",
+            "tests/test_grouping.py::test_grouping_operation[foo*100]": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_subquery": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_case": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_other": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_with_inline_comments": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifiers_with_operators": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_with_order": "PASSED",
+            "tests/test_grouping.py::test_grouping_nested_identifier_with_order": "PASSED",
+            "tests/test_grouping.py::test_grouping_where": "PASSED",
+            "tests/test_grouping.py::test_returning_kw_ends_where_clause": "PASSED",
+            "tests/test_grouping.py::test_into_kw_ends_where_clause": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_case": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_ctas": "PASSED",
+            "tests/test_grouping.py::test_grouping_subquery_no_parens": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_returns_none[foo.bar]": "PASSED",
+            "tests/test_grouping.py::test_grouping_idlist_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_comparison_exclude": "PASSED",
+            "tests/test_grouping.py::test_grouping_function": "FAILED",
+            "tests/test_grouping.py::test_grouping_function_not_in": "PASSED",
+            "tests/test_grouping.py::test_grouping_varchar": "PASSED",
+            "tests/test_grouping.py::test_statement_get_type": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_operators": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_op_trailing_ws": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_string_literals": "PASSED",
+            "tests/test_grouping.py::test_identifier_consumes_ordering": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_keywords": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_floats": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[!=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[>]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[<]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[<=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[>=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[~~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[!~~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[LIKE]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[ILIKE]": "PASSED",
+            "tests/test_grouping.py::test_like_and_ilike_comparison": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_functions": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_typed_literal": "PASSED",
+            "tests/test_grouping.py::test_forloops[FOR]": "PASSED",
+            "tests/test_grouping.py::test_forloops[FOREACH]": "PASSED",
+            "tests/test_grouping.py::test_nested_for": "PASSED",
+            "tests/test_grouping.py::test_begin": "PASSED",
+            "tests/test_grouping.py::test_keyword_followed_by_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_nested_begin": "PASSED",
+            "tests/test_grouping.py::test_aliased_column_without_as": "PASSED",
+            "tests/test_grouping.py::test_qualified_function": "PASSED",
+            "tests/test_grouping.py::test_aliased_function_without_as": "PASSED",
+            "tests/test_grouping.py::test_aliased_literal_without_as": "PASSED",
+            "tests/test_grouping.py::test_grouping_as_cte": "PASSED",
+            "tests/test_grouping.py::test_grouping_create_table": "PASSED"
+          },
+          "passed_count": 65,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "s/test_grouping.py::test_comparison_with_strings[LIKE] PASSED        [ 82%]\ntests/test_grouping.py::test_comparison_with_strings[NOT LIKE] PASSED    [ 83%]\ntests/test_grouping.py::test_comparison_with_strings[ILIKE] PASSED       [ 84%]\ntests/test_grouping.py::test_comparison_with_strings[NOT ILIKE] PASSED   [ 85%]\ntests/test_grouping.py::test_like_and_ilike_comparison PASSED            [ 86%]\ntests/test_grouping.py::test_comparison_with_functions PASSED            [ 87%]\ntests/test_grouping.py::test_comparison_with_typed_literal PASSED        [ 88%]\ntests/test_grouping.py::test_forloops[FOR] PASSED                        [ 89%]\ntests/test_grouping.py::test_forloops[FOREACH] PASSED                    [ 90%]\ntests/test_grouping.py::test_nested_for PASSED                           [ 91%]\ntests/test_grouping.py::test_begin PASSED                                [ 92%]\ntests/test_grouping.py::test_keyword_followed_by_parenthesis PASSED      [ 93%]\ntests/test_grouping.py::test_nested_begin PASSED                         [ 94%]\ntests/test_grouping.py::test_aliased_column_without_as PASSED            [ 95%]\ntests/test_grouping.py::test_qualified_function PASSED                   [ 96%]\ntests/test_grouping.py::test_aliased_function_without_as PASSED          [ 97%]\ntests/test_grouping.py::test_aliased_literal_without_as PASSED           [ 98%]\ntests/test_grouping.py::test_grouping_as_cte PASSED                      [ 99%]\ntests/test_grouping.py::test_grouping_create_table PASSED                [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_grouping.py::test_grouping_function - AttributeError: 'Func...\n========================= 1 failed, 99 passed in 0.48s =========================\nHEAD is now at 617b8f6 Add OVER clause, and group it into Function (fixes #701)\nRemoving .pytest_cache/\nRemoving sqlparse/__pycache__/\nRemoving sqlparse/engine/__pycache__/\nRemoving sqlparse/filters/__pycache__/\nRemoving tests/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_grouping.py::test_grouping_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_grouping_comments": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifiers": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_wildcard": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_name_wildcard": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_invalid": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_invalid_in_middle": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_as_invalid": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_operation[foo+100]": "PASSED",
+            "tests/test_grouping.py::test_grouping_operation[foo*100]": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_subquery": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_case": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_other": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_with_inline_comments": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifiers_with_operators": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_with_order": "PASSED",
+            "tests/test_grouping.py::test_grouping_nested_identifier_with_order": "PASSED",
+            "tests/test_grouping.py::test_grouping_where": "PASSED",
+            "tests/test_grouping.py::test_returning_kw_ends_where_clause": "PASSED",
+            "tests/test_grouping.py::test_into_kw_ends_where_clause": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_case": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_ctas": "PASSED",
+            "tests/test_grouping.py::test_grouping_subquery_no_parens": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_returns_none[foo.bar]": "PASSED",
+            "tests/test_grouping.py::test_grouping_idlist_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_comparison_exclude": "PASSED",
+            "tests/test_grouping.py::test_grouping_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_function_not_in": "PASSED",
+            "tests/test_grouping.py::test_grouping_varchar": "PASSED",
+            "tests/test_grouping.py::test_statement_get_type": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_operators": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_op_trailing_ws": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_string_literals": "PASSED",
+            "tests/test_grouping.py::test_identifier_consumes_ordering": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_keywords": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_floats": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[!=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[>]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[<]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[<=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[>=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[~~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[!~~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[LIKE]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[ILIKE]": "PASSED",
+            "tests/test_grouping.py::test_like_and_ilike_comparison": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_functions": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_typed_literal": "PASSED",
+            "tests/test_grouping.py::test_forloops[FOR]": "PASSED",
+            "tests/test_grouping.py::test_forloops[FOREACH]": "PASSED",
+            "tests/test_grouping.py::test_nested_for": "PASSED",
+            "tests/test_grouping.py::test_begin": "PASSED",
+            "tests/test_grouping.py::test_keyword_followed_by_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_nested_begin": "PASSED",
+            "tests/test_grouping.py::test_aliased_column_without_as": "PASSED",
+            "tests/test_grouping.py::test_qualified_function": "PASSED",
+            "tests/test_grouping.py::test_aliased_function_without_as": "PASSED",
+            "tests/test_grouping.py::test_aliased_literal_without_as": "PASSED",
+            "tests/test_grouping.py::test_grouping_as_cte": "PASSED",
+            "tests/test_grouping.py::test_grouping_create_table": "PASSED"
+          },
+          "passed_count": 66,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "_comparison_with_strings[~~] PASSED          [ 80%]\ntests/test_grouping.py::test_comparison_with_strings[!~~] PASSED         [ 81%]\ntests/test_grouping.py::test_comparison_with_strings[LIKE] PASSED        [ 82%]\ntests/test_grouping.py::test_comparison_with_strings[NOT LIKE] PASSED    [ 83%]\ntests/test_grouping.py::test_comparison_with_strings[ILIKE] PASSED       [ 84%]\ntests/test_grouping.py::test_comparison_with_strings[NOT ILIKE] PASSED   [ 85%]\ntests/test_grouping.py::test_like_and_ilike_comparison PASSED            [ 86%]\ntests/test_grouping.py::test_comparison_with_functions PASSED            [ 87%]\ntests/test_grouping.py::test_comparison_with_typed_literal PASSED        [ 88%]\ntests/test_grouping.py::test_forloops[FOR] PASSED                        [ 89%]\ntests/test_grouping.py::test_forloops[FOREACH] PASSED                    [ 90%]\ntests/test_grouping.py::test_nested_for PASSED                           [ 91%]\ntests/test_grouping.py::test_begin PASSED                                [ 92%]\ntests/test_grouping.py::test_keyword_followed_by_parenthesis PASSED      [ 93%]\ntests/test_grouping.py::test_nested_begin PASSED                         [ 94%]\ntests/test_grouping.py::test_aliased_column_without_as PASSED            [ 95%]\ntests/test_grouping.py::test_qualified_function PASSED                   [ 96%]\ntests/test_grouping.py::test_aliased_function_without_as PASSED          [ 97%]\ntests/test_grouping.py::test_aliased_literal_without_as PASSED           [ 98%]\ntests/test_grouping.py::test_grouping_as_cte PASSED                      [ 99%]\ntests/test_grouping.py::test_grouping_create_table PASSED                [100%]\n\n============================= 100 passed in 0.57s ==============================\nTest execution completed!\nHEAD is now at 617b8f6 Add OVER clause, and group it into Function (fixes #701)\nRemoving .pytest_cache/\nRemoving sqlparse/__pycache__/\nRemoving sqlparse/engine/__pycache__/\nRemoving sqlparse/filters/__pycache__/\nRemoving tests/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_get_ignore_nulls",
+        "test_get_respect_nulls",
+        "test_no_nulls_clause",
+        "test_get_parameters_with_ignore_nulls",
+        "test_incomplete_ignore_nulls"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_gaps.py::test_gap1_grouping_lowercase": "FAILED",
+            "tests/test_gaps.py::test_gap2_over_clause_in_function": "FAILED",
+            "tests/test_gaps.py::test_gap3_get_parameters_with_over": "PASSED",
+            "tests/test_gaps.py::test_gap4_get_ignore_respect_nulls_normalization": "FAILED",
+            "tests/test_gaps.py::test_gap5_respect_not_followed_by_nulls": "FAILED",
+            "tests/test_nulls.py::test_get_ignore_nulls": "FAILED",
+            "tests/test_nulls.py::test_get_respect_nulls": "FAILED",
+            "tests/test_nulls.py::test_no_nulls_clause": "FAILED",
+            "tests/test_nulls.py::test_get_parameters_with_ignore_nulls": "FAILED",
+            "tests/test_nulls.py::test_incomplete_ignore_nulls": "FAILED"
+          },
+          "passed_count": 1,
+          "failed_count": 9,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_get_ignore_nulls",
+            "test_get_respect_nulls",
+            "test_no_nulls_clause",
+            "test_get_parameters_with_ignore_nulls",
+            "test_incomplete_ignore_nulls"
+          ],
+          "matched": [
+            [
+              "test_get_ignore_nulls",
+              "tests/test_nulls.py::test_get_ignore_nulls",
+              "FAILED"
+            ],
+            [
+              "test_get_respect_nulls",
+              "tests/test_nulls.py::test_get_respect_nulls",
+              "FAILED"
+            ],
+            [
+              "test_no_nulls_clause",
+              "tests/test_nulls.py::test_no_nulls_clause",
+              "FAILED"
+            ],
+            [
+              "test_get_parameters_with_ignore_nulls",
+              "tests/test_nulls.py::test_get_parameters_with_ignore_nulls",
+              "FAILED"
+            ],
+            [
+              "test_incomplete_ignore_nulls",
+              "tests/test_nulls.py::test_incomplete_ignore_nulls",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "LED                         [ 80%]\ntests/test_nulls.py::test_get_parameters_with_ignore_nulls FAILED        [ 90%]\ntests/test_nulls.py::test_incomplete_ignore_nulls FAILED                 [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_gaps.py::test_gap1_grouping_lowercase - AssertionError: ass...\nFAILED tests/test_gaps.py::test_gap2_over_clause_in_function - AssertionError...\nFAILED tests/test_gaps.py::test_gap4_get_ignore_respect_nulls_normalization\nFAILED tests/test_gaps.py::test_gap5_respect_not_followed_by_nulls - Attribut...\nFAILED tests/test_nulls.py::test_get_ignore_nulls - AttributeError: 'Function...\nFAILED tests/test_nulls.py::test_get_respect_nulls - AttributeError: 'Functio...\nFAILED tests/test_nulls.py::test_no_nulls_clause - AttributeError: 'Function'...\nFAILED tests/test_nulls.py::test_get_parameters_with_ignore_nulls - Attribute...\nFAILED tests/test_nulls.py::test_incomplete_ignore_nulls - AttributeError: 'F...\n========================= 9 failed, 1 passed in 0.21s ==========================\nHEAD is now at 617b8f6 Add OVER clause, and group it into Function (fixes #701)\nRemoving .pytest_cache/\nRemoving sqlparse/__pycache__/\nRemoving sqlparse/engine/__pycache__/\nRemoving sqlparse/filters/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_gaps.py\nRemoving tests/test_nulls.py\n/patches/tests.patch:24: trailing whitespace.\n    # Gap 1: The grouping logic should be updated to include IGNORE NULLS or \n/patches/tests.patch:35: trailing whitespace.\n    # Gap 2: If an OVER clause follows these, the entire sequence should be \n/patches/tests.patch:44: trailing whitespace.\n    # Gap 3: get_parameters() should work correctly when an OVER clause is \n/patches/tests.patch:62: trailing whitespace.\n    # Gap 5: The IGNORE or RESPECT keywords should only be grouped as part \n/patches/tests.patch:69: trailing whitespace.\n    \nwarning: squelched 4 whitespace errors\nwarning: 9 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_gaps.py::test_gap1_grouping_lowercase": "PASSED",
+            "tests/test_gaps.py::test_gap2_over_clause_in_function": "PASSED",
+            "tests/test_gaps.py::test_gap3_get_parameters_with_over": "PASSED",
+            "tests/test_gaps.py::test_gap4_get_ignore_respect_nulls_normalization": "PASSED",
+            "tests/test_gaps.py::test_gap5_respect_not_followed_by_nulls": "PASSED",
+            "tests/test_nulls.py::test_get_ignore_nulls": "PASSED",
+            "tests/test_nulls.py::test_get_respect_nulls": "PASSED",
+            "tests/test_nulls.py::test_no_nulls_clause": "PASSED",
+            "tests/test_nulls.py::test_get_parameters_with_ignore_nulls": "PASSED",
+            "tests/test_nulls.py::test_incomplete_ignore_nulls": "PASSED"
+          },
+          "passed_count": 10,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_get_ignore_nulls",
+            "test_get_respect_nulls",
+            "test_no_nulls_clause",
+            "test_get_parameters_with_ignore_nulls",
+            "test_incomplete_ignore_nulls"
+          ],
+          "matched": [
+            [
+              "test_get_ignore_nulls",
+              "tests/test_nulls.py::test_get_ignore_nulls",
+              "PASSED"
+            ],
+            [
+              "test_get_respect_nulls",
+              "tests/test_nulls.py::test_get_respect_nulls",
+              "PASSED"
+            ],
+            [
+              "test_no_nulls_clause",
+              "tests/test_nulls.py::test_no_nulls_clause",
+              "PASSED"
+            ],
+            [
+              "test_get_parameters_with_ignore_nulls",
+              "tests/test_nulls.py::test_get_parameters_with_ignore_nulls",
+              "PASSED"
+            ],
+            [
+              "test_incomplete_ignore_nulls",
+              "tests/test_nulls.py::test_incomplete_ignore_nulls",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": ".4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 10 items\n\ntests/test_gaps.py::test_gap1_grouping_lowercase PASSED                  [ 10%]\ntests/test_gaps.py::test_gap2_over_clause_in_function PASSED             [ 20%]\ntests/test_gaps.py::test_gap3_get_parameters_with_over PASSED            [ 30%]\ntests/test_gaps.py::test_gap4_get_ignore_respect_nulls_normalization PASSED [ 40%]\ntests/test_gaps.py::test_gap5_respect_not_followed_by_nulls PASSED       [ 50%]\ntests/test_nulls.py::test_get_ignore_nulls PASSED                        [ 60%]\ntests/test_nulls.py::test_get_respect_nulls PASSED                       [ 70%]\ntests/test_nulls.py::test_no_nulls_clause PASSED                         [ 80%]\ntests/test_nulls.py::test_get_parameters_with_ignore_nulls PASSED        [ 90%]\ntests/test_nulls.py::test_incomplete_ignore_nulls PASSED                 [100%]\n\n============================== 10 passed in 0.10s ==============================\nTest execution completed!\nHEAD is now at 617b8f6 Add OVER clause, and group it into Function (fixes #701)\nRemoving .pytest_cache/\nRemoving sqlparse/__pycache__/\nRemoving sqlparse/engine/__pycache__/\nRemoving sqlparse/filters/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_gaps.py\nRemoving tests/test_nulls.py\n/patches/tests.patch:24: trailing whitespace.\n    # Gap 1: The grouping logic should be updated to include IGNORE NULLS or \n/patches/tests.patch:35: trailing whitespace.\n    # Gap 2: If an OVER clause follows these, the entire sequence should be \n/patches/tests.patch:44: trailing whitespace.\n    # Gap 3: get_parameters() should work correctly when an OVER clause is \n/patches/tests.patch:62: trailing whitespace.\n    # Gap 5: The IGNORE or RESPECT keywords should only be grouped as part \n/patches/tests.patch:69: trailing whitespace.\n    \nwarning: squelched 4 whitespace errors\nwarning: 9 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "sqlparse/sql.py"
+      ],
+      "output_tail": "BASE_SHA=617b8f6cd3c55bacf2c80130901508518753f7e1\nMERGE_CONFLICT\n--- CONFLICT_FILE: sqlparse/sql.py ---\n    def get_parameters(self):\n        \"\"\"Return a list of parameters.\"\"\"\n<<<<<<< HEAD\n        # Find the parenthesis among tokens, it might not be the last one\n        # if IGNORE NULLS or OVER clause is present.\n        idx, parenthesis = self.token_next_by(i=Parenthesis)\n=======\n        parenthesis = self.token_next_by(i=Parenthesis)[1]\n>>>>>>> __f1\n        result = []\n        if not parenthesis:\n            return result\n        for token in parenthesis.tokens:\n            if isinstance(token, IdentifierList):\n                return token.get_identifiers()\n            elif imt(token, i=(Function, Identifier, TypedLiteral),\n                     t=T.Literal):\n                result.append(token)\n        return result\n\n    def get_window(self):\n        \"\"\"Return the window if it exists.\"\"\"\n        over_clause = self.token_next_by(i=Over)\n        if not over_clause:\n            return None\n        return over_clause[1].tokens[-1]\n\n\n\n    def get_ignore_respect_nulls(self):\n        \"\"\"Returns the IGNORE/RESPECT NULLS clause if it exists.\"\"\"\n        for i, token in enumerate(self.tokens):\n            if token.match(T.Keyword, ['IGNORE', 'RESPECT']):\n                _, next_token = self.token_next(i)\n                if next_token and next_token.value.upper() == 'NULLS':\n                    return token.value.upper() + ' ' + next_token.value.upper()\n        return None\n\n\nclass Begin(TokenList):\n    \"\"\"A BEGIN/END block.\"\"\"\n    M_OPEN = T.Keyword, 'BEGIN'\n    M_CLOSE = T.Keyword, 'END'\n\n\nclass Operation(TokenList):\n    \"\"\"Grouping of operations\"\"\"\n\n\nclass Values(TokenList):\n    \"\"\"Grouping of values\"\"\"\n\n\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [],
+        "parsed": {
+          "statuses": {
+            "tests/test_grouping.py::test_grouping_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_grouping_comments": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifiers": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_wildcard": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_name_wildcard": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_invalid": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_invalid_in_middle": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_as_invalid": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_operation[foo+100]": "PASSED",
+            "tests/test_grouping.py::test_grouping_operation[foo*100]": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_subquery": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_case": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_other": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_with_inline_comments": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifiers_with_operators": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_with_order": "PASSED",
+            "tests/test_grouping.py::test_grouping_nested_identifier_with_order": "PASSED",
+            "tests/test_grouping.py::test_grouping_where": "PASSED",
+            "tests/test_grouping.py::test_returning_kw_ends_where_clause": "PASSED",
+            "tests/test_grouping.py::test_into_kw_ends_where_clause": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_case": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_ctas": "PASSED",
+            "tests/test_grouping.py::test_grouping_subquery_no_parens": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_returns_none[foo.bar]": "PASSED",
+            "tests/test_grouping.py::test_grouping_idlist_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_comparison_exclude": "PASSED",
+            "tests/test_grouping.py::test_grouping_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_function_not_in": "PASSED",
+            "tests/test_grouping.py::test_grouping_varchar": "PASSED",
+            "tests/test_grouping.py::test_statement_get_type": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_operators": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_op_trailing_ws": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_string_literals": "PASSED",
+            "tests/test_grouping.py::test_identifier_consumes_ordering": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_keywords": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_floats": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[!=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[>]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[<]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[<=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[>=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[~~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[!~~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[LIKE]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[ILIKE]": "PASSED",
+            "tests/test_grouping.py::test_like_and_ilike_comparison": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_functions": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_typed_literal": "PASSED",
+            "tests/test_grouping.py::test_forloops[FOR]": "PASSED",
+            "tests/test_grouping.py::test_forloops[FOREACH]": "PASSED",
+            "tests/test_grouping.py::test_nested_for": "PASSED",
+            "tests/test_grouping.py::test_begin": "PASSED",
+            "tests/test_grouping.py::test_keyword_followed_by_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_nested_begin": "PASSED",
+            "tests/test_grouping.py::test_aliased_column_without_as": "PASSED",
+            "tests/test_grouping.py::test_qualified_function": "PASSED",
+            "tests/test_grouping.py::test_aliased_function_without_as": "PASSED",
+            "tests/test_grouping.py::test_aliased_literal_without_as": "PASSED",
+            "tests/test_grouping.py::test_grouping_as_cte": "PASSED",
+            "tests/test_grouping.py::test_grouping_create_table": "PASSED"
+          },
+          "passed_count": 66,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "arison PASSED            [ 86%]\ntests/test_grouping.py::test_comparison_with_functions PASSED            [ 87%]\ntests/test_grouping.py::test_comparison_with_typed_literal PASSED        [ 88%]\ntests/test_grouping.py::test_forloops[FOR] PASSED                        [ 89%]\ntests/test_grouping.py::test_forloops[FOREACH] PASSED                    [ 90%]\ntests/test_grouping.py::test_nested_for PASSED                           [ 91%]\ntests/test_grouping.py::test_begin PASSED                                [ 92%]\ntests/test_grouping.py::test_keyword_followed_by_parenthesis PASSED      [ 93%]\ntests/test_grouping.py::test_nested_begin PASSED                         [ 94%]\ntests/test_grouping.py::test_aliased_column_without_as PASSED            [ 95%]\ntests/test_grouping.py::test_qualified_function PASSED                   [ 96%]\ntests/test_grouping.py::test_aliased_function_without_as PASSED          [ 97%]\ntests/test_grouping.py::test_aliased_literal_without_as PASSED           [ 98%]\ntests/test_grouping.py::test_grouping_as_cte PASSED                      [ 99%]\ntests/test_grouping.py::test_grouping_create_table PASSED                [100%]\n\n============================= 100 passed in 0.47s ==============================\nTest execution completed!\nHEAD is now at 617b8f6 Add OVER clause, and group it into Function (fixes #701)\nRemoving .pytest_cache/\nRemoving sqlparse/__pycache__/\nRemoving sqlparse/engine/__pycache__/\nRemoving sqlparse/filters/__pycache__/\nRemoving tests/__pycache__/\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_get_ignore_nulls",
+          "test_get_respect_nulls",
+          "test_no_nulls_clause",
+          "test_get_parameters_with_ignore_nulls",
+          "test_incomplete_ignore_nulls"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_gaps.py::test_gap1_grouping_lowercase": "PASSED",
+            "tests/test_gaps.py::test_gap2_over_clause_in_function": "PASSED",
+            "tests/test_gaps.py::test_gap3_get_parameters_with_over": "PASSED",
+            "tests/test_gaps.py::test_gap4_get_ignore_respect_nulls_normalization": "PASSED",
+            "tests/test_gaps.py::test_gap5_respect_not_followed_by_nulls": "PASSED",
+            "tests/test_nulls.py::test_get_ignore_nulls": "PASSED",
+            "tests/test_nulls.py::test_get_respect_nulls": "PASSED",
+            "tests/test_nulls.py::test_no_nulls_clause": "PASSED",
+            "tests/test_nulls.py::test_get_parameters_with_ignore_nulls": "PASSED",
+            "tests/test_nulls.py::test_incomplete_ignore_nulls": "PASSED"
+          },
+          "passed_count": 10,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_get_ignore_nulls",
+            "test_get_respect_nulls",
+            "test_no_nulls_clause",
+            "test_get_parameters_with_ignore_nulls",
+            "test_incomplete_ignore_nulls"
+          ],
+          "matched": [
+            [
+              "test_get_ignore_nulls",
+              "tests/test_nulls.py::test_get_ignore_nulls",
+              "PASSED"
+            ],
+            [
+              "test_get_respect_nulls",
+              "tests/test_nulls.py::test_get_respect_nulls",
+              "PASSED"
+            ],
+            [
+              "test_no_nulls_clause",
+              "tests/test_nulls.py::test_no_nulls_clause",
+              "PASSED"
+            ],
+            [
+              "test_get_parameters_with_ignore_nulls",
+              "tests/test_nulls.py::test_get_parameters_with_ignore_nulls",
+              "PASSED"
+            ],
+            [
+              "test_incomplete_ignore_nulls",
+              "tests/test_nulls.py::test_incomplete_ignore_nulls",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "by_nulls PASSED       [ 50%]\ntests/test_nulls.py::test_get_ignore_nulls PASSED                        [ 60%]\ntests/test_nulls.py::test_get_respect_nulls PASSED                       [ 70%]\ntests/test_nulls.py::test_no_nulls_clause PASSED                         [ 80%]\ntests/test_nulls.py::test_get_parameters_with_ignore_nulls PASSED        [ 90%]\ntests/test_nulls.py::test_incomplete_ignore_nulls PASSED                 [100%]\n\n============================== 10 passed in 0.10s ==============================\nTest execution completed!\nHEAD is now at 617b8f6 Add OVER clause, and group it into Function (fixes #701)\nRemoving .pytest_cache/\nRemoving sqlparse/__pycache__/\nRemoving sqlparse/engine/__pycache__/\nRemoving sqlparse/filters/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_gaps.py\nRemoving tests/test_nulls.py\n/patches/feature2_tests.patch:24: trailing whitespace.\n    # Gap 1: The grouping logic should be updated to include IGNORE NULLS or \n/patches/feature2_tests.patch:35: trailing whitespace.\n    # Gap 2: If an OVER clause follows these, the entire sequence should be \n/patches/feature2_tests.patch:44: trailing whitespace.\n    # Gap 3: get_parameters() should work correctly when an OVER clause is \n/patches/feature2_tests.patch:62: trailing whitespace.\n    # Gap 5: The IGNORE or RESPECT keywords should only be grouped as part \n/patches/feature2_tests.patch:69: trailing whitespace.\n    \nwarning: squelched 4 whitespace errors\nwarning: 9 lines add whitespace errors.\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 2,
+    "features_total": 2,
+    "pairs_with_conflict": 1,
+    "pairs_total": 1,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-10T19:50:22Z"
+}

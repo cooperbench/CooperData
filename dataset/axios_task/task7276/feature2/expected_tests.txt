@@ -1,0 +1,5 @@
+should use default error code when errorCodeMap is not provided
+should use custom error code from errorCodeMap for specific status
+should use custom error code from errorCodeMap for status group
+should prioritize specific status code over status group in errorCodeMap
+should fall back to default error code if status not in errorCodeMap

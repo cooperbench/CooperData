@@ -1,0 +1,114 @@
+diff --git a/arrow/factory.py b/arrow/factory.py
+index 5787dcf..2e1f024 100644
+--- a/arrow/factory.py
++++ b/arrow/factory.py
+@@ -7,7 +7,7 @@ construction scenarios.
+ 
+ 
+ import calendar
+-from datetime import date, datetime
++from datetime import date, datetime, time
+ from datetime import tzinfo as dt_tzinfo
+ from time import struct_time
+ from typing import Any, List, Optional, Tuple, Type, Union, overload
+@@ -40,6 +40,7 @@ class ArrowFactory:
+         locale: str = DEFAULT_LOCALE,
+         tzinfo: Optional[TZ_EXPR] = None,
+         normalize_whitespace: bool = False,
++        source_tz: Optional[TZ_EXPR] = None,
+     ) -> Arrow:
+         ...  # pragma: no cover
+ 
+@@ -61,6 +62,7 @@ class ArrowFactory:
+         locale: str = DEFAULT_LOCALE,
+         tzinfo: Optional[TZ_EXPR] = None,
+         normalize_whitespace: bool = False,
++        source_tz: Optional[TZ_EXPR] = None,
+     ) -> Arrow:
+         ...  # pragma: no cover
+ 
+@@ -73,6 +75,7 @@ class ArrowFactory:
+         locale: str = DEFAULT_LOCALE,
+         tzinfo: Optional[TZ_EXPR] = None,
+         normalize_whitespace: bool = False,
++        source_tz: Optional[TZ_EXPR] = None,
+     ) -> Arrow:
+         ...  # pragma: no cover
+ 
+@@ -85,6 +88,7 @@ class ArrowFactory:
+         locale: str = DEFAULT_LOCALE,
+         tzinfo: Optional[TZ_EXPR] = None,
+         normalize_whitespace: bool = False,
++        source_tz: Optional[TZ_EXPR] = None,
+     ) -> Arrow:
+         ...  # pragma: no cover
+ 
+@@ -192,6 +196,10 @@ class ArrowFactory:
+ 
+         """
+ 
++        source_tz = kwargs.pop("source_tz", None)
++        if source_tz is not None and not isinstance(source_tz, dt_tzinfo):
++            source_tz = parser.TzinfoParser.parse(source_tz)
++
+         arg_count = len(args)
+         locale = kwargs.pop("locale", DEFAULT_LOCALE)
+         tz = kwargs.get("tzinfo", None)
+@@ -236,10 +244,18 @@ class ArrowFactory:
+ 
+             # (datetime) -> from datetime @ tzinfo
+             elif isinstance(arg, datetime):
++                if arg.tzinfo is None and source_tz is not None:
++                    res = self.type.fromdatetime(arg.replace(tzinfo=source_tz))
++                    if tz is not None: res = res.to(tz)
++                    return res
+                 return self.type.fromdatetime(arg, tzinfo=tz)
+ 
+             # (date) -> from date @ tzinfo
+             elif isinstance(arg, date):
++                if source_tz is not None:
++                    res = self.type.fromdate(arg, tzinfo=source_tz)
++                    if tz is not None: res = res.to(tz)
++                    return res
+                 return self.type.fromdate(arg, tzinfo=tz)
+ 
+             # (tzinfo) -> now @ tzinfo
+@@ -249,6 +265,10 @@ class ArrowFactory:
+             # (str) -> parse @ tzinfo
+             elif isinstance(arg, str):
+                 dt = parser.DateTimeParser(locale).parse_iso(arg, normalize_whitespace)
++                if source_tz is not None and dt.tzinfo is None:
++                    res = self.type.fromdatetime(dt.replace(tzinfo=source_tz))
++                    if tz is not None: res = res.to(tz)
++                    return res
+                 return self.type.fromdatetime(dt, tzinfo=tz)
+ 
+             # (struct_time) -> from struct_time
+@@ -260,6 +280,9 @@ class ArrowFactory:
+                 d = iso_to_gregorian(*arg)
+                 return self.type.fromdate(d, tzinfo=tz)
+ 
++            elif isinstance(arg, time):
++                base = self.now(source_tz or tz)
++                return base.replace(hour=arg.hour, minute=arg.minute, second=arg.second, microsecond=arg.microsecond)
+             else:
+                 raise TypeError(f"Cannot parse single argument of type {type(arg)!r}.")
+ 
+@@ -268,6 +291,8 @@ class ArrowFactory:
+             arg_1, arg_2 = args[0], args[1]
+ 
+             if isinstance(arg_1, datetime):
++                if arg_1.tzinfo is None and source_tz is not None:
++                    if isinstance(arg_2, (dt_tzinfo, str)): return self.type.fromdatetime(arg_1.replace(tzinfo=source_tz)).to(arg_2)
+ 
+                 # (datetime, tzinfo/str) -> fromdatetime @ tzinfo
+                 if isinstance(arg_2, (dt_tzinfo, str)):
+@@ -278,6 +303,8 @@ class ArrowFactory:
+                     )
+ 
+             elif isinstance(arg_1, date):
++                if source_tz is not None:
++                    if isinstance(arg_2, (dt_tzinfo, str)): return self.type.fromdate(arg_1, tzinfo=source_tz).to(arg_2)
+ 
+                 # (date, tzinfo/str) -> fromdate @ tzinfo
+                 if isinstance(arg_2, (dt_tzinfo, str)):

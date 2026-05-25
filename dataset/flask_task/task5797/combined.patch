@@ -1,0 +1,137 @@
+diff --git a/CHANGES.rst b/CHANGES.rst
+index 2870fdf6..1c41e34b 100644
+--- a/CHANGES.rst
++++ b/CHANGES.rst
+@@ -3,6 +3,9 @@ Version 3.1.2
+ 
+ Unreleased
+ 
++-   When using ``follow_redirects`` in the test client, the final state
++    of ``session`` is correct. :issue:`5786`
++
+ 
+ Version 3.1.1
+ -------------
+diff --git a/src/flask/testing.py b/src/flask/testing.py
+index ded2391b..1215ca21 100644
+--- a/src/flask/testing.py
++++ b/src/flask/testing.py
+@@ -125,13 +125,37 @@ class FlaskClient(Client):
+     def __init__(self, *args: t.Any, **kwargs: t.Any) -> None:
+         super().__init__(*args, **kwargs)
+         self.preserve_context = False
+-        self._new_contexts: list[t.ContextManager[t.Any]] = []
++        self._new_contexts: list[tuple[t.ContextManager[t.Any], str | None]] = []
+         self._context_stack = ExitStack()
++        self.keep_preserved_contexts = False
++        self.preserve_context_labels = True
++        self._labeled_contexts: dict[str, t.Any] = {}
++        self._current_label: str | None = None
+         self.environ_base = {
+             "REMOTE_ADDR": "127.0.0.1",
+             "HTTP_USER_AGENT": f"Werkzeug/{_get_werkzeug_version()}",
+         }
+ 
++    def clear_preserved_contexts(self) -> None:
++        """Clear any contexts that have been preserved from a previous
++        request. This is called automatically when entering or exiting
++        the client's context manager, and before each request if
++        :attr:`keep_preserved_contexts` is False.
++
++        .. versionadded:: 3.1.2
++        """
++        self._context_stack.close()
++        self._new_contexts.clear()
++        self._labeled_contexts.clear()
++
++    def get_context(self, label: str) -> t.Any:
++        """Retrieve a preserved context by its label.
++
++        :param label: The label assigned to the context during a request.
++        :return: The preserved context (usually a :class:`~flask.ctx.RequestContext`).
++        """
++        return self._labeled_contexts[label]
++
+     @contextmanager
+     def session_transaction(
+         self, *args: t.Any, **kwargs: t.Any
+@@ -186,7 +210,10 @@ class FlaskClient(Client):
+         out = {**self.environ_base, **other}
+ 
+         if self.preserve_context:
+-            out["werkzeug.debug.preserve_context"] = self._new_contexts.append
++            def append_context(cm: t.ContextManager[t.Any]) -> None:
++                self._new_contexts.append((cm, self._current_label))
++
++            out["werkzeug.debug.preserve_context"] = append_context
+ 
+         return out
+ 
+@@ -206,6 +233,7 @@ class FlaskClient(Client):
+         *args: t.Any,
+         buffered: bool = False,
+         follow_redirects: bool = False,
++        context_label: str | None = None,
+         **kwargs: t.Any,
+     ) -> TestResponse:
+         if args and isinstance(
+@@ -230,26 +258,41 @@ class FlaskClient(Client):
+         # Pop any previously preserved contexts. This prevents contexts
+         # from being preserved across redirects or multiple requests
+         # within a single block.
+-        self._context_stack.close()
++        if not self.keep_preserved_contexts:
++            self.clear_preserved_contexts()
++
++        old_label = self._current_label
++        if context_label is not None:
++            self._current_label = context_label
++
++        try:
++            response = super().open(
++                request,
++                buffered=buffered,
++                follow_redirects=follow_redirects,
++            )
++        finally:
++            self._current_label = old_label
+ 
+-        response = super().open(
+-            request,
+-            buffered=buffered,
+-            follow_redirects=follow_redirects,
+-        )
+         response.json_module = self.application.json  # type: ignore[assignment]
+ 
+         # Re-push contexts that were preserved during the request.
+-        while self._new_contexts:
+-            cm = self._new_contexts.pop()
+-            self._context_stack.enter_context(cm)
++        self._push_contexts(self._new_contexts)
+ 
+         return response
+ 
++    def _push_contexts(self, contexts: list[tuple[t.ContextManager[t.Any], str | None]]) -> None:
++        for cm, label in contexts:
++            ctx = self._context_stack.enter_context(cm)
++            if self.preserve_context_labels and label is not None:
++                self._labeled_contexts[label] = ctx
++        contexts.clear()
++
+     def __enter__(self) -> FlaskClient:
+         if self.preserve_context:
+             raise RuntimeError("Cannot nest client invocations")
+         self.preserve_context = True
++        self.clear_preserved_contexts()
+         return self
+ 
+     def __exit__(
+@@ -259,7 +302,7 @@ class FlaskClient(Client):
+         tb: TracebackType | None,
+     ) -> None:
+         self.preserve_context = False
+-        self._context_stack.close()
++        self.clear_preserved_contexts()
+ 
+ 
+ class FlaskCliRunner(CliRunner):

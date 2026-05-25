@@ -1,0 +1,50 @@
+diff --git a/context_test.go b/context_test.go
+index 3080015..ff4eedc 100644
+--- a/context_test.go
++++ b/context_test.go
+@@ -3708,3 +3708,45 @@ func BenchmarkGetMapFromFormData(b *testing.B) {
+ 		})
+ 	}
+ }
++
++func TestContextClientIPWithForwardedSupport(t *testing.T) {
++	// 1. Basic Forwarded header support
++	c, engine := CreateTestContext(httptest.NewRecorder())
++	engine.ForwardedByClientIP = true
++	engine.SetTrustedProxies([]string{"127.0.0.1", "192.168.0.1"})
++	c.Request, _ = http.NewRequest("POST", "/", nil)
++	c.Request.RemoteAddr = "127.0.0.1:12345"
++	c.Request.Header.Set("Forwarded", "for=192.0.2.60;proto=http;by=203.0.113.43")
++	assert.Equal(t, "192.0.2.60", c.ClientIP())
++
++	// 2. Multiple elements
++	c.Request, _ = http.NewRequest("POST", "/", nil)
++	c.Request.RemoteAddr = "127.0.0.1:12345"
++	c.Request.Header.Set("Forwarded", "for=1.1.1.1, for=192.168.0.1")
++	assert.Equal(t, "1.1.1.1", c.ClientIP())
++
++	// 3. IPv6
++	c.Request, _ = http.NewRequest("POST", "/", nil)
++	c.Request.RemoteAddr = "127.0.0.1:12345"
++	c.Request.Header.Set("Forwarded", "for=\"[2001:db8:cafe::17]:4711\"")
++	assert.Equal(t, "2001:db8:cafe::17", c.ClientIP())
++
++	// 4. Untrusted proxy
++	c.Request, _ = http.NewRequest("POST", "/", nil)
++	c.Request.RemoteAddr = "192.168.1.1:12345"
++	c.Request.Header.Set("Forwarded", "for=1.1.1.1")
++	assert.Equal(t, "192.168.1.1", c.ClientIP())
++
++	// 5. Direct call to validateForwardedHeader
++	ip, valid := engine.validateForwardedHeader("for=192.0.2.60")
++	assert.True(t, valid)
++	assert.Equal(t, "192.0.2.60", ip)
++
++	// 6. Forwarded disabled
++	engine.RemoteIPHeaders = []string{"X-Forwarded-For"}
++	c.Request, _ = http.NewRequest("POST", "/", nil)
++	c.Request.RemoteAddr = "127.0.0.1:12345"
++	c.Request.Header.Set("Forwarded", "for=192.0.2.60")
++	c.Request.Header.Set("X-Forwarded-For", "1.1.1.1")
++	assert.Equal(t, "1.1.1.1", c.ClientIP())
++}

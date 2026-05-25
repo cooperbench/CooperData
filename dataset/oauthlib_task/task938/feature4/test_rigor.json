@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "the `RequestValidator` should be extended with a new property `enforce_request_token_expiry` (defaulting to `False`) ",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assert that the default value of `enforce_request_token_expiry` in the `RequestValidator` class is `False`."
+    },
+    {
+      "claim_from_md": "and a method `validate_request_token_expiry(client_key, request_token, request)` (defaulting to `True`)",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assert that the default implementation of `validate_request_token_expiry` in the `RequestValidator` class returns `True`."
+    },
+    {
+      "claim_from_md": "A new exception `RequestTokenExpiredError` should be added to `oauthlib.oauth1.rfc5849.errors` with the error code `request_token_expired`.",
+      "is_pinned": true,
+      "evidence": "test_request_token_expiry_early_failure: asserts that the response body contains the error code 'request_token_expired' when the token is expired.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "1.  **Early Validation**: If `enforce_request_token_expiry` is `True`, the endpoint should validate the token expiry early in the request processing. If the token is expired, it should raise `RequestTokenExpiredError` immediately.",
+      "is_pinned": true,
+      "evidence": "test_request_token_expiry_early_failure: verifies that a 400 status code and the specific error code are returned when early validation is enabled and the token is expired.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "2.  **Delayed Validation**: To prevent timing attacks or information leakage regarding token validity, the expiry check should also be performed alongside the verification of the signature and the verifier.",
+      "is_pinned": true,
+      "evidence": "test_request_token_expiry_late_failure: asserts that `validate_request_token_expiry` is called even when `enforce_request_token_expiry` is False.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The result of `validate_request_token_expiry` should be recorded in `request.validator_log['request_token_expiry']` ",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assert that the `request.validator_log` contains the key 'request_token_expiry' with the correct boolean result after processing."
+    },
+    {
+      "claim_from_md": "and included in the final aggregate check that determines if the request is valid.",
+      "is_pinned": true,
+      "evidence": "test_request_token_expiry_late_failure: verifies that the response status is 401 when the delayed expiry check returns False.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 7,
+  "claims_pinned": 4,
+  "claims_unpinned": 3,
+  "cost": 0.19245900000000002,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

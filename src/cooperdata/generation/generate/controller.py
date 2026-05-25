@@ -39,6 +39,7 @@ from pathlib import Path
 import litellm
 
 from cooperdata.generation.validate.validator import _get_existing_feature_ids
+from cooperdata.utils import llm_completion
 from cooperdata.generation.validate.verify import check_conflicts
 from cooperdata.utils import DEFAULT_DATASET_DIR
 
@@ -525,7 +526,7 @@ def _assess_quality(
     )
 
     try:
-        resp = litellm.completion(
+        resp = llm_completion(
             model=model_name,
             messages=[
                 {"role": "system", "content": _QUALITY_SYSTEM},
@@ -991,7 +992,7 @@ def run_controller(
         # --- LLM decides next action ---
         logger.info("Querying controller LLM for next action …")
         try:
-            response = litellm.completion(
+            response = llm_completion(
                 model=cfg.model_name,
                 messages=messages,
                 tools=TOOL_SCHEMAS,

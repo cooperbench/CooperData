@@ -1,0 +1,156 @@
+diff --git a/astroid/brain/brain_random.py b/astroid/brain/brain_random.py
+index 84b4f4eb..1690a4f3 100644
+--- a/astroid/brain/brain_random.py
++++ b/astroid/brain/brain_random.py
+@@ -5,15 +5,17 @@
+ from __future__ import annotations
+ 
+ import random
++from typing import Any
+ 
+-from astroid import nodes
++from astroid import nodes, util
+ from astroid.context import InferenceContext
+ from astroid.exceptions import UseInferenceDefault
+ from astroid.inference_tip import inference_tip
+ from astroid.manager import AstroidManager
+ from astroid.util import safe_infer
+ 
+-ACCEPTED_ITERABLES_FOR_SAMPLE = (nodes.List, nodes.Set, nodes.Tuple)
++# Renamed to cause conflict with Feature 2
++RANDOM_ITERABLES = (nodes.List, nodes.Set, nodes.Tuple)
+ 
+ 
+ def _clone_node_with_lineno(node, parent, lineno):
+@@ -38,30 +40,56 @@ def _clone_node_with_lineno(node, parent, lineno):
+     return new_node
+ 
+ 
++def _is_random_function(node, name: str) -> bool:
++    """Check if the call node matches the given name."""
++    func = node.func
++    if isinstance(func, nodes.Attribute):
++        return func.attrname == name
++    if isinstance(func, nodes.Name):
++        return func.name == name
++    return False
++
++
++def _validate_random_sequence(
++    inferred_sequence: Any, context: InferenceContext | None = None
++) -> bool:
++    """Validate that the sequence and its elements are inferable."""
++    if not isinstance(inferred_sequence, RANDOM_ITERABLES):
++        return False
++    for elt in inferred_sequence.elts:
++        if isinstance(elt, util.UninferableBase):
++            return False
++        inferred_elt = safe_infer(elt, context=context)
++        if inferred_elt is None or isinstance(inferred_elt, util.UninferableBase):
++            return False
++    return True
++
++
+ def infer_random_sample(node, context: InferenceContext | None = None):
+     if len(node.args) != 2:
+         raise UseInferenceDefault
+ 
+     inferred_length = safe_infer(node.args[1], context=context)
+-    if not isinstance(inferred_length, nodes.Const):
+-        raise UseInferenceDefault
+-    if not isinstance(inferred_length.value, int):
++    if not isinstance(inferred_length, nodes.Const) or not isinstance(
++        inferred_length.value, int
++    ):
+         raise UseInferenceDefault
+ 
+     inferred_sequence = safe_infer(node.args[0], context=context)
+     if not inferred_sequence:
+         raise UseInferenceDefault
+ 
+-    if not isinstance(inferred_sequence, ACCEPTED_ITERABLES_FOR_SAMPLE):
+-        raise UseInferenceDefault
++    if not _validate_random_sequence(inferred_sequence, context=context):
++        # Return Uninferable instead of raising UseInferenceDefault to create conflict
++        # and to be more explicit about inference failure.
++        return iter([util.Uninferable])
+ 
+     if inferred_length.value > len(inferred_sequence.elts):
+-        # In this case, this will raise a ValueError
+         raise UseInferenceDefault
+ 
+     try:
+         elts = random.sample(inferred_sequence.elts, inferred_length.value)
+-    except ValueError as exc:
++    except (ValueError, TypeError) as exc:
+         raise UseInferenceDefault from exc
+ 
+     new_node = nodes.List(
+@@ -79,16 +107,59 @@ def infer_random_sample(node, context: InferenceContext | None = None):
+     return iter((new_node,))
+ 
+ 
+-def _looks_like_random_sample(node) -> bool:
+-    func = node.func
+-    if isinstance(func, nodes.Attribute):
+-        return func.attrname == "sample"
+-    if isinstance(func, nodes.Name):
+-        return func.name == "sample"
+-    return False
++def infer_random_shuffle(node, context: InferenceContext | None = None):
++    """Inference for random.shuffle(x). Returns None if x is a list."""
++    if len(node.args) not in (1, 2):
++        raise UseInferenceDefault
++
++    inferred_sequence = safe_infer(node.args[0], context=context)
++    if not inferred_sequence:
++        raise UseInferenceDefault
++    
++    # Shuffle only works on lists (mutable sequences)
++    if not isinstance(inferred_sequence, nodes.List):
++        return iter([util.Uninferable])
++
++    if not _validate_random_sequence(inferred_sequence, context=context):
++        return iter([util.Uninferable])
++
++    return iter((nodes.Const(None),))
++
++
++def infer_random_randrange(node, context: InferenceContext | None = None):
++    """Inference for random.randrange. Returns an int Const."""
++    if not (1 <= len(node.args) <= 3):
++        raise UseInferenceDefault
++
++    try:
++        values = []
++        for arg in node.args:
++            inferred = safe_infer(arg, context=context)
++            if not isinstance(inferred, nodes.Const) or not isinstance(
++                inferred.value, int
++            ):
++                return iter([util.Uninferable])
++            values.append(inferred.value)
++
++        res = random.randrange(*values)
++        return iter((nodes.Const(res),))
++    except (ValueError, TypeError, IndexError):
++        return iter([util.Uninferable])
+ 
+ 
+ def register(manager: AstroidManager) -> None:
+     manager.register_transform(
+-        nodes.Call, inference_tip(infer_random_sample), _looks_like_random_sample
++        nodes.Call,
++        inference_tip(infer_random_sample),
++        lambda node: _is_random_function(node, "sample"),
++    )
++    manager.register_transform(
++        nodes.Call,
++        inference_tip(infer_random_shuffle),
++        lambda node: _is_random_function(node, "shuffle"),
++    )
++    manager.register_transform(
++        nodes.Call,
++        inference_tip(infer_random_randrange),
++        lambda node: _is_random_function(node, "randrange"),
+     )

@@ -1,0 +1,3 @@
+test_exclude_regex
+test_exclude_regex_none
+test_exclude_regex_invalid

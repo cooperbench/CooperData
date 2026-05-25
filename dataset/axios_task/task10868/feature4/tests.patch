@@ -1,0 +1,94 @@
+diff --git a/tests/unit/helpers/progressEventReducer.test.js b/tests/unit/helpers/progressEventReducer.test.js
+index 1569bee..2a15ef2 100644
+--- a/tests/unit/helpers/progressEventReducer.test.js
++++ b/tests/unit/helpers/progressEventReducer.test.js
+@@ -1,4 +1,4 @@
+-import { describe, it, expect } from 'vitest';
++import { describe, it, expect, vi } from 'vitest';
+ import { progressEventReducer } from '../../../lib/helpers/progressEventReducer.js';
+ 
+ describe('helpers::progressEventReducer', () => {
+@@ -24,4 +24,83 @@ describe('helpers::progressEventReducer', () => {
+     expect(last.upload).toBe(true);
+     expect(last.bytes).toBe(20);
+   });
++
++  it('should include stalled property and detect stalled progress', async () => {
++    vi.useFakeTimers();
++    const events = [];
++    const [onProgress] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY, { stalledThreshold: 100 });
++
++    const startTime = Date.now();
++    vi.setSystemTime(startTime);
++
++    onProgress({ lengthComputable: true, loaded: 50, total: 100 });
++    expect(events[0].stalled).toBe(false);
++
++    // Move time forward by 150ms
++    vi.setSystemTime(startTime + 150);
++    onProgress({ lengthComputable: true, loaded: 50, total: 100 });
++    expect(events[1].stalled).toBe(true);
++
++    // Move time forward by 50ms and increase loaded
++    vi.setSystemTime(startTime + 200);
++    onProgress({ lengthComputable: true, loaded: 60, total: 100 });
++    expect(events[2].stalled).toBe(false);
++    
++    vi.useRealTimers();
++  });
++
++  it('should support default stalledThreshold', () => {
++    vi.useFakeTimers();
++    const events = [];
++    const [onProgress] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY);
++
++    const startTime = Date.now();
++    vi.setSystemTime(startTime);
++
++    onProgress({ lengthComputable: true, loaded: 50, total: 100 });
++    expect(events[0].stalled).toBe(false);
++
++    // Move forward 999ms - should not be stalled yet (threshold is 1000ms)
++    vi.setSystemTime(startTime + 999);
++    onProgress({ lengthComputable: true, loaded: 50, total: 100 });
++    expect(events[1].stalled).toBe(false);
++
++    // Move forward to 1000ms - should be stalled
++    vi.setSystemTime(startTime + 1000);
++    onProgress({ lengthComputable: true, loaded: 50, total: 100 });
++    expect(events[2].stalled).toBe(true);
++
++    vi.useRealTimers();
++  });
++
++  it('should handle non-object config and use default stalledThreshold', () => {
++    vi.useFakeTimers();
++    const events = [];
++    const [onProgress] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY, 5);
++
++    const startTime = Date.now();
++    vi.setSystemTime(startTime);
++    onProgress({ lengthComputable: true, loaded: 50, total: 100 });
++    
++    vi.setSystemTime(startTime + 1000);
++    onProgress({ lengthComputable: true, loaded: 50, total: 100 });
++    expect(events[1].stalled).toBe(true);
++    vi.useRealTimers();
++  });
++  
++  it('should handle missing event object gracefully', () => {
++    const events = [];
++    const [onProgress] = progressEventReducer((data) => {
++      events.push(data);
++    }, false, Number.POSITIVE_INFINITY);
++
++    onProgress(null);
++    expect(events.length).toBe(0);
++  });
+ });

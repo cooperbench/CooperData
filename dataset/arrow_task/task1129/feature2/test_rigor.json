@@ -1,0 +1,34 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "BengaliLocale ordinal formatting should return empty string for unhandled values",
+      "is_pinned": true,
+      "evidence": "TestBengaliLocale._ordinal_number(-1) == \"\" confirms the return value for an unhandled input.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This occurs for certain inputs, such as negative numbers.",
+      "is_pinned": true,
+      "evidence": "TestBengaliLocale._ordinal_number(-1) == \"\" specifically tests a negative number.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "To ensure consistent return types and prevent potential formatting errors downstream",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "the ordinal formatting logic for this locale should return an empty string \"\" in cases where no specific ordinal suffix is applicable, rather than None.",
+      "is_pinned": true,
+      "evidence": "TestBengaliLocale._ordinal_number(-1) == \"\" verifies the change from None to empty string.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 4,
+  "claims_pinned": 4,
+  "claims_unpinned": 0,
+  "cost": 0.0071975,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

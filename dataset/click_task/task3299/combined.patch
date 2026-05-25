@@ -1,0 +1,103 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index f0a624b..c63a632 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -288,6 +288,8 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        show_default_format: str | None = None,
++        show_default_globally: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -433,7 +435,15 @@ class Context:
+             show_default = parent.show_default
+ 
+         #: Show option default values when formatting help text.
++        if show_default_format is None and parent is not None:
++            show_default_format = parent.show_default_format
++
+         self.show_default: bool | None = show_default
++        self.show_default_format: str | None = show_default_format
++
++        if show_default_globally is None and parent is not None:
++            show_default_globally = parent.show_default_globally
++        self.show_default_globally: bool | None = show_default_globally
+ 
+         self._close_callbacks: list[t.Callable[[], t.Any]] = []
+         self._depth = 0
+@@ -2714,7 +2724,8 @@ class Option(Parameter):
+     def __init__(
+         self,
+         param_decls: cabc.Sequence[str] | None = None,
+-        show_default: bool | str | None = None,
++        show_default: bool | str | t.Callable[[t.Any], str | None] | None = None,
++        show_default_format: str | None = None,
+         prompt: bool | str = False,
+         confirmation_prompt: bool | str = False,
+         prompt_required: bool = True,
+@@ -2844,6 +2855,7 @@ class Option(Parameter):
+         self.allow_from_autoenv = allow_from_autoenv
+         self.help = help
+         self.show_default = show_default
++        self.show_default_format = show_default_format
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
+@@ -3037,7 +3049,12 @@ class Option(Parameter):
+                 _("env var: {var}").format(var=", ".join(extra["envvars"]))
+             )
+         if "default" in extra:
+-            extra_items.append(_("default: {default}").format(default=extra["default"]))
++            show_default_format = self.show_default_format
++            if show_default_format is None:
++                show_default_format = ctx.show_default_format
++            if show_default_format is None:
++                show_default_format = _("default: {default}")
++            extra_items.append(show_default_format.format(default=extra["default"]))
+         if "range" in extra:
+             extra_items.append(extra["range"])
+         if "required" in extra:
+@@ -3080,7 +3097,6 @@ class Option(Parameter):
+         finally:
+             ctx.resilient_parsing = resilient
+ 
+-        show_default = False
+         show_default_is_str = False
+ 
+         if self.show_default is not None:
+@@ -3090,14 +3106,21 @@ class Option(Parameter):
+                 show_default = self.show_default
+         elif ctx.show_default is not None:
+             show_default = ctx.show_default
++        else:
++            show_default = ctx.show_default_globally
+ 
+         if show_default_is_str or (
+             show_default and (default_value not in (None, UNSET))
+         ):
+             if show_default_is_str:
+                 default_string = f"({self.show_default})"
++            elif callable(show_default) and not isinstance(show_default, type):
++                default_string = show_default(default_value)
+             elif isinstance(default_value, (list, tuple)):
+-                default_string = ", ".join(str(d) for d in default_value)
++                if not default_value:
++                    default_string = "[]" if isinstance(default_value, list) else "()"
++                else:
++                    default_string = ", ".join(str(d) for d in default_value)
+             elif isinstance(default_value, enum.Enum):
+                 default_string = default_value.name
+             elif inspect.isfunction(default_value):
+@@ -3110,8 +3133,8 @@ class Option(Parameter):
+                 )[1]
+             elif self.is_bool_flag and not self.secondary_opts and not default_value:
+                 default_string = ""
+-            elif default_value == "":
+-                default_string = '""'
++            elif isinstance(default_value, str):
++                default_string = '""' if default_value == "" and self.show_default_format is None else str(default_value)
+             else:
+                 default_string = str(default_value)
+ 

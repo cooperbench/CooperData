@@ -1,0 +1,7 @@
+should clamp loaded/progress and avoid negative bytes for out-of-order events
+should use total from config if provided
+should use total as a shorthand number for config
+should throttle based on minUpdateBytes
+should calculate estimatedTimestamp when rate is available
+should support custom speedometer configuration
+should handle missing event object gracefully

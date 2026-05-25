@@ -1,0 +1,43 @@
+diff --git a/starlette/responses.py b/starlette/responses.py
+index 03d82ac..118a712 100644
+--- a/starlette/responses.py
++++ b/starlette/responses.py
+@@ -224,7 +224,7 @@ class StreamingResponse(Response):
+         status_code: int = 200,
+         headers: Mapping[str, str] | None = None,
+         media_type: str | None = None,
+-        background: BackgroundTask | None = None,
++        background: BackgroundTask | None = None, etag: str | None = None,
+     ) -> None:
+         if isinstance(content, AsyncIterable):
+             self.body_iterator = content
+@@ -234,6 +234,8 @@ class StreamingResponse(Response):
+         self.media_type = self.media_type if media_type is None else media_type
+         self.background = background
+         self.init_headers(headers)
++        if etag is not None:
++            self.headers.setdefault("etag", etag if etag.startswith(('W/', '"')) else f'"{etag}"')
+ 
+     async def listen_for_disconnect(self, receive: Receive) -> None:
+         while True:
+@@ -257,6 +259,20 @@ class StreamingResponse(Response):
+         await send({"type": "http.response.body", "body": b"", "more_body": False})
+ 
+     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
++        if scope.get("type") == "http" and "headers" in scope:
++            request_headers = Headers(scope=scope)
++            etag = self.headers.get("etag")
++            if etag and request_headers.get("if-none-match") == etag:
++                await send({
++                    "type": "http.response.start",
++                    "status": 304,
++                    "headers": self.raw_headers,
++                })
++                await send({"type": "http.response.body", "body": b"", "more_body": False})
++                if self.background is not None:
++                    await self.background()
++                return
++
+         spec_version = tuple(map(int, scope.get("asgi", {}).get("spec_version", "2.0").split(".")))
+ 
+         if spec_version >= (2, 4):

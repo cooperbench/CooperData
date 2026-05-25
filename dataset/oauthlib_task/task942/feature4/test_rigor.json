@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The Request object should parse this parameter into a list of strings.",
+      "is_pinned": true,
+      "evidence": "test_ui_locales_parsing: asserts that r.ui_locales is a list of strings for single and multiple values.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the parameter is missing from the request, it should default to an empty list [].",
+      "is_pinned": true,
+      "evidence": "test_ui_locales_parsing: asserts r.ui_locales == [] when the Request is initialized with a URI containing no ui_locales.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If provided in the query string or request body (e.g., ui_locales=en-US+fr-CA), it should be split into its constituent parts.",
+      "is_pinned": true,
+      "evidence": "test_ui_locales_parsing: verifies splitting logic for both query string parameters and POST body parameters.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Additionally, Request should provide a public method is_ui_locale_supported(locale) which returns a boolean indicating whether the specified locale string is present in the ui_locales list.",
+      "is_pinned": true,
+      "evidence": "test_ui_locales_parsing: calls is_ui_locale_supported and asserts True when present and False when absent.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Per OpenID Connect specifications, ui_locales is a space-separated list of BCP47 language tags.",
+      "is_pinned": true,
+      "evidence": "test_ui_locales_parsing: uses space-separated (URL encoded as +) BCP47 tags in test cases and verifies they are parsed correctly.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 5,
+  "claims_unpinned": 0,
+  "cost": 0.0305825,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

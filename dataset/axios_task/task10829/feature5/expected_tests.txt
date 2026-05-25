@@ -1,0 +1,6 @@
+should return object from data uri
+should handle parameters
+should handle non-base64 data
+should throw on invalid URL
+should support noData option
+should default mimeType to text/plain

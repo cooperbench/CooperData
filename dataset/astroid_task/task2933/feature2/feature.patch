@@ -1,0 +1,169 @@
+diff --git a/astroid/brain/brain_random.py b/astroid/brain/brain_random.py
+index 84b4f4eb..00984be5 100644
+--- a/astroid/brain/brain_random.py
++++ b/astroid/brain/brain_random.py
+@@ -5,15 +5,16 @@
+ from __future__ import annotations
+ 
+ import random
++from typing import Any
+ 
+ from astroid import nodes
+ from astroid.context import InferenceContext
+ from astroid.exceptions import UseInferenceDefault
+ from astroid.inference_tip import inference_tip
+ from astroid.manager import AstroidManager
+-from astroid.util import safe_infer
++from astroid.util import UninferableBase, safe_infer as safe_infer_any
+ 
+-ACCEPTED_ITERABLES_FOR_SAMPLE = (nodes.List, nodes.Set, nodes.Tuple)
++ACCEPTED_ITERABLES_FOR_RANDOM = (nodes.List, nodes.Set, nodes.Tuple)
+ 
+ 
+ def _clone_node_with_lineno(node, parent, lineno):
+@@ -38,30 +39,103 @@ def _clone_node_with_lineno(node, parent, lineno):
+     return new_node
+ 
+ 
++def _check_sequence_and_elements(
++    inferred_sequence: Any, context: InferenceContext | None = None
++) -> None:
++    if not isinstance(inferred_sequence, ACCEPTED_ITERABLES_FOR_RANDOM):
++        raise UseInferenceDefault
++    for elt in inferred_sequence.elts:
++        if isinstance(elt, UninferableBase):
++            raise UseInferenceDefault
++        inferred_elt = safe_infer_any(elt, context=context)
++        if inferred_elt is None or isinstance(inferred_elt, UninferableBase):
++            raise UseInferenceDefault
++
++
+ def infer_random_sample(node, context: InferenceContext | None = None):
+     if len(node.args) != 2:
+         raise UseInferenceDefault
+ 
+-    inferred_length = safe_infer(node.args[1], context=context)
+-    if not isinstance(inferred_length, nodes.Const):
++    inferred_length = safe_infer_any(node.args[1], context=context)
++    if not isinstance(inferred_length, nodes.Const) or not isinstance(
++        inferred_length.value, int
++    ):
++        raise UseInferenceDefault
++
++    inferred_sequence = safe_infer_any(node.args[0], context=context)
++    if not inferred_sequence:
+         raise UseInferenceDefault
+-    if not isinstance(inferred_length.value, int):
++
++    if inferred_length.value > len(inferred_sequence.elts):
++        raise UseInferenceDefault
++
++    _check_sequence_and_elements(inferred_sequence, context=context)
++
++    try:
++        sampled_elts = random.sample(inferred_sequence.elts, inferred_length.value)
++    except (ValueError, TypeError, IndexError) as exc:
++        raise UseInferenceDefault from exc
++
++    new_node = nodes.List(
++        lineno=node.lineno,
++        col_offset=node.col_offset,
++        parent=node.scope(),
++        end_lineno=node.end_lineno,
++        end_col_offset=node.end_col_offset,
++    )
++    new_elts = [
++        _clone_node_with_lineno(elt, parent=new_node, lineno=new_node.lineno)
++        for elt in sampled_elts
++    ]
++    new_node.postinit(new_elts)
++    return iter((new_node,))
++
++
++def _infer_random_choice(node, context: InferenceContext | None = None):
++    if len(node.args) != 1:
+         raise UseInferenceDefault
+ 
+-    inferred_sequence = safe_infer(node.args[0], context=context)
++    inferred_sequence = safe_infer_any(node.args[0], context=context)
+     if not inferred_sequence:
+         raise UseInferenceDefault
+ 
+-    if not isinstance(inferred_sequence, ACCEPTED_ITERABLES_FOR_SAMPLE):
++    _check_sequence_and_elements(inferred_sequence, context=context)
++
++    if not inferred_sequence.elts:
+         raise UseInferenceDefault
+ 
+-    if inferred_length.value > len(inferred_sequence.elts):
+-        # In this case, this will raise a ValueError
++    try:
++        elt = random.choice(inferred_sequence.elts)
++    except (ValueError, IndexError) as exc:
++        raise UseInferenceDefault from exc
++
++    return iter(
++        (_clone_node_with_lineno(elt, parent=node.scope(), lineno=node.lineno),)
++    )
++
++
++def _infer_random_choices(node, context: InferenceContext | None = None):
++    if len(node.args) < 1:
+         raise UseInferenceDefault
+ 
++    inferred_population = safe_infer_any(node.args[0], context=context)
++    if not inferred_population:
++        raise UseInferenceDefault
++
++    _check_sequence_and_elements(inferred_population, context=context)
++
++    k = 1
++    for kwarg in node.keywords:
++        if kwarg.arg == "k":
++            inferred_k = safe_infer_any(kwarg.value, context=context)
++            if isinstance(inferred_k, nodes.Const) and isinstance(inferred_k.value, int):
++                k = inferred_k.value
++            else:
++                raise UseInferenceDefault
++
+     try:
+-        elts = random.sample(inferred_sequence.elts, inferred_length.value)
+-    except ValueError as exc:
++        elts = random.choices(inferred_population.elts, k=k)
++    except (ValueError, IndexError) as exc:
+         raise UseInferenceDefault from exc
+ 
+     new_node = nodes.List(
+@@ -79,16 +153,28 @@ def infer_random_sample(node, context: InferenceContext | None = None):
+     return iter((new_node,))
+ 
+ 
+-def _looks_like_random_sample(node) -> bool:
++def _looks_like_random_func(node, name: str) -> bool:
+     func = node.func
+     if isinstance(func, nodes.Attribute):
+-        return func.attrname == "sample"
++        return func.attrname == name
+     if isinstance(func, nodes.Name):
+-        return func.name == "sample"
++        return func.name == name
+     return False
+ 
+ 
+ def register(manager: AstroidManager) -> None:
+     manager.register_transform(
+-        nodes.Call, inference_tip(infer_random_sample), _looks_like_random_sample
++        nodes.Call,
++        inference_tip(infer_random_sample),
++        lambda node: _looks_like_random_func(node, "sample"),
++    )
++    manager.register_transform(
++        nodes.Call,
++        inference_tip(_infer_random_choice),
++        lambda node: _looks_like_random_func(node, "choice"),
++    )
++    manager.register_transform(
++        nodes.Call,
++        inference_tip(_infer_random_choices),
++        lambda node: _looks_like_random_func(node, "choices"),
+     )

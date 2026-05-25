@@ -1,0 +1,12 @@
+diff --git a/completions_test.go b/completions_test.go
+index a8f378e..b08ab6b 100644
+--- a/completions_test.go
++++ b/completions_test.go
+@@ -3742,3 +3742,7 @@ func TestDisableDescriptions(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestCompletionTypeAliasSimple(t *testing.T) {
++	var _ Completion = "abc"
++}

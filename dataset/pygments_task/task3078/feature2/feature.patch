@@ -1,0 +1,26 @@
+diff --git a/pygments/formatters/html.py b/pygments/formatters/html.py
+index 17e67414..2dbb8be6 100644
+--- a/pygments/formatters/html.py
++++ b/pygments/formatters/html.py
+@@ -424,9 +424,19 @@ class HtmlFormatter(Formatter):
+         self.nowrap = get_bool_opt(options, 'nowrap', False)
+         self.noclasses = get_bool_opt(options, 'noclasses', False)
+         self.classprefix = options.get('classprefix', '')
++        self.wrap_styles = get_bool_opt(options, 'wrap_styles', False)
++        def process_styles(styles):
++            styles = self._decodeifneeded(styles)
++            if self.wrap_styles and styles:
++                parts = [p.strip() for p in styles.split(';') if p.strip()]
++                styles = '; '.join(parts)
++                if styles:
++                    styles += ';'
++            return html.escape(styles)
++
+         self.cssclass = html.escape(self._decodeifneeded(options.get('cssclass', 'highlight')))
+-        self.cssstyles = html.escape(self._decodeifneeded(options.get('cssstyles', '')))
+-        self.prestyles = self._decodeifneeded(options.get('prestyles', ''))
++        self.cssstyles = process_styles(options.get('cssstyles', ''))
++        self.prestyles = process_styles(options.get('prestyles', ''))
+         self.cssfile = self._decodeifneeded(options.get('cssfile', ''))
+         self.noclobber_cssfile = get_bool_opt(options, 'noclobber_cssfile', False)
+         self.tagsfile = self._decodeifneeded(options.get('tagsfile', ''))

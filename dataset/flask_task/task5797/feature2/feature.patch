@@ -1,0 +1,66 @@
+diff --git a/src/flask/testing.py b/src/flask/testing.py
+index ded2391b..6239863a 100644
+--- a/src/flask/testing.py
++++ b/src/flask/testing.py
+@@ -127,11 +127,23 @@ class FlaskClient(Client):
+         self.preserve_context = False
+         self._new_contexts: list[t.ContextManager[t.Any]] = []
+         self._context_stack = ExitStack()
++        self.keep_preserved_contexts = False
+         self.environ_base = {
+             "REMOTE_ADDR": "127.0.0.1",
+             "HTTP_USER_AGENT": f"Werkzeug/{_get_werkzeug_version()}",
+         }
+ 
++    def clear_preserved_contexts(self) -> None:
++        """Clear any contexts that have been preserved from a previous
++        request. This is called automatically when entering or exiting
++        the client's context manager, and before each request if
++        :attr:`keep_preserved_contexts` is False.
++
++        .. versionadded:: 3.1.2
++        """
++        self._context_stack.close()
++        self._new_contexts.clear()
++
+     @contextmanager
+     def session_transaction(
+         self, *args: t.Any, **kwargs: t.Any
+@@ -230,7 +242,8 @@ class FlaskClient(Client):
+         # Pop any previously preserved contexts. This prevents contexts
+         # from being preserved across redirects or multiple requests
+         # within a single block.
+-        self._context_stack.close()
++        if not self.keep_preserved_contexts:
++            self.clear_preserved_contexts()
+ 
+         response = super().open(
+             request,
+@@ -240,12 +253,15 @@ class FlaskClient(Client):
+         response.json_module = self.application.json  # type: ignore[assignment]
+ 
+         # Re-push contexts that were preserved during the request.
+-        while self._new_contexts:
+-            cm = self._new_contexts.pop()
+-            self._context_stack.enter_context(cm)
++        self._push_contexts(self._new_contexts)
+ 
+         return response
+ 
++    def _push_contexts(self, contexts: list[t.ContextManager[t.Any]]) -> None:
++        while contexts:
++            cm = contexts.pop()
++            self._context_stack.enter_context(cm)
++
+     def __enter__(self) -> FlaskClient:
+         if self.preserve_context:
+             raise RuntimeError("Cannot nest client invocations")
+@@ -259,7 +275,7 @@ class FlaskClient(Client):
+         tb: TracebackType | None,
+     ) -> None:
+         self.preserve_context = False
+-        self._context_stack.close()
++        self.clear_preserved_contexts()
+ 
+ 
+ class FlaskCliRunner(CliRunner):

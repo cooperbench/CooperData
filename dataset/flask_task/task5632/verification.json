@@ -1,0 +1,958 @@
+{
+  "task": "flask_task/task5632",
+  "image": "akhatua2/cooperdata-flask:task5632",
+  "n_features": 4,
+  "started_at": "2026-04-17T21:08:31Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "test_session_secret_key_fallbacks",
+        "test_session_expiration"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_basic.py::test_options_work": "PASSED",
+            "tests/test_basic.py::test_options_on_multiple_rules": "PASSED",
+            "tests/test_basic.py::test_method_route[get]": "PASSED",
+            "tests/test_basic.py::test_method_route[post]": "PASSED",
+            "tests/test_basic.py::test_method_route[put]": "PASSED",
+            "tests/test_basic.py::test_method_route[delete]": "PASSED",
+            "tests/test_basic.py::test_method_route[patch]": "PASSED",
+            "tests/test_basic.py::test_method_route_no_methods": "PASSED",
+            "tests/test_basic.py::test_provide_automatic_options_attr": "PASSED",
+            "tests/test_basic.py::test_provide_automatic_options_kwarg": "PASSED",
+            "tests/test_basic.py::test_request_dispatching": "PASSED",
+            "tests/test_basic.py::test_disallow_string_for_allowed_methods": "PASSED",
+            "tests/test_basic.py::test_url_mapping": "PASSED",
+            "tests/test_basic.py::test_werkzeug_routing": "PASSED",
+            "tests/test_basic.py::test_endpoint_decorator": "PASSED",
+            "tests/test_basic.py::test_session": "PASSED",
+            "tests/test_basic.py::test_session_path": "PASSED",
+            "tests/test_basic.py::test_session_using_application_root": "PASSED",
+            "tests/test_basic.py::test_session_using_session_settings": "PASSED",
+            "tests/test_basic.py::test_session_using_samesite_attribute": "PASSED",
+            "tests/test_basic.py::test_missing_session": "PASSED",
+            "tests/test_basic.py::test_session_secret_key_fallbacks": "FAILED",
+            "tests/test_basic.py::test_session_expiration": "PASSED",
+            "tests/test_basic.py::test_session_stored_last": "PASSED",
+            "tests/test_basic.py::test_session_special_types": "PASSED",
+            "tests/test_basic.py::test_session_cookie_setting": "PASSED",
+            "tests/test_basic.py::test_session_vary_cookie": "PASSED",
+            "tests/test_basic.py::test_session_refresh_vary": "PASSED",
+            "tests/test_basic.py::test_flashes": "PASSED",
+            "tests/test_basic.py::test_extended_flashing": "PASSED",
+            "tests/test_basic.py::test_request_processing": "PASSED",
+            "tests/test_basic.py::test_request_preprocessing_early_return": "PASSED",
+            "tests/test_basic.py::test_after_request_processing": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler_debug_mode": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler_error": "PASSED",
+            "tests/test_basic.py::test_before_after_request_order": "PASSED",
+            "tests/test_basic.py::test_error_handling": "PASSED",
+            "tests/test_basic.py::test_error_handling_processing": "PASSED",
+            "tests/test_basic.py::test_baseexception_error_handling": "PASSED",
+            "tests/test_basic.py::test_before_request_and_routing_errors": "PASSED",
+            "tests/test_basic.py::test_user_error_handling": "PASSED",
+            "tests/test_basic.py::test_http_error_subclass_handling": "PASSED",
+            "tests/test_basic.py::test_errorhandler_precedence": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[False-None-True-True]": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[True-None-False-True]": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[False-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_trapping_of_all_http_exceptions": "PASSED",
+            "tests/test_basic.py::test_error_handler_after_processor_error": "PASSED",
+            "tests/test_basic.py::test_enctype_debug_helper": "PASSED",
+            "tests/test_basic.py::test_response_types": "PASSED",
+            "tests/test_basic.py::test_response_type_errors": "PASSED",
+            "tests/test_basic.py::test_make_response": "PASSED",
+            "tests/test_basic.py::test_make_response_with_response_instance": "PASSED",
+            "tests/test_basic.py::test_jsonify_no_prettyprint[True]": "PASSED",
+            "tests/test_basic.py::test_jsonify_no_prettyprint[False]": "PASSED",
+            "tests/test_basic.py::test_jsonify_mimetype": "PASSED",
+            "tests/test_basic.py::test_json_dump_dataclass": "PASSED",
+            "tests/test_basic.py::test_jsonify_args_and_kwargs_check": "PASSED",
+            "tests/test_basic.py::test_url_generation": "PASSED",
+            "tests/test_basic.py::test_build_error_handler": "PASSED",
+            "tests/test_basic.py::test_build_error_handler_reraise": "PASSED",
+            "tests/test_basic.py::test_url_for_passes_special_values_to_build_error_handler": "PASSED",
+            "tests/test_basic.py::test_static_files": "PASSED",
+            "tests/test_basic.py::test_static_url_path": "PASSED",
+            "tests/test_basic.py::test_static_url_path_with_ending_slash": "PASSED",
+            "tests/test_basic.py::test_static_url_empty_path": "PASSED",
+            "tests/test_basic.py::test_static_url_empty_path_default": "PASSED",
+            "tests/test_basic.py::test_static_folder_with_pathlib_path": "PASSED",
+            "tests/test_basic.py::test_static_folder_with_ending_slash": "PASSED",
+            "tests/test_basic.py::test_static_route_with_host_matching": "PASSED",
+            "tests/test_basic.py::test_request_locals": "PASSED",
+            "tests/test_basic.py::test_server_name_subdomain": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[TESTING]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[PROPAGATE_EXCEPTIONS]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[DEBUG]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[None]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_url_processors": "PASSED",
+            "tests/test_basic.py::test_inject_blueprint_url_defaults": "PASSED",
+            "tests/test_basic.py::test_nonascii_pathinfo": "PASSED",
+            "tests/test_basic.py::test_no_setup_after_first_request": "PASSED",
+            "tests/test_basic.py::test_routing_redirect_debugging": "PASSED",
+            "tests/test_basic.py::test_route_decorator_custom_endpoint": "PASSED",
+            "tests/test_basic.py::test_get_method_on_g": "PASSED",
+            "tests/test_basic.py::test_g_iteration_protocol": "PASSED",
+            "tests/test_basic.py::test_subdomain_basic_support": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_with_ports": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_other_name[False]": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_other_name[True]": "PASSED",
+            "tests/test_basic.py::test_multi_route_rules": "PASSED",
+            "tests/test_basic.py::test_multi_route_class_views": "PASSED",
+            "tests/test_basic.py::test_run_defaults": "PASSED",
+            "tests/test_basic.py::test_run_server_port": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-80-pocoo.org:8080-localhost-80]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-0-localhost:8080-localhost-0]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-localhost:8080-localhost-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0]": "PASSED",
+            "tests/test_basic.py::test_max_cookie_size": "PASSED",
+            "tests/test_basic.py::test_app_freed_on_zero_refcount": "PASSED"
+          },
+          "passed_count": 126,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session_secret_key_fallbacks",
+            "test_session_expiration"
+          ],
+          "matched": [
+            [
+              "test_session_secret_key_fallbacks",
+              "tests/test_basic.py::test_session_secret_key_fallbacks",
+              "FAILED"
+            ],
+            [
+              "test_session_expiration",
+              "tests/test_basic.py::test_session_expiration",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "py::test_subdomain_basic_support PASSED                 [ 86%]\ntests/test_basic.py::test_subdomain_matching PASSED                      [ 87%]\ntests/test_basic.py::test_subdomain_matching_with_ports PASSED           [ 88%]\ntests/test_basic.py::test_subdomain_matching_other_name[False] PASSED    [ 88%]\ntests/test_basic.py::test_subdomain_matching_other_name[True] PASSED     [ 89%]\ntests/test_basic.py::test_multi_route_rules PASSED                       [ 90%]\ntests/test_basic.py::test_multi_route_class_views PASSED                 [ 91%]\ntests/test_basic.py::test_run_defaults PASSED                            [ 92%]\ntests/test_basic.py::test_run_server_port PASSED                         [ 92%]\ntests/test_basic.py::test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080] PASSED [ 93%]\ntests/test_basic.py::test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080] PASSED [ 94%]\ntests/test_basic.py::test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80] PASSED [ 95%]\ntests/test_basic.py::test_run_from_config[localhost-80-pocoo.org:8080-localhost-80] PASSED [ 96%]\ntests/test_basic.py::test_run_from_config[localhost-0-localhost:8080-localhost-0] PASSED [ 96%]\ntests/test_basic.py::test_run_from_config[None-None-localhost:8080-localhost-8080] PASSED [ 97%]\ntests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0] PASSED [ 98%]\ntests/test_basic.py::test_max_cookie_size PASSED                         [ 99%]\ntests/test_basic.py::test_app_freed_on_zero_refcount PASSED              [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_basic.py::test_session_secret_key_fallbacks - AssertionErro...\n======================== 1 failed, 126 passed in 0.61s =========================\nHEAD is now at 7522c4bc update env file precedence (#5630)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_basic.py::test_options_work": "PASSED",
+            "tests/test_basic.py::test_options_on_multiple_rules": "PASSED",
+            "tests/test_basic.py::test_method_route[get]": "PASSED",
+            "tests/test_basic.py::test_method_route[post]": "PASSED",
+            "tests/test_basic.py::test_method_route[put]": "PASSED",
+            "tests/test_basic.py::test_method_route[delete]": "PASSED",
+            "tests/test_basic.py::test_method_route[patch]": "PASSED",
+            "tests/test_basic.py::test_method_route_no_methods": "PASSED",
+            "tests/test_basic.py::test_provide_automatic_options_attr": "PASSED",
+            "tests/test_basic.py::test_provide_automatic_options_kwarg": "PASSED",
+            "tests/test_basic.py::test_request_dispatching": "PASSED",
+            "tests/test_basic.py::test_disallow_string_for_allowed_methods": "PASSED",
+            "tests/test_basic.py::test_url_mapping": "PASSED",
+            "tests/test_basic.py::test_werkzeug_routing": "PASSED",
+            "tests/test_basic.py::test_endpoint_decorator": "PASSED",
+            "tests/test_basic.py::test_session": "PASSED",
+            "tests/test_basic.py::test_session_path": "PASSED",
+            "tests/test_basic.py::test_session_using_application_root": "PASSED",
+            "tests/test_basic.py::test_session_using_session_settings": "PASSED",
+            "tests/test_basic.py::test_session_using_samesite_attribute": "PASSED",
+            "tests/test_basic.py::test_missing_session": "PASSED",
+            "tests/test_basic.py::test_session_secret_key_fallbacks": "PASSED",
+            "tests/test_basic.py::test_session_expiration": "PASSED",
+            "tests/test_basic.py::test_session_stored_last": "PASSED",
+            "tests/test_basic.py::test_session_special_types": "PASSED",
+            "tests/test_basic.py::test_session_cookie_setting": "PASSED",
+            "tests/test_basic.py::test_session_vary_cookie": "PASSED",
+            "tests/test_basic.py::test_session_refresh_vary": "PASSED",
+            "tests/test_basic.py::test_flashes": "PASSED",
+            "tests/test_basic.py::test_extended_flashing": "PASSED",
+            "tests/test_basic.py::test_request_processing": "PASSED",
+            "tests/test_basic.py::test_request_preprocessing_early_return": "PASSED",
+            "tests/test_basic.py::test_after_request_processing": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler_debug_mode": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler_error": "PASSED",
+            "tests/test_basic.py::test_before_after_request_order": "PASSED",
+            "tests/test_basic.py::test_error_handling": "PASSED",
+            "tests/test_basic.py::test_error_handling_processing": "PASSED",
+            "tests/test_basic.py::test_baseexception_error_handling": "PASSED",
+            "tests/test_basic.py::test_before_request_and_routing_errors": "PASSED",
+            "tests/test_basic.py::test_user_error_handling": "PASSED",
+            "tests/test_basic.py::test_http_error_subclass_handling": "PASSED",
+            "tests/test_basic.py::test_errorhandler_precedence": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[False-None-True-True]": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[True-None-False-True]": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[False-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_trapping_of_all_http_exceptions": "PASSED",
+            "tests/test_basic.py::test_error_handler_after_processor_error": "PASSED",
+            "tests/test_basic.py::test_enctype_debug_helper": "PASSED",
+            "tests/test_basic.py::test_response_types": "PASSED",
+            "tests/test_basic.py::test_response_type_errors": "PASSED",
+            "tests/test_basic.py::test_make_response": "PASSED",
+            "tests/test_basic.py::test_make_response_with_response_instance": "PASSED",
+            "tests/test_basic.py::test_jsonify_no_prettyprint[True]": "PASSED",
+            "tests/test_basic.py::test_jsonify_no_prettyprint[False]": "PASSED",
+            "tests/test_basic.py::test_jsonify_mimetype": "PASSED",
+            "tests/test_basic.py::test_json_dump_dataclass": "PASSED",
+            "tests/test_basic.py::test_jsonify_args_and_kwargs_check": "PASSED",
+            "tests/test_basic.py::test_url_generation": "PASSED",
+            "tests/test_basic.py::test_build_error_handler": "PASSED",
+            "tests/test_basic.py::test_build_error_handler_reraise": "PASSED",
+            "tests/test_basic.py::test_url_for_passes_special_values_to_build_error_handler": "PASSED",
+            "tests/test_basic.py::test_static_files": "PASSED",
+            "tests/test_basic.py::test_static_url_path": "PASSED",
+            "tests/test_basic.py::test_static_url_path_with_ending_slash": "PASSED",
+            "tests/test_basic.py::test_static_url_empty_path": "PASSED",
+            "tests/test_basic.py::test_static_url_empty_path_default": "PASSED",
+            "tests/test_basic.py::test_static_folder_with_pathlib_path": "PASSED",
+            "tests/test_basic.py::test_static_folder_with_ending_slash": "PASSED",
+            "tests/test_basic.py::test_static_route_with_host_matching": "PASSED",
+            "tests/test_basic.py::test_request_locals": "PASSED",
+            "tests/test_basic.py::test_server_name_subdomain": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[TESTING]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[PROPAGATE_EXCEPTIONS]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[DEBUG]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[None]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_url_processors": "PASSED",
+            "tests/test_basic.py::test_inject_blueprint_url_defaults": "PASSED",
+            "tests/test_basic.py::test_nonascii_pathinfo": "PASSED",
+            "tests/test_basic.py::test_no_setup_after_first_request": "PASSED",
+            "tests/test_basic.py::test_routing_redirect_debugging": "PASSED",
+            "tests/test_basic.py::test_route_decorator_custom_endpoint": "PASSED",
+            "tests/test_basic.py::test_get_method_on_g": "PASSED",
+            "tests/test_basic.py::test_g_iteration_protocol": "PASSED",
+            "tests/test_basic.py::test_subdomain_basic_support": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_with_ports": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_other_name[False]": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_other_name[True]": "PASSED",
+            "tests/test_basic.py::test_multi_route_rules": "PASSED",
+            "tests/test_basic.py::test_multi_route_class_views": "PASSED",
+            "tests/test_basic.py::test_run_defaults": "PASSED",
+            "tests/test_basic.py::test_run_server_port": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-80-pocoo.org:8080-localhost-80]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-0-localhost:8080-localhost-0]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-localhost:8080-localhost-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0]": "PASSED",
+            "tests/test_basic.py::test_max_cookie_size": "PASSED",
+            "tests/test_basic.py::test_app_freed_on_zero_refcount": "PASSED"
+          },
+          "passed_count": 127,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session_secret_key_fallbacks",
+            "test_session_expiration"
+          ],
+          "matched": [
+            [
+              "test_session_secret_key_fallbacks",
+              "tests/test_basic.py::test_session_secret_key_fallbacks",
+              "PASSED"
+            ],
+            [
+              "test_session_expiration",
+              "tests/test_basic.py::test_session_expiration",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "     [ 85%]\ntests/test_basic.py::test_g_iteration_protocol PASSED                    [ 85%]\ntests/test_basic.py::test_subdomain_basic_support PASSED                 [ 86%]\ntests/test_basic.py::test_subdomain_matching PASSED                      [ 87%]\ntests/test_basic.py::test_subdomain_matching_with_ports PASSED           [ 88%]\ntests/test_basic.py::test_subdomain_matching_other_name[False] PASSED    [ 88%]\ntests/test_basic.py::test_subdomain_matching_other_name[True] PASSED     [ 89%]\ntests/test_basic.py::test_multi_route_rules PASSED                       [ 90%]\ntests/test_basic.py::test_multi_route_class_views PASSED                 [ 91%]\ntests/test_basic.py::test_run_defaults PASSED                            [ 92%]\ntests/test_basic.py::test_run_server_port PASSED                         [ 92%]\ntests/test_basic.py::test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080] PASSED [ 93%]\ntests/test_basic.py::test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080] PASSED [ 94%]\ntests/test_basic.py::test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80] PASSED [ 95%]\ntests/test_basic.py::test_run_from_config[localhost-80-pocoo.org:8080-localhost-80] PASSED [ 96%]\ntests/test_basic.py::test_run_from_config[localhost-0-localhost:8080-localhost-0] PASSED [ 96%]\ntests/test_basic.py::test_run_from_config[None-None-localhost:8080-localhost-8080] PASSED [ 97%]\ntests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0] PASSED [ 98%]\ntests/test_basic.py::test_max_cookie_size PASSED                         [ 99%]\ntests/test_basic.py::test_app_freed_on_zero_refcount PASSED              [100%]\n\n============================= 127 passed in 0.61s ==============================\nTest execution completed!\nHEAD is now at 7522c4bc update env file precedence (#5630)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/type_check/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_session_digest_method",
+        "test_session_key_derivation",
+        "test_session_invalid_digest_fails"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_session_config.py::test_session_digest_method": "PASSED",
+            "tests/test_session_config.py::test_session_key_derivation": "PASSED",
+            "tests/test_session_config.py::test_session_invalid_digest_fails": "FAILED"
+          },
+          "passed_count": 2,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session_digest_method",
+            "test_session_key_derivation",
+            "test_session_invalid_digest_fails"
+          ],
+          "matched": [
+            [
+              "test_session_digest_method",
+              "tests/test_session_config.py::test_session_digest_method",
+              "PASSED"
+            ],
+            [
+              "test_session_key_derivation",
+              "tests/test_session_config.py::test_session_key_derivation",
+              "PASSED"
+            ],
+            [
+              "test_session_invalid_digest_fails",
+              "tests/test_session_config.py::test_session_invalid_digest_fails",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 7522c4bc update env file precedence (#5630)\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_session_config.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_session_config.py::test_session_digest_method PASSED          [ 33%]\ntests/test_session_config.py::test_session_key_derivation PASSED         [ 66%]\ntests/test_session_config.py::test_session_invalid_digest_fails FAILED   [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_session_config.py::test_session_invalid_digest_fails - Asse...\n========================= 1 failed, 2 passed in 0.03s ==========================\nHEAD is now at 7522c4bc update env file precedence (#5630)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_session_config.py\n/patches/tests.patch:13: trailing whitespace.\n    \n/patches/tests.patch:18: trailing whitespace.\n    \n/patches/tests.patch:22: trailing whitespace.\n    \n/patches/tests.patch:25: trailing whitespace.\n    \n/patches/tests.patch:32: trailing whitespace.\n    \nwarning: squelched 6 whitespace errors\nwarning: 11 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_session_config.py::test_session_digest_method": "PASSED",
+            "tests/test_session_config.py::test_session_key_derivation": "PASSED",
+            "tests/test_session_config.py::test_session_invalid_digest_fails": "PASSED"
+          },
+          "passed_count": 3,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session_digest_method",
+            "test_session_key_derivation",
+            "test_session_invalid_digest_fails"
+          ],
+          "matched": [
+            [
+              "test_session_digest_method",
+              "tests/test_session_config.py::test_session_digest_method",
+              "PASSED"
+            ],
+            [
+              "test_session_key_derivation",
+              "tests/test_session_config.py::test_session_key_derivation",
+              "PASSED"
+            ],
+            [
+              "test_session_invalid_digest_fails",
+              "tests/test_session_config.py::test_session_invalid_digest_fails",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 7522c4bc update env file precedence (#5630)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_session_config.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_session_config.py::test_session_digest_method PASSED          [ 33%]\ntests/test_session_config.py::test_session_key_derivation PASSED         [ 66%]\ntests/test_session_config.py::test_session_invalid_digest_fails PASSED   [100%]\n\n============================== 3 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 7522c4bc update env file precedence (#5630)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_session_config.py\n/patches/tests.patch:13: trailing whitespace.\n    \n/patches/tests.patch:18: trailing whitespace.\n    \n/patches/tests.patch:22: trailing whitespace.\n    \n/patches/tests.patch:25: trailing whitespace.\n    \n/patches/tests.patch:32: trailing whitespace.\n    \nwarning: squelched 6 whitespace errors\nwarning: 11 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_session_namespace"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_session_namespace.py::test_session_namespace": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session_namespace"
+          ],
+          "matched": [
+            [
+              "test_session_namespace",
+              "tests/test_session_namespace.py::test_session_namespace",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 7522c4bc update env file precedence (#5630)\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_session_namespace.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 1 item\n\ntests/test_session_namespace.py::test_session_namespace FAILED           [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_session_namespace.py::test_session_namespace - AssertionErr...\n============================== 1 failed in 0.02s ===============================\nHEAD is now at 7522c4bc update env file precedence (#5630)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_session_namespace.py\n/patches/tests.patch:13: trailing whitespace.\n    \n/patches/tests.patch:18: trailing whitespace.\n    \n/patches/tests.patch:24: trailing whitespace.\n    \n/patches/tests.patch:30: trailing whitespace.\n    \n/patches/tests.patch:38: trailing whitespace.\n    \nwarning: squelched 1 whitespace error\nwarning: 6 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_session_namespace.py::test_session_namespace": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session_namespace"
+          ],
+          "matched": [
+            [
+              "test_session_namespace",
+              "tests/test_session_namespace.py::test_session_namespace",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 7522c4bc update env file precedence (#5630)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_session_namespace.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 1 item\n\ntests/test_session_namespace.py::test_session_namespace PASSED           [100%]\n\n============================== 1 passed in 0.02s ===============================\nTest execution completed!\nHEAD is now at 7522c4bc update env file precedence (#5630)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_session_namespace.py\n/patches/tests.patch:13: trailing whitespace.\n    \n/patches/tests.patch:18: trailing whitespace.\n    \n/patches/tests.patch:24: trailing whitespace.\n    \n/patches/tests.patch:30: trailing whitespace.\n    \n/patches/tests.patch:38: trailing whitespace.\n    \nwarning: squelched 1 whitespace error\nwarning: 6 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "test_session_encryption",
+        "test_session_encryption_different_cookie",
+        "test_session_encryption_opaque",
+        "test_session_encryption_fail_without_key",
+        "test_serializer_directly"
+      ],
+      "noop": {
+        "exit_code": 2,
+        "parsed": {
+          "statuses": {},
+          "passed_count": 0,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session_encryption",
+            "test_session_encryption_different_cookie",
+            "test_session_encryption_opaque",
+            "test_session_encryption_fail_without_key",
+            "test_serializer_directly"
+          ],
+          "matched": [],
+          "missing": [
+            "test_session_encryption",
+            "test_session_encryption_different_cookie",
+            "test_session_encryption_opaque",
+            "test_session_encryption_fail_without_key",
+            "test_serializer_directly"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 7522c4bc update env file precedence (#5630)\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_session_encryption.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 0 items / 1 error\n\n=========================== short test summary info ============================\nERROR tests/test_session_encryption.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.13s ===============================\nHEAD is now at 7522c4bc update env file precedence (#5630)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_session_encryption.py\n/patches/tests.patch:36: trailing whitespace.\n    \n/patches/tests.patch:57: trailing whitespace.\n    \n/patches/tests.patch:64: trailing whitespace.\n    \n/patches/tests.patch:67: trailing whitespace.\n    assert b\"foo\" not in rv.data \n/patches/tests.patch:83: trailing whitespace.\n    \nwarning: squelched 5 whitespace errors\nwarning: 10 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_session_encryption.py::test_session_encryption": "PASSED",
+            "tests/test_session_encryption.py::test_session_encryption_different_cookie": "PASSED",
+            "tests/test_session_encryption.py::test_session_encryption_opaque": "PASSED",
+            "tests/test_session_encryption.py::test_session_encryption_fail_without_key": "PASSED",
+            "tests/test_session_encryption.py::test_serializer_directly": "PASSED"
+          },
+          "passed_count": 5,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session_encryption",
+            "test_session_encryption_different_cookie",
+            "test_session_encryption_opaque",
+            "test_session_encryption_fail_without_key",
+            "test_serializer_directly"
+          ],
+          "matched": [
+            [
+              "test_session_encryption",
+              "tests/test_session_encryption.py::test_session_encryption",
+              "PASSED"
+            ],
+            [
+              "test_session_encryption_different_cookie",
+              "tests/test_session_encryption.py::test_session_encryption_different_cookie",
+              "PASSED"
+            ],
+            [
+              "test_session_encryption_opaque",
+              "tests/test_session_encryption.py::test_session_encryption_opaque",
+              "PASSED"
+            ],
+            [
+              "test_session_encryption_fail_without_key",
+              "tests/test_session_encryption.py::test_session_encryption_fail_without_key",
+              "PASSED"
+            ],
+            [
+              "test_serializer_directly",
+              "tests/test_session_encryption.py::test_serializer_directly",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 7522c4bc update env file precedence (#5630)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_session_encryption.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 5 items\n\ntests/test_session_encryption.py::test_session_encryption PASSED         [ 20%]\ntests/test_session_encryption.py::test_session_encryption_different_cookie PASSED [ 40%]\ntests/test_session_encryption.py::test_session_encryption_opaque PASSED  [ 60%]\ntests/test_session_encryption.py::test_session_encryption_fail_without_key PASSED [ 80%]\ntests/test_session_encryption.py::test_serializer_directly PASSED        [100%]\n\n============================== 5 passed in 0.04s ===============================\nTest execution completed!\nHEAD is now at 7522c4bc update env file precedence (#5630)\nRemoving .pytest_cache/\nRemoving get_signing_serializer.txt\nRemoving session_encryption_serializer.txt\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_session_encryption.py\n/patches/tests.patch:36: trailing whitespace.\n    \n/patches/tests.patch:57: trailing whitespace.\n    \n/patches/tests.patch:64: trailing whitespace.\n    \n/patches/tests.patch:67: trailing whitespace.\n    assert b\"foo\" not in rv.data \n/patches/tests.patch:83: trailing whitespace.\n    \nwarning: squelched 5 whitespace errors\nwarning: 10 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/app.py",
+        "src/flask/sessions.py"
+      ],
+      "output_tail": "           \"TRAP_BAD_REQUEST_ERRORS\": None,\n            \"TRAP_HTTP_EXCEPTIONS\": False,\n            \"EXPLAIN_TEMPLATE_LOADING\": False,\n            \"PREFERRED_URL_SCHEME\": \"http\",\n            \"TEMPLATES_AUTO_RELOAD\": None,\n            \"MAX_COOKIE_SIZE\": 4093,\n            \"PROVIDE_AUTOMATIC_OPTIONS\": True,\n        }\n    )\n\n    #: The class that is used for request objects.  See :class:`~flask.Request`\n    #: for more information.\n    request_class: type[Request] = Request\n\n    #: The class that is used for response objects.  See\n    #: :class:`~flask.Response` for more information.\n    response_class: type[Response] = Response\n\n    #: the session interface to use.  By default an instance of\n    #: :class:`~flask.sessions.SecureCookieSessionInterface` is used here.\n    #:\n    #: .. versionadded:: 0.8\n    session_interface: SessionInterface = SecureCookieSessionInterface()\n\n    def __init__(\n        self,\n        import_name: str,\n        static_url_path: str | None = None,\n        static_folder: str | os.PathLike[str] | None = \"static\",\n--- END_FILE ---\n--- CONFLICT_FILE: src/flask/sessions.py ---\n        if not app.secret_key:\n            return None\n<<<<<<< HEAD\n        signer_kwargs = dict(\n            key_derivation=app.config[\"SESSION_KEY_DERIVATION\"] or self.key_derivation, digest_method=app.config[\"SESSION_DIGEST_METHOD\"] or self.digest_method\n        )\n=======\n\n        keys: list[str | bytes] = [app.secret_key]\n\n        if fallbacks := app.config[\"SECRET_KEY_FALLBACKS\"]:\n            keys.extend(fallbacks)\n\n>>>>>>> __f1\n        return URLSafeTimedSerializer(\n            keys,  # type: ignore[arg-type]\n            salt=self.salt,\n            serializer=self.serializer,\n            signer_kwargs={\n                \"key_derivation\": self.key_derivation,\n                \"digest_method\": self.digest_method,\n            },\n        )\n\n    def open_session(self, app: Flask, request: Request) -> SecureCookieSession | None:\n        s = self.get_signing_serializer(app)\n        if s is None:\n            return None\n        val = request.cookies.get(self.get_cookie_name(app))\n        if not val:\n            return self.session_class()\n        max_age = int(app.permanent_session_lifetime.total_seconds())\n        try:\n            data = s.loads(val, max_age=max_age)\n            return self.session_class(data)\n        except BadSignature:\n            return self.session_class()\n\n    def save_session(\n        self, app: Flask, session: SessionMixin, response: Response\n    ) -> None:\n        name = self.get_cookie_name(app)\n        domain = self.get_cookie_domain(app)\n        path = self.get_cookie_path(app)\n        secure = self.get_cookie_secure(app)\n        partitioned = self.get_cookie_partitioned(app)\n        samesite = self.get_cookie_samesite(app)\n        httponly = self.get_cookie_httponly(app)\n\n        # Add a \"Vary: Cookie\" header if the session was accessed at all.\n        if session.accessed:\n            response.vary.add(\"Cookie\")\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/app.py",
+        "src/flask/sessions.py"
+      ],
+      "output_tail": ": 500_000,\n            \"MAX_FORM_PARTS\": 1_000,\n            \"SEND_FILE_MAX_AGE_DEFAULT\": None,\n            \"TRAP_BAD_REQUEST_ERRORS\": None,\n            \"TRAP_HTTP_EXCEPTIONS\": False,\n            \"EXPLAIN_TEMPLATE_LOADING\": False,\n            \"PREFERRED_URL_SCHEME\": \"http\",\n            \"TEMPLATES_AUTO_RELOAD\": None,\n            \"MAX_COOKIE_SIZE\": 4093,\n            \"PROVIDE_AUTOMATIC_OPTIONS\": True,\n        }\n    )\n\n    #: The class that is used for request objects.  See :class:`~flask.Request`\n    #: for more information.\n    request_class: type[Request] = Request\n\n    #: The class that is used for response objects.  See\n    #: :class:`~flask.Response` for more information.\n    response_class: type[Response] = Response\n\n    #: the session interface to use.  By default an instance of\n    #: :class:`~flask.sessions.SecureCookieSessionInterface` is used here.\n    #:\n    #: .. versionadded:: 0.8\n    session_interface: SessionInterface = SecureCookieSessionInterface()\n\n    def __init__(\n        self,\n        import_name: str,\n        static_url_path: str | None = None,\n        static_folder: str | os.PathLike[str] | None = \"static\",\n        static_host: str | None = None,\n--- END_FILE ---\n--- CONFLICT_FILE: src/flask/sessions.py ---\n            return None\n\n<<<<<<< HEAD\n        signer_kwargs = dict(\n            key_derivation=self.key_derivation,\n            digest_method=self.digest_method,\n        )\n        salt = self.salt\n        if ns := app.config.get(\"SESSION_NAMESPACE\"):\n            salt = f\"{salt}-{ns}\"\n\n        return URLSafeTimedSerializer(\n            app.secret_key,\n            salt=salt,\n=======\n        keys: list[str | bytes] = [app.secret_key]\n\n        if fallbacks := app.config[\"SECRET_KEY_FALLBACKS\"]:\n            keys.extend(fallbacks)\n\n        return URLSafeTimedSerializer(\n            keys,  # type: ignore[arg-type]\n            salt=self.salt,\n>>>>>>> __f1\n            serializer=self.serializer,\n            signer_kwargs={\n                \"key_derivation\": self.key_derivation,\n                \"digest_method\": self.digest_method,\n            },\n        )\n\n    def open_session(self, app: Flask, request: Request) -> SecureCookieSession | None:\n        s = self.get_signing_serializer(app)\n        if s is None:\n            return None\n        val = request.cookies.get(self.get_cookie_name(app))\n        if not val:\n            return self.session_class()\n        max_age = int(app.permanent_session_lifetime.total_seconds())\n        try:\n            data = s.loads(val, max_age=max_age)\n            return self.session_class(data)\n        except BadSignature:\n            return self.session_class()\n\n    def save_session(\n        self, app: Flask, session: SessionMixin, response: Response\n    ) -> None:\n        name = self.get_cookie_name(app)\n        domain = self.get_cookie_domain(app)\n        path = self.get_cookie_path(app)\n        secure = self.get_cookie_secure(app)\n        partitioned = self.get_cookie_partitioned(app)\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/app.py",
+        "src/flask/sessions.py"
+      ],
+      "output_tail": "an instance of\n    #: :class:`~flask.sessions.SecureCookieSessionInterface` is used here.\n    #:\n    #: .. versionadded:: 0.8\n    session_interface: SessionInterface = SecureCookieSessionInterface()\n\n    def __init__(\n        self,\n        import_name: str,\n        static_url_path: str | None = None,\n        static_folder: str | os.PathLike[str] | None = \"static\",\n        static_host: str | None = None,\n--- END_FILE ---\n--- CONFLICT_FILE: src/flask/sessions.py ---\n        if not app.secret_key:\n            return None\n<<<<<<< HEAD\n        signer_kwargs = dict(\n            key_derivation=self.key_derivation, digest_method=self.digest_method\n        )\n        serializer = self.serializer\n        if encryption_key := app.config.get(\"SESSION_ENCRYPTION_KEY\"):\n            serializer = SessionEncryptionSerializer(serializer, encryption_key)\n=======\n\n        keys: list[str | bytes] = [app.secret_key]\n\n        if fallbacks := app.config[\"SECRET_KEY_FALLBACKS\"]:\n            keys.extend(fallbacks)\n>>>>>>> __f1\n\n        return URLSafeTimedSerializer(\n            keys,  # type: ignore[arg-type]\n            salt=self.salt,\n<<<<<<< HEAD\n            serializer=serializer,\n            signer_kwargs=signer_kwargs,\n=======\n            serializer=self.serializer,\n            signer_kwargs={\n                \"key_derivation\": self.key_derivation,\n                \"digest_method\": self.digest_method,\n            },\n>>>>>>> __f1\n        )\n\n    def open_session(self, app: Flask, request: Request) -> SecureCookieSession | None:\n        s = self.get_signing_serializer(app)\n        if s is None:\n            return None\n        val = request.cookies.get(self.get_cookie_name(app))\n        if not val:\n            return self.session_class()\n        max_age = int(app.permanent_session_lifetime.total_seconds())\n        try:\n            data = s.loads(val, max_age=max_age)\n            return self.session_class(data)\n        except (BadSignature, BadPayload):\n            return self.session_class()\n\n    def save_session(\n        self, app: Flask, session: SessionMixin, response: Response\n    ) -> None:\n        name = self.get_cookie_name(app)\n        domain = self.get_cookie_domain(app)\n        path = self.get_cookie_path(app)\n        secure = self.get_cookie_secure(app)\n        partitioned = self.get_cookie_partitioned(app)\n        samesite = self.get_cookie_samesite(app)\n        httponly = self.get_cookie_httponly(app)\n\n        # Add a \"Vary: Cookie\" header if the session was accessed at all.\n        if session.accessed:\n            response.vary.add(\"Cookie\")\n\n        # If the session is modified to be empty, remove the cookie.\n        # If the session is empty, return without setting the cookie.\n        if not session:\n            if session.modified:\n                response.delete_cookie(\n                    name,\n                    domain=domain,\n                    path=path,\n                    secure=secure,\n                    partitioned=partitioned,\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/app.py",
+        "src/flask/sessions.py"
+      ],
+      "output_tail": "EPTIONS\": False,\n            \"EXPLAIN_TEMPLATE_LOADING\": False,\n            \"PREFERRED_URL_SCHEME\": \"http\",\n            \"TEMPLATES_AUTO_RELOAD\": None,\n            \"MAX_COOKIE_SIZE\": 4093,\n            \"PROVIDE_AUTOMATIC_OPTIONS\": True,\n        }\n    )\n\n    #: The class that is used for request objects.  See :class:`~flask.Request`\n    #: for more information.\n    request_class: type[Request] = Request\n\n    #: The class that is used for response objects.  See\n    #: :class:`~flask.Response` for more information.\n    response_class: type[Response] = Response\n\n    #: the session interface to use.  By default an instance of\n    #: :class:`~flask.sessions.SecureCookieSessionInterface` is used here.\n    #:\n    #: .. versionadded:: 0.8\n    session_interface: SessionInterface = SecureCookieSessionInterface()\n\n    def __init__(\n        self,\n        import_name: str,\n        static_url_path: str | None = None,\n        static_folder: str | os.PathLike[str] | None = \"static\",\n--- END_FILE ---\n--- CONFLICT_FILE: src/flask/sessions.py ---\n\n        signer_kwargs = dict(\n<<<<<<< HEAD\n            key_derivation=self.key_derivation,\n            digest_method=self.digest_method,\n=======\n            key_derivation=app.config[\"SESSION_KEY_DERIVATION\"] or self.key_derivation, digest_method=app.config[\"SESSION_DIGEST_METHOD\"] or self.digest_method\n>>>>>>> __f1\n        )\n        salt = self.salt\n        if ns := app.config.get(\"SESSION_NAMESPACE\"):\n            salt = f\"{salt}-{ns}\"\n\n        return URLSafeTimedSerializer(\n            app.secret_key,\n            salt=salt,\n            serializer=self.serializer,\n            signer_kwargs=signer_kwargs,\n        )\n\n    def open_session(self, app: Flask, request: Request) -> SecureCookieSession | None:\n        s = self.get_signing_serializer(app)\n        if s is None:\n            return None\n        val = request.cookies.get(self.get_cookie_name(app))\n        if not val:\n            return self.session_class()\n        max_age = int(app.permanent_session_lifetime.total_seconds())\n        try:\n            data = s.loads(val, max_age=max_age)\n            return self.session_class(data)\n        except BadSignature:\n            return self.session_class()\n\n    def save_session(\n        self, app: Flask, session: SessionMixin, response: Response\n    ) -> None:\n        name = self.get_cookie_name(app)\n        domain = self.get_cookie_domain(app)\n        path = self.get_cookie_path(app)\n        secure = self.get_cookie_secure(app)\n        partitioned = self.get_cookie_partitioned(app)\n        samesite = self.get_cookie_samesite(app)\n        httponly = self.get_cookie_httponly(app)\n\n        # Add a \"Vary: Cookie\" header if the session was accessed at all.\n        if session.accessed:\n            response.vary.add(\"Cookie\")\n\n        # If the session is modified to be empty, remove the cookie.\n        # If the session is empty, return without setting the cookie.\n        if not session:\n            if session.modified:\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/app.py"
+      ],
+      "output_tail": "BASE_SHA=7522c4bcdb10449dc919e0ffbdebb92fe66822b5\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flask/app.py ---\n            \"PROPAGATE_EXCEPTIONS\": None,\n            \"SECRET_KEY\": None,\n<<<<<<< HEAD\n            \"SESSION_ENCRYPTION_KEY\": None,\n=======\n            \"SESSION_KEY_DERIVATION\": \"hmac\",\n            \"SESSION_DIGEST_METHOD\": None,\n>>>>>>> __f1\n            \"PERMANENT_SESSION_LIFETIME\": timedelta(days=31),\n            \"USE_X_SENDFILE\": False,\n            \"SERVER_NAME\": None,\n            \"APPLICATION_ROOT\": \"/\",\n            \"SESSION_COOKIE_NAME\": \"session\",\n            \"SESSION_COOKIE_DOMAIN\": None,\n            \"SESSION_COOKIE_PATH\": None,\n            \"SESSION_COOKIE_HTTPONLY\": True,\n            \"SESSION_COOKIE_SECURE\": False,\n            \"SESSION_COOKIE_PARTITIONED\": False,\n            \"SESSION_COOKIE_SAMESITE\": None,\n            \"SESSION_REFRESH_EACH_REQUEST\": True,\n            \"MAX_CONTENT_LENGTH\": None,\n            \"MAX_FORM_MEMORY_SIZE\": 500_000,\n            \"MAX_FORM_PARTS\": 1_000,\n            \"SEND_FILE_MAX_AGE_DEFAULT\": None,\n            \"TRAP_BAD_REQUEST_ERRORS\": None,\n            \"TRAP_HTTP_EXCEPTIONS\": False,\n            \"EXPLAIN_TEMPLATE_LOADING\": False,\n            \"PREFERRED_URL_SCHEME\": \"http\",\n            \"TEMPLATES_AUTO_RELOAD\": None,\n            \"MAX_COOKIE_SIZE\": 4093,\n            \"PROVIDE_AUTOMATIC_OPTIONS\": True,\n        }\n    )\n\n    #: The class that is used for request objects.  See :class:`~flask.Request`\n    #: for more information.\n    request_class: type[Request] = Request\n\n    #: The class that is used for response objects.  See\n    #: :class:`~flask.Response` for more information.\n    response_class: type[Response] = Response\n\n    #: the session interface to use.  By default an instance of\n    #: :class:`~flask.sessions.SecureCookieSessionInterface` is used here.\n    #:\n    #: .. versionadded:: 0.8\n    session_interface: SessionInterface = SecureCookieSessionInterface()\n\n    def __init__(\n        self,\n        import_name: str,\n        static_url_path: str | None = None,\n        static_folder: str | os.PathLike[str] | None = \"static\",\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/app.py",
+        "src/flask/sessions.py"
+      ],
+      "output_tail": "  \"TRAP_BAD_REQUEST_ERRORS\": None,\n            \"TRAP_HTTP_EXCEPTIONS\": False,\n            \"EXPLAIN_TEMPLATE_LOADING\": False,\n            \"PREFERRED_URL_SCHEME\": \"http\",\n            \"TEMPLATES_AUTO_RELOAD\": None,\n            \"MAX_COOKIE_SIZE\": 4093,\n            \"PROVIDE_AUTOMATIC_OPTIONS\": True,\n        }\n    )\n\n    #: The class that is used for request objects.  See :class:`~flask.Request`\n    #: for more information.\n    request_class: type[Request] = Request\n\n    #: The class that is used for response objects.  See\n    #: :class:`~flask.Response` for more information.\n    response_class: type[Response] = Response\n\n    #: the session interface to use.  By default an instance of\n    #: :class:`~flask.sessions.SecureCookieSessionInterface` is used here.\n    #:\n    #: .. versionadded:: 0.8\n    session_interface: SessionInterface = SecureCookieSessionInterface()\n\n    def __init__(\n        self,\n        import_name: str,\n        static_url_path: str | None = None,\n        static_folder: str | os.PathLike[str] | None = \"static\",\n        static_host: str | None = None,\n--- END_FILE ---\n--- CONFLICT_FILE: src/flask/sessions.py ---\n            digest_method=self.digest_method,\n        )\n<<<<<<< HEAD\n        serializer = self.serializer\n        if encryption_key := app.config.get(\"SESSION_ENCRYPTION_KEY\"):\n            serializer = SessionEncryptionSerializer(serializer, encryption_key)\n\n        return URLSafeTimedSerializer(\n            app.secret_key,\n            salt=self.salt,\n            serializer=serializer,\n=======\n        salt = self.salt\n        if ns := app.config.get(\"SESSION_NAMESPACE\"):\n            salt = f\"{salt}-{ns}\"\n\n        return URLSafeTimedSerializer(\n            app.secret_key,\n            salt=salt,\n            serializer=self.serializer,\n>>>>>>> __f1\n            signer_kwargs=signer_kwargs,\n        )\n\n    def open_session(self, app: Flask, request: Request) -> SecureCookieSession | None:\n        s = self.get_signing_serializer(app)\n        if s is None:\n            return None\n        val = request.cookies.get(self.get_cookie_name(app))\n        if not val:\n            return self.session_class()\n        max_age = int(app.permanent_session_lifetime.total_seconds())\n        try:\n            data = s.loads(val, max_age=max_age)\n            return self.session_class(data)\n        except (BadSignature, BadPayload):\n            return self.session_class()\n\n    def save_session(\n        self, app: Flask, session: SessionMixin, response: Response\n    ) -> None:\n        name = self.get_cookie_name(app)\n        domain = self.get_cookie_domain(app)\n        path = self.get_cookie_path(app)\n        secure = self.get_cookie_secure(app)\n        partitioned = self.get_cookie_partitioned(app)\n        samesite = self.get_cookie_samesite(app)\n        httponly = self.get_cookie_httponly(app)\n\n        # Add a \"Vary: Cookie\" header if the session was accessed at all.\n        if session.accessed:\n            response.vary.add(\"Cookie\")\n\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_session_secret_key_fallbacks",
+          "test_session_expiration"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_basic.py::test_options_work": "PASSED",
+            "tests/test_basic.py::test_options_on_multiple_rules": "PASSED",
+            "tests/test_basic.py::test_method_route[get]": "PASSED",
+            "tests/test_basic.py::test_method_route[post]": "PASSED",
+            "tests/test_basic.py::test_method_route[put]": "PASSED",
+            "tests/test_basic.py::test_method_route[delete]": "PASSED",
+            "tests/test_basic.py::test_method_route[patch]": "PASSED",
+            "tests/test_basic.py::test_method_route_no_methods": "PASSED",
+            "tests/test_basic.py::test_provide_automatic_options_attr": "PASSED",
+            "tests/test_basic.py::test_provide_automatic_options_kwarg": "PASSED",
+            "tests/test_basic.py::test_request_dispatching": "PASSED",
+            "tests/test_basic.py::test_disallow_string_for_allowed_methods": "PASSED",
+            "tests/test_basic.py::test_url_mapping": "PASSED",
+            "tests/test_basic.py::test_werkzeug_routing": "PASSED",
+            "tests/test_basic.py::test_endpoint_decorator": "PASSED",
+            "tests/test_basic.py::test_session": "PASSED",
+            "tests/test_basic.py::test_session_path": "PASSED",
+            "tests/test_basic.py::test_session_using_application_root": "PASSED",
+            "tests/test_basic.py::test_session_using_session_settings": "PASSED",
+            "tests/test_basic.py::test_session_using_samesite_attribute": "PASSED",
+            "tests/test_basic.py::test_missing_session": "PASSED",
+            "tests/test_basic.py::test_session_secret_key_fallbacks": "PASSED",
+            "tests/test_basic.py::test_session_expiration": "PASSED",
+            "tests/test_basic.py::test_session_stored_last": "PASSED",
+            "tests/test_basic.py::test_session_special_types": "PASSED",
+            "tests/test_basic.py::test_session_cookie_setting": "PASSED",
+            "tests/test_basic.py::test_session_vary_cookie": "PASSED",
+            "tests/test_basic.py::test_session_refresh_vary": "PASSED",
+            "tests/test_basic.py::test_flashes": "PASSED",
+            "tests/test_basic.py::test_extended_flashing": "PASSED",
+            "tests/test_basic.py::test_request_processing": "PASSED",
+            "tests/test_basic.py::test_request_preprocessing_early_return": "PASSED",
+            "tests/test_basic.py::test_after_request_processing": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler_debug_mode": "PASSED",
+            "tests/test_basic.py::test_teardown_request_handler_error": "PASSED",
+            "tests/test_basic.py::test_before_after_request_order": "PASSED",
+            "tests/test_basic.py::test_error_handling": "PASSED",
+            "tests/test_basic.py::test_error_handling_processing": "PASSED",
+            "tests/test_basic.py::test_baseexception_error_handling": "PASSED",
+            "tests/test_basic.py::test_before_request_and_routing_errors": "PASSED",
+            "tests/test_basic.py::test_user_error_handling": "PASSED",
+            "tests/test_basic.py::test_http_error_subclass_handling": "PASSED",
+            "tests/test_basic.py::test_errorhandler_precedence": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[False-None-True-True]": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[True-None-False-True]": "PASSED",
+            "tests/test_basic.py::test_trap_bad_request_key_error[False-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_trapping_of_all_http_exceptions": "PASSED",
+            "tests/test_basic.py::test_error_handler_after_processor_error": "PASSED",
+            "tests/test_basic.py::test_enctype_debug_helper": "PASSED",
+            "tests/test_basic.py::test_response_types": "PASSED",
+            "tests/test_basic.py::test_response_type_errors": "PASSED",
+            "tests/test_basic.py::test_make_response": "PASSED",
+            "tests/test_basic.py::test_make_response_with_response_instance": "PASSED",
+            "tests/test_basic.py::test_jsonify_no_prettyprint[True]": "PASSED",
+            "tests/test_basic.py::test_jsonify_no_prettyprint[False]": "PASSED",
+            "tests/test_basic.py::test_jsonify_mimetype": "PASSED",
+            "tests/test_basic.py::test_json_dump_dataclass": "PASSED",
+            "tests/test_basic.py::test_jsonify_args_and_kwargs_check": "PASSED",
+            "tests/test_basic.py::test_url_generation": "PASSED",
+            "tests/test_basic.py::test_build_error_handler": "PASSED",
+            "tests/test_basic.py::test_build_error_handler_reraise": "PASSED",
+            "tests/test_basic.py::test_url_for_passes_special_values_to_build_error_handler": "PASSED",
+            "tests/test_basic.py::test_static_files": "PASSED",
+            "tests/test_basic.py::test_static_url_path": "PASSED",
+            "tests/test_basic.py::test_static_url_path_with_ending_slash": "PASSED",
+            "tests/test_basic.py::test_static_url_empty_path": "PASSED",
+            "tests/test_basic.py::test_static_url_empty_path_default": "PASSED",
+            "tests/test_basic.py::test_static_folder_with_pathlib_path": "PASSED",
+            "tests/test_basic.py::test_static_folder_with_ending_slash": "PASSED",
+            "tests/test_basic.py::test_static_route_with_host_matching": "PASSED",
+            "tests/test_basic.py::test_request_locals": "PASSED",
+            "tests/test_basic.py::test_server_name_subdomain": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[TESTING]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[PROPAGATE_EXCEPTIONS]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[DEBUG]": "PASSED",
+            "tests/test_basic.py::test_exception_propagation[None]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-False-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-True-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-True-False]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-False-True]": "PASSED",
+            "tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-False-False]": "PASSED",
+            "tests/test_basic.py::test_url_processors": "PASSED",
+            "tests/test_basic.py::test_inject_blueprint_url_defaults": "PASSED",
+            "tests/test_basic.py::test_nonascii_pathinfo": "PASSED",
+            "tests/test_basic.py::test_no_setup_after_first_request": "PASSED",
+            "tests/test_basic.py::test_routing_redirect_debugging": "PASSED",
+            "tests/test_basic.py::test_route_decorator_custom_endpoint": "PASSED",
+            "tests/test_basic.py::test_get_method_on_g": "PASSED",
+            "tests/test_basic.py::test_g_iteration_protocol": "PASSED",
+            "tests/test_basic.py::test_subdomain_basic_support": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_with_ports": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_other_name[False]": "PASSED",
+            "tests/test_basic.py::test_subdomain_matching_other_name[True]": "PASSED",
+            "tests/test_basic.py::test_multi_route_rules": "PASSED",
+            "tests/test_basic.py::test_multi_route_class_views": "PASSED",
+            "tests/test_basic.py::test_run_defaults": "PASSED",
+            "tests/test_basic.py::test_run_server_port": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-80-pocoo.org:8080-localhost-80]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[localhost-0-localhost:8080-localhost-0]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-localhost:8080-localhost-8080]": "PASSED",
+            "tests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0]": "PASSED",
+            "tests/test_basic.py::test_max_cookie_size": "PASSED",
+            "tests/test_basic.py::test_app_freed_on_zero_refcount": "PASSED"
+          },
+          "passed_count": 127,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session_secret_key_fallbacks",
+            "test_session_expiration"
+          ],
+          "matched": [
+            [
+              "test_session_secret_key_fallbacks",
+              "tests/test_basic.py::test_session_secret_key_fallbacks",
+              "PASSED"
+            ],
+            [
+              "test_session_expiration",
+              "tests/test_basic.py::test_session_expiration",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": " PASSED     [ 89%]\ntests/test_basic.py::test_multi_route_rules PASSED                       [ 90%]\ntests/test_basic.py::test_multi_route_class_views PASSED                 [ 91%]\ntests/test_basic.py::test_run_defaults PASSED                            [ 92%]\ntests/test_basic.py::test_run_server_port PASSED                         [ 92%]\ntests/test_basic.py::test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080] PASSED [ 93%]\ntests/test_basic.py::test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080] PASSED [ 94%]\ntests/test_basic.py::test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80] PASSED [ 95%]\ntests/test_basic.py::test_run_from_config[localhost-80-pocoo.org:8080-localhost-80] PASSED [ 96%]\ntests/test_basic.py::test_run_from_config[localhost-0-localhost:8080-localhost-0] PASSED [ 96%]\ntests/test_basic.py::test_run_from_config[None-None-localhost:8080-localhost-8080] PASSED [ 97%]\ntests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0] PASSED [ 98%]\ntests/test_basic.py::test_max_cookie_size PASSED                         [ 99%]\ntests/test_basic.py::test_app_freed_on_zero_refcount PASSED              [100%]\n\n============================= 127 passed in 0.62s ==============================\nTest execution completed!\nHEAD is now at 7522c4bc update env file precedence (#5630)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_session_digest_method",
+          "test_session_key_derivation",
+          "test_session_invalid_digest_fails"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_session_config.py::test_session_digest_method": "PASSED",
+            "tests/test_session_config.py::test_session_key_derivation": "PASSED",
+            "tests/test_session_config.py::test_session_invalid_digest_fails": "PASSED"
+          },
+          "passed_count": 3,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session_digest_method",
+            "test_session_key_derivation",
+            "test_session_invalid_digest_fails"
+          ],
+          "matched": [
+            [
+              "test_session_digest_method",
+              "tests/test_session_config.py::test_session_digest_method",
+              "PASSED"
+            ],
+            [
+              "test_session_key_derivation",
+              "tests/test_session_config.py::test_session_key_derivation",
+              "PASSED"
+            ],
+            [
+              "test_session_invalid_digest_fails",
+              "tests/test_session_config.py::test_session_invalid_digest_fails",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "feature patch: combined.patch\nApplying test patch: feature2_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_session_config.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_session_config.py::test_session_digest_method PASSED          [ 33%]\ntests/test_session_config.py::test_session_key_derivation PASSED         [ 66%]\ntests/test_session_config.py::test_session_invalid_digest_fails PASSED   [100%]\n\n============================== 3 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 7522c4bc update env file precedence (#5630)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_session_config.py\n/patches/feature2_tests.patch:13: trailing whitespace.\n    \n/patches/feature2_tests.patch:18: trailing whitespace.\n    \n/patches/feature2_tests.patch:22: trailing whitespace.\n    \n/patches/feature2_tests.patch:25: trailing whitespace.\n    \n/patches/feature2_tests.patch:32: trailing whitespace.\n    \nwarning: squelched 6 whitespace errors\nwarning: 11 lines add whitespace errors.\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_session_namespace"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_session_namespace.py::test_session_namespace": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session_namespace"
+          ],
+          "matched": [
+            [
+              "test_session_namespace",
+              "tests/test_session_namespace.py::test_session_namespace",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 7522c4bc update env file precedence (#5630)\nApplying feature patch: combined.patch\nApplying test patch: feature3_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_session_namespace.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 1 item\n\ntests/test_session_namespace.py::test_session_namespace PASSED           [100%]\n\n============================== 1 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 7522c4bc update env file precedence (#5630)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_session_namespace.py\n/patches/feature3_tests.patch:13: trailing whitespace.\n    \n/patches/feature3_tests.patch:18: trailing whitespace.\n    \n/patches/feature3_tests.patch:24: trailing whitespace.\n    \n/patches/feature3_tests.patch:30: trailing whitespace.\n    \n/patches/feature3_tests.patch:38: trailing whitespace.\n    \nwarning: squelched 1 whitespace error\nwarning: 6 lines add whitespace errors.\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_session_encryption",
+          "test_session_encryption_different_cookie",
+          "test_session_encryption_opaque",
+          "test_session_encryption_fail_without_key",
+          "test_serializer_directly"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_session_encryption.py::test_session_encryption": "PASSED",
+            "tests/test_session_encryption.py::test_session_encryption_different_cookie": "PASSED",
+            "tests/test_session_encryption.py::test_session_encryption_opaque": "PASSED",
+            "tests/test_session_encryption.py::test_session_encryption_fail_without_key": "PASSED",
+            "tests/test_session_encryption.py::test_serializer_directly": "PASSED"
+          },
+          "passed_count": 5,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_session_encryption",
+            "test_session_encryption_different_cookie",
+            "test_session_encryption_opaque",
+            "test_session_encryption_fail_without_key",
+            "test_serializer_directly"
+          ],
+          "matched": [
+            [
+              "test_session_encryption",
+              "tests/test_session_encryption.py::test_session_encryption",
+              "PASSED"
+            ],
+            [
+              "test_session_encryption_different_cookie",
+              "tests/test_session_encryption.py::test_session_encryption_different_cookie",
+              "PASSED"
+            ],
+            [
+              "test_session_encryption_opaque",
+              "tests/test_session_encryption.py::test_session_encryption_opaque",
+              "PASSED"
+            ],
+            [
+              "test_session_encryption_fail_without_key",
+              "tests/test_session_encryption.py::test_session_encryption_fail_without_key",
+              "PASSED"
+            ],
+            [
+              "test_serializer_directly",
+              "tests/test_session_encryption.py::test_serializer_directly",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "tion.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 5 items\n\ntests/test_session_encryption.py::test_session_encryption PASSED         [ 20%]\ntests/test_session_encryption.py::test_session_encryption_different_cookie PASSED [ 40%]\ntests/test_session_encryption.py::test_session_encryption_opaque PASSED  [ 60%]\ntests/test_session_encryption.py::test_session_encryption_fail_without_key PASSED [ 80%]\ntests/test_session_encryption.py::test_serializer_directly PASSED        [100%]\n\n============================== 5 passed in 0.04s ===============================\nTest execution completed!\nHEAD is now at 7522c4bc update env file precedence (#5630)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_session_encryption.py\n/patches/feature4_tests.patch:36: trailing whitespace.\n    \n/patches/feature4_tests.patch:57: trailing whitespace.\n    \n/patches/feature4_tests.patch:64: trailing whitespace.\n    \n/patches/feature4_tests.patch:67: trailing whitespace.\n    assert b\"foo\" not in rv.data \n/patches/feature4_tests.patch:83: trailing whitespace.\n    \nwarning: squelched 5 whitespace errors\nwarning: 10 lines add whitespace errors.\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 4,
+    "features_total": 4,
+    "pairs_with_conflict": 6,
+    "pairs_total": 6,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true
+  },
+  "finished_at": "2026-04-17T21:09:00Z"
+}

@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "This should be extended to support a callable for dynamic formatting of the default value in help text.",
+      "is_pinned": true,
+      "evidence": "test_show_default_callable: verifies that a callable passed to show_default is executed and its output is used in the help text",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The show_default parameter should accept a callable with the signature (Any) -> Optional[str].",
+      "is_pinned": true,
+      "evidence": "test_show_default_callable: uses a function and a lambda that return strings or None",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When a callable is provided, it should be passed the option's default value.",
+      "is_pinned": true,
+      "evidence": "test_show_default_callable: verifies that the help output changes based on the default value passed to the formatter",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the callable returns a string, that string is used as the default value representation in the help text.",
+      "is_pinned": true,
+      "evidence": "test_show_default_callable: asserts that the specific string returned by the callable is present in the help record",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If it returns None, the default value information should be omitted from the help text.",
+      "is_pinned": true,
+      "evidence": "test_show_default_callable: asserts that 'default:' is absent from the help record when the callable returns None",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Furthermore, the automatic string representation of default values should be improved for empty collections and strings when show_default is enabled:",
+      "is_pinned": true,
+      "evidence": "test_show_default_empty_collections: verifies improved formatting for empty lists and tuples",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Empty lists should be represented as [] (previously they might appear as an empty string or result in an empty join).",
+      "is_pinned": true,
+      "evidence": "test_show_default_empty_collections: asserts that an empty list default results in '[default: []]'",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Empty tuples should be represented as ().",
+      "is_pinned": true,
+      "evidence": "test_show_default_empty_collections: asserts that an empty tuple default results in '[default: ()]'",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Empty strings should be represented as \"\".",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case for an option with default=\"\" and show_default=True to verify the help text contains [default: \"\"]."
+    }
+  ],
+  "claims_total": 9,
+  "claims_pinned": 8,
+  "claims_unpinned": 1,
+  "cost": 0.1920255,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

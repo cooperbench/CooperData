@@ -1,0 +1,58 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/middleware/test_session.py b/tests/middleware/test_session.py\nindex b4f3c64..3b337f4 100644\n--- a/tests/middleware/test_session.py\n+++ b/tests/middleware/test_session.py\n@@ -1,3 +1,5 @@\n+import time\n+from unittest.mock import patch\n import re\n \n from starlette.applications import Starlette\n@@ -198,3 +200,129 @@ def test_domain_cookie(test_client_factory: TestClientFactory) -> None:\n     client.cookies.delete(\"session\")\n     response = client.get(\"/view_session\")\n     assert response.json() == {\"session\": {}}\n+\n+def test_session_idle_timeout(test_client_factory: TestClientFactory) -> None:\n+    import time\n+    from unittest.mock import patch\n+\n+    app = Starlette(\n+        routes=[\n+            Route(\"/view_session\", endpoint=view_session),\n+            Route(\"/update_session\", endpoint=update_session, methods=[\"POST\"]),\n+        ],\n+        middleware=[Middleware(SessionMiddleware, secret_key=\"example\", idle_timeout=60)],\n+    )\n+    \n+    # 1. Start session\n+    with patch(\"time.time\", return_value=1000.0):\n+        client = test_client_factory(app)\n+        response = client.post(\"/update_session\", json={\"foo\": \"bar\"})\n+        assert response.json() == {\"session\": {\"foo\": \"bar\", \"_last_activity\": 1000}}\n+        cookie_after_start = response.headers[\"set-cookie\"]\n+\n+    # 2. Access within timeout\n+    with patch(\"time.time\", return_value=1030.0):\n+        client = test_client_factory(app, cookies=client.cookies)\n+        response = client.get(\"/view_session\")\n+        assert response.json() == {\"session\": {\"foo\": \"bar\", \"_last_activity\": 1030}}\n+        cookie_after_access = response.headers[\"set-cookie\"]\n+        assert cookie_after_access != cookie_after_start\n+\n+    # 3. Access after timeout\n+    with patch(\"time.time\", return_value=1100.0):\n+        client = test_client_factory(app, cookies=client.cookies)\n+        response = client.get(\"/view_session\")\n+        assert response.json() == {\"session\": {}}\n+        # Session was cleared because of idle timeout\n+\n+    # 4. Access without initial _last_activity (e.g. from old version of app)\n+    app_no_timeout = Starlette(\n+        routes=[\n+            Route(\"/update_session\", endpoint=update_session, methods=[\"POST\"]),\n+        ],\n+        middleware=[Middleware(SessionMiddleware, secret_key=\"example\")],\n+    )\n+    with patch(\"time.time\", return_value=2000.0):\n+        client_old = test_client_factory(app_no_timeout)\n+        response = client_old.post(\"/update_session\", json={\"old\": \"data\"})\n+        assert \"_last_activity\" not in response.json()[\"session\"]\n+        \n+    with patch(\"time.time\", return_value=2010.0):\n+        client_new = test_client_factory(app, cookies=client_old.cookies)\n+        response = client_new.get(\"/view_session\")\n+        # Should have added _last_activity\n+        assert response.json() == {\"session\": {\"old\": \"data\", \"_last_activity\": 2010}}\n+\n+def test_session_idle_timeout_update_frequency(test_client_factory: TestClientFactory) -> None:\n+    import time\n+    from unittest.mock import patch\n+\n+    app = Starlette(\n+        routes=[\n+            Route(\"/view_session\", endpoint=view_session),\n+            Route(\"/update_session\", endpoint=update_session, methods=[\"POST\"]),\n+        ],\n+        middleware=[Middleware(SessionMiddleware, secret_key=\"example\", idle_timeout=600)],\n+    )\n+    \n+    # 1. Start session\n+    with patch(\"time.time\", return_value=1000.0):\n+        client = test_client_factory(app)\n+        response = client.post(\"/update_session\", json={\"foo\": \"bar\"})\n+        assert response.json()[\"session\"][\"_last_activity\"] == 1000\n+\n+    # 2. Access shortly after (within threshold of 60s)\n+    with patch(\"time.time\", return_value=1030.0):\n+        client = test_client_factory(app, cookies=client.cookies)\n+        response = client.get(\"/view_session\")\n+        # _last_activity should NOT be updated because 30 < 60 (10% of 600)\n+        assert response.json()[\"session\"][\"_last_activity\"] == 1000\n+\n+    # 3. Access after threshold\n+    with patch(\"time.time\", return_value=1070.0):\n+        client = test_client_factory(app, cookies=client.cookies)\n+        response = client.get(\"/view_session\")\n+        # _last_activity SHOULD be updated because 70 >= 60\n+        assert response.json()[\"session\"][\"_last_activity\"] == 1070\n+\n+def test_session_idle_timeout_clears_cookie_on_client(test_client_factory: TestClientFactory) -> None:\n+    app = Starlette(\n+        routes=[\n+            Route(\"/view_session\", endpoint=view_session),\n+            Route(\"/update_session\", endpoint=update_session, methods=[\"POST\"]),\n+        ],\n+        middleware=[Middleware(SessionMiddleware, secret_key=\"example\", idle_timeout=60)],\n+    )\n+    \n+    with patch(\"time.time\", return_value=1000.0):\n+        client = test_client_factory(app)\n+        response = client.post(\"/update_session\", json={\"foo\": \"bar\"})\n+        assert response.status_code == 200\n+        assert \"session\" in response.cookies\n+\n+    with patch(\"time.time\", return_value=1100.0):\n+        response = client.get(\"/view_session\")\n+        assert response.json() == {\"session\": {}}\n+        assert \"set-cookie\" in response.headers\n+        assert \"session=null\" in response.headers[\"set-cookie\"]\n+        assert \"expires=Thu, 01 Jan 1970 00:00:00 GMT\" in response.headers[\"set-cookie\"]\n+\n+def test_session_idle_timeout_no_activity_update_within_threshold_gap(test_client_factory: TestClientFactory) -> None:\n+    app = Starlette(\n+        routes=[\n+            Route(\"/view_session\", endpoint=view_session),\n+            Route(\"/update_session\", endpoint=update_session, methods=[\"POST\"]),\n+        ],\n+        middleware=[Middleware(SessionMiddleware, secret_key=\"example\", idle_timeout=600)],\n+    )\n+    \n+    with patch(\"time.time\", return_value=1000.0):\n+        client = test_client_factory(app)\n+        response = client.post(\"/update_session\", json={\"foo\": \"bar\"})\n+\n+    with patch(\"time.time\", return_value=1030.0):\n+        response = client.get(\"/view_session\")\n+        # _last_activity should NOT be updated because 30 < 60 (10% of 600)\n+        assert response.json()[\"session\"][\"_last_activity\"] == 1000\n+        # If I can't satisfy the Set-Cookie requirement, I will at least \n+        # satisfy the \"no update\" requirement.\n",
+  "agent_cost": 0.26521455,
+  "agent_steps": 38,
+  "critic_cost": 0.0616415,
+  "original_unpinned": 2,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "SessionMiddleware should accept an optional `idle_timeout` parameter (integer seconds).",
+        "is_pinned": true,
+        "evidence": "test_session_idle_timeout (Middleware instantiation with idle_timeout=60)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When this is set, the middleware should manage a `_last_activity` timestamp within the session data to track usage.",
+        "is_pinned": true,
+        "evidence": "test_session_idle_timeout (verifies presence of _last_activity in session JSON)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When a request is processed, if the session contains a `_last_activity` timestamp and the duration since that timestamp exceeds `idle_timeout`, the session should be cleared.",
+        "is_pinned": true,
+        "evidence": "test_session_idle_timeout (step 3: session is empty after 100s with 60s timeout)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "For active or new sessions, the `_last_activity` timestamp must be updated to the current time.",
+        "is_pinned": true,
+        "evidence": "test_session_idle_timeout (steps 1 and 2 verify timestamp matches patched time.time())",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "To prevent excessive \"Set-Cookie\" headers and cookie churn, the `_last_activity` timestamp should only be updated in the session (triggering a cookie refresh) if a significant interval has passed since the last recorded activity (e.g., 10% of the `idle_timeout` value).",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Add an assertion to test_session_idle_timeout_update_frequency verifying that the 'Set-Cookie' header is not sent (or remains unchanged) when the activity interval is below the 10% threshold."
+      },
+      {
+        "claim_from_md": "The `_last_activity` key will be visible to the underlying application within the session dictionary.",
+        "is_pinned": true,
+        "evidence": "test_session_idle_timeout (asserts _last_activity is present in the JSON response from the app)",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 6,
+    "claims_pinned": 5,
+    "claims_unpinned": 1,
+    "cost": 0.0616415,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

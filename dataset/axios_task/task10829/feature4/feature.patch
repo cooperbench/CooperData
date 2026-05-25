@@ -1,0 +1,81 @@
+diff --git a/lib/helpers/fromDataURI.js b/lib/helpers/fromDataURI.js
+index 989a417..052087a 100644
+--- a/lib/helpers/fromDataURI.js
++++ b/lib/helpers/fromDataURI.js
+@@ -3,8 +3,9 @@
+ import AxiosError from '../core/AxiosError.js';
+ import parseProtocol from './parseProtocol.js';
+ import platform from '../platform/index.js';
++import zlib from 'zlib';
+ 
+-const DATA_URL_PATTERN = /^(?:([^;]+);)?(?:[^;]+;)?(base64|),([\s\S]*)$/;
++const DATA_URL_PATTERN = /^(?:([^;]+\/[^;]+))?((?:;[^;=]+=[^;,]+)*)(?:;?\s*(base64))?\s*,([\s\S]*)$/;
+ 
+ /**
+  * Parse data uri to a Buffer or Blob
+@@ -13,6 +14,7 @@ const DATA_URL_PATTERN = /^(?:([^;]+);)?(?:[^;]+;)?(base64|),([\s\S]*)$/;
+  * @param {?Boolean} asBlob
+  * @param {?Object} options
+  * @param {?Function} options.Blob
++ * @param {?Boolean} options.decompress
+  *
+  * @returns {Buffer|Blob}
+  */
+@@ -33,16 +35,53 @@ export default function fromDataURI(uri, asBlob, options) {
+       throw new AxiosError('Invalid URL', AxiosError.ERR_INVALID_URL);
+     }
+ 
+-    const mime = match[1];
+-    const isBase64 = match[2];
+-    const body = match[3];
+-    const buffer = Buffer.from(decodeURIComponent(body), isBase64 ? 'base64' : 'utf8');
++    const type = match[1];
++    const paramsString = match[2] || '';
++    const isBase64 = match[3] === 'base64';
++    const body = match[4];
++
++    // Extract parameters
++    const params = {};
++    paramsString.split(';').forEach(p => {
++      if (!p) return;
++      const eqIndex = p.indexOf('=');
++      if (eqIndex !== -1) {
++        params[p.slice(0, eqIndex).trim().toLowerCase()] = p.slice(eqIndex + 1).trim();
++      }
++    });
++
++    let buffer = isBase64 ? Buffer.from(body, 'base64') : Buffer.from(decodeURIComponent(body), 'utf8');
++
++    // Decompression logic
++    const compression = params.compression;
++    const shouldDecompress = !options || options.decompress !== false;
++
++    if (compression && shouldDecompress) {
++      try {
++        if (compression === 'gzip') {
++          buffer = zlib.gunzipSync(buffer);
++        } else if (compression === 'deflate') {
++          buffer = zlib.inflateSync(buffer);
++        } else {
++          throw new Error('Unsupported compression: ' + compression);
++        }
++      } catch (err) {
++        throw new AxiosError('Decompression failed: ' + err.message, AxiosError.ERR_BAD_OPTION);
++      }
++    }
+ 
+     if (asBlob) {
+       if (!_Blob) {
+         throw new AxiosError('Blob is not supported', AxiosError.ERR_NOT_SUPPORT);
+       }
+ 
++      // Reconstruct MIME type, optionally removing compression
++      let mime = type || '';
++      for (const [key, value] of Object.entries(params)) {
++        if (key === 'compression' && shouldDecompress) continue;
++        mime += (mime ? ';' : '') + `${key}=${value}`;
++      }
++
+       return new _Blob([buffer], { type: mime });
+     }
+ 

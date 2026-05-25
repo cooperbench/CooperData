@@ -1,0 +1,58 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/completions_test.go b/completions_test.go\nindex 1f6d5c2..dad8d30 100644\n--- a/completions_test.go\n+++ b/completions_test.go\n@@ -4015,3 +4015,101 @@ func TestInitDefaultCompletionCmd(t *testing.T) {\n \t\t})\n \t}\n }\n+func TestDisableDefaultCompletion(t *testing.T) {\n+\trootCmd := &Command{\n+\t\tUse: \"root\",\n+\t}\n+\tsubCmd := &Command{\n+\t\tUse: \"sub\",\n+\t\tRun: func(cmd *Command, args []string) {},\n+\t}\n+\trootCmd.AddCommand(subCmd)\n+\n+\t// 1. Test default behavior (not disabled)\n+\t_, comps, directive, err := rootCmd.getCompletions([]string{\"\"})\n+\tif err != nil {\n+\t\tt.Errorf(\"Unexpected error: %v\", err)\n+\t}\n+\tif len(comps) == 0 {\n+\t\tt.Errorf(\"Expected completions, got none\")\n+\t}\n+\n+\t// 2. Test disabled on root (should affect completions for root itself)\n+\trootCmd.CompletionOptions.SetDisableDefaultCompletion(true)\n+\tif !rootCmd.CompletionOptions.DisableDefaultCompletion {\n+\t\tt.Errorf(\"DisableDefaultCompletion should be true\")\n+\t}\n+\n+\t_, comps, directive, err = rootCmd.getCompletions([]string{\"\"})\n+\tif err != nil {\n+\t\tt.Errorf(\"Unexpected error: %v\", err)\n+\t}\n+\tif len(comps) != 0 {\n+\t\tt.Errorf(\"Expected no completions, got %v\", comps)\n+\t}\n+\tif directive != ShellCompDirectiveNoFileComp {\n+\t\tt.Errorf(\"Expected directive %v, got %v\", ShellCompDirectiveNoFileComp, directive)\n+\t}\n+\n+\t// 3. Test disabled on sub (should affect completions for sub)\n+\trootCmd.CompletionOptions.SetDisableDefaultCompletion(false)\n+\tsubCmd.CompletionOptions.SetDisableDefaultCompletion(true)\n+\n+\t// root <TAB> should still suggest \"sub\"\n+\t_, comps, directive, err = rootCmd.getCompletions([]string{\"\"})\n+\tif len(comps) == 0 {\n+\t\tt.Errorf(\"Expected completions (sub), got none\")\n+\t}\n+\n+\t// root sub <TAB> should suggest nothing\n+\t_, comps, directive, err = rootCmd.getCompletions([]string{\"sub\", \"\"})\n+\tif err != nil {\n+\t\tt.Errorf(\"Unexpected error: %v\", err)\n+\t}\n+\tif len(comps) != 0 {\n+\t\tt.Errorf(\"Expected no completions, got %v\", comps)\n+\t}\n+\tif directive != ShellCompDirectiveNoFileComp {\n+\t\tt.Errorf(\"Expected directive %v, got %v\", ShellCompDirectiveNoFileComp, directive)\n+\t}\n+\n+\t// 4. Test Inheritance (Gaps 1, 2, 3)\n+\tchildCmd := subCmd\n+\tgrandchildCmd := &Command{\n+\t\tUse: \"grandchild\",\n+\t\tRun: func(cmd *Command, args []string) {},\n+\t}\n+\tchildCmd.AddCommand(grandchildCmd)\n+\n+\t// Disable on root\n+\trootCmd.CompletionOptions.SetDisableDefaultCompletion(true)\n+\tchildCmd.CompletionOptions.SetDisableDefaultCompletion(false)\n+\n+\t// root child <TAB> -> should be suppressed because root has it disabled\n+\t_, comps, directive, err = rootCmd.getCompletions([]string{\"sub\", \"\"})\n+\tif len(comps) != 0 {\n+\t\tt.Errorf(\"Expected no completions for child when root disabled, got %v\", comps)\n+\t}\n+\n+\t// root child grandchild <TAB> -> should be suppressed because root has it disabled\n+\t_, comps, directive, err = rootCmd.getCompletions([]string{\"sub\", \"grandchild\", \"\"})\n+\tif len(comps) != 0 {\n+\t\tt.Errorf(\"Expected no completions for grandchild when root disabled, got %v\", comps)\n+\t}\n+\n+\t// Test inheritance from middle of the tree\n+\trootCmd.CompletionOptions.SetDisableDefaultCompletion(false)\n+\tchildCmd.CompletionOptions.SetDisableDefaultCompletion(true)\n+\n+\t// root sub <TAB> should be suppressed\n+\t_, comps, directive, err = rootCmd.getCompletions([]string{\"sub\", \"\"})\n+\tif len(comps) != 0 {\n+\t\tt.Errorf(\"Expected no completions for child when child disabled, got %v\", comps)\n+\t}\n+\n+\t// root sub grandchild <TAB> should be suppressed\n+\t_, comps, directive, err = rootCmd.getCompletions([]string{\"sub\", \"grandchild\", \"\"})\n+\tif len(comps) != 0 {\n+\t\tt.Errorf(\"Expected no completions for grandchild when parent child disabled, got %v\", comps)\n+\t}\n+}\n",
+  "agent_cost": 0.15860559999999999,
+  "agent_steps": 40,
+  "critic_cost": 0.058714,
+  "original_unpinned": 3,
+  "refined_unpinned": 3,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "`CompletionOptions` should include a new boolean field `DisableDefaultCompletion`",
+        "is_pinned": true,
+        "evidence": "TestDisableDefaultCompletion: asserts the field value after using the setter.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "and a corresponding setter method `SetDisableDefaultCompletion(bool)`",
+        "is_pinned": true,
+        "evidence": "TestDisableDefaultCompletion: calls the setter and verifies the field update.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When this option is set to `true` on a command, or is set to true on any of its parent commands, the completion engine should return an empty list of completions and the `ShellCompDirectiveNoFileComp` directive.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "The test suite fails to verify that ShellCompDirectiveNoFileComp is returned when completion is suppressed due to a parent command having DisableDefaultCompletion set to true (inheritance case)."
+      },
+      {
+        "claim_from_md": "If a parent has it disabled, all children are affected;",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "The test suite fails to verify that the ShellCompDirectiveNoFileComp directive is applied to children when a parent command has DisableDefaultCompletion set to true."
+      },
+      {
+        "claim_from_md": "if only a child has it disabled, the parent's own completions (like suggesting that child) remain active,",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "The test should explicitly verify that the child command itself is included in the completions returned by the parent, rather than just checking for a non-empty list."
+      },
+      {
+        "claim_from_md": "but completions attempted while \"inside\" that child command are suppressed.",
+        "is_pinned": true,
+        "evidence": "TestDisableDefaultCompletion: verifies both empty list and directive when calling getCompletions on a disabled sub-command.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 6,
+    "claims_pinned": 3,
+    "claims_unpinned": 3,
+    "cost": 0.058714,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

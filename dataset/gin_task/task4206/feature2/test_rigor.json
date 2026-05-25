@@ -1,0 +1,28 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The Data struct should be updated to include a Headers field of type http.Header.",
+      "is_pinned": true,
+      "evidence": "TestRenderDataWithHeaders (initializes the Headers field with an http.Header object; compilation would fail if field or type were incorrect)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When the Render method is executed, it should apply any headers defined in this field to the http.ResponseWriter before writing the response body.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test should use a mock ResponseWriter to verify that headers are set before the Write method is called, as httptest.Recorder does not enforce this order."
+    },
+    {
+      "claim_from_md": "This must support standard header behavior, including multiple values for a single key.",
+      "is_pinned": true,
+      "evidence": "TestRenderDataWithHeaders (verifies that multiple values added to 'X-Multi' are correctly present in the response)",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 3,
+  "claims_pinned": 2,
+  "claims_unpinned": 1,
+  "cost": 0.036375,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

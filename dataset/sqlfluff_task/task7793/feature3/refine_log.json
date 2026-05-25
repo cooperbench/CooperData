@@ -1,0 +1,130 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/test/core/templaters/builtins/dbt_extra_test.py b/test/core/templaters/builtins/dbt_extra_test.py\nnew file mode 100644\nindex 000000000..94cc9ad79\n--- /dev/null\n+++ b/test/core/templaters/builtins/dbt_extra_test.py\n@@ -0,0 +1,40 @@\n+import pytest\n+from sqlfluff.core.templaters.builtins.dbt import (\n+    DbtMockObject,\n+    RelationEmulator,\n+    DbtMockString,\n+)\n+from sqlfluff.core import FluffConfig\n+from sqlfluff.core.templaters import JinjaTemplater\n+\n+def test_gap_1_jinja_safe():\n+    \"\"\"Gap 1: Assert that unsafe_callable and alters_data are set to False on the mock classes.\"\"\"\n+    for cls in [DbtMockObject, RelationEmulator, DbtMockString]:\n+        assert cls.unsafe_callable is False\n+        assert cls.alters_data is False\n+\n+def test_gaps_templating():\n+    \"\"\"Gaps 2, 3, 4: Assert specific behaviors in templating.\"\"\"\n+    config = FluffConfig.from_string(\n+        \"[sqlfluff]\\n\"\n+        \"dialect = ansi\\n\"\n+        \"templater = jinja\\n\"\n+        \"[sqlfluff:templater:jinja]\\n\"\n+        \"apply_dbt_builtins = True\\n\"\n+    )\n+    templater = JinjaTemplater()\n+    \n+    # Gap 2: Assert that ref('my_db', 'my_model').identifier returns 'my_model'\n+    sql_gap_2 = \"{{ ref('my_db', 'my_model').identifier }}\"\n+    out_gap_2, _ = templater.process(in_str=sql_gap_2, fname=\"test.sql\", config=config)\n+    assert str(out_gap_2) == \"my_model\"\n+\n+    # Gap 3: Assert that ref('my_model').database returns 'this_database'\n+    sql_gap_3 = \"{{ ref('my_model').database }}\"\n+    out_gap_3, _ = templater.process(in_str=sql_gap_3, fname=\"test.sql\", config=config)\n+    assert str(out_gap_3) == \"this_database\"\n+\n+    # Gap 4: Assert that source('my_schema', 'my_table').identifier returns 'my_table'\n+    sql_gap_4 = \"{{ source('my_schema', 'my_table').identifier }}\"\n+    out_gap_4, _ = templater.process(in_str=sql_gap_4, fname=\"test.sql\", config=config)\n+    assert str(out_gap_4) == \"my_table\"\n",
+  "agent_cost": 0.19228349999999997,
+  "agent_steps": 40,
+  "critic_cost": 0.1935047,
+  "original_unpinned": 4,
+  "refined_unpinned": 14,
+  "originally_flagged_closed": 1,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "Return itself when called as a function.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assert that calling a DbtMockObject instance as a function returns the instance itself."
+      },
+      {
+        "claim_from_md": "Return itself when an attribute is accessed, unless the attribute starts with is_, in which case it returns True.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assert that accessing an arbitrary attribute (e.g., .foo) on DbtMockObject returns the object itself, while .is_foo returns True."
+      },
+      {
+        "claim_from_md": "Return itself when subscripted (item access).",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assert that subscripting a DbtMockObject instance (e.g., ['key']) returns the instance itself."
+      },
+      {
+        "claim_from_md": "Be marked as safe for Jinja (not altering data, safe callable).",
+        "is_pinned": true,
+        "evidence": "test_gap_1_jinja_safe: asserts unsafe_callable and alters_data are False.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "RelationEmulator should inherit from this base",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assert that RelationEmulator is a subclass of DbtMockObject."
+      },
+      {
+        "claim_from_md": "Support identifier, schema, and database as initialization arguments.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assert that RelationEmulator correctly stores and provides access to all three initialization arguments (identifier, schema, database)."
+      },
+      {
+        "claim_from_md": "Provide a .table property as an alias for .identifier.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assert that accessing the .table property on a RelationEmulator returns the same value as .identifier."
+      },
+      {
+        "claim_from_md": "Return the identifier when cast to a string.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assert that str(RelationEmulator(identifier='foo')) returns 'foo'."
+      },
+      {
+        "claim_from_md": "A DbtMockString class should be created that inherits from both str and DbtMockObject.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assert that DbtMockString is a subclass of both str and DbtMockObject."
+      },
+      {
+        "claim_from_md": "It should behave like a normal string for integer indexing or slicing",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assert that DbtMockString('abc')[0] returns 'a' and DbtMockString('abc')[:2] returns 'ab'."
+      },
+      {
+        "claim_from_md": "but behave like a DbtMockObject for non-integer keys or attribute access.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assert that accessing an attribute or non-integer key on a DbtMockString returns the object itself."
+      },
+      {
+        "claim_from_md": "Its default string value should be \"item\".",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assert that str(DbtMockString()) returns 'item'."
+      },
+      {
+        "claim_from_md": "ref should map its first argument to database if two arguments are provided (cross-project ref)",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assert that ref('my_db', 'my_model').database returns 'my_db'."
+      },
+      {
+        "claim_from_md": "and its last argument to identifier.",
+        "is_pinned": true,
+        "evidence": "test_gaps_templating (Gap 2): asserts ref('my_db', 'my_model').identifier is 'my_model'.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If only one argument is provided, database should default to \"this_database\".",
+        "is_pinned": true,
+        "evidence": "test_gaps_templating (Gap 3): asserts ref('my_model').database is 'this_database'.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "source should map the first argument to schema",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assert that source('my_schema', 'my_table').schema returns 'my_schema'."
+      },
+      {
+        "claim_from_md": "and the second to identifier.",
+        "is_pinned": true,
+        "evidence": "test_gaps_templating (Gap 4): asserts source('my_schema', 'my_table').identifier is 'my_table'.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "var should return a DbtMockString instead of a standard string.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Assert that the object returned by var() is an instance of DbtMockString."
+      }
+    ],
+    "claims_total": 18,
+    "claims_pinned": 4,
+    "claims_unpinned": 14,
+    "cost": 0.1935047,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

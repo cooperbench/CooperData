@@ -1,0 +1,50 @@
+diff --git a/render/render_test.go b/render/render_test.go
+index 40e7e7b..9b2d198 100644
+--- a/render/render_test.go
++++ b/render/render_test.go
+@@ -14,6 +14,7 @@ import (
+ 	"strconv"
+ 	"strings"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/gin-gonic/gin/codec/json"
+ 	testdata "github.com/gin-gonic/gin/testdata/protoexample"
+@@ -652,3 +653,37 @@ func TestRenderWriteError(t *testing.T) {
+ 	require.Error(t, err)
+ 	assert.Equal(t, `write "my-prefix:" error`, err.Error())
+ }
++
++func TestRenderDataFeature(t *testing.T) {
++	t.Run("WithLastModified", func(t *testing.T) {
++		w := httptest.NewRecorder()
++		data := []byte("#!PNG some raw data")
++		lastModified := time.Date(2023, 1, 1, 12, 0, 0, 0, time.UTC)
++
++		err := (Data{
++			ContentType:  "image/png",
++			Data:         data,
++			LastModified: lastModified,
++		}).Render(w)
++
++		require.NoError(t, err)
++		assert.Equal(t, "#!PNG some raw data", w.Body.String())
++		assert.Equal(t, "image/png", w.Header().Get("Content-Type"))
++		assert.Equal(t, lastModified.Format(http.TimeFormat), w.Header().Get("Last-Modified"))
++	})
++
++	t.Run("WithoutLastModified", func(t *testing.T) {
++		w := httptest.NewRecorder()
++		data := []byte("#!PNG some raw data")
++
++		err := (Data{
++			ContentType: "image/png",
++			Data:        data,
++		}).Render(w)
++
++		require.NoError(t, err)
++		assert.Equal(t, "#!PNG some raw data", w.Body.String())
++		assert.Equal(t, "image/png", w.Header().Get("Content-Type"))
++		assert.Empty(t, w.Header().Get("Last-Modified"))
++	})
++}

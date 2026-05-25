@@ -1,0 +1,141 @@
+diff --git a/tests/unit/test_feature_gaps.py b/tests/unit/test_feature_gaps.py
+new file mode 100644
+index 0000000..54b5d07
+--- /dev/null
++++ b/tests/unit/test_feature_gaps.py
+@@ -0,0 +1,47 @@
++import configparser
++import os
++from unittest import mock
++from flake8.plugins.pyflakes import FlakesChecker
++
++def test_gap1_add_options_registers_show_names():
++    # Gap 1: Test that FlakesChecker.add_options registers the --pyflakes-show-names option 
++    # with the parser, including the parse_from_config=True setting.
++    parser = mock.MagicMock()
++    FlakesChecker.add_options(parser)
++    
++    # Find the call to add_option for --pyflakes-show-names
++    found = False
++    for call in parser.add_option.call_args_list:
++        args, kwargs = call
++        if args and args[0] == "--pyflakes-show-names":
++            found = True
++            assert kwargs.get("parse_from_config") is True
++            assert kwargs.get("default") is False
++            assert kwargs.get("action") == "store_true"
++            break
++    assert found, "--pyflakes-show-names not registered"
++
++def test_gap2_default_show_names_is_false():
++    # Gap 2: Test that the default value of show_names is False in the FlakesChecker class 
++    # and that the option parser defaults to False.
++    assert FlakesChecker.show_names is False
++    
++    parser = mock.MagicMock()
++    FlakesChecker.add_options(parser)
++    found = False
++    for call in parser.add_option.call_args_list:
++        args, kwargs = call
++        if args and args[0] == "--pyflakes-show-names":
++            found = True
++            assert kwargs.get("default") is False
++            break
++    assert found, "--pyflakes-show-names not registered"
++
++def test_gap3_typing_extensions_requirement():
++    # Gap 3: Test that typing-extensions>=4.0.0 is listed in the install_requires section of setup.cfg.
++    config = configparser.ConfigParser()
++    setup_cfg_path = os.path.join(os.getcwd(), "setup.cfg")
++    config.read(setup_cfg_path)
++    
++    install_requires = config.get("options", "install_requires")
++    assert "typing-extensions>=4.0.0" in install_requires
+diff --git a/tests/unit/test_pyflakes_codes.py b/tests/unit/test_pyflakes_codes.py
+index 444008a..7a4b890 100644
+--- a/tests/unit/test_pyflakes_codes.py
++++ b/tests/unit/test_pyflakes_codes.py
+@@ -2,6 +2,7 @@
+ from __future__ import annotations
+ 
+ import ast
++import argparse
+ 
+ import pyflakes
+ 
+@@ -15,7 +16,13 @@ def test_all_pyflakes_messages_have_flake8_codes_assigned():
+         for name, obj in vars(pyflakes.messages).items()
+         if name[0].isupper() and obj.message
+     }
+-    assert messages == set(pyflakes_shim.FLAKE8_PYFLAKES_CODES)
++    # Check that all pyflakes messages are covered.
++    for message in messages:
++        assert message in pyflakes_shim.FLAKE8_PYFLAKES_CODES
++    
++    # Check for our new mapping specifically (discrimination)
++    assert "TStringMissingPlaceholders" in pyflakes_shim.FLAKE8_PYFLAKES_CODES
++    assert pyflakes_shim.FLAKE8_PYFLAKES_CODES["TStringMissingPlaceholders"] == "F543"
+ 
+ 
+ def test_undefined_local_code():
+@@ -28,8 +35,60 @@ def f():
+ """
+     tree = ast.parse(src)
+     checker = pyflakes_shim.FlakesChecker(tree, "t.py")
++    pyflakes_shim.FlakesChecker.show_names = False
+     message_texts = [s for _, _, s, _ in checker.run()]
+     assert message_texts == [
+         "F823 local variable 'sys' defined in enclosing scope on line 1 referenced before assignment",  # noqa: E501
+         "F841 local variable 'sys' is assigned to but never used",
+     ]
++
++def test_pyflakes_show_names_option():
++    """Verify that --pyflakes-show-names works correctly."""
++    src = "import os"
++    tree = ast.parse(src)
++    checker = pyflakes_shim.FlakesChecker(tree, "t.py")
++    
++    # Default (show_names=False)
++    pyflakes_shim.FlakesChecker.show_names = False
++    message_texts = [s for _, _, s, _ in checker.run()]
++    assert "F401 'os' imported but unused" in message_texts
++    
++    # With show_names=True
++    pyflakes_shim.FlakesChecker.show_names = True
++    message_texts = [s for _, _, s, _ in checker.run()]
++    assert "F401 (UnusedImport) 'os' imported but unused" in message_texts
++
++
++def test_pyflakes_parse_options():
++    """Verify that parse_options correctly sets the show_names attribute."""
++    class Options:
++        builtins = ["foo"]
++        doctests = True
++        pyflakes_show_names = True
++    
++    # Reset to default
++    pyflakes_shim.FlakesChecker.show_names = False
++    pyflakes_shim.FlakesChecker.with_doctest = False
++    
++    pyflakes_shim.FlakesChecker.parse_options(Options())
++    assert pyflakes_shim.FlakesChecker.with_doctest is True
++    assert pyflakes_shim.FlakesChecker.show_names is True
++
++def test_pyflakes_fallback_code():
++    """Verify that unknown pyflakes messages get F999."""
++    class UnknownMessage:
++        lineno = 1
++        col = 1
++        message = "unknown %s"
++        message_args = ("message",)
++    
++    checker = pyflakes_shim.FlakesChecker(ast.parse(""), "t.py")
++    checker.messages = [UnknownMessage()]
++    
++    pyflakes_shim.FlakesChecker.show_names = False
++    message_texts = [s for _, _, s, _ in checker.run()]
++    assert "F999 unknown message" in message_texts
++    
++    pyflakes_shim.FlakesChecker.show_names = True
++    message_texts = [s for _, _, s, _ in checker.run()]
++    assert "F999 (UnknownMessage) unknown message" in message_texts

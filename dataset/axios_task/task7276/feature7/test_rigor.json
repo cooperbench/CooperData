@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "settle should be updated to support asynchronous validateStatus functions.",
+      "is_pinned": true,
+      "evidence": "resolves when validateStatus returns a Promise that resolves to true",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the return value of validateStatus is a Promise (or \"thenable\"), the request resolution must wait for that Promise to settle.",
+      "is_pinned": true,
+      "evidence": "rejects with an AxiosError when validateStatus returns a Promise that resolves to false (verifies that the resolution waits for the boolean value rather than resolving immediately on the truthy Promise object)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If validateStatus returns true (or a Promise resolving to true), the request should resolve with the response.",
+      "is_pinned": true,
+      "evidence": "resolves when validateStatus returns a Promise that resolves to true",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If validateStatus returns false (or a Promise resolving to false), the request should reject with an AxiosError.",
+      "is_pinned": true,
+      "evidence": "rejects with an AxiosError when validateStatus returns a Promise that resolves to false",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If validateStatus throws an error synchronously, or returns a Promise that rejects, the request should reject with that specific error.",
+      "is_pinned": true,
+      "evidence": "rejects when validateStatus returns a Promise that rejects",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The existing logic for AxiosError codes must be preserved: when validation fails, status codes in the 4xx range should result in ERR_BAD_REQUEST and 5xx should result in ERR_BAD_RESPONSE.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case where a 4xx status code (e.g., 400) results in an AxiosError with code ERR_BAD_REQUEST."
+    },
+    {
+      "claim_from_md": "The implementation should safely handle cases where response.config is missing.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case where the response object passed to settle does not contain a config property."
+    }
+  ],
+  "claims_total": 7,
+  "claims_pinned": 5,
+  "claims_unpinned": 2,
+  "cost": 0.19209,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -1,0 +1,44 @@
+diff --git a/tests/test_get_fold_utc.py b/tests/test_get_fold_utc.py
+new file mode 100644
+index 0000000..502645f
+--- /dev/null
++++ b/tests/test_get_fold_utc.py
+@@ -0,0 +1,38 @@
++import pytest
++import arrow
++from datetime import datetime
++from dateutil import tz
++
++class TestGetFoldUTC:
++
++    def test_get_timestamp_default_utc(self):
++        arw = arrow.get(0)
++        assert arw.tzinfo == tz.tzutc()
++        assert arw.year == 1970
++        assert arw.month == 1
++        assert arw.day == 1
++        assert arw.hour == 0
++
++    def test_get_timestamp_with_fold(self):
++        tz_us = tz.gettz("US/Eastern")
++        t_fold1 = 1699165800 
++        arw_0 = arrow.get(t_fold1, tzinfo=tz_us, fold=0)
++        assert arw_0.fold == 0
++        arw_1 = arrow.get(t_fold1, tzinfo=tz_us, fold=1)
++        assert arw_1.fold == 1
++
++    def test_get_invalid_fold(self):
++        with pytest.raises(ValueError, match="fold must be"):
++            arrow.get(1699165800, fold=2)
++
++    def test_fromtimestamp_default_utc(self):
++        arw = arrow.Arrow.fromtimestamp(0)
++        assert arw.tzinfo == tz.tzutc()
++
++    def test_fromtimestamp_with_fold(self):
++        tz_us = tz.gettz("US/Eastern")
++        t_fold1 = 1699165800
++        arw_0 = arrow.Arrow.fromtimestamp(t_fold1, tzinfo=tz_us, fold=0)
++        assert arw_0.fold == 0
++        arw_1 = arrow.Arrow.fromtimestamp(t_fold1, tzinfo=tz_us, fold=1)
++        assert arw_1.fold == 1

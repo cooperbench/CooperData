@@ -1,0 +1,39 @@
+diff --git a/context_test.go b/context_test.go
+index 3080015..d0cd182 100644
+--- a/context_test.go
++++ b/context_test.go
+@@ -3708,3 +3708,34 @@ func BenchmarkGetMapFromFormData(b *testing.B) {
+ 		})
+ 	}
+ }
++
++func TestContextClientIPWithTrustedProxyHeader(t *testing.T) {
++	c, _ := CreateTestContext(httptest.NewRecorder())
++	c.Request, _ = http.NewRequest(http.MethodPost, "/", nil)
++	c.Request.RemoteAddr = "1.1.1.1:1234"
++	c.engine.ForwardedByClientIP = true
++	c.engine.RemoteIPHeaders = []string{"X-Forwarded-For"}
++	c.engine.TrustedProxyHeader = "X-Proxy-Token"
++	c.engine.TrustedProxyValue = "secret"
++	c.engine.SetTrustedProxies(nil) // Important: don't trust everything by default
++
++	// 1. Untrusted proxy, no token
++	c.Request.Header.Set("X-Forwarded-For", "2.2.2.2")
++	assert.Equal(t, "1.1.1.1", c.ClientIP())
++
++	// 2. Untrusted proxy, wrong token
++	c.Request.Header.Set("X-Proxy-Token", "wrong")
++	assert.Equal(t, "1.1.1.1", c.ClientIP())
++
++	// 3. Untrusted proxy, correct token
++	c.Request.Header.Set("X-Proxy-Token", "secret")
++	assert.Equal(t, "2.2.2.2", c.ClientIP())
++
++	// 4. Correct token, but ForwardedByClientIP is false
++	c.engine.ForwardedByClientIP = false
++	assert.Equal(t, "1.1.1.1", c.ClientIP())
++
++	// 5. Default behavior - No TrustedProxyHeader set
++	c.engine.TrustedProxyHeader = ""
++	assert.Equal(t, "1.1.1.1", c.ClientIP())
++}

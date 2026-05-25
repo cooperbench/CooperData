@@ -1,0 +1,92 @@
+diff --git a/tests/test_issue_subfeature3.py b/tests/test_issue_subfeature3.py
+new file mode 100644
+index 0000000..12cfb8c
+--- /dev/null
++++ b/tests/test_issue_subfeature3.py
+@@ -0,0 +1,86 @@
++from typing import Protocol
++from typeguard import check_type, TypeCheckError
++import pytest
++from inspect import Parameter
++
++class MyProtocol(Protocol):
++    def foo(self, *, x: int) -> None: ...
++
++class MySubject:
++    def foo(self, x: int = 1) -> None: ...
++
++def test_pos_or_kw_satisfying_kwonly():
++    """Test that a POSITIONAL_OR_KEYWORD parameter in a subject can satisfy a KEYWORD_ONLY parameter in a protocol."""
++    # Subject: def foo(self, x: int = 1) -> None (POSITIONAL_OR_KEYWORD)
++    # Protocol: def foo(self, *, x: int) -> None (KEYWORD_ONLY)
++    # This should pass.
++    check_type(MySubject(), MyProtocol)
++
++def test_extra_mandatory_kwonly_is_flagged():
++    """Test that mandatory keyword-only arguments in the subject not present in the protocol are flagged."""
++    class ExtraKwProtocol(Protocol):
++        def foo(self, x: int) -> None: ...
++
++    class ExtraKwSubject:
++        def foo(self, x: int, *, y: int) -> None: ...
++
++    with pytest.raises(TypeCheckError, match="has mandatory keyword-only arguments not present in the protocol: y"):
++        check_type(ExtraKwSubject(), ExtraKwProtocol)
++
++def test_extra_optional_kwonly_is_not_flagged():
++    """Test that optional keyword-only arguments in the subject not present in the protocol are not flagged."""
++    class OptKwProtocol(Protocol):
++        def foo(self, x: int) -> None: ...
++
++    class OptKwSubject:
++        def foo(self, x: int, *, y: int = 5) -> None: ...
++
++    check_type(OptKwSubject(), OptKwProtocol)
++
++def test_pos_or_kw_as_extra_mandatory_is_flagged():
++    """Test that a mandatory POSITIONAL_OR_KEYWORD argument in the subject that is extra (not in protocol) is flagged."""
++    class ExtraPosProtocol(Protocol):
++        def foo(self) -> None: ...
++
++    class ExtraPosSubject:
++        def foo(self, x: int) -> None: ...
++
++    # x is POSITIONAL_OR_KEYWORD. 
++    # It is not in protocol_pos_args (empty)
++    # It is not in protocol_kwonlyargs (empty)
++    # It is mandatory.
++    with pytest.raises(TypeCheckError, match="has too many mandatory positional arguments"):
++        check_type(ExtraPosSubject(), ExtraPosProtocol)
++
++def test_subject_pos_or_kw_matches_protocol_pos_or_kw_no_extra_flag():
++    """Test that a subject POSITIONAL_OR_KEYWORD argument matching a protocol POSITIONAL_OR_KEYWORD argument is not flagged as an extra keyword-only argument."""
++    class PosOrKwProtocol(Protocol):
++        def foo(self, x: int) -> None: ...
++
++    class PosOrKwSubject:
++        def foo(self, x: int) -> None: ...
++
++    check_type(PosOrKwSubject(), PosOrKwProtocol)
++
++def test_missing_kwonly_is_still_flagged():
++    """Test that missing keyword-only arguments are still flagged."""
++    class MissingKwProtocol(Protocol):
++        def foo(self, *, x: int) -> None: ...
++
++    class MissingKwSubject:
++        def foo(self) -> None: ...
++
++    with pytest.raises(TypeCheckError, match="is missing keyword-only arguments: x"):
++        check_type(MissingKwSubject(), MissingKwProtocol)
++
++def test_empty_params_crash_fix():
++    """Verify that the crash on methods with no positional parameters is fixed."""
++    class MyProtocol(Protocol):
++        def foo(self) -> None: ...
++
++    class MySubject:
++        foo = lambda: None
++
++    # This would have crashed with IndexError: pop from empty list before the fix
++    check_type(MySubject(), MyProtocol)
++

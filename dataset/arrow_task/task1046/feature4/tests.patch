@@ -1,0 +1,86 @@
+diff --git a/tests/test_slovenian_plural.py b/tests/test_slovenian_plural.py
+new file mode 100644
+index 0000000..0e9c0d7
+--- /dev/null
++++ b/tests/test_slovenian_plural.py
+@@ -0,0 +1,80 @@
++import pytest
++import arrow
++from arrow import locales
++
++class TestSlovenianPlural:
++    def test_slovenian_plural_keys(self):
++        locale = locales.get_locale("sl")
++        assert locale._get_plural_key(1) == "one"
++        assert locale._get_plural_key(2) == "two"
++        assert locale._get_plural_key(3) == "few"
++        assert locale._get_plural_key(4) == "few"
++        assert locale._get_plural_key(5) == "other"
++        assert locale._get_plural_key(101) == "one"
++        assert locale._get_plural_key(102) == "two"
++        assert locale._get_plural_key(103) == "few"
++        assert locale._get_plural_key(104) == "few"
++        assert locale._get_plural_key(105) == "other"
++
++    def test_slovenian_humanize(self):
++        now = arrow.utcnow()
++        
++        assert now.shift(hours=-1).humanize(locale="sl", granularity="hour") == "pred 1 uro"
++        assert now.shift(hours=-2).humanize(locale="sl", granularity="hour") == "pred 2 uri"
++        assert now.shift(hours=-3).humanize(locale="sl", granularity="hour") == "pred 3 ure"
++        assert now.shift(hours=-4).humanize(locale="sl", granularity="hour") == "pred 4 ure"
++        assert now.shift(hours=-5).humanize(locale="sl", granularity="hour") == "pred 5 ur"
++        assert now.shift(hours=-101).humanize(locale="sl", granularity="hour") == "pred 101 uro"
++        assert now.shift(hours=-102).humanize(locale="sl", granularity="hour") == "pred 102 uri"
++
++    def test_custom_locale_with_post_process(self):
++        class PostProcessLocale(locales.EnglishLocale):
++            names = []
++            def _post_process(self, humanized):
++                return humanized.upper()
++        
++        locale = PostProcessLocale()
++        assert locale.describe("hour", delta=1) == "IN AN HOUR"
++        assert locale.describe("hour", delta=1, only_distance=True) == "AN HOUR"
++
++    def test_custom_locale_with_mapping(self):
++        class MappingLocale(locales.EnglishLocale):
++            names = []
++            timeframes = {
++                "hour": {"one": "one lonely hour", "other": "{0} hours together"}
++            }
++        
++        locale = MappingLocale()
++        assert locale.describe("hour", delta=1, only_distance=True) == "one lonely hour"
++        assert locale.describe("hour", delta=2, only_distance=True) == "2 hours together"
++
++    def test_custom_locale_with_callable(self):
++        class CallableLocale(locales.EnglishLocale):
++            names = []
++            timeframes = {
++                "hour": lambda n: f"exactly {n} hours"
++            }
++        
++        locale = CallableLocale()
++        assert locale.describe("hour", delta=1, only_distance=True) == "exactly 1 hours"
++        assert locale.describe("hour", delta=5, only_distance=True) == "exactly 5 hours"
++
++    def test_default_plural_key(self):
++        locale = locales.EnglishLocale()
++        assert locale._get_plural_key(1) == "one"
++        assert locale._get_plural_key(2) == "other"
++        assert locale._get_plural_key(0) == "other"
++
++    def test_default_post_process(self):
++        locale = locales.EnglishLocale()
++        assert locale._post_process("test") == "test"
++
++    def test_mapping_other_fallback(self):
++        class MappingLocale(locales.EnglishLocale):
++            names = []
++            timeframes = {
++                "hour": {"one": "one hour", "other": "many hours"}
++            }
++        locale = MappingLocale()
++        # n=2 should use 'other'
++        assert locale.describe("hour", delta=2, only_distance=True) == "many hours"

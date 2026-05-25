@@ -1,0 +1,202 @@
+diff --git a/fix_core.py b/fix_core.py
+new file mode 100644
+index 0000000..6c17ba5
+--- /dev/null
++++ b/fix_core.py
+@@ -0,0 +1,113 @@
++import sys
++
++with open('pyparsing/core.py', 'r') as f:
++    content = f.read()
++
++# Docs
++old_docs = '     - match_string - string to be matched'
++new_docs = """     - similarity_func - a callable taking two strings and returning a float similarity score
++     - min_similarity - (default=0.7) minimum similarity score required for a match
++     - match_string - string to be matched"""
++content = content.replace(old_docs, new_docs)
++
++# Init
++old_init = """    def __init__(
++        self, match_string: str, max_mismatches: int = None, *, maxMismatches: int = 1
++    ):
++        maxMismatches = max_mismatches if max_mismatches is not None else maxMismatches
++        super().__init__()
++        self.match_string = match_string
++        self.maxMismatches = maxMismatches
++        self.errmsg = "Expected {!r} (with up to {} mismatches)".format(
++            self.match_string, self.maxMismatches
++        )
++        self.mayIndexError = False
++        self.mayReturnEmpty = False"""
++
++new_init = """    def __init__(
++        self,
++        match_string: str,
++        max_mismatches: int = None,
++        *,
++        maxMismatches: int = 1,
++        similarity_func: Callable[[str, str], float] = None,
++        min_similarity: float = 0.7,
++    ):
++        maxMismatches = max_mismatches if max_mismatches is not None else maxMismatches
++        super().__init__()
++        self.match_string = match_string
++        self.maxMismatches = maxMismatches
++        self.similarity_func = similarity_func
++        self.min_similarity = min_similarity
++        self.errmsg = "Expected {!r} (with up to {} mismatches)".format(
++            self.match_string, self.maxMismatches
++        )
++        self.mayIndexError = False
++        self.mayReturnEmpty = False"""
++
++content = content.replace(old_init, new_init)
++
++# ParseImpl
++old_parseImpl = """    def parseImpl(self, instring, loc, doActions=True):
++        start = loc
++        instrlen = len(instring)
++        maxloc = start + len(self.match_string)
++
++        if maxloc <= instrlen:
++            match_string = self.match_string
++            match_stringloc = 0
++            mismatches = []
++            maxMismatches = self.maxMismatches
++
++            for match_stringloc, s_m in enumerate(
++                zip(instring[loc:maxloc], match_string)
++            ):
++                src, mat = s_m
++                if src != mat:
++                    mismatches.append(match_stringloc)
++                    if len(mismatches) > maxMismatches:
++                        break
++            else:
++                loc = start + match_stringloc + 1
++                results = ParseResults([instring[start:loc]])
++                results["original"] = match_string
++                results["mismatches"] = mismatches
++                return loc, results
++
++        raise ParseException(instring, loc, self.errmsg, self)"""
++
++new_parseImpl = """    def parseImpl(self, instring, loc, doActions=True):
++        match_string = self.match_string
++        maxMismatches = self.maxMismatches
++        maxloc = loc + len(match_string)
++        if maxloc <= len(instring):
++            candidate = instring[loc:maxloc]
++            if self.similarity_func is not None:
++                score = self.similarity_func(candidate, match_string)
++                if score >= self.min_similarity:
++                    results = ParseResults([candidate])
++                    results["mismatches"] = []
++                    results["original"] = match_string
++                    return maxloc, results
++            else:
++                mismatches = []
++                for match_stringloc, s_m in enumerate(
++                    zip(candidate, match_string)
++                ):
++                    src, mat = s_m
++                    if src != mat:
++                        mismatches.append(match_stringloc)
++                        if len(mismatches) > maxMismatches:
++                            break
++                else:
++                    results = ParseResults([candidate])
++                    results["mismatches"] = mismatches
++                    results["original"] = match_string
++                    return maxloc, results
++
++        raise ParseException(instring, loc, self.errmsg, self)"""
++
++content = content.replace(old_parseImpl, new_parseImpl)
++
++with open('pyparsing/core.py', 'w') as f:
++    f.write(content)
+diff --git a/pyparsing/core.py b/pyparsing/core.py
+index 1bb13b8..1d4fbc3 100644
+--- a/pyparsing/core.py
++++ b/pyparsing/core.py
+@@ -2412,12 +2412,20 @@ class CloseMatch(Token):
+     """
+ 
+     def __init__(
+-        self, match_string: str, max_mismatches: int = None, *, maxMismatches: int = 1
++        self,
++        match_string: str,
++        max_mismatches: int = None,
++        *,
++        maxMismatches: int = 1,
++        similarity_func: Callable[[str, str], float] = None,
++        min_similarity: float = 0.7,
+     ):
+         maxMismatches = max_mismatches if max_mismatches is not None else maxMismatches
+         super().__init__()
+         self.match_string = match_string
+         self.maxMismatches = maxMismatches
++        self.similarity_func = similarity_func
++        self.min_similarity = min_similarity
+         self.errmsg = "Expected {!r} (with up to {} mismatches)".format(
+             self.match_string, self.maxMismatches
+         )
+@@ -2428,30 +2436,33 @@ class CloseMatch(Token):
+         return "{}:{!r}".format(type(self).__name__, self.match_string)
+ 
+     def parseImpl(self, instring, loc, doActions=True):
+-        start = loc
+-        instrlen = len(instring)
+-        maxloc = start + len(self.match_string)
+-
+-        if maxloc <= instrlen:
+-            match_string = self.match_string
+-            match_stringloc = 0
+-            mismatches = []
+-            maxMismatches = self.maxMismatches
+-
+-            for match_stringloc, s_m in enumerate(
+-                zip(instring[loc:maxloc], match_string)
+-            ):
+-                src, mat = s_m
+-                if src != mat:
+-                    mismatches.append(match_stringloc)
+-                    if len(mismatches) > maxMismatches:
+-                        break
++        match_string = self.match_string
++        maxMismatches = self.maxMismatches
++        maxloc = loc + len(match_string)
++        if maxloc <= len(instring):
++            candidate = instring[loc:maxloc]
++            if self.similarity_func is not None:
++                score = self.similarity_func(candidate, match_string)
++                if score >= self.min_similarity:
++                    results = ParseResults([candidate])
++                    results["mismatches"] = []
++                    results["original"] = match_string
++                    return maxloc, results
+             else:
+-                loc = start + match_stringloc + 1
+-                results = ParseResults([instring[start:loc]])
+-                results["original"] = match_string
+-                results["mismatches"] = mismatches
+-                return loc, results
++                mismatches = []
++                for match_stringloc, s_m in enumerate(
++                    zip(candidate, match_string)
++                ):
++                    src, mat = s_m
++                    if src != mat:
++                        mismatches.append(match_stringloc)
++                        if len(mismatches) > maxMismatches:
++                            break
++                else:
++                    results = ParseResults([candidate])
++                    results["mismatches"] = mismatches
++                    results["original"] = match_string
++                    return maxloc, results
+ 
+         raise ParseException(instring, loc, self.errmsg, self)
+ 

@@ -1,0 +1,110 @@
+diff --git a/tests/test_gaps.py b/tests/test_gaps.py
+new file mode 100644
+index 0000000..8c5125d
+--- /dev/null
++++ b/tests/test_gaps.py
+@@ -0,0 +1,59 @@
++from arrow import locales
++
++class TestGaps:
++    def test_gap1_custom_locales_handle_compact(self):
++        # Locales with custom implementations of _format_timeframe or _format_relative
++        # must be updated to accept the new 'compact' parameter.
++        
++        test_locales = ["si", "am", "fi", "ar"]
++        for locale_name in test_locales:
++            locale = locales.get_locale(locale_name)
++            # This should not raise TypeError.
++            # Against a stub where compact is not an argument, this will fail.
++            result = locale.describe("minute", delta=-1, compact=True)
++            assert result is not None
++
++    def test_gap2_greek_compact_all_units(self):
++        el = locales.get_locale("el")
++        
++        # timeframe units to test for compact implementation
++        test_cases = [
++            ("now", 0, "τώρα"),
++            ("second", -1, "1δ"),
++            ("second", 1, "σε 1δ"),
++            ("seconds", -2, "2δ"),
++            ("minute", -1, "1λ"),
++            ("minutes", -2, "2λ"),
++            ("hour", -1, "1ω"),
++            ("hours", -2, "2ω"),
++            ("day", -1, "1ημ"),
++            ("days", -2, "2ημ"),
++            ("week", -1, "1εβδ"),
++            ("weeks", -2, "2εβδ"),
++            ("month", -1, "1μ"),
++            ("months", -2, "2μ"),
++            ("year", -1, "1έ"),
++            ("years", -2, "2έ"),
++        ]
++        
++        for timeframe, delta, expected in test_cases:
++            assert el.describe(timeframe, delta=delta, compact=True) == expected
++
++    def test_gap3_greek_month_abbreviations(self):
++        el = locales.get_locale("el")
++        expected_abbreviations = [
++            "",
++            "Ιαν.",
++            "Φεβ.",
++            "Μαρ.",
++            "Απρ.",
++            "Μαΐ.",
++            "Ιουν.",
++            "Ιουλ.",
++            "Αυγ.",
++            "Σεπτ.",
++            "Οκτ.",
++            "Νοεμ.",
++            "Δεκ.",
++        ]
++        assert el.month_abbreviations == expected_abbreviations
+diff --git a/tests/test_locales.py b/tests/test_locales.py
+index cd14274..b24bdf5 100644
+--- a/tests/test_locales.py
++++ b/tests/test_locales.py
+@@ -3178,3 +3178,40 @@ class TestUzbekLocale:
+         assert self.locale._format_timeframe("months", 11) == "11 oy"
+         assert self.locale._format_timeframe("year", 1) == "bir yil"
+         assert self.locale._format_timeframe("years", 12) == "12 yil"
++
++class TestCompactRelative:
++    def test_greek_compact_relative(self):
++        el = locales.get_locale("el")
++        
++        # Test default (not compact)
++        assert el.describe("minute", delta=-1) == "ένα λεπτό πριν"
++        assert el.describe("minute", delta=1) == "σε ένα λεπτό"
++        
++        # Test compact
++        assert el.describe("minute", delta=-1, compact=True) == "1λ"
++        assert el.describe("minute", delta=1, compact=True) == "σε 1λ"
++        
++        assert el.describe("hours", delta=-5, compact=True) == "5ω"
++        assert el.describe("day", delta=-1, compact=True) == "1ημ"
++
++    def test_describe_multi_compact(self):
++        el = locales.get_locale("el")
++        # 2 hours and 11 seconds -> "2 ώρες και 11 δευτερόλεπτα πριν"
++        # multi: [('hours', -2), ('seconds', -11)]
++        
++        # Default
++        assert el.describe_multi([('hours', -2), ('seconds', -11)]) == "2 ώρες και 11 δευτερόλεπτα πριν"
++        
++        # Compact
++        assert el.describe_multi([('hours', -2), ('seconds', -11)], compact=True) == "2ω και 11δ"
++
++    def test_base_locale_fallback(self):
++        en = locales.get_locale("en")
++        # English doesn't have compact_past/future/timeframes defined by default
++        # It should fall back to normal.
++        assert en.describe("minute", delta=-1, compact=True) == "a minute ago"
++        
++    def test_greek_month_abbreviations_with_dots(self):
++        el = locales.get_locale("el")
++        assert el.month_abbreviations[1] == "Ιαν."
++        assert el.month_abbreviations[5] == "Μαΐ."

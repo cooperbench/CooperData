@@ -1,0 +1,184 @@
+diff --git a/tests/test_feature_gaps.py b/tests/test_feature_gaps.py
+new file mode 100644
+index 0000000..5063bdd
+--- /dev/null
++++ b/tests/test_feature_gaps.py
+@@ -0,0 +1,97 @@
++import time
++from urllib.parse import parse_qsl
++from unittest import TestCase
++from unittest.mock import MagicMock
++from oauthlib.oauth1.rfc5849.request_validator import RequestValidator
++from oauthlib.oauth1.rfc5849.endpoints.access_token import AccessTokenEndpoint
++from oauthlib.oauth1.rfc5849 import errors
++from oauthlib.common import Request
++
++class TestFeatureGaps(TestCase):
++    def test_request_validator_defaults(self):
++        # Gap 1: enforce_custom_validation: A property (defaulting to False)
++        # Gap 2: validate_custom_parameters(request): A method (defaulting to True)
++        # Gap 3: get_extra_access_token_data(request): A method (defaulting to {})
++        # Gap 4: get_extra_error_parameters(error, request): A method (defaulting to {})
++        validator = RequestValidator()
++        self.assertFalse(validator.enforce_custom_validation)
++        self.assertTrue(validator.validate_custom_parameters(None))
++        self.assertEqual(validator.get_extra_access_token_data(None), {})
++        self.assertEqual(validator.get_extra_error_parameters(None, None), {})
++
++    def test_validator_log_custom(self):
++        # Gap 5: Its result should be recorded in request.validator_log['custom']
++        # and included in the final aggregate validity check.
++        validator = MagicMock(spec=RequestValidator)
++        validator.enforce_custom_validation = False
++        validator.check_request_token.return_value = True
++        validator.check_verifier.return_value = True
++        validator.validate_timestamp_and_nonce.return_value = True
++        validator.validate_client_key.return_value = True
++        validator.validate_request_token.return_value = True
++        validator.validate_verifier.return_value = True
++        validator.check_client_key.return_value = True
++        validator.check_nonce.return_value = True
++        validator.allowed_signature_methods = ['HMAC-SHA1']
++        validator.timestamp_lifetime = 600
++        
++        # Here we set validate_custom_parameters to return a specific value
++        validator.validate_custom_parameters.return_value = "custom_result"
++        
++        endpoint = AccessTokenEndpoint(validator)
++        endpoint._check_signature = MagicMock(return_value=True)
++        
++        request = Request('https://i.b/access_token')
++        request.client_key = 'ckckckckckckckckckck'
++        request.resource_owner_key = 'rokrokrokrokrokrokrok'
++        request.verifier = 'vvvvvvvvvvvvvvvvvvvv'
++        request.timestamp = str(int(time.time()))
++        request.nonce = 'nnnnnnnnnnnnnnnnnnnn'
++        request.signature = 's'
++        request.signature_method = 'HMAC-SHA1'
++        request.oauth_params = {}
++        
++        valid, req = endpoint.validate_access_token_request(request)
++        
++        self.assertEqual(req.validator_log['custom'], "custom_result")
++        self.assertTrue(valid)
++        
++        # Included in aggregate validity check
++        # Since all other are True, if custom is False, valid should be False.
++        validator.validate_custom_parameters.return_value = False
++        valid, req = endpoint.validate_access_token_request(request)
++        self.assertFalse(valid)
++        self.assertFalse(req.validator_log['custom'])
++
++    def test_create_access_token_merges_extra_data_before_save(self):
++        # Gap 6: create_access_token should merge the dictionary returned by 
++        # get_extra_access_token_data into the token credentials before 
++        # saving and returning them.
++        validator = MagicMock(spec=RequestValidator)
++        validator.get_realms.return_value = ['realm1']
++        validator.get_extra_access_token_data.return_value = {'extra_key': 'extra_val'}
++        
++        endpoint = AccessTokenEndpoint(validator)
++        endpoint.token_generator = MagicMock(side_effect=['token', 'secret'])
++        
++        request = MagicMock(spec=Request)
++        request.resource_owner_key = 'rok'
++        
++        credentials = {'cred_key': 'cred_val'}
++        
++        token_body = endpoint.create_access_token(request, credentials)
++        
++        # Check that save_access_token was called with the merged data
++        args, kwargs = validator.save_access_token.call_args
++        saved_token = args[0]
++        
++        self.assertEqual(saved_token['oauth_token'], 'token')
++        self.assertEqual(saved_token['oauth_token_secret'], 'secret')
++        self.assertEqual(saved_token['oauth_authorized_realms'], 'realm1')
++        self.assertEqual(saved_token['cred_key'], 'cred_val')
++        self.assertEqual(saved_token['extra_key'], 'extra_val')
++        
++        # Also check return value
++        decoded = dict(parse_qsl(token_body))
++        self.assertEqual(decoded['extra_key'], 'extra_val')
++        self.assertEqual(decoded['cred_key'], 'cred_val')
+diff --git a/tests/test_new_feature.py b/tests/test_new_feature.py
+new file mode 100644
+index 0000000..53bece9
+--- /dev/null
++++ b/tests/test_new_feature.py
+@@ -0,0 +1,75 @@
++from unittest import TestCase
++from unittest.mock import MagicMock, PropertyMock
++import time
++from oauthlib.oauth1.rfc5849.endpoints.access_token import AccessTokenEndpoint
++from oauthlib.oauth1.rfc5849.request_validator import RequestValidator
++from oauthlib.oauth1.rfc5849 import errors
++from oauthlib.common import Request
++
++class NewFeatureTests(TestCase):
++    def setUp(self):
++        self.validator = MagicMock(spec=RequestValidator)
++        type(self.validator).enforce_ssl = PropertyMock(return_value=True)
++        type(self.validator).enforce_custom_validation = PropertyMock(return_value=False)
++        self.validator.validate_custom_parameters.return_value = True
++        self.validator.get_extra_access_token_data.return_value = {}
++        self.validator.get_extra_error_parameters.return_value = {}
++        self.validator.check_request_token.return_value = True
++        self.validator.check_verifier.return_value = True
++        self.validator.validate_timestamp_and_nonce.return_value = True
++        self.validator.validate_client_key.return_value = True
++        self.validator.validate_request_token.return_value = True
++        self.validator.validate_verifier.return_value = True
++        self.validator.get_realms.return_value = []
++        type(self.validator).allowed_signature_methods = PropertyMock(return_value=['HMAC-SHA1'])
++        
++        # Add properties for timestamp/nonce validation
++        type(self.validator).timestamp_lifetime = PropertyMock(return_value=600)
++        self.validator.check_nonce.return_value = True
++        self.validator.check_client_key.return_value = True
++
++        self.endpoint = AccessTokenEndpoint(self.validator)
++        self.uri = 'https://i.b/access_token'
++        ts = str(int(time.time()))
++        self.headers = {'Authorization': f'OAuth oauth_token=abcabcabcabcabcabcabcabcabcabc,oauth_verifier=abcabcabcabcabcabcabcabcabcabc,oauth_consumer_key=abcabcabcabcabcabcabcabcabcabc,oauth_nonce=abcabcabcabcabcabcabcabcabcabc,oauth_timestamp={ts},oauth_signature=s,oauth_signature_method=HMAC-SHA1'}
++
++    def test_custom_validation_failure(self):
++        self.validator.validate_custom_parameters.return_value = False
++        self.endpoint._check_signature = MagicMock(return_value=True)
++        h, b, s = self.endpoint.create_access_token_response(self.uri, headers=self.headers)
++        self.assertEqual(s, 401)
++        self.validator.validate_custom_parameters.assert_called()
++
++    def test_early_custom_validation_failure(self):
++        type(self.validator).enforce_custom_validation = PropertyMock(return_value=True)
++        self.validator.validate_custom_parameters.return_value = False
++        h, b, s = self.endpoint.create_access_token_response(self.uri, headers=self.headers)
++        self.assertEqual(s, 400)
++        self.assertIn('error=custom_validation_failed', b)
++        self.validator.validate_custom_parameters.assert_called()
++
++    def test_default_custom_validation(self):
++        self.endpoint._check_signature = MagicMock(return_value=True)
++        h, b, s = self.endpoint.create_access_token_response(self.uri, headers=self.headers)
++        self.assertEqual(s, 200)
++
++    def test_extra_access_token_data(self):
++        self.validator.get_extra_access_token_data.return_value = {'extra': 'data'}
++        self.endpoint._check_signature = MagicMock(return_value=True)
++        h, b, s = self.endpoint.create_access_token_response(self.uri, headers=self.headers)
++        self.assertEqual(s, 200)
++        self.assertIn('extra=data', b)
++
++    def test_extra_error_parameters(self):
++        self.validator.validate_client_key.return_value = False
++        self.validator.dummy_client = 'dummy'
++        self.validator.get_extra_error_parameters.return_value = {'hint': 'contact_admin'}
++        self.endpoint._check_signature = MagicMock(return_value=True)
++        self.validator.check_request_token.return_value = False 
++        h, b, s = self.endpoint.create_access_token_response(self.uri, headers=self.headers)
++        self.assertEqual(s, 400)
++        self.assertIn('hint=contact_admin', b)
++
++    def test_custom_validation_error_identifier(self):
++        e = errors.CustomValidationError(description='test')
++        self.assertEqual(e.error, 'custom_validation_failed')

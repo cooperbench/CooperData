@@ -1,0 +1,84 @@
+diff --git a/command.go b/command.go
+index 36494df..ebcc72d 100644
+--- a/command.go
++++ b/command.go
+@@ -30,7 +30,10 @@ import (
+ 	flag "github.com/spf13/pflag"
+ )
+ 
+-const FlagSetByCobraAnnotation = "cobra_annotation_flag_set_by_cobra"
++const (
++	FlagSetByCobraAnnotation     = "cobra_annotation_flag_set_by_cobra"
++	CommandDisplayNameAnnotation = "cobra_annotation_command_display_name"
++)
+ 
+ // FParseErrWhitelist configures Flag parse errors to be ignored
+ type FParseErrWhitelist flag.ParseErrorsWhitelist
+@@ -98,16 +101,26 @@ type Command struct {
+ 	// Deprecated defines, if this command is deprecated and should print this string when used.
+ 	Deprecated string
+ 
++	// Experimental defines, if this command is experimental and should be marked as such.
++	Experimental bool
++
+ 	// Annotations are key/value pairs that can be used by applications to identify or
+-	// group commands.
++	// group commands or set special options.
+ 	Annotations map[string]string
+ 
+ 	// Version defines the version for this command. If this value is non-empty and the command does not
+ 	// define a "version" flag, a "version" boolean flag will be added to the command and, if specified,
+ 	// will print content of the "Version" variable. A shorthand "v" flag will also be added if the
+ 	// command does not define one.
++	// PathSeparator defines the separator used to join command names in the path.
++	// Defaults to a space " ".
++	PathSeparator string
++
+ 	Version string
+ 
++	// IncludeVersionInPath defines whether the version should be included in the command path.
++	IncludeVersionInPath bool
++
+ 	// The *Run functions are executed in the following order:
+ 	//   * PersistentPreRun()
+ 	//   * PreRun()
+@@ -1421,10 +1434,27 @@ func (c *Command) PrintErrf(format string, i ...interface{}) {
+ 
+ // CommandPath returns the full path to this command.
+ func (c *Command) CommandPath() string {
++	var path string
+ 	if c.HasParent() {
+-		return c.Parent().CommandPath() + " " + c.Name()
++		sep := c.PathSeparator
++		if sep == "" {
++			sep = " "
++		}
++		path = c.Parent().CommandPath() + sep + c.Name()
++	} else {
++		if displayName, ok := c.Annotations[CommandDisplayNameAnnotation]; ok {
++			path = displayName
++		} else {
++			path = c.Name()
++		}
++	}
++	if c.IncludeVersionInPath && c.Version != "" {
++		path += "@" + c.Version
+ 	}
+-	return c.Name()
++	if c.Experimental && !strings.HasPrefix(path, "[EXPERIMENTAL] ") {
++		path = "[EXPERIMENTAL] " + path
++	}
++	return path
+ }
+ 
+ // UseLine puts out the full usage for a given command (including parents).
+@@ -1435,6 +1465,9 @@ func (c *Command) UseLine() string {
+ 	} else {
+ 		useline = c.Use
+ 	}
++	if c.Experimental && !strings.HasPrefix(useline, "[EXPERIMENTAL] ") {
++		useline = "[EXPERIMENTAL] " + useline
++	}
+ 	if c.DisableFlagsInUseLine {
+ 		return useline
+ 	}

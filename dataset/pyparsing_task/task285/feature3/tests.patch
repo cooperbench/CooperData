@@ -1,0 +1,83 @@
+diff --git a/test_final_logic.py b/test_final_logic.py
+new file mode 100644
+index 0000000..4e9341a
+--- /dev/null
++++ b/test_final_logic.py
+@@ -0,0 +1,10 @@
++import pyparsing as pp
++expr = pp.Word(pp.alphas)
++inner_delim = pp.Suppress(",")
++stopOn = pp.Literal("STOP")
++list_expr = expr + pp.ZeroOrMore(~stopOn + inner_delim + ~stopOn + expr)
++try:
++    res = list_expr.parseString("a,b,STOP")
++    print(res.asList())
++except pp.ParseException as e:
++    print(f"Error: {e}")
+diff --git a/tests/test_gap_coverage.py b/tests/test_gap_coverage.py
+new file mode 100644
+index 0000000..c97e9b8
+--- /dev/null
++++ b/tests/test_gap_coverage.py
+@@ -0,0 +1,20 @@
++import unittest
++import pyparsing as pp
++
++class TestDelimitedListGaps(unittest.TestCase):
++    def test_gap1_stopOn_keyword_only(self):
++        # Gap 1: delimitedList() should accept a keyword-only argument stopOn.
++        # A test attempting to pass stopOn as a positional argument and asserting that a TypeError is raised.
++        with self.assertRaises(TypeError):
++            pp.delimitedList(pp.Word(pp.alphas), ",", False, pp.Literal("STOP"))
++
++    def test_gap2_str_representation_with_stopOn(self):
++        # Gap 2: The string representation of the expression (the value used in setName()) 
++        # should be updated to include (stopOn=...) when the parameter is provided.
++        # An assertion verifying the exact format of the string representation.
++        expr_stop = pp.delimitedList(pp.Word(pp.alphas), stopOn=pp.Literal("STOP"))
++        expected = "W:(A-Za-z) [, W:(A-Za-z)]... (stopOn='STOP')"
++        self.assertEqual(str(expr_stop), expected)
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tests/test_unit.py b/tests/test_unit.py
+index 09ad6a4..6757708 100644
+--- a/tests/test_unit.py
++++ b/tests/test_unit.py
+@@ -8073,3 +8073,36 @@ pp.ParserElement._parse = pp.ParserElement._parseNoCache
+ 
+ Test2_WithoutPackrat.suite_context = ppt.reset_pyparsing_context().save()
+ Test2_WithoutPackrat.save_suite_context = ppt.reset_pyparsing_context().save()
++
++class TestStopOn(TestCase):
++    def test_delimited_list_with_stop_on(self):
++        import pyparsing as pp
++        # Test with stopOn (non-default)
++        stop_on_expr = pp.Literal("STOP")
++        expr_stop = pp.delimitedList(pp.Word(pp.alphas), stopOn=stop_on_expr)
++        res_stop = expr_stop.parseString("a,b,STOP")
++        self.assertEqual(res_stop.asList(), ["a", "b"])
++        
++        # Test default behavior (no stopOn)
++        expr_default = pp.delimitedList(pp.Word(pp.alphas))
++        res_default = expr_default.parseString("a,b,STOP")
++        self.assertEqual(res_default.asList(), ["a", "b", "STOP"])
++
++        # Edge path: stopOn matches at the very beginning (after first element)
++        expr_stop_early = pp.delimitedList(pp.Word(pp.alphas), stopOn=pp.Literal("b"))
++        res_early = expr_stop_early.parseString("a,b,c")
++        self.assertEqual(res_early.asList(), ["a"])
++
++        # Edge path: stopOn matches the delimiter
++        expr_stop_delim = pp.delimitedList(pp.Word(pp.alphas), stopOn=pp.Literal(","))
++        res_delim = expr_stop_delim.parseString("a,b,c")
++        self.assertEqual(res_delim.asList(), ["a"])
++
++        # Test with combine=True
++        expr_comb = pp.delimitedList(pp.Word(pp.alphas), stopOn=pp.Literal("STOP"), combine=True)
++        res_comb = expr_comb.parseString("a,b,STOP")
++        self.assertEqual(res_comb[0], "a,b")
++
++        # Test dlName
++        self.assertIn("stopOn", str(expr_stop))
++        self.assertNotIn("stopOn (stopOn=", str(expr_default))

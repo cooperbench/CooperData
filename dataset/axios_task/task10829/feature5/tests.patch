@@ -1,0 +1,62 @@
+diff --git a/tests/unit/fromDataURI.test.js b/tests/unit/fromDataURI.test.js
+index ef4f1e3..d1ef99f 100644
+--- a/tests/unit/fromDataURI.test.js
++++ b/tests/unit/fromDataURI.test.js
+@@ -3,11 +3,54 @@ import assert from 'assert';
+ import fromDataURI from '../../lib/helpers/fromDataURI.js';
+ 
+ describe('helpers::fromDataURI', () => {
+-  it('should return buffer from data uri', () => {
++  it('should return object from data uri', () => {
+     const buffer = Buffer.from('123');
+-
+     const dataURI = 'data:application/octet-stream;base64,' + buffer.toString('base64');
++    const result = fromDataURI(dataURI, false);
++    
++    assert.deepStrictEqual(result.data, buffer);
++    assert.strictEqual(result.mimeType, 'application/octet-stream');
++    assert.strictEqual(result.isBase64, true);
++  });
++
++  it('should handle parameters', () => {
++    const dataURI = 'data:text/plain;charset=UTF-8;foo=bar;base64,MTIz';
++    const result = fromDataURI(dataURI, false);
++    
++    assert.strictEqual(result.mimeType, 'text/plain');
++    assert.strictEqual(result.parameters.charset, 'UTF-8');
++    assert.strictEqual(result.parameters.foo, 'bar');
++  });
++
++  it('should handle non-base64 data', () => {
++    const dataURI = 'data:text/plain;charset=UTF-8,hello%20world';
++    const result = fromDataURI(dataURI, false);
++    
++    assert.strictEqual(result.data.toString(), 'hello world');
++    assert.strictEqual(result.isBase64, false);
++    assert.strictEqual(result.parameters.charset, 'UTF-8');
++  });
++
++  it('should throw on invalid URL', () => {
++    assert.throws(() => fromDataURI('data:text/plain'), /Invalid URL/);
++  });
++
++  it('should support noData option', () => {
++    const dataURI = 'data:text/plain;base64,MTIz';
++    const result = fromDataURI(dataURI, false, { noData: true });
++    
++    assert.strictEqual(result.data, null);
++    assert.strictEqual(result.mimeType, 'text/plain');
++    assert.strictEqual(result.isBase64, true);
++    
++    const resultWithData = fromDataURI(dataURI, false, { noData: false });
++    assert.notStrictEqual(resultWithData.data, null);
++    assert.strictEqual(resultWithData.data.toString(), '123');
++  });
+ 
+-    assert.deepStrictEqual(fromDataURI(dataURI, false), buffer);
++  it('should default mimeType to text/plain', () => {
++    const dataURI = 'data:;base64,MTIz';
++    const result = fromDataURI(dataURI, false);
++    assert.strictEqual(result.mimeType, 'text/plain');
+   });
+ });

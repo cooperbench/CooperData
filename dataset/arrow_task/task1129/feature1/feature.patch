@@ -1,0 +1,101 @@
+diff --git a/.pre-commit-config.yaml b/.pre-commit-config.yaml
+index b352b70b..457e509e 100644
+--- a/.pre-commit-config.yaml
++++ b/.pre-commit-config.yaml
+@@ -48,7 +48,7 @@ repos:
+       - id: flake8
+         additional_dependencies: [flake8-bugbear,flake8-annotations]
+   - repo: https://github.com/pre-commit/mirrors-mypy
+-    rev: 'v0.950'
++    rev: v0.982
+     hooks:
+       - id: mypy
+         additional_dependencies: [types-python-dateutil]
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index 9802a910..e855eee0 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -495,7 +495,7 @@ def range(
+             yield current
+ 
+             values = [getattr(current, f) for f in cls._ATTRS]
+-            current = cls(*values, tzinfo=tzinfo).shift(  # type: ignore
++            current = cls(*values, tzinfo=tzinfo).shift(  # type: ignore[misc]
+                 **{frame_relative: relative_steps}
+             )
+ 
+@@ -578,7 +578,7 @@ def span(
+             for _ in range(3 - len(values)):
+                 values.append(1)
+ 
+-            floor = self.__class__(*values, tzinfo=self.tzinfo)  # type: ignore
++            floor = self.__class__(*values, tzinfo=self.tzinfo)  # type: ignore[misc]
+ 
+             if frame_absolute == "week":
+                 # if week_start is greater than self.isoweekday() go back one week by setting delta = 7
+@@ -1259,7 +1259,7 @@ def humanize(
+                     )
+ 
+                 if trunc(abs(delta)) != 1:
+-                    granularity += "s"  # type: ignore
++                    granularity += "s"  # type: ignore[assignment]
+                 return locale.describe(granularity, delta, only_distance=only_distance)
+ 
+             else:
+diff --git a/arrow/locales.py b/arrow/locales.py
+index ec6af726..ea4c84b2 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -4121,6 +4121,7 @@ def _ordinal_number(self, n: int) -> str:
+             return f"{n}র্থ"
+         if n == 6:
+             return f"{n}ষ্ঠ"
++        return ""
+ 
+ 
+ class RomanshLocale(Locale):
+diff --git a/arrow/parser.py b/arrow/parser.py
+index 6bf2fba2..ee31a5bc 100644
+--- a/arrow/parser.py
++++ b/arrow/parser.py
+@@ -187,7 +187,7 @@ def __init__(self, locale: str = DEFAULT_LOCALE, cache_size: int = 0) -> None:
+             }
+         )
+         if cache_size > 0:
+-            self._generate_pattern_re = lru_cache(maxsize=cache_size)(  # type: ignore
++            self._generate_pattern_re = lru_cache(maxsize=cache_size)(  # type: ignore[assignment]
+                 self._generate_pattern_re
+             )
+ 
+@@ -341,7 +341,7 @@ def parse(
+                     f"Unable to find a match group for the specified token {token!r}."
+                 )
+ 
+-            self._parse_token(token, value, parts)  # type: ignore
++            self._parse_token(token, value, parts)  # type: ignore[arg-type]
+ 
+         return self._build_datetime(parts)
+ 
+@@ -508,7 +508,7 @@ def _parse_token(
+ 
+         elif token in ["MMMM", "MMM"]:
+             # FIXME: month_number() is nullable
+-            parts["month"] = self.locale.month_number(value.lower())  # type: ignore
++            parts["month"] = self.locale.month_number(value.lower())  # type: ignore[typeddict-item]
+ 
+         elif token in ["MM", "M"]:
+             parts["month"] = int(value)
+diff --git a/setup.cfg b/setup.cfg
+index 3add2419..6ffbd02b 100644
+--- a/setup.cfg
++++ b/setup.cfg
+@@ -1,6 +1,9 @@
+ [mypy]
+ python_version = 3.6
+ 
++show_error_codes = True
++pretty = True
++
+ allow_any_expr = True
+ allow_any_decorated = True
+ allow_any_explicit = True

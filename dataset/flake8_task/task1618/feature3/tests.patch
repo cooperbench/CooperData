@@ -1,0 +1,102 @@
+diff --git a/tests/unit/test_options_config.py b/tests/unit/test_options_config.py
+index 02dd218..3ba3e66 100644
+--- a/tests/unit/test_options_config.py
++++ b/tests/unit/test_options_config.py
+@@ -195,3 +195,62 @@ def test_parse_config_ignores_unknowns(tmp_path, opt_manager, caplog):
+ def test_load_config_missing_file_raises_exception(capsys):
+     with pytest.raises(exceptions.ExecutionError):
+         config.load_config("foo.cfg", [])
++
++import os
++from unittest import mock
++
++def test_get_user_config_file_windows():
++    with mock.patch.dict(os.environ, {"APPDATA": "/appdata"}), \
++         mock.patch("os.name", "nt"), \
++         mock.patch("os.path.isfile", return_value=True):
++        assert config._get_user_config_file() == os.path.join("/appdata", "flake8", "config")
++
++def test_get_user_config_file_linux_xdg():
++    with mock.patch.dict(os.environ, {"XDG_CONFIG_HOME": "/xdg"}), \
++         mock.patch("os.name", "posix"), \
++         mock.patch("os.path.isfile", return_value=True):
++        assert config._get_user_config_file() == os.path.join("/xdg", "flake8", "config")
++
++def test_get_user_config_file_linux_default():
++    with mock.patch.dict(os.environ, {}, clear=True), \
++         mock.patch("os.name", "posix"), \
++         mock.patch("os.path.expanduser", return_value="/home/user/.config/flake8/config"), \
++         mock.patch("os.path.isfile", return_value=True):
++        assert config._get_user_config_file() == "/home/user/.config/flake8/config"
++
++def test_get_user_config_file_not_found():
++    with mock.patch("os.path.isfile", return_value=False):
++        assert config._get_user_config_file() is None
++
++def test_load_config_with_user_config(tmp_path):
++    user_cfg = tmp_path / "user.cfg"
++    user_cfg.write_text("[flake8]\nmax-line-length = 100\n")
++    
++    with mock.patch("flake8.options.config._get_user_config_file", return_value=str(user_cfg)), \
++         mock.patch("flake8.options.config._find_config_file", return_value=None):
++        cfg, _ = config.load_config(None, [])
++        assert cfg.get("flake8", "max-line-length") == "100"
++
++def test_load_config_user_config_overridden_by_project(tmp_path):
++    user_cfg = tmp_path / "user.cfg"
++    user_cfg.write_text("[flake8]\nmax-line-length = 100\nindent-size = 4\n")
++    
++    project_cfg = tmp_path / "project.cfg"
++    project_cfg.write_text("[flake8]\nmax-line-length = 120\n")
++    
++    with mock.patch("flake8.options.config._get_user_config_file", return_value=str(user_cfg)), \
++         mock.patch("flake8.options.config._find_config_file", return_value=str(project_cfg)):
++        cfg, _ = config.load_config(None, [])
++        assert cfg.get("flake8", "max-line-length") == "120"
++        assert cfg.get("flake8", "indent-size") == "4"
++
++def test_load_config_isolated_ignores_user_config(tmp_path):
++    user_cfg = tmp_path / "user.cfg"
++    user_cfg.write_text("[flake8]\nmax-line-length = 100\n")
++    
++    with mock.patch("flake8.options.config._get_user_config_file") as mock_get_user:
++        config.load_config(None, [], isolated=True)
++        mock_get_user.assert_not_called()
++
++def test_find_config_file_empty_path():
++    assert config._find_config_file("") is None
+diff --git a/tests/unit/test_options_config_gaps.py b/tests/unit/test_options_config_gaps.py
+new file mode 100644
+index 0000000..39c6b27
+--- /dev/null
++++ b/tests/unit/test_options_config_gaps.py
+@@ -0,0 +1,29 @@
++import os
++from unittest import mock
++import configparser
++import pytest
++from flake8.options import config
++
++def test_get_user_config_file_windows_fallback():
++    # Gap 1: If APPDATA is not set, fallback to ~\AppData\Roaming\flake8\config
++    with mock.patch.dict(os.environ, {}, clear=True), \
++         mock.patch("os.name", "nt"), \
++         mock.patch("os.path.expanduser", return_value="C:\\Users\\test\\AppData\\Roaming\\flake8\\config"), \
++         mock.patch("os.path.isfile", return_value=True):
++        assert config._get_user_config_file() == "C:\\Users\\test\\AppData\\Roaming\\flake8\\config"
++
++def test_load_config_user_utf8(tmp_path):
++    # Gap 2: Configuration files should be read using UTF-8 encoding.
++    # Testing this specifically for user_config.
++    user_cfg = tmp_path / "user.cfg"
++    # Unicode snowman: ☃ is b'\xe2\x98\x83' in UTF-8
++    user_cfg.write_bytes(b"[flake8]\ncomment = \xe2\x98\x83\n")
++    
++    with mock.patch("flake8.options.config._get_user_config_file", return_value=str(user_cfg)), \
++         mock.patch("flake8.options.config._find_config_file", return_value=None):
++        cfg, _ = config.load_config(None, [])
++        assert cfg.get("flake8", "comment") == "☃"
++
++def test_find_config_file_none_path():
++    # Gap 3: Handle null (None) search path without error.
++    assert config._find_config_file(None) is None

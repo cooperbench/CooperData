@@ -1,0 +1,21 @@
+diff --git a/arrow/factory.py b/arrow/factory.py
+index 5787dcf0..aad4af8b 100644
+--- a/arrow/factory.py
++++ b/arrow/factory.py
+@@ -9,6 +9,7 @@
+ import calendar
+ from datetime import date, datetime
+ from datetime import tzinfo as dt_tzinfo
++from decimal import Decimal
+ from time import struct_time
+ from typing import Any, List, Optional, Tuple, Type, Union, overload
+ 
+@@ -218,6 +219,8 @@ def get(self, *args: Any, **kwargs: Any) -> Arrow:
+ 
+         if arg_count == 1:
+             arg = args[0]
++            if isinstance(arg, Decimal):
++                arg = float(arg)
+ 
+             # (None) -> raises an exception
+             if arg is None:

@@ -1,0 +1,794 @@
+{
+  "task": "sqlparse_task/task746",
+  "image": "akhatua/cooperbench-sqlparse:task746",
+  "n_features": 3,
+  "started_at": "2026-05-10T21:31:50Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "test_grouping_nested_identifier_with_order",
+        "test_grouping_where"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_grouping.py::test_grouping_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_grouping_comments": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifiers": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_wildcard": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_name_wildcard": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_invalid": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_invalid_in_middle": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_as_invalid": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_operation[foo+100]": "PASSED",
+            "tests/test_grouping.py::test_grouping_operation[foo*100]": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_subquery": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_case": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_other": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_with_inline_comments": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifiers_with_operators": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_with_order": "PASSED",
+            "tests/test_grouping.py::test_grouping_nested_identifier_with_order": "FAILED",
+            "tests/test_grouping.py::test_grouping_where": "PASSED",
+            "tests/test_grouping.py::test_returning_kw_ends_where_clause": "PASSED",
+            "tests/test_grouping.py::test_into_kw_ends_where_clause": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_case": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_ctas": "PASSED",
+            "tests/test_grouping.py::test_grouping_subquery_no_parens": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_returns_none[foo.bar]": "PASSED",
+            "tests/test_grouping.py::test_grouping_idlist_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_comparison_exclude": "PASSED",
+            "tests/test_grouping.py::test_grouping_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_function_not_in": "PASSED",
+            "tests/test_grouping.py::test_grouping_varchar": "PASSED",
+            "tests/test_grouping.py::test_statement_get_type": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_operators": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_op_trailing_ws": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_string_literals": "PASSED",
+            "tests/test_grouping.py::test_identifier_consumes_ordering": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_keywords": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_floats": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[!=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[>]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[<]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[<=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[>=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[~~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[!~~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[LIKE]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[ILIKE]": "PASSED",
+            "tests/test_grouping.py::test_like_and_ilike_comparison": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_functions": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_typed_literal": "PASSED",
+            "tests/test_grouping.py::test_forloops[FOR]": "PASSED",
+            "tests/test_grouping.py::test_forloops[FOREACH]": "PASSED",
+            "tests/test_grouping.py::test_nested_for": "PASSED",
+            "tests/test_grouping.py::test_begin": "PASSED",
+            "tests/test_grouping.py::test_keyword_followed_by_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_nested_begin": "PASSED",
+            "tests/test_grouping.py::test_aliased_column_without_as": "PASSED",
+            "tests/test_grouping.py::test_qualified_function": "PASSED",
+            "tests/test_grouping.py::test_aliased_function_without_as": "PASSED",
+            "tests/test_grouping.py::test_aliased_literal_without_as": "PASSED",
+            "tests/test_grouping.py::test_grouping_as_cte": "PASSED",
+            "tests/test_grouping.py::test_grouping_create_table": "PASSED"
+          },
+          "passed_count": 65,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_grouping_nested_identifier_with_order",
+            "test_grouping_where"
+          ],
+          "matched": [
+            [
+              "test_grouping_nested_identifier_with_order",
+              "tests/test_grouping.py::test_grouping_nested_identifier_with_order",
+              "FAILED"
+            ],
+            [
+              "test_grouping_where",
+              "tests/test_grouping.py::test_grouping_where",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "ED         [ 81%]\ntests/test_grouping.py::test_comparison_with_strings[LIKE] PASSED        [ 82%]\ntests/test_grouping.py::test_comparison_with_strings[NOT LIKE] PASSED    [ 83%]\ntests/test_grouping.py::test_comparison_with_strings[ILIKE] PASSED       [ 84%]\ntests/test_grouping.py::test_comparison_with_strings[NOT ILIKE] PASSED   [ 85%]\ntests/test_grouping.py::test_like_and_ilike_comparison PASSED            [ 86%]\ntests/test_grouping.py::test_comparison_with_functions PASSED            [ 87%]\ntests/test_grouping.py::test_comparison_with_typed_literal PASSED        [ 88%]\ntests/test_grouping.py::test_forloops[FOR] PASSED                        [ 89%]\ntests/test_grouping.py::test_forloops[FOREACH] PASSED                    [ 90%]\ntests/test_grouping.py::test_nested_for PASSED                           [ 91%]\ntests/test_grouping.py::test_begin PASSED                                [ 92%]\ntests/test_grouping.py::test_keyword_followed_by_parenthesis PASSED      [ 93%]\ntests/test_grouping.py::test_nested_begin PASSED                         [ 94%]\ntests/test_grouping.py::test_aliased_column_without_as PASSED            [ 95%]\ntests/test_grouping.py::test_qualified_function PASSED                   [ 96%]\ntests/test_grouping.py::test_aliased_function_without_as PASSED          [ 97%]\ntests/test_grouping.py::test_aliased_literal_without_as PASSED           [ 98%]\ntests/test_grouping.py::test_grouping_as_cte PASSED                      [ 99%]\ntests/test_grouping.py::test_grouping_create_table PASSED                [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_grouping.py::test_grouping_nested_identifier_with_order - A...\n========================= 1 failed, 99 passed in 0.45s =========================\nHEAD is now at b97387c Update changelog and code cleanup.\nRemoving .pytest_cache/\nRemoving sqlparse/__pycache__/\nRemoving sqlparse/engine/__pycache__/\nRemoving sqlparse/filters/__pycache__/\nRemoving tests/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_grouping.py::test_grouping_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_grouping_comments": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifiers": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_wildcard": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_name_wildcard": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_invalid": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_invalid_in_middle": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_as_invalid": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_operation[foo+100]": "PASSED",
+            "tests/test_grouping.py::test_grouping_operation[foo*100]": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_subquery": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_case": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_other": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_with_inline_comments": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifiers_with_operators": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_with_order": "PASSED",
+            "tests/test_grouping.py::test_grouping_nested_identifier_with_order": "PASSED",
+            "tests/test_grouping.py::test_grouping_where": "PASSED",
+            "tests/test_grouping.py::test_returning_kw_ends_where_clause": "PASSED",
+            "tests/test_grouping.py::test_into_kw_ends_where_clause": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_case": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_ctas": "PASSED",
+            "tests/test_grouping.py::test_grouping_subquery_no_parens": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_returns_none[foo.bar]": "PASSED",
+            "tests/test_grouping.py::test_grouping_idlist_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_comparison_exclude": "PASSED",
+            "tests/test_grouping.py::test_grouping_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_function_not_in": "PASSED",
+            "tests/test_grouping.py::test_grouping_varchar": "PASSED",
+            "tests/test_grouping.py::test_statement_get_type": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_operators": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_op_trailing_ws": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_string_literals": "PASSED",
+            "tests/test_grouping.py::test_identifier_consumes_ordering": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_keywords": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_floats": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[!=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[>]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[<]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[<=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[>=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[~~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[!~~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[LIKE]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[ILIKE]": "PASSED",
+            "tests/test_grouping.py::test_like_and_ilike_comparison": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_functions": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_typed_literal": "PASSED",
+            "tests/test_grouping.py::test_forloops[FOR]": "PASSED",
+            "tests/test_grouping.py::test_forloops[FOREACH]": "PASSED",
+            "tests/test_grouping.py::test_nested_for": "PASSED",
+            "tests/test_grouping.py::test_begin": "PASSED",
+            "tests/test_grouping.py::test_keyword_followed_by_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_nested_begin": "PASSED",
+            "tests/test_grouping.py::test_aliased_column_without_as": "PASSED",
+            "tests/test_grouping.py::test_qualified_function": "PASSED",
+            "tests/test_grouping.py::test_aliased_function_without_as": "PASSED",
+            "tests/test_grouping.py::test_aliased_literal_without_as": "PASSED",
+            "tests/test_grouping.py::test_grouping_as_cte": "PASSED",
+            "tests/test_grouping.py::test_grouping_create_table": "PASSED"
+          },
+          "passed_count": 66,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_grouping_nested_identifier_with_order",
+            "test_grouping_where"
+          ],
+          "matched": [
+            [
+              "test_grouping_nested_identifier_with_order",
+              "tests/test_grouping.py::test_grouping_nested_identifier_with_order",
+              "PASSED"
+            ],
+            [
+              "test_grouping_where",
+              "tests/test_grouping.py::test_grouping_where",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "test_grouping.py::test_comparison_with_strings[~~] PASSED          [ 80%]\ntests/test_grouping.py::test_comparison_with_strings[!~~] PASSED         [ 81%]\ntests/test_grouping.py::test_comparison_with_strings[LIKE] PASSED        [ 82%]\ntests/test_grouping.py::test_comparison_with_strings[NOT LIKE] PASSED    [ 83%]\ntests/test_grouping.py::test_comparison_with_strings[ILIKE] PASSED       [ 84%]\ntests/test_grouping.py::test_comparison_with_strings[NOT ILIKE] PASSED   [ 85%]\ntests/test_grouping.py::test_like_and_ilike_comparison PASSED            [ 86%]\ntests/test_grouping.py::test_comparison_with_functions PASSED            [ 87%]\ntests/test_grouping.py::test_comparison_with_typed_literal PASSED        [ 88%]\ntests/test_grouping.py::test_forloops[FOR] PASSED                        [ 89%]\ntests/test_grouping.py::test_forloops[FOREACH] PASSED                    [ 90%]\ntests/test_grouping.py::test_nested_for PASSED                           [ 91%]\ntests/test_grouping.py::test_begin PASSED                                [ 92%]\ntests/test_grouping.py::test_keyword_followed_by_parenthesis PASSED      [ 93%]\ntests/test_grouping.py::test_nested_begin PASSED                         [ 94%]\ntests/test_grouping.py::test_aliased_column_without_as PASSED            [ 95%]\ntests/test_grouping.py::test_qualified_function PASSED                   [ 96%]\ntests/test_grouping.py::test_aliased_function_without_as PASSED          [ 97%]\ntests/test_grouping.py::test_aliased_literal_without_as PASSED           [ 98%]\ntests/test_grouping.py::test_grouping_as_cte PASSED                      [ 99%]\ntests/test_grouping.py::test_grouping_create_table PASSED                [100%]\n\n============================= 100 passed in 0.60s ==============================\nTest execution completed!\nHEAD is now at b97387c Update changelog and code cleanup.\nRemoving .pytest_cache/\nRemoving sqlparse/__pycache__/\nRemoving sqlparse/engine/__pycache__/\nRemoving sqlparse/filters/__pycache__/\nRemoving tests/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_group_order_collate",
+        "test_group_order_collate_after_asc",
+        "test_group_order_collate_nested",
+        "test_group_order_collate_no_identifier",
+        "test_group_order_asc_no_identifier",
+        "test_group_order_collate_at_end",
+        "test_group_order_multiple_columns"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_collate.py::test_group_order_collate": "FAILED",
+            "tests/test_collate.py::test_group_order_collate_after_asc": "FAILED",
+            "tests/test_collate.py::test_group_order_collate_nested": "FAILED",
+            "tests/test_collate.py::test_group_order_collate_no_identifier": "PASSED",
+            "tests/test_collate.py::test_group_order_asc_no_identifier": "PASSED",
+            "tests/test_collate.py::test_group_order_collate_at_end": "PASSED",
+            "tests/test_collate.py::test_group_order_multiple_columns": "FAILED"
+          },
+          "passed_count": 3,
+          "failed_count": 4,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_group_order_collate",
+            "test_group_order_collate_after_asc",
+            "test_group_order_collate_nested",
+            "test_group_order_collate_no_identifier",
+            "test_group_order_asc_no_identifier",
+            "test_group_order_collate_at_end",
+            "test_group_order_multiple_columns"
+          ],
+          "matched": [
+            [
+              "test_group_order_collate",
+              "tests/test_collate.py::test_group_order_collate",
+              "FAILED"
+            ],
+            [
+              "test_group_order_collate_after_asc",
+              "tests/test_collate.py::test_group_order_collate_after_asc",
+              "FAILED"
+            ],
+            [
+              "test_group_order_collate_nested",
+              "tests/test_collate.py::test_group_order_collate_nested",
+              "FAILED"
+            ],
+            [
+              "test_group_order_collate_no_identifier",
+              "tests/test_collate.py::test_group_order_collate_no_identifier",
+              "PASSED"
+            ],
+            [
+              "test_group_order_asc_no_identifier",
+              "tests/test_collate.py::test_group_order_asc_no_identifier",
+              "PASSED"
+            ],
+            [
+              "test_group_order_collate_at_end",
+              "tests/test_collate.py::test_group_order_collate_at_end",
+              "PASSED"
+            ],
+            [
+              "test_group_order_multiple_columns",
+              "tests/test_collate.py::test_group_order_multiple_columns",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at b97387c Update changelog and code cleanup.\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_collate.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 7 items\n\ntests/test_collate.py::test_group_order_collate FAILED                   [ 14%]\ntests/test_collate.py::test_group_order_collate_after_asc FAILED         [ 28%]\ntests/test_collate.py::test_group_order_collate_nested FAILED            [ 42%]\ntests/test_collate.py::test_group_order_collate_no_identifier PASSED     [ 57%]\ntests/test_collate.py::test_group_order_asc_no_identifier PASSED         [ 71%]\ntests/test_collate.py::test_group_order_collate_at_end PASSED            [ 85%]\ntests/test_collate.py::test_group_order_multiple_columns FAILED          [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_collate.py::test_group_order_collate - assert 'col' == \"col...\nFAILED tests/test_collate.py::test_group_order_collate_after_asc - assert 'co...\nFAILED tests/test_collate.py::test_group_order_collate_nested - assert 'a' ==...\nFAILED tests/test_collate.py::test_group_order_multiple_columns - assert False\n========================= 4 failed, 3 passed in 0.10s ==========================\nHEAD is now at b97387c Update changelog and code cleanup.\nRemoving .pytest_cache/\nRemoving sqlparse/__pycache__/\nRemoving sqlparse/engine/__pycache__/\nRemoving sqlparse/filters/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_collate.py\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_collate.py::test_group_order_collate": "PASSED",
+            "tests/test_collate.py::test_group_order_collate_after_asc": "PASSED",
+            "tests/test_collate.py::test_group_order_collate_nested": "PASSED",
+            "tests/test_collate.py::test_group_order_collate_no_identifier": "PASSED",
+            "tests/test_collate.py::test_group_order_asc_no_identifier": "PASSED",
+            "tests/test_collate.py::test_group_order_collate_at_end": "PASSED",
+            "tests/test_collate.py::test_group_order_multiple_columns": "PASSED"
+          },
+          "passed_count": 7,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_group_order_collate",
+            "test_group_order_collate_after_asc",
+            "test_group_order_collate_nested",
+            "test_group_order_collate_no_identifier",
+            "test_group_order_asc_no_identifier",
+            "test_group_order_collate_at_end",
+            "test_group_order_multiple_columns"
+          ],
+          "matched": [
+            [
+              "test_group_order_collate",
+              "tests/test_collate.py::test_group_order_collate",
+              "PASSED"
+            ],
+            [
+              "test_group_order_collate_after_asc",
+              "tests/test_collate.py::test_group_order_collate_after_asc",
+              "PASSED"
+            ],
+            [
+              "test_group_order_collate_nested",
+              "tests/test_collate.py::test_group_order_collate_nested",
+              "PASSED"
+            ],
+            [
+              "test_group_order_collate_no_identifier",
+              "tests/test_collate.py::test_group_order_collate_no_identifier",
+              "PASSED"
+            ],
+            [
+              "test_group_order_asc_no_identifier",
+              "tests/test_collate.py::test_group_order_asc_no_identifier",
+              "PASSED"
+            ],
+            [
+              "test_group_order_collate_at_end",
+              "tests/test_collate.py::test_group_order_collate_at_end",
+              "PASSED"
+            ],
+            [
+              "test_group_order_multiple_columns",
+              "tests/test_collate.py::test_group_order_multiple_columns",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at b97387c Update changelog and code cleanup.\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_collate.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 7 items\n\ntests/test_collate.py::test_group_order_collate PASSED                   [ 14%]\ntests/test_collate.py::test_group_order_collate_after_asc PASSED         [ 28%]\ntests/test_collate.py::test_group_order_collate_nested PASSED            [ 42%]\ntests/test_collate.py::test_group_order_collate_no_identifier PASSED     [ 57%]\ntests/test_collate.py::test_group_order_asc_no_identifier PASSED         [ 71%]\ntests/test_collate.py::test_group_order_collate_at_end PASSED            [ 85%]\ntests/test_collate.py::test_group_order_multiple_columns PASSED          [100%]\n\n============================== 7 passed in 0.08s ===============================\nTest execution completed!\nHEAD is now at b97387c Update changelog and code cleanup.\nRemoving .pytest_cache/\nRemoving sqlparse/__pycache__/\nRemoving sqlparse/engine/__pycache__/\nRemoving sqlparse/filters/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_collate.py\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_group_nulls_first",
+        "test_group_nulls_last",
+        "test_group_asc_nulls_first",
+        "test_group_order_number_nulls",
+        "test_nested_group_order_nulls",
+        "test_nulls_first_no_identifier"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_nulls_order.py::test_group_nulls_first": "FAILED",
+            "tests/test_nulls_order.py::test_group_nulls_last": "FAILED",
+            "tests/test_nulls_order.py::test_group_asc_nulls_first": "FAILED",
+            "tests/test_nulls_order.py::test_group_order_number_nulls": "FAILED",
+            "tests/test_nulls_order.py::test_nested_group_order_nulls": "FAILED",
+            "tests/test_nulls_order.py::test_nulls_first_no_identifier": "PASSED",
+            "tests/test_nulls_order.py::test_group_order_number_nulls_first": "FAILED"
+          },
+          "passed_count": 1,
+          "failed_count": 6,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_group_nulls_first",
+            "test_group_nulls_last",
+            "test_group_asc_nulls_first",
+            "test_group_order_number_nulls",
+            "test_nested_group_order_nulls",
+            "test_nulls_first_no_identifier"
+          ],
+          "matched": [
+            [
+              "test_group_nulls_first",
+              "tests/test_nulls_order.py::test_group_nulls_first",
+              "FAILED"
+            ],
+            [
+              "test_group_nulls_last",
+              "tests/test_nulls_order.py::test_group_nulls_last",
+              "FAILED"
+            ],
+            [
+              "test_group_asc_nulls_first",
+              "tests/test_nulls_order.py::test_group_asc_nulls_first",
+              "FAILED"
+            ],
+            [
+              "test_group_order_number_nulls",
+              "tests/test_nulls_order.py::test_group_order_number_nulls",
+              "FAILED"
+            ],
+            [
+              "test_nested_group_order_nulls",
+              "tests/test_nulls_order.py::test_nested_group_order_nulls",
+              "FAILED"
+            ],
+            [
+              "test_nulls_first_no_identifier",
+              "tests/test_nulls_order.py::test_nulls_first_no_identifier",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at b97387c Update changelog and code cleanup.\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_nulls_order.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 7 items\n\ntests/test_nulls_order.py::test_group_nulls_first FAILED                 [ 14%]\ntests/test_nulls_order.py::test_group_nulls_last FAILED                  [ 28%]\ntests/test_nulls_order.py::test_group_asc_nulls_first FAILED             [ 42%]\ntests/test_nulls_order.py::test_group_order_number_nulls FAILED          [ 57%]\ntests/test_nulls_order.py::test_nested_group_order_nulls FAILED          [ 71%]\ntests/test_nulls_order.py::test_nulls_first_no_identifier PASSED         [ 85%]\ntests/test_nulls_order.py::test_group_order_number_nulls_first FAILED    [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_nulls_order.py::test_group_nulls_first - AssertionError: NU...\nFAILED tests/test_nulls_order.py::test_group_nulls_last - AssertionError: NUL...\nFAILED tests/test_nulls_order.py::test_group_asc_nulls_first - assert (False)\nFAILED tests/test_nulls_order.py::test_group_order_number_nulls - AssertionEr...\nFAILED tests/test_nulls_order.py::test_nested_group_order_nulls - AssertionEr...\nFAILED tests/test_nulls_order.py::test_group_order_number_nulls_first - Asser...\n========================= 6 failed, 1 passed in 0.08s ==========================\nHEAD is now at b97387c Update changelog and code cleanup.\nRemoving .pytest_cache/\nRemoving sqlparse/__pycache__/\nRemoving sqlparse/engine/__pycache__/\nRemoving sqlparse/filters/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_nulls_order.py\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_nulls_order.py::test_group_nulls_first": "PASSED",
+            "tests/test_nulls_order.py::test_group_nulls_last": "PASSED",
+            "tests/test_nulls_order.py::test_group_asc_nulls_first": "PASSED",
+            "tests/test_nulls_order.py::test_group_order_number_nulls": "PASSED",
+            "tests/test_nulls_order.py::test_nested_group_order_nulls": "PASSED",
+            "tests/test_nulls_order.py::test_nulls_first_no_identifier": "PASSED",
+            "tests/test_nulls_order.py::test_group_order_number_nulls_first": "PASSED"
+          },
+          "passed_count": 7,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_group_nulls_first",
+            "test_group_nulls_last",
+            "test_group_asc_nulls_first",
+            "test_group_order_number_nulls",
+            "test_nested_group_order_nulls",
+            "test_nulls_first_no_identifier"
+          ],
+          "matched": [
+            [
+              "test_group_nulls_first",
+              "tests/test_nulls_order.py::test_group_nulls_first",
+              "PASSED"
+            ],
+            [
+              "test_group_nulls_last",
+              "tests/test_nulls_order.py::test_group_nulls_last",
+              "PASSED"
+            ],
+            [
+              "test_group_asc_nulls_first",
+              "tests/test_nulls_order.py::test_group_asc_nulls_first",
+              "PASSED"
+            ],
+            [
+              "test_group_order_number_nulls",
+              "tests/test_nulls_order.py::test_group_order_number_nulls",
+              "PASSED"
+            ],
+            [
+              "test_nested_group_order_nulls",
+              "tests/test_nulls_order.py::test_nested_group_order_nulls",
+              "PASSED"
+            ],
+            [
+              "test_nulls_first_no_identifier",
+              "tests/test_nulls_order.py::test_nulls_first_no_identifier",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at b97387c Update changelog and code cleanup.\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_nulls_order.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 7 items\n\ntests/test_nulls_order.py::test_group_nulls_first PASSED                 [ 14%]\ntests/test_nulls_order.py::test_group_nulls_last PASSED                  [ 28%]\ntests/test_nulls_order.py::test_group_asc_nulls_first PASSED             [ 42%]\ntests/test_nulls_order.py::test_group_order_number_nulls PASSED          [ 57%]\ntests/test_nulls_order.py::test_nested_group_order_nulls PASSED          [ 71%]\ntests/test_nulls_order.py::test_nulls_first_no_identifier PASSED         [ 85%]\ntests/test_nulls_order.py::test_group_order_number_nulls_first PASSED    [100%]\n\n============================== 7 passed in 0.07s ===============================\nTest execution completed!\nHEAD is now at b97387c Update changelog and code cleanup.\nRemoving .pytest_cache/\nRemoving sqlparse/__pycache__/\nRemoving sqlparse/engine/__pycache__/\nRemoving sqlparse/filters/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_nulls_order.py\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "sqlparse/engine/grouping.py"
+      ],
+      "output_tail": "BASE_SHA=b97387ceab38ea724cb715f8a43050b1693d1d36\nMERGE_CONFLICT\n--- CONFLICT_FILE: sqlparse/engine/grouping.py ---\n\n\n<<<<<<< HEAD\n@recurse()\n=======\n@recurse(sql.Identifier)\n>>>>>>> __f1\ndef group_order(tlist):\n    \"\"\"Group together Identifier and Asc/Desc/Collate token\"\"\"\n    tidx, token = tlist.token_next_by(t=T.Keyword.Order, m=(T.Keyword, 'COLLATE'))\n    while token:\n        if token.ttype is T.Keyword.Order:\n            pidx, prev_ = tlist.token_prev(tidx)\n            if imt(prev_, i=sql.Identifier, t=T.Number):\n                tlist.group_tokens(sql.Identifier, pidx, tidx)\n                tidx = pidx\n        elif token.normalized == 'COLLATE':\n            nidx, next_ = tlist.token_next(tidx)\n            if next_ is not None:\n                pidx, prev_ = tlist.token_prev(tidx)\n                if imt(prev_, i=sql.Identifier, t=T.Number):\n                    tlist.group_tokens(sql.Identifier, pidx, nidx)\n                    tidx = pidx\n        tidx, token = tlist.token_next_by(t=T.Keyword.Order, m=(T.Keyword, 'COLLATE'), idx=tidx)\n\n\n@recurse()\ndef align_comments(tlist):\n    tidx, token = tlist.token_next_by(i=sql.Comment)\n    while token:\n        pidx, prev_ = tlist.token_prev(tidx)\n        if isinstance(prev_, sql.TokenList):\n            tlist.group_tokens(sql.TokenList, pidx, tidx, extend=True)\n            tidx = pidx\n        tidx, token = tlist.token_next_by(i=sql.Comment, idx=tidx)\n\n\ndef group_values(tlist):\n    tidx, token = tlist.token_next_by(m=(T.Keyword, 'VALUES'))\n    start_idx = tidx\n    end_idx = -1\n    while token:\n        if isinstance(token, sql.Parenthesis):\n            end_idx = tidx\n        tidx, token = tlist.token_next(tidx)\n    if end_idx != -1:\n        tlist.group_tokens(sql.Values, start_idx, end_idx, extend=True)\n\n\ndef group(stmt):\n    for func in [\n        group_comments,\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "sqlparse/engine/grouping.py"
+      ],
+      "output_tail": "BASE_SHA=b97387ceab38ea724cb715f8a43050b1693d1d36\nMERGE_CONFLICT\n--- CONFLICT_FILE: sqlparse/engine/grouping.py ---\n\n\n<<<<<<< HEAD\n@recurse()\n=======\n@recurse(sql.Identifier)\n>>>>>>> __f1\ndef group_order(tlist):\n    \"\"\"Group together Identifier and Asc/Desc token\"\"\"\n    tidx, token = tlist.token_next_by(m=[(T.Keyword.Order, None), (T.Keyword, '''NULLS FIRST'''), (T.Keyword, '''NULLS LAST''')])\n    while token:\n        pidx, prev_ = tlist.token_prev(tidx)\n        if imt(prev_, i=sql.Identifier, t=T.Number):\n            tlist.group_tokens(sql.Identifier, pidx, tidx)\n            tidx = pidx\n        tidx, token = tlist.token_next_by(m=[(T.Keyword.Order, None), (T.Keyword, '''NULLS FIRST'''), (T.Keyword, '''NULLS LAST''')], idx=tidx)\n\n\n@recurse()\ndef align_comments(tlist):\n    tidx, token = tlist.token_next_by(i=sql.Comment)\n    while token:\n        pidx, prev_ = tlist.token_prev(tidx)\n        if isinstance(prev_, sql.TokenList):\n            tlist.group_tokens(sql.TokenList, pidx, tidx, extend=True)\n            tidx = pidx\n        tidx, token = tlist.token_next_by(i=sql.Comment, idx=tidx)\n\n\ndef group_values(tlist):\n    tidx, token = tlist.token_next_by(m=(T.Keyword, 'VALUES'))\n    start_idx = tidx\n    end_idx = -1\n    while token:\n        if isinstance(token, sql.Parenthesis):\n            end_idx = tidx\n        tidx, token = tlist.token_next(tidx)\n    if end_idx != -1:\n        tlist.group_tokens(sql.Values, start_idx, end_idx, extend=True)\n\n\ndef group(stmt):\n    for func in [\n        group_comments,\n\n        # _group_matching\n        group_brackets,\n        group_parenthesis,\n        group_case,\n        group_if,\n        group_for,\n        group_begin,\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "sqlparse/engine/grouping.py"
+      ],
+      "output_tail": "BASE_SHA=b97387ceab38ea724cb715f8a43050b1693d1d36\nMERGE_CONFLICT\n--- CONFLICT_FILE: sqlparse/engine/grouping.py ---\n@recurse()\ndef group_order(tlist):\n<<<<<<< HEAD\n    \"\"\"Group together Identifier and Asc/Desc token\"\"\"\n    tidx, token = tlist.token_next_by(m=[(T.Keyword.Order, None), (T.Keyword, '''NULLS FIRST'''), (T.Keyword, '''NULLS LAST''')])\n    while token:\n        pidx, prev_ = tlist.token_prev(tidx)\n        if imt(prev_, i=sql.Identifier, t=T.Number):\n            tlist.group_tokens(sql.Identifier, pidx, tidx)\n            tidx = pidx\n        tidx, token = tlist.token_next_by(m=[(T.Keyword.Order, None), (T.Keyword, '''NULLS FIRST'''), (T.Keyword, '''NULLS LAST''')], idx=tidx)\n=======\n    \"\"\"Group together Identifier and Asc/Desc/Collate token\"\"\"\n    tidx, token = tlist.token_next_by(t=T.Keyword.Order, m=(T.Keyword, 'COLLATE'))\n    while token:\n        if token.ttype is T.Keyword.Order:\n            pidx, prev_ = tlist.token_prev(tidx)\n            if imt(prev_, i=sql.Identifier, t=T.Number):\n                tlist.group_tokens(sql.Identifier, pidx, tidx)\n                tidx = pidx\n        elif token.normalized == 'COLLATE':\n            nidx, next_ = tlist.token_next(tidx)\n            if next_ is not None:\n                pidx, prev_ = tlist.token_prev(tidx)\n                if imt(prev_, i=sql.Identifier, t=T.Number):\n                    tlist.group_tokens(sql.Identifier, pidx, nidx)\n                    tidx = pidx\n        tidx, token = tlist.token_next_by(t=T.Keyword.Order, m=(T.Keyword, 'COLLATE'), idx=tidx)\n>>>>>>> __f1\n\n\n@recurse()\ndef align_comments(tlist):\n    tidx, token = tlist.token_next_by(i=sql.Comment)\n    while token:\n        pidx, prev_ = tlist.token_prev(tidx)\n        if isinstance(prev_, sql.TokenList):\n            tlist.group_tokens(sql.TokenList, pidx, tidx, extend=True)\n            tidx = pidx\n        tidx, token = tlist.token_next_by(i=sql.Comment, idx=tidx)\n\n\ndef group_values(tlist):\n    tidx, token = tlist.token_next_by(m=(T.Keyword, 'VALUES'))\n    start_idx = tidx\n    end_idx = -1\n    while token:\n        if isinstance(token, sql.Parenthesis):\n            end_idx = tidx\n        tidx, token = tlist.token_next(tidx)\n    if end_idx != -1:\n        tlist.group_tokens(sql.Values, start_idx, end_idx, extend=True)\n\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_grouping_nested_identifier_with_order",
+          "test_grouping_where"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_grouping.py::test_grouping_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_grouping_comments": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifiers": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_wildcard": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_name_wildcard": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_invalid": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_invalid_in_middle": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_as_invalid": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_operation[foo+100]": "PASSED",
+            "tests/test_grouping.py::test_grouping_operation[foo*100]": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_subquery": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_case": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_other": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_with_inline_comments": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifiers_with_operators": "PASSED",
+            "tests/test_grouping.py::test_grouping_identifier_list_with_order": "PASSED",
+            "tests/test_grouping.py::test_grouping_nested_identifier_with_order": "PASSED",
+            "tests/test_grouping.py::test_grouping_where": "PASSED",
+            "tests/test_grouping.py::test_returning_kw_ends_where_clause": "PASSED",
+            "tests/test_grouping.py::test_into_kw_ends_where_clause": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_case": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_ctas": "PASSED",
+            "tests/test_grouping.py::test_grouping_subquery_no_parens": "PASSED",
+            "tests/test_grouping.py::test_grouping_alias_returns_none[foo.bar]": "PASSED",
+            "tests/test_grouping.py::test_grouping_idlist_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_comparison_exclude": "PASSED",
+            "tests/test_grouping.py::test_grouping_function": "PASSED",
+            "tests/test_grouping.py::test_grouping_function_not_in": "PASSED",
+            "tests/test_grouping.py::test_grouping_varchar": "PASSED",
+            "tests/test_grouping.py::test_statement_get_type": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_operators": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_op_trailing_ws": "PASSED",
+            "tests/test_grouping.py::test_identifier_with_string_literals": "PASSED",
+            "tests/test_grouping.py::test_identifier_consumes_ordering": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_keywords": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_floats": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[!=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[>]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[<]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[<=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[>=]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[~~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[!~~]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[LIKE]": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_strings[ILIKE]": "PASSED",
+            "tests/test_grouping.py::test_like_and_ilike_comparison": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_functions": "PASSED",
+            "tests/test_grouping.py::test_comparison_with_typed_literal": "PASSED",
+            "tests/test_grouping.py::test_forloops[FOR]": "PASSED",
+            "tests/test_grouping.py::test_forloops[FOREACH]": "PASSED",
+            "tests/test_grouping.py::test_nested_for": "PASSED",
+            "tests/test_grouping.py::test_begin": "PASSED",
+            "tests/test_grouping.py::test_keyword_followed_by_parenthesis": "PASSED",
+            "tests/test_grouping.py::test_nested_begin": "PASSED",
+            "tests/test_grouping.py::test_aliased_column_without_as": "PASSED",
+            "tests/test_grouping.py::test_qualified_function": "PASSED",
+            "tests/test_grouping.py::test_aliased_function_without_as": "PASSED",
+            "tests/test_grouping.py::test_aliased_literal_without_as": "PASSED",
+            "tests/test_grouping.py::test_grouping_as_cte": "PASSED",
+            "tests/test_grouping.py::test_grouping_create_table": "PASSED"
+          },
+          "passed_count": 66,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_grouping_nested_identifier_with_order",
+            "test_grouping_where"
+          ],
+          "matched": [
+            [
+              "test_grouping_nested_identifier_with_order",
+              "tests/test_grouping.py::test_grouping_nested_identifier_with_order",
+              "PASSED"
+            ],
+            [
+              "test_grouping_where",
+              "tests/test_grouping.py::test_grouping_where",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "st_like_and_ilike_comparison PASSED            [ 86%]\ntests/test_grouping.py::test_comparison_with_functions PASSED            [ 87%]\ntests/test_grouping.py::test_comparison_with_typed_literal PASSED        [ 88%]\ntests/test_grouping.py::test_forloops[FOR] PASSED                        [ 89%]\ntests/test_grouping.py::test_forloops[FOREACH] PASSED                    [ 90%]\ntests/test_grouping.py::test_nested_for PASSED                           [ 91%]\ntests/test_grouping.py::test_begin PASSED                                [ 92%]\ntests/test_grouping.py::test_keyword_followed_by_parenthesis PASSED      [ 93%]\ntests/test_grouping.py::test_nested_begin PASSED                         [ 94%]\ntests/test_grouping.py::test_aliased_column_without_as PASSED            [ 95%]\ntests/test_grouping.py::test_qualified_function PASSED                   [ 96%]\ntests/test_grouping.py::test_aliased_function_without_as PASSED          [ 97%]\ntests/test_grouping.py::test_aliased_literal_without_as PASSED           [ 98%]\ntests/test_grouping.py::test_grouping_as_cte PASSED                      [ 99%]\ntests/test_grouping.py::test_grouping_create_table PASSED                [100%]\n\n============================= 100 passed in 0.59s ==============================\nTest execution completed!\nHEAD is now at b97387c Update changelog and code cleanup.\nRemoving .pytest_cache/\nRemoving sqlparse/__pycache__/\nRemoving sqlparse/engine/__pycache__/\nRemoving sqlparse/filters/__pycache__/\nRemoving tests/__pycache__/\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_group_order_collate",
+          "test_group_order_collate_after_asc",
+          "test_group_order_collate_nested",
+          "test_group_order_collate_no_identifier",
+          "test_group_order_asc_no_identifier",
+          "test_group_order_collate_at_end",
+          "test_group_order_multiple_columns"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_collate.py::test_group_order_collate": "PASSED",
+            "tests/test_collate.py::test_group_order_collate_after_asc": "PASSED",
+            "tests/test_collate.py::test_group_order_collate_nested": "PASSED",
+            "tests/test_collate.py::test_group_order_collate_no_identifier": "PASSED",
+            "tests/test_collate.py::test_group_order_asc_no_identifier": "PASSED",
+            "tests/test_collate.py::test_group_order_collate_at_end": "PASSED",
+            "tests/test_collate.py::test_group_order_multiple_columns": "PASSED"
+          },
+          "passed_count": 7,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_group_order_collate",
+            "test_group_order_collate_after_asc",
+            "test_group_order_collate_nested",
+            "test_group_order_collate_no_identifier",
+            "test_group_order_asc_no_identifier",
+            "test_group_order_collate_at_end",
+            "test_group_order_multiple_columns"
+          ],
+          "matched": [
+            [
+              "test_group_order_collate",
+              "tests/test_collate.py::test_group_order_collate",
+              "PASSED"
+            ],
+            [
+              "test_group_order_collate_after_asc",
+              "tests/test_collate.py::test_group_order_collate_after_asc",
+              "PASSED"
+            ],
+            [
+              "test_group_order_collate_nested",
+              "tests/test_collate.py::test_group_order_collate_nested",
+              "PASSED"
+            ],
+            [
+              "test_group_order_collate_no_identifier",
+              "tests/test_collate.py::test_group_order_collate_no_identifier",
+              "PASSED"
+            ],
+            [
+              "test_group_order_asc_no_identifier",
+              "tests/test_collate.py::test_group_order_asc_no_identifier",
+              "PASSED"
+            ],
+            [
+              "test_group_order_collate_at_end",
+              "tests/test_collate.py::test_group_order_collate_at_end",
+              "PASSED"
+            ],
+            [
+              "test_group_order_multiple_columns",
+              "tests/test_collate.py::test_group_order_multiple_columns",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at b97387c Update changelog and code cleanup.\nApplying feature patch: combined.patch\nApplying test patch: feature2_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_collate.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 7 items\n\ntests/test_collate.py::test_group_order_collate PASSED                   [ 14%]\ntests/test_collate.py::test_group_order_collate_after_asc PASSED         [ 28%]\ntests/test_collate.py::test_group_order_collate_nested PASSED            [ 42%]\ntests/test_collate.py::test_group_order_collate_no_identifier PASSED     [ 57%]\ntests/test_collate.py::test_group_order_asc_no_identifier PASSED         [ 71%]\ntests/test_collate.py::test_group_order_collate_at_end PASSED            [ 85%]\ntests/test_collate.py::test_group_order_multiple_columns PASSED          [100%]\n\n============================== 7 passed in 0.09s ===============================\nTest execution completed!\nHEAD is now at b97387c Update changelog and code cleanup.\nRemoving .pytest_cache/\nRemoving sqlparse/__pycache__/\nRemoving sqlparse/engine/__pycache__/\nRemoving sqlparse/filters/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_collate.py\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_group_nulls_first",
+          "test_group_nulls_last",
+          "test_group_asc_nulls_first",
+          "test_group_order_number_nulls",
+          "test_nested_group_order_nulls",
+          "test_nulls_first_no_identifier"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_nulls_order.py::test_group_nulls_first": "PASSED",
+            "tests/test_nulls_order.py::test_group_nulls_last": "PASSED",
+            "tests/test_nulls_order.py::test_group_asc_nulls_first": "PASSED",
+            "tests/test_nulls_order.py::test_group_order_number_nulls": "PASSED",
+            "tests/test_nulls_order.py::test_nested_group_order_nulls": "PASSED",
+            "tests/test_nulls_order.py::test_nulls_first_no_identifier": "PASSED",
+            "tests/test_nulls_order.py::test_group_order_number_nulls_first": "PASSED"
+          },
+          "passed_count": 7,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_group_nulls_first",
+            "test_group_nulls_last",
+            "test_group_asc_nulls_first",
+            "test_group_order_number_nulls",
+            "test_nested_group_order_nulls",
+            "test_nulls_first_no_identifier"
+          ],
+          "matched": [
+            [
+              "test_group_nulls_first",
+              "tests/test_nulls_order.py::test_group_nulls_first",
+              "PASSED"
+            ],
+            [
+              "test_group_nulls_last",
+              "tests/test_nulls_order.py::test_group_nulls_last",
+              "PASSED"
+            ],
+            [
+              "test_group_asc_nulls_first",
+              "tests/test_nulls_order.py::test_group_asc_nulls_first",
+              "PASSED"
+            ],
+            [
+              "test_group_order_number_nulls",
+              "tests/test_nulls_order.py::test_group_order_number_nulls",
+              "PASSED"
+            ],
+            [
+              "test_nested_group_order_nulls",
+              "tests/test_nulls_order.py::test_nested_group_order_nulls",
+              "PASSED"
+            ],
+            [
+              "test_nulls_first_no_identifier",
+              "tests/test_nulls_order.py::test_nulls_first_no_identifier",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at b97387c Update changelog and code cleanup.\nApplying feature patch: combined.patch\nApplying test patch: feature3_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_nulls_order.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 7 items\n\ntests/test_nulls_order.py::test_group_nulls_first PASSED                 [ 14%]\ntests/test_nulls_order.py::test_group_nulls_last PASSED                  [ 28%]\ntests/test_nulls_order.py::test_group_asc_nulls_first PASSED             [ 42%]\ntests/test_nulls_order.py::test_group_order_number_nulls PASSED          [ 57%]\ntests/test_nulls_order.py::test_nested_group_order_nulls PASSED          [ 71%]\ntests/test_nulls_order.py::test_nulls_first_no_identifier PASSED         [ 85%]\ntests/test_nulls_order.py::test_group_order_number_nulls_first PASSED    [100%]\n\n============================== 7 passed in 0.10s ===============================\nTest execution completed!\nHEAD is now at b97387c Update changelog and code cleanup.\nRemoving .pytest_cache/\nRemoving sqlparse/__pycache__/\nRemoving sqlparse/engine/__pycache__/\nRemoving sqlparse/filters/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_nulls_order.py\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-10T21:32:11Z"
+}

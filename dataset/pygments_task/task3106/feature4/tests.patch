@@ -1,0 +1,59 @@
+diff --git a/tests/test_html_formatter.py b/tests/test_html_formatter.py
+index 1b58f67d..bf5d76f8 100644
+--- a/tests/test_html_formatter.py
++++ b/tests/test_html_formatter.py
+@@ -305,3 +305,54 @@ def test_html_escape_attributes():
+     assert fmt_none.lineseparator == ''
+     assert fmt_none.lineanchors == ''
+     assert fmt_none.linespans == ''
++
++def test_show_language():
++    from pygments.token import Token
++    from io import StringIO
++    # Test default: show_language=False
++    tokens = [(Token.Keyword, 'print'), (Token.Text, ' '), (Token.String, '"hello"')]
++    fmt = HtmlFormatter(language_name='Python')
++    outfile = StringIO()
++    fmt.format(tokens, outfile)
++    content = outfile.getvalue()
++    assert 'Python' not in content
++    assert 'language' not in content
++
++    # Test show_language=True with language_name
++    fmt = HtmlFormatter(show_language=True, language_name='Python')
++    outfile = StringIO()
++    fmt.format(tokens, outfile)
++    content = outfile.getvalue()
++    assert '<span class="language">Python</span>' in content
++
++    # Test show_language=True with filename and language_name
++    fmt = HtmlFormatter(show_language=True, language_name='Python', filename='test.py')
++    outfile = StringIO()
++    fmt.format(tokens, outfile)
++    content = outfile.getvalue()
++    assert '<span class="language">Python</span>' in content
++    assert '<span class="filename">test.py</span>' in content
++    assert 'Python</span> - <span class="filename">test.py' in content
++
++    # Test HTML escaping of language_name
++    fmt = HtmlFormatter(show_language=True, language_name='<Python>')
++    outfile = StringIO()
++    fmt.format(tokens, outfile)
++    content = outfile.getvalue()
++    assert '&lt;Python&gt;' in content
++
++    # Test with table linenos
++    fmt = HtmlFormatter(show_language=True, language_name='Python', linenos='table')
++    outfile = StringIO()
++    fmt.format(tokens, outfile)
++    content = outfile.getvalue()
++    assert '<tr><th colspan="2" class="filename">' in content
++    assert '<span class="language">Python</span>' in content
++
++    # Test with filename=None (should not crash)
++    fmt = HtmlFormatter(show_language=True, language_name='Python', filename=None)
++    outfile = StringIO()
++    fmt.format(tokens, outfile)
++    content = outfile.getvalue()
++    assert '<span class="language">Python</span>' in content
++    assert 'class="filename"' not in content

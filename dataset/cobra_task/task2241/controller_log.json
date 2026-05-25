@@ -1,0 +1,152 @@
+{
+  "task": "cobra_task/task2241",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 16,
+      "test_lines": 39,
+      "files_modified": [
+        "command.go"
+      ],
+      "description": "**Title**: Propagate execution context to subcommands during help command execution\n\nCurrently, when a user requests help for a subcommand using the `help` command (e.g., `root help child`), the subcommand instance does not receive the execution context from the parent. This causes issues for custom\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 59,
+      "test_lines": 100,
+      "files_modified": [
+        "command.go"
+      ],
+      "description": "**Title**: Support JSON format for help output\n\nCurrently, help output is exclusively text-based. Commands should support an alternative JSON format to allow for programmatic consumption of help information.\n\nThe `Command` struct should include a new public field `HelpFormat` (string). The supported\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-04-27T00:47:44",
+      "cost": 0.20615250000000002,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Target command.go. Modify the help command logic or the subcommand execution flow to create overlapping logic with feature1's context propagation. For example, implement a feature that adds custom help templates or modifies how flags are processed during help display.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-27T00:50:33",
+      "cost": 0.1636457,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target command.go. Implement a feature that adds a global '--help-format' flag to the root command. This flag should be respected by the help command when displaying help for subcommands. This will likely involve modifying the help command execution logic, creating a conflict with feature1's context propagation logic in the same area of command.go.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-04-27T01:01:49",
+      "cost": 0.006113499999999999,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": \"f1\",\n      \"f2\": \"f2\",\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features inject state-transfer logic into the same execution block of the help command, requiring agents to coordinate on the initialization sequence of the subcommand to ensure both context and formatting preferences are correctly applied before execution.\"\n    }\n  ],\n  \"overall\": \"The pair presents a semantic conflict in the core command execution logic where state is propagated to subcommands, moving beyond simple line-based conflicts into shared functional responsibility.\",\n  \"suggestion\": \"Expand the benchmark by adding features that modify the HelpFunc or UsageFunc directly, as these would create deeper semantic conflicts with the JSON output feature.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-27T01:02:01",
+      "cost": 0.15067514999999998,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Target command.go. Implement a feature that allows setting a custom 'HelpHeader' on the Command struct. This header should be displayed at the very beginning of the help output (both for the command itself and when called via the help command). This should modify the default HelpFunc or the template rendering logic. This will likely conflict with feature2's JSON output (which needs to decide how to include the header) and feature1's help command logic.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-27T01:04:14",
+      "cost": 0.18475590000000006,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "weak_tests_after_refinement",
+      "failure_detail": "Conflicts with: [1, 2]",
+      "hints_given": "Target command.go. Implement a 'PreHelp' hook (a function field on the Command struct) that is executed immediately before the HelpFunc is called. Ensure this hook is called both when the '--help' flag is used and when the 'help' command is executed. This will create a semantic conflict with feature1 (which manually propagates context in the help command) and feature2 (which adds format-switching logic in the help execution path).",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-27T01:16:24",
+      "cost": 0.23987329999999998,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Target command.go. Modify the 'help' command's Run function to support multiple arguments (e.g., 'root help cmd1 cmd2'). Currently, it only handles the first argument. This will require wrapping the existing logic (where feature1 and feature2 have made changes) in a loop or changing how the subcommand is looked up and processed. This should create a complex semantic conflict with feature1's context propagation and feature2's JSON output logic.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-04-27T01:20:00",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "too many consecutive failures (3 >= 3)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.96738155,
+  "consecutive_failures": 3,
+  "final_feature_count": 2,
+  "conflict_pairs": 1,
+  "total_pairs": 1
+}

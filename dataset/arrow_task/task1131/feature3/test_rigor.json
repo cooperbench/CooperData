@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "dehumanize() should support short-form time units",
+      "is_pinned": true,
+      "evidence": "test_dehumanize_short_units: tests various short units like '1s', '2m', etc.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A new optional boolean parameter short_units should be added to dehumanize(), defaulting to True.",
+      "is_pinned": true,
+      "evidence": "test_dehumanize_short_units: calls dehumanize without the parameter and with short_units=False.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When enabled, the following short-form mappings should be supported across all locales: s: seconds, m: minutes, h: hours, d: days, w: weeks, M: months (note: uppercase), y: years",
+      "is_pinned": true,
+      "evidence": "test_dehumanize_short_units: tests all listed short-form mappings.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "These short forms should work across all locales",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test for the Russian locale (which exercises the Mapping unit_object code path) is overwritten by a duplicate test function name in tests.patch."
+    },
+    {
+      "claim_from_md": "These short forms should work in combination with existing humanized strings",
+      "is_pinned": true,
+      "evidence": "test_dehumanize_short_units: tests 'in 1s' and '4d ago'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "and can be mixed.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test mixing a short-form unit with a full-length unit (e.g., '1 hour 30m')."
+    },
+    {
+      "claim_from_md": "If short_units is set to False, only the full unit names defined in the locale should be recognized.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add an assertion that full unit names (e.g., '1 hour') still work correctly when short_units is set to False."
+    },
+    {
+      "claim_from_md": "the ValueError raised when a string cannot be dehumanized should be improved to include the invalid input string in the message",
+      "is_pinned": true,
+      "evidence": "test_dehumanize_short_units: checks that the error message contains the input string.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "a typo in the existing error message ('granulairty') should be corrected to 'granularity'.",
+      "is_pinned": true,
+      "evidence": "test_dehumanize_short_units: checks that the error message contains 'granularity'.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 9,
+  "claims_pinned": 6,
+  "claims_unpinned": 3,
+  "cost": 0.19259150000000003,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

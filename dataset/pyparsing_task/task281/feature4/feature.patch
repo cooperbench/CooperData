@@ -1,0 +1,70 @@
+diff --git a/pyparsing/core.py b/pyparsing/core.py
+index 1bb13b8..07b7adc 100644
+--- a/pyparsing/core.py
++++ b/pyparsing/core.py
+@@ -2412,12 +2412,18 @@ class CloseMatch(Token):
+     """
+ 
+     def __init__(
+-        self, match_string: str, max_mismatches: int = None, *, maxMismatches: int = 1
++        self,
++        match_string: str,
++        max_mismatches: int = None,
++        *,
++        maxMismatches: int = 1,
++        show_best: bool = False,
+     ):
+         maxMismatches = max_mismatches if max_mismatches is not None else maxMismatches
+         super().__init__()
+         self.match_string = match_string
+         self.maxMismatches = maxMismatches
++        self.show_best = show_best
+         self.errmsg = "Expected {!r} (with up to {} mismatches)".format(
+             self.match_string, self.maxMismatches
+         )
+@@ -2429,29 +2435,30 @@ class CloseMatch(Token):
+ 
+     def parseImpl(self, instring, loc, doActions=True):
+         start = loc
+-        instrlen = len(instring)
+-        maxloc = start + len(self.match_string)
++        match_string = self.match_string
++        maxloc = start + len(match_string)
+ 
+-        if maxloc <= instrlen:
+-            match_string = self.match_string
+-            match_stringloc = 0
++        if maxloc <= len(instring):
++            candidate = instring[start:maxloc]
+             mismatches = []
+             maxMismatches = self.maxMismatches
+ 
+-            for match_stringloc, s_m in enumerate(
+-                zip(instring[loc:maxloc], match_string)
+-            ):
+-                src, mat = s_m
++            for i, (src, mat) in enumerate(zip(candidate, match_string)):
+                 if src != mat:
+-                    mismatches.append(match_stringloc)
+-                    if len(mismatches) > maxMismatches:
++                    mismatches.append(i)
++                    if not self.show_best and len(mismatches) > maxMismatches:
+                         break
+-            else:
+-                loc = start + match_stringloc + 1
+-                results = ParseResults([instring[start:loc]])
++            
++            if len(mismatches) <= maxMismatches:
++                results = ParseResults([candidate])
+                 results["original"] = match_string
+                 results["mismatches"] = mismatches
+-                return loc, results
++                return maxloc, results
++
++            if self.show_best:
++                score = (len(match_string) - len(mismatches)) / len(match_string) if match_string else 1.0
++                msg = self.errmsg + "; best match {!r} has score {:.2f}".format(candidate, score)
++                raise ParseException(instring, loc, msg, self)
+ 
+         raise ParseException(instring, loc, self.errmsg, self)
+ 

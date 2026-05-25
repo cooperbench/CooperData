@@ -85,6 +85,14 @@ UNIVERSAL_RUNNER_SH = textwrap.dedent("""\
     fi
     TEST_CMD=$(cat /etc/cooperdata/test_cmd)
 
+    # Language-specific runtime prep, defined by env.sh (e.g. JS: `npm install`
+    # to restore node_modules wiped by `git clean -fdx` above). Runs AFTER
+    # patches so package.json edits in the patch are honoured; runs BEFORE
+    # __scoped_test_cmd so any newly-installed test files exist on disk.
+    if declare -F __prepare_runtime >/dev/null 2>&1; then
+        __prepare_runtime
+    fi
+
     # If env.sh defined a language-specific __scoped_test_cmd, use it to
     # scope the test run to only the tests added by this patch.  This is
     # critical because many swesmith-tracked repos have pre-existing flaky
@@ -111,6 +119,22 @@ def env_setup_for(runner_type: str) -> str:
     return ENV_SETUP_BY_TYPE[runner_type]
 
 
+# Sourced by /etc/profile in every login shell.  mini-swe-agent runs the
+# generation/refine/combine agent's commands via ``bash -lc``, and
+# /etc/profile resets PATH — so a language toolchain that lives off the
+# default PATH (cargo in /usr/local/cargo/bin, go in /usr/local/go/bin, …)
+# is invisible to the agent even though the base image sets it via ENV.
+# runner.sh already sources env.sh for the test run; this does the same for
+# the agent's *own* interactive commands (cargo build, go test, …) so it can
+# actually iterate instead of burning its step budget on "command not found".
+PROFILE_D_SCRIPT = textwrap.dedent("""\
+    # CooperData: expose the language toolchain in login shells.
+    if [ -f /etc/cooperdata/env.sh ]; then
+        . /etc/cooperdata/env.sh
+    fi
+""")
+
+
 def install_runner_bundle(
     container_id: str,
     runner_type: str,
@@ -127,6 +151,7 @@ def install_runner_bundle(
         ("/etc/cooperdata/env.sh", env_sh),
         ("/etc/cooperdata/test_cmd", test_cmd.rstrip() + "\n"),
         ("/usr/local/bin/runner.sh", UNIVERSAL_RUNNER_SH),
+        ("/etc/profile.d/cooperdata.sh", PROFILE_D_SCRIPT),
     ):
         encoded = base64.b64encode(content.encode()).decode()
         r = exec_in_container(

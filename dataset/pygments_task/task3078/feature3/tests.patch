@@ -1,0 +1,62 @@
+diff --git a/test_cssid.py b/test_cssid.py
+new file mode 100644
+index 00000000..0801f970
+--- /dev/null
++++ b/test_cssid.py
+@@ -0,0 +1,28 @@
++import pytest
++from pygments.formatters import HtmlFormatter
++from pygments.lexers import PythonLexer
++from pygments import highlight
++
++def test_cssid_option():
++    # Test non-default value
++    code = 'print("hello")'
++    formatter = HtmlFormatter(cssid='my-id')
++    output = highlight(code, PythonLexer(), formatter)
++    assert 'id="my-id"' in output
++    assert '<div id="my-id"' in output
++
++def test_cssid_default():
++    # Test default value (None/empty)
++    code = 'print("hello")'
++    formatter = HtmlFormatter()
++    output = highlight(code, PythonLexer(), formatter)
++    assert 'id=' not in output
++
++def test_cssid_escaping():
++    # Test HTML escaping of cssid
++    code = 'print("hello")'
++    # Use double quote in cssid to test escaping
++    formatter = HtmlFormatter(cssid='id"extra')
++    output = highlight(code, PythonLexer(), formatter)
++    # The " should be escaped as &quot;
++    assert 'id="id&quot;extra"' in output
+diff --git a/test_cssid_gaps.py b/test_cssid_gaps.py
+new file mode 100644
+index 00000000..f00e9490
+--- /dev/null
++++ b/test_cssid_gaps.py
+@@ -0,0 +1,22 @@
++import pytest
++from pygments.formatters import HtmlFormatter
++from pygments.lexers import PythonLexer
++from pygments import highlight
++
++def test_cssid_empty_string():
++    # Gap 1: Test that passing an empty string to the cssid option does not result in an id attribute being rendered.
++    code = 'print("hello")'
++    formatter = HtmlFormatter(cssid='')
++    output = highlight(code, PythonLexer(), formatter)
++    assert 'id=' not in output
++
++def test_cssid_with_class_and_style():
++    # Gap 2: Test that the id attribute is rendered together with class and style attributes in the same div tag.
++    code = 'print("hello")'
++    # cssstyles is used to generate the style attribute on the wrapping div
++    formatter = HtmlFormatter(cssid='my-id', cssclass='my-class', cssstyles='color: red')
++    output = highlight(code, PythonLexer(), formatter)
++    
++    # Check if all attributes are present in the same div tag
++    # The order expected from the implementation: id, then class, then style.
++    assert '<div id="my-id" class="my-class" style="color: red">' in output

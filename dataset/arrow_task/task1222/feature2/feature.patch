@@ -1,0 +1,76 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index d3d476e..44455d9 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -58,6 +58,10 @@ _T_FRAMES = Literal[
+     "weeks",
+     "quarter",
+     "quarters",
++    "decade",
++    "decades",
++    "century",
++    "centuries",
+ ]
+ 
+ _BOUNDS = Literal["[)", "()", "(]", "[]"]
+@@ -561,6 +565,8 @@ class Arrow:
+             attr = "day"
+         elif frame_absolute == "quarter":
+             attr = "month"
++        elif frame_absolute == "decade" or frame_absolute == "century":
++            attr = "year"
+         else:
+             attr = frame_absolute
+ 
+@@ -574,6 +580,11 @@ class Arrow:
+             for _ in range(3 - len(values)):
+                 values.append(1)
+ 
++            if frame_absolute == "decade":
++                values[0] = (values[0] // 10) * 10
++            elif frame_absolute == "century":
++                values[0] = (values[0] // 100) * 100
++
+             floor = self.__class__(*values, tzinfo=self.tzinfo)  # type: ignore[misc]
+ 
+             if frame_absolute == "week":
+@@ -608,6 +619,9 @@ class Arrow:
+             >>> arrow.utcnow().floor('hour')
+             <Arrow [2013-05-09T03:00:00+00:00]>
+ 
++            >>> arrow.get(2021, 2, 24).floor('decade')
++            <Arrow [2020-01-01T00:00:00+00:00]>
++
+         """
+ 
+         return self.span(frame)[0]
+@@ -625,6 +639,9 @@ class Arrow:
+             >>> arrow.utcnow().ceil('hour')
+             <Arrow [2013-05-09T03:59:59.999999+00:00]>
+ 
++            >>> arrow.get(2021, 2, 24).ceil('decade')
++            <Arrow [2029-12-31T23:59:59.999999+00:00]>
++
+         """
+ 
+         return self.span(frame)[1]
+@@ -1851,6 +1868,10 @@ class Arrow:
+             return "week", "weeks", 1
+         elif name in ["quarter", "quarters"]:
+             return "quarter", "months", 3
++        elif name in ["decade", "decades"]:
++            return "decade", "years", 10
++        elif name in ["century", "centuries"]:
++            return "century", "years", 100
+         else:
+             supported = ", ".join(
+                 [
+@@ -1863,6 +1884,8 @@ class Arrow:
+                     "microsecond(s)",
+                     "week(s)",
+                     "quarter(s)",
++                    "decade(s)",
++                    "century(s)",
+                 ]
+             )
+             raise ValueError(

@@ -1,0 +1,79 @@
+diff --git a/binding/feature_test.go b/binding/feature_test.go
+new file mode 100644
+index 0000000..f2d40bf
+--- /dev/null
++++ b/binding/feature_test.go
+@@ -0,0 +1,73 @@
++package binding
++
++import (
++	"reflect"
++	"testing"
++	"github.com/stretchr/testify/assert"
++)
++
++func TestEnableBindingTagSkip(t *testing.T) {
++	type User struct {
++		Name string `form:"name" binding:"-"`
++	}
++	
++	t.Run("Gap1_DefaultIsFalse", func(t *testing.T) {
++		assert.False(t, EnableBindingTagSkip)
++	})
++
++	t.Run("Mapping", func(t *testing.T) {
++		EnableBindingTagSkip = false
++		var user1 User
++		mapping(reflect.ValueOf(&user1), reflect.StructField{}, formSource{"name": {"guest"}}, "form")
++		assert.Equal(t, "guest", user1.Name)
++		
++		EnableBindingTagSkip = true
++		defer func() { EnableBindingTagSkip = false }()
++		var user2 User
++		mapping(reflect.ValueOf(&user2), reflect.StructField{}, formSource{"name": {"guest"}}, "form")
++		assert.Equal(t, "", user2.Name)
++	})
++
++	t.Run("Validation", func(t *testing.T) {
++		v := &defaultValidator{}
++		EnableBindingTagSkip = false
++		slice1 := []*struct{ Name string }{nil}
++		err1 := v.ValidateStruct(slice1)
++		assert.NoError(t, err1)
++		
++		EnableBindingTagSkip = true
++		defer func() { EnableBindingTagSkip = false }()
++		slice2 := []*struct{ Name string }{nil}
++		err2 := v.ValidateStruct(slice2)
++		assert.NoError(t, err2)
++	})
++
++	t.Run("Gap2_ImprovedNilPointerValidation", func(t *testing.T) {
++		v := &defaultValidator{}
++		t.Run("ValidateStructNilPointer", func(t *testing.T) {
++			var u *User
++			err := v.ValidateStruct(u)
++			assert.NoError(t, err)
++		})
++		t.Run("ValidateStructSliceWithNilPointers", func(t *testing.T) {
++			EnableBindingTagSkip = true
++			defer func() { EnableBindingTagSkip = false }()
++			slice := []*User{nil, nil}
++			err := v.ValidateStruct(slice)
++			assert.NoError(t, err)
++		})
++	})
++	
++	t.Run("Gap1_MappingSkipWithTagSpec", func(t *testing.T) {
++		type UserWithTag struct {
++			InternalCode string `form:"code" binding:"-"`
++		}
++		var user UserWithTag
++		EnableBindingTagSkip = true
++		mapping(reflect.ValueOf(&user), reflect.StructField{}, formSource{"code": {"123"}}, "form")
++		assert.Equal(t, "", user.InternalCode)
++		EnableBindingTagSkip = false
++		mapping(reflect.ValueOf(&user), reflect.StructField{}, formSource{"code": {"123"}}, "form")
++		assert.Equal(t, "123", user.InternalCode)
++	})
++}

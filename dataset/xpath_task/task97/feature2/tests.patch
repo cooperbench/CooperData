@@ -1,0 +1,23 @@
+diff --git a/xpath_function_test.go b/xpath_function_test.go
+index 06687ae..8e9f1f5 100644
+--- a/xpath_function_test.go
++++ b/xpath_function_test.go
+@@ -143,6 +143,8 @@ func Test_func_sum(t *testing.T) {
+ 	test_xpath_eval(t, book_example, `sum(//book/price)`, float64(149.93))
+ 	test_xpath_elements(t, book_example, `//book[sum(./price) > 40]`, 15)
+ 	assertPanic(t, func() { selectNode(html_example, `//title[sum('Hello') = 0]`) })
++	assertTrue(t, math.IsNaN(MustCompile(`sum(//employee/name)`).Evaluate(createNavigator(employee_example)).(float64)))
++	assertTrue(t, math.IsNaN(MustCompile(`sum(true())`).Evaluate(createNavigator(empty_example)).(float64)))
+ }
+ 
+ func Test_func_translate(t *testing.T) {
+@@ -176,6 +178,9 @@ func Test_func_number(t *testing.T) {
+ 	test_xpath_eval(t, empty_example, `number("10") = 10`, true)
+ 	test_xpath_eval(t, empty_example, `number("123") < 1000`, true)
+ 	assertTrue(t, math.IsNaN(MustCompile(`number("123a")`).Evaluate(createNavigator(empty_example)).(float64)))
++	test_xpath_eval(t, empty_example, `number(true())`, float64(1))
++	test_xpath_eval(t, empty_example, `number(false())`, float64(0))
++	test_xpath_eval(t, empty_example, `number("  123  ")`, float64(123))
+ }
+ 
+ func Test_func_position(t *testing.T) {

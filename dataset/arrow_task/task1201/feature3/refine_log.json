@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/test_formatter.py b/tests/test_formatter.py\nindex 186d01c..44eeb23 100644\n--- a/tests/test_formatter.py\n+++ b/tests/test_formatter.py\n@@ -306,3 +306,56 @@ class TestNewFeature:\n         # Test with a different locale\n         assert a.format(\"!uMMMM\", locale=\"fr\") == \"JANVIER\"\n         assert a.format(\"!lMMMM\", locale=\"fr\") == \"janvier\"\n+\n+class TestCaseModifiersComprehensive:\n+\n+    def test_case_modifiers_day_names(self):\n+        # Jan 1, 2023 was a Sunday\n+        a = arrow.get(2023, 1, 1)\n+        assert a.format(\"!uddd\") == \"SUN\"\n+        assert a.format(\"!lddd\") == \"sun\"\n+        assert a.format(\"!udddd\") == \"SUNDAY\"\n+        assert a.format(\"!ldddd\") == \"sunday\"\n+\n+    def test_case_modifiers_am_pm(self):\n+        # 2023-01-01 13:00:00 is 1 PM\n+        a = arrow.get(2023, 1, 1, 13, 0, 0)\n+        # a is lowercase am/pm, A is uppercase AM/PM in many locales, but let's test both\n+        assert a.format(\"!ua\") == \"PM\"\n+        assert a.format(\"!la\") == \"pm\"\n+        assert a.format(\"!uA\") == \"PM\"\n+        assert a.format(\"!lA\") == \"pm\"\n+\n+    def test_case_modifiers_ordinal_day(self):\n+        a = arrow.get(2023, 1, 1)\n+        assert a.format(\"!uDo\") == \"1ST\"\n+        assert a.format(\"!lDo\") == \"1st\"\n+\n+    def test_case_modifiers_timezone_name(self):\n+        a = arrow.get(datetime(2023, 1, 1), \"US/Eastern\")\n+        # ZZZ is the abbreviation like EST\n+        assert a.format(\"!uZZZ\") == \"EST\"\n+        assert a.format(\"!lZZZ\") == \"est\"\n+\n+    def test_case_modifiers_all_tokens_iterative(self):\n+        a = arrow.get(datetime(2023, 1, 1, 13, 34, 56, 123456), \"US/Eastern\")\n+        tokens = [\n+            \"YYYY\", \"YYY\", \"YY\",\n+            \"MMMM\", \"MMM\", \"MM\", \"M\",\n+            \"Do\",\n+            \"DDDD\", \"DDD\", \"DD\", \"D\",\n+            \"dddd\", \"ddd\", \"d\",\n+            \"HH\", \"H\",\n+            \"hh\", \"h\",\n+            \"mm\", \"m\",\n+            \"ss\", \"s\",\n+            \"SSSSSS\", \"SSS\", \"S\",\n+            \"ZZZ\", \"ZZ\", \"Z\",\n+            \"a\", \"A\",\n+            \"X\", \"x\",\n+            \"W\"\n+        ]\n+        for token in tokens:\n+            val = a.format(token)\n+            assert a.format(f\"!u{token}\") == val.upper()\n+            assert a.format(f\"!l{token}\") == val.lower()\n",
+  "agent_cost": 0.11613129999999999,
+  "agent_steps": 26,
+  "critic_cost": 0.0,
+  "original_unpinned": 1,
+  "refined_unpinned": -1,
+  "originally_flagged_closed": 0,
+  "final_report": null,
+  "failure_reason": "external_verify_failed",
+  "error": null
+}

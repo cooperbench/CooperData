@@ -1,0 +1,64 @@
+diff --git a/command.go b/command.go
+index dbb2c29..648c730 100644
+--- a/command.go
++++ b/command.go
+@@ -20,6 +20,7 @@ import (
+ 	"bytes"
+ 	"context"
+ 	"errors"
++	"encoding/json"
+ 	"fmt"
+ 	"io"
+ 	"os"
+@@ -146,6 +147,9 @@ type Command struct {
+ 	PersistentPostRunE func(cmd *Command, args []string) error
+ 
+ 	// groups for subcommands
++	// HelpFormat is the format of the help output. Currently supported: text, json.
++	HelpFormat string
++
+ 	commandgroups []*Group
+ 
+ 	// args is actual args parsed from flags.
+@@ -518,6 +522,15 @@ func (c *Command) getHelpTemplateFunc() func(w io.Writer, data interface{}) erro
+ // Used when a user calls help [command].
+ // Can be defined by user by overriding HelpFunc.
+ func (c *Command) Help() error {
++	if c.HelpFormat == "json" {
++		return json.NewEncoder(c.OutOrStdout()).Encode(struct {
++			Name  string `json:"name"`
++			Short string `json:"short"`
++		}{
++			Name:  c.Name(),
++			Short: c.Short,
++		})
++	}
+ 	c.HelpFunc()(c, []string{})
+ 	return nil
+ }
+@@ -1264,6 +1277,10 @@ func (c *Command) InitDefaultHelpCmd() {
+ 	if !c.HasSubCommands() {
+ 		return
+ 	}
++	if c.PersistentFlags().Lookup("help-format") == nil {
++		c.PersistentFlags().StringVar(&c.HelpFormat, "help-format", "text", "Help format (text, json)")
++	}
++
+ 
+ 	if c.helpCommand == nil {
+ 		c.helpCommand = &Command{
+@@ -1296,6 +1313,14 @@ Simply type ` + c.DisplayName() + ` help [path to command] for full details.`,
+ 					c.Printf("Unknown help topic %#q\n", args)
+ 					CheckErr(c.Root().Usage())
+ 				} else {
++					// FLow the context down to be used in help text
++					if cmd.ctx == nil {
++						cmd.ctx = c.ctx
++					}
++					if f := c.Flags().Lookup("help-format"); f != nil && f.Changed {
++						cmd.HelpFormat = f.Value.String()
++					}
++
+ 					cmd.InitDefaultHelpFlag()    // make possible 'help' flag to be shown
+ 					cmd.InitDefaultVersionFlag() // make possible 'version' flag to be shown
+ 					CheckErr(cmd.Help())

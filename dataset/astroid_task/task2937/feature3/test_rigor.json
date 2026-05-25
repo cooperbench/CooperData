@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The random module brain in astroid currently only provides inference for random.sample. It should be extended to support random.randint and random.randrange.",
+      "is_pinned": true,
+      "evidence": "test_randint_inference and test_randrange_inference verify that both functions now provide inference.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When these functions are called with constant integer arguments, astroid should be able to infer a nodes.Const integer result that falls within the expected range.",
+      "is_pinned": true,
+      "evidence": "test_randint_range_inference and test_randrange_step verify that constant integer arguments result in a Const node within the expected range.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "For random.randint(a, b), it should infer an integer N where a <= N <= b.",
+      "is_pinned": true,
+      "evidence": "test_randint_range_inference asserts that the inferred value is between the provided constants.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "For random.randrange([start,] stop[, step]), it should infer an integer from the corresponding range.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test for random.randrange with a single argument (stop) is missing, as test_randrange_single_arg incorrectly uses two arguments (2, 3)."
+    },
+    {
+      "claim_from_md": "If the arguments are not constant integers, or if the arguments are invalid for the function (e.g., randint(10, 1) or randrange(5, 2)), the inference should result in util.Uninferable.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "While randint errors are tested, there are no tests for randrange with invalid arguments (e.g., start > stop) or non-integer arguments."
+    },
+    {
+      "claim_from_md": "The inference should work whether the functions are called via attribute access (e.g., random.randint(1, 5)) or direct name access (e.g., from random import randint; randint(1, 5)).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "All tests use attribute access (random.randint); there are no tests for direct name access (from random import randint)."
+    },
+    {
+      "claim_from_md": "The internal helper used to identify random.sample calls should be generalized to support these additional functions.",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 7,
+  "claims_pinned": 4,
+  "claims_unpinned": 3,
+  "cost": 0.038003499999999996,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

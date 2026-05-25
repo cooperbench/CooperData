@@ -1,0 +1,4 @@
+core::settle > should use custom error class if provided in config
+core::settle > should fallback to AxiosError if errorClass is not provided
+core::settle > should still work if config is missing (defaults to AxiosError and resolves)
+core::settle > should use AxiosError when errorClass is not provided and status fails validation

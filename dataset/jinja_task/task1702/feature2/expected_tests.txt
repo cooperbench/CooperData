@@ -1,0 +1,6 @@
+test_block_call_with_args
+test_manual_block_call_with_args
+test_async_block_call_with_args
+test_block_properties
+test_block_has_parent_false
+test_block_super_undefined_on_no_parent

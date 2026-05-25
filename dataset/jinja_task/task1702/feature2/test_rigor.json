@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "BlockReference (and its async counterpart) should be updated to accept keyword arguments.",
+      "is_pinned": true,
+      "evidence": "test_block_call_with_args and test_async_block_call_with_args verify that keyword arguments can be passed to block calls in both sync and async modes.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When arguments are provided, the block should execute within a derived context containing those values, overriding the existing context for that specific call.",
+      "is_pinned": true,
+      "evidence": "test_manual_block_call_with_args asserts that passing kwargs overrides the context value for that call without affecting subsequent calls.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This allows patterns like {{ super(val=new_val) }} to pass data up the inheritance chain.",
+      "is_pinned": true,
+      "evidence": "test_block_call_with_args demonstrates passing a modified value to a parent block via super().",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "has_parent: A boolean that is True if there is a parent block available in the inheritance stack (i.e., if calling super() would return a valid block instead of Undefined).",
+      "is_pinned": true,
+      "evidence": "test_block_properties, test_block_has_parent_false, and test_block_super_undefined_on_no_parent verify the boolean value and its relationship to the super property.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "depth: An integer representing the current depth of the block in the inheritance stack.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An assertion that `depth` correctly reflects non-zero values when traversing the inheritance stack, for example by checking `super().depth`."
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 4,
+  "claims_unpinned": 1,
+  "cost": 0.19147799999999998,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

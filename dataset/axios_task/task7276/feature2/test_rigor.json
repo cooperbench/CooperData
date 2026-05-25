@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The settle utility should support an errorCodeMap property in the request configuration.",
+      "is_pinned": true,
+      "evidence": "should use custom error code from errorCodeMap for specific status: verifies that the errorCodeMap property is correctly read from the config and used to set the error code.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If errorCodeMap exists, the logic should first check for an exact match of the status code (e.g., 404).",
+      "is_pinned": true,
+      "evidence": "should prioritize specific status code over status group in errorCodeMap: verifies that an exact status code match takes precedence over a range match.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If no exact match is found, it should check for a range match using the format Nxx (e.g., 4xx or 5xx).",
+      "is_pinned": true,
+      "evidence": "should use custom error code from errorCodeMap for status group: verifies that the Nxx format is used to match status ranges when an exact match is not present.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If no mapping matches, or if errorCodeMap is not provided, it should fall back to the existing default behavior.",
+      "is_pinned": true,
+      "evidence": "should fall back to default error code if status not in errorCodeMap: verifies fallback to default codes (ERR_BAD_RESPONSE for 500) when no mapping is found.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The implementation should ensure that the config object is safely handled even if it is missing from the response object.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test case where the response object does not contain a config property, ensuring the function handles the missing config without throwing an error."
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 4,
+  "claims_unpinned": 1,
+  "cost": 0.032483000000000005,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -1,0 +1,115 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index f2d33c2d..80c88242 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -79,7 +79,7 @@ source = ["src", "*/site-packages"]
+ 
+ [tool.mypy]
+ python_version = "3.9"
+-files = ["src/flask", "tests/typing"]
++files = ["src/flask", "tests/type_check"]
+ show_error_codes = true
+ pretty = true
+ strict = true
+@@ -95,7 +95,7 @@ ignore_missing_imports = true
+ 
+ [tool.pyright]
+ pythonVersion = "3.9"
+-include = ["src/flask", "tests/typing"]
++include = ["src/flask", "tests/type_check"]
+ typeCheckingMode = "basic"
+ 
+ [tool.ruff]
+diff --git a/src/flask/app.py b/src/flask/app.py
+index 5133052f..3c434ef6 100644
+--- a/src/flask/app.py
++++ b/src/flask/app.py
+@@ -180,6 +180,11 @@ class Flask(App):
+             "TESTING": False,
+             "PROPAGATE_EXCEPTIONS": None,
+             "SECRET_KEY": None,
++            "SECRET_KEY_FALLBACKS": None,
++            "SESSION_KEY_DERIVATION": "hmac",
++            "SESSION_DIGEST_METHOD": None,
++            "SESSION_NAMESPACE": None,
++            "SESSION_ENCRYPTION_KEY": None,
+             "PERMANENT_SESSION_LIFETIME": timedelta(days=31),
+             "USE_X_SENDFILE": False,
+             "SERVER_NAME": None,
+diff --git a/src/flask/sessions.py b/src/flask/sessions.py
+index beb2f3f3..c50e4cde 100644
+--- a/src/flask/sessions.py
++++ b/src/flask/sessions.py
+@@ -6,7 +6,7 @@ from collections.abc import MutableMapping
+ from datetime import datetime
+ from datetime import timezone
+ 
+-from itsdangerous import BadSignature
++from itsdangerous import BadPayload, BadSignature
+ from itsdangerous import URLSafeTimedSerializer
+ from werkzeug.datastructures import CallbackDict
+ 
+@@ -293,6 +293,26 @@ def _lazy_sha1(string: bytes = b"") -> t.Any:
+     return hashlib.sha1(string)
+ 
+ 
++
++class SessionEncryptionSerializer:
++    def __init__(self, serializer: t.Any, key: str | bytes) -> None:
++        self.serializer = serializer
++        self.key = key if isinstance(key, bytes) else key.encode("utf-8")
++    def dumps(self, obj: t.Any) -> str:
++        import base64
++        data = self.serializer.dumps(obj)
++        if isinstance(data, str):
++            data = data.encode("utf-8")
++        encrypted = bytes([b ^ self.key[i % len(self.key)] for i, b in enumerate(data)])
++        return base64.b64encode(encrypted).decode("ascii")
++    def loads(self, data: str | bytes) -> t.Any:
++        import base64
++        if isinstance(data, str):
++            data = data.encode("ascii")
++        encrypted = base64.b64decode(data)
++        decrypted = bytes([b ^ self.key[i % len(self.key)] for i, b in enumerate(encrypted)])
++        return self.serializer.loads(decrypted)
++
+ class SecureCookieSessionInterface(SessionInterface):
+     """The default session interface that stores sessions in signed cookies
+     through the :mod:`itsdangerous` module.
+@@ -315,13 +335,23 @@ class SecureCookieSessionInterface(SessionInterface):
+     def get_signing_serializer(self, app: Flask) -> URLSafeTimedSerializer | None:
+         if not app.secret_key:
+             return None
++        keys: list[str | bytes] = [app.secret_key]
++        if fallbacks := app.config["SECRET_KEY_FALLBACKS"]:
++            keys.extend(fallbacks)
+         signer_kwargs = dict(
+-            key_derivation=self.key_derivation, digest_method=self.digest_method
++            key_derivation=app.config["SESSION_KEY_DERIVATION"] or self.key_derivation,
++            digest_method=app.config["SESSION_DIGEST_METHOD"] or self.digest_method,
+         )
++        salt = self.salt
++        if ns := app.config.get("SESSION_NAMESPACE"):
++            salt = f"{salt}-{ns}"
++        serializer = self.serializer
++        if encryption_key := app.config.get("SESSION_ENCRYPTION_KEY"):
++            serializer = SessionEncryptionSerializer(serializer, encryption_key)
+         return URLSafeTimedSerializer(
+-            app.secret_key,
+-            salt=self.salt,
+-            serializer=self.serializer,
++            keys,  # type: ignore[arg-type]
++            salt=salt,
++            serializer=serializer,
+             signer_kwargs=signer_kwargs,
+         )
+ 
+@@ -336,7 +366,7 @@ class SecureCookieSessionInterface(SessionInterface):
+         try:
+             data = s.loads(val, max_age=max_age)
+             return self.session_class(data)
+-        except BadSignature:
++        except (BadSignature, BadPayload):
+             return self.session_class()
+ 
+     def save_session(

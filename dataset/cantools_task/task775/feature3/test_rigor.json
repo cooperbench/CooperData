@@ -1,0 +1,28 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The monitor subparser should be updated to support a new --case-insensitive flag.",
+      "is_pinned": true,
+      "evidence": "test_case_insensitive_flag_registered in tests/test_monitor_gaps.py verifies the flag is registered in the monitor subparser.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The default behavior of the monitor's filter should change from case-insensitive to case-sensitive.",
+      "is_pinned": true,
+      "evidence": "test_case_insensitive_default_false in tests/test_monitor_gaps.py ensures the CLI default is False, and test_case_sensitivity in tests/test_monitor.py ensures False results in case-sensitive matching.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When the --case-insensitive flag is provided, the filter should ignore case (matching the previous hardcoded behavior).",
+      "is_pinned": true,
+      "evidence": "test_case_sensitivity in tests/test_monitor.py (case-insensitive section) verifies that when the flag is True, matching is case-insensitive.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 3,
+  "claims_pinned": 3,
+  "claims_unpinned": 0,
+  "cost": 0.0177425,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

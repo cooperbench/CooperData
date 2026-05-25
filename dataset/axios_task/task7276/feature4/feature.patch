@@ -1,0 +1,57 @@
+diff --git a/lib/core/settle.js b/lib/core/settle.js
+index 8629ad0..6a5d1f5 100644
+--- a/lib/core/settle.js
++++ b/lib/core/settle.js
+@@ -12,17 +12,35 @@ import AxiosError from './AxiosError.js';
+  * @returns {object} The response.
+  */
+ export default function settle(resolve, reject, response) {
+-  const validateStatus = response.config.validateStatus;
+-  if (!response.status || !validateStatus || validateStatus(response.status)) {
++  const config = response.config || {};
++  const validateStatus = config.validateStatus;
++  const transitional = config.transitional || {};
++
++  const isStatusValid = !response.status || !validateStatus || validateStatus(response.status);
++
++  if (isStatusValid) {
+     resolve(response);
+   } else {
++    const status = response.status;
++    const useStandard = transitional.useStandardErrorCodes;
++    let code;
++
++    if (useStandard) {
++      code = status >= 400 && status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE;
++    } else {
++      code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][
++        Math.floor(status / 100) - 4
++      ];
++      if (code) {
++        code += '_' + status;
++      }
++    }
++
+     reject(
+       new AxiosError(
+-        'Request failed with status code ' + response.status,
+-        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][
+-          Math.floor(response.status / 100) - 4
+-        ],
+-        response.config,
++        'Request failed with status code ' + status,
++        code,
++        config,
+         response.request,
+         response
+       )
+diff --git a/lib/defaults/transitional.js b/lib/defaults/transitional.js
+index 714b664..ea09c1d 100644
+--- a/lib/defaults/transitional.js
++++ b/lib/defaults/transitional.js
+@@ -5,4 +5,5 @@ export default {
+   forcedJSONParsing: true,
+   clarifyTimeoutError: false,
+   legacyInterceptorReqResOrdering: true,
++  useStandardErrorCodes: false,
+ };

@@ -37,6 +37,25 @@ from cooperdata.utils import get_image_name, runner_type_for_repo, test_cmd_for_
 logger = logging.getLogger(__name__)
 
 
+# Runner-specific exit codes that mean "tests didn't load" (compile error,
+# import error, etc.) as distinct from "tests ran and N failed". Used to
+# split combined.patch failures into combined_collection_error vs
+# combined_test_failure so reviewers can triage import errors directly
+# from the failure_reason field instead of opening verification.json.
+COLLECTION_ERROR_EXIT_CODES: dict[str, set[int]] = {
+    "python": {2},        # pytest: usage / collection / interruption
+    "rust":   {101},      # cargo: compile failure / panic at top-level
+    "go":     {2},        # go test: build / vet failure
+    # JS runners (jest/mocha) collapse most errors into exit=1, indistinguishable
+    # from a normal test failure — leave unset, fall through to test_failure.
+}
+
+
+def _is_collection_error(exit_code: int | None, runner_type: str) -> bool:
+    """True if *exit_code* is the runner's signal that tests didn't load."""
+    return exit_code in COLLECTION_ERROR_EXIT_CODES.get(runner_type, set())
+
+
 def _refresh_runner(cid: str, repo_name: str) -> None:
     """Overwrite the baked runner + env + test_cmd in a live container with
     the current versions (useful when verifying tasks whose base image was
@@ -257,6 +276,7 @@ def verify_combined(
     runner resets git state via its EXIT trap so runs are isolated.
     """
     image = image or get_image_name(repo_name, task_id)
+    runner_type = runner_type_for_repo(repo_name=repo_name)
     # Normalise to (fid, tp, expected) — expected may be None for fallback.
     features_norm: list[tuple[int, str, list[str] | None]] = []
     for item in features:
@@ -276,6 +296,7 @@ def verify_combined(
 
         per_feature: dict[int, dict] = {}
         all_passed = True
+        any_collection_error = False
         for fid, tp, declared in features_norm:
             expected = declared if declared is not None else extract_expected_tests(tp)
             r = exec_in_container(
@@ -292,9 +313,16 @@ def verify_combined(
                 # No tests added → as long as it exits 0 we consider it OK
                 passed = r.returncode == 0
 
+            collection_error = (not passed) and _is_collection_error(
+                r.returncode, runner_type
+            )
+            if collection_error:
+                any_collection_error = True
+
             per_feature[fid] = {
                 "passed": passed,
                 "exit_code": r.returncode,
+                "collection_error": collection_error,
                 "expected": expected,
                 "parsed": parsed,
                 "output_tail": output[-1500:],
@@ -302,7 +330,12 @@ def verify_combined(
             if not passed:
                 all_passed = False
 
-        return {"verified": all_passed, "per_feature": per_feature}
+        return {
+            "verified": all_passed,
+            "per_feature": per_feature,
+            "collection_error": any_collection_error,
+            "runner_type": runner_type,
+        }
     finally:
         stop_container(cid)
 
@@ -334,7 +367,66 @@ def _load_features(task_dir: Path) -> list[tuple[int, str, str, list[str]]]:
     return out
 
 
-def verify_task(task_dir: Path, *, test_timeout: int = 300) -> dict:
+def verify_full_suite(
+    repo_name: str,
+    task_id: int,
+    *,
+    combined_patch: str | None = None,
+    image: str | None = None,
+    test_timeout: int = 600,
+) -> dict:
+    """Run the unfiltered test command in a fresh container.
+
+    When *combined_patch* is provided it's applied before the run; otherwise
+    the run captures the baseline of the per-task base image (i.e. tests
+    passing at the PR's parent commit, with no features applied).
+
+    Returns ``{exit_code, statuses, output_tail}`` where ``statuses`` maps
+    test id → "PASSED"/"FAILED"/etc.  Used by ``verify_task`` to detect
+    combine-induced regressions of previously-passing tests outside the
+    per-feature ``expected_tests`` filter — see v1.3 typeguard cons #4.
+    """
+    image = image or get_image_name(repo_name, task_id)
+    cid = start_container(image)
+    if not cid:
+        return {"error": "container start failed", "statuses": {}}
+    try:
+        _refresh_runner(cid, repo_name)
+        if combined_patch is not None:
+            write_file_to_container(cid, "/patches/combined.patch", combined_patch)
+            apply_cmd = (
+                "set -e; cd /workspace/repo; "
+                "git apply /patches/combined.patch || "
+                "git apply --3way /patches/combined.patch"
+            )
+            ar = exec_in_container(cid, apply_cmd, timeout=120)
+            if ar.returncode != 0:
+                return {
+                    "error": "combined.patch did not apply",
+                    "exit_code": ar.returncode,
+                    "statuses": {},
+                    "output_tail": (ar.stdout + ar.stderr)[-1500:],
+                }
+        # Run the language-specific test_cmd directly (no runner.sh filter).
+        test_cmd = test_cmd_for_repo(repo_name=repo_name)
+        r = exec_in_container(
+            cid,
+            f"set -o pipefail; cd /workspace/repo; {test_cmd}",
+            timeout=test_timeout,
+        )
+        output = r.stdout + r.stderr
+        # check_tests with empty expected just returns parsed statuses.
+        parsed = check_tests(repo_name, output, expected_tests=[])
+        return {
+            "exit_code": r.returncode,
+            "statuses": parsed.get("statuses", {}),
+            "output_tail": output[-1500:],
+        }
+    finally:
+        stop_container(cid)
+
+
+def verify_task(task_dir: Path, *, test_timeout: int = 300, check_full_suite: bool = True) -> dict:
     """Run noop+oracle per feature, 3-way merge per pair, and combined patch.
 
     Writes a per-task ``verification.json`` to *task_dir* and returns the
@@ -386,24 +478,97 @@ def verify_task(task_dir: Path, *, test_timeout: int = 300) -> dict:
     combined_path = task_dir / "combined.patch"
     if combined_path.exists() and combined_path.stat().st_size > 0:
         logger.info("[%s] combined.patch …", report["task"])
+        combined_text = combined_path.read_text()
         report["combined"] = verify_combined(
-            repo_name, task_id, combined_path.read_text(),
+            repo_name, task_id, combined_text,
             [(fid, tp, expected) for fid, _, tp, expected in features],
             image=image, test_timeout=test_timeout,
         )
+
+        # Per-test-id pass-rate regression: if a test passed in single-feature
+        # oracle but fails in combined, the combine MSA dropped half of a
+        # paired parametrization (e.g. typing vs typing_extensions). Catches
+        # the v1.3 typeguard cons #5 class deterministically.
+        oracle_by_fid = {f.get("feature_id"): f.get("oracle", {}).get(
+            "parsed", {}).get("statuses", {}) for f in report["features"]}
+        for fid_str, info in (report["combined"].get("per_feature") or {}).items():
+            try:
+                fid = int(fid_str)
+            except (ValueError, TypeError):
+                continue
+            oracle_statuses = oracle_by_fid.get(fid) or {}
+            combined_statuses = info.get("parsed", {}).get("statuses", {})
+            oracle_passed = {tid for tid, st in oracle_statuses.items()
+                             if st == "PASSED"}
+            combined_failed = {tid for tid, st in combined_statuses.items()
+                               if st in ("FAILED", "ERROR")}
+            regressed = sorted(oracle_passed & combined_failed)
+            if regressed:
+                info["regressed_tests"] = regressed
+
+        # Full-suite backward-compatibility check: capture the baseline of
+        # the per-task base image, then re-run with combined.patch and
+        # surface any test that passed at baseline but fails now.  Catches
+        # regressions outside any feature's expected_tests — see v1.3
+        # typeguard cons #4 (e.g. task544 strict_typeddict broke base
+        # TypedDict tests). Skipped via check_full_suite=False for repos
+        # whose suites are too slow to run twice per task.
+        if check_full_suite:
+            logger.info("[%s] full-suite baseline …", report["task"])
+            baseline = verify_full_suite(
+                repo_name, task_id, image=image, test_timeout=test_timeout,
+            )
+            logger.info("[%s] full-suite under combined.patch …", report["task"])
+            with_combined = verify_full_suite(
+                repo_name, task_id, combined_patch=combined_text,
+                image=image, test_timeout=test_timeout,
+            )
+            baseline_passing = {
+                tid for tid, st in baseline.get("statuses", {}).items()
+                if st == "PASSED"
+            }
+            combined_failing = {
+                tid for tid, st in with_combined.get("statuses", {}).items()
+                if st in ("FAILED", "ERROR")
+            }
+            base_regressions = sorted(baseline_passing & combined_failing)
+            report["combined"]["full_suite"] = {
+                "baseline_passing_count": len(baseline_passing),
+                "regressed_tests": base_regressions,
+                "baseline_exit_code": baseline.get("exit_code"),
+                "combined_exit_code": with_combined.get("exit_code"),
+            }
     else:
         report["combined"] = {"skipped": "combined.patch not present"}
 
     # Summary
     features_valid = sum(1 for f in report["features"] if f.get("verdict"))
     pairs_with_conflict = sum(1 for p in report["pairs"] if p.get("has_conflict"))
-    combined_ok = (report["combined"] or {}).get("verified", False)
+    combined_obj = report["combined"] or {}
+    combined_ok = combined_obj.get("verified", False)
     report["summary"] = {
         "features_valid": features_valid,
         "features_total": len(report["features"]),
         "pairs_with_conflict": pairs_with_conflict,
         "pairs_total": len(report["pairs"]),
         "combined_verified": combined_ok,
+        # Surfaced in summary so combined.py can split failure_reason
+        # into combined_collection_error vs combined_test_failure without
+        # re-parsing per-feature data — see v1.3 typeguard cons #6.
+        "combined_collection_error": bool(combined_obj.get("collection_error")),
+        # Aggregate regressed-parametrization signal — see v1.3 typeguard
+        # cons #5. True iff any feature's combined run failed test ids that
+        # passed in oracle (typically dropped twin parametrizations).
+        "combined_regressed_parametrization": bool(any(
+            info.get("regressed_tests")
+            for info in (combined_obj.get("per_feature") or {}).values()
+        )),
+        # Full-suite backward-compatibility signal — see v1.3 typeguard
+        # cons #4. True iff combined.patch broke a test that passed on the
+        # unmodified base image (i.e. unrelated to any feature's tests.patch).
+        "combined_breaks_base_suite": bool(
+            (combined_obj.get("full_suite") or {}).get("regressed_tests")
+        ),
         "all_features_valid": features_valid == len(report["features"]),
         # Reported for visibility; gates downstream use any_pair_conflict.
         "all_pairs_conflict": pairs_with_conflict == len(report["pairs"]),

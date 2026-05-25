@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The title should be HTML-escaped.",
+      "is_pinned": true,
+      "evidence": "test_title_escaping: asserts that a title with special characters is escaped in the output.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a title is provided, it should be wrapped in <span class=\"title\">...</span>.",
+      "is_pinned": true,
+      "evidence": "test_title_only: asserts that the title is wrapped in the correct span tag.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If both title and filename are provided, they should be rendered together, separated by a colon and a space (: ).",
+      "is_pinned": true,
+      "evidence": "test_title_and_filename: asserts that the title and filename are rendered together with the correct separator.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Inside the <tr><th colspan=\"2\" class=\"filename\"> row when line numbers are rendered in a table.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test verifying that the header is correctly rendered within a table row when only the title is provided, or only the filename is provided."
+    },
+    {
+      "claim_from_md": "As a standalone element preceding the code when line numbers are enabled but not in a table.",
+      "is_pinned": true,
+      "evidence": "test_header_with_inline_linenos: asserts that the combined header precedes the code block when linenos='inline'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If neither title nor filename is provided, no header row or span should be rendered.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test verifying that no <tr> header row is rendered when line numbers are in a table but neither title nor filename is provided."
+    },
+    {
+      "claim_from_md": "HtmlFormatter should be updated to include the title in the code block header, matching the behavior of the filename option.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test verifying that the header still renders correctly when only a filename (and no title) is provided, ensuring no regressions in existing filename behavior."
+    }
+  ],
+  "claims_total": 7,
+  "claims_pinned": 4,
+  "claims_unpinned": 3,
+  "cost": 0.191952,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

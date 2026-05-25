@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/context_test.go b/context_test.go\nindex 3080015..c2b5f29 100644\n--- a/context_test.go\n+++ b/context_test.go\n@@ -3706,5 +3706,59 @@ func BenchmarkGetMapFromFormData(b *testing.B) {\n \t\t\t\t_, _ = getMapFromFormData(bm.data, bm.key)\n \t\t\t}\n \t\t})\n+\n+func TestContextClientIPWithTrustedProxyHeader(t *testing.T) {\n+\tc, _ := CreateTestContext(httptest.NewRecorder())\n+\tc.Request, _ = http.NewRequest(http.MethodPost, \"/\", nil)\n+\tc.Request.RemoteAddr = \"1.1.1.1:1234\"\n+\tc.engine.ForwardedByClientIP = true\n+\tc.engine.RemoteIPHeaders = []string{\"X-Forwarded-For\"}\n+\t\n+\tsetEngineProxyFields(c.engine, \"X-Proxy-Token\", \"secret\")\n+\tc.engine.SetTrustedProxies(nil) // Important: don't trust everything by default\n+\n+\t// 1. Untrusted proxy, no token\n+\tc.Request.Header.Set(\"X-Forwarded-For\", \"2.2.2.2\")\n+\tassert.Equal(t, \"1.1.1.1\", c.ClientIP())\n+\n+\t// 2. Untrusted proxy, wrong token\n+\tc.Request.Header.Set(\"X-Proxy-Token\", \"wrong\")\n+\tassert.Equal(t, \"1.1.1.1\", c.ClientIP())\n+\n+\t// 3. Untrusted proxy, correct token\n+\tc.Request.Header.Set(\"X-Proxy-Token\", \"secret\")\n+\tassert.Equal(t, \"2.2.2.2\", c.ClientIP())\n+\n+\t// 4. Correct token, but ForwardedByClientIP is false\n+\tc.engine.ForwardedByClientIP = false\n+\tassert.Equal(t, \"1.1.1.1\", c.ClientIP())\n+\n+\t// 5. Default behavior - No TrustedProxyHeader set\n+\tsetEngineProxyFields(c.engine, \"\", \"\")\n+\tassert.Equal(t, \"1.1.1.1\", c.ClientIP())\n+\n+\t// Gap 1: Trusted IP, missing or incorrect token\n+\tsetEngineProxyFields(c.engine, \"X-Proxy-Token\", \"secret\")\n+\t_ = c.engine.SetTrustedProxies([]string{\"1.1.1.1\"})\n+\tc.engine.ForwardedByClientIP = true\n+\tc.Request.RemoteAddr = \"1.1.1.1:1234\"\n+\tc.Request.Header.Set(\"X-Forwarded-For\", \"2.2.2.2\")\n+\n+\t// Missing token - should still be trusted because of IP\n+\tc.Request.Header.Del(\"X-Proxy-Token\")\n+\tassert.Equal(t, \"2.2.2.2\", c.ClientIP())\n+\n+\t// Incorrect token - should still be trusted because of IP\n+\tc.Request.Header.Set(\"X-Proxy-Token\", \"wrong\")\n+\tassert.Equal(t, \"2.2.2.2\", c.ClientIP())\n+}\n+\n+func setEngineProxyFields(engine interface{}, header, value string) {\n+\tv := reflect.ValueOf(engine).Elem()\n+\tif f := v.FieldByName(\"TrustedProxyHeader\"); f.IsValid() {\n+\t\tf.SetString(header)\n+\t}\n+\tif f := v.FieldByName(\"TrustedProxyValue\"); f.IsValid() {\n+\t\tf.SetString(value)\n \t}\n }\n",
+  "agent_cost": 0.20225954999999998,
+  "agent_steps": 40,
+  "critic_cost": 0.0,
+  "original_unpinned": 1,
+  "refined_unpinned": -1,
+  "originally_flagged_closed": 0,
+  "final_report": null,
+  "failure_reason": "external_verify_failed",
+  "error": null
+}

@@ -1,0 +1,3 @@
+test_expand_config_path
+test_load_config_expands_vars
+test_load_config_expanded_path_missing_raises_error

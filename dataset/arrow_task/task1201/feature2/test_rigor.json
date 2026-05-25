@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Arrow currently lacks a built-in format for HTTP dates (RFC 7231)",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "requires UTC offsets to be represented specifically as \"GMT\"",
+      "is_pinned": true,
+      "evidence": "test_zzzz_token_utc: asserts that ZZZZ returns 'GMT' for UTC datetimes",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A new constant FORMAT_HTTP should be added and exported at the package level, defined as \"ddd, DD MMM YYYY HH:mm:ss ZZZZ\".",
+      "is_pinned": true,
+      "evidence": "test_format_http_exported: verifies FORMAT_HTTP is in arrow.__all__ and has the correct string value",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "To support this, the formatter should recognize a new ZZZZ token.",
+      "is_pinned": true,
+      "evidence": "test_zzzz_token_utc: successfully uses the ZZZZ token in a format string",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the timezone offset is zero (UTC), it returns \"GMT\".",
+      "is_pinned": true,
+      "evidence": "test_zzzz_token_utc: asserts that ZZZZ returns 'GMT' for UTC",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the timezone offset is non-zero, it returns the numeric offset in +HHMM or -HHMM format (matching the existing Z token).",
+      "is_pinned": true,
+      "evidence": "test_zzzz_token_non_utc: asserts +0100 and -0700 for non-zero offsets, confirming the +HHMM format",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The internal token matching logic in the formatter should be updated to recognize this four-character Z sequence.",
+      "is_pinned": true,
+      "evidence": "test_zzzz_token_utc: would fail if ZZZZ was matched as separate ZZZ and Z tokens (e.g., returning 'UTC+0000')",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 7,
+  "claims_pinned": 7,
+  "claims_unpinned": 0,
+  "cost": 0.04832,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

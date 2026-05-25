@@ -1,0 +1,37 @@
+diff --git a/src/flask/app.py b/src/flask/app.py
+index 5133052f..60e6a1ef 100644
+--- a/src/flask/app.py
++++ b/src/flask/app.py
+@@ -180,6 +180,7 @@ class Flask(App):
+             "TESTING": False,
+             "PROPAGATE_EXCEPTIONS": None,
+             "SECRET_KEY": None,
++            "SESSION_NAMESPACE": None,
+             "PERMANENT_SESSION_LIFETIME": timedelta(days=31),
+             "USE_X_SENDFILE": False,
+             "SERVER_NAME": None,
+diff --git a/src/flask/sessions.py b/src/flask/sessions.py
+index beb2f3f3..35c2a034 100644
+--- a/src/flask/sessions.py
++++ b/src/flask/sessions.py
+@@ -315,12 +315,18 @@ class SecureCookieSessionInterface(SessionInterface):
+     def get_signing_serializer(self, app: Flask) -> URLSafeTimedSerializer | None:
+         if not app.secret_key:
+             return None
++
+         signer_kwargs = dict(
+-            key_derivation=self.key_derivation, digest_method=self.digest_method
++            key_derivation=self.key_derivation,
++            digest_method=self.digest_method,
+         )
++        salt = self.salt
++        if ns := app.config.get("SESSION_NAMESPACE"):
++            salt = f"{salt}-{ns}"
++
+         return URLSafeTimedSerializer(
+             app.secret_key,
+-            salt=self.salt,
++            salt=salt,
+             serializer=self.serializer,
+             signer_kwargs=signer_kwargs,
+         )

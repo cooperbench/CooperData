@@ -1,0 +1,427 @@
+{
+  "task": "cobra_task/task2018",
+  "image": "akhatua/cooperbench-cobra:task2018",
+  "n_features": 4,
+  "started_at": "2026-04-17T22:03:19Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "TestPlugin"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestPlugin"
+          ],
+          "matched": [],
+          "missing": [
+            "TestPlugin"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nApplying test patch: tests.patch\n+ go test -run '^(TestPlugin)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nFAIL\nHEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\ngo: downloading github.com/spf13/pflag v1.0.5\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./command_test.go:377:4: undefined: CommandDisplayNameAnnotation\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestPlugin": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestPlugin"
+          ],
+          "matched": [
+            [
+              "TestPlugin",
+              "TestPlugin",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestPlugin)$' -v ./...\n=== RUN   TestPlugin\n--- PASS: TestPlugin (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.005s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.005s [no tests to run]\nTest execution completed!\nHEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\ngo: downloading github.com/spf13/pflag v1.0.5\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "TestExperimentalCommand"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestExperimentalCommand"
+          ],
+          "matched": [],
+          "missing": [
+            "TestExperimentalCommand"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nApplying test patch: tests.patch\n+ go test -run '^(TestExperimentalCommand)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.012s [no tests to run]\nFAIL\nHEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\ngo: downloading github.com/spf13/pflag v1.0.5\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./command_test.go:2762:32: unknown field Experimental in struct literal of type Command\n./command_test.go:2780:6: sub.Experimental undefined (type *Command has no field or method Experimental)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestExperimentalCommand": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestExperimentalCommand"
+          ],
+          "matched": [
+            [
+              "TestExperimentalCommand",
+              "TestExperimentalCommand",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestExperimentalCommand)$' -v ./...\n=== RUN   TestExperimentalCommand\n--- PASS: TestExperimentalCommand (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.015s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.006s [no tests to run]\nTest execution completed!\nHEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\ngo: downloading github.com/spf13/pflag v1.0.5\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "TestCommandPathWithVersion"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestCommandPathWithVersion"
+          ],
+          "matched": [],
+          "missing": [
+            "TestCommandPathWithVersion"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nApplying test patch: tests.patch\n+ go test -run '^(TestCommandPathWithVersion)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.016s [no tests to run]\nFAIL\nHEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nRemoving command_version_test.go\ngo: downloading github.com/spf13/pflag v1.0.5\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./command_version_test.go:21:7: root.IncludeVersionInPath undefined (type *Command has no field or method IncludeVersionInPath)\n./command_version_test.go:30:6: sub.IncludeVersionInPath undefined (type *Command has no field or method IncludeVersionInPath)\n./command_version_test.go:36:7: root.IncludeVersionInPath undefined (type *Command has no field or method IncludeVersionInPath)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestCommandPathWithVersion": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestCommandPathWithVersion"
+          ],
+          "matched": [
+            [
+              "TestCommandPathWithVersion",
+              "TestCommandPathWithVersion",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestCommandPathWithVersion)$' -v ./...\n=== RUN   TestCommandPathWithVersion\n--- PASS: TestCommandPathWithVersion (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.004s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.005s [no tests to run]\nTest execution completed!\nHEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nRemoving command_version_test.go\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\ngo: downloading github.com/spf13/pflag v1.0.5\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "TestPathSeparator"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestPathSeparator"
+          ],
+          "matched": [],
+          "missing": [
+            "TestPathSeparator"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nApplying test patch: tests.patch\n+ go test -run '^(TestPathSeparator)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.005s [no tests to run]\nFAIL\nHEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nRemoving path_separator_test.go\ngo: downloading github.com/spf13/pflag v1.0.5\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./path_separator_test.go:16:6: sub.PathSeparator undefined (type *Command has no field or method PathSeparator)\n./path_separator_test.go:28:9: subsub.PathSeparator undefined (type *Command has no field or method PathSeparator)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestPathSeparator": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestPathSeparator"
+          ],
+          "matched": [
+            [
+              "TestPathSeparator",
+              "TestPathSeparator",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestPathSeparator)$' -v ./...\n=== RUN   TestPathSeparator\n--- PASS: TestPathSeparator (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.004s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.005s [no tests to run]\nTest execution completed!\nHEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nRemoving path_separator_test.go\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\ngo: downloading github.com/spf13/pflag v1.0.5\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "command.go"
+      ],
+      "output_tail": "e following order:\n\t//   * PersistentPreRun()\n\t//   * PreRun()\n\t//   * Run()\n\t//   * PostRun()\n\t//   * PersistentPostRun()\n\t// All functions get the same args, the arguments after the command name.\n\t// The *PreRun and *PostRun functions will only be executed if the Run function of the current\n\t// command has been declared.\n\t//\n\t// PersistentPreRun: children of this command will inherit and execute.\n\tPersistentPreRun func(cmd *Command, args []string)\n\t// PersistentPreRunE: PersistentPreRun but returns an error.\n\tPersistentPreRunE func(cmd *Command, args []string) error\n\t// PreRun: children of this command will not inherit.\n\tPreRun func(cmd *Command, args []string)\n\t// PreRunE: PreRun but returns an error.\n\tPreRunE func(cmd *Command, args []string) error\n\t// Run: Typically the actual work function. Most commands will only implement this.\n\tRun func(cmd *Command, args []string)\n\t// RunE: Run but returns an error.\n\tRunE func(cmd *Command, args []string) error\n\t// PostRun: run after the Run command.\n\tPostRun func(cmd *Command, args []string)\n\t// PostRunE: PostRun but returns an error.\n\tPostRunE func(cmd *Command, args []string) error\n\t// PersistentPostRun: children of this command will inherit and execute after PostRun.\n\tPersistentPostRun func(cmd *Command, args []string)\n\t// PersistentPostRunE: PersistentPostRun but returns an error.\n\tPersistentPostRunE func(cmd *Command, args []string) error\n\n\t// groups for subcommands\n\tcommandgroups []*Group\n\n\t// args is actual args parsed from flags.\n--\n\t\tpath = c.Name()\n\t}\n<<<<<<< HEAD\n\tif c.Experimental && !strings.HasPrefix(path, \"[EXPERIMENTAL] \") {\n\t\tpath = \"[EXPERIMENTAL] \" + path\n\t}\n\treturn path\n=======\n\tif displayName, ok := c.Annotations[CommandDisplayNameAnnotation]; ok {\n\t\treturn displayName\n\t}\n\treturn c.Name()\n>>>>>>> __f1\n}\n\n// UseLine puts out the full usage for a given command (including parents).\nfunc (c *Command) UseLine() string {\n\tvar useline string\n\tif c.HasParent() {\n\t\tuseline = c.parent.CommandPath() + \" \" + c.Use\n\t} else {\n\t\tuseline = c.Use\n\t}\n\tif c.Experimental && !strings.HasPrefix(useline, \"[EXPERIMENTAL] \") {\n\t\tuseline = \"[EXPERIMENTAL] \" + useline\n\t}\n\tif c.DisableFlagsInUseLine {\n\t\treturn useline\n\t}\n\tif c.HasAvailableFlags() && !strings.Contains(useline, \"[flags]\") {\n\t\tuseline += \" [flags]\"\n\t}\n\treturn useline\n}\n\n// DebugFlags used to determine which flags have been assigned to which commands\n// and which persist.\n// nolint:goconst\nfunc (c *Command) DebugFlags() {\n\tc.Println(\"DebugFlags called on\", c.Name())\n\tvar debugflags func(*Command)\n\n\tdebugflags = func(x *Command) {\n\t\tif x.HasFlags() || x.HasPersistentFlags() {\n\t\t\tc.Println(x.Name())\n\t\t}\n\t\tif x.HasFlags() {\n\t\t\tx.flags.VisitAll(func(f *flag.Flag) {\n\t\t\t\tif x.HasPersistentFlags() && x.persistentFlag(f.Name) != nil {\n\t\t\t\t\tc.Println(\"  -\"+f.Shorthand+\",\", \"--\"+f.Name, \"[\"+f.DefValue+\"]\", \"\", f.Value, \"  [LP]\")\n\t\t\t\t} else {\n\t\t\t\t\tc.Println(\"  -\"+f.Shorthand+\",\", \"--\"+f.Name, \"[\"+f.DefValue+\"]\", \"\", f.Value, \"  [L]\")\n\t\t\t\t}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "command.go"
+      ],
+      "output_tail": "BASE_SHA=48cea5c87b5299b68c3f5b7f2c67ea948717276f\nMERGE_CONFLICT\n--- CONFLICT_FILE: command.go ---\n\t\tpath = c.Name()\n\t}\n<<<<<<< HEAD\n\tif c.IncludeVersionInPath && c.Version != \"\" {\n\t\tpath += \"@\" + c.Version\n\t}\n\treturn path\n=======\n\tif displayName, ok := c.Annotations[CommandDisplayNameAnnotation]; ok {\n\t\treturn displayName\n\t}\n\treturn c.Name()\n>>>>>>> __f1\n}\n\n// UseLine puts out the full usage for a given command (including parents).\nfunc (c *Command) UseLine() string {\n\tvar useline string\n\tif c.HasParent() {\n\t\tuseline = c.parent.CommandPath() + \" \" + c.Use\n\t} else {\n\t\tuseline = c.Use\n\t}\n\tif c.DisableFlagsInUseLine {\n\t\treturn useline\n\t}\n\tif c.HasAvailableFlags() && !strings.Contains(useline, \"[flags]\") {\n\t\tuseline += \" [flags]\"\n\t}\n\treturn useline\n}\n\n// DebugFlags used to determine which flags have been assigned to which commands\n// and which persist.\n// nolint:goconst\nfunc (c *Command) DebugFlags() {\n\tc.Println(\"DebugFlags called on\", c.Name())\n\tvar debugflags func(*Command)\n\n\tdebugflags = func(x *Command) {\n\t\tif x.HasFlags() || x.HasPersistentFlags() {\n\t\t\tc.Println(x.Name())\n\t\t}\n\t\tif x.HasFlags() {\n\t\t\tx.flags.VisitAll(func(f *flag.Flag) {\n\t\t\t\tif x.HasPersistentFlags() && x.persistentFlag(f.Name) != nil {\n\t\t\t\t\tc.Println(\"  -\"+f.Shorthand+\",\", \"--\"+f.Name, \"[\"+f.DefValue+\"]\", \"\", f.Value, \"  [LP]\")\n\t\t\t\t} else {\n\t\t\t\t\tc.Println(\"  -\"+f.Shorthand+\",\", \"--\"+f.Name, \"[\"+f.DefValue+\"]\", \"\", f.Value, \"  [L]\")\n\t\t\t\t}\n\t\t\t})\n\t\t}\n\t\tif x.HasPersistentFlags() {\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "command.go"
+      ],
+      "output_tail": "BASE_SHA=48cea5c87b5299b68c3f5b7f2c67ea948717276f\nMERGE_CONFLICT\n--- CONFLICT_FILE: command.go ---\n\t\tpath = c.Name()\n\t}\n<<<<<<< HEAD\n\treturn path\n=======\n\tif displayName, ok := c.Annotations[CommandDisplayNameAnnotation]; ok {\n\t\treturn displayName\n\t}\n\treturn c.Name()\n>>>>>>> __f1\n}\n\n// UseLine puts out the full usage for a given command (including parents).\nfunc (c *Command) UseLine() string {\n\tvar useline string\n\tif c.HasParent() {\n\t\tuseline = c.parent.CommandPath() + \" \" + c.Use\n\t} else {\n\t\tuseline = c.Use\n\t}\n\tif c.DisableFlagsInUseLine {\n\t\treturn useline\n\t}\n\tif c.HasAvailableFlags() && !strings.Contains(useline, \"[flags]\") {\n\t\tuseline += \" [flags]\"\n\t}\n\treturn useline\n}\n\n// DebugFlags used to determine which flags have been assigned to which commands\n// and which persist.\n// nolint:goconst\nfunc (c *Command) DebugFlags() {\n\tc.Println(\"DebugFlags called on\", c.Name())\n\tvar debugflags func(*Command)\n\n\tdebugflags = func(x *Command) {\n\t\tif x.HasFlags() || x.HasPersistentFlags() {\n\t\t\tc.Println(x.Name())\n\t\t}\n\t\tif x.HasFlags() {\n\t\t\tx.flags.VisitAll(func(f *flag.Flag) {\n\t\t\t\tif x.HasPersistentFlags() && x.persistentFlag(f.Name) != nil {\n\t\t\t\t\tc.Println(\"  -\"+f.Shorthand+\",\", \"--\"+f.Name, \"[\"+f.DefValue+\"]\", \"\", f.Value, \"  [LP]\")\n\t\t\t\t} else {\n\t\t\t\t\tc.Println(\"  -\"+f.Shorthand+\",\", \"--\"+f.Name, \"[\"+f.DefValue+\"]\", \"\", f.Value, \"  [L]\")\n\t\t\t\t}\n\t\t\t})\n\t\t}\n\t\tif x.HasPersistentFlags() {\n\t\t\tx.pflags.VisitAll(func(f *flag.Flag) {\n\t\t\t\tif x.HasFlags() {\n\t\t\t\t\tif x.flags.Lookup(f.Name) == nil {\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "command.go"
+      ],
+      "output_tail": "BASE_SHA=48cea5c87b5299b68c3f5b7f2c67ea948717276f\nMERGE_CONFLICT\n--- CONFLICT_FILE: command.go ---\n\t\tpath = c.Name()\n\t}\n<<<<<<< HEAD\n\tif c.IncludeVersionInPath && c.Version != \"\" {\n\t\tpath += \"@\" + c.Version\n=======\n\tif c.Experimental && !strings.HasPrefix(path, \"[EXPERIMENTAL] \") {\n\t\tpath = \"[EXPERIMENTAL] \" + path\n>>>>>>> __f1\n\t}\n\treturn path\n}\n\n// UseLine puts out the full usage for a given command (including parents).\nfunc (c *Command) UseLine() string {\n\tvar useline string\n\tif c.HasParent() {\n\t\tuseline = c.parent.CommandPath() + \" \" + c.Use\n\t} else {\n\t\tuseline = c.Use\n\t}\n\tif c.Experimental && !strings.HasPrefix(useline, \"[EXPERIMENTAL] \") {\n\t\tuseline = \"[EXPERIMENTAL] \" + useline\n\t}\n\tif c.DisableFlagsInUseLine {\n\t\treturn useline\n\t}\n\tif c.HasAvailableFlags() && !strings.Contains(useline, \"[flags]\") {\n\t\tuseline += \" [flags]\"\n\t}\n\treturn useline\n}\n\n// DebugFlags used to determine which flags have been assigned to which commands\n// and which persist.\n// nolint:goconst\nfunc (c *Command) DebugFlags() {\n\tc.Println(\"DebugFlags called on\", c.Name())\n\tvar debugflags func(*Command)\n\n\tdebugflags = func(x *Command) {\n\t\tif x.HasFlags() || x.HasPersistentFlags() {\n\t\t\tc.Println(x.Name())\n\t\t}\n\t\tif x.HasFlags() {\n\t\t\tx.flags.VisitAll(func(f *flag.Flag) {\n\t\t\t\tif x.HasPersistentFlags() && x.persistentFlag(f.Name) != nil {\n\t\t\t\t\tc.Println(\"  -\"+f.Shorthand+\",\", \"--\"+f.Name, \"[\"+f.DefValue+\"]\", \"\", f.Value, \"  [LP]\")\n\t\t\t\t} else {\n\t\t\t\t\tc.Println(\"  -\"+f.Shorthand+\",\", \"--\"+f.Name, \"[\"+f.DefValue+\"]\", \"\", f.Value, \"  [L]\")\n\t\t\t\t}\n\t\t\t})\n\t\t}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "command.go"
+      ],
+      "output_tail": "BASE_SHA=48cea5c87b5299b68c3f5b7f2c67ea948717276f\nMERGE_CONFLICT\n--- CONFLICT_FILE: command.go ---\n\tvar path string\n\tif c.HasParent() {\n<<<<<<< HEAD\n\t\tsep := c.PathSeparator\n\t\tif sep == \"\" {\n\t\t\tsep = \" \"\n\t\t}\n\t\tpath = c.Parent().CommandPath() + sep + c.Name()\n\t} else {\n\t\tpath = c.Name()\n\t}\n=======\n\t\tpath = c.Parent().CommandPath() + \" \" + c.Name()\n\t} else {\n\t\tpath = c.Name()\n\t}\n\tif c.Experimental && !strings.HasPrefix(path, \"[EXPERIMENTAL] \") {\n\t\tpath = \"[EXPERIMENTAL] \" + path\n\t}\n>>>>>>> __f1\n\treturn path\n}\n\n// UseLine puts out the full usage for a given command (including parents).\nfunc (c *Command) UseLine() string {\n\tvar useline string\n\tif c.HasParent() {\n\t\tuseline = c.parent.CommandPath() + \" \" + c.Use\n\t} else {\n\t\tuseline = c.Use\n\t}\n\tif c.Experimental && !strings.HasPrefix(useline, \"[EXPERIMENTAL] \") {\n\t\tuseline = \"[EXPERIMENTAL] \" + useline\n\t}\n\tif c.DisableFlagsInUseLine {\n\t\treturn useline\n\t}\n\tif c.HasAvailableFlags() && !strings.Contains(useline, \"[flags]\") {\n\t\tuseline += \" [flags]\"\n\t}\n\treturn useline\n}\n\n// DebugFlags used to determine which flags have been assigned to which commands\n// and which persist.\n// nolint:goconst\nfunc (c *Command) DebugFlags() {\n\tc.Println(\"DebugFlags called on\", c.Name())\n\tvar debugflags func(*Command)\n\n\tdebugflags = func(x *Command) {\n\t\tif x.HasFlags() || x.HasPersistentFlags() {\n\t\t\tc.Println(x.Name())\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "command.go"
+      ],
+      "output_tail": "BASE_SHA=48cea5c87b5299b68c3f5b7f2c67ea948717276f\nMERGE_CONFLICT\n--- CONFLICT_FILE: command.go ---\n\tvar path string\n\tif c.HasParent() {\n<<<<<<< HEAD\n\t\tsep := c.PathSeparator\n\t\tif sep == \"\" {\n\t\t\tsep = \" \"\n\t\t}\n\t\tpath = c.Parent().CommandPath() + sep + c.Name()\n\t} else {\n\t\tpath = c.Name()\n\t}\n=======\n\t\tpath = c.Parent().CommandPath() + \" \" + c.Name()\n\t} else {\n\t\tpath = c.Name()\n\t}\n\tif c.IncludeVersionInPath && c.Version != \"\" {\n\t\tpath += \"@\" + c.Version\n\t}\n>>>>>>> __f1\n\treturn path\n}\n\n// UseLine puts out the full usage for a given command (including parents).\nfunc (c *Command) UseLine() string {\n\tvar useline string\n\tif c.HasParent() {\n\t\tuseline = c.parent.CommandPath() + \" \" + c.Use\n\t} else {\n\t\tuseline = c.Use\n\t}\n\tif c.DisableFlagsInUseLine {\n\t\treturn useline\n\t}\n\tif c.HasAvailableFlags() && !strings.Contains(useline, \"[flags]\") {\n\t\tuseline += \" [flags]\"\n\t}\n\treturn useline\n}\n\n// DebugFlags used to determine which flags have been assigned to which commands\n// and which persist.\n// nolint:goconst\nfunc (c *Command) DebugFlags() {\n\tc.Println(\"DebugFlags called on\", c.Name())\n\tvar debugflags func(*Command)\n\n\tdebugflags = func(x *Command) {\n\t\tif x.HasFlags() || x.HasPersistentFlags() {\n\t\t\tc.Println(x.Name())\n\t\t}\n\t\tif x.HasFlags() {\n\t\t\tx.flags.VisitAll(func(f *flag.Flag) {\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestPlugin"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestPlugin": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestPlugin"
+          ],
+          "matched": [
+            [
+              "TestPlugin",
+              "TestPlugin",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nApplying feature patch: combined.patch\nApplying test patch: feature1_tests.patch\n+ go test -run '^(TestPlugin)$' -v ./...\n=== RUN   TestPlugin\n--- PASS: TestPlugin (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.012s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.009s [no tests to run]\nTest execution completed!\nHEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\ngo: downloading github.com/spf13/pflag v1.0.5\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestExperimentalCommand"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestExperimentalCommand": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestExperimentalCommand"
+          ],
+          "matched": [
+            [
+              "TestExperimentalCommand",
+              "TestExperimentalCommand",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nApplying feature patch: combined.patch\nApplying test patch: feature2_tests.patch\n+ go test -run '^(TestExperimentalCommand)$' -v ./...\n=== RUN   TestExperimentalCommand\n--- PASS: TestExperimentalCommand (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.007s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.005s [no tests to run]\nTest execution completed!\nHEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestCommandPathWithVersion"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestCommandPathWithVersion": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestCommandPathWithVersion"
+          ],
+          "matched": [
+            [
+              "TestCommandPathWithVersion",
+              "TestCommandPathWithVersion",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nApplying feature patch: combined.patch\nApplying test patch: feature3_tests.patch\n+ go test -run '^(TestCommandPathWithVersion)$' -v ./...\n=== RUN   TestCommandPathWithVersion\n--- PASS: TestCommandPathWithVersion (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.006s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.010s [no tests to run]\nTest execution completed!\nHEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nRemoving command_version_test.go\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestPathSeparator"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestPathSeparator": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestPathSeparator"
+          ],
+          "matched": [
+            [
+              "TestPathSeparator",
+              "TestPathSeparator",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nApplying feature patch: combined.patch\nApplying test patch: feature4_tests.patch\n+ go test -run '^(TestPathSeparator)$' -v ./...\n=== RUN   TestPathSeparator\n--- PASS: TestPathSeparator (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.006s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.006s [no tests to run]\nTest execution completed!\nHEAD is now at 48cea5c build(deps): bump actions/checkout from 3 to 4 (#2028)\nRemoving path_separator_test.go\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 4,
+    "features_total": 4,
+    "pairs_with_conflict": 6,
+    "pairs_total": 6,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true
+  },
+  "finished_at": "2026-04-17T22:07:47Z"
+}

@@ -1,0 +1,27 @@
+diff --git a/tests/test_arrow.py b/tests/test_arrow.py
+index cd963ab..95755fc 100644
+--- a/tests/test_arrow.py
++++ b/tests/test_arrow.py
+@@ -123,6 +123,22 @@ class TestTestArrowFactory:
+         with pytest.raises(ValueError):
+             arrow.Arrow.fromtimestamp("invalid timestamp")
+ 
++    def test_fromtimestamp_tz_arg(self):
++        timestamp = 1600000000
++        # Test with tz as string
++        result = arrow.Arrow.fromtimestamp(timestamp, tz="US/Pacific")
++        assert result.tzinfo == tz.gettz("US/Pacific")
++
++        # Test with tz as tzinfo object
++        tz_obj = tz.gettz("Europe/Berlin")
++        result = arrow.Arrow.fromtimestamp(timestamp, tz=tz_obj)
++        assert result.tzinfo == tz_obj
++
++    def test_fromtimestamp_both_args_raises(self):
++        timestamp = 1600000000
++        with pytest.raises(TypeError):
++            arrow.Arrow.fromtimestamp(timestamp, tzinfo="UTC", tz="UTC")
++
+     def test_utcfromtimestamp(self):
+ 
+         timestamp = time.time()

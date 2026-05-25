@@ -1,0 +1,66 @@
+diff --git a/tests/test_session_config.py b/tests/test_session_config.py
+new file mode 100644
+index 00000000..bee754da
+--- /dev/null
++++ b/tests/test_session_config.py
+@@ -0,0 +1,60 @@
++import hashlib
++from flask import Flask, session
++
++def test_session_digest_method(app, client):
++    app.secret_key = "test"
++    app.config["SESSION_DIGEST_METHOD"] = hashlib.sha256
++    
++    @app.route("/set")
++    def set_session():
++        session["val"] = "sha256"
++        return "ok"
++    
++    @app.route("/get")
++    def get_session():
++        return session.get("val", "none")
++    
++    resp = client.get("/set")
++    assert "session" in resp.headers["Set-Cookie"]
++    
++    resp = client.get("/get")
++    assert resp.data == b"sha256"
++
++def test_session_key_derivation(app, client):
++    app.secret_key = "test"
++    app.config["SESSION_KEY_DERIVATION"] = "concat"
++    
++    @app.route("/set")
++    def set_session():
++        session["val"] = "concat"
++        return "ok"
++    
++    @app.route("/get")
++    def get_session():
++        return session.get("val", "none")
++    
++    resp = client.get("/set")
++    assert "session" in resp.headers["Set-Cookie"]
++    
++    resp = client.get("/get")
++    assert resp.data == b"concat"
++
++def test_session_invalid_digest_fails(app, client):
++    app.secret_key = "test"
++    
++    @app.route("/set")
++    def set_session():
++        session["val"] = "value"
++        return "ok"
++    
++    @app.route("/get")
++    def get_session():
++        return session.get("val", "none")
++
++    resp = client.get("/set")
++    # Change digest method and try to read it
++    app.config["SESSION_DIGEST_METHOD"] = hashlib.sha512
++    
++    resp = client.get("/get")
++    # Should fail to decode and return "none"
++    assert resp.data == b"none"

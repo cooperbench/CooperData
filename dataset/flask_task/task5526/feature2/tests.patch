@@ -1,0 +1,69 @@
+diff --git a/tests/test_resource_parameters.py b/tests/test_resource_parameters.py
+new file mode 100644
+index 00000000..b04876ba
+--- /dev/null
++++ b/tests/test_resource_parameters.py
+@@ -0,0 +1,63 @@
++import pytest
++import flask
++import os
++
++def test_open_resource_errors(tmp_path):
++    app = flask.Flask(__name__, root_path=os.fspath(tmp_path))
++    resource_path = tmp_path / "test_resource.txt"
++    # Write some invalid UTF-8 bytes
++    resource_path.write_bytes(b"Hello \xff World")
++
++    # Should raise UnicodeDecodeError with default errors='strict'
++    # Note: default encoding is usually utf-8 on modern systems, 
++    # but we are not setting it here, so it uses system default.
++    # To be sure, we could test that our parameter is passed down.
++    
++    with pytest.raises(UnicodeDecodeError):
++        with app.open_resource("test_resource.txt", mode="r") as f:
++            f.read()
++
++    # Should work with errors='replace'
++    with app.open_resource("test_resource.txt", mode="r", errors="replace") as f:
++        content = f.read()
++        assert "Hello" in content
++        assert "\ufffd" in content
++
++def test_open_instance_resource_errors(tmp_path):
++    instance_path = tmp_path / "instance"
++    instance_path.mkdir()
++    app = flask.Flask(__name__, instance_path=os.fspath(instance_path))
++    resource_path = instance_path / "test_resource.txt"
++    resource_path.write_bytes(b"Hello \xff World")
++
++    # Should raise UnicodeDecodeError with default errors='strict'
++    with pytest.raises(UnicodeDecodeError):
++        with app.open_instance_resource("test_resource.txt", mode="r") as f:
++            f.read()
++
++    # Should work with errors='replace'
++    with app.open_instance_resource("test_resource.txt", mode="r", errors="replace") as f:
++        content = f.read()
++        assert "Hello" in content
++        assert "\ufffd" in content
++
++def test_blueprint_open_resource_errors(tmp_path):
++    bp_path = tmp_path / "blueprint"
++    bp_path.mkdir()
++    app = flask.Flask(__name__)
++    bp = flask.Blueprint("bp", __name__, root_path=os.fspath(bp_path))
++    app.register_blueprint(bp)
++    
++    resource_path = bp_path / "test_resource.txt"
++    resource_path.write_bytes(b"Hello \xff World")
++
++    # Should raise UnicodeDecodeError with default errors='strict'
++    with pytest.raises(UnicodeDecodeError):
++        with bp.open_resource("test_resource.txt", mode="r") as f:
++            f.read()
++
++    # Should work with errors='replace'
++    with bp.open_resource("test_resource.txt", mode="r", errors="replace") as f:
++        content = f.read()
++        assert "Hello" in content
++        assert "\ufffd" in content

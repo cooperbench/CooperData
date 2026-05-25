@@ -1,0 +1,64 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/oauth1/rfc5849/test_request_token_expiry_gaps.py b/tests/oauth1/rfc5849/test_request_token_expiry_gaps.py\nnew file mode 100644\nindex 0000000..73a8c7e\n--- /dev/null\n+++ b/tests/oauth1/rfc5849/test_request_token_expiry_gaps.py\n@@ -0,0 +1,58 @@\n+from unittest.mock import MagicMock\n+from oauthlib.oauth1 import RequestValidator\n+from oauthlib.oauth1.rfc5849 import Client\n+from oauthlib.oauth1.rfc5849.endpoints import AccessTokenEndpoint\n+from oauthlib.common import Request\n+from tests.unittest import TestCase\n+\n+class RequestTokenExpiryGapTests(TestCase):\n+    def test_request_validator_defaults(self):\n+        \"\"\"Gap 1 & 2: Assert default values for request token expiry in RequestValidator.\"\"\"\n+        v = RequestValidator()\n+        # Gap 1: default value of enforce_request_token_expiry is False\n+        self.assertIs(v.enforce_request_token_expiry, False)\n+        # Gap 2: default implementation of validate_request_token_expiry returns True\n+        self.assertIs(v.validate_request_token_expiry(\"client\", \"token\", None), True)\n+\n+    def test_validator_log_contains_request_token_expiry(self):\n+        \"\"\"Gap 3: Assert request.validator_log contains 'request_token_expiry'.\"\"\"\n+        validator = MagicMock(wraps=RequestValidator())\n+        validator.check_client_key.return_value = True\n+        validator.check_request_token.return_value = True\n+        validator.check_verifier.return_value = True\n+        validator.allowed_signature_methods = ['HMAC-SHA1']\n+        validator.get_client_secret.return_value = 'bar'\n+        validator.get_request_token_secret.return_value = 'secret'\n+        validator.get_realms.return_value = ['foo']\n+        validator.timestamp_lifetime = 600\n+        validator.validate_client_key.return_value = True\n+        validator.validate_request_token.return_value = True\n+        validator.validate_verifier.return_value = True\n+        validator.validate_timestamp_and_nonce.return_value = True\n+        validator.dummy_client = 'dummy'\n+        validator.dummy_secret = 'dummy'\n+        validator.dummy_request_token = 'dummy'\n+        # Gap 3: ensure we don't fail early so we can check the log\n+        validator.enforce_request_token_expiry = False\n+        \n+        endpoint = AccessTokenEndpoint(validator)\n+        client = Client('foo',\n+                client_secret='bar',\n+                resource_owner_key='token',\n+                resource_owner_secret='secret',\n+                verifier='verfier')\n+        uri, headers, body = client.sign('https://i.b/access_token')\n+        \n+        # Test when validate_request_token_expiry returns True\n+        validator.validate_request_token_expiry.return_value = True\n+        request = endpoint._create_request(uri, 'GET', body, headers)\n+        endpoint.validate_access_token_request(request)\n+        self.assertIn('request_token_expiry', request.validator_log)\n+        self.assertIs(request.validator_log['request_token_expiry'], True)\n+\n+        # Test when validate_request_token_expiry returns False\n+        validator.validate_request_token_expiry.return_value = False\n+        request = endpoint._create_request(uri, 'GET', body, headers)\n+        endpoint.validate_access_token_request(request)\n+        self.assertIn('request_token_expiry', request.validator_log)\n+        self.assertIs(request.validator_log['request_token_expiry'], False)\n",
+  "agent_cost": 0.19871865,
+  "agent_steps": 34,
+  "critic_cost": 0.05842925,
+  "original_unpinned": 3,
+  "refined_unpinned": 4,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "RequestValidator should be extended with a new property enforce_request_token_expiry (defaulting to False)",
+        "is_pinned": true,
+        "evidence": "test_request_validator_defaults: asserts that the default value of enforce_request_token_expiry is False",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "RequestValidator should be extended with a method validate_request_token_expiry(client_key, request_token, request) (defaulting to True)",
+        "is_pinned": true,
+        "evidence": "test_request_validator_defaults: asserts that the default implementation of validate_request_token_expiry returns True",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "A new exception RequestTokenExpiredError should be added to oauthlib.oauth1.rfc5849.errors with the error code request_token_expired.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Add a test that imports RequestTokenExpiredError and asserts its 'error' attribute is 'request_token_expired'."
+      },
+      {
+        "claim_from_md": "If enforce_request_token_expiry is True, the endpoint should validate the token expiry early in the request processing. If the token is expired, it should raise RequestTokenExpiredError immediately.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Add a test where enforce_request_token_expiry is True and validate_request_token_expiry returns False, asserting that RequestTokenExpiredError is raised."
+      },
+      {
+        "claim_from_md": "To prevent timing attacks or information leakage regarding token validity, the expiry check should also be performed alongside the verification of the signature and the verifier.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Add a test where an earlier validation (like validate_verifier) fails, and assert that validate_request_token_expiry is still called and logged."
+      },
+      {
+        "claim_from_md": "The result of validate_request_token_expiry should be recorded in request.validator_log['request_token_expiry']",
+        "is_pinned": true,
+        "evidence": "test_validator_log_contains_request_token_expiry: asserts that the log contains the correct boolean result of the expiry check",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "included in the final aggregate check that determines if the request is valid.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Add an assertion to test_validator_log_contains_request_token_expiry that the return value of validate_access_token_request is False when validate_request_token_expiry returns False."
+      }
+    ],
+    "claims_total": 7,
+    "claims_pinned": 3,
+    "claims_unpinned": 4,
+    "cost": 0.05842925,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

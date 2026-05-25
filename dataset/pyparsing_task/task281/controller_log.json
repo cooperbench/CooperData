@@ -1,0 +1,245 @@
+{
+  "task": "pyparsing_task/task281",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 53,
+      "test_lines": 43,
+      "files_modified": [
+        "CHANGES",
+        "pyparsing/core.py"
+      ],
+      "description": "**Title**: Add caseless parameter to CloseMatch class\n\nThe `CloseMatch` token currently only performs case-sensitive matching against its target string. This makes it difficult to use in contexts where minor typos and casing variations should both be tolerated.\n\n`CloseMatch` should accept a new bool\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 202,
+      "test_lines": 38,
+      "files_modified": [
+        "fix_core.py",
+        "pyparsing/core.py"
+      ],
+      "description": "**Title**: CloseMatch should support custom similarity functions\n\n`CloseMatch` currently determines a match by counting character-by-character mismatches between the input and a target string. This approach is limited to simple Hamming-distance-style comparisons and cannot support more complex fuzzy\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 47,
+      "test_lines": 39,
+      "files_modified": [
+        "pyparsing/core.py"
+      ],
+      "description": "**Title**: CloseMatch should optionally include a similarity score\n\nThe `CloseMatch` token currently returns the `original` string and a list of `mismatches` in its `ParseResults`, but it does not provide a numerical measure of similarity.\n\n`CloseMatch` should accept a new boolean keyword argument `\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 70,
+      "test_lines": 47,
+      "files_modified": [
+        "pyparsing/core.py"
+      ],
+      "description": "**Title**: CloseMatch should optionally include best match details in error messages\n\nThe `CloseMatch` token currently raises a generic `ParseException` when the input string contains more mismatches than allowed. It should be possible to see the actual candidate string and its similarity score in t\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-18T14:43:47",
+      "cost": 0.15705225000000003,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "weak_tests_after_refinement",
+      "failure_detail": "Conflicts with: [1]",
+      "hints_given": "Target the CloseMatch class in pyparsing/core.py. Add a feature that allows CloseMatch to accept a list of target strings instead of a single string, and return the best match among them. This should overlap with the __init__ and parseImpl methods that feature1 modifies.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-18T14:55:17",
+      "cost": 0.15565285,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "weak_tests_after_refinement",
+      "failure_detail": "Conflicts with: [1]",
+      "hints_given": "Target the CloseMatch class in pyparsing/core.py. Add a 'cutoff' parameter to the CloseMatch constructor (defaulting to 0.6) and use it in the parseImpl method when calling difflib.get_close_matches. This should overlap with the __init__ and parseImpl methods modified by feature1.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-18T15:02:06",
+      "cost": 0.20021295000000006,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Add a 'similarity_func' parameter to the CloseMatch constructor in pyparsing/core.py. This parameter should accept a callable that takes two strings and returns a float similarity score. If provided, CloseMatch should use this function to determine matches instead of the default difflib.get_close_matches. This will require modifying both __init__ and parseImpl, overlapping with feature1's changes. Ensure the tests verify that the custom similarity function is correctly called and its results are used.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-18T15:11:02",
+      "cost": 0.0063295,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the `__init__` signature and the core matching logic in `parseImpl`, requiring the agents to decide how the `caseless` flag interacts with the new `similarity_func` and where to place the case-normalization logic within the refactored control flow.\"\n    }\n  ],\n  \"overall\": \"The pair presents a significant semantic overlap in the `CloseMatch` class, where a simple union merge would likely fail or result in inconsistent behavior regarding how case-sensitivity applies to custom similarity functions.\",\n  \"suggestion\": \"Expand the benchmark with more pairs that involve refactoring existing logic while adding new parameters, as this forces agents to communicate about architectural changes.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-18T15:11:15",
+      "cost": 0.07842025,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Modify the CloseMatch class in pyparsing/core.py to support an optional 'include_score' parameter in its constructor. If True, the parse results should include the similarity score (as a float) calculated during matching, keyed as 'score'. This will require changes to both __init__ and parseImpl, creating conflicts with feature1 (caseless) and feature2 (similarity_func). Ensure tests verify that the score is correctly included in the ParseResults when the flag is set.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-18T15:13:55",
+      "cost": 0.009047,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Feature 2 refactors the matching loop into a conditional branch; agents must coordinate to ensure the 'caseless' logic from Feature 1 is correctly integrated into the new fallback loop and decide if it affects the custom similarity function input.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"The similarity score calculation in Feature 3 is derived from the number of mismatches, which is directly altered by the case-insensitivity logic introduced in Feature 1.\"\n    },\n    {\n      \"f2\": 2,\n      \"f3\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features introduce the concept of a similarity score; agents must unify Feature 2's internal score calculation for custom functions with Feature 3's requirement to expose that score in the final ParseResults.\"\n    }\n  ],\n  \"overall\": \"The features exhibit high semantic overlap as they all modify the core initialization and execution logic of the CloseMatch class, requiring agents to reconcile how matching parameters interact and how results are reported.\",\n  \"suggestion\": \"The current set is strong; consider adding a feature that modifies the exception handling or error message generation in CloseMatch to test if coordination remains rich or becomes trivial.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-18T15:14:11",
+      "cost": 0.10235060000000001,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 3,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Modify the CloseMatch class in pyparsing/core.py to improve the ParseException message when a match fails. The new error message should include the target string and, if a close enough match was found but didn't meet the threshold, it should also mention the best candidate found and its similarity score. This will require the parseImpl method to track the best match and its score even when it doesn't return successfully, overlapping with the logic in feature1, feature2, and feature3.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-18T15:23:23",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.7275909500000002,
+  "consecutive_failures": 0,
+  "final_feature_count": 4,
+  "conflict_pairs": 6,
+  "total_pairs": 6
+}

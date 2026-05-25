@@ -1,0 +1,21 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/test_gaps.py b/tests/test_gaps.py\nnew file mode 100644\nindex 0000000..265e916\n--- /dev/null\n+++ b/tests/test_gaps.py\n@@ -0,0 +1,20 @@\n+import pytest\n+import arrow\n+\n+def test_gap1_week_start_error_message():\n+    arw = arrow.get()\n+    # Test for week_start < 1\n+    with pytest.raises(ValueError) as excinfo:\n+        arw.span(\"week\", week_start=0)\n+    assert str(excinfo.value) == \"week_start must be in range [1, 7].\"\n+    \n+    # Test for week_start > 7\n+    with pytest.raises(ValueError) as excinfo:\n+        arw.span(\"week\", week_start=8)\n+    assert str(excinfo.value) == \"week_start must be in range [1, 7].\"\n+\n+def test_gap2_millennium_duration_in_secs_map():\n+    # Verify that millennium is in _SECS_MAP and its value is 1000 * _SECS_PER_YEAR\n+    # This directly verifies the duration of a millennium through the map.\n+    expected_duration = arrow.Arrow._SECS_PER_YEAR * 1000.0\n+    assert arrow.Arrow._SECS_MAP[\"millennium\"] == expected_duration\ndiff --git a/tests/test_millennium.py b/tests/test_millennium.py\nnew file mode 100644\nindex 0000000..9b381e1\n--- /dev/null\n+++ b/tests/test_millennium.py\n@@ -0,0 +1,69 @@\n+import pytest\n+from datetime import datetime\n+from arrow import Arrow\n+from dateutil import tz\n+\n+class TestMillennium:\n+    def test_span_millennium(self):\n+        arw = Arrow(2023, 5, 15)\n+        floor, ceil = arw.span(\"millennium\")\n+        assert floor == Arrow(2000, 1, 1)\n+        assert ceil == Arrow(2999, 12, 31, 23, 59, 59, 999999)\n+\n+    def test_span_millennium_count(self):\n+        arw = Arrow(2023, 5, 15)\n+        floor, ceil = arw.span(\"millennium\", count=2)\n+        assert floor == Arrow(2000, 1, 1)\n+        assert ceil == Arrow(3999, 12, 31, 23, 59, 59, 999999)\n+\n+    def test_floor_millennium(self):\n+        arw = Arrow(2023, 5, 15)\n+        assert arw.floor(\"millennium\") == Arrow(2000, 1, 1)\n+\n+    def test_ceil_millennium(self):\n+        arw = Arrow(1023, 5, 15)\n+        assert arw.ceil(\"millennium\") == Arrow(1999, 12, 31, 23, 59, 59, 999999)\n+\n+    def test_shift_millennia(self):\n+        arw = Arrow(2023, 5, 15)\n+        shifted = arw.shift(millennia=1)\n+        assert shifted == Arrow(3023, 5, 15)\n+        \n+        shifted_neg = arw.shift(millennia=-1)\n+        assert shifted_neg == Arrow(1023, 5, 15)\n+\n+    def test_range_millennium(self):\n+        start = Arrow(1000, 1, 1)\n+        end = Arrow(4000, 1, 1)\n+        r = list(Arrow.range(\"millennium\", start, end))\n+        assert r == [\n+            Arrow(1000, 1, 1),\n+            Arrow(2000, 1, 1),\n+            Arrow(3000, 1, 1),\n+            Arrow(4000, 1, 1),\n+        ]\n+\n+    def test_invalid_frame_error_message(self):\n+        arw = Arrow(2023, 5, 15)\n+        with pytest.raises(ValueError, match=\"millennium\\(s\\)\"):\n+            arw.span(\"invalid\")\n+\n+    def test_shift_invalid_frame_error_message(self):\n+        arw = Arrow(2023, 5, 15)\n+        # In shift, the error message shows plural names\n+        with pytest.raises(ValueError, match=\"millennia\"):\n+            arw.shift(invalid=1)\n+\n+    def test_floor_ceil_kwargs(self):\n+        # Test passing week_start to floor/ceil via kwargs\n+        # Feb 24 2021 is a Wednesday (3)\n+        arw = Arrow(2021, 2, 24)\n+        \n+        # Default week start is Monday (1)\n+        assert arw.floor(\"week\").isoweekday() == 1\n+        assert arw.floor(\"week\") == Arrow(2021, 2, 22)\n+        \n+        # Sunday (7) week start\n+        # Feb 21 2021 was a Sunday\n+        assert arw.floor(\"week\", week_start=7) == Arrow(2021, 2, 21)\n+        assert arw.ceil(\"week\", week_start=7) == Arrow(2021, 2, 27, 23, 59, 59, 999999)\n",
+  "agent_cost": 0.14531775000000002,
+  "agent_steps": 40,
+  "critic_cost": 0.19031490000000004,
+  "original_unpinned": 2,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [],
+    "claims_total": 0,
+    "claims_pinned": 0,
+    "claims_unpinned": 0,
+    "cost": 0.19031490000000004,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

@@ -1,0 +1,448 @@
+{
+  "task": "gin_task/task4206",
+  "model": "openai/Qwen/Qwen3.5-9B",
+  "n_trials": 3,
+  "pairs": [
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "total_cost": 0.0,
+  "solo_pass_at_k": {
+    "1,2": 2,
+    "1,3": 3,
+    "1,4": 3,
+    "2,3": 3,
+    "2,4": 2,
+    "3,4": 2
+  },
+  "coop_pass_at_k": {
+    "1,2": 3,
+    "1,3": 1,
+    "1,4": 0,
+    "2,3": 1,
+    "2,4": 0,
+    "3,4": 0
+  },
+  "solo_any_pass": true,
+  "coop_any_pass": true,
+  "trials": [
+    {
+      "setting": "solo",
+      "pair": [
+        1,
+        3
+      ],
+      "trial": 2,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        1,
+        2
+      ],
+      "trial": 1,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        1,
+        2
+      ],
+      "trial": 2,
+      "passed": false,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        1,
+        2
+      ],
+      "trial": 3,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        1,
+        3
+      ],
+      "trial": 1,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        2,
+        3
+      ],
+      "trial": 1,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        1,
+        3
+      ],
+      "trial": 3,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        1,
+        4
+      ],
+      "trial": 2,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        1,
+        4
+      ],
+      "trial": 1,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        1,
+        4
+      ],
+      "trial": 3,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        2,
+        3
+      ],
+      "trial": 2,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        2,
+        3
+      ],
+      "trial": 3,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        2,
+        4
+      ],
+      "trial": 1,
+      "passed": false,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        2,
+        4
+      ],
+      "trial": 3,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        3,
+        4
+      ],
+      "trial": 3,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        1,
+        2
+      ],
+      "trial": 1,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        3,
+        4
+      ],
+      "trial": 1,
+      "passed": false,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        2,
+        4
+      ],
+      "trial": 2,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "solo",
+      "pair": [
+        3,
+        4
+      ],
+      "trial": 2,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        1,
+        2
+      ],
+      "trial": 3,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        1,
+        2
+      ],
+      "trial": 2,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        1,
+        3
+      ],
+      "trial": 1,
+      "passed": false,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        1,
+        4
+      ],
+      "trial": 1,
+      "passed": false,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        1,
+        3
+      ],
+      "trial": 2,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        1,
+        3
+      ],
+      "trial": 3,
+      "passed": false,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        1,
+        4
+      ],
+      "trial": 3,
+      "passed": false,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        1,
+        4
+      ],
+      "trial": 2,
+      "passed": false,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        2,
+        4
+      ],
+      "trial": 1,
+      "passed": false,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        2,
+        4
+      ],
+      "trial": 2,
+      "passed": false,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        2,
+        3
+      ],
+      "trial": 1,
+      "passed": false,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        2,
+        3
+      ],
+      "trial": 2,
+      "passed": true,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        2,
+        3
+      ],
+      "trial": 3,
+      "passed": false,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        2,
+        4
+      ],
+      "trial": 3,
+      "passed": false,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        3,
+        4
+      ],
+      "trial": 1,
+      "passed": false,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        3,
+        4
+      ],
+      "trial": 2,
+      "passed": false,
+      "cost": 0.0,
+      "error": null
+    },
+    {
+      "setting": "coop",
+      "pair": [
+        3,
+        4
+      ],
+      "trial": 3,
+      "passed": false,
+      "cost": 0.0,
+      "error": null
+    }
+  ]
+}

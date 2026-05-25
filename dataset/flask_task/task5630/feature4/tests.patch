@@ -1,0 +1,64 @@
+diff --git a/tests/test_cli_config.py b/tests/test_cli_config.py
+new file mode 100644
+index 00000000..e01a38aa
+--- /dev/null
++++ b/tests/test_cli_config.py
+@@ -0,0 +1,58 @@
++import os
++import pytest
++import click
++from click.testing import CliRunner
++from flask import Flask
++from flask.cli import FlaskGroup
++
++@pytest.fixture
++def runner():
++    return CliRunner()
++
++def test_config_file_py(runner, tmp_path):
++    config_file = tmp_path / "config.py"
++    config_file.write_text("TEST_KEY = 'val_py'")
++    
++    def create_app():
++        return Flask(__name__)
++    cli = FlaskGroup(create_app=create_app)
++    @cli.command("show-config")
++    def show_config():
++        from flask import current_app
++        click.echo(f"CONFIG_TEST_KEY={current_app.config.get('TEST_KEY')}")
++
++    result = runner.invoke(cli, ["--config", str(config_file), "show-config"])
++    assert result.exit_code == 0
++    assert "CONFIG_TEST_KEY=val_py" in result.output
++
++def test_config_file_json(runner, tmp_path):
++    config_file = tmp_path / "config.json"
++    config_file.write_text('{"TEST_KEY": "val_json"}')
++    
++    def create_app():
++        return Flask(__name__)
++    cli = FlaskGroup(create_app=create_app)
++    @cli.command("show-config")
++    def show_config():
++        from flask import current_app
++        click.echo(f"CONFIG_TEST_KEY={current_app.config.get('TEST_KEY')}")
++
++    result = runner.invoke(cli, ["--config", str(config_file), "show-config"])
++    assert result.exit_code == 0
++    assert "CONFIG_TEST_KEY=val_json" in result.output
++
++def test_config_file_no_extension_treated_as_py(runner, tmp_path):
++    config_file = tmp_path / "config_no_ext"
++    config_file.write_text("TEST_KEY = 'val_no_ext'")
++    
++    def create_app():
++        return Flask(__name__)
++    cli = FlaskGroup(create_app=create_app)
++    @cli.command("show-config")
++    def show_config():
++        from flask import current_app
++        click.echo(f"CONFIG_TEST_KEY={current_app.config.get('TEST_KEY')}")
++
++    result = runner.invoke(cli, ["--config", str(config_file), "show-config"])
++    assert result.exit_code == 0
++    assert "CONFIG_TEST_KEY=val_no_ext" in result.output

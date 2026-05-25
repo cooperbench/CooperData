@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "- tag(&self) -> u64: Returns the current tag value.",
+      "is_pinned": true,
+      "evidence": "test_anyhow_tag: verifies the method returns the expected tag value.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "- set_tag(&mut self, tag: u64): Sets a new tag value.",
+      "is_pinned": true,
+      "evidence": "test_anyhow_tag: verifies the method updates the tag value.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "- has_tag(&self) -> bool: Returns true if the tag is non-zero, false otherwise.",
+      "is_pinned": true,
+      "evidence": "test_anyhow_tag: verifies the method correctly identifies zero vs non-zero tags.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Newly created errors (via anyhow!, Error::new, or Into conversions) should default to a tag of 0.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Missing assertions for the default tag value of errors created via Error::new and Into conversions."
+    },
+    {
+      "claim_from_md": "The tag must be stored within the error's internal representation so that it persists for the lifetime of the Error instance.",
+      "is_pinned": true,
+      "evidence": "test_anyhow_tag: verifies that the tag value persists across multiple method calls on the same Error instance.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Because the internal layout of the error object changes to accommodate this field, internal pointer logic for accessing the vtable may need adjustment to ensure it accounts for the new field's position.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Missing test that exercises vtable-dependent functionality, such as Display, Debug, or downcasting, to ensure the adjusted pointer logic is correct."
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 4,
+  "claims_unpinned": 2,
+  "cost": 0.19135400000000002,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

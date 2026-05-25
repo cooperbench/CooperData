@@ -1,0 +1,68 @@
+diff --git a/tests/test_html_filename_enhancements.py b/tests/test_html_filename_enhancements.py
+new file mode 100644
+index 00000000..1c45655b
+--- /dev/null
++++ b/tests/test_html_filename_enhancements.py
+@@ -0,0 +1,62 @@
++import pytest
++from io import StringIO
++from pygments.formatters import HtmlFormatter
++from pygments.lexers import PythonLexer
++
++def test_filename_url():
++    # Test that filename_url creates a link
++    tokens = list(PythonLexer().get_tokens('print("hello")'))
++    fmt = HtmlFormatter(filename='test.py', filename_url='https://example.com/test.py')
++    outfile = StringIO()
++    fmt.format(tokens, outfile)
++    output = outfile.getvalue()
++    assert '<span class="filename"><a href="https://example.com/test.py">test.py</a></span>' in output
++
++def test_filename_id():
++    # Test that filename_id adds an id to the span
++    tokens = list(PythonLexer().get_tokens('print("hello")'))
++    fmt = HtmlFormatter(filename='test.py', filename_id='file-anchor')
++    outfile = StringIO()
++    fmt.format(tokens, outfile)
++    output = outfile.getvalue()
++    assert '<span class="filename" id="file-anchor">test.py</span>' in output
++
++def test_filename_both():
++    # Test both filename_url and filename_id
++    tokens = list(PythonLexer().get_tokens('print("hello")'))
++    fmt = HtmlFormatter(filename='test.py', filename_url='https://example.com', filename_id='myid')
++    outfile = StringIO()
++    fmt.format(tokens, outfile)
++    output = outfile.getvalue()
++    assert '<span class="filename" id="myid"><a href="https://example.com">test.py</a></span>' in output
++
++def test_filename_none_fix():
++    # Test that filename=None doesn't crash and is handled gracefully (as empty)
++    tokens = list(PythonLexer().get_tokens('print("hello")'))
++    try:
++        fmt = HtmlFormatter(filename=None)
++        outfile = StringIO()
++        fmt.format(tokens, outfile)
++        output = outfile.getvalue()
++        assert '<span class="filename">' not in output
++    except AttributeError:
++        pytest.fail("HtmlFormatter crashed with filename=None")
++
++def test_filename_default():
++    # Test default behavior
++    tokens = list(PythonLexer().get_tokens('print("hello")'))
++    fmt = HtmlFormatter(filename='test.py')
++    outfile = StringIO()
++    fmt.format(tokens, outfile)
++    output = outfile.getvalue()
++    assert '<span class="filename">test.py</span>' in output
++    assert 'href=' not in output
++    assert 'id=' not in output
++
++def test_format_filename_method():
++    # Direct test of the new method to satisfy identifier coverage
++    fmt = HtmlFormatter(filename='test.py', filename_url='url', filename_id='id')
++    rv = fmt._format_filename()
++    assert 'href="url"' in rv
++    assert 'id="id"' in rv
++    assert 'test.py' in rv

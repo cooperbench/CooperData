@@ -1,0 +1,264 @@
+{
+  "task": "anyhow_task/task390",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 34,
+      "test_lines": 22,
+      "files_modified": [
+        "src/ensure.rs"
+      ],
+      "description": "**Title**: Support raw pointer syntax in ensure! macro\n\nThe `ensure!` macro currently fails to parse the native raw pointer syntax introduced in Rust 1.82. Expressions using `&raw const` or `&raw mut` (as well as their double-ampersand counterparts `&&raw const` and `&&raw mut`) should be correctly \u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 92,
+      "test_lines": 25,
+      "files_modified": [
+        "src/ensure.rs"
+      ],
+      "description": "**Title**: ensure! macro should support fat arrow `=>` syntax\n\nThe `ensure!` macro currently requires a comma to separate the condition from the error message and its arguments, e.g., `ensure!(condition, \"error message\")`. It should be updated to support a fat arrow `=>` as an alternative separator.\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 111,
+      "test_lines": 40,
+      "files_modified": [
+        "src/ensure.rs",
+        "src/lib.rs"
+      ],
+      "description": "**Title**: Support `let` expressions in `ensure!` macro\n\nThe `ensure!` macro currently only supports boolean expressions. It should be extended to support `let` pattern matching, allowing users to verify that a value matches a specific pattern and return an error otherwise.\n\nWhen using `ensure!(let \u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 50,
+      "test_lines": 56,
+      "files_modified": [
+        "src/ensure.rs"
+      ],
+      "description": "**Title**: ensure! macro should support error: keyword for custom errors\n\nThe `ensure!` macro currently accepts a boolean condition followed by an optional format string and arguments. If the condition is false, it returns an error constructed from that message.\n\nThe macro should be extended to supp\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T11:16:59",
+      "cost": 0.36156384999999996,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Modify the `ensure!` macro in `src/ensure.rs` to add support for a new syntax or feature, such as allowing an optional 'context' or 'source' argument before the condition, or extending the macro to handle `if let` expressions. This should overlap with the changes made for raw pointer syntax in Feature 1.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T11:22:54",
+      "cost": 0.32684114999999997,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Modify `src/ensure.rs` to add support for an alternative syntax in the `ensure!` macro: `ensure!(condition => \"error message\")`. This should involve adding new macro arms that overlap with the existing ones, including those modified for raw pointer support in Feature 1. Ensure that the new syntax supports all existing features like formatting arguments.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T11:32:45",
+      "cost": 0.24417275000000002,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Modify `src/ensure.rs` to add support for `if let` expressions in the `ensure!` macro, e.g., `ensure!(let Some(x) = expr, \"error message\")`. This will require adding new macro arms that handle the `let` keyword and pattern matching, which should overlap with the changes for raw pointers (Feature 1) and the fat arrow syntax (Feature 2). Ensure it also supports the fat arrow syntax from Feature 2 if possible, or at least touches the same macro definition area.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T11:36:16",
+      "cost": 0.3580574500000001,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "weak_tests_after_refinement",
+      "failure_detail": "Conflicts with: [2]",
+      "hints_given": "Modify `src/ensure.rs` to allow the `ensure!` macro to be called with only a condition, e.g., `ensure!(1 == 2)`. If the condition is false, it should return an error with the stringified condition as the message (e.g., \"Condition failed: `1 == 2`\"). This involves adding a new macro arm `($cond:expr $(,)?)` which will overlap with the arms modified by Feature 1 (raw pointers) and Feature 2 (fat arrow syntax).",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-10T11:47:26",
+      "cost": 0.011686,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": \"f1\",\n      \"f2\": \"f2\",\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the core recursive logic of the same complex TT-munching macro, requiring agents to coordinate on how tokens are consumed and how the macro state machine transitions to avoid breaking the parser's integrity.\"\n    }\n  ],\n  \"overall\": \"The pair involves deep semantic overlap in a complex declarative macro parser, which is a strong candidate for testing agent coordination beyond simple line-based merging.\",\n  \"suggestion\": \"Continue targeting complex macro-based DSLs or internal state machines where multiple features must coexist within the same logic flow.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T11:47:59",
+      "cost": 0.3139835499999999,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Modify `src/ensure.rs` to add support for `let` expressions in the `ensure!` macro, allowing syntax like `ensure!(let Some(val) = option, \"message\")`. This should be implemented by adding a new macro arm that matches the `let` keyword followed by a pattern, an `=` sign, and an expression. This new arm should overlap with the existing arms, especially those modified in Feature 1 and Feature 2, to create rich conflicts in the TT-munching logic. Ensure it supports both the standard comma separator and the fat arrow `=>` separator from Feature 2 if possible.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-10T12:00:56",
+      "cost": 0.0156525,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"trivial\",\n      \"justification\": \"F1 adds support for raw pointer tokens within the recursive parser while F2 adds a new separator syntax; they conflict on lines but their logic is semantically disjoint.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"trivial\",\n      \"justification\": \"F1 handles low-level expression tokens and F3 adds high-level 'let' pattern support, resulting in a simple line-based conflict in the macro definition without functional overlap.\"\n    },\n    {\n      \"f1\": 2,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the macro's grammar to support the fat arrow (=>) syntax and shift logic toward the fallback macro, requiring coordination to ensure consistent separator handling.\"\n    }\n  ],\n  \"overall\": \"The features involve extending a complex recursive macro. F1 is a localized token addition, while F2 and F3 both introduce significant syntax changes that overlap in the macro's termination and fallback logic.\",\n  \"suggestion\": \"Clean up Feature 2's patch to remove 'dummy_arm_for_conflict' and duplicate arms, as these make the coordination task feel artificial rather than logic-driven.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T12:01:22",
+      "cost": 0.27530879999999996,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Modify `src/ensure.rs` to support an optional error source in the `ensure!` macro using the syntax `ensure!(condition, source = error_expr, \"message\")`. This requires the macro to parse the `source =` keyword and expression before the error message. This change should overlap with the TT-munching logic in `src/ensure.rs` that was modified in Features 1, 2, and 3, particularly how it handles separators and transitions to the final error construction. Ensure it works with both the comma and the fat arrow `=>` syntax if possible.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-10T12:05:21",
+      "cost": 0.14568615,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 2,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Modify `src/ensure.rs` to support a new syntax `ensure!(condition, error: my_error)` where `my_error` is an expression that implements `Into<anyhow::Error>`. This should be implemented by adding a new branch to the TT-munching macro that recognizes the `error:` keyword. This change should overlap with the logic for parsing conditions (Feature 1), the fat arrow syntax (Feature 2), and the `let` expression syntax (Feature 3).",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-10T12:12:45",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 2.0957253000000002,
+  "consecutive_failures": 0,
+  "final_feature_count": 4,
+  "conflict_pairs": 5,
+  "total_pairs": 5
+}

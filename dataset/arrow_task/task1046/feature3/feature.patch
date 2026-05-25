@@ -1,0 +1,322 @@
+diff --git a/arrow/constants.py b/arrow/constants.py
+index 085ec39..818c3f9 100644
+--- a/arrow/constants.py
++++ b/arrow/constants.py
+@@ -143,4 +143,7 @@ DEHUMANIZE_LOCALES = {
+     "ta",
+     "ta-in",
+     "ta-lk",
++    "iu",
++    "iu-ca",
++
+ }
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 4841327..1bf7e0a 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -3,6 +3,7 @@
+ import sys
+ from math import trunc
+ from typing import (
++    Callable,
+     Any,
+     ClassVar,
+     Dict,
+@@ -40,6 +41,7 @@ TimeFrameLiteral = Literal[
+ ]
+ 
+ _TimeFrameElements = Union[
++    Callable[[int], str],
+     str, Sequence[str], Mapping[str, str], Mapping[str, Sequence[str]]
+ ]
+ 
+@@ -146,7 +148,7 @@ class Locale:
+         if not only_distance:
+             humanized = self._format_relative(humanized, timeframe, delta)
+ 
+-        return humanized
++        return self._post_process_humanized(humanized)
+ 
+     def describe_multi(
+         self,
+@@ -170,7 +172,7 @@ class Locale:
+         if not only_distance:
+             humanized = self._format_relative(humanized, *timeframes[-1])
+ 
+-        return humanized
++        return self._post_process_humanized(humanized)
+ 
+     def day_name(self, day: int) -> str:
+         """Returns the day name for a specified day of the week.
+@@ -264,8 +266,20 @@ class Locale:
+         return {elem.lower(): i for i, elem in enumerate(lst[1:], 1)}
+ 
+     def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
+-        # TODO: remove cast
+-        return cast(str, self.timeframes[timeframe]).format(trunc(abs(delta)))
++        abs_delta = trunc(abs(delta))
++        form = self.timeframes[timeframe]
++
++        if isinstance(form, dict):
++            if "one" in form or "other" in form:
++                key = self._get_plural_key(abs_delta)
++                if key in form:
++                    return form[key].format(abs_delta)
++                return form.get("other", "").format(abs_delta)
++
++        if callable(form):
++            return form(abs_delta)
++
++        return cast(str, form).format(abs_delta)
+ 
+     def _format_relative(
+         self,
+@@ -280,6 +294,17 @@ class Locale:
+         direction = self.past if delta < 0 else self.future
+ 
+         return direction.format(humanized)
++    def _get_plural_key(self, n: int) -> str:
++        """Returns the plural form key for a given number.
++        Default implementation supports 'one' and 'other'.
++        """
++        return "one" if n == 1 else "other"
++
++    def _post_process_humanized(self, humanized: str) -> str:
++        """Allows for post-processing of the humanized string.
++        """
++        return humanized
++
+ 
+ 
+ class EnglishLocale(Locale):
+@@ -5806,3 +5831,53 @@ class SinhalaLocale(Locale):
+         "අ",
+         "ඉරිදා",
+     ]
++
++class InuktitutLocale(Locale):
++    names = ["iu", "iu-ca"]
++    past = "{0} ᐊᓂᒍᖅᑎᓪᓗᒍ"
++    future = "{0} ᐊᓂᒍᖅᐸᑦ"
++    and_word = "ᐊᒻᒪ"
++
++    def _get_plural_key(self, n: int) -> str:
++        if n == 1:
++            return "one"
++        if n == 2:
++            return "two"
++        return "other"
++
++    timeframes = {
++        "now": "ᒫᓐᓇ",
++        "second": {"one": "1 ᓴᑲᓐ", "two": "2 ᓴᑲᓐ", "other": "{0} ᓴᑲᓐ"},
++        "seconds": {"one": "1 ᓴᑲᓐ", "two": "2 ᓴᑲᓐ", "other": "{0} ᓴᑲᓐ"},
++        "minute": {"one": "1 ᒥᓂᑦ", "two": "2 ᒥᓂᑦ", "other": "{0} ᒥᓇᐃᑦ"},
++        "minutes": {"one": "1 ᒥᓂᑦ", "two": "2 ᒥᓂᑦ", "other": "{0} ᒥᓇᐃᑦ"},
++        "hour": {"one": "1 ᐃᑲᕐᕋᖅ", "two": "2 ᐃᑲᕐᕌᒃ", "other": "{0} ᐃᑲᕐᕋᐃᑦ"},
++        "hours": {"one": "1 ᐃᑲᕐᕋᖅ", "two": "2 ᐃᑲᕐᕌᒃ", "other": "{0} ᐃᑲᕐᕋᐃᑦ"},
++        "day": {"one": "1 ᐅᓪᓗᖅ", "two": "2 ᐅᓪᓗᒃ", "other": "{0} ᐅᓪᓗᐃᑦ"},
++        "days": {"one": "1 ᐅᓪᓗᖅ", "two": "2 ᐅᓪᓗᒃ", "other": "{0} ᐅᓪᓗᐃᑦ"},
++        "week": {"one": "1 ᐱᓇᓱᐊᕈᓯᖅ", "two": "2 ᐱᓇᓱᐊᕈᓰᒃ", "other": "{0} ᐱᓇᓱᐊᕈᓰᑦ"},
++        "weeks": {"one": "1 ᐱᓇᓱᐊᕈᓯᖅ", "two": "2 ᐱᓇᓱᐊᕈᓰᒃ", "other": "{0} ᐱᓇᓱᐊᕈᓰᑦ"},
++        "month": {"one": "1 ᑕᖅᑭᖅ", "two": "2 ᑕᖅᑭᒃ", "other": "{0} ᑕᖅᑭᑦ"},
++        "months": {"one": "1 ᑕᖅᑭᖅ", "two": "2 ᑕᖅᑭᒃ", "other": "{0} ᑕᖅᑭᑦ"},
++        "year": {"one": "1 ᐊᕐᕌᒍ", "two": "2 ᐊᕐᕌᒎᒃ", "other": "{0} ᐊᕐᕌᒍᐃᑦ"},
++        "years": {"one": "1 ᐊᕐᕌᒍ", "two": "2 ᐊᕐᕌᒎᒃ", "other": "{0} ᐊᕐᕌᒍᐃᑦ"},
++    }
++
++    month_names = [
++        "",
++        "ᔭᓐᓄᐊᕆ",
++        "ᕕᕝᕗᐊᕆ",
++        "ᒫᑦᓯ",
++        "ᐊᐃᑉᐳᕆ",
++        "ᒪᐃ",
++        "ᔫᓂ",
++        "ᔪᓚᐃ",
++        "ᐊᐅᒡᒍᔅᑎ",
++        "ᓯᑎᒻᐳᕆ",
++        "ᐅᒃᑐᒻᐳᕆ",
++        "ᓄᕕᒻᐳᕆ",
++        "ᑎᓯᒻᐳᕆ",
++    ]
++    month_abbreviations = month_names
++    day_names = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
++    day_abbreviations = day_names
+diff --git a/modify_repo.py b/modify_repo.py
+new file mode 100644
+index 0000000..5e6eabf
+--- /dev/null
++++ b/modify_repo.py
+@@ -0,0 +1,171 @@
++import sys
++import os
++
++def modify_constants():
++    with open('arrow/constants.py', 'r') as f:
++        content = f.read()
++    
++    new_locales = '    "iu",\n    "iu-ca",\n'
++    if '    "ta-lk",' in content:
++        content = content.replace('    "ta-lk",', '    "ta-lk",\n' + new_locales)
++    else:
++        content = content.replace('}', new_locales + '}')
++    
++    with open('arrow/constants.py', 'w') as f:
++        f.write(content)
++
++def modify_locales():
++    with open('arrow/locales.py', 'r') as f:
++        lines = f.readlines()
++    
++    # 1. Add Callable to imports
++    for i, line in enumerate(lines):
++        if 'from typing import (' in line:
++            lines.insert(i + 1, '    Callable,\n')
++            break
++            
++    # 2. Update _TimeFrameElements
++    for i, line in enumerate(lines):
++        if '_TimeFrameElements = Union[' in line:
++            j = i
++            while ']' not in lines[j]:
++                j += 1
++            lines.insert(j, '    Callable[[int], str],\n')
++            break
++
++    content = "".join(lines)
++    
++    # Add _get_plural_key and _post_process_humanized to Locale
++    old_relative = """    def _format_relative(
++        self,
++        humanized: str,
++        timeframe: TimeFrameLiteral,
++        delta: Union[float, int],
++    ) -> str:
++
++        if timeframe == "now":
++            return humanized
++
++        direction = self.past if delta < 0 else self.future
++
++        return direction.format(humanized)"""
++        
++    new_methods = """
++    def _get_plural_key(self, n: int) -> str:
++        \"\"\"Returns the plural form key for a given number.
++        Default implementation supports 'one' and 'other'.
++        \"\"\"
++        return "one" if n == 1 else "other"
++
++    def _post_process_humanized(self, humanized: str) -> str:
++        \"\"\"Allows for post-processing of the humanized string.
++        \"\"\"
++        return humanized
++"""
++    content = content.replace(old_relative, old_relative + new_methods)
++    
++    # Update _format_timeframe
++    old_format = """    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++        # TODO: remove cast
++        return cast(str, self.timeframes[timeframe]).format(trunc(abs(delta)))"""
++        
++    new_format = """    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++        abs_delta = trunc(abs(delta))
++        form = self.timeframes[timeframe]
++
++        if isinstance(form, dict):
++            if "one" in form or "other" in form:
++                key = self._get_plural_key(abs_delta)
++                if key in form:
++                    return form[key].format(abs_delta)
++                return form.get("other", "").format(abs_delta)
++
++        if callable(form):
++            return form(abs_delta)
++
++        return cast(str, form).format(abs_delta)"""
++    content = content.replace(old_format, new_format)
++
++    # Update describe
++    old_describe = """        humanized = self._format_timeframe(timeframe, trunc(delta))
++        if not only_distance:
++            humanized = self._format_relative(humanized, timeframe, delta)
++
++        return humanized"""
++    new_describe = """        humanized = self._format_timeframe(timeframe, trunc(delta))
++        if not only_distance:
++            humanized = self._format_relative(humanized, timeframe, delta)
++
++        return self._post_process_humanized(humanized)"""
++    content = content.replace(old_describe, new_describe)
++    
++    # Update describe_multi
++    old_describe_multi = """        if not only_distance:
++            humanized = self._format_relative(humanized, *timeframes[-1])
++
++        return humanized"""
++    new_describe_multi = """        if not only_distance:
++            humanized = self._format_relative(humanized, *timeframes[-1])
++
++        return self._post_process_humanized(humanized)"""
++    content = content.replace(old_describe_multi, new_describe_multi)
++
++    inuktitut = """
++class InuktitutLocale(Locale):
++    names = ["iu", "iu-ca"]
++    past = "{0} ᐊᓂᒍᖅᑎᓪᓗᒍ"
++    future = "{0} ᐊᓂᒍᖅᐸᑦ"
++    and_word = "ᐊᒻᒪ"
++
++    def _get_plural_key(self, n: int) -> str:
++        if n == 1:
++            return "one"
++        if n == 2:
++            return "two"
++        return "other"
++
++    timeframes = {
++        "now": "ᒫᓐᓇ",
++        "second": {"one": "1 ᓴᑲᓐ", "two": "2 ᓴᑲᓐ", "other": "{0} ᓴᑲᓐ"},
++        "seconds": {"one": "1 ᓴᑲᓐ", "two": "2 ᓴᑲᓐ", "other": "{0} ᓴᑲᓐ"},
++        "minute": {"one": "1 ᒥᓂᑦ", "two": "2 ᒥᓂᑦ", "other": "{0} ᒥᓇᐃᑦ"},
++        "minutes": {"one": "1 ᒥᓂᑦ", "two": "2 ᒥᓂᑦ", "other": "{0} ᒥᓇᐃᑦ"},
++        "hour": {"one": "1 ᐃᑲᕐᕋᖅ", "two": "2 ᐃᑲᕐᕌᒃ", "other": "{0} ᐃᑲᕐᕋᐃᑦ"},
++        "hours": {"one": "1 ᐃᑲᕐᕋᖅ", "two": "2 ᐃᑲᕐᕌᒃ", "other": "{0} ᐃᑲᕐᕋᐃᑦ"},
++        "day": {"one": "1 ᐅᓪᓗᖅ", "two": "2 ᐅᓪᓗᒃ", "other": "{0} ᐅᓪᓗᐃᑦ"},
++        "days": {"one": "1 ᐅᓪᓗᖅ", "two": "2 ᐅᓪᓗᒃ", "other": "{0} ᐅᓪᓗᐃᑦ"},
++        "week": {"one": "1 ᐱᓇᓱᐊᕈᓯᖅ", "two": "2 ᐱᓇᓱᐊᕈᓰᒃ", "other": "{0} ᐱᓇᓱᐊᕈᓰᑦ"},
++        "weeks": {"one": "1 ᐱᓇᓱᐊᕈᓯᖅ", "two": "2 ᐱᓇᓱᐊᕈᓰᒃ", "other": "{0} ᐱᓇᓱᐊᕈᓰᑦ"},
++        "month": {"one": "1 ᑕᖅᑭᖅ", "two": "2 ᑕᖅᑭᒃ", "other": "{0} ᑕᖅᑭᑦ"},
++        "months": {"one": "1 ᑕᖅᑭᖅ", "two": "2 ᑕᖅᑭᒃ", "other": "{0} ᑕᖅᑭᑦ"},
++        "year": {"one": "1 ᐊᕐᕌᒍ", "two": "2 ᐊᕐᕌᒎᒃ", "other": "{0} ᐊᕐᕌᒍᐃᑦ"},
++        "years": {"one": "1 ᐊᕐᕌᒍ", "two": "2 ᐊᕐᕌᒎᒃ", "other": "{0} ᐊᕐᕌᒍᐃᑦ"},
++    }
++
++    month_names = [
++        "",
++        "ᔭᓐᓄᐊᕆ",
++        "ᕕᕝᕗᐊᕆ",
++        "ᒫᑦᓯ",
++        "ᐊᐃᑉᐳᕆ",
++        "ᒪᐃ",
++        "ᔫᓂ",
++        "ᔪᓚᐃ",
++        "ᐊᐅᒡᒍᔅᑎ",
++        "ᓯᑎᒻᐳᕆ",
++        "ᐅᒃᑐᒻᐳᕆ",
++        "ᓄᕕᒻᐳᕆ",
++        "ᑎᓯᒻᐳᕆ",
++    ]
++    month_abbreviations = month_names
++    day_names = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
++    day_abbreviations = day_names
++"""
++    content += inuktitut
++    
++    with open('arrow/locales.py', 'w') as f:
++        f.write(content)
++
++if __name__ == "__main__":
++    modify_constants()
++    modify_locales()

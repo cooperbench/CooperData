@@ -1,0 +1,43 @@
+diff --git a/tests/test_options.py b/tests/test_options.py
+index e335f3c..4b7ab75 100644
+--- a/tests/test_options.py
++++ b/tests/test_options.py
+@@ -2501,3 +2501,38 @@ def test_flag_value_on_option_with_zero_or_one_args(flag_type, args, expect_outp
+     result = runner.invoke(cmd, args)
+     assert result.exit_code == 0
+     assert result.output == expect_output
++
++def test_show_default_callable(runner):
++    """When show_default is a callable, it should be called with the default value."""
++    def format_default(value):
++        if value > 100:
++            return "lots"
++        return f"exactly {value}"
++
++    opt1 = click.Option(["--limit"], default=10, show_default=format_default)
++    ctx = click.Context(click.Command("cli"))
++    message = opt1.get_help_record(ctx)[1]
++    assert '[default: exactly 10]' in message
++
++    opt2 = click.Option(["--limit"], default=200, show_default=format_default)
++    message = opt2.get_help_record(ctx)[1]
++    assert '[default: lots]' in message
++
++    # Test returning None to hide default
++    opt3 = click.Option(["--limit"], default=10, show_default=lambda v: None)
++    message = opt3.get_help_record(ctx)[1]
++    assert message is None or 'default:' not in message
++
++def test_show_default_empty_collections(runner):
++    """When show_default is True, empty collections should show their representation."""
++    ctx = click.Context(click.Command("cli"))
++
++    opt1 = click.Option(["--l"], default=[], show_default=True)
++    assert '[default: []]' in opt1.get_help_record(ctx)[1]
++
++    opt2 = click.Option(["--t"], default=(), show_default=True)
++    assert '[default: ()]' in opt2.get_help_record(ctx)[1]
++
++    # Empty dict
++    opt3 = click.Option(["--d"], default={}, show_default=True)
++    assert '[default: {}]' in opt3.get_help_record(ctx)[1]

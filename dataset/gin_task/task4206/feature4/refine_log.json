@@ -1,0 +1,46 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/render/data_new_test.go b/render/data_new_test.go\nnew file mode 100644\nindex 0000000..54fecf5\n--- /dev/null\n+++ b/render/data_new_test.go\n@@ -0,0 +1,59 @@\n+package render\n+\n+import (\n+\t\"net/http\"\n+\t\"net/http/httptest\"\n+\t\"testing\"\n+\n+\t\"github.com/stretchr/testify/assert\"\n+\t\"github.com/stretchr/testify/require\"\n+)\n+\n+func TestRenderDataStatusCode(t *testing.T) {\n+\tt.Run(\"WithStatusCode\", func(t *testing.T) {\n+\t\tw := httptest.NewRecorder()\n+\t\tdata := []byte(\"some data\")\n+\n+\t\terr := (Data{\n+\t\t\tContentType: \"text/plain\",\n+\t\t\tData:        data,\n+\t\t\tStatusCode:  http.StatusCreated,\n+\t\t}).Render(w)\n+\n+\t\trequire.NoError(t, err)\n+\t\tassert.Equal(t, \"some data\", w.Body.String())\n+\t\tassert.Equal(t, \"text/plain\", w.Header().Get(\"Content-Type\"))\n+\t\tassert.Equal(t, http.StatusCreated, w.Code)\n+\t})\n+\n+\tt.Run(\"DefaultStatusCode\", func(t *testing.T) {\n+\t\tw := httptest.NewRecorder()\n+\t\tdata := []byte(\"some data\")\n+\n+\t\terr := (Data{\n+\t\t\tContentType: \"text/plain\",\n+\t\t\tData:        data,\n+\t\t}).Render(w)\n+\n+\t\trequire.NoError(t, err)\n+\t\tassert.Equal(t, \"some data\", w.Body.String())\n+\t\tassert.Equal(t, \"text/plain\", w.Header().Get(\"Content-Type\"))\n+\t\tassert.Equal(t, http.StatusOK, w.Code)\n+\t})\n+\n+\tt.Run(\"NegativeStatusCode\", func(t *testing.T) {\n+\t\tw := httptest.NewRecorder()\n+\t\tdata := []byte(\"some data\")\n+\n+\t\terr := (Data{\n+\t\t\tContentType: \"text/plain\",\n+\t\t\tData:        data,\n+\t\t\tStatusCode:  -1,\n+\t\t}).Render(w)\n+\n+\t\trequire.NoError(t, err)\n+\t\tassert.Equal(t, \"some data\", w.Body.String())\n+\t\tassert.Equal(t, \"text/plain\", w.Header().Get(\"Content-Type\"))\n+\t\tassert.Equal(t, http.StatusOK, w.Code)\n+\t})\n+}\n",
+  "agent_cost": 0.20407189999999997,
+  "agent_steps": 35,
+  "critic_cost": 0.035541500000000004,
+  "original_unpinned": 1,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 1,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "The Data struct should be updated to include a StatusCode integer field.",
+        "is_pinned": true,
+        "evidence": "TestRenderDataStatusCode/WithStatusCode uses the StatusCode field in the Data struct literal.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When the Render method is called, it should check if a status code has been provided (i.e., it is greater than 0).",
+        "is_pinned": true,
+        "evidence": "TestRenderDataStatusCode/WithStatusCode and TestRenderDataStatusCode/NegativeStatusCode verify that only values > 0 trigger WriteHeader.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If a status code is present, it should be written to the http.ResponseWriter before the data is written.",
+        "is_pinned": true,
+        "evidence": "TestRenderDataStatusCode/WithStatusCode asserts w.Code; httptest.NewRecorder ignores WriteHeader calls after Write, thus pinning the order.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If the field is unset or 0, the previous behavior should be preserved, allowing the underlying response writer to use its default status code (typically 200 OK) upon the first write.",
+        "is_pinned": true,
+        "evidence": "TestRenderDataStatusCode/DefaultStatusCode verifies that a zero-value StatusCode results in the default 200 OK status.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 4,
+    "claims_pinned": 4,
+    "claims_unpinned": 0,
+    "cost": 0.035541500000000004,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

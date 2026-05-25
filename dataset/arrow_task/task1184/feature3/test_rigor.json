@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "If a locale does not provide compact definitions, it should fall back to the standard past, future, and timeframes values even when compact=True is requested.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test for a locale that has some but not all compact definitions, asserting that the missing ones fall back to standard values while the existing ones are used (current tests for English pass even if the compact flag is ignored)."
+    },
+    {
+      "claim_from_md": "When True, the locale should use compact versions of timeframes and relative descriptors if they are defined.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An assertion for a future delta in a locale where compact_future differs from future (GreekLocale uses the same string for both, so the test passes even if the compact flag is ignored for future deltas)."
+    },
+    {
+      "claim_from_md": "The Locale system should support a \"compact\" mode for humanizing time deltas, allowing for shorter output strings (e.g., \"1\u03bb\" instead of \"\u03ad\u03bd\u03b1 \u03bb\u03b5\u03c0\u03c4\u03cc \u03c0\u03c1\u03b9\u03bd\" in Greek).",
+      "is_pinned": true,
+      "evidence": "test_greek_compact_relative: verifies that compact=True produces shorter Greek strings.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The describe() and describe_multi() methods in the Locale class should accept a new boolean parameter compact, defaulting to False.",
+      "is_pinned": true,
+      "evidence": "test_greek_compact_relative and test_describe_multi_compact: verify both methods accept the parameter and default to False (long output).",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "To support this, the Locale base class should include the following class variables: compact_past, compact_future, compact_timeframes.",
+      "is_pinned": true,
+      "evidence": "test_base_locale_fallback: would raise AttributeError if these variables were missing from the base class during the fallback check.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Internal formatting methods _format_timeframe and _format_relative should be updated to accept the compact flag to facilitate this logic.",
+      "is_pinned": true,
+      "evidence": "test_gap1_custom_locales_handle_compact: verifies that calling describe (which calls these internal methods) does not raise TypeError.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Locales with custom implementations of these methods (such as SinhalaLocale or AmharicLocale) must also be updated to accept the new parameter.",
+      "is_pinned": true,
+      "evidence": "test_gap1_custom_locales_handle_compact: specifically tests 'si' and 'am' to ensure they accept the parameter without TypeError.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The GreekLocale should be updated to implement these compact strings.",
+      "is_pinned": true,
+      "evidence": "test_gap2_greek_compact_all_units: verifies the implementation of all compact timeframe strings in Greek.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Additionally, its month_abbreviations should be updated to include trailing periods (e.g., \"\u0399\u03b1\u03bd.\" instead of \"\u0399\u03b1\u03bd\").",
+      "is_pinned": true,
+      "evidence": "test_gap3_greek_month_abbreviations: verifies the full list of Greek month abbreviations contains trailing periods.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 9,
+  "claims_pinned": 7,
+  "claims_unpinned": 2,
+  "cost": 0.0634732,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -1,0 +1,58 @@
+diff --git a/tests/test_session_namespace.py b/tests/test_session_namespace.py
+new file mode 100644
+index 00000000..1547234c
+--- /dev/null
++++ b/tests/test_session_namespace.py
+@@ -0,0 +1,52 @@
++import pytest
++from flask import Flask, session
++
++def test_session_namespace():
++    app = Flask(__name__)
++    app.secret_key = "test-key"
++    
++    @app.route("/set")
++    def set_session():
++        session["foo"] = "bar"
++        return "set"
++    
++    @app.route("/get")
++    def get_session():
++        return session.get("foo", "not set")
++
++    client = app.test_client()
++    
++    # 1. Without namespace
++    client.get("/set")
++    response = client.get("/get")
++    assert response.data == b"bar"
++    cookie = client.get_cookie("session")
++    
++    # 2. With same namespace
++    app.config["SESSION_NAMESPACE"] = "ns1"
++    client = app.test_client()
++    client.get("/set")
++    response = client.get("/get")
++    assert response.data == b"bar"
++    cookie_ns1 = client.get_cookie("session")
++    
++    assert cookie.value != cookie_ns1.value
++    
++    # 3. Different namespace cannot read
++    app.config["SESSION_NAMESPACE"] = "ns2"
++    # Re-use client to keep cookie from ns1
++    client.set_cookie("session", cookie_ns1.value)
++    response = client.get("/get")
++    assert response.data == b"not set"
++
++    # 4. No namespace cannot read namespace session
++    app.config["SESSION_NAMESPACE"] = None
++    client.set_cookie("session", cookie_ns1.value)
++    response = client.get("/get")
++    assert response.data == b"not set"
++
++    # 5. Namespace session can read its own
++    app.config["SESSION_NAMESPACE"] = "ns1"
++    client.set_cookie("session", cookie_ns1.value)
++    response = client.get("/get")
++    assert response.data == b"bar"

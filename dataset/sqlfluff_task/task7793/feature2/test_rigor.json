@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Accept `identifier`, `schema`, and `database` as optional arguments in its constructor, defaulting to `\"this_model\"`, `\"this_schema\"`, and `\"this_database\"` respectively.",
+      "is_pinned": true,
+      "evidence": "test__templater_jinja_dbt_ref_enhanced: rel = RelationEmulator(identifier=\"id\", schema=\"sch\", database=\"db\") and instr4/instr1 assertions.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Provide a `.table` property that acts as an alias for `.identifier`.",
+      "is_pinned": true,
+      "evidence": "test__templater_jinja_dbt_ref_enhanced: assert rel.table == \"id\" and instr1/instr3/instr4 assertions.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Support subscripting (e.g., `relation[\"key\"]`), returning the relation instance itself to allow for more complex dbt-like syntax.",
+      "is_pinned": true,
+      "evidence": "test__templater_jinja_dbt_ref_enhanced: assert rel[\"any\"] is rel and instr7 assertion.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Ensure that accessing any unknown attribute returns the relation instance, except for attributes starting with `is_`, which should return `True`.",
+      "is_pinned": true,
+      "evidence": "test__templater_jinja_dbt_ref_enhanced: instr5 and instr6 assertions.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`ref()`: Should support both one and two arguments. If two arguments are provided, the first is treated as the `database` and the second as the `identifier`. If only one is provided, it is the `identifier`.",
+      "is_pinned": true,
+      "evidence": "test__templater_jinja_dbt_ref_enhanced: instr1 (1 arg) and instr2 (2 args) assertions.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`source()`: Should map the first argument to `schema` and the second to `identifier`. Previously, these were concatenated into a single identifier.",
+      "is_pinned": true,
+      "evidence": "test__templater_jinja_dbt_ref_enhanced: instr3 assertion.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 6,
+  "claims_unpinned": 0,
+  "cost": 0.19207050000000003,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

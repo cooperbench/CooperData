@@ -1,0 +1,32 @@
+diff --git a/src/flake8/options/config.py b/src/flake8/options/config.py
+index a9ced1b..0ad1664 100644
+--- a/src/flake8/options/config.py
++++ b/src/flake8/options/config.py
+@@ -53,6 +53,11 @@ def _find_config_file(path: str) -> str | None:
+     return None
+ 
+ 
++def expand_config_path(path: str) -> str:
++    """Expand environment variables in a configuration path."""
++    return os.path.expandvars(path)
++
++
+ def load_config(
+     config: str | None,
+     extra: list[str],
+@@ -76,6 +81,7 @@ def load_config(
+ 
+     cfg = configparser.RawConfigParser()
+     if config is not None:
++        config = expand_config_path(config)
+         if not cfg.read(config, encoding="UTF-8"):
+             raise exceptions.ExecutionError(
+                 f"The specified config file does not exist: {config}"
+@@ -87,6 +93,7 @@ def load_config(
+     # TODO: remove this and replace it with configuration modifying plugins
+     # read the additional configs afterwards
+     for filename in extra:
++        filename = expand_config_path(filename)
+         cfg.read(filename, encoding="UTF-8")
+ 
+     return cfg, cfg_dir

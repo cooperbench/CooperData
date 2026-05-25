@@ -1,0 +1,4 @@
+helpers::progressEventReducer > should clamp loaded/progress and avoid negative bytes for out-of-order events
+helpers::progressEventReducer > should calculate bytesPerSecond and elapsed time
+helpers::progressEventReducer > should handle undefined rate correctly
+helpers::progressEventReducer > should respect the freq (throttle) parameter

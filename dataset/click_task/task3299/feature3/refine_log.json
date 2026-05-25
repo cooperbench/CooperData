@@ -1,0 +1,52 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/test_show_default_format.py b/tests/test_show_default_format.py\nnew file mode 100644\nindex 0000000..475a5c7\n--- /dev/null\n+++ b/tests/test_show_default_format.py\n@@ -0,0 +1,44 @@\n+import click\n+from click.testing import CliRunner\n+\n+def test_show_default_format_option():\n+    @click.command()\n+    @click.option(\"--count\", default=42, show_default=True, show_default_format=\" (default is {default})\")\n+    def cli(count):\n+        pass\n+\n+    runner = CliRunner()\n+    result = runner.invoke(cli, [\"--help\"])\n+    assert \" (default is 42)\" in result.output\n+    assert \"[default: 42]\" not in result.output\n+\n+def test_show_default_format_context():\n+    @click.command(context_settings={\"show_default_format\": \" (def: {default})\"})\n+    @click.option(\"--count\", default=42, show_default=True)\n+    def cli(count):\n+        pass\n+\n+    runner = CliRunner()\n+    result = runner.invoke(cli, [\"--help\"])\n+    assert \" (def: 42)\" in result.output\n+\n+def test_show_default_format_no_placeholder():\n+    @click.command()\n+    @click.option(\"--count\", default=42, show_default=True, show_default_format=\"custom_repr\")\n+    def cli(count):\n+        pass\n+\n+    runner = CliRunner()\n+    result = runner.invoke(cli, [\"--help\"])\n+    # If no {default} placeholder, it should still show but as a literal.\n+    assert \"custom_repr\" in result.output\n+\n+def test_show_default_format_default():\n+    @click.command()\n+    @click.option(\"--count\", default=42, show_default=True)\n+    def cli(count):\n+        pass\n+\n+    runner = CliRunner()\n+    result = runner.invoke(cli, [\"--help\"])\n+    assert \"default: 42\" in result.output\ndiff --git a/tests/test_show_default_format_gaps.py b/tests/test_show_default_format_gaps.py\nnew file mode 100644\nindex 0000000..3ba9694\n--- /dev/null\n+++ b/tests/test_show_default_format_gaps.py\n@@ -0,0 +1,26 @@\n+import click\n+from click.testing import CliRunner\n+\n+def test_show_default_format_inheritance():\n+    @click.group(context_settings={\"show_default_format\": \" (parent: {default})\"})\n+    def cli():\n+        pass\n+\n+    @cli.command()\n+    @click.option(\"--count\", default=42, show_default=True)\n+    def sub(count):\n+        pass\n+\n+    runner = CliRunner()\n+    result = runner.invoke(cli, [\"sub\", \"--help\"])\n+    assert \" (parent: 42)\" in result.output\n+\n+def test_show_default_format_empty_string():\n+    @click.command(context_settings={\"show_default_format\": \" (def: {default})\"})\n+    @click.option(\"--name\", default=\"\", show_default=True)\n+    def cli(name):\n+        pass\n+\n+    runner = CliRunner()\n+    result = runner.invoke(cli, [\"--help\"])\n+    assert \" (def: \\\"\\\")\" in result.output\n",
+  "agent_cost": 0.19170685,
+  "agent_steps": 40,
+  "critic_cost": 0.031044300000000004,
+  "original_unpinned": 2,
+  "refined_unpinned": 2,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "A new parameter `show_default_format` should be added to `click.Option` and `click.Context` (accessible via `context_settings`).",
+        "is_pinned": true,
+        "evidence": "test_show_default_format_option and test_show_default_format_context",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This parameter accepts a format string that can contain a `{default}` placeholder.",
+        "is_pinned": true,
+        "evidence": "test_show_default_format_option",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The format string should be resolved using the following precedence: 1. The `show_default_format` value defined on the `Option`. 2. The `show_default_format` value defined on the current `Context`. 3. The `show_default_format` value inherited from a parent `Context`. 4. The legacy system default: `_(\"default: {default}\")`.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Add tests that define show_default_format at multiple levels simultaneously (e.g., both Option and Context) to verify that the higher-precedence level correctly shadows the lower ones."
+      },
+      {
+        "claim_from_md": "When a custom format is provided, it should be applied to the default value's string representation.",
+        "is_pinned": true,
+        "evidence": "test_show_default_format_option",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If the default value is an empty string and a custom format is active, the format should be used; previously, empty strings were hardcoded to display as `\"\"` regardless of configuration.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Add a test verifying that an empty string default is rendered as an empty string (not hardcoded to '\"\"') when a custom format is active, especially when configured via Context."
+      }
+    ],
+    "claims_total": 5,
+    "claims_pinned": 3,
+    "claims_unpinned": 2,
+    "cost": 0.031044300000000004,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

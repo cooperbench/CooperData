@@ -1,0 +1,58 @@
+diff --git a/env_test.go b/env_test.go
+index 1f717a8..8cbae69 100644
+--- a/env_test.go
++++ b/env_test.go
+@@ -2308,3 +2308,53 @@ func TestIssue339(t *testing.T) {
+ 		isEqual(t, &newValue, cfg.StringPtr)
+ 	})
+ }
++
++func TestRecursiveExpansion(t *testing.T) {
++	t.Run("basic", func(t *testing.T) {
++		type config struct {
++			Var string `env:"C,expand"`
++		}
++
++		opts := Options{
++			Environment: map[string]string{
++				"A": "foo",
++				"B": "${A}bar",
++				"C": "${B}baz",
++			},
++		}
++
++		var cfg config
++		err := ParseWithOptions(&cfg, opts)
++		if err != nil {
++			t.Fatalf("ParseWithOptions failed: %v", err)
++		}
++
++		if cfg.Var != "foobarbaz" {
++			t.Errorf("Expected foobarbaz, got %q", cfg.Var)
++		}
++	})
++
++	t.Run("default", func(t *testing.T) {
++		type config struct {
++			Var string `env:"D,expand" envDefault:"${C}qux"`
++		}
++
++		opts := Options{
++			Environment: map[string]string{
++				"A": "foo",
++				"B": "${A}bar",
++				"C": "${B}baz",
++			},
++		}
++
++		var cfg config
++		err := ParseWithOptions(&cfg, opts)
++		if err != nil {
++			t.Fatalf("ParseWithOptions failed: %v", err)
++		}
++
++		if cfg.Var != "foobarbazqux" {
++			t.Errorf("Expected foobarbazqux, got %q", cfg.Var)
++		}
++	})
++}

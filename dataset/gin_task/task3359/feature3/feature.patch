@@ -1,0 +1,100 @@
+diff --git a/context.go b/context.go
+index c42459f..fc19706 100644
+--- a/context.go
++++ b/context.go
+@@ -985,12 +985,24 @@ func (c *Context) ClientIP() string {
+ 	if remoteIP == nil {
+ 		return ""
+ 	}
++
++	// Determine if the remote address is a trusted proxy.
++	// This is important for RFC 7239 Forwarded header support as well.
+ 	trusted := c.engine.isTrustedProxy(remoteIP)
+ 
+ 	if trusted && c.engine.ForwardedByClientIP && c.engine.RemoteIPHeaders != nil {
+ 		for _, headerName := range c.engine.RemoteIPHeaders {
+ 			headerValue := strings.Join(c.Request.Header.Values(headerName), ",")
+-			ip, valid := c.engine.validateHeader(headerValue)
++			if headerValue == "" {
++				continue
++			}
++			var ip string
++			var valid bool
++			if strings.EqualFold(headerName, "Forwarded") {
++				ip, valid = c.engine.validateForwardedHeader(headerValue)
++			} else {
++				ip, valid = c.engine.validateHeader(headerValue)
++			}
+ 			if valid {
+ 				return ip
+ 			}
+diff --git a/gin.go b/gin.go
+index 2e033bf..64eb62b 100644
+--- a/gin.go
++++ b/gin.go
+@@ -212,7 +212,7 @@ func New(opts ...OptionFunc) *Engine {
+ 		RedirectFixedPath:      false,
+ 		HandleMethodNotAllowed: false,
+ 		ForwardedByClientIP:    true,
+-		RemoteIPHeaders:        []string{"X-Forwarded-For", "X-Real-IP"},
++		RemoteIPHeaders:        []string{"Forwarded", "X-Forwarded-For", "X-Real-IP"},
+ 		TrustedPlatform:        defaultPlatform,
+ 		UseRawPath:             false,
+ 		UseEscapedPath:         false,
+@@ -500,6 +500,56 @@ func (engine *Engine) validateHeader(header string) (clientIP string, valid bool
+ 	return "", false
+ }
+ 
++
++// validateForwardedHeader will parse Forwarded header (RFC 7239) and return the trusted client IP address
++func (engine *Engine) validateForwardedHeader(header string) (clientIP string, valid bool) {
++	if header == "" {
++		return "", false
++	}
++	items := strings.Split(header, ",")
++	for i := len(items) - 1; i >= 0; i-- {
++		item := strings.TrimSpace(items[i])
++		params := strings.Split(item, ";")
++		var ipStr string
++		for _, param := range params {
++			param = strings.TrimSpace(param)
++			if strings.HasPrefix(strings.ToLower(param), "for=") {
++				ipStr = param[4:]
++				ipStr = strings.Trim(ipStr, "\"")
++				if ipStr == "unknown" || ipStr == "obfuscated" {
++					ipStr = ""
++					continue
++				}
++				if strings.HasPrefix(ipStr, "[") {
++					end := strings.Index(ipStr, "]")
++					if end != -1 {
++						ipStr = ipStr[1:end]
++					}
++				} else {
++					if host, _, err := net.SplitHostPort(ipStr); err == nil {
++						ipStr = host
++					}
++				}
++				break
++			}
++		}
++
++		if ipStr == "" {
++			continue
++		}
++
++		ip := net.ParseIP(ipStr)
++		if ip == nil {
++			break
++		}
++
++		if (i == 0) || (!engine.isTrustedProxy(ip)) {
++			return ipStr, true
++		}
++	}
++	return "", false
++}
++
+ // updateRouteTree do update to the route tree recursively
+ func updateRouteTree(n *node) {
+ 	n.path = strings.ReplaceAll(n.path, escapedColon, colon)

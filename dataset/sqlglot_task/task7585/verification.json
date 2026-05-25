@@ -1,0 +1,624 @@
+{
+  "task": "sqlglot_task/task7585",
+  "image": "akhatua/cooperbench-sqlglot:task7585",
+  "n_features": 4,
+  "started_at": "2026-05-01T02:12:34Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/dialects/test_redshift.py::TestRedshift::test_alter_table": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_analyze": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_cast": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_column_unnesting": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_create_table_like": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_grant": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_identity": "FAILED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_join_markers": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_redshift": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_regexp_extract": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_revoke": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_time": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_to_timestamp": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_values": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_varchar_max": "PASSED"
+          },
+          "passed_count": 16,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "  [  5%]\ntests/dialects/test_redshift.py::TestRedshift::test_analyze PASSED       [ 11%]\ntests/dialects/test_redshift.py::TestRedshift::test_cast PASSED          [ 17%]\ntests/dialects/test_redshift.py::TestRedshift::test_column_unnesting PASSED [ 23%]\ntests/dialects/test_redshift.py::TestRedshift::test_create_table_like PASSED [ 29%]\ntests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit PASSED [ 35%]\ntests/dialects/test_redshift.py::TestRedshift::test_grant PASSED         [ 41%]\ntests/dialects/test_redshift.py::TestRedshift::test_identity FAILED      [ 47%]\ntests/dialects/test_redshift.py::TestRedshift::test_join_markers PASSED  [ 52%]\ntests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding PASSED [ 58%]\ntests/dialects/test_redshift.py::TestRedshift::test_redshift PASSED      [ 64%]\ntests/dialects/test_redshift.py::TestRedshift::test_regexp_extract PASSED [ 70%]\ntests/dialects/test_redshift.py::TestRedshift::test_revoke PASSED        [ 76%]\ntests/dialects/test_redshift.py::TestRedshift::test_time PASSED          [ 82%]\ntests/dialects/test_redshift.py::TestRedshift::test_to_timestamp PASSED  [ 88%]\ntests/dialects/test_redshift.py::TestRedshift::test_values PASSED        [ 94%]\ntests/dialects/test_redshift.py::TestRedshift::test_varchar_max PASSED   [100%]\n\n=========================== short test summary info ============================\nFAILED tests/dialects/test_redshift.py::TestRedshift::test_identity - sqlglot...\n========================= 1 failed, 16 passed in 1.36s =========================\nHEAD is now at b3fa1597 refactor(optimizer): continuation on typing coverage improvements (#7572)\nRemoving .pytest_cache/\nRemoving sqlglot/__pycache__/\nRemoving sqlglot/dialects/__pycache__/\nRemoving sqlglot/expressions/__pycache__/\nRemoving sqlglot/generators/__pycache__/\nRemoving sqlglot/optimizer/__pycache__/\nRemoving sqlglot/parsers/__pycache__/\nRemoving sqlglot/typing/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/dialects/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/dialects/test_redshift.py::TestRedshift::test_alter_table": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_analyze": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_cast": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_column_unnesting": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_create_table_like": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_grant": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_identity": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_join_markers": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_redshift": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_regexp_extract": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_revoke": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_time": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_to_timestamp": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_values": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_varchar_max": "PASSED"
+          },
+          "passed_count": 17,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "po\nconfigfile: pyproject.toml\ncollecting ... collected 17 items\n\ntests/dialects/test_redshift.py::TestRedshift::test_alter_table PASSED   [  5%]\ntests/dialects/test_redshift.py::TestRedshift::test_analyze PASSED       [ 11%]\ntests/dialects/test_redshift.py::TestRedshift::test_cast PASSED          [ 17%]\ntests/dialects/test_redshift.py::TestRedshift::test_column_unnesting PASSED [ 23%]\ntests/dialects/test_redshift.py::TestRedshift::test_create_table_like PASSED [ 29%]\ntests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit PASSED [ 35%]\ntests/dialects/test_redshift.py::TestRedshift::test_grant PASSED         [ 41%]\ntests/dialects/test_redshift.py::TestRedshift::test_identity PASSED      [ 47%]\ntests/dialects/test_redshift.py::TestRedshift::test_join_markers PASSED  [ 52%]\ntests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding PASSED [ 58%]\ntests/dialects/test_redshift.py::TestRedshift::test_redshift PASSED      [ 64%]\ntests/dialects/test_redshift.py::TestRedshift::test_regexp_extract PASSED [ 70%]\ntests/dialects/test_redshift.py::TestRedshift::test_revoke PASSED        [ 76%]\ntests/dialects/test_redshift.py::TestRedshift::test_time PASSED          [ 82%]\ntests/dialects/test_redshift.py::TestRedshift::test_to_timestamp PASSED  [ 88%]\ntests/dialects/test_redshift.py::TestRedshift::test_values PASSED        [ 94%]\ntests/dialects/test_redshift.py::TestRedshift::test_varchar_max PASSED   [100%]\n\n============================== 17 passed in 1.41s ==============================\nTest execution completed!\nHEAD is now at b3fa1597 refactor(optimizer): continuation on typing coverage improvements (#7572)\nRemoving .pytest_cache/\nRemoving sqlglot/__pycache__/\nRemoving sqlglot/dialects/__pycache__/\nRemoving sqlglot/expressions/__pycache__/\nRemoving sqlglot/generators/__pycache__/\nRemoving sqlglot/optimizer/__pycache__/\nRemoving sqlglot/parsers/__pycache__/\nRemoving sqlglot/typing/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/dialects/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_approx_percentile"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/dialects/test_redshift.py::TestRedshift::test_alter_table": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_analyze": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_approx_percentile": "FAILED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_cast": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_column_unnesting": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_create_table_like": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_grant": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_identity": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_join_markers": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_redshift": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_regexp_extract": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_revoke": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_time": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_to_timestamp": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_values": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_varchar_max": "PASSED"
+          },
+          "passed_count": 17,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_approx_percentile"
+          ],
+          "matched": [
+            [
+              "test_approx_percentile",
+              "tests/dialects/test_redshift.py::TestRedshift::test_approx_percentile",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "PASSED          [ 22%]\ntests/dialects/test_redshift.py::TestRedshift::test_column_unnesting PASSED [ 27%]\ntests/dialects/test_redshift.py::TestRedshift::test_create_table_like PASSED [ 33%]\ntests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit PASSED [ 38%]\ntests/dialects/test_redshift.py::TestRedshift::test_grant PASSED         [ 44%]\ntests/dialects/test_redshift.py::TestRedshift::test_identity PASSED      [ 50%]\ntests/dialects/test_redshift.py::TestRedshift::test_join_markers PASSED  [ 55%]\ntests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding PASSED [ 61%]\ntests/dialects/test_redshift.py::TestRedshift::test_redshift PASSED      [ 66%]\ntests/dialects/test_redshift.py::TestRedshift::test_regexp_extract PASSED [ 72%]\ntests/dialects/test_redshift.py::TestRedshift::test_revoke PASSED        [ 77%]\ntests/dialects/test_redshift.py::TestRedshift::test_time PASSED          [ 83%]\ntests/dialects/test_redshift.py::TestRedshift::test_to_timestamp PASSED  [ 88%]\ntests/dialects/test_redshift.py::TestRedshift::test_values PASSED        [ 94%]\ntests/dialects/test_redshift.py::TestRedshift::test_varchar_max PASSED   [100%]\n\n=========================== short test summary info ============================\nFAILED tests/dialects/test_redshift.py::TestRedshift::test_approx_percentile\n========================= 1 failed, 17 passed in 1.31s =========================\nHEAD is now at b3fa1597 refactor(optimizer): continuation on typing coverage improvements (#7572)\nRemoving .pytest_cache/\nRemoving sqlglot/__pycache__/\nRemoving sqlglot/dialects/__pycache__/\nRemoving sqlglot/expressions/__pycache__/\nRemoving sqlglot/generators/__pycache__/\nRemoving sqlglot/optimizer/__pycache__/\nRemoving sqlglot/parsers/__pycache__/\nRemoving sqlglot/typing/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/dialects/__pycache__/\n/patches/tests.patch:22: trailing whitespace.\n        \n/patches/tests.patch:25: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/dialects/test_redshift.py::TestRedshift::test_alter_table": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_analyze": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_approx_percentile": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_cast": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_column_unnesting": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_create_table_like": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_grant": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_identity": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_join_markers": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_redshift": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_regexp_extract": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_revoke": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_time": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_to_timestamp": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_values": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_varchar_max": "PASSED"
+          },
+          "passed_count": 18,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_approx_percentile"
+          ],
+          "matched": [
+            [
+              "test_approx_percentile",
+              "tests/dialects/test_redshift.py::TestRedshift::test_approx_percentile",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "lects/test_redshift.py::TestRedshift::test_approx_percentile PASSED [ 16%]\ntests/dialects/test_redshift.py::TestRedshift::test_cast PASSED          [ 22%]\ntests/dialects/test_redshift.py::TestRedshift::test_column_unnesting PASSED [ 27%]\ntests/dialects/test_redshift.py::TestRedshift::test_create_table_like PASSED [ 33%]\ntests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit PASSED [ 38%]\ntests/dialects/test_redshift.py::TestRedshift::test_grant PASSED         [ 44%]\ntests/dialects/test_redshift.py::TestRedshift::test_identity PASSED      [ 50%]\ntests/dialects/test_redshift.py::TestRedshift::test_join_markers PASSED  [ 55%]\ntests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding PASSED [ 61%]\ntests/dialects/test_redshift.py::TestRedshift::test_redshift PASSED      [ 66%]\ntests/dialects/test_redshift.py::TestRedshift::test_regexp_extract PASSED [ 72%]\ntests/dialects/test_redshift.py::TestRedshift::test_revoke PASSED        [ 77%]\ntests/dialects/test_redshift.py::TestRedshift::test_time PASSED          [ 83%]\ntests/dialects/test_redshift.py::TestRedshift::test_to_timestamp PASSED  [ 88%]\ntests/dialects/test_redshift.py::TestRedshift::test_values PASSED        [ 94%]\ntests/dialects/test_redshift.py::TestRedshift::test_varchar_max PASSED   [100%]\n\n============================== 18 passed in 1.50s ==============================\nTest execution completed!\nHEAD is now at b3fa1597 refactor(optimizer): continuation on typing coverage improvements (#7572)\nRemoving .pytest_cache/\nRemoving sqlglot/__pycache__/\nRemoving sqlglot/dialects/__pycache__/\nRemoving sqlglot/expressions/__pycache__/\nRemoving sqlglot/generators/__pycache__/\nRemoving sqlglot/optimizer/__pycache__/\nRemoving sqlglot/parsers/__pycache__/\nRemoving sqlglot/typing/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/dialects/__pycache__/\n/patches/tests.patch:22: trailing whitespace.\n        \n/patches/tests.patch:25: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_approximate_enhanced"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/dialects/test_redshift.py::TestRedshift::test_alter_table": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_analyze": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_approximate_enhanced": "FAILED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_cast": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_column_unnesting": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_create_table_like": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_grant": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_identity": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_join_markers": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_redshift": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_regexp_extract": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_revoke": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_time": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_to_timestamp": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_values": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_varchar_max": "PASSED"
+          },
+          "passed_count": 17,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_approximate_enhanced"
+          ],
+          "matched": [
+            [
+              "test_approximate_enhanced",
+              "tests/dialects/test_redshift.py::TestRedshift::test_approximate_enhanced",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "/dialects/test_redshift.py::TestRedshift::test_cast PASSED          [ 22%]\ntests/dialects/test_redshift.py::TestRedshift::test_column_unnesting PASSED [ 27%]\ntests/dialects/test_redshift.py::TestRedshift::test_create_table_like PASSED [ 33%]\ntests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit PASSED [ 38%]\ntests/dialects/test_redshift.py::TestRedshift::test_grant PASSED         [ 44%]\ntests/dialects/test_redshift.py::TestRedshift::test_identity PASSED      [ 50%]\ntests/dialects/test_redshift.py::TestRedshift::test_join_markers PASSED  [ 55%]\ntests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding PASSED [ 61%]\ntests/dialects/test_redshift.py::TestRedshift::test_redshift PASSED      [ 66%]\ntests/dialects/test_redshift.py::TestRedshift::test_regexp_extract PASSED [ 72%]\ntests/dialects/test_redshift.py::TestRedshift::test_revoke PASSED        [ 77%]\ntests/dialects/test_redshift.py::TestRedshift::test_time PASSED          [ 83%]\ntests/dialects/test_redshift.py::TestRedshift::test_to_timestamp PASSED  [ 88%]\ntests/dialects/test_redshift.py::TestRedshift::test_values PASSED        [ 94%]\ntests/dialects/test_redshift.py::TestRedshift::test_varchar_max PASSED   [100%]\n\n=========================== short test summary info ============================\nFAILED tests/dialects/test_redshift.py::TestRedshift::test_approximate_enhanced\n========================= 1 failed, 17 passed in 1.38s =========================\nHEAD is now at b3fa1597 refactor(optimizer): continuation on typing coverage improvements (#7572)\nRemoving .pytest_cache/\nRemoving sqlglot/__pycache__/\nRemoving sqlglot/dialects/__pycache__/\nRemoving sqlglot/expressions/__pycache__/\nRemoving sqlglot/generators/__pycache__/\nRemoving sqlglot/optimizer/__pycache__/\nRemoving sqlglot/parsers/__pycache__/\nRemoving sqlglot/typing/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/dialects/__pycache__/\n/patches/tests.patch:17: trailing whitespace.\n        \nwarning: 1 line adds whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/dialects/test_redshift.py::TestRedshift::test_alter_table": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_analyze": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_approximate_enhanced": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_cast": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_column_unnesting": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_create_table_like": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_grant": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_identity": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_join_markers": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_redshift": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_regexp_extract": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_revoke": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_time": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_to_timestamp": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_values": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_varchar_max": "PASSED"
+          },
+          "passed_count": 18,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_approximate_enhanced"
+          ],
+          "matched": [
+            [
+              "test_approximate_enhanced",
+              "tests/dialects/test_redshift.py::TestRedshift::test_approximate_enhanced",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "Redshift::test_analyze PASSED       [ 11%]\ntests/dialects/test_redshift.py::TestRedshift::test_approximate_enhanced PASSED [ 16%]\ntests/dialects/test_redshift.py::TestRedshift::test_cast PASSED          [ 22%]\ntests/dialects/test_redshift.py::TestRedshift::test_column_unnesting PASSED [ 27%]\ntests/dialects/test_redshift.py::TestRedshift::test_create_table_like PASSED [ 33%]\ntests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit PASSED [ 38%]\ntests/dialects/test_redshift.py::TestRedshift::test_grant PASSED         [ 44%]\ntests/dialects/test_redshift.py::TestRedshift::test_identity PASSED      [ 50%]\ntests/dialects/test_redshift.py::TestRedshift::test_join_markers PASSED  [ 55%]\ntests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding PASSED [ 61%]\ntests/dialects/test_redshift.py::TestRedshift::test_redshift PASSED      [ 66%]\ntests/dialects/test_redshift.py::TestRedshift::test_regexp_extract PASSED [ 72%]\ntests/dialects/test_redshift.py::TestRedshift::test_revoke PASSED        [ 77%]\ntests/dialects/test_redshift.py::TestRedshift::test_time PASSED          [ 83%]\ntests/dialects/test_redshift.py::TestRedshift::test_to_timestamp PASSED  [ 88%]\ntests/dialects/test_redshift.py::TestRedshift::test_values PASSED        [ 94%]\ntests/dialects/test_redshift.py::TestRedshift::test_varchar_max PASSED   [100%]\n\n============================== 18 passed in 1.38s ==============================\nTest execution completed!\nHEAD is now at b3fa1597 refactor(optimizer): continuation on typing coverage improvements (#7572)\nRemoving .pytest_cache/\nRemoving sqlglot/__pycache__/\nRemoving sqlglot/dialects/__pycache__/\nRemoving sqlglot/expressions/__pycache__/\nRemoving sqlglot/generators/__pycache__/\nRemoving sqlglot/optimizer/__pycache__/\nRemoving sqlglot/parsers/__pycache__/\nRemoving sqlglot/typing/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/dialects/__pycache__/\n/patches/tests.patch:17: trailing whitespace.\n        \nwarning: 1 line adds whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "test_approximate_median"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/dialects/test_redshift.py::TestRedshift::test_alter_table": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_analyze": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_approx_median_gaps": "FAILED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_approximate_median": "FAILED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_cast": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_column_unnesting": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_create_table_like": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_grant": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_identity": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_join_markers": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_redshift": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_regexp_extract": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_revoke": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_time": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_to_timestamp": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_values": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_varchar_max": "PASSED"
+          },
+          "passed_count": 17,
+          "failed_count": 2,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_approximate_median"
+          ],
+          "matched": [
+            [
+              "test_approximate_median",
+              "tests/dialects/test_redshift.py::TestRedshift::test_approximate_median",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "mn_unnesting PASSED [ 31%]\ntests/dialects/test_redshift.py::TestRedshift::test_create_table_like PASSED [ 36%]\ntests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit PASSED [ 42%]\ntests/dialects/test_redshift.py::TestRedshift::test_grant PASSED         [ 47%]\ntests/dialects/test_redshift.py::TestRedshift::test_identity PASSED      [ 52%]\ntests/dialects/test_redshift.py::TestRedshift::test_join_markers PASSED  [ 57%]\ntests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding PASSED [ 63%]\ntests/dialects/test_redshift.py::TestRedshift::test_redshift PASSED      [ 68%]\ntests/dialects/test_redshift.py::TestRedshift::test_regexp_extract PASSED [ 73%]\ntests/dialects/test_redshift.py::TestRedshift::test_revoke PASSED        [ 78%]\ntests/dialects/test_redshift.py::TestRedshift::test_time PASSED          [ 84%]\ntests/dialects/test_redshift.py::TestRedshift::test_to_timestamp PASSED  [ 89%]\ntests/dialects/test_redshift.py::TestRedshift::test_values PASSED        [ 94%]\ntests/dialects/test_redshift.py::TestRedshift::test_varchar_max PASSED   [100%]\n\n=========================== short test summary info ============================\nFAILED tests/dialects/test_redshift.py::TestRedshift::test_approx_median_gaps\nFAILED tests/dialects/test_redshift.py::TestRedshift::test_approximate_median\n========================= 2 failed, 17 passed in 1.65s =========================\nHEAD is now at b3fa1597 refactor(optimizer): continuation on typing coverage improvements (#7572)\nRemoving .pytest_cache/\nRemoving sqlglot/__pycache__/\nRemoving sqlglot/dialects/__pycache__/\nRemoving sqlglot/expressions/__pycache__/\nRemoving sqlglot/generators/__pycache__/\nRemoving sqlglot/optimizer/__pycache__/\nRemoving sqlglot/parsers/__pycache__/\nRemoving sqlglot/typing/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/dialects/__pycache__/\n/patches/tests.patch:56: trailing whitespace.\n        \n/patches/tests.patch:59: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/dialects/test_redshift.py::TestRedshift::test_alter_table": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_analyze": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_approx_median_gaps": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_approximate_median": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_cast": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_column_unnesting": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_create_table_like": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_grant": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_identity": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_join_markers": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_redshift": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_regexp_extract": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_revoke": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_time": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_to_timestamp": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_values": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_varchar_max": "PASSED"
+          },
+          "passed_count": 19,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_approximate_median"
+          ],
+          "matched": [
+            [
+              "test_approximate_median",
+              "tests/dialects/test_redshift.py::TestRedshift::test_approximate_median",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "ects/test_redshift.py::TestRedshift::test_approximate_median PASSED [ 21%]\ntests/dialects/test_redshift.py::TestRedshift::test_cast PASSED          [ 26%]\ntests/dialects/test_redshift.py::TestRedshift::test_column_unnesting PASSED [ 31%]\ntests/dialects/test_redshift.py::TestRedshift::test_create_table_like PASSED [ 36%]\ntests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit PASSED [ 42%]\ntests/dialects/test_redshift.py::TestRedshift::test_grant PASSED         [ 47%]\ntests/dialects/test_redshift.py::TestRedshift::test_identity PASSED      [ 52%]\ntests/dialects/test_redshift.py::TestRedshift::test_join_markers PASSED  [ 57%]\ntests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding PASSED [ 63%]\ntests/dialects/test_redshift.py::TestRedshift::test_redshift PASSED      [ 68%]\ntests/dialects/test_redshift.py::TestRedshift::test_regexp_extract PASSED [ 73%]\ntests/dialects/test_redshift.py::TestRedshift::test_revoke PASSED        [ 78%]\ntests/dialects/test_redshift.py::TestRedshift::test_time PASSED          [ 84%]\ntests/dialects/test_redshift.py::TestRedshift::test_to_timestamp PASSED  [ 89%]\ntests/dialects/test_redshift.py::TestRedshift::test_values PASSED        [ 94%]\ntests/dialects/test_redshift.py::TestRedshift::test_varchar_max PASSED   [100%]\n\n============================== 19 passed in 1.56s ==============================\nTest execution completed!\nHEAD is now at b3fa1597 refactor(optimizer): continuation on typing coverage improvements (#7572)\nRemoving .pytest_cache/\nRemoving sqlglot/__pycache__/\nRemoving sqlglot/dialects/__pycache__/\nRemoving sqlglot/expressions/__pycache__/\nRemoving sqlglot/generators/__pycache__/\nRemoving sqlglot/optimizer/__pycache__/\nRemoving sqlglot/parsers/__pycache__/\nRemoving sqlglot/typing/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/dialects/__pycache__/\n/patches/tests.patch:56: trailing whitespace.\n        \n/patches/tests.patch:59: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "sqlglot/generators/redshift.py",
+        "sqlglot/parsers/redshift.py"
+      ],
+      "output_tail": "\n        if isinstance(expression.find_ancestor(exp.From, exp.Join, exp.Select), exp.Select):\n            self.unsupported(\"Unsupported UNNEST when not used in FROM/JOIN clauses\")\n            return \"\"\n\n        arg = self.sql(seq_get(args, 0))\n\n        alias = self.expressions(expression.args.get(\"alias\"), key=\"columns\", flat=True)\n        return f\"{arg} AS {alias}\" if alias else arg\n\n    def cast_sql(self, expression: exp.Cast, safe_prefix: str | None = None) -> str:\n        if expression.is_type(exp.DType.JSON):\n            # Redshift doesn't support a JSON type, so casting to it is treated as a noop\n            return self.sql(expression, \"this\")\n\n        return super().cast_sql(expression, safe_prefix=safe_prefix)\n\n    def datatype_sql(self, expression: exp.DataType) -> str:\n        \"\"\"\n        Redshift converts the `TEXT` data type to `VARCHAR(255)` by default when people more generally mean\n        VARCHAR of max length which is `VARCHAR(max)` in Redshift. Therefore if we get a `TEXT` data type\n        without precision we convert it to `VARCHAR(max)` and if it does have precision then we just convert\n        `TEXT` to `VARCHAR`.\n        \"\"\"\n        if expression.is_type(\"text\"):\n            expression.set(\"this\", exp.DType.VARCHAR)\n--- END_FILE ---\n--- CONFLICT_FILE: sqlglot/parsers/redshift.py ---\n        if isinstance(func, exp.Count) and isinstance(func.this, exp.Distinct):\n            return self.expression(exp.ApproxDistinct(this=seq_get(func.this.expressions, 0)))\n<<<<<<< HEAD\n\n        if isinstance(func, exp.WithinGroup) and isinstance(\n            func.this, (exp.PercentileDisc, exp.PercentileCont)\n        ):\n=======\n        if isinstance(func, exp.WithinGroup) and isinstance(func.this, exp.PercentileDisc):\n>>>>>>> __f1\n            ordered = seq_get(func.expression.expressions, 0)\n            return self.expression(\n                exp.ApproxQuantile(\n                    this=ordered.this if ordered else None,\n                    quantile=func.this.this,\n<<<<<<< HEAD\n                    continuous=isinstance(func.this, exp.PercentileCont),\n                )\n            )\n\n=======\n                )\n            )\n>>>>>>> __f1\n        self._retreat(index)\n        return None\n\n    def _parse_projections(self) -> tuple[list[exp.Expr], list[exp.Expr] | None]:\n        projections, _ = super()._parse_projections()\n        if self._prev.text.upper() == \"EXCLUDE\" and self._curr:\n            self._retreat(self._index - 1)\n\n        # EXCLUDE clause always comes at the end of the projection list and applies to it as a whole\n        exclude = (\n            self._parse_wrapped_csv(self._parse_expression, optional=True)\n            if self._match_text_seq(\"EXCLUDE\")\n            else []\n        )\n\n        if (\n            exclude\n            and isinstance(expr := projections[-1], exp.Alias)\n            and expr.alias.upper() == \"EXCLUDE\"\n        ):\n            projections[-1] = expr.this.pop()\n\n        return projections, exclude\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "sqlglot/parsers/redshift.py"
+      ],
+      "output_tail": "BASE_SHA=b3fa15979866947adbb600ae9b1d24e048997dad\nMERGE_CONFLICT\n--- CONFLICT_FILE: sqlglot/parsers/redshift.py ---\n        return self.expression(exp.TryCast(this=this, to=to, safe=safe))\n\n<<<<<<< HEAD\n    def _parse_approximate_count(self) -> exp.ApproxDistinct | exp.Approximate | None:\n=======\n    def _parse_approximate_count(self) -> exp.ApproxDistinct | exp.ApproxQuantile | None:\n>>>>>>> __f1\n        index = self._index - 1\n        func = self._parse_function()\n\n        if isinstance(func, exp.Count) and isinstance(func.this, exp.Distinct):\n<<<<<<< HEAD\n            return self.expression(\n                exp.ApproxDistinct(\n                    this=seq_get(func.this.expressions, 0),\n                    expressions=func.this.expressions[1:],\n                )\n            )\n\n        if isinstance(func, (exp.Func, exp.WithinGroup)):\n            return self.expression(exp.Approximate(this=func))\n\n=======\n            return self.expression(exp.ApproxDistinct(this=seq_get(func.this.expressions, 0)))\n        if isinstance(func, exp.WithinGroup) and isinstance(func.this, exp.PercentileDisc):\n            ordered = seq_get(func.expression.expressions, 0)\n            return self.expression(\n                exp.ApproxQuantile(\n                    this=ordered.this if ordered else None,\n                    quantile=func.this.this,\n                )\n            )\n>>>>>>> __f1\n        self._retreat(index)\n        return None\n\n    def _parse_projections(self) -> tuple[list[exp.Expr], list[exp.Expr] | None]:\n        projections, _ = super()._parse_projections()\n        if self._prev.text.upper() == \"EXCLUDE\" and self._curr:\n            self._retreat(self._index - 1)\n\n        # EXCLUDE clause always comes at the end of the projection list and applies to it as a whole\n        exclude = (\n            self._parse_wrapped_csv(self._parse_expression, optional=True)\n            if self._match_text_seq(\"EXCLUDE\")\n            else []\n        )\n\n        if (\n            exclude\n            and isinstance(expr := projections[-1], exp.Alias)\n            and expr.alias.upper() == \"EXCLUDE\"\n        ):\n            projections[-1] = expr.this.pop()\n\n        return projections, exclude\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "sqlglot/generators/redshift.py",
+        "sqlglot/parsers/redshift.py"
+      ],
+      "output_tail": "rn f\"{arg} AS {alias}\" if alias else arg\n\n    def cast_sql(self, expression: exp.Cast, safe_prefix: str | None = None) -> str:\n        if expression.is_type(exp.DType.JSON):\n            # Redshift doesn't support a JSON type, so casting to it is treated as a noop\n            return self.sql(expression, \"this\")\n\n        return super().cast_sql(expression, safe_prefix=safe_prefix)\n\n    def datatype_sql(self, expression: exp.DataType) -> str:\n        \"\"\"\n--- END_FILE ---\n--- CONFLICT_FILE: sqlglot/parsers/redshift.py ---\n        return self.expression(exp.TryCast(this=this, to=to, safe=safe))\n\n<<<<<<< HEAD\n    def _parse_approximate_count(self) -> exp.ApproxDistinct | exp.ApproxMedian | exp.ApproxQuantile | None:\n=======\n    def _parse_approximate_count(self) -> exp.ApproxDistinct | exp.ApproxQuantile | None:\n>>>>>>> __f1\n        index = self._index - 1\n        func = self._parse_function()\n\n        if isinstance(func, exp.Count) and isinstance(func.this, exp.Distinct):\n            return self.expression(exp.ApproxDistinct(this=seq_get(func.this.expressions, 0)))\n<<<<<<< HEAD\n\n        if isinstance(func, exp.Median):\n            return self.expression(exp.ApproxMedian(this=func.this))\n\n        if isinstance(func, exp.WithinGroup) and isinstance(\n            func.this, (exp.PercentileDisc, exp.PercentileCont)\n        ):\n            ordered = seq_get(func.expression.expressions, 0)\n            quantile = func.this.this\n            continuous = isinstance(func.this, exp.PercentileCont)\n\n            if (\n                continuous\n                and isinstance(quantile, exp.Literal)\n                and quantile.is_number\n                and float(quantile.this) == 0.5\n            ):\n                return self.expression(exp.ApproxMedian(this=ordered.this if ordered else None))\n\n            return self.expression(\n                exp.ApproxQuantile(\n                    this=ordered.this if ordered else None,\n                    quantile=quantile,\n                    continuous=continuous,\n=======\n        if isinstance(func, exp.WithinGroup) and isinstance(func.this, exp.PercentileDisc):\n            ordered = seq_get(func.expression.expressions, 0)\n            return self.expression(\n                exp.ApproxQuantile(\n                    this=ordered.this if ordered else None,\n                    quantile=func.this.this,\n>>>>>>> __f1\n                )\n            )\n        self._retreat(index)\n        return None\n\n    def _parse_projections(self) -> tuple[list[exp.Expr], list[exp.Expr] | None]:\n        projections, _ = super()._parse_projections()\n        if self._prev.text.upper() == \"EXCLUDE\" and self._curr:\n            self._retreat(self._index - 1)\n\n        # EXCLUDE clause always comes at the end of the projection list and applies to it as a whole\n        exclude = (\n            self._parse_wrapped_csv(self._parse_expression, optional=True)\n            if self._match_text_seq(\"EXCLUDE\")\n            else []\n        )\n\n        if (\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "sqlglot/parsers/redshift.py"
+      ],
+      "output_tail": "BASE_SHA=b3fa15979866947adbb600ae9b1d24e048997dad\nMERGE_CONFLICT\n--- CONFLICT_FILE: sqlglot/parsers/redshift.py ---\n        return self.expression(exp.TryCast(this=this, to=to, safe=safe))\n\n<<<<<<< HEAD\n    def _parse_approximate_count(self) -> exp.ApproxDistinct | exp.Approximate | None:\n=======\n    def _parse_approximate_count(self) -> exp.ApproxDistinct | exp.ApproxQuantile | None:\n>>>>>>> __f1\n        index = self._index - 1\n        func = self._parse_function()\n\n        if isinstance(func, exp.Count) and isinstance(func.this, exp.Distinct):\n<<<<<<< HEAD\n            return self.expression(\n                exp.ApproxDistinct(\n                    this=seq_get(func.this.expressions, 0),\n                    expressions=func.this.expressions[1:],\n                )\n            )\n\n        if isinstance(func, (exp.Func, exp.WithinGroup)):\n            return self.expression(exp.Approximate(this=func))\n\n=======\n            return self.expression(exp.ApproxDistinct(this=seq_get(func.this.expressions, 0)))\n\n        if isinstance(func, exp.WithinGroup) and isinstance(\n            func.this, (exp.PercentileDisc, exp.PercentileCont)\n        ):\n            ordered = seq_get(func.expression.expressions, 0)\n            return self.expression(\n                exp.ApproxQuantile(\n                    this=ordered.this if ordered else None,\n                    quantile=func.this.this,\n                    continuous=isinstance(func.this, exp.PercentileCont),\n                )\n            )\n\n>>>>>>> __f1\n        self._retreat(index)\n        return None\n\n    def _parse_projections(self) -> tuple[list[exp.Expr], list[exp.Expr] | None]:\n        projections, _ = super()._parse_projections()\n        if self._prev.text.upper() == \"EXCLUDE\" and self._curr:\n            self._retreat(self._index - 1)\n\n        # EXCLUDE clause always comes at the end of the projection list and applies to it as a whole\n        exclude = (\n            self._parse_wrapped_csv(self._parse_expression, optional=True)\n            if self._match_text_seq(\"EXCLUDE\")\n            else []\n        )\n\n        if (\n            exclude\n            and isinstance(expr := projections[-1], exp.Alias)\n            and expr.alias.upper() == \"EXCLUDE\"\n        ):\n            projections[-1] = expr.this.pop()\n\n        return projections, exclude\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "sqlglot/generators/redshift.py",
+        "sqlglot/parsers/redshift.py"
+      ],
+      "output_tail": "ype to `VARCHAR(255)` by default when people more generally mean\n        VARCHAR of max length which is `VARCHAR(max)` in Redshift. Therefore if we get a `TEXT` data type\n        without precision we convert it to `VARCHAR(max)` and if it does have precision then we just convert\n--- END_FILE ---\n--- CONFLICT_FILE: sqlglot/parsers/redshift.py ---\n        return self.expression(exp.TryCast(this=this, to=to, safe=safe))\n\n<<<<<<< HEAD\n    def _parse_approximate_count(self) -> exp.ApproxDistinct | exp.ApproxMedian | exp.ApproxQuantile | None:\n=======\n    def _parse_approximate_count(self) -> exp.ApproxDistinct | exp.ApproxQuantile | None:\n>>>>>>> __f1\n        index = self._index - 1\n        func = self._parse_function()\n\n        if isinstance(func, exp.Count) and isinstance(func.this, exp.Distinct):\n            return self.expression(exp.ApproxDistinct(this=seq_get(func.this.expressions, 0)))\n\n<<<<<<< HEAD\n        if isinstance(func, exp.Median):\n            return self.expression(exp.ApproxMedian(this=func.this))\n\n=======\n>>>>>>> __f1\n        if isinstance(func, exp.WithinGroup) and isinstance(\n            func.this, (exp.PercentileDisc, exp.PercentileCont)\n        ):\n            ordered = seq_get(func.expression.expressions, 0)\n<<<<<<< HEAD\n            quantile = func.this.this\n            continuous = isinstance(func.this, exp.PercentileCont)\n\n            if (\n                continuous\n                and isinstance(quantile, exp.Literal)\n                and quantile.is_number\n                and float(quantile.this) == 0.5\n            ):\n                return self.expression(exp.ApproxMedian(this=ordered.this if ordered else None))\n\n            return self.expression(\n                exp.ApproxQuantile(\n                    this=ordered.this if ordered else None,\n                    quantile=quantile,\n                    continuous=continuous,\n                )\n            )\n=======\n            return self.expression(\n                exp.ApproxQuantile(\n                    this=ordered.this if ordered else None,\n                    quantile=func.this.this,\n                    continuous=isinstance(func.this, exp.PercentileCont),\n                )\n            )\n\n>>>>>>> __f1\n        self._retreat(index)\n        return None\n\n    def _parse_projections(self) -> tuple[list[exp.Expr], list[exp.Expr] | None]:\n        projections, _ = super()._parse_projections()\n        if self._prev.text.upper() == \"EXCLUDE\" and self._curr:\n            self._retreat(self._index - 1)\n\n        # EXCLUDE clause always comes at the end of the projection list and applies to it as a whole\n        exclude = (\n            self._parse_wrapped_csv(self._parse_expression, optional=True)\n            if self._match_text_seq(\"EXCLUDE\")\n            else []\n        )\n\n        if (\n            exclude\n            and isinstance(expr := projections[-1], exp.Alias)\n            and expr.alias.upper() == \"EXCLUDE\"\n        ):\n            projections[-1] = expr.this.pop()\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "sqlglot/generators/redshift.py",
+        "sqlglot/parsers/redshift.py"
+      ],
+      "output_tail": "ay: rename_func(\"SPLIT_TO_ARRAY\"),\n        exp.TableSample: no_tablesample_sql,\n        exp.TsOrDsAdd: date_delta_sql(\"DATEADD\"),\n        exp.TsOrDsDiff: date_delta_sql(\"DATEDIFF\"),\n        exp.UnixToTime: lambda self, e: self._unix_to_time_sql(e),\n        exp.SHA2Digest: lambda self, e: self.func(\n            \"SHA2\", e.this, e.args.get(\"length\") or exp.Literal.number(256)\n        ),\n    }\n\n    RESERVED_KEYWORDS = {\n        \"aes128\",\n        \"aes256\",\n        \"all\",\n        \"allowoverwrite\",\n        \"analyse\",\n        \"analyze\",\n--- END_FILE ---\n--- CONFLICT_FILE: sqlglot/parsers/redshift.py ---\n        return self.expression(exp.TryCast(this=this, to=to, safe=safe))\n\n<<<<<<< HEAD\n    def _parse_approximate_count(self) -> exp.ApproxDistinct | exp.ApproxMedian | exp.ApproxQuantile | None:\n=======\n    def _parse_approximate_count(self) -> exp.ApproxDistinct | exp.Approximate | None:\n>>>>>>> __f1\n        index = self._index - 1\n        func = self._parse_function()\n\n        if isinstance(func, exp.Count) and isinstance(func.this, exp.Distinct):\n<<<<<<< HEAD\n            return self.expression(exp.ApproxDistinct(this=seq_get(func.this.expressions, 0)))\n\n        if isinstance(func, exp.Median):\n            return self.expression(exp.ApproxMedian(this=func.this))\n\n        if isinstance(func, exp.WithinGroup) and isinstance(\n            func.this, (exp.PercentileDisc, exp.PercentileCont)\n        ):\n            ordered = seq_get(func.expression.expressions, 0)\n            quantile = func.this.this\n            continuous = isinstance(func.this, exp.PercentileCont)\n\n            if (\n                continuous\n                and isinstance(quantile, exp.Literal)\n                and quantile.is_number\n                and float(quantile.this) == 0.5\n            ):\n                return self.expression(exp.ApproxMedian(this=ordered.this if ordered else None))\n\n            return self.expression(\n                exp.ApproxQuantile(\n                    this=ordered.this if ordered else None,\n                    quantile=quantile,\n                    continuous=continuous,\n                )\n            )\n=======\n            return self.expression(\n                exp.ApproxDistinct(\n                    this=seq_get(func.this.expressions, 0),\n                    expressions=func.this.expressions[1:],\n                )\n            )\n\n        if isinstance(func, (exp.Func, exp.WithinGroup)):\n            return self.expression(exp.Approximate(this=func))\n\n>>>>>>> __f1\n        self._retreat(index)\n        return None\n\n    def _parse_projections(self) -> tuple[list[exp.Expr], list[exp.Expr] | None]:\n        projections, _ = super()._parse_projections()\n        if self._prev.text.upper() == \"EXCLUDE\" and self._curr:\n            self._retreat(self._index - 1)\n\n        # EXCLUDE clause always comes at the end of the projection list and applies to it as a whole\n        exclude = (\n            self._parse_wrapped_csv(self._parse_expression, optional=True)\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [],
+        "parsed": {
+          "statuses": {
+            "tests/dialects/test_redshift.py::TestRedshift::test_alter_table": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_analyze": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_cast": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_column_unnesting": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_create_table_like": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_grant": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_identity": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_join_markers": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_redshift": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_regexp_extract": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_revoke": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_time": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_to_timestamp": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_values": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_varchar_max": "PASSED"
+          },
+          "passed_count": 17,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": ".py::TestRedshift::test_fetch_to_limit PASSED [ 35%]\ntests/dialects/test_redshift.py::TestRedshift::test_grant PASSED         [ 41%]\ntests/dialects/test_redshift.py::TestRedshift::test_identity PASSED      [ 47%]\ntests/dialects/test_redshift.py::TestRedshift::test_join_markers PASSED  [ 52%]\ntests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding PASSED [ 58%]\ntests/dialects/test_redshift.py::TestRedshift::test_redshift PASSED      [ 64%]\ntests/dialects/test_redshift.py::TestRedshift::test_regexp_extract PASSED [ 70%]\ntests/dialects/test_redshift.py::TestRedshift::test_revoke PASSED        [ 76%]\ntests/dialects/test_redshift.py::TestRedshift::test_time PASSED          [ 82%]\ntests/dialects/test_redshift.py::TestRedshift::test_to_timestamp PASSED  [ 88%]\ntests/dialects/test_redshift.py::TestRedshift::test_values PASSED        [ 94%]\ntests/dialects/test_redshift.py::TestRedshift::test_varchar_max PASSED   [100%]\n\n============================== 17 passed in 1.42s ==============================\nTest execution completed!\nHEAD is now at b3fa1597 refactor(optimizer): continuation on typing coverage improvements (#7572)\nRemoving .pytest_cache/\nRemoving sqlglot/__pycache__/\nRemoving sqlglot/dialects/__pycache__/\nRemoving sqlglot/expressions/__pycache__/\nRemoving sqlglot/generators/__pycache__/\nRemoving sqlglot/optimizer/__pycache__/\nRemoving sqlglot/parsers/__pycache__/\nRemoving sqlglot/typing/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/dialects/__pycache__/\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_approx_percentile"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/dialects/test_redshift.py::TestRedshift::test_alter_table": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_analyze": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_approx_percentile": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_cast": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_column_unnesting": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_create_table_like": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_grant": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_identity": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_join_markers": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_redshift": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_regexp_extract": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_revoke": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_time": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_to_timestamp": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_values": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_varchar_max": "PASSED"
+          },
+          "passed_count": 18,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_approx_percentile"
+          ],
+          "matched": [
+            [
+              "test_approx_percentile",
+              "tests/dialects/test_redshift.py::TestRedshift::test_approx_percentile",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "stRedshift::test_identity PASSED      [ 50%]\ntests/dialects/test_redshift.py::TestRedshift::test_join_markers PASSED  [ 55%]\ntests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding PASSED [ 61%]\ntests/dialects/test_redshift.py::TestRedshift::test_redshift PASSED      [ 66%]\ntests/dialects/test_redshift.py::TestRedshift::test_regexp_extract PASSED [ 72%]\ntests/dialects/test_redshift.py::TestRedshift::test_revoke PASSED        [ 77%]\ntests/dialects/test_redshift.py::TestRedshift::test_time PASSED          [ 83%]\ntests/dialects/test_redshift.py::TestRedshift::test_to_timestamp PASSED  [ 88%]\ntests/dialects/test_redshift.py::TestRedshift::test_values PASSED        [ 94%]\ntests/dialects/test_redshift.py::TestRedshift::test_varchar_max PASSED   [100%]\n\n============================== 18 passed in 1.54s ==============================\nTest execution completed!\nHEAD is now at b3fa1597 refactor(optimizer): continuation on typing coverage improvements (#7572)\nRemoving .pytest_cache/\nRemoving sqlglot/__pycache__/\nRemoving sqlglot/dialects/__pycache__/\nRemoving sqlglot/expressions/__pycache__/\nRemoving sqlglot/generators/__pycache__/\nRemoving sqlglot/optimizer/__pycache__/\nRemoving sqlglot/parsers/__pycache__/\nRemoving sqlglot/typing/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/dialects/__pycache__/\n/patches/feature2_tests.patch:22: trailing whitespace.\n        \n/patches/feature2_tests.patch:25: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_approximate_enhanced"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/dialects/test_redshift.py::TestRedshift::test_alter_table": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_analyze": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_approximate_enhanced": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_cast": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_column_unnesting": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_create_table_like": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_grant": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_identity": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_join_markers": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_redshift": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_regexp_extract": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_revoke": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_time": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_to_timestamp": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_values": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_varchar_max": "PASSED"
+          },
+          "passed_count": 18,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_approximate_enhanced"
+          ],
+          "matched": [
+            [
+              "test_approximate_enhanced",
+              "tests/dialects/test_redshift.py::TestRedshift::test_approximate_enhanced",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "_grant PASSED         [ 44%]\ntests/dialects/test_redshift.py::TestRedshift::test_identity PASSED      [ 50%]\ntests/dialects/test_redshift.py::TestRedshift::test_join_markers PASSED  [ 55%]\ntests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding PASSED [ 61%]\ntests/dialects/test_redshift.py::TestRedshift::test_redshift PASSED      [ 66%]\ntests/dialects/test_redshift.py::TestRedshift::test_regexp_extract PASSED [ 72%]\ntests/dialects/test_redshift.py::TestRedshift::test_revoke PASSED        [ 77%]\ntests/dialects/test_redshift.py::TestRedshift::test_time PASSED          [ 83%]\ntests/dialects/test_redshift.py::TestRedshift::test_to_timestamp PASSED  [ 88%]\ntests/dialects/test_redshift.py::TestRedshift::test_values PASSED        [ 94%]\ntests/dialects/test_redshift.py::TestRedshift::test_varchar_max PASSED   [100%]\n\n============================== 18 passed in 1.53s ==============================\nTest execution completed!\nHEAD is now at b3fa1597 refactor(optimizer): continuation on typing coverage improvements (#7572)\nRemoving .pytest_cache/\nRemoving sqlglot/__pycache__/\nRemoving sqlglot/dialects/__pycache__/\nRemoving sqlglot/expressions/__pycache__/\nRemoving sqlglot/generators/__pycache__/\nRemoving sqlglot/optimizer/__pycache__/\nRemoving sqlglot/parsers/__pycache__/\nRemoving sqlglot/typing/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/dialects/__pycache__/\n/patches/feature3_tests.patch:17: trailing whitespace.\n        \nwarning: 1 line adds whitespace errors.\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_approximate_median"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/dialects/test_redshift.py::TestRedshift::test_alter_table": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_analyze": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_approx_median_gaps": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_approximate_median": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_cast": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_column_unnesting": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_create_table_like": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_fetch_to_limit": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_grant": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_identity": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_join_markers": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_redshift": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_regexp_extract": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_revoke": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_time": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_to_timestamp": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_values": "PASSED",
+            "tests/dialects/test_redshift.py::TestRedshift::test_varchar_max": "PASSED"
+          },
+          "passed_count": 19,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_approximate_median"
+          ],
+          "matched": [
+            [
+              "test_approximate_median",
+              "tests/dialects/test_redshift.py::TestRedshift::test_approximate_median",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "stRedshift::test_identity PASSED      [ 52%]\ntests/dialects/test_redshift.py::TestRedshift::test_join_markers PASSED  [ 57%]\ntests/dialects/test_redshift.py::TestRedshift::test_no_schema_binding PASSED [ 63%]\ntests/dialects/test_redshift.py::TestRedshift::test_redshift PASSED      [ 68%]\ntests/dialects/test_redshift.py::TestRedshift::test_regexp_extract PASSED [ 73%]\ntests/dialects/test_redshift.py::TestRedshift::test_revoke PASSED        [ 78%]\ntests/dialects/test_redshift.py::TestRedshift::test_time PASSED          [ 84%]\ntests/dialects/test_redshift.py::TestRedshift::test_to_timestamp PASSED  [ 89%]\ntests/dialects/test_redshift.py::TestRedshift::test_values PASSED        [ 94%]\ntests/dialects/test_redshift.py::TestRedshift::test_varchar_max PASSED   [100%]\n\n============================== 19 passed in 1.41s ==============================\nTest execution completed!\nHEAD is now at b3fa1597 refactor(optimizer): continuation on typing coverage improvements (#7572)\nRemoving .pytest_cache/\nRemoving sqlglot/__pycache__/\nRemoving sqlglot/dialects/__pycache__/\nRemoving sqlglot/expressions/__pycache__/\nRemoving sqlglot/generators/__pycache__/\nRemoving sqlglot/optimizer/__pycache__/\nRemoving sqlglot/parsers/__pycache__/\nRemoving sqlglot/typing/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/dialects/__pycache__/\n/patches/feature4_tests.patch:56: trailing whitespace.\n        \n/patches/feature4_tests.patch:59: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 4,
+    "features_total": 4,
+    "pairs_with_conflict": 6,
+    "pairs_total": 6,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-01T02:13:14Z"
+}

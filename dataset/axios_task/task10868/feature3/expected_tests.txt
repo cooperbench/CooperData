@@ -1,0 +1,4 @@
+should clamp loaded/progress and avoid negative bytes for out-of-order events
+should support advanced metrics and minUpdatePercent
+should use default metrics when minUpdatePercent is not provided
+should handle missing total in metrics

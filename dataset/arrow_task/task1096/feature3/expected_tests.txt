@@ -1,0 +1,7 @@
+test_get_locale
+test_get_locale_fallback_to_base
+test_get_locale_fallback_to_default
+test_set_default_locale
+test_set_default_locale_invalid
+test_get_locale_with_underscore
+test_get_locale_fallback_preference

@@ -1,0 +1,148 @@
+diff --git a/docs/versionhistory.rst b/docs/versionhistory.rst
+index a086298..ef15b88 100644
+--- a/docs/versionhistory.rst
++++ b/docs/versionhistory.rst
+@@ -4,6 +4,11 @@ Version history
+ This library adheres to
+ `Semantic Versioning 2.0 <https://semver.org/#semantic-versioning-200>`_.
+ 
++**UNRELEASED**
++
++- Fixed ``NameError`` when evaluating forward references on Python 3.14
++  (`#536 <https://github.com/agronholm/typeguard/issues/536>`_; PR by @dionhaefner)
++
+ **4.4.4** (2025-06-18)
+ 
+ - Fixed ``IndexError`` when using ``@typechecked`` on more than one function with the
+diff --git a/src/typeguard/_config.py b/src/typeguard/_config.py
+index c309764..c6e39bf 100644
+--- a/src/typeguard/_config.py
++++ b/src/typeguard/_config.py
+@@ -101,6 +101,7 @@ class TypeCheckConfiguration:
+         CollectionCheckStrategy.FIRST_ITEM
+     )
+     debug_instrumentation: bool = False
++    self_resolution: bool = True
+ 
+ 
+ global_config = TypeCheckConfiguration()
+diff --git a/src/typeguard/_utils.py b/src/typeguard/_utils.py
+index f61b94d..1c215c7 100644
+--- a/src/typeguard/_utils.py
++++ b/src/typeguard/_utils.py
+@@ -6,6 +6,7 @@ from importlib import import_module
+ from inspect import currentframe
+ from types import FrameType
+ from typing import (
++    Annotated,
+     TYPE_CHECKING,
+     Any,
+     Callable,
+@@ -23,21 +24,47 @@ if TYPE_CHECKING:
+ if sys.version_info >= (3, 14):
+ 
+     def evaluate_forwardref(forwardref: ForwardRef, memo: TypeCheckMemo) -> Any:
++        # If the ForwardRef has a module, try that module's namespace first.
++        # This is needed because Python 3.14's ForwardRef.evaluate() requires
++        # all referenced names to be available in the provided globals/locals.
++        if getattr(forwardref, "__forward_module__", None):
++            try:
++                # Not passing globals / locals defaults to those of the caller
++                return forwardref.evaluate(type_params=())
++            except NameError:
++                # Fall back to caller's namespace for backwards compatibility
++                pass
++
++        locals = memo.locals
++        if memo.config.self_resolution and memo.self_type is not None and "Self" not in memo.globals and (locals is None or "Self" not in locals):
++            locals = dict(locals or {})
++            locals["Self"] = memo.self_type
++
+         return forwardref.evaluate(
+-            globals=memo.globals, locals=memo.locals, type_params=()
++            globals=memo.globals, locals=locals, type_params=()
+         )
+ elif sys.version_info >= (3, 13):
+ 
+     def evaluate_forwardref(forwardref: ForwardRef, memo: TypeCheckMemo) -> Any:
++        locals = memo.locals
++        if memo.config.self_resolution and memo.self_type is not None and "Self" not in memo.globals and (locals is None or "Self" not in locals):
++            locals = dict(locals or {})
++            locals["Self"] = memo.self_type
++
+         return forwardref._evaluate(
+-            memo.globals, memo.locals, type_params=(), recursive_guard=frozenset()
++            memo.globals, locals, type_params=(), recursive_guard=frozenset()
+         )
+ else:
+ 
+     def evaluate_forwardref(forwardref: ForwardRef, memo: TypeCheckMemo) -> Any:
++        locals = memo.locals
++        if memo.config.self_resolution and memo.self_type is not None and "Self" not in memo.globals and (locals is None or "Self" not in locals):
++            locals = dict(locals or {})
++            locals["Self"] = memo.self_type
++
+         try:
+             return forwardref._evaluate(
+-                memo.globals, memo.locals, recursive_guard=frozenset()
++                memo.globals, locals, recursive_guard=frozenset()
+             )
+         except NameError:
+             if sys.version_info < (3, 10):
+@@ -46,13 +73,30 @@ else:
+                 new_globals.setdefault("Union", Union)
+ 
+                 return forwardref._evaluate(
+-                    new_globals, memo.locals or new_globals, recursive_guard=frozenset()
++                    new_globals, locals or new_globals, recursive_guard=frozenset()
+                 )
+ 
+             raise
+ 
+ 
++def is_annotated(obj: Any) -> bool:
++    return get_origin(obj) is Annotated
++
++
++def unwrap_annotated(obj: Any) -> Any:
++    if get_origin(obj) is Annotated:
++        return get_args(obj)[0]
++
++    return obj
++
++
+ def get_type_name(type_: Any) -> str:
++    if is_annotated(type_):
++        args = get_args(type_)
++        base_type_name = get_type_name(args[0])
++        metadata_reprs = ", ".join(repr(arg) for arg in args[1:])
++        return f"Annotated[{base_type_name}, {metadata_reprs}]"
++
+     name: str
+     for attrname in "__name__", "_name", "__forward_arg__":
+         candidate = getattr(type_, attrname, None)
+diff --git a/tests/dummymodule.py b/tests/dummymodule.py
+index 17ca226..9bc6fa3 100644
+--- a/tests/dummymodule.py
++++ b/tests/dummymodule.py
+@@ -14,6 +14,7 @@ from typing import (
+     Sequence,
+     Tuple,
+     Type,
++    TypedDict,
+     TypeVar,
+     Union,
+     no_type_check,
+@@ -351,3 +352,12 @@ def typevar_forwardref(x: Type[T]) -> T:
+ def never_called(x: List["NonExistentType"]) -> List["NonExistentType"]:  # noqa: F821
+     """Regression test for #335."""
+     return x
++
++
++# Regression test for #536 - forward reference evaluation on Python 3.14
++class ModuleLocalClass:
++    """A class only available in this module's namespace, not the caller's."""
++
++
++class TypedDictWithForwardRef(TypedDict):
++    x: "ModuleLocalClass"

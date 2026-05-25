@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The progress data object passed to the listener should include two new properties: elapsed and bytesPerSecond",
+      "is_pinned": true,
+      "evidence": "should calculate bytesPerSecond and elapsed time: checks for the presence and values of both properties.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "elapsed: The number of seconds (as a float) passed since the first progress event was processed by the reducer.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add an assertion that elapsed is 0 even if there is a delay between the reducer's creation and the first progress event."
+    },
+    {
+      "claim_from_md": "bytesPerSecond: A numeric value representing the current transfer rate. This should be an alias for the existing rate property.",
+      "is_pinned": true,
+      "evidence": "should calculate bytesPerSecond and elapsed time: verifies that bytesPerSecond matches the rate property across multiple events.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the internal rate calculation is unavailable or returns a falsy value, both rate and bytesPerSecond should be undefined in the resulting object.",
+      "is_pinned": true,
+      "evidence": "should handle undefined rate correctly: explicitly checks that both properties are undefined when the rate is unavailable.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The elapsed timer should initialize when the first event is received",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test that advances the clock between the creation of the reducer and the first progress event to ensure elapsed starts at 0 only upon the first event."
+    },
+    {
+      "claim_from_md": "meaning the first event typically has an elapsed value of 0",
+      "is_pinned": true,
+      "evidence": "should calculate bytesPerSecond and elapsed time: asserts that the first event in the sequence has an elapsed value of 0.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 4,
+  "claims_unpinned": 2,
+  "cost": 0.191527,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

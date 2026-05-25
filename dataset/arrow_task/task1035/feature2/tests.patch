@@ -1,0 +1,63 @@
+diff --git a/tests/test_new_feature_extra.py b/tests/test_new_feature_extra.py
+new file mode 100644
+index 0000000..a975055
+--- /dev/null
++++ b/tests/test_new_feature_extra.py
+@@ -0,0 +1,57 @@
++import arrow
++from datetime import date, time, datetime
++import pytest
++from dateutil import tz as dateutil_tz
++
++def test_get_bytes_and_bytearray():
++    # Test bytes
++    assert arrow.get(b'2023-01-01').year == 2023
++    # Test bytearray
++    assert arrow.get(bytearray(b'2023-01-01')).year == 2023
++    # Test with timezone
++    arw = arrow.get(b'2023-01-01', tzinfo='US/Pacific')
++    assert arw.tzinfo == dateutil_tz.gettz('US/Pacific')
++
++def test_get_time_tz():
++    t = time(12, 30)
++    # Default
++    arw = arrow.get(t)
++    assert arw.hour == 12
++    # Non-default timezone
++    arw_tz = arrow.get(t, tzinfo='US/Pacific')
++    assert arw_tz.tzinfo == dateutil_tz.gettz('US/Pacific')
++    assert arw_tz.hour == 12
++
++def test_get_date_time_tz():
++    d = date(2023, 1, 1)
++    t = time(12, 30)
++    # Default
++    arw = arrow.get(d, t)
++    assert arw.year == 2023 and arw.hour == 12
++    assert arw.tzinfo == dateutil_tz.tzutc()
++    # Non-default
++    arw_tz = arrow.get(d, t, tzinfo='US/Pacific')
++    assert arw_tz.year == 2023 and arw_tz.hour == 12
++    assert arw_tz.tzinfo == dateutil_tz.gettz('US/Pacific')
++
++def test_get_dict():
++    # Valid dict
++    arw = arrow.get({'year': 2023, 'month': 1, 'day': 1, 'hour': 12})
++    assert arw.year == 2023 and arw.hour == 12
++    # Dict with timezone
++    arw = arrow.get({'year': 2023, 'month': 1, 'day': 1, 'tzinfo': 'US/Pacific'})
++    assert arw.tzinfo == dateutil_tz.gettz('US/Pacific')
++
++def test_get_dict_error():
++    # Invalid dict
++    with pytest.raises(TypeError):
++        arrow.get({'year': 2023})
++
++def test_get_bytes_error():
++    # Invalid bytes
++    with pytest.raises(Exception):
++        arrow.get(b'not-a-date')
++
++def test_get_date_invalid_second_arg():
++    with pytest.raises(TypeError):
++        arrow.get(date(2023, 1, 1), 123)

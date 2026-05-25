@@ -1,0 +1,140 @@
+diff --git a/binding/form_mapping_test.go b/binding/form_mapping_test.go
+index c78f739..7606199 100644
+--- a/binding/form_mapping_test.go
++++ b/binding/form_mapping_test.go
+@@ -1144,3 +1144,135 @@ func TestMappingEmptyValues(t *testing.T) {
+ 		assert.Equal(t, []int{1, 2, 3}, s.SliceCsv)
+ 	})
+ }
++
++func TestFormBindingJsonFallback(t *testing.T) {
++	type JsonFallbackStruct struct {
++		Name string `json:"json_name"`
++		Age  int    `json:"json_age"`
++	}
++
++	// 1. Default value (false) - should not fallback
++	t.Run("default_no_fallback", func(t *testing.T) {
++		assert.False(t, EnableFormTagFallback)
++		var s JsonFallbackStruct
++		form := map[string][]string{
++			"json_name": {"alice"},
++			"json_age":  {"25"},
++		}
++		err := mapForm(&s, form)
++		assert.NoError(t, err)
++		assert.Equal(t, "", s.Name) // Should not be bound
++		assert.Equal(t, 0, s.Age)   // Should not be bound
++	})
++
++	// 2. Enabled (true) - should fallback
++	t.Run("enabled_fallback", func(t *testing.T) {
++		EnableFormTagFallback = true
++		defer func() { EnableFormTagFallback = false }()
++		
++		var s JsonFallbackStruct
++		form := map[string][]string{
++			"json_name": {"alice"},
++			"json_age":  {"25"},
++		}
++		err := mapForm(&s, form)
++		assert.NoError(t, err)
++		assert.Equal(t, "alice", s.Name)
++		assert.Equal(t, 25, s.Age)
++	})
++
++	// 3. Form tag priority
++	t.Run("form_priority", func(t *testing.T) {
++		EnableFormTagFallback = true
++		defer func() { EnableFormTagFallback = false }()
++
++		type PriorityStruct struct {
++			Name string `form:"form_name" json:"json_name"`
++		}
++		var s PriorityStruct
++		form := map[string][]string{
++			"form_name": {"alice"},
++			"json_name": {"bob"},
++		}
++		err := mapForm(&s, form)
++		assert.NoError(t, err)
++		assert.Equal(t, "alice", s.Name)
++	})
++
++	// 4. No tags at all
++	t.Run("no_tags", func(t *testing.T) {
++		EnableFormTagFallback = true
++		defer func() { EnableFormTagFallback = false }()
++
++		type NoTagStruct struct {
++			Name string
++		}
++		var s NoTagStruct
++		form := map[string][]string{
++			"Name": {"alice"},
++		}
++		err := mapForm(&s, form)
++		assert.NoError(t, err)
++		assert.Equal(t, "alice", s.Name)
++	})
++
++	// 5. JSON tag is "-"
++	t.Run("json_ignore", func(t *testing.T) {
++		EnableFormTagFallback = true
++		defer func() { EnableFormTagFallback = false }()
++
++		type IgnoreStruct struct {
++			Name string `json:"-"`
++		}
++		var s IgnoreStruct
++		form := map[string][]string{
++			"Name": {"alice"},
++		}
++		err := mapForm(&s, form)
++		assert.NoError(t, err)
++		assert.Equal(t, "", s.Name)
++	})
++
++	// 6. tag != "form" (e.g. "uri")
++	t.Run("not_form_tag", func(t *testing.T) {
++		EnableFormTagFallback = true
++		defer func() { EnableFormTagFallback = false }()
++		
++		type UriStruct struct {
++			ID string `json:"id_json"`
++		}
++		var s UriStruct
++		params := map[string][]string{
++			"id_json": {"123"},
++		}
++		err := mapURI(&s, params)
++		assert.NoError(t, err)
++		assert.Equal(t, "", s.ID)
++	})
++
++	// Gap 1: Recursive fallback for nested structs
++	t.Run("nested_fallback", func(t *testing.T) {
++		EnableFormTagFallback = true
++		defer func() { EnableFormTagFallback = false }()
++
++		type Inner struct {
++			Field string `json:"inner_field"`
++		}
++		type Outer struct {
++			InnerStruct Inner
++			Nested      struct {
++				Field int `json:"nested_field"`
++			}
++		}
++
++		var s Outer
++		form := map[string][]string{
++			"inner_field":  {"hello"},
++			"nested_field": {"42"},
++		}
++		err := mapForm(&s, form)
++		assert.NoError(t, err)
++		assert.Equal(t, "hello", s.InnerStruct.Field)
++		assert.Equal(t, 42, s.Nested.Field)
++	})
++}

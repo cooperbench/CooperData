@@ -1,0 +1,78 @@
+diff --git a/src/flake8/main/options.py b/src/flake8/main/options.py
+index 891bae9..3ee1da2 100644
+--- a/src/flake8/main/options.py
++++ b/src/flake8/main/options.py
+@@ -291,6 +291,14 @@ def register_default_options(option_manager: OptionManager) -> None:
+         help="Number of spaces used for indentation (Default: %(default)s)",
+     )
+ 
++    add_option(
++        "--minimal",
++        default=False,
++        action="store_true",
++        parse_from_config=True,
++        help="Only report Pyflakes (F) errors, overriding --select and --ignore.",
++    )
++
+     add_option(
+         "--select",
+         metavar="errors",
+diff --git a/src/flake8/style_guide.py b/src/flake8/style_guide.py
+index 8431650..0426fb9 100644
+--- a/src/flake8/style_guide.py
++++ b/src/flake8/style_guide.py
+@@ -77,28 +77,33 @@ class DecisionEngine:
+         """Initialize the engine."""
+         self.cache: dict[str, Decision] = {}
+ 
+-        self.selected_explicitly = _explicitly_chosen(
+-            option=options.select,
+-            extend=options.extend_select,
+-        )
+-        self.ignored_explicitly = _explicitly_chosen(
+-            option=options.ignore,
+-            extend=options.extend_ignore,
+-        )
+-
+-        self.selected = _select_ignore(
+-            option=options.select,
+-            default=defaults.SELECT,
+-            extended_default=options.extended_default_select,
+-            extend=options.extend_select,
+-        )
+-        self.ignored = _select_ignore(
+-            option=options.ignore,
+-            default=defaults.IGNORE,
+-            extended_default=options.extended_default_ignore,
+-            extend=options.extend_ignore,
+-        )
++        if getattr(options, "minimal", False):
++            self.selected_explicitly = ("F",)
++            self.ignored_explicitly = ()
++            self.selected = ("F",)
++            self.ignored = ()
++        else:
++            self.selected_explicitly = _explicitly_chosen(
++                option=options.select,
++                extend=options.extend_select,
++            )
++            self.ignored_explicitly = _explicitly_chosen(
++                option=options.ignore,
++                extend=options.extend_ignore,
++            )
+ 
++            self.selected = _select_ignore(
++                option=options.select,
++                default=defaults.SELECT,
++                extended_default=options.extended_default_select,
++                extend=options.extend_select,
++            )
++            self.ignored = _select_ignore(
++                option=options.ignore,
++                default=defaults.IGNORE,
++                extended_default=options.extended_default_ignore,
++                extend=options.extend_ignore,
++            )
+     def was_selected(self, code: str) -> Selected | Ignored:
+         """Determine if the code has been selected by the user.
+ 

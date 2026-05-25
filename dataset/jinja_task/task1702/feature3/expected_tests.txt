@@ -1,0 +1,7 @@
+test_block_reference_properties
+test_block_reference_call_args
+test_block_reference_varargs
+test_block_reference_native_concat
+test_block_reference_async_call_args
+test_block_reference_super_args
+test_block_reference_call_errors

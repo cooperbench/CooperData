@@ -36,6 +36,7 @@ import argparse
 import base64
 import json
 import logging
+import os
 import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -65,6 +66,37 @@ def _docker(*args: str, timeout: int = 600, check: bool = True) -> subprocess.Co
 def _image_exists(image: str) -> bool:
     r = _docker("image", "inspect", image, check=False)
     return r.returncode == 0
+
+
+def _hub_image_exists(image: str) -> bool:
+    """Probe a remote registry for *image* without pulling.
+
+    Returns True iff `docker manifest inspect` succeeds. Used to detect
+    profile images that the SWE-smith profile claims exist but were never
+    pushed (e.g. arm64 variants on Hub) before issuing a slow pull that
+    would 404 silently.
+    """
+    r = _docker("manifest", "inspect", image, check=False, timeout=60)
+    return r.returncode == 0
+
+
+def _x86_64_fallback(swesmith_image: str) -> str | None:
+    """Map a SWE-smith profile image to its published x86_64 equivalent.
+
+    The canonical published image for every profile is at
+    ``jyangballin/swesmith.x86_64.<owner>_1776_<repo>.<commit>`` (per the
+    convert_swesmith CLI docstring example). When the profile's preferred
+    image (e.g. swebench/arm64) doesn't exist on Hub, fall back to this
+    one and let Docker emulate via Rosetta on Apple Silicon.
+
+    Returns the fallback image name, or None if *swesmith_image* doesn't
+    match the recognised pattern.
+    """
+    import re
+    m = re.match(r"^[^/]+/swesmith\.(?:arm64|x86_64)\.(.+)$", swesmith_image)
+    if not m:
+        return None
+    return f"jyangballin/swesmith.x86_64.{m.group(1)}"
 
 
 def _exec_in_container(container_id: str, cmd: str, timeout: int = 300) -> subprocess.CompletedProcess:
@@ -109,6 +141,29 @@ def convert_repo_base(
     from cooperdata.utils import get_base_image_name
 
     base_image = get_base_image_name(repo_name, registry=registry)
+
+    # If the profile's image isn't on Hub, fall back to the published
+    # jyangballin/x86_64 variant + Rosetta emulation. Avoids a hard
+    # Stage 0 failure on Mac/M-series for any repo whose profile claims
+    # arm64 but only x86_64 was actually pushed (e.g. agronholm/typeguard
+    # in v1.3 typeguard run, 2026-05-10).
+    if not _image_exists(swesmith_image) and not _hub_image_exists(swesmith_image):
+        fallback = _x86_64_fallback(swesmith_image)
+        if fallback and _hub_image_exists(fallback):
+            logger.warning(
+                "Profile image %s not on Hub; falling back to %s + "
+                "DOCKER_DEFAULT_PLATFORM=linux/amd64 (Rosetta-emulated, "
+                "≈3-10× slower for CPU-bound steps)",
+                swesmith_image, fallback,
+            )
+            os.environ["DOCKER_DEFAULT_PLATFORM"] = "linux/amd64"
+            swesmith_image = fallback
+        else:
+            raise RuntimeError(
+                f"SWE-smith image {swesmith_image} is not on Hub and no "
+                f"x86_64 fallback found. Pass --swesmith-image to override."
+            )
+
     logger.info(
         "Converting %s → %s (runner_type=%s, test_cmd=%r)",
         swesmith_image, base_image, runner_type, test_cmd[:80],
@@ -153,6 +208,37 @@ def convert_repo_base(
                     "install_cmd returned %d; tail:\n%s",
                     r.returncode, (r.stdout + r.stderr)[-800:],
                 )
+
+        # JS/TS: install a modern Node toolchain. The SWE-smith images ship
+        # Node 18, but post-2024 JS tooling (vitest's rolldown bundler,
+        # node:util.styleText, etc.) needs Node 20+. Install Node 22 LTS via
+        # NodeSource so the per-task __prepare_runtime hook has a Node binary
+        # capable of running the repo's tests. Idempotent: if Node 22 is
+        # already present, this is a no-op.
+        if runner_type == "js":
+            logger.info("Installing Node 22 LTS via NodeSource …")
+            # SWE-smith JS images often ship Node 18 at /usr/local/bin (ahead
+            # of /usr/bin in PATH). NodeSource installs Node 22 to /usr/bin,
+            # so without overriding the symlink the old binary still wins.
+            node_install = (
+                "set -e; "
+                "if ! /usr/bin/node -v 2>/dev/null | grep -q '^v22\\.'; then "
+                "  curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null 2>&1; "
+                "  DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends nodejs >/dev/null 2>&1; "
+                "fi; "
+                "for b in node npm npx; do "
+                "  if [ -e /usr/bin/$b ]; then ln -sf /usr/bin/$b /usr/local/bin/$b; fi; "
+                "done; "
+                "node -v; npm -v"
+            )
+            r = _exec_in_container(container_id, node_install, timeout=300)
+            if r.returncode != 0:
+                logger.warning(
+                    "Node 22 install returned %d; tail:\n%s",
+                    r.returncode, (r.stdout + r.stderr)[-800:],
+                )
+            else:
+                logger.info("Node toolchain ready: %s", r.stdout.strip().replace("\n", " / "))
 
         # Bake the env + test_cmd + runner.sh.
         logger.info("Baking runner bundle (env.sh + test_cmd + runner.sh) …")
@@ -364,6 +450,14 @@ def main() -> None:
                         help="Override the auto-resolved runner kind.")
     base_p.add_argument("--push", action="store_true")
     base_p.add_argument("--registry")
+    base_p.add_argument("--test-cmd", default=None,
+                        help="Override the test_cmd auto-resolved from the "
+                             "SWE-smith profile. Use when the profile pin "
+                             "predates a test-runner migration (e.g. axios "
+                             "profile says 'npm run test:mocha' but vitest-"
+                             "era PR bases need 'npm run test:vitest').")
+    base_p.add_argument("--install-cmd", default=None,
+                        help="Override install_cmd.")
 
     # --- task ---
     task_p = sub.add_parser("task", help="Tier 2: create a per-task image from base")
@@ -395,28 +489,26 @@ def main() -> None:
         logging.getLogger(name).setLevel(logging.WARNING)
 
     if args.command == "base":
-        from cooperdata.utils import resolve_repo_config, test_cmd_for_repo
+        from cooperdata.utils import resolve_repo_config
         rc = resolve_repo_config(
             args.repo,
             repo_name=args.repo_name,
             repo_url=args.github_url,
             swesmith_image=args.swesmith_image,
+            install_cmd=args.install_cmd,
+            test_cmd=args.test_cmd,
         )
         if not rc.swesmith_image:
             raise SystemExit(
                 f"Could not resolve a SWE-smith image for {args.repo}. "
                 f"Pass --swesmith-image explicitly."
             )
-        try:
-            test_cmd = test_cmd_for_repo(repo=args.repo)
-        except LookupError as e:
-            raise SystemExit(str(e))
         convert_repo_base(
             swesmith_image=rc.swesmith_image,
             github_url=rc.repo_url,
             repo_name=rc.repo_name,
             runner_type=args.runner_type or rc.runner_type,
-            test_cmd=test_cmd,
+            test_cmd=rc.test_cmd,
             install_cmd=rc.install_cmd,
             push=args.push,
             registry=args.registry,

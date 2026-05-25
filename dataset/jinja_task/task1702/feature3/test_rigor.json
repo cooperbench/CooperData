@@ -1,0 +1,76 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "`name`: The name of the block.",
+      "is_pinned": true,
+      "evidence": "test_block_reference_properties: asserts br.name matches the initialized name.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`context`: The `Context` object in which the block is executed.",
+      "is_pinned": true,
+      "evidence": "test_block_reference_properties: asserts br.context is the initialized context object.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`env`: The `Environment` associated with the block's context.",
+      "is_pinned": true,
+      "evidence": "test_block_reference_properties: asserts br.env is the environment from the context.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`BlockReference` should expose the following read-only properties:",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The read-only constraint for the 'context' and 'env' properties is not verified; tests do not attempt to overwrite these attributes to ensure an AttributeError is raised."
+    },
+    {
+      "claim_from_md": "`BlockReference.__call__` (and its async counterpart) should accept arbitrary positional and keyword arguments.",
+      "is_pinned": true,
+      "evidence": "test_block_reference_call_args and test_block_reference_async_call_args: both pass positional and keyword arguments to the block call.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The first positional argument should be mapped to the variable `caller`.",
+      "is_pinned": true,
+      "evidence": "test_block_reference_call_args and test_block_reference_async_call_args: verify that the first positional argument is accessible as 'caller' in the block scope.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Any subsequent positional arguments should be mapped to a tuple named `block_args`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The mapping of subsequent positional arguments to 'block_args' is not verified for the asynchronous call path (_async_call)."
+    },
+    {
+      "claim_from_md": "Keyword arguments should be mapped to their respective names in the block's scope.",
+      "is_pinned": true,
+      "evidence": "test_block_reference_call_args and test_block_reference_async_call_args: verify that keyword arguments are accessible by name in the block scope.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If `caller` or `block_args` are provided as both positional and keyword arguments, a `TypeError` should be raised.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The raising of a TypeError for duplicate arguments is not verified for the asynchronous call path."
+    },
+    {
+      "claim_from_md": "the block execution should use the environment's `concat` method instead of the global utility.",
+      "is_pinned": true,
+      "evidence": "test_block_reference_native_concat: verifies that NativeEnvironment.concat is used to preserve native types.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This ensures that `NativeEnvironment` correctly preserves and returns native types when a block reference is called (e.g., when calling `super()` or `self.block()`).",
+      "is_pinned": true,
+      "evidence": "test_block_reference_native_concat: verifies that calling super() in a NativeEnvironment returns a list rather than a concatenated string.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 11,
+  "claims_pinned": 7,
+  "claims_unpinned": 4,
+  "cost": 0.19307800000000003,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

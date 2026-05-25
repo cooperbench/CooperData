@@ -1,0 +1,84 @@
+diff --git a/completions_test.go b/completions_test.go
+index 1f6d5c2..9b34875 100644
+--- a/completions_test.go
++++ b/completions_test.go
+@@ -4015,3 +4015,79 @@ func TestInitDefaultCompletionCmd(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestCompletionPostProcessor(t *testing.T) {
++	rootCmd := &Command{Use: "root"}
++	subCmd := &Command{
++		Use: "sub",
++		ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++			return []string{"apple", "banana", "cherry"}, ShellCompDirectiveDefault
++		},
++	}
++	rootCmd.AddCommand(subCmd)
++
++	// Test 1: No post-processor (default behavior)
++	_, completions, directive, err := rootCmd.getCompletions([]string{"sub", ""})
++	if err != nil {
++		t.Fatalf("Unexpected error: %v", err)
++	}
++	expected := []string{"apple", "banana", "cherry"}
++	if !equalStrings(completions, expected) {
++		t.Errorf("Expected completions %v, got %v", expected, completions)
++	}
++	if directive != ShellCompDirectiveDefault {
++		t.Errorf("Expected directive %v, got %v", ShellCompDirectiveDefault, directive)
++	}
++
++	// Test 2: Post-processor on root command
++	rootCmd.CompletionOptions.SetCompletionPostProcessor(func(completions []string, directive ShellCompDirective) ([]string, ShellCompDirective) {
++		var filtered []string
++		for _, c := range completions {
++			if strings.HasPrefix(c, "a") {
++				filtered = append(filtered, c)
++			}
++		}
++		return filtered, directive | ShellCompDirectiveNoSpace
++	})
++
++	_, completions, directive, err = rootCmd.getCompletions([]string{"sub", ""})
++	if err != nil {
++		t.Fatalf("Unexpected error: %v", err)
++	}
++	expected = []string{"apple"}
++	if !equalStrings(completions, expected) {
++		t.Errorf("Expected completions %v, got %v", expected, completions)
++	}
++	if directive != (ShellCompDirectiveDefault | ShellCompDirectiveNoSpace) {
++		t.Errorf("Expected directive %v, got %v", ShellCompDirectiveDefault|ShellCompDirectiveNoSpace, directive)
++	}
++
++	// Test 3: Post-processor on subcommand overrides root
++	subCmd.CompletionOptions.SetCompletionPostProcessor(func(completions []string, directive ShellCompDirective) ([]string, ShellCompDirective) {
++		return []string{"overridden"}, ShellCompDirectiveNoFileComp
++	})
++
++	_, completions, directive, err = rootCmd.getCompletions([]string{"sub", ""})
++	if err != nil {
++		t.Fatalf("Unexpected error: %v", err)
++	}
++	expected = []string{"overridden"}
++	if !equalStrings(completions, expected) {
++		t.Errorf("Expected completions %v, got %v", expected, completions)
++	}
++	if directive != ShellCompDirectiveNoFileComp {
++		t.Errorf("Expected directive %v, got %v", ShellCompDirectiveNoFileComp, directive)
++	}
++}
++
++func equalStrings(a, b []string) bool {
++	if len(a) != len(b) {
++		return false
++	}
++	for i := range a {
++		if a[i] != b[i] {
++			return false
++		}
++	}
++	return true
++}

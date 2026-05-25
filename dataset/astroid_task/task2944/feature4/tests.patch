@@ -1,0 +1,68 @@
+diff --git a/tests/test_fstring_limit.py b/tests/test_fstring_limit.py
+new file mode 100644
+index 00000000..f93717a6
+--- /dev/null
++++ b/tests/test_fstring_limit.py
+@@ -0,0 +1,62 @@
++import pytest
++from astroid import nodes, extract_node, util
++
++def test_joinedstr_max_combinations():
++    assert nodes.JoinedStr.max_inferred_combinations == 100
++    assert not nodes.JoinedStr.is_too_many_combinations(100)
++    assert nodes.JoinedStr.is_too_many_combinations(101)
++
++    old_limit = nodes.JoinedStr.max_inferred_combinations
++    nodes.JoinedStr.max_inferred_combinations = 3
++    try:
++        node = extract_node('''
++if x:
++    a = "a"
++else:
++    a = "b"
++if x:
++    b = "c"
++else:
++    b = "d"
++f"{a}{b}"
++''')
++        inferred = list(node.infer())
++        assert len(inferred) == 4
++        assert inferred[3] is util.Uninferable
++    finally:
++        nodes.JoinedStr.max_inferred_combinations = old_limit
++
++def test_formattedvalue_max_combinations():
++    old_limit = nodes.JoinedStr.max_inferred_combinations
++    nodes.JoinedStr.max_inferred_combinations = 2
++    try:
++        node = extract_node('''
++if x:
++    a = "a"
++else:
++    a = "b"
++if x:
++    fmt = "s"
++else:
++    fmt = "r"
++f"{a:{fmt}}"
++''')
++        # f"{a:{fmt}}" will be a JoinedStr with one FormattedValue
++        # The FormattedValue's value is 'a', and its format_spec is a JoinedStr containing 'fmt'
++        # Since 'a' has 2 values and 'fmt' has 2 values, we get 2*2=4 combinations.
++        fv = node.values[0]
++        inferred = list(fv.infer())
++        assert len(inferred) == 3
++        assert inferred[2] is util.Uninferable
++    finally:
++        nodes.JoinedStr.max_inferred_combinations = old_limit
++
++def test_formattedvalue_uninferable_propagation():
++    node = extract_node('f"{uninferable_var:s}"')
++    inferred = list(node.infer())
++    assert inferred == [util.Uninferable]
++
++def test_formattedvalue_invalid_format_spec():
++    node = extract_node('f"{1:z}"')
++    inferred = list(node.infer())
++    assert inferred == [util.Uninferable]

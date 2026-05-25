@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The `humanize()` method should accept a new boolean keyword argument `precise`, defaulting to `False`.",
+      "is_pinned": true,
+      "evidence": "test_precise_humanize_default_value and test_precise_humanize",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When `precise=True` and a list of units is provided via `granularity`, the resulting string should include every requested unit, even if its value is zero.",
+      "is_pinned": true,
+      "evidence": "test_precise_humanize (asserts '0 minutes' is included)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When `False` (the default), the existing behavior of skipping zero-value units should be preserved.",
+      "is_pinned": true,
+      "evidence": "test_precise_humanize (asserts 'an hour and 5 seconds ago' for precise=False)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "present.humanize(future, granularity=[\"hour\", \"minute\", \"second\"], precise=True)\n# \"an hour 0 minutes and 5 seconds ago\"",
+      "is_pinned": true,
+      "evidence": "test_precise_humanize",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "present.humanize(present, granularity=[\"hour\", \"minute\"], precise=True)\n# \"in 0 hours and 0 minutes\"",
+      "is_pinned": true,
+      "evidence": "test_precise_humanize_all_zeroes",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The implementation should ensure that the requested `granularity` units are validated correctly even when they result in zero values.",
+      "is_pinned": true,
+      "evidence": "test_precise_humanize_invalid_granularity and test_precise_humanize (proves valid zero-value units no longer raise ValueError)",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 6,
+  "claims_unpinned": 0,
+  "cost": 0.039567000000000005,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

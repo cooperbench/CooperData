@@ -1,0 +1,390 @@
+diff --git a/src/flask/cli.py b/src/flask/cli.py
+index 8e72db5a..cdde1fc1 100644
+--- a/src/flask/cli.py
++++ b/src/flask/cli.py
+@@ -38,7 +38,7 @@ class NoAppException(click.UsageError):
+     """Raised if an application cannot be found or loaded."""
+ 
+ 
+-def find_best_app(module: ModuleType) -> Flask:
++def find_best_app(module: ModuleType, **kwargs: t.Any) -> Flask:
+     """Given a module instance this tries to find the best possible
+     application in the module or raises an exception.
+     """
+@@ -69,7 +69,7 @@ def find_best_app(module: ModuleType) -> Flask:
+ 
+         if inspect.isfunction(app_factory):
+             try:
+-                app = app_factory()
++                app = app_factory(**kwargs)
+ 
+                 if isinstance(app, Flask):
+                     return app
+@@ -117,7 +117,7 @@ def _called_with_wrong_args(f: t.Callable[..., Flask]) -> bool:
+         del tb
+ 
+ 
+-def find_app_by_string(module: ModuleType, app_name: str) -> Flask:
++def find_app_by_string(module: ModuleType, app_name: str, **extra_kwargs: t.Any) -> Flask:
+     """Check if the given string is a variable name or a function. Call
+     a function to get the app instance, or return the variable directly.
+     """
+@@ -175,7 +175,7 @@ def find_app_by_string(module: ModuleType, app_name: str) -> Flask:
+     # to get the real application.
+     if inspect.isfunction(attr):
+         try:
+-            app = attr(*args, **kwargs)
++            app = attr(*args, **{**kwargs, **extra_kwargs})
+         except TypeError as e:
+             if not _called_with_wrong_args(attr):
+                 raise
+@@ -228,18 +228,18 @@ def prepare_import(path: str) -> str:
+ 
+ @t.overload
+ def locate_app(
+-    module_name: str, app_name: str | None, raise_if_not_found: t.Literal[True] = True
++    module_name: str, app_name: str | None, raise_if_not_found: t.Literal[True] = True, **kwargs: t.Any
+ ) -> Flask: ...
+ 
+ 
+ @t.overload
+ def locate_app(
+-    module_name: str, app_name: str | None, raise_if_not_found: t.Literal[False] = ...
++    module_name: str, app_name: str | None, raise_if_not_found: t.Literal[False] = ..., **kwargs: t.Any
+ ) -> Flask | None: ...
+ 
+ 
+ def locate_app(
+-    module_name: str, app_name: str | None, raise_if_not_found: bool = True
++    module_name: str, app_name: str | None, raise_if_not_found: bool = True, **kwargs: t.Any
+ ) -> Flask | None:
+     try:
+         __import__(module_name)
+@@ -259,9 +259,9 @@ def locate_app(
+     module = sys.modules[module_name]
+ 
+     if app_name is None:
+-        return find_best_app(module)
++        return find_best_app(module, **kwargs)
+     else:
+-        return find_app_by_string(module, app_name)
++        return find_app_by_string(module, app_name, **kwargs)
+ 
+ 
+ def get_version(ctx: click.Context, param: click.Parameter, value: t.Any) -> None:
+@@ -291,12 +291,17 @@ version_option = click.Option(
+ 
+ 
+ class ScriptInfo:
++    factory_args: dict[str, t.Any]
+     """Helper object to deal with Flask applications.  This is usually not
+     necessary to interface with as it's used internally in the dispatching
+     to click.  In future versions of Flask this object will most likely play
+     a bigger role.  Typically it's created automatically by the
+     :class:`FlaskGroup` but you can also manually create it and pass it
+     onwards as click object.
++
++    .. versionchanged:: 3.1
++        Added the ``load_dotenv_defaults``, ``config_file``, and
++        ``factory_args`` parameters and attributes.
+     """
+ 
+     def __init__(
+@@ -304,6 +309,9 @@ class ScriptInfo:
+         app_import_path: str | None = None,
+         create_app: t.Callable[..., Flask] | None = None,
+         set_debug_flag: bool = True,
++        load_dotenv_defaults: bool = True,
++        config_file: str | None = None,
++        factory_args: dict[str, t.Any] | None = None,
+     ) -> None:
+         #: Optionally the import path for the Flask application.
+         self.app_import_path = app_import_path
+@@ -314,6 +322,18 @@ class ScriptInfo:
+         #: this script info.
+         self.data: dict[t.Any, t.Any] = {}
+         self.set_debug_flag = set_debug_flag
++
++        self.load_dotenv_defaults = get_load_dotenv(load_dotenv_defaults)
++        """Whether default ``.flaskenv`` and ``.env`` files should be loaded.
++
++        ``ScriptInfo`` doesn't load anything, this is for reference when doing
++        the load elsewhere during processing.
++
++        .. versionadded:: 3.1
++        """
++        self.config_file = config_file
++        self.factory_args = factory_args or {}
++
+         self._loaded_app: Flask | None = None
+ 
+     def load_app(self) -> Flask:
+@@ -332,11 +352,11 @@ class ScriptInfo:
+                     re.split(r":(?![\\/])", self.app_import_path, maxsplit=1) + [None]
+                 )[:2]
+                 import_name = prepare_import(path)
+-                app = locate_app(import_name, name)
++                app = locate_app(import_name, name, **self.factory_args)
+             else:
+                 for path in ("wsgi.py", "app.py"):
+                     import_name = prepare_import(path)
+-                    app = locate_app(import_name, None, raise_if_not_found=False)
++                    app = locate_app(import_name, None, raise_if_not_found=False, **self.factory_args)
+ 
+                     if app is not None:
+                         break
+@@ -354,6 +374,14 @@ class ScriptInfo:
+             # other values repopulate as well.
+             app.debug = get_debug_flag()
+ 
++        if self.config_file:
++            abs_path = os.path.abspath(self.config_file)
++            if self.config_file.endswith(".json"):
++                import json
++                app.config.from_file(abs_path, load=json.load)
++            else:
++                app.config.from_pyfile(abs_path)
++
+         self._loaded_app = app
+         return app
+ 
+@@ -479,23 +507,22 @@ _debug_option = click.Option(
+ def _env_file_callback(
+     ctx: click.Context, param: click.Option, value: str | None
+ ) -> str | None:
+-    if value is None:
+-        return None
+-
+-    import importlib
+-
+     try:
+-        importlib.import_module("dotenv")
++        import dotenv  # noqa: F401
+     except ImportError:
+-        raise click.BadParameter(
+-            "python-dotenv must be installed to load an env file.",
+-            ctx=ctx,
+-            param=param,
+-        ) from None
++        # Only show an error if a value was passed, otherwise we still want to
++        # call load_dotenv and show a message without exiting.
++        if value is not None:
++            raise click.BadParameter(
++                "python-dotenv must be installed to load an env file.",
++                ctx=ctx,
++                param=param,
++            ) from None
++
++    # Load if a value was passed, or we want to load default files, or both.
++    if value is not None or ctx.obj.load_dotenv_defaults:
++        load_dotenv(value, load_defaults=ctx.obj.load_dotenv_defaults)
+ 
+-    # Don't check FLASK_SKIP_DOTENV, that only disables automatically
+-    # loading .env and .flaskenv files.
+-    load_dotenv(value)
+     return value
+ 
+ 
+@@ -504,13 +531,61 @@ def _env_file_callback(
+ _env_file_option = click.Option(
+     ["-e", "--env-file"],
+     type=click.Path(exists=True, dir_okay=False),
+-    help="Load environment variables from this file. python-dotenv must be installed.",
++    help=(
++        "Load environment variables from this file, taking precedence over"
++        " those set by '.env' and '.flaskenv'. Variables set directly in the"
++        " environment take highest precedence. python-dotenv must be installed."
++    ),
+     is_eager=True,
+     expose_value=False,
+     callback=_env_file_callback,
+ )
+ 
+ 
++def _config_file_callback(
++    ctx: click.Context, param: click.Option, value: str | None
++) -> str | None:
++    if value is None:
++        return None
++
++    info = ctx.ensure_object(ScriptInfo)
++    info.config_file = value
++    return value
++
++
++_config_file_option = click.Option(
++    ["-c", "--config"],
++    type=click.Path(exists=True, dir_okay=False),
++    help="Load configuration from this file (Python or JSON).",
++    is_eager=True,
++    expose_value=False,
++    callback=_config_file_callback,
++)
++
++
++def _factory_arg_callback(
++    ctx: click.Context, param: click.Option, value: tuple[str, ...]
++) -> dict[str, t.Any]:
++    info = ctx.ensure_object(ScriptInfo)
++    for v in value:
++        key, _, val = v.partition("=")
++        try:
++            info.factory_args[key] = ast.literal_eval(val)
++        except (ValueError, SyntaxError):
++            info.factory_args[key] = val
++    return info.factory_args
++
++
++_factory_arg_option = click.Option(
++    ["--factory-arg"],
++    multiple=True,
++    help="Additional arguments to pass to the app factory in the form of key=value.",
++    is_eager=True,
++    expose_value=False,
++    callback=_factory_arg_callback,
++)
++
++
+ class FlaskGroup(AppGroup):
+     """Special subclass of the :class:`AppGroup` group that supports
+     loading more commands from the configured Flask app.  Normally a
+@@ -528,6 +603,9 @@ class FlaskGroup(AppGroup):
+         directory to the directory containing the first file found.
+     :param set_debug_flag: Set the app's debug flag.
+ 
++    .. versionchanged:: 3.1
++        ``-e path`` takes precedence over default ``.env`` and ``.flaskenv`` files.
++
+     .. versionchanged:: 2.2
+         Added the ``-A/--app``, ``--debug/--no-debug``, ``-e/--env-file`` options.
+ 
+@@ -554,7 +632,7 @@ class FlaskGroup(AppGroup):
+         # callback. This allows users to make a custom group callback
+         # without losing the behavior. --env-file must come first so
+         # that it is eagerly evaluated before --app.
+-        params.extend((_env_file_option, _app_option, _debug_option))
++        params.extend((_env_file_option, _app_option, _debug_option, _config_file_option, _factory_arg_option))
+ 
+         if add_version_option:
+             params.append(version_option)
+@@ -654,14 +732,13 @@ class FlaskGroup(AppGroup):
+         # when importing, blocking whatever command is being called.
+         os.environ["FLASK_RUN_FROM_CLI"] = "true"
+ 
+-        # Attempt to load .env and .flask env files. The --env-file
+-        # option can cause another file to be loaded.
+-        if get_load_dotenv(self.load_dotenv):
+-            load_dotenv()
+-
+         if "obj" not in extra and "obj" not in self.context_settings:
+             extra["obj"] = ScriptInfo(
+-                create_app=self.create_app, set_debug_flag=self.set_debug_flag
++                create_app=self.create_app,
++                set_debug_flag=self.set_debug_flag,
++                load_dotenv_defaults=self.load_dotenv,
++                config_file=None,
++                factory_args=None,
+             )
+ 
+         return super().make_context(info_name, args, parent=parent, **extra)
+@@ -673,6 +750,8 @@ class FlaskGroup(AppGroup):
+             # see commands from app.cli.
+             _env_file_option.handle_parse_result(ctx, {}, [])
+             _app_option.handle_parse_result(ctx, {}, [])
++            _config_file_option.handle_parse_result(ctx, {}, [])
++            _factory_arg_option.handle_parse_result(ctx, {}, [])
+ 
+         return super().parse_args(ctx, args)
+ 
+@@ -684,18 +763,26 @@ def _path_is_ancestor(path: str, other: str) -> bool:
+     return os.path.join(path, other[len(path) :].lstrip(os.sep)) == other
+ 
+ 
+-def load_dotenv(path: str | os.PathLike[str] | None = None) -> bool:
+-    """Load "dotenv" files in order of precedence to set environment variables.
+-
+-    If an env var is already set it is not overwritten, so earlier files in the
+-    list are preferred over later files.
++def load_dotenv(
++    path: str | os.PathLike[str] | None = None, load_defaults: bool = True
++) -> bool:
++    """Load "dotenv" files to set environment variables. A given path takes
++    precedence over ``.env``, which takes precedence over ``.flaskenv``. After
++    loading and combining these files, values are only set if the key is not
++    already set in ``os.environ``.
+ 
+     This is a no-op if `python-dotenv`_ is not installed.
+ 
+     .. _python-dotenv: https://github.com/theskumar/python-dotenv#readme
+ 
+-    :param path: Load the file at this location instead of searching.
+-    :return: ``True`` if a file was loaded.
++    :param path: Load the file at this location.
++    :param load_defaults: Search for and load the default ``.flaskenv`` and
++        ``.env`` files.
++    :return: ``True`` if at least one env var was loaded.
++
++    .. versionchanged:: 3.1
++        Added the ``load_defaults`` parameter. A given path takes precedence
++        over default files.
+ 
+     .. versionchanged:: 2.0
+         The current directory is not changed to the location of the
+@@ -715,34 +802,33 @@ def load_dotenv(path: str | os.PathLike[str] | None = None) -> bool:
+     except ImportError:
+         if path or os.path.isfile(".env") or os.path.isfile(".flaskenv"):
+             click.secho(
+-                " * Tip: There are .env or .flaskenv files present."
+-                ' Do "pip install python-dotenv" to use them.',
++                " * Tip: There are .env files present. Install python-dotenv"
++                " to use them.",
+                 fg="yellow",
+                 err=True,
+             )
+ 
+         return False
+ 
+-    # Always return after attempting to load a given path, don't load
+-    # the default files.
+-    if path is not None:
+-        if os.path.isfile(path):
+-            return dotenv.load_dotenv(path, encoding="utf-8")
++    data: dict[str, str | None] = {}
+ 
+-        return False
++    if load_defaults:
++        for default_name in (".flaskenv", ".env"):
++            if not (default_path := dotenv.find_dotenv(default_name, usecwd=True)):
++                continue
+ 
+-    loaded = False
++            data |= dotenv.dotenv_values(default_path, encoding="utf-8")
+ 
+-    for name in (".env", ".flaskenv"):
+-        path = dotenv.find_dotenv(name, usecwd=True)
++    if path is not None and os.path.isfile(path):
++        data |= dotenv.dotenv_values(path, encoding="utf-8")
+ 
+-        if not path:
++    for key, value in data.items():
++        if key in os.environ or value is None:
+             continue
+ 
+-        dotenv.load_dotenv(path, encoding="utf-8")
+-        loaded = True
++        os.environ[key] = value
+ 
+-    return loaded  # True if at least one file was located and loaded.
++    return bool(data)  # True if at least one env var was loaded.
+ 
+ 
+ def show_server_banner(debug: bool, app_import_path: str | None) -> None:
+@@ -848,7 +934,7 @@ def _validate_key(ctx: click.Context, param: click.Parameter, value: t.Any) -> t
+ 
+ class SeparatedPathType(click.Path):
+     """Click option type that accepts a list of values separated by the
+-    OS's path separator (``:``, ``;`` on Windows). Each value is
++    OS's path separator (``:``, `` ; `` on Windows). Each value is
+     validated as a :class:`click.Path` type.
+     """
+ 
