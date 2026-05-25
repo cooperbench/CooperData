@@ -1,0 +1,58 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "`CloseMatch` should accept a new keyword-only parameter `show_best`, defaulting to `False`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test suite does not verify that the `show_best` parameter is keyword-only (e.g., by attempting a positional call)."
+    },
+    {
+      "claim_from_md": "When `show_best` is `True` and a match fails because the mismatch count exceeds `max_mismatches`, the `ParseException` message should be extended.",
+      "is_pinned": true,
+      "evidence": "test_close_match_show_best_true: asserts that the exception message contains the best match details when show_best=True.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The extended message should follow the format: `{original_msg}; best match {candidate!r} has score {score:.2f}`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The tests do not verify the exact separator (semicolon) or the full structure of the extended message, only substrings."
+    },
+    {
+      "claim_from_md": "The `candidate` is the substring of the input starting at the current parse location with the same length as the expected `match_string`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The tests only use parse_string which starts at location 0, so they do not verify that the candidate is correctly derived from non-zero parse locations."
+    },
+    {
+      "claim_from_md": "The `score` is calculated as `(len(match_string) - mismatches) / len(match_string)`.",
+      "is_pinned": true,
+      "evidence": "test_close_match_show_best_true: verifies the score is 0.80 for 1 mismatch in a 5-character string.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If `match_string` is empty, the score is `1.0`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "There is no test case where `match_string` is an empty string."
+    },
+    {
+      "claim_from_md": "To calculate the score correctly, the mismatch count must represent the total number of differing characters across the entire length of the `match_string`, rather than stopping as soon as the mismatch limit is exceeded.",
+      "is_pinned": true,
+      "evidence": "test_close_match_show_best_multiple_mismatches: verifies the score is 0.40 (3 mismatches) even when max_mismatches is 1.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the input string is too short to provide a candidate of the required length (i.e., the remaining input length is less than `len(match_string)`), the error message should remain the default one without the \"best match\" suffix.",
+      "is_pinned": true,
+      "evidence": "test_close_match_show_best_short_input: verifies that the suffix is absent when the input is shorter than the match string.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 8,
+  "claims_pinned": 4,
+  "claims_unpinned": 4,
+  "cost": 0.051742,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
