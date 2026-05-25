@@ -1,0 +1,54 @@
+diff --git a/tests/test_feature_ignore.py b/tests/test_feature_ignore.py
+new file mode 100644
+index 0000000..82262eb
+--- /dev/null
++++ b/tests/test_feature_ignore.py
+@@ -0,0 +1,48 @@
++import unittest
++import pyparsing as pp
++
++class TestDelimitedListIgnore(unittest.TestCase):
++    def test_ignore_parameter_default(self):
++        # Default behavior: no ignore
++        expr = pp.delimitedList(pp.Word(pp.alphas))
++        # Should work without comments
++        self.assertEqual(expr.parseString("a,b,c").asList(), ["a", "b", "c"])
++        # Should fail with comments if not ignored (using parseAll=True)
++        with self.assertRaises(pp.ParseException):
++            expr.parseString("a, #comment\nb, c", parseAll=True)
++
++    def test_ignore_parameter_non_default(self):
++        # With ignore parameter
++        comment = pp.pythonStyleComment
++        expr = pp.delimitedList(pp.Word(pp.alphas), ignore=comment)
++        # Should work with comments
++        self.assertEqual(expr.parseString("a, #comment\nb, c").asList(), ["a", "b", "c"])
++
++    def test_ignore_with_combine(self):
++        # With combine=True and ignore
++        comment = pp.pythonStyleComment
++        expr = pp.delimitedList(pp.Word(pp.nums), delim=".", combine=True, ignore=comment)
++        # Should work with comments and return combined string
++        # Note: since adjacent=False is used when ignore is present, whitespace is also allowed
++        self.assertEqual(expr.parseString("1. #comment\n2. 3")[0], "1.2.3")
++        
++        # Test without ignore but with combine=True - should still NOT allow whitespace/comments
++        expr_no_ignore = pp.delimitedList(pp.Word(pp.nums), delim=".", combine=True)
++        with self.assertRaises(pp.ParseException):
++            expr_no_ignore.parseString("1. 2. 3", parseAll=True)
++
++    def test_ignore_setName(self):
++        # Test that setName includes ignore
++        comment = pp.Literal("#")
++        expr = pp.delimitedList(pp.Word(pp.alphas), ignore=comment)
++        self.assertIn("ignore=", str(expr))
++        self.assertIn("#", str(expr))
++
++    def test_ignore_multiple_elements(self):
++        # Test with multiple elements and complex ignore
++        comment = pp.cppStyleComment
++        expr = pp.delimitedList(pp.Word(pp.alphas), ignore=comment)
++        self.assertEqual(expr.parseString("a, /* comment */ b, // another\n c").asList(), ["a", "b", "c"])
++
++if __name__ == "__main__":
++    unittest.main()

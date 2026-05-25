@@ -1,0 +1,82 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "delimitedList() should support min and max constraints",
+      "is_pinned": true,
+      "evidence": "test_delimited_list_min and test_delimited_list_max verify basic functionality of these constraints.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should be updated to support min and max keyword-only arguments",
+      "is_pinned": true,
+      "evidence": "test_delimited_list_keyword_only_gap verifies that passing min/max as positional arguments raises TypeError.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "min: The minimum number of elements required. Defaults to None (which behaves as 1).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that passing min=None explicitly behaves as 1, and verify the function signature default value."
+    },
+    {
+      "claim_from_md": "If set to 0, the list should be optional.",
+      "is_pinned": true,
+      "evidence": "test_delimited_list_min_zero verifies that min=0 allows matching an empty string.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "max: The maximum number of elements to match. Defaults to None (unlimited).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that passing max=None explicitly allows unlimited matching, and verify the function signature default value."
+    },
+    {
+      "claim_from_md": "If min is provided and is less than 0, raise ValueError(\"min must be >= 0\").",
+      "is_pinned": true,
+      "evidence": "test_delimited_list_errors verifies ValueError for min=-1.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If both min and max are provided and max is less than min, raise ValueError(\"max must be >= min\").",
+      "is_pinned": true,
+      "evidence": "test_delimited_list_errors verifies ValueError for min=2, max=1.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When min is 0, the expression should successfully match an empty string.",
+      "is_pinned": true,
+      "evidence": "test_delimited_list_min_zero and test_delimited_list_combine_min_max_gap verify this.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When max is reached, the parser should stop consuming tokens even if more delimited items follow in the input.",
+      "is_pinned": true,
+      "evidence": "test_delimited_list_max and test_delimited_list_combine_min_max_gap verify that parsing stops at the max count.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "These constraints must work correctly when combine=True is used.",
+      "is_pinned": true,
+      "evidence": "test_delimited_list_combine_min_max and test_delimited_list_combine_min_max_gap verify min/max constraints with combine=True.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If min=0 and max=0, the helper should return an expression that matches an empty string (e.g., Empty()).",
+      "is_pinned": true,
+      "evidence": "test_delimited_list_max_zero verifies that min=0, max=0 matches an empty string and does not match content.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "similar to how other repetition helpers in pyparsing function.",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 12,
+  "claims_pinned": 10,
+  "claims_unpinned": 2,
+  "cost": 0.1932225,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

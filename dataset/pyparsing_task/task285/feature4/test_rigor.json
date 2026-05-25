@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "delimitedList() should accept a keyword-only ignore parameter.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case that attempts to pass the 'ignore' argument positionally and asserts that a TypeError is raised."
+    },
+    {
+      "claim_from_md": "If an expression is passed to ignore, the resulting list expression should skip any matches of that expression occurring between elements and delimiters.",
+      "is_pinned": true,
+      "evidence": "test_ignore_parameter_non_default and test_ignore_multiple_elements verify that comments are skipped during parsing.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When combine=True is specified: If ignore is provided, the internal Combine helper should be initialized with adjacent=False. This allows the ignored expressions and intervening whitespace to exist between the tokens being combined.",
+      "is_pinned": true,
+      "evidence": "test_ignore_with_combine verifies that a combined expression with an ignore parameter successfully parses input containing both comments and whitespace.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When combine=True is specified: If ignore is not provided, the legacy behavior of Combine (which defaults to adjacent=True) should be preserved.",
+      "is_pinned": true,
+      "evidence": "test_ignore_with_combine verifies that a combined expression without an ignore parameter fails to parse input containing whitespace.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The name of the returned expression (set via setName) should be updated to include a string representation of the ignore expression when it is present.",
+      "is_pinned": true,
+      "evidence": "test_ignore_setName verifies that the string representation of the expression contains the ignore parameter details.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 4,
+  "claims_unpinned": 1,
+  "cost": 0.19132100000000002,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

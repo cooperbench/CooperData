@@ -1,0 +1,93 @@
+diff --git a/fix_helpers.py b/fix_helpers.py
+new file mode 100644
+index 0000000..10d1858
+--- /dev/null
++++ b/fix_helpers.py
+@@ -0,0 +1,41 @@
++import re
++with open('pyparsing/helpers.py', 'r') as f:
++    content = f.read()
++new_delimitedList = """def delimitedList(expr, delim=",", combine=False, *, stopOn=None):
++    \"\"\"Helper to define a delimited list of expressions - the delimiter
++    defaults to ','. By default, the list elements and delimiters can
++    have intervening whitespace, and comments, but this can be
++    overridden by passing ``combine=True`` in the constructor. If
++    ``combine`` is set to ``True``, the matching tokens are
++    returned as a single token string, with the delimiters included;
++    otherwise, the matching tokens are returned as a list of tokens,
++    with the delimiters suppressed.
++
++    If ``stopOn`` is specified, it should be a pyparsing expression.
++    If this expression is encountered during parsing, the list
++    will stop and return the tokens matched up to that point.
++
++    Example::
++
++        delimitedList(Word(alphas)).parseString("aa,bb,cc") # -> ['aa', 'bb', 'cc']
++        delimitedList(Word(hexnums), delim=':', combine=True).parseString("AA:BB:CC:DD:EE") # -> ['AA:BB:CC:DD:EE']
++    \"\"\"
++    dlName = str(expr) + " [" + str(delim) + " " + str(expr) + "]..."
++    if stopOn is not None:
++        dlName += " (stopOn={})".format(str(stopOn))
++    if not combine:
++        inner_delim = Suppress(delim)
++    else:
++        inner_delim = delim
++    if stopOn is not None:
++        res = expr + ZeroOrMore(~stopOn + inner_delim + ~stopOn + expr)
++    else:
++        res = expr + ZeroOrMore(inner_delim + expr)
++    if combine:
++        return Combine(res).setName(dlName)
++    else:
++        return res.setName(dlName)"""
++pattern = r'def delimitedList\(expr, delim=",", combine=False\):.*?return \(expr \+ ZeroOrMore\(Suppress\(delim\) \+ expr\)\)\.setName\(dlName\)'
++content = re.sub(pattern, new_delimitedList, content, flags=re.DOTALL)
++with open('pyparsing/helpers.py', 'w') as f:
++    f.write(content)
+diff --git a/pyparsing/helpers.py b/pyparsing/helpers.py
+index a5bc2cc..cb2845d 100644
+--- a/pyparsing/helpers.py
++++ b/pyparsing/helpers.py
+@@ -6,7 +6,7 @@ from .util import _bslash, _flatten, _escapeRegexRangeChars
+ #
+ # global helpers
+ #
+-def delimitedList(expr, delim=",", combine=False):
++def delimitedList(expr, delim=",", combine=False, *, stopOn=None):
+     """Helper to define a delimited list of expressions - the delimiter
+     defaults to ','. By default, the list elements and delimiters can
+     have intervening whitespace, and comments, but this can be
+@@ -16,16 +16,30 @@ def delimitedList(expr, delim=",", combine=False):
+     otherwise, the matching tokens are returned as a list of tokens,
+     with the delimiters suppressed.
+ 
++    If ``stopOn`` is specified, it should be a pyparsing expression.
++    If this expression is encountered during parsing, the list
++    will stop and return the tokens matched up to that point.
++
+     Example::
+ 
+         delimitedList(Word(alphas)).parseString("aa,bb,cc") # -> ['aa', 'bb', 'cc']
+         delimitedList(Word(hexnums), delim=':', combine=True).parseString("AA:BB:CC:DD:EE") # -> ['AA:BB:CC:DD:EE']
+     """
+     dlName = str(expr) + " [" + str(delim) + " " + str(expr) + "]..."
++    if stopOn is not None:
++        dlName += " (stopOn={})".format(str(stopOn))
++    if not combine:
++        inner_delim = Suppress(delim)
++    else:
++        inner_delim = delim
++    if stopOn is not None:
++        res = expr + ZeroOrMore(~stopOn + inner_delim + ~stopOn + expr)
++    else:
++        res = expr + ZeroOrMore(inner_delim + expr)
+     if combine:
+-        return Combine(expr + ZeroOrMore(delim + expr)).setName(dlName)
++        return Combine(res).setName(dlName)
+     else:
+-        return (expr + ZeroOrMore(Suppress(delim) + expr)).setName(dlName)
++        return res.setName(dlName)
+ 
+ 
+ def countedArray(expr, intExpr=None):
