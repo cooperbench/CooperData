@@ -1,0 +1,67 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index 1ede107..ad7bf33 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -1312,13 +1312,14 @@ class Arrow:
+                 "Please consider making a contribution to this locale."
+             )
+ 
+-    def dehumanize(self, input_string: str, locale: str = "en_us") -> "Arrow":
++    def dehumanize(self, input_string: str, locale: str = "en_us", short_units: bool = True) -> "Arrow":
+         """Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, that represents
+-        the time difference relative to the attrbiutes of the
++        the time difference relative to the attributes of the
+         :class:`Arrow <arrow.arrow.Arrow>` object.
+ 
+-        :param timestring: a ``str`` representing a humanized relative time.
++        :param input_string: a ``str`` representing a humanized relative time.
+         :param locale: (optional) a ``str`` specifying a locale.  Defaults to 'en-us'.
++        :param short_units: (optional) a ``bool`` specifying whether to support short-form units. Defaults to True.
+ 
+         Usage::
+ 
+@@ -1370,10 +1371,23 @@ class Arrow:
+ 
+             # Need to check the type of unit_object to create the correct dictionary
+             if isinstance(unit_object, Mapping):
+-                strings_to_search = unit_object
++                strings_to_search = dict(unit_object)
+             else:
+                 strings_to_search = {unit: str(unit_object)}
+ 
++            if short_units:
++                short_units_map = {
++                    "second": "s", "seconds": "s",
++                    "minute": "m", "minutes": "m",
++                    "hour": "h", "hours": "h",
++                    "day": "d", "days": "d",
++                    "week": "w", "weeks": "w",
++                    "month": "M", "months": "M",
++                    "year": "y", "years": "y",
++                }
++                if unit in short_units_map:
++                    strings_to_search[f"short_{unit}"] = f"{{0}}{short_units_map[unit]}"
++
+             # Search for any matches that exist for that locale's unit.
+             # Needs to cycle all through strings as some locales have strings that
+             # could overlap in a regex match, since input validation isn't being performed.
+@@ -1417,9 +1431,9 @@ class Arrow:
+                 unit_visited[time_unit_to_change] = True
+ 
+         # Assert error if string does not modify any units
+-        if not any([True for k, v in unit_visited.items() if v]):
++        if not any(unit_visited.values()):
+             raise ValueError(
+-                "Input string not valid. Note: Some locales do not support the week granulairty in Arrow. "
++                f"Input string {input_string!r} not valid. Note: Some locales do not support the week granularity in Arrow. "
+                 "If you are attempting to use the week granularity on an unsupported locale, this could be the cause of this error."
+             )
+ 
+@@ -1452,7 +1466,6 @@ class Arrow:
+         time_changes = {k: sign_val * v for k, v in time_object_info.items()}
+ 
+         return current_time.shift(**time_changes)
+-
+     # query functions
+ 
+     def is_between(
