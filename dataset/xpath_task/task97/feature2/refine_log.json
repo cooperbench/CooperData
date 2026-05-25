@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/xpath_gap_test.go b/xpath_gap_test.go\nnew file mode 100644\nindex 0000000..36cd861\n--- /dev/null\n+++ b/xpath_gap_test.go\n@@ -0,0 +1,40 @@\n+package xpath\n+\n+import (\n+\t\"math\"\n+\t\"testing\"\n+)\n+\n+func TestGap_NodeSetWhitespace(t *testing.T) {\n+\troot := createNode(\"\", RootNode)\n+\tvals := root.createChildNode(\"vals\", ElementNode)\n+\t\n+\tv1 := vals.createChildNode(\"val\", ElementNode)\n+\tv1.createChildNode(\"  123  \", TextNode)\n+\t\n+\tv2 := vals.createChildNode(\"val\", ElementNode)\n+\tv2.createChildNode(\" 456 \", TextNode)\n+\t\n+\t// Test number() with a node-set containing whitespace\n+\ttest_xpath_eval(t, root, \"number(/vals/val[1])\", float64(123))\n+\ttest_xpath_eval(t, root, \"number(/vals/val[2])\", float64(456))\n+\t\n+\t// Test sum() with a node-set containing whitespace\n+\ttest_xpath_eval(t, root, \"sum(/vals/val)\", float64(123+456))\n+}\n+\n+func TestGap_NodeSetSumNaN(t *testing.T) {\n+\troot := createNode(\"\", RootNode)\n+\tvals := root.createChildNode(\"vals\", ElementNode)\n+\t\n+\tv1 := vals.createChildNode(\"val\", ElementNode)\n+\tv1.createChildNode(\"  123  \", TextNode)\n+\t\n+\tv2 := vals.createChildNode(\"val\", ElementNode)\n+\tv2.createChildNode(\"  abc  \", TextNode)\n+\t\n+\tval := MustCompile(\"sum(/vals/val)\").Evaluate(createNavigator(root)).(float64)\n+\tif !math.IsNaN(val) {\n+\t\tt.Errorf(\"expected NaN, got %v\", val)\n+\t}\n+}\n",
+  "agent_cost": 0.14492225000000003,
+  "agent_steps": 40,
+  "critic_cost": 0.0,
+  "original_unpinned": 1,
+  "refined_unpinned": -1,
+  "originally_flagged_closed": 0,
+  "final_report": null,
+  "failure_reason": "external_verify_failed",
+  "error": null
+}

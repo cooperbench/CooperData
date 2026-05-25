@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The sum() function should be updated to return NaN if any node in the provided node-set cannot be converted to a number.",
+      "is_pinned": true,
+      "evidence": "Test_func_sum: assertTrue(t, math.IsNaN(MustCompile(`sum(//employee/name)`)...))",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Additionally, sum() should return NaN if it is called with an unsupported type that is not a node-set, string, or number.",
+      "is_pinned": true,
+      "evidence": "Test_func_sum: assertTrue(t, math.IsNaN(MustCompile(`sum(true())`).Evaluate(createNavigator(empty_example)).(float64)))",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Strings should have leading and trailing whitespace trimmed before being parsed as numbers.",
+      "is_pinned": true,
+      "evidence": "Test_func_number: test_xpath_eval(t, empty_example, `number(\"  123  \")`, float64(123))",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Booleans should be supported: true() should convert to 1 and false() should convert to 0.",
+      "is_pinned": true,
+      "evidence": "Test_func_number: test_xpath_eval(t, empty_example, `number(true())`, float64(1)) and number(false())",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Node-sets should be converted to their string value and then parsed as a number (including whitespace trimming).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test verifying that number() or sum() correctly handles a node-set where the node values contain leading or trailing whitespace."
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 4,
+  "claims_unpinned": 1,
+  "cost": 0.1912405,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

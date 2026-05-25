@@ -1,0 +1,23 @@
+diff --git a/xpath_function_test.go b/xpath_function_test.go
+index 06687ae..5a6df26 100644
+--- a/xpath_function_test.go
++++ b/xpath_function_test.go
+@@ -112,6 +112,10 @@ func Test_func_string_length(t *testing.T) {
+ 	test_xpath_eval(t, empty_example, `string-length(normalize-space(' abc '))`, float64(3))
+ 	test_xpath_eval(t, html_example, `string-length(//title/text())`, float64(len("My page")))
+ 	test_xpath_eval(t, html_example, `string-length(//html/@lang)`, float64(len("en")))
++	test_xpath_eval(t, empty_example, `string-length("😊")`, float64(1))
++	test_xpath_eval(t, empty_example, `string-length(true())`, float64(4))
++	test_xpath_eval(t, empty_example, `string-length(123)`, float64(3))
++	test_xpath_eval(t, empty_example, `string-length(//nonexistent)`, float64(0))
+ 	test_xpath_count(t, employee_example, `//employee[string-length(@id) > 0]`, 3) // = //employee[@id]
+ }
+ 
+@@ -176,6 +180,7 @@ func Test_func_number(t *testing.T) {
+ 	test_xpath_eval(t, empty_example, `number("10") = 10`, true)
+ 	test_xpath_eval(t, empty_example, `number("123") < 1000`, true)
+ 	assertTrue(t, math.IsNaN(MustCompile(`number("123a")`).Evaluate(createNavigator(empty_example)).(float64)))
++	assertTrue(t, math.IsNaN(MustCompile(`number(//nonexistent)`).Evaluate(createNavigator(empty_example)).(float64)))
+ }
+ 
+ func Test_func_position(t *testing.T) {
