@@ -1,0 +1,56 @@
+diff --git a/tests/test_per_request_limit.py b/tests/test_per_request_limit.py
+new file mode 100644
+index 00000000..544daaed
+--- /dev/null
++++ b/tests/test_per_request_limit.py
+@@ -0,0 +1,50 @@
++from __future__ import annotations
++
++import flask
++from flask import Flask
++from flask import Request
++from flask import request
++from flask.testing import FlaskClient
++from werkzeug.exceptions import RequestEntityTooLarge
++
++
++def test_max_content_length_override(app: Flask, client: FlaskClient) -> None:
++    app.config["MAX_CONTENT_LENGTH"] = 100
++
++    @app.post("/app-limit")
++    def app_limit():
++        return str(request.max_content_length)
++
++    @app.post("/request-limit")
++    def request_limit():
++        request.max_content_length = 50
++        return str(request.max_content_length)
++
++    with app.test_request_context():
++        assert request.max_content_length == 100
++        request.max_content_length = 50
++        assert request.max_content_length == 50
++
++    rv = client.post("/app-limit")
++    assert rv.data == b"100"
++
++    rv = client.post("/request-limit")
++    assert rv.data == b"50"
++
++def test_max_content_length_actual_enforcement(app: Flask, client: FlaskClient) -> None:
++    @app.post("/upload")
++    def upload():
++        request.max_content_length = 10
++        try:
++            # Trigger reading the stream
++            _ = request.data
++        except RequestEntityTooLarge:
++            return "too large", 413
++        return "ok"
++
++    rv = client.post("/upload", data="short")
++    assert rv.data == b"ok"
++
++    rv = client.post("/upload", data="this is way too long")
++    assert rv.status_code == 413
++    assert rv.data == b"too large"
