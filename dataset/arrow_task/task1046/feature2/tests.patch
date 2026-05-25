@@ -1,0 +1,101 @@
+diff --git a/tests/test_divehi_locale_gaps.py b/tests/test_divehi_locale_gaps.py
+new file mode 100644
+index 0000000..6b3a29c
+--- /dev/null
++++ b/tests/test_divehi_locale_gaps.py
+@@ -0,0 +1,49 @@
++import pytest
++import arrow
++from arrow import locales
++
++class TestDivehiLocaleGaps:
++    def setup_method(self):
++        self.locale = locales.get_locale("dv")
++
++    def test_get_locale_dv_mv(self):
++        # Gap 1: Names: dv, dv-mv
++        dv_mv = locales.get_locale("dv-mv")
++        assert isinstance(dv_mv, locales.DivehiLocale)
++
++    def test_and_word(self):
++        # Gap 2: and_word: އަދި
++        assert self.locale.and_word == "އަދި"
++
++    def test_timeframes(self):
++        # Gap 2: timeframe units
++        assert self.locale.describe("now", 0) == "\u200fމިހާރު"
++        assert self.locale.describe("second", 1, only_distance=True) == "\u200fސިކުންތެއް"
++        assert self.locale.describe("seconds", 42, only_distance=True) == "\u200f42 ސިކުންތު"
++        assert self.locale.describe("minute", 1, only_distance=True) == "\u200fމިނެޓެއް"
++        assert self.locale.describe("minutes", 42, only_distance=True) == "\u200f42 މިނެޓު"
++        assert self.locale.describe("hour", 1, only_distance=True) == "\u200fގަޑިއިރެއް"
++        assert self.locale.describe("hours", 42, only_distance=True) == "\u200f42 ގަޑިއިރު"
++        assert self.locale.describe("day", 1, only_distance=True) == "\u200fދުވަހެއް"
++        assert self.locale.describe("days", 42, only_distance=True) == "\u200f42 ދުވަސް"
++        assert self.locale.describe("week", 1, only_distance=True) == "\u200fހަފްތާއެއް"
++        assert self.locale.describe("weeks", 42, only_distance=True) == "\u200f42 ހަފްތާ"
++        assert self.locale.describe("month", 1, only_distance=True) == "\u200fމަހެއް"
++        assert self.locale.describe("months", 42, only_distance=True) == "\u200f42 މަސް"
++        assert self.locale.describe("year", 1, only_distance=True) == "\u200fއަހަރެއް"
++        assert self.locale.describe("years", 42, only_distance=True) == "\u200f42 އަހަރު"
++
++    def test_month_names(self):
++        # Gap 3: Month Names
++        months = [
++            "ޖެނުއަރީ", "ފެބްރުއަރީ", "މާރިޗު", "އޭޕްރީލް", "މޭ", "ޖޫން",
++            "ޖުލައި", "އޯގަސްޓު", "ސެޕްޓެމްބަރު", "އޮކްޓޯބަރު", "ނޮވެމްބަރު", "ޑިސެމްބަރު"
++        ]
++        for i, name in enumerate(months, 1):
++            assert self.locale.month_name(i) == name
++
++    def test_day_names(self):
++        # Gap 4: Day Names
++        days = ["ހޯމަ", "އަންގާރަ", "ބުދަ", "ބުރާސްފަތި", "ހުކުރު", "ހޮނިހިރު", "އާދީއްތަ"]
++        for i, name in enumerate(days, 1):
++            assert self.locale.day_name(i) == name
+diff --git a/tests/test_locales.py b/tests/test_locales.py
+index f7aa17a..3d7d1b3 100644
+--- a/tests/test_locales.py
++++ b/tests/test_locales.py
+@@ -1996,3 +1996,41 @@ class TestSinhalaLocale:
+         dt = arrow.Arrow(2015, 4, 11, 17, 30, 00)
+         assert self.locale.day_name(dt.isoweekday()) == "සෙනසුරාදා"
+         assert self.locale.day_abbreviation(dt.isoweekday()) == "අ"
++
++
++class TestLocaleDirection:
++    def test_direction(self):
++        # Default should be ltr
++        assert locales.get_locale("en").direction == "ltr"
++        # Specified should be rtl
++        assert locales.get_locale("ar").direction == "rtl"
++        assert locales.get_locale("fa").direction == "rtl"
++        assert locales.get_locale("he").direction == "rtl"
++        assert locales.get_locale("dv").direction == "rtl"
++
++    def test_humanize_rtl_prefix(self):
++        # RTL locales should have \u200f prefix
++        ar_now = locales.get_locale("ar").describe("now")
++        assert ar_now.startswith("\u200f")
++        
++        en_now = locales.get_locale("en").describe("now")
++        assert not en_now.startswith("\u200f")
++
++    def test_describe_multi_rtl_prefix(self):
++        ar_multi = locales.get_locale("ar").describe_multi([("hour", 1), ("minute", 1)])
++        assert ar_multi.startswith("\u200f")
++
++    def test_only_distance_rtl_prefix(self):
++        ar_dist = locales.get_locale("ar").describe("hour", 1, only_distance=True)
++        assert ar_dist.startswith("\u200f")
++
++    def test_divehi_locale(self):
++        dv = locales.get_locale("dv")
++        assert dv.describe("now") == "\u200fމިހާރު"
++        assert dv.describe("hour", 1) == "\u200fގަޑިއިރެއް ފަހުން"
++        assert dv.describe("hour", -1) == "\u200fގަޑިއިރެއް ކުރިން"
++
++    def test_divehi_dehumanize_supported(self):
++        from arrow.constants import DEHUMANIZE_LOCALES
++        assert "dv" in DEHUMANIZE_LOCALES
++        assert "dv-mv" in DEHUMANIZE_LOCALES

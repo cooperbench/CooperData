@@ -1,0 +1,8 @@
+test_slovenian_plural_keys
+test_slovenian_humanize
+test_custom_locale_with_post_process
+test_custom_locale_with_mapping
+test_custom_locale_with_callable
+test_default_plural_key
+test_default_post_process
+test_mapping_other_fallback

@@ -1,0 +1,185 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 4841327..2077cd4 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -4,6 +4,7 @@ import sys
+ from math import trunc
+ from typing import (
+     Any,
++    Callable,
+     ClassVar,
+     Dict,
+     List,
+@@ -40,6 +41,7 @@ TimeFrameLiteral = Literal[
+ ]
+ 
+ _TimeFrameElements = Union[
++    Callable[[int], str],
+     str, Sequence[str], Mapping[str, str], Mapping[str, Sequence[str]]
+ ]
+ 
+@@ -80,6 +82,11 @@ def get_locale_by_class_name(name: str) -> "Locale":
+ 
+ 
+ class Locale:
++    def _get_plural_key(self, n: int) -> str:
++        return "one" if n == 1 else "other"
++
++    def _post_process(self, humanized: str) -> str:
++        return humanized
+     """Represents locale-specific data and functionality."""
+ 
+     names: ClassVar[List[str]] = []
+@@ -146,7 +153,7 @@ class Locale:
+         if not only_distance:
+             humanized = self._format_relative(humanized, timeframe, delta)
+ 
+-        return humanized
++        return self._post_process(humanized)
+ 
+     def describe_multi(
+         self,
+@@ -170,7 +177,7 @@ class Locale:
+         if not only_distance:
+             humanized = self._format_relative(humanized, *timeframes[-1])
+ 
+-        return humanized
++        return self._post_process(humanized)
+ 
+     def day_name(self, day: int) -> str:
+         """Returns the day name for a specified day of the week.
+@@ -264,8 +271,19 @@ class Locale:
+         return {elem.lower(): i for i, elem in enumerate(lst[1:], 1)}
+ 
+     def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
+-        # TODO: remove cast
+-        return cast(str, self.timeframes[timeframe]).format(trunc(abs(delta)))
++        abs_delta = trunc(abs(delta))
++        form = self.timeframes[timeframe]
++
++        if isinstance(form, dict):
++            key = self._get_plural_key(abs_delta)
++            if key in form:
++                return form[key].format(abs_delta)
++            return form["other"].format(abs_delta)
++        
++        if callable(form):
++            return form(abs_delta)
++
++        return cast(str, form).format(abs_delta)
+ 
+     def _format_relative(
+         self,
+@@ -275,7 +293,7 @@ class Locale:
+     ) -> str:
+ 
+         if timeframe == "now":
+-            return humanized
++            return self._post_process(humanized)
+ 
+         direction = self.past if delta < 0 else self.future
+ 
+@@ -393,7 +411,7 @@ class EnglishLocale(Locale):
+         if only_distance and timeframe == "now":
+             humanized = "instantly"
+ 
+-        return humanized
++        return self._post_process(humanized)
+ 
+ 
+ class ItalianLocale(Locale):
+@@ -1980,7 +1998,7 @@ class GermanBaseLocale(Locale):
+         # German uses a different case without 'in' or 'ago'
+         humanized = self.timeframes_only_distance[timeframe].format(trunc(abs(delta)))
+ 
+-        return humanized
++        return self._post_process(humanized)
+ 
+ 
+ class GermanLocale(GermanBaseLocale, Locale):
+@@ -3463,7 +3481,7 @@ class HebrewLocale(Locale):
+         if not only_distance:
+             humanized = self._format_relative(humanized, timeframe, trunc(delta))
+ 
+-        return humanized
++        return self._post_process(humanized)
+ 
+ 
+ class MarathiLocale(Locale):
+@@ -3904,7 +3922,7 @@ class ThaiLocale(Locale):
+     ) -> str:
+         """Thai normally doesn't have any space between words"""
+         if timeframe == "now":
+-            return humanized
++            return self._post_process(humanized)
+ 
+         direction = self.past if delta < 0 else self.future
+         relative_string = direction.format(humanized)
+@@ -4139,23 +4157,35 @@ class SlovenianLocale(Locale):
+     future = "čez {0}"
+     and_word = "in"
+ 
+-    timeframes = {
++    def _get_plural_key(self, n: int) -> str:
++        mod100 = n % 100
++        if mod100 == 1:
++            return "one"
++        if mod100 == 2:
++            return "two"
++        if mod100 == 3 or mod100 == 4:
++            return "few"
++        return "other"
++
++    timeframes: ClassVar[Mapping[TimeFrameLiteral, _TimeFrameElements]] = {
+         "now": "zdaj",
+-        "second": "sekundo",
+-        "seconds": "{0} sekund",
+-        "minute": "minuta",
+-        "minutes": "{0} minutami",
+-        "hour": "uro",
+-        "hours": "{0} ur",
+-        "day": "dan",
+-        "days": "{0} dni",
+-        "month": "mesec",
+-        "months": "{0} mesecev",
+-        "year": "leto",
+-        "years": "{0} let",
++        "second": {"one": "{0} sekundo", "two": "{0} sekundi", "few": "{0} sekunde", "other": "{0} sekund"},
++        "seconds": {"one": "{0} sekundo", "two": "{0} sekundi", "few": "{0} sekunde", "other": "{0} sekund"},
++        "minute": {"one": "{0} minuto", "two": "{0} minuti", "few": "{0} minute", "other": "{0} minut"},
++        "minutes": {"one": "{0} minuto", "two": "{0} minuti", "few": "{0} minute", "other": "{0} minut"},
++        "hour": {"one": "{0} uro", "two": "{0} uri", "few": "{0} ure", "other": "{0} ur"},
++        "hours": {"one": "{0} uro", "two": "{0} uri", "few": "{0} ure", "other": "{0} ur"},
++        "day": {"one": "{0} dan", "two": "{0} dneva", "few": "{0} dni", "other": "{0} dni"},
++        "days": {"one": "{0} dan", "two": "{0} dneva", "few": "{0} dni", "other": "{0} dni"},
++        "week": {"one": "{0} teden", "two": "{0} tedna", "few": "{0} tedne", "other": "{0} tednov"},
++        "weeks": {"one": "{0} teden", "two": "{0} tedna", "few": "{0} tedne", "other": "{0} tednov"},
++        "month": {"one": "{0} mesec", "two": "{0} meseca", "few": "{0} mesece", "other": "{0} mesecev"},
++        "months": {"one": "{0} mesec", "two": "{0} meseca", "few": "{0} mesece", "other": "{0} mesecev"},
++        "year": {"one": "{0} leto", "two": "{0} leti", "few": "{0} leta", "other": "{0} let"},
++        "years": {"one": "{0} leto", "two": "{0} leti", "few": "{0} leta", "other": "{0} let"},
+     }
+ 
+-    meridians = {"am": "", "pm": "", "AM": "", "PM": ""}
++    meridians: ClassVar[Dict[str, str]] = {"am": "", "pm": "", "AM": "", "PM": ""}
+ 
+     month_names = [
+         "",
+@@ -5374,7 +5404,7 @@ class LuxembourgishLocale(Locale):
+         # Luxembourgish uses a different case without 'in' or 'ago'
+         humanized = self.timeframes_only_distance[timeframe].format(trunc(abs(delta)))
+ 
+-        return humanized
++        return self._post_process(humanized)
+ 
+ 
+ class ZuluLocale(Locale):
+@@ -5751,7 +5781,7 @@ class SinhalaLocale(Locale):
+         # Sinhala uses a different case without 'in' or 'ago'
+         humanized = self.timeframes_only_distance[timeframe].format(trunc(abs(delta)))
+ 
+-        return humanized
++        return self._post_process(humanized)
+ 
+     month_names = [
+         "",
