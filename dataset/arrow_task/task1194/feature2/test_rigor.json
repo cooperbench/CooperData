@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Arrow.shift() should support the fold parameter for DST disambiguation",
+      "is_pinned": true,
+      "evidence": "test_shift_fold_non_default: verifies that passing fold=1 to shift() correctly disambiguates the time.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "shift() should be updated to accept a fold keyword argument (integer 0 or 1, defaulting to 0).",
+      "is_pinned": true,
+      "evidence": "test_shift_fold_default, test_shift_fold_non_default, and test_shift_fold_invalid_value: verify the default value, acceptance of 0 and 1, and rejection of other values.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This value should be applied to the resulting datetime object.",
+      "is_pinned": true,
+      "evidence": "test_shift_fold_non_default: asserts that the fold attribute of the underlying datetime object matches the input.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When a shift results in a time that exists twice due to a DST transition, fold=0 selects the first occurrence and fold=1 selects the second.",
+      "is_pinned": true,
+      "evidence": "test_shift_fold_default and test_shift_fold_non_default: verify that fold=0 and fold=1 result in the correct UTC offsets during a DST transition.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Internal logic in range(), span(), and dehumanize() that utilizes shift() should be updated to explicitly specify fold=0 in their internal calls.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An assertion that verifies Arrow.shift is called with an explicit fold=0 argument within range(), span(), and dehumanize(), for example by using mocks."
+    },
+    {
+      "claim_from_md": "This ensures that interval calculations and human-readable time offsets remain predictable and deterministic when crossing DST boundaries.",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 5,
+  "claims_unpinned": 1,
+  "cost": 0.1918975,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

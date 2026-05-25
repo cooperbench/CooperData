@@ -1,0 +1,92 @@
+diff --git a/tests/test_normalize.py b/tests/test_normalize.py
+new file mode 100644
+index 0000000..4b9128e
+--- /dev/null
++++ b/tests/test_normalize.py
+@@ -0,0 +1,86 @@
++import pytest
++import arrow
++from datetime import datetime
++from dateutil.tz import tzutc
++
++def test_shift_normalize_default():
++    # Jan 31st + 1 month -> Feb 28th (normalized)
++    arw = arrow.get(2023, 1, 31)
++    shifted = arw.shift(months=1)
++    assert shifted.datetime == datetime(2023, 2, 28, tzinfo=tzutc())
++
++def test_shift_normalize_true():
++    # Jan 31st + 1 month, normalize=True -> Feb 28th
++    arw = arrow.get(2023, 1, 31)
++    shifted = arw.shift(months=1, normalize=True)
++    assert shifted.datetime == datetime(2023, 2, 28, tzinfo=tzutc())
++
++def test_shift_normalize_false_raises_error():
++    # Jan 31st + 1 month, normalize=False -> ValueError
++    arw = arrow.get(2023, 1, 31)
++    with pytest.raises(ValueError, match="Day 31 is out of range for month 2"):
++        arw.shift(months=1, normalize=False)
++
++def test_shift_years_normalize_false():
++    # Feb 29th 2024 + 1 year, normalize=False -> ValueError
++    arw = arrow.get(2024, 2, 29)
++    with pytest.raises(ValueError, match="Day 29 is out of range for month 2"):
++        arw.shift(years=1, normalize=False)
++
++def test_shift_quarters_normalize_false():
++    # Aug 31st + 2 quarters (6 months) -> Feb 28th
++    # Aug 31st + 2 quarters, normalize=False -> ValueError (since Feb 31st doesn't exist)
++    arw = arrow.get(2023, 8, 31)
++    with pytest.raises(ValueError, match="Day 31 is out of range for month 2"):
++        arw.shift(quarters=2, normalize=False)
++
++def test_shift_normalize_false_no_clipping():
++    # Jan 15th + 1 month, normalize=False -> Feb 15th (no clipping, so no error)
++    arw = arrow.get(2023, 1, 15)
++    shifted = arw.shift(months=1, normalize=False)
++    assert shifted.datetime == datetime(2023, 2, 15, tzinfo=tzutc())
++
++def test_shift_multiple_normalize_false():
++    # Jan 31st + 1 month + 1 day, normalize=False -> Should still raise ValueError 
++    # because the month shift itself is invalid without normalization.
++    arw = arrow.get(2023, 1, 31)
++    with pytest.raises(ValueError, match="Day 31 is out of range for month 2"):
++        arw.shift(months=1, days=1, normalize=False)
++
++def test_shift_negative_months_normalize_false():
++    # March 31st - 1 month -> Feb 28th
++    arw = arrow.get(2023, 3, 31)
++    with pytest.raises(ValueError, match="Day 31 is out of range for month 2"):
++        arw.shift(months=-1, normalize=False)
++
++def test_shift_normalize_false_large_months():
++    # Jan 31st + 13 months -> Feb 29th (2024)
++    arw = arrow.get(2023, 1, 31)
++    # 2024 is a leap year, Feb 29th exists. But Jan 31 + 13 months would be Feb 31st 2024.
++    # Feb 31st doesn't exist.
++    with pytest.raises(ValueError, match="Day 31 is out of range for month 2"):
++        arw.shift(months=13, normalize=False)
++
++def test_range_uses_normalize():
++    # Since we set normalize=True in range, it should behave as before.
++    # Jan 31st, 2 steps of 1 month.
++    start = arrow.get(2023, 1, 31)
++    r = list(arrow.Arrow.range("month", start, limit=2))
++    assert r[0].datetime == datetime(2023, 1, 31, tzinfo=tzutc())
++    assert r[1].datetime == datetime(2023, 2, 28, tzinfo=tzutc())
++
++def test_span_uses_normalize():
++    # Jan 31st, span of 1 month.
++    arw = arrow.get(2023, 1, 31)
++    floor, ceil = arw.span("month")
++    # floor should be Jan 1st
++    # ceil should be Jan 31st 23:59:59...
++    # Wait, span logic uses shift to find the ceil.
++    assert floor.datetime == datetime(2023, 1, 1, tzinfo=tzutc())
++    assert ceil.datetime == datetime(2023, 1, 31, 23, 59, 59, 999999, tzinfo=tzutc())
++
++def test_dehumanize_uses_normalize():
++    # "in a month" from Jan 31st
++    arw = arrow.get(2023, 1, 31)
++    dehumanized = arw.dehumanize("in a month")
++    assert dehumanized.datetime == datetime(2023, 2, 28, tzinfo=tzutc())
