@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/context_test.go b/context_test.go\nindex 3080015..545a376 100644\n--- a/context_test.go\n+++ b/context_test.go\n@@ -3707,4 +3707,21 @@ func BenchmarkGetMapFromFormData(b *testing.B) {\n \t\t\t}\n \t\t})\n \t}\n+\t// 5. Test that an IP is still trusted if it matches the CIDR allowlist even when TrustedProxyCheck returns false\n+\tc.Request.Header.Set(\"X-Forwarded-For\", \"30.30.30.30\")\n+\tc.Request.RemoteAddr = \"15.15.15.15:12345\"\n+\t_ = c.engine.SetTrustedProxies([]string{\"15.15.15.15\"})\n+\tcalled := false\n+\tc.engine.TrustedProxyCheck = func(ip string) bool {\n+\t\tif ip == \"15.15.15.15\" {\n+\t\t\tcalled = true\n+\t\t}\n+\t\treturn false\n+\t}\n+\tif got := c.ClientIP(); got != \"30.30.30.30\" {\n+\t\tt.Errorf(\"ClientIP() should trust IP in CIDR even if TrustedProxyCheck returns false. got = %v, want %v\", got, \"30.30.30.30\")\n+\t}\n+\tif !called {\n+\t\tt.Errorf(\"TrustedProxyCheck was not called\")\n+\t}\n }\n",
+  "agent_cost": 0.15952739999999999,
+  "agent_steps": 40,
+  "critic_cost": 0.0,
+  "original_unpinned": 1,
+  "refined_unpinned": -1,
+  "originally_flagged_closed": 0,
+  "final_report": null,
+  "failure_reason": "external_verify_failed",
+  "error": null
+}

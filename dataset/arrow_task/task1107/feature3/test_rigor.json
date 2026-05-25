@@ -1,0 +1,34 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "% 1 != 0: ...`.",
+      "is_pinned": true,
+      "evidence": "test_dehumanize_fractional_years (verifies that fractional years are converted to months before shifting, which is necessary as relativedelta does not support fractional years)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "the reference implementation for dehumanize uses time_changes = {k: sign_val * v for k, v in time_object_info.items()}",
+      "is_pinned": true,
+      "evidence": "test_dehumanize_fractions (verifies that 'ago' correctly applies a negative sign to the time delta)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "the reference implementation for dehumanize uses return current_time.shift(**time_changes)",
+      "is_pinned": true,
+      "evidence": "test_dehumanize_fractions (verifies that the resulting Arrow object is correctly shifted by the parsed amount)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "the reference implementation for constants.py adds AVG_DAYS_PER_MONTH = 30.436875 and AVG_DAYS_PER_YEAR = 365.2425",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test that asserts the existence and specific values of AVG_DAYS_PER_MONTH and AVG_DAYS_PER_YEAR in arrow.constants, or a dehumanize test with fractional months (e.g., '1.5 months ago') that verifies the day offset."
+    }
+  ],
+  "claims_total": 4,
+  "claims_pinned": 3,
+  "claims_unpinned": 1,
+  "cost": 0.039486,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

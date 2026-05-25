@@ -1,0 +1,53 @@
+diff --git a/tests/test_new_feature.py b/tests/test_new_feature.py
+new file mode 100644
+index 0000000..33f4d71
+--- /dev/null
++++ b/tests/test_new_feature.py
+@@ -0,0 +1,47 @@
++import pytest
++import arrow
++from datetime import datetime
++
++class TestHumanizeDepth:
++
++    def test_humanize_depth_default(self):
++        arw = arrow.get(datetime(2023, 1, 1, 0, 0, 0))
++        other = arw.shift(years=1, months=2, days=3)
++        # Default behavior (depth=None) returns all units in granularity list
++        result = arw.humanize(other, granularity=["year", "month", "day"])
++        assert result == "a year 2 months and 2 days ago"
++
++    def test_humanize_depth_values(self):
++        arw = arrow.get(datetime(2023, 1, 1, 0, 0, 0))
++        other = arw.shift(years=1, months=2, days=3)
++
++        # depth=1 returns only the first unit from the list that is present
++        assert arw.humanize(other, granularity=["year", "month", "day"], depth=1) == "a year ago"
++
++        # depth=2 returns first two units
++        assert arw.humanize(other, granularity=["year", "month", "day"], depth=2) == "a year and 2 months ago"
++        
++        # depth larger than list size returns all units
++        assert arw.humanize(other, granularity=["year", "month"], depth=5) == "a year and 2 months ago"
++
++    def test_humanize_depth_only_distance(self):
++        arw = arrow.get(datetime(2023, 1, 1, 0, 0, 0))
++        other = arw.shift(years=1, months=2, days=3)
++        assert arw.humanize(other, granularity=["year", "month"], depth=1, only_distance=True) == "a year"
++        assert arw.humanize(other, granularity=["year", "month"], depth=2, only_distance=True) == "a year and 2 months"
++
++    def test_humanize_depth_error(self):
++        arw = arrow.utcnow()
++        # Note: depth only currently applies and is validated when granularity is a list of multiple items
++        with pytest.raises(ValueError, match="depth must be greater than or equal to 1"):
++            arw.humanize(granularity=["year", "month"], depth=0)
++        with pytest.raises(ValueError, match="depth must be greater than or equal to 1"):
++            arw.humanize(granularity=["year", "month"], depth=-1)
++
++    def test_humanize_depth_invalid_granularity(self):
++        arw = arrow.utcnow()
++        # Even with depth, invalid granularity should be caught
++        with pytest.raises(ValueError, match="Invalid level of granularity"):
++            # List of 1 item is converted to string, so we use 2 items to reach the else block
++            arw.humanize(granularity=["invalid", "year"], depth=1)
++

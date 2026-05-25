@@ -1,0 +1,57 @@
+diff --git a/src/jinja2/runtime.py b/src/jinja2/runtime.py
+index d10fe9d0..ecac794d 100644
+--- a/src/jinja2/runtime.py
++++ b/src/jinja2/runtime.py
+@@ -359,16 +359,30 @@ class BlockReference:
+     @property
+     def super(self) -> t.Union["BlockReference", "Undefined"]:
+         """Super the block."""
+-        if self._depth + 1 >= len(self._stack):
++        if not self.has_parent:
+             return self._context.environment.undefined(
+                 f"there is no parent block called {self.name!r}.", name="super"
+             )
+         return BlockReference(self.name, self._context, self._stack, self._depth + 1)
+ 
++    @property
++    def has_parent(self) -> bool:
++        """True if there is a parent block for this block."""
++        return self._depth + 1 < len(self._stack)
++
++    @property
++    def depth(self) -> int:
++        """The current depth in the block inheritance stack."""
++        return self._depth
++
+     @internalcode
+-    async def _async_call(self) -> str:
++    async def _async_call(self, **kwargs: t.Any) -> str:
++        context = self._context
++        if kwargs:
++            context = context.derived(kwargs)
++
+         rv = concat(
+-            [x async for x in self._stack[self._depth](self._context)]  # type: ignore
++            [x async for x in self._stack[self._depth](context)]  # type: ignore
+         )
+ 
+         if self._context.eval_ctx.autoescape:
+@@ -377,11 +391,15 @@ class BlockReference:
+         return rv
+ 
+     @internalcode
+-    def __call__(self) -> str:
++    def __call__(self, **kwargs: t.Any) -> str:
+         if self._context.environment.is_async:
+-            return self._async_call()  # type: ignore
++            return self._async_call(**kwargs)  # type: ignore
++
++        context = self._context
++        if kwargs:
++            context = context.derived(kwargs)
+ 
+-        rv = concat(self._stack[self._depth](self._context))
++        rv = concat(self._stack[self._depth](context))
+ 
+         if self._context.eval_ctx.autoescape:
+             return Markup(rv)

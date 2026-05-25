@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Currently, sqlparse only groups identifiers with ordering keywords like ASC and DESC.",
+      "is_pinned": true,
+      "evidence": "test_group_asc_nulls_first and test_nested_group_order_nulls (uses DESC) verify that existing ordering keywords are still grouped correctly in conjunction with the new keywords.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should be updated to also group identifiers (or numbers, in the case of positional ordering) with NULLS FIRST and NULLS LAST.",
+      "is_pinned": true,
+      "evidence": "test_group_nulls_first, test_group_nulls_last, test_group_order_number_nulls, and test_group_order_number_nulls_first cover both identifiers and numbers with both keywords.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When one of these keywords follows an Identifier or a Number, they should be combined into a single Identifier group.",
+      "is_pinned": true,
+      "evidence": "test_group_nulls_first uses is_in_identifier_with which asserts that the parent of the keyword is an instance of sql.Identifier.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This ensures that the null ordering specification is correctly associated with the relevant column or expression.",
+      "is_pinned": true,
+      "evidence": "test_group_nulls_first and test_group_order_number_nulls verify the association by checking that the keyword and the column/number share an Identifier parent.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Furthermore, this grouping logic should be applied recursively to handle nested queries.",
+      "is_pinned": true,
+      "evidence": "test_nested_group_order_nulls verifies grouping inside a subquery.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Currently: [Identifier(col1), Keyword(NULLS FIRST)] -- Should be: [Identifier(col1 NULLS FIRST)]",
+      "is_pinned": true,
+      "evidence": "test_group_nulls_first specifically tests this SQL string and asserts the grouping into an Identifier.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 6,
+  "claims_unpinned": 0,
+  "cost": 0.029298499999999998,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

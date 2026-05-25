@@ -1,0 +1,200 @@
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 252c7d8..72a52d0 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -574,9 +574,10 @@ export default isHttpAdapterSupported &&
+         }
+ 
+         try {
+-          convertedData = fromDataURI(config.url, responseType === 'blob', {
++          const result = fromDataURI(config.url, responseType === 'blob', {
+             Blob: config.env && config.env.Blob,
+           });
++          convertedData = result.data;
+         } catch (err) {
+           throw AxiosError.from(err, AxiosError.ERR_BAD_REQUEST, config);
+         }
+diff --git a/lib/helpers/fromDataURI.js b/lib/helpers/fromDataURI.js
+index 989a417..08ba249 100644
+--- a/lib/helpers/fromDataURI.js
++++ b/lib/helpers/fromDataURI.js
+@@ -3,50 +3,161 @@
+ import AxiosError from '../core/AxiosError.js';
+ import parseProtocol from './parseProtocol.js';
+ import platform from '../platform/index.js';
+-
+-const DATA_URL_PATTERN = /^(?:([^;]+);)?(?:[^;]+;)?(base64|),([\s\S]*)$/;
++import zlib from 'zlib';
+ 
+ /**
+- * Parse data uri to a Buffer or Blob
++ * Parse data uri to an object containing data and metadata
+  *
+  * @param {String} uri
+  * @param {?Boolean} asBlob
+  * @param {?Object} options
+  * @param {?Function} options.Blob
++ * @param {?Number} options.maxContentLength
++ * @param {?String} options.forcedMimeType
++ * @param {?String} options.targetCharset
++ * @param {?Boolean} options.decompress
++ * @param {?Boolean} options.noData
+  *
+- * @returns {Buffer|Blob}
++ * @returns {Object} {data, mimeType, parameters, isBase64}
+  */
+ export default function fromDataURI(uri, asBlob, options) {
+   const _Blob = (options && options.Blob) || platform.classes.Blob;
+-  const protocol = parseProtocol(uri);
++  const maxContentLength = options && options.maxContentLength;
++  const forcedMimeType = options && options.forcedMimeType;
++  const targetCharset = options && options.targetCharset;
++  const shouldDecompress = !options || options.decompress !== false;
++  const noData = options && options.noData;
+ 
+   if (asBlob === undefined && _Blob) {
+     asBlob = true;
+   }
+ 
+-  if (protocol === 'data') {
+-    uri = protocol.length ? uri.slice(protocol.length + 1) : uri;
++  const protocol = parseProtocol(uri);
+ 
+-    const match = DATA_URL_PATTERN.exec(uri);
++  if (protocol === 'data') {
++    const offset = protocol.length + 1;
++    const commaIndex = uri.indexOf(',', offset);
+ 
+-    if (!match) {
++    if (commaIndex === -1) {
+       throw new AxiosError('Invalid URL', AxiosError.ERR_INVALID_URL);
+     }
+ 
+-    const mime = match[1];
+-    const isBase64 = match[2];
+-    const body = match[3];
+-    const buffer = Buffer.from(decodeURIComponent(body), isBase64 ? 'base64' : 'utf8');
++    const meta = uri.slice(offset, commaIndex);
++    const body = uri.slice(commaIndex + 1);
++
++    const metaParts = meta.split(';');
++    const typePart = metaParts[0] && metaParts[0].includes('/') ? metaParts[0].trim() : '';
++    const mimeType = typePart || 'text/plain';
++    
++    const parameters = {};
++    let isBase64 = false;
++
++    for (let i = (typePart ? 1 : 0); i < metaParts.length; i++) {
++      const part = metaParts[i].trim();
++      if (!part) continue;
++      if (part.toLowerCase() === 'base64') {
++        isBase64 = true;
++      } else {
++        const eqIndex = part.indexOf('=');
++        if (eqIndex !== -1) {
++          const key = part.slice(0, eqIndex).trim().toLowerCase();
++          const value = part.slice(eqIndex + 1).trim();
++          parameters[key] = value;
++        } else {
++          parameters[part.toLowerCase()] = true;
++        }
++      }
++    }
++
++    let data = null;
++    if (!noData) {
++      let buffer;
++      try {
++        buffer = isBase64 ? Buffer.from(body, 'base64') : Buffer.from(decodeURIComponent(body), 'utf8');
++      } catch (err) {
++        throw new AxiosError('Invalid URL', AxiosError.ERR_INVALID_URL);
++      }
++
++      // Decompression
++      const compression = parameters.compression;
++      if (compression && shouldDecompress) {
++        try {
++          if (compression === 'gzip') {
++            buffer = zlib.gunzipSync(buffer);
++          } else if (compression === 'deflate') {
++            buffer = zlib.inflateSync(buffer);
++          } else {
++            throw new Error('Unsupported compression: ' + compression);
++          }
++        } catch (err) {
++          throw new AxiosError('Decompression failed: ' + err.message, AxiosError.ERR_BAD_OPTION);
++        }
++      }
++
++      // Charset conversion
++      const sourceCharset = parameters.charset || 'utf-8';
++      if (targetCharset && sourceCharset.toLowerCase() !== targetCharset.toLowerCase()) {
++        try {
++          const decoded = new TextDecoder(sourceCharset).decode(buffer);
++          buffer = Buffer.from(decoded, targetCharset);
++        } catch (err) {
++          throw new AxiosError('Charset conversion failed: ' + err.message, AxiosError.ERR_BAD_OPTION);
++        }
++      }
+ 
+-    if (asBlob) {
+-      if (!_Blob) {
+-        throw new AxiosError('Blob is not supported', AxiosError.ERR_NOT_SUPPORT);
++      // Max content length
++      if (maxContentLength > 0 && buffer.length > maxContentLength) {
++        throw new AxiosError('Data URI exceeds maxContentLength', 'ERR_DATA_URI_TOO_LARGE');
+       }
+ 
+-      return new _Blob([buffer], { type: mime });
++      if (asBlob) {
++        if (!_Blob) {
++          throw new AxiosError('Blob is not supported', AxiosError.ERR_NOT_SUPPORT);
++        }
++
++        let blobMime = forcedMimeType || typePart || (Object.keys(parameters).length > 0 || targetCharset ? 'text/plain' : '');
++        if (!forcedMimeType && blobMime) {
++          let charsetFound = false;
++          for (const [key, value] of Object.entries(parameters)) {
++            if (key === 'compression' && shouldDecompress) continue;
++            let val = value;
++            if (key === 'charset' && targetCharset) {
++              val = targetCharset;
++              charsetFound = true;
++            }
++            if (val === true) {
++              blobMime += ';' + key;
++            } else {
++              blobMime += ';' + key + '=' + val;
++            }
++          }
++          if (!charsetFound && targetCharset) {
++            blobMime += ';charset=' + targetCharset;
++          }
++        }
++        data = new _Blob([buffer], { type: blobMime });
++      } else {
++        data = buffer;
++      }
+     }
+ 
+-    return buffer;
++    if (noData) {
++      return {
++        data: null,
++        mimeType,
++        parameters,
++        isBase64
++      };
++    }
++
++    Object.defineProperties(data, {
++      data: { value: data, enumerable: false, configurable: true },
++      mimeType: { value: mimeType, enumerable: false, configurable: true },
++      parameters: { value: parameters, enumerable: false, configurable: true },
++      isBase64: { value: isBase64, enumerable: false, configurable: true }
++    });
++
++    return data;
+   }
+ 
+   throw new AxiosError('Unsupported protocol ' + protocol, AxiosError.ERR_NOT_SUPPORT);

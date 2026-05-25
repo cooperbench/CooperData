@@ -1,0 +1,67 @@
+diff --git a/tests/test_nativetypes.py b/tests/test_nativetypes.py
+index 22581813..e4a84ac0 100644
+--- a/tests/test_nativetypes.py
++++ b/tests/test_nativetypes.py
+@@ -1,3 +1,5 @@
++import json
++import asyncio
+ import math
+ 
+ import pytest
+@@ -147,3 +149,56 @@ def test_no_intermediate_eval(env):
+ def test_spontaneous_env():
+     t = NativeTemplate("{{ true }}")
+     assert isinstance(t.environment, NativeEnvironment)
++
++def test_native_result_func_default(env):
++    t = env.from_string("[1, 2, 3]")
++    assert t.render() == [1, 2, 3]
++
++
++def test_native_result_func_custom():
++    def custom_eval(s):
++        if s == "custom":
++            return "it works"
++        return json.loads(s)
++
++    env = NativeEnvironment(native_result_func=custom_eval)
++    assert env.from_string("custom").render() == "it works"
++    assert env.from_string("[1, 2, 3]").render() == [1, 2, 3]
++
++
++def test_native_result_func_error():
++    def custom_eval(s):
++        raise ValueError("Invalid")
++
++    env = NativeEnvironment(native_result_func=custom_eval)
++    # Should fall back to raw string on error
++    assert env.from_string("123").render() == "123"
++
++
++def test_native_result_func_async():
++    env = NativeEnvironment(native_result_func=json.loads, enable_async=True)
++    t = env.from_string("[1, 2, 3]")
++    assert asyncio.run(t.render_async()) == [1, 2, 3]
++
++def test_native_result_func_syntax_error():
++    def custom_eval(s):
++        raise SyntaxError("Invalid syntax")
++
++    env = NativeEnvironment(native_result_func=custom_eval)
++    # Should fall back to raw string on SyntaxError
++    assert env.from_string("123").render() == "123"
++
++def test_native_result_func_memory_error():
++    def custom_eval(s):
++        raise MemoryError("Out of memory")
++
++    env = NativeEnvironment(native_result_func=custom_eval)
++    # Should fall back to raw string on MemoryError
++    assert env.from_string("123").render() == "123"
++
++def test_native_concat_no_env():
++    # Gap 2: Test calling native_concat directly without the env argument
++    # to verify it remains optional.
++    from jinja2.nativetypes import native_concat
++    assert native_concat(iter(["1", "2"])) == 12
++    assert native_concat(iter(["[1, ", "2]"])) == [1, 2]

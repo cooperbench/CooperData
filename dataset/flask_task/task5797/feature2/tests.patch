@@ -1,0 +1,73 @@
+diff --git a/tests/test_context_preservation.py b/tests/test_context_preservation.py
+new file mode 100644
+index 00000000..61ff9701
+--- /dev/null
++++ b/tests/test_context_preservation.py
+@@ -0,0 +1,67 @@
++import flask
++import pytest
++from flask import Flask
++
++class MyCM:
++    def __init__(self):
++        self.entered = False
++        self.exited = False
++    def __enter__(self):
++        self.entered = True
++        return self
++    def __exit__(self, *args):
++        self.exited = True
++
++def test_clear_preserved_contexts(app, client):
++    @app.route("/")
++    def index():
++        return "hello"
++
++    with client:
++        client.get("/")
++        assert flask.request.endpoint == "index"
++        client.clear_preserved_contexts()
++        with pytest.raises(RuntimeError):
++            flask.request.endpoint
++
++def test_keep_preserved_contexts_default(app, client):
++    @app.route("/")
++    def index():
++        return ""
++
++    with client:
++        cm = MyCM()
++        client._context_stack.enter_context(cm)
++        assert cm.entered
++        assert not cm.exited
++        
++        client.get("/")
++        # Default: cleared before next request
++        assert cm.exited
++
++def test_keep_preserved_contexts_enabled(app, client):
++    @app.route("/")
++    def index():
++        return ""
++
++    client.keep_preserved_contexts = True
++    with client:
++        cm = MyCM()
++        client._context_stack.enter_context(cm)
++        assert cm.entered
++        assert not cm.exited
++        
++        client.get("/")
++        # Non-default: NOT cleared before next request
++        assert not cm.exited
++    
++    assert cm.exited # Cleared on exit
++
++def test_push_contexts_error_path(app, client):
++    @app.route("/")
++    def index():
++        return ""
++    
++    client.get("/")
++    with pytest.raises(RuntimeError):
++        flask.request.endpoint

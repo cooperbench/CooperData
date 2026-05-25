@@ -1,0 +1,7 @@
+resolves when response status is missing
+resolves when validateStatus is not configured
+resolves when validateStatus returns true
+rejects with an AxiosError when validateStatus returns false
+passes response status to validateStatus
+rejects with a custom error code when validateStatus returns a string
+resolves when validateStatus returns a truthy non-string

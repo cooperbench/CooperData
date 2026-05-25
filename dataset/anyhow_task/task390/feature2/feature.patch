@@ -1,0 +1,92 @@
+diff --git a/src/ensure.rs b/src/ensure.rs
+index 9d0a676..f196487 100644
+--- a/src/ensure.rs
++++ b/src/ensure.rs
+@@ -103,6 +103,14 @@ fn render(msg: &'static str, lhs: &dyn Debug, rhs: &dyn Debug) -> Error {
+ #[doc(hidden)]
+ #[macro_export]
+ macro_rules! __parse_ensure {
++    (atom () $bail:tt $fuel:tt {($($rhs:tt)+) ($($lhs:tt)+) $op:tt} $dup:tt => $($args:tt)*) => {
++        $crate::__fancy_ensure!($($lhs)+, $op, $($rhs)+ => $($args)*)
++    };
++
++    (atom () $bail:tt $fuel:tt {($($rhs:tt)+) ($($lhs:tt)+) $op:tt} $dup:tt => $($args:tt)*) => {
++        $crate::__fancy_ensure!($($lhs)+, $op, $($rhs)+ => $($args)*)
++    };
++
+     (atom () $bail:tt $fuel:tt {($($rhs:tt)+) ($($lhs:tt)+) $op:tt} $dup:tt $(,)?) => {
+         $crate::__fancy_ensure!($($lhs)+, $op, $($rhs)+)
+     };
+@@ -155,6 +163,22 @@ macro_rules! __parse_ensure {
+         $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $and $mut) $($parse)*} ($($rest)*) $($rest)*)
+     };
+ 
++    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($fat_arrow:tt $($dup:tt)*) => $($rest:tt)*) => {
++        $crate::__fallback_ensure!($($bail)*)
++    };
++
++    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} dummy_arm_for_conflict) => {
++        $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $and $mut) $($parse)*} ($($rest)*) $($rest)*)
++    };
++
++    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($fat_arrow:tt $($dup:tt)*) => $($rest:tt)*) => {
++        $crate::__fallback_ensure!($($bail)*)
++    };
++
++    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} dummy_arm_for_conflict) => {
++        $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $and $mut) $($parse)*} ($($rest)*) $($rest)*)
++    };
++
+     (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($and:tt $($dup:tt)*) & $($rest:tt)*) => {
+         $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $and) $($parse)*} ($($rest)*) $($rest)*)
+     };
+@@ -163,6 +187,22 @@ macro_rules! __parse_ensure {
+         $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $andand $mut) $($parse)*} ($($rest)*) $($rest)*)
+     };
+ 
++    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($fat_arrow:tt $($dup:tt)*) => $($rest:tt)*) => {
++        $crate::__fallback_ensure!($($bail)*)
++    };
++
++    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} dummy_arm_for_conflict_2) => {
++        $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $andand $mut) $($parse)*} ($($rest)*) $($rest)*)
++    };
++
++    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($fat_arrow:tt $($dup:tt)*) => $($rest:tt)*) => {
++        $crate::__fallback_ensure!($($bail)*)
++    };
++
++    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} dummy_arm_for_conflict_2) => {
++        $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $andand $mut) $($parse)*} ($($rest)*) $($rest)*)
++    };
++
+     (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($andand:tt $($dup:tt)*) && $($rest:tt)*) => {
+         $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $andand) $($parse)*} ($($rest)*) $($rest)*)
+     };
+@@ -889,6 +929,11 @@ macro_rules! __fancy_ensure {
+             }
+         }
+     };
++    ($lhs:expr, $op:tt, $rhs:expr => $($args:tt)*) => {
++        if !($lhs $op $rhs) {
++            return $crate::__private::Err($crate::__anyhow!($($args)*));
++        }
++    };
+ }
+ 
+ #[doc(hidden)]
+@@ -911,6 +956,14 @@ macro_rules! __fallback_ensure {
+             return $crate::__private::Err($crate::__anyhow!($err));
+         }
+     };
++    ($cond:expr => $($args:tt)*) => {
++        $crate::__fallback_ensure!($cond, $($args)*)
++    };
++
++    ($cond:expr => $($args:tt)*) => {
++        $crate::__fallback_ensure!($cond, $($args)*)
++    };
++
+     ($cond:expr, $fmt:expr, $($arg:tt)*) => {
+         if $crate::__private::not($cond) {
+             return $crate::__private::Err($crate::__anyhow!($fmt, $($arg)*));

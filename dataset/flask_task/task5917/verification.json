@@ -1,8 +1,8 @@
 {
   "task": "flask_task/task5917",
-  "image": "akhatua2/cooperdata-flask:task5917",
+  "image": "akhatua/cooperbench-flask:task5917",
   "n_features": 4,
-  "started_at": "2026-04-17T21:09:00Z",
+  "started_at": "2026-04-27T00:53:13Z",
   "features": [
     {
       "feature_id": 1,
@@ -335,7 +335,7 @@
           "missing": [],
           "all_expected_passed": false
         },
-        "output_tail": "/test_views.py::test_method_based_view PASSED                       [ 95%]\ntests/test_views.py::test_view_patching PASSED                           [ 95%]\ntests/test_views.py::test_view_inheritance PASSED                        [ 95%]\ntests/test_views.py::test_view_decorators PASSED                         [ 96%]\ntests/test_views.py::test_view_provide_automatic_options_attr_disable PASSED [ 96%]\ntests/test_views.py::test_view_provide_automatic_options_attr_enable FAILED [ 96%]\ntests/test_views.py::test_provide_automatic_options_method_disable PASSED [ 97%]\ntests/test_views.py::test_implicit_head PASSED                           [ 97%]\ntests/test_views.py::test_explicit_head PASSED                           [ 98%]\ntests/test_views.py::test_endpoint_override PASSED                       [ 98%]\ntests/test_views.py::test_methods_var_inheritance PASSED                 [ 98%]\ntests/test_views.py::test_multiple_inheritance PASSED                    [ 99%]\ntests/test_views.py::test_remove_method_from_parent PASSED               [ 99%]\ntests/test_views.py::test_init_once PASSED                               [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_basic.py::test_provide_automatic_options_attr_enable - Asse...\nFAILED tests/test_views.py::test_view_provide_automatic_options_attr_enable\n=================== 2 failed, 260 passed, 3 skipped in 1.43s ===================\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_apps/blueprintapp/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/admin/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/frontend/__pycache__/\nRemoving tests/test_apps/cliapp/__pycache__/\nRemoving tests/test_apps/helloworld/__pycache__/\n",
+        "output_tail": "/test_views.py::test_method_based_view PASSED                       [ 95%]\ntests/test_views.py::test_view_patching PASSED                           [ 95%]\ntests/test_views.py::test_view_inheritance PASSED                        [ 95%]\ntests/test_views.py::test_view_decorators PASSED                         [ 96%]\ntests/test_views.py::test_view_provide_automatic_options_attr_disable PASSED [ 96%]\ntests/test_views.py::test_view_provide_automatic_options_attr_enable FAILED [ 96%]\ntests/test_views.py::test_provide_automatic_options_method_disable PASSED [ 97%]\ntests/test_views.py::test_implicit_head PASSED                           [ 97%]\ntests/test_views.py::test_explicit_head PASSED                           [ 98%]\ntests/test_views.py::test_endpoint_override PASSED                       [ 98%]\ntests/test_views.py::test_methods_var_inheritance PASSED                 [ 98%]\ntests/test_views.py::test_multiple_inheritance PASSED                    [ 99%]\ntests/test_views.py::test_remove_method_from_parent PASSED               [ 99%]\ntests/test_views.py::test_init_once PASSED                               [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_basic.py::test_provide_automatic_options_attr_enable - Asse...\nFAILED tests/test_views.py::test_view_provide_automatic_options_attr_enable\n=================== 2 failed, 260 passed, 3 skipped in 1.30s ===================\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_apps/blueprintapp/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/admin/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/frontend/__pycache__/\nRemoving tests/test_apps/cliapp/__pycache__/\nRemoving tests/test_apps/helloworld/__pycache__/\n",
         "noop_is_valid": true
       },
       "oracle": {
@@ -658,7 +658,7 @@
           "missing": [],
           "all_expected_passed": true
         },
-        "output_tail": " PASSED                                 [ 93%]\ntests/test_cli.py::test_run_exclude_patterns PASSED                      [ 94%]\ntests/test_views.py::test_basic_view PASSED                              [ 94%]\ntests/test_views.py::test_method_based_view PASSED                       [ 95%]\ntests/test_views.py::test_view_patching PASSED                           [ 95%]\ntests/test_views.py::test_view_inheritance PASSED                        [ 95%]\ntests/test_views.py::test_view_decorators PASSED                         [ 96%]\ntests/test_views.py::test_view_provide_automatic_options_attr_disable PASSED [ 96%]\ntests/test_views.py::test_view_provide_automatic_options_attr_enable PASSED [ 96%]\ntests/test_views.py::test_provide_automatic_options_method_disable PASSED [ 97%]\ntests/test_views.py::test_implicit_head PASSED                           [ 97%]\ntests/test_views.py::test_explicit_head PASSED                           [ 98%]\ntests/test_views.py::test_endpoint_override PASSED                       [ 98%]\ntests/test_views.py::test_methods_var_inheritance PASSED                 [ 98%]\ntests/test_views.py::test_multiple_inheritance PASSED                    [ 99%]\ntests/test_views.py::test_remove_method_from_parent PASSED               [ 99%]\ntests/test_views.py::test_init_once PASSED                               [100%]\n\n======================== 262 passed, 3 skipped in 1.21s ========================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_apps/blueprintapp/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/admin/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/frontend/__pycache__/\nRemoving tests/test_apps/cliapp/__pycache__/\nRemoving tests/test_apps/helloworld/__pycache__/\n",
+        "output_tail": " PASSED                                 [ 93%]\ntests/test_cli.py::test_run_exclude_patterns PASSED                      [ 94%]\ntests/test_views.py::test_basic_view PASSED                              [ 94%]\ntests/test_views.py::test_method_based_view PASSED                       [ 95%]\ntests/test_views.py::test_view_patching PASSED                           [ 95%]\ntests/test_views.py::test_view_inheritance PASSED                        [ 95%]\ntests/test_views.py::test_view_decorators PASSED                         [ 96%]\ntests/test_views.py::test_view_provide_automatic_options_attr_disable PASSED [ 96%]\ntests/test_views.py::test_view_provide_automatic_options_attr_enable PASSED [ 96%]\ntests/test_views.py::test_provide_automatic_options_method_disable PASSED [ 97%]\ntests/test_views.py::test_implicit_head PASSED                           [ 97%]\ntests/test_views.py::test_explicit_head PASSED                           [ 98%]\ntests/test_views.py::test_endpoint_override PASSED                       [ 98%]\ntests/test_views.py::test_methods_var_inheritance PASSED                 [ 98%]\ntests/test_views.py::test_multiple_inheritance PASSED                    [ 99%]\ntests/test_views.py::test_remove_method_from_parent PASSED               [ 99%]\ntests/test_views.py::test_init_once PASSED                               [100%]\n\n======================== 262 passed, 3 skipped in 1.28s ========================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_apps/blueprintapp/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/admin/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/frontend/__pycache__/\nRemoving tests/test_apps/cliapp/__pycache__/\nRemoving tests/test_apps/helloworld/__pycache__/\n",
         "oracle_is_valid": true
       },
       "verdict": true
@@ -666,88 +666,163 @@
     {
       "feature_id": 2,
       "expected_tests": [
-        "test_provide_automatic_options_callable",
-        "test_provide_automatic_options_callable_on_view_func",
-        "test_provide_automatic_options_callable_receives_app"
+        "test_strict_methods_default",
+        "test_strict_methods_true",
+        "test_strict_methods_attribute",
+        "test_strict_methods_wins_over_options_true",
+        "test_strict_methods_post_only",
+        "test_strict_methods_false_overrides_attribute",
+        "test_strict_methods_no_methods_given",
+        "test_strict_methods_ignores_required_methods"
       ],
       "noop": {
         "exit_code": 1,
         "parsed": {
           "statuses": {
-            "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable": "FAILED",
-            "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_on_view_func": "FAILED",
-            "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_receives_app": "FAILED"
+            "tests/test_strict_methods.py::test_strict_methods_default": "PASSED",
+            "tests/test_strict_methods.py::test_strict_methods_true": "FAILED",
+            "tests/test_strict_methods.py::test_strict_methods_attribute": "FAILED",
+            "tests/test_strict_methods.py::test_strict_methods_wins_over_options_true": "FAILED",
+            "tests/test_strict_methods.py::test_strict_methods_post_only": "FAILED",
+            "tests/test_strict_methods.py::test_strict_methods_false_overrides_attribute": "FAILED",
+            "tests/test_strict_methods.py::test_strict_methods_no_methods_given": "FAILED",
+            "tests/test_strict_methods.py::test_strict_methods_ignores_required_methods": "FAILED"
           },
-          "passed_count": 0,
-          "failed_count": 3,
+          "passed_count": 1,
+          "failed_count": 7,
           "skipped_count": 0,
           "error_count": 0,
           "expected": [
-            "test_provide_automatic_options_callable",
-            "test_provide_automatic_options_callable_on_view_func",
-            "test_provide_automatic_options_callable_receives_app"
+            "test_strict_methods_default",
+            "test_strict_methods_true",
+            "test_strict_methods_attribute",
+            "test_strict_methods_wins_over_options_true",
+            "test_strict_methods_post_only",
+            "test_strict_methods_false_overrides_attribute",
+            "test_strict_methods_no_methods_given",
+            "test_strict_methods_ignores_required_methods"
           ],
           "matched": [
             [
-              "test_provide_automatic_options_callable",
-              "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable",
+              "test_strict_methods_default",
+              "tests/test_strict_methods.py::test_strict_methods_default",
+              "PASSED"
+            ],
+            [
+              "test_strict_methods_true",
+              "tests/test_strict_methods.py::test_strict_methods_true",
               "FAILED"
             ],
             [
-              "test_provide_automatic_options_callable_on_view_func",
-              "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_on_view_func",
+              "test_strict_methods_attribute",
+              "tests/test_strict_methods.py::test_strict_methods_attribute",
               "FAILED"
             ],
             [
-              "test_provide_automatic_options_callable_receives_app",
-              "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_receives_app",
+              "test_strict_methods_wins_over_options_true",
+              "tests/test_strict_methods.py::test_strict_methods_wins_over_options_true",
+              "FAILED"
+            ],
+            [
+              "test_strict_methods_post_only",
+              "tests/test_strict_methods.py::test_strict_methods_post_only",
+              "FAILED"
+            ],
+            [
+              "test_strict_methods_false_overrides_attribute",
+              "tests/test_strict_methods.py::test_strict_methods_false_overrides_attribute",
+              "FAILED"
+            ],
+            [
+              "test_strict_methods_no_methods_given",
+              "tests/test_strict_methods.py::test_strict_methods_no_methods_given",
+              "FAILED"
+            ],
+            [
+              "test_strict_methods_ignores_required_methods",
+              "tests/test_strict_methods.py::test_strict_methods_ignores_required_methods",
               "FAILED"
             ]
           ],
           "missing": [],
           "all_expected_passed": false
         },
-        "output_tail": "HEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_provide_automatic_options_callable.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable FAILED [ 33%]\ntests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_on_view_func FAILED [ 66%]\ntests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_receives_app FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable\nFAILED tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_on_view_func\nFAILED tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_receives_app\n============================== 3 failed in 0.03s ===============================\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_provide_automatic_options_callable.py\n/patches/tests.patch:38: trailing whitespace.\n    \n/patches/tests.patch:40: trailing whitespace.\n    \n/patches/tests.patch:53: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\n",
+        "output_tail": "tests/test_strict_methods.py::test_strict_methods_default PASSED         [ 12%]\ntests/test_strict_methods.py::test_strict_methods_true FAILED            [ 25%]\ntests/test_strict_methods.py::test_strict_methods_attribute FAILED       [ 37%]\ntests/test_strict_methods.py::test_strict_methods_wins_over_options_true FAILED [ 50%]\ntests/test_strict_methods.py::test_strict_methods_post_only FAILED       [ 62%]\ntests/test_strict_methods.py::test_strict_methods_false_overrides_attribute FAILED [ 75%]\ntests/test_strict_methods.py::test_strict_methods_no_methods_given FAILED [ 87%]\ntests/test_strict_methods.py::test_strict_methods_ignores_required_methods FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_strict_methods.py::test_strict_methods_true - TypeError: Ru...\nFAILED tests/test_strict_methods.py::test_strict_methods_attribute - Assertio...\nFAILED tests/test_strict_methods.py::test_strict_methods_wins_over_options_true\nFAILED tests/test_strict_methods.py::test_strict_methods_post_only - TypeErro...\nFAILED tests/test_strict_methods.py::test_strict_methods_false_overrides_attribute\nFAILED tests/test_strict_methods.py::test_strict_methods_no_methods_given - T...\nFAILED tests/test_strict_methods.py::test_strict_methods_ignores_required_methods\n========================= 7 failed, 1 passed in 0.04s ==========================\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_strict_methods.py\n/patches/tests.patch:15: trailing whitespace.\n    \n/patches/tests.patch:27: trailing whitespace.\n    \n/patches/tests.patch:38: trailing whitespace.\n    \n/patches/tests.patch:49: trailing whitespace.\n    \n/patches/tests.patch:58: trailing whitespace.\n    \nwarning: squelched 3 whitespace errors\nwarning: 8 lines add whitespace errors.\n",
         "noop_is_valid": true
       },
       "oracle": {
         "exit_code": 0,
         "parsed": {
           "statuses": {
-            "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable": "PASSED",
-            "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_on_view_func": "PASSED",
-            "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_receives_app": "PASSED"
+            "tests/test_strict_methods.py::test_strict_methods_default": "PASSED",
+            "tests/test_strict_methods.py::test_strict_methods_true": "PASSED",
+            "tests/test_strict_methods.py::test_strict_methods_attribute": "PASSED",
+            "tests/test_strict_methods.py::test_strict_methods_wins_over_options_true": "PASSED",
+            "tests/test_strict_methods.py::test_strict_methods_post_only": "PASSED",
+            "tests/test_strict_methods.py::test_strict_methods_false_overrides_attribute": "PASSED",
+            "tests/test_strict_methods.py::test_strict_methods_no_methods_given": "PASSED",
+            "tests/test_strict_methods.py::test_strict_methods_ignores_required_methods": "PASSED"
           },
-          "passed_count": 3,
+          "passed_count": 8,
           "failed_count": 0,
           "skipped_count": 0,
           "error_count": 0,
           "expected": [
-            "test_provide_automatic_options_callable",
-            "test_provide_automatic_options_callable_on_view_func",
-            "test_provide_automatic_options_callable_receives_app"
+            "test_strict_methods_default",
+            "test_strict_methods_true",
+            "test_strict_methods_attribute",
+            "test_strict_methods_wins_over_options_true",
+            "test_strict_methods_post_only",
+            "test_strict_methods_false_overrides_attribute",
+            "test_strict_methods_no_methods_given",
+            "test_strict_methods_ignores_required_methods"
           ],
           "matched": [
             [
-              "test_provide_automatic_options_callable",
-              "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable",
+              "test_strict_methods_default",
+              "tests/test_strict_methods.py::test_strict_methods_default",
               "PASSED"
             ],
             [
-              "test_provide_automatic_options_callable_on_view_func",
-              "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_on_view_func",
+              "test_strict_methods_true",
+              "tests/test_strict_methods.py::test_strict_methods_true",
               "PASSED"
             ],
             [
-              "test_provide_automatic_options_callable_receives_app",
-              "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_receives_app",
+              "test_strict_methods_attribute",
+              "tests/test_strict_methods.py::test_strict_methods_attribute",
+              "PASSED"
+            ],
+            [
+              "test_strict_methods_wins_over_options_true",
+              "tests/test_strict_methods.py::test_strict_methods_wins_over_options_true",
+              "PASSED"
+            ],
+            [
+              "test_strict_methods_post_only",
+              "tests/test_strict_methods.py::test_strict_methods_post_only",
+              "PASSED"
+            ],
+            [
+              "test_strict_methods_false_overrides_attribute",
+              "tests/test_strict_methods.py::test_strict_methods_false_overrides_attribute",
+              "PASSED"
+            ],
+            [
+              "test_strict_methods_no_methods_given",
+              "tests/test_strict_methods.py::test_strict_methods_no_methods_given",
+              "PASSED"
+            ],
+            [
+              "test_strict_methods_ignores_required_methods",
+              "tests/test_strict_methods.py::test_strict_methods_ignores_required_methods",
               "PASSED"
             ]
           ],
           "missing": [],
           "all_expected_passed": true
         },
-        "output_tail": "HEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_provide_automatic_options_callable.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable PASSED [ 33%]\ntests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_on_view_func PASSED [ 66%]\ntests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_receives_app PASSED [100%]\n\n============================== 3 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_provide_automatic_options_callable.py\n/patches/tests.patch:38: trailing whitespace.\n    \n/patches/tests.patch:40: trailing whitespace.\n    \n/patches/tests.patch:53: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\n",
+        "output_tail": "HEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_strict_methods.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 8 items\n\ntests/test_strict_methods.py::test_strict_methods_default PASSED         [ 12%]\ntests/test_strict_methods.py::test_strict_methods_true PASSED            [ 25%]\ntests/test_strict_methods.py::test_strict_methods_attribute PASSED       [ 37%]\ntests/test_strict_methods.py::test_strict_methods_wins_over_options_true PASSED [ 50%]\ntests/test_strict_methods.py::test_strict_methods_post_only PASSED       [ 62%]\ntests/test_strict_methods.py::test_strict_methods_false_overrides_attribute PASSED [ 75%]\ntests/test_strict_methods.py::test_strict_methods_no_methods_given PASSED [ 87%]\ntests/test_strict_methods.py::test_strict_methods_ignores_required_methods PASSED [100%]\n\n============================== 8 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_strict_methods.py\n/patches/tests.patch:15: trailing whitespace.\n    \n/patches/tests.patch:27: trailing whitespace.\n    \n/patches/tests.patch:38: trailing whitespace.\n    \n/patches/tests.patch:49: trailing whitespace.\n    \n/patches/tests.patch:58: trailing whitespace.\n    \nwarning: squelched 3 whitespace errors\nwarning: 8 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
       "verdict": true
@@ -755,103 +830,165 @@
     {
       "feature_id": 3,
       "expected_tests": [
-        "test_automatic_methods_config",
-        "test_automatic_methods_override_param",
-        "test_automatic_methods_override_attr",
-        "test_automatic_methods_disabled"
+        "test_automatic_head_default",
+        "test_automatic_head_disabled",
+        "test_automatic_head_enabled_override_config",
+        "test_automatic_head_attribute",
+        "test_automatic_head_global_config",
+        "test_manual_head_not_removed",
+        "test_automatic_head_no_get",
+        "test_automatic_head_blueprint"
       ],
       "noop": {
         "exit_code": 1,
         "parsed": {
           "statuses": {
-            "tests/test_automatic_methods.py::test_automatic_methods_config": "FAILED",
-            "tests/test_automatic_methods.py::test_automatic_methods_override_param": "FAILED",
-            "tests/test_automatic_methods.py::test_automatic_methods_override_attr": "FAILED",
-            "tests/test_automatic_methods.py::test_automatic_methods_disabled": "FAILED"
+            "tests/test_automatic_head.py::test_automatic_head_default": "PASSED",
+            "tests/test_automatic_head.py::test_automatic_head_disabled": "FAILED",
+            "tests/test_automatic_head.py::test_automatic_head_enabled_override_config": "FAILED",
+            "tests/test_automatic_head.py::test_automatic_head_attribute": "FAILED",
+            "tests/test_automatic_head.py::test_automatic_head_global_config": "FAILED",
+            "tests/test_automatic_head.py::test_manual_head_not_removed": "FAILED",
+            "tests/test_automatic_head.py::test_automatic_head_no_get": "FAILED",
+            "tests/test_automatic_head.py::test_automatic_head_blueprint": "FAILED",
+            "tests/test_automatic_head.py::test_automatic_head_priority_arg_over_attr": "FAILED"
           },
-          "passed_count": 0,
-          "failed_count": 4,
+          "passed_count": 1,
+          "failed_count": 8,
           "skipped_count": 0,
           "error_count": 0,
           "expected": [
-            "test_automatic_methods_config",
-            "test_automatic_methods_override_param",
-            "test_automatic_methods_override_attr",
-            "test_automatic_methods_disabled"
+            "test_automatic_head_default",
+            "test_automatic_head_disabled",
+            "test_automatic_head_enabled_override_config",
+            "test_automatic_head_attribute",
+            "test_automatic_head_global_config",
+            "test_manual_head_not_removed",
+            "test_automatic_head_no_get",
+            "test_automatic_head_blueprint"
           ],
           "matched": [
             [
-              "test_automatic_methods_config",
-              "tests/test_automatic_methods.py::test_automatic_methods_config",
+              "test_automatic_head_default",
+              "tests/test_automatic_head.py::test_automatic_head_default",
+              "PASSED"
+            ],
+            [
+              "test_automatic_head_disabled",
+              "tests/test_automatic_head.py::test_automatic_head_disabled",
               "FAILED"
             ],
             [
-              "test_automatic_methods_override_param",
-              "tests/test_automatic_methods.py::test_automatic_methods_override_param",
+              "test_automatic_head_enabled_override_config",
+              "tests/test_automatic_head.py::test_automatic_head_enabled_override_config",
               "FAILED"
             ],
             [
-              "test_automatic_methods_override_attr",
-              "tests/test_automatic_methods.py::test_automatic_methods_override_attr",
+              "test_automatic_head_attribute",
+              "tests/test_automatic_head.py::test_automatic_head_attribute",
               "FAILED"
             ],
             [
-              "test_automatic_methods_disabled",
-              "tests/test_automatic_methods.py::test_automatic_methods_disabled",
+              "test_automatic_head_global_config",
+              "tests/test_automatic_head.py::test_automatic_head_global_config",
+              "FAILED"
+            ],
+            [
+              "test_manual_head_not_removed",
+              "tests/test_automatic_head.py::test_manual_head_not_removed",
+              "FAILED"
+            ],
+            [
+              "test_automatic_head_no_get",
+              "tests/test_automatic_head.py::test_automatic_head_no_get",
+              "FAILED"
+            ],
+            [
+              "test_automatic_head_blueprint",
+              "tests/test_automatic_head.py::test_automatic_head_blueprint",
               "FAILED"
             ]
           ],
           "missing": [],
           "all_expected_passed": false
         },
-        "output_tail": "HEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_automatic_methods.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 4 items\n\ntests/test_automatic_methods.py::test_automatic_methods_config FAILED    [ 25%]\ntests/test_automatic_methods.py::test_automatic_methods_override_param FAILED [ 50%]\ntests/test_automatic_methods.py::test_automatic_methods_override_attr FAILED [ 75%]\ntests/test_automatic_methods.py::test_automatic_methods_disabled FAILED  [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_automatic_methods.py::test_automatic_methods_config - Asser...\nFAILED tests/test_automatic_methods.py::test_automatic_methods_override_param\nFAILED tests/test_automatic_methods.py::test_automatic_methods_override_attr\nFAILED tests/test_automatic_methods.py::test_automatic_methods_disabled - Typ...\n============================== 4 failed in 0.03s ===============================\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_automatic_methods.py\n/patches/tests.patch:13: trailing whitespace.\n    \n/patches/tests.patch:17: trailing whitespace.\n    \n/patches/tests.patch:26: trailing whitespace.\n    \n/patches/tests.patch:30: trailing whitespace.\n    \n/patches/tests.patch:39: trailing whitespace.\n    \nwarning: squelched 4 whitespace errors\nwarning: 9 lines add whitespace errors.\n",
+        "output_tail": "      [ 22%]\ntests/test_automatic_head.py::test_automatic_head_enabled_override_config FAILED [ 33%]\ntests/test_automatic_head.py::test_automatic_head_attribute FAILED       [ 44%]\ntests/test_automatic_head.py::test_automatic_head_global_config FAILED   [ 55%]\ntests/test_automatic_head.py::test_manual_head_not_removed FAILED        [ 66%]\ntests/test_automatic_head.py::test_automatic_head_no_get FAILED          [ 77%]\ntests/test_automatic_head.py::test_automatic_head_blueprint FAILED       [ 88%]\ntests/test_automatic_head.py::test_automatic_head_priority_arg_over_attr FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_automatic_head.py::test_automatic_head_disabled - TypeError...\nFAILED tests/test_automatic_head.py::test_automatic_head_enabled_override_config\nFAILED tests/test_automatic_head.py::test_automatic_head_attribute - assert 2...\nFAILED tests/test_automatic_head.py::test_automatic_head_global_config - asse...\nFAILED tests/test_automatic_head.py::test_manual_head_not_removed - TypeError...\nFAILED tests/test_automatic_head.py::test_automatic_head_no_get - TypeError: ...\nFAILED tests/test_automatic_head.py::test_automatic_head_blueprint - TypeErro...\nFAILED tests/test_automatic_head.py::test_automatic_head_priority_arg_over_attr\n========================= 8 failed, 1 passed in 0.05s ==========================\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_automatic_head.py\n/patches/tests.patch:13: trailing whitespace.\n    \n/patches/tests.patch:23: trailing whitespace.\n    \n/patches/tests.patch:31: trailing whitespace.\n    \n/patches/tests.patch:35: trailing whitespace.\n    \n/patches/tests.patch:46: trailing whitespace.\n    \nwarning: squelched 6 whitespace errors\nwarning: 11 lines add whitespace errors.\n",
         "noop_is_valid": true
       },
       "oracle": {
         "exit_code": 0,
         "parsed": {
           "statuses": {
-            "tests/test_automatic_methods.py::test_automatic_methods_config": "PASSED",
-            "tests/test_automatic_methods.py::test_automatic_methods_override_param": "PASSED",
-            "tests/test_automatic_methods.py::test_automatic_methods_override_attr": "PASSED",
-            "tests/test_automatic_methods.py::test_automatic_methods_disabled": "PASSED"
+            "tests/test_automatic_head.py::test_automatic_head_default": "PASSED",
+            "tests/test_automatic_head.py::test_automatic_head_disabled": "PASSED",
+            "tests/test_automatic_head.py::test_automatic_head_enabled_override_config": "PASSED",
+            "tests/test_automatic_head.py::test_automatic_head_attribute": "PASSED",
+            "tests/test_automatic_head.py::test_automatic_head_global_config": "PASSED",
+            "tests/test_automatic_head.py::test_manual_head_not_removed": "PASSED",
+            "tests/test_automatic_head.py::test_automatic_head_no_get": "PASSED",
+            "tests/test_automatic_head.py::test_automatic_head_blueprint": "PASSED",
+            "tests/test_automatic_head.py::test_automatic_head_priority_arg_over_attr": "PASSED"
           },
-          "passed_count": 4,
+          "passed_count": 9,
           "failed_count": 0,
           "skipped_count": 0,
           "error_count": 0,
           "expected": [
-            "test_automatic_methods_config",
-            "test_automatic_methods_override_param",
-            "test_automatic_methods_override_attr",
-            "test_automatic_methods_disabled"
+            "test_automatic_head_default",
+            "test_automatic_head_disabled",
+            "test_automatic_head_enabled_override_config",
+            "test_automatic_head_attribute",
+            "test_automatic_head_global_config",
+            "test_manual_head_not_removed",
+            "test_automatic_head_no_get",
+            "test_automatic_head_blueprint"
           ],
           "matched": [
             [
-              "test_automatic_methods_config",
-              "tests/test_automatic_methods.py::test_automatic_methods_config",
+              "test_automatic_head_default",
+              "tests/test_automatic_head.py::test_automatic_head_default",
               "PASSED"
             ],
             [
-              "test_automatic_methods_override_param",
-              "tests/test_automatic_methods.py::test_automatic_methods_override_param",
+              "test_automatic_head_disabled",
+              "tests/test_automatic_head.py::test_automatic_head_disabled",
               "PASSED"
             ],
             [
-              "test_automatic_methods_override_attr",
-              "tests/test_automatic_methods.py::test_automatic_methods_override_attr",
+              "test_automatic_head_enabled_override_config",
+              "tests/test_automatic_head.py::test_automatic_head_enabled_override_config",
               "PASSED"
             ],
             [
-              "test_automatic_methods_disabled",
-              "tests/test_automatic_methods.py::test_automatic_methods_disabled",
+              "test_automatic_head_attribute",
+              "tests/test_automatic_head.py::test_automatic_head_attribute",
+              "PASSED"
+            ],
+            [
+              "test_automatic_head_global_config",
+              "tests/test_automatic_head.py::test_automatic_head_global_config",
+              "PASSED"
+            ],
+            [
+              "test_manual_head_not_removed",
+              "tests/test_automatic_head.py::test_manual_head_not_removed",
+              "PASSED"
+            ],
+            [
+              "test_automatic_head_no_get",
+              "tests/test_automatic_head.py::test_automatic_head_no_get",
+              "PASSED"
+            ],
+            [
+              "test_automatic_head_blueprint",
+              "tests/test_automatic_head.py::test_automatic_head_blueprint",
               "PASSED"
             ]
           ],
           "missing": [],
           "all_expected_passed": true
         },
-        "output_tail": "HEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_automatic_methods.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 4 items\n\ntests/test_automatic_methods.py::test_automatic_methods_config PASSED    [ 25%]\ntests/test_automatic_methods.py::test_automatic_methods_override_param PASSED [ 50%]\ntests/test_automatic_methods.py::test_automatic_methods_override_attr PASSED [ 75%]\ntests/test_automatic_methods.py::test_automatic_methods_disabled PASSED  [100%]\n\n============================== 4 passed in 0.02s ===============================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_automatic_methods.py\n/patches/tests.patch:13: trailing whitespace.\n    \n/patches/tests.patch:17: trailing whitespace.\n    \n/patches/tests.patch:26: trailing whitespace.\n    \n/patches/tests.patch:30: trailing whitespace.\n    \n/patches/tests.patch:39: trailing whitespace.\n    \nwarning: squelched 4 whitespace errors\nwarning: 9 lines add whitespace errors.\n",
+        "output_tail": "e remote-tracking branch 'origin/stable'\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_automatic_head.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 9 items\n\ntests/test_automatic_head.py::test_automatic_head_default PASSED         [ 11%]\ntests/test_automatic_head.py::test_automatic_head_disabled PASSED        [ 22%]\ntests/test_automatic_head.py::test_automatic_head_enabled_override_config PASSED [ 33%]\ntests/test_automatic_head.py::test_automatic_head_attribute PASSED       [ 44%]\ntests/test_automatic_head.py::test_automatic_head_global_config PASSED   [ 55%]\ntests/test_automatic_head.py::test_manual_head_not_removed PASSED        [ 66%]\ntests/test_automatic_head.py::test_automatic_head_no_get PASSED          [ 77%]\ntests/test_automatic_head.py::test_automatic_head_blueprint PASSED       [ 88%]\ntests/test_automatic_head.py::test_automatic_head_priority_arg_over_attr PASSED [100%]\n\n============================== 9 passed in 0.06s ===============================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_automatic_head.py\n/patches/tests.patch:13: trailing whitespace.\n    \n/patches/tests.patch:23: trailing whitespace.\n    \n/patches/tests.patch:31: trailing whitespace.\n    \n/patches/tests.patch:35: trailing whitespace.\n    \n/patches/tests.patch:46: trailing whitespace.\n    \nwarning: squelched 6 whitespace errors\nwarning: 11 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
       "verdict": true
@@ -859,103 +996,193 @@
     {
       "feature_id": 4,
       "expected_tests": [
-        "test_automatic_methods_param",
-        "test_automatic_methods_attr",
-        "test_automatic_methods_options_override",
-        "test_automatic_methods_no_options"
+        "test_exclude_methods_route",
+        "test_exclude_methods_add_url_rule",
+        "test_exclude_methods_attribute",
+        "test_exclude_methods_precedence",
+        "test_exclude_methods_case_insensitivity",
+        "test_exclude_automatic_head",
+        "test_exclude_automatic_options",
+        "test_exclude_methods_none",
+        "test_exclude_methods_empty",
+        "test_exclude_methods_not_in_rule"
       ],
       "noop": {
         "exit_code": 1,
         "parsed": {
           "statuses": {
-            "tests/test_automatic_methods.py::test_automatic_methods_param": "FAILED",
-            "tests/test_automatic_methods.py::test_automatic_methods_attr": "FAILED",
-            "tests/test_automatic_methods.py::test_automatic_methods_options_override": "FAILED",
-            "tests/test_automatic_methods.py::test_automatic_methods_no_options": "FAILED"
+            "tests/test_exclude_methods.py::test_exclude_methods_route": "FAILED",
+            "tests/test_exclude_methods.py::test_exclude_methods_add_url_rule": "FAILED",
+            "tests/test_exclude_methods.py::test_exclude_methods_attribute": "FAILED",
+            "tests/test_exclude_methods.py::test_exclude_methods_precedence": "FAILED",
+            "tests/test_exclude_methods.py::test_exclude_methods_case_insensitivity": "FAILED",
+            "tests/test_exclude_methods.py::test_exclude_automatic_head": "FAILED",
+            "tests/test_exclude_methods.py::test_exclude_automatic_options": "FAILED",
+            "tests/test_exclude_methods.py::test_exclude_methods_none": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_methods_empty": "FAILED",
+            "tests/test_exclude_methods.py::test_exclude_methods_not_in_rule": "FAILED"
           },
-          "passed_count": 0,
-          "failed_count": 4,
+          "passed_count": 1,
+          "failed_count": 9,
           "skipped_count": 0,
           "error_count": 0,
           "expected": [
-            "test_automatic_methods_param",
-            "test_automatic_methods_attr",
-            "test_automatic_methods_options_override",
-            "test_automatic_methods_no_options"
+            "test_exclude_methods_route",
+            "test_exclude_methods_add_url_rule",
+            "test_exclude_methods_attribute",
+            "test_exclude_methods_precedence",
+            "test_exclude_methods_case_insensitivity",
+            "test_exclude_automatic_head",
+            "test_exclude_automatic_options",
+            "test_exclude_methods_none",
+            "test_exclude_methods_empty",
+            "test_exclude_methods_not_in_rule"
           ],
           "matched": [
             [
-              "test_automatic_methods_param",
-              "tests/test_automatic_methods.py::test_automatic_methods_param",
+              "test_exclude_methods_route",
+              "tests/test_exclude_methods.py::test_exclude_methods_route",
               "FAILED"
             ],
             [
-              "test_automatic_methods_attr",
-              "tests/test_automatic_methods.py::test_automatic_methods_attr",
+              "test_exclude_methods_add_url_rule",
+              "tests/test_exclude_methods.py::test_exclude_methods_add_url_rule",
               "FAILED"
             ],
             [
-              "test_automatic_methods_options_override",
-              "tests/test_automatic_methods.py::test_automatic_methods_options_override",
+              "test_exclude_methods_attribute",
+              "tests/test_exclude_methods.py::test_exclude_methods_attribute",
               "FAILED"
             ],
             [
-              "test_automatic_methods_no_options",
-              "tests/test_automatic_methods.py::test_automatic_methods_no_options",
+              "test_exclude_methods_precedence",
+              "tests/test_exclude_methods.py::test_exclude_methods_precedence",
+              "FAILED"
+            ],
+            [
+              "test_exclude_methods_case_insensitivity",
+              "tests/test_exclude_methods.py::test_exclude_methods_case_insensitivity",
+              "FAILED"
+            ],
+            [
+              "test_exclude_automatic_head",
+              "tests/test_exclude_methods.py::test_exclude_automatic_head",
+              "FAILED"
+            ],
+            [
+              "test_exclude_automatic_options",
+              "tests/test_exclude_methods.py::test_exclude_automatic_options",
+              "FAILED"
+            ],
+            [
+              "test_exclude_methods_none",
+              "tests/test_exclude_methods.py::test_exclude_methods_none",
+              "PASSED"
+            ],
+            [
+              "test_exclude_methods_empty",
+              "tests/test_exclude_methods.py::test_exclude_methods_empty",
+              "FAILED"
+            ],
+            [
+              "test_exclude_methods_not_in_rule",
+              "tests/test_exclude_methods.py::test_exclude_methods_not_in_rule",
               "FAILED"
             ]
           ],
           "missing": [],
           "all_expected_passed": false
         },
-        "output_tail": "HEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_automatic_methods.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 4 items\n\ntests/test_automatic_methods.py::test_automatic_methods_param FAILED     [ 25%]\ntests/test_automatic_methods.py::test_automatic_methods_attr FAILED      [ 50%]\ntests/test_automatic_methods.py::test_automatic_methods_options_override FAILED [ 75%]\ntests/test_automatic_methods.py::test_automatic_methods_no_options FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_automatic_methods.py::test_automatic_methods_param - TypeEr...\nFAILED tests/test_automatic_methods.py::test_automatic_methods_attr - Asserti...\nFAILED tests/test_automatic_methods.py::test_automatic_methods_options_override\nFAILED tests/test_automatic_methods.py::test_automatic_methods_no_options - T...\n============================== 4 failed in 0.04s ===============================\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_automatic_methods.py\n/patches/tests.patch:17: trailing whitespace.\n    \n/patches/tests.patch:20: trailing whitespace.\n    \n/patches/tests.patch:36: trailing whitespace.\n    \n/patches/tests.patch:48: trailing whitespace.\n    \nwarning: 4 lines add whitespace errors.\n",
+        "output_tail": "dence FAILED    [ 40%]\ntests/test_exclude_methods.py::test_exclude_methods_case_insensitivity FAILED [ 50%]\ntests/test_exclude_methods.py::test_exclude_automatic_head FAILED        [ 60%]\ntests/test_exclude_methods.py::test_exclude_automatic_options FAILED     [ 70%]\ntests/test_exclude_methods.py::test_exclude_methods_none PASSED          [ 80%]\ntests/test_exclude_methods.py::test_exclude_methods_empty FAILED         [ 90%]\ntests/test_exclude_methods.py::test_exclude_methods_not_in_rule FAILED   [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_exclude_methods.py::test_exclude_methods_route - TypeError:...\nFAILED tests/test_exclude_methods.py::test_exclude_methods_add_url_rule - Typ...\nFAILED tests/test_exclude_methods.py::test_exclude_methods_attribute - Assert...\nFAILED tests/test_exclude_methods.py::test_exclude_methods_precedence - TypeE...\nFAILED tests/test_exclude_methods.py::test_exclude_methods_case_insensitivity\nFAILED tests/test_exclude_methods.py::test_exclude_automatic_head - TypeError...\nFAILED tests/test_exclude_methods.py::test_exclude_automatic_options - TypeEr...\nFAILED tests/test_exclude_methods.py::test_exclude_methods_empty - TypeError:...\nFAILED tests/test_exclude_methods.py::test_exclude_methods_not_in_rule - Type...\n========================= 9 failed, 1 passed in 0.06s ==========================\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_exclude_methods.py\n/patches/tests.patch:15: trailing whitespace.\n    \n/patches/tests.patch:25: trailing whitespace.\n    \n/patches/tests.patch:37: trailing whitespace.\n    \n/patches/tests.patch:50: trailing whitespace.\n    \n/patches/tests.patch:60: trailing whitespace.\n    \nwarning: squelched 6 whitespace errors\nwarning: 11 lines add whitespace errors.\n",
         "noop_is_valid": true
       },
       "oracle": {
         "exit_code": 0,
         "parsed": {
           "statuses": {
-            "tests/test_automatic_methods.py::test_automatic_methods_param": "PASSED",
-            "tests/test_automatic_methods.py::test_automatic_methods_attr": "PASSED",
-            "tests/test_automatic_methods.py::test_automatic_methods_options_override": "PASSED",
-            "tests/test_automatic_methods.py::test_automatic_methods_no_options": "PASSED"
+            "tests/test_exclude_methods.py::test_exclude_methods_route": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_methods_add_url_rule": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_methods_attribute": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_methods_precedence": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_methods_case_insensitivity": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_automatic_head": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_automatic_options": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_methods_none": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_methods_empty": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_methods_not_in_rule": "PASSED"
           },
-          "passed_count": 4,
+          "passed_count": 10,
           "failed_count": 0,
           "skipped_count": 0,
           "error_count": 0,
           "expected": [
-            "test_automatic_methods_param",
-            "test_automatic_methods_attr",
-            "test_automatic_methods_options_override",
-            "test_automatic_methods_no_options"
+            "test_exclude_methods_route",
+            "test_exclude_methods_add_url_rule",
+            "test_exclude_methods_attribute",
+            "test_exclude_methods_precedence",
+            "test_exclude_methods_case_insensitivity",
+            "test_exclude_automatic_head",
+            "test_exclude_automatic_options",
+            "test_exclude_methods_none",
+            "test_exclude_methods_empty",
+            "test_exclude_methods_not_in_rule"
           ],
           "matched": [
             [
-              "test_automatic_methods_param",
-              "tests/test_automatic_methods.py::test_automatic_methods_param",
+              "test_exclude_methods_route",
+              "tests/test_exclude_methods.py::test_exclude_methods_route",
               "PASSED"
             ],
             [
-              "test_automatic_methods_attr",
-              "tests/test_automatic_methods.py::test_automatic_methods_attr",
+              "test_exclude_methods_add_url_rule",
+              "tests/test_exclude_methods.py::test_exclude_methods_add_url_rule",
               "PASSED"
             ],
             [
-              "test_automatic_methods_options_override",
-              "tests/test_automatic_methods.py::test_automatic_methods_options_override",
+              "test_exclude_methods_attribute",
+              "tests/test_exclude_methods.py::test_exclude_methods_attribute",
               "PASSED"
             ],
             [
-              "test_automatic_methods_no_options",
-              "tests/test_automatic_methods.py::test_automatic_methods_no_options",
+              "test_exclude_methods_precedence",
+              "tests/test_exclude_methods.py::test_exclude_methods_precedence",
+              "PASSED"
+            ],
+            [
+              "test_exclude_methods_case_insensitivity",
+              "tests/test_exclude_methods.py::test_exclude_methods_case_insensitivity",
+              "PASSED"
+            ],
+            [
+              "test_exclude_automatic_head",
+              "tests/test_exclude_methods.py::test_exclude_automatic_head",
+              "PASSED"
+            ],
+            [
+              "test_exclude_automatic_options",
+              "tests/test_exclude_methods.py::test_exclude_automatic_options",
+              "PASSED"
+            ],
+            [
+              "test_exclude_methods_none",
+              "tests/test_exclude_methods.py::test_exclude_methods_none",
+              "PASSED"
+            ],
+            [
+              "test_exclude_methods_empty",
+              "tests/test_exclude_methods.py::test_exclude_methods_empty",
+              "PASSED"
+            ],
+            [
+              "test_exclude_methods_not_in_rule",
+              "tests/test_exclude_methods.py::test_exclude_methods_not_in_rule",
               "PASSED"
             ]
           ],
           "missing": [],
           "all_expected_passed": true
         },
-        "output_tail": "HEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_automatic_methods.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 4 items\n\ntests/test_automatic_methods.py::test_automatic_methods_param PASSED     [ 25%]\ntests/test_automatic_methods.py::test_automatic_methods_attr PASSED      [ 50%]\ntests/test_automatic_methods.py::test_automatic_methods_options_override PASSED [ 75%]\ntests/test_automatic_methods.py::test_automatic_methods_no_options PASSED [100%]\n\n============================== 4 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_automatic_methods.py\n/patches/feature.patch:27: trailing whitespace.\n                if \"OPTIONS\" in {m.upper() for m in automatic_methods}: \nwarning: 1 line adds whitespace errors.\n/patches/tests.patch:17: trailing whitespace.\n    \n/patches/tests.patch:20: trailing whitespace.\n    \n/patches/tests.patch:36: trailing whitespace.\n    \n/patches/tests.patch:48: trailing whitespace.\n    \nwarning: 4 lines add whitespace errors.\n",
+        "output_tail": "patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_exclude_methods.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 10 items\n\ntests/test_exclude_methods.py::test_exclude_methods_route PASSED         [ 10%]\ntests/test_exclude_methods.py::test_exclude_methods_add_url_rule PASSED  [ 20%]\ntests/test_exclude_methods.py::test_exclude_methods_attribute PASSED     [ 30%]\ntests/test_exclude_methods.py::test_exclude_methods_precedence PASSED    [ 40%]\ntests/test_exclude_methods.py::test_exclude_methods_case_insensitivity PASSED [ 50%]\ntests/test_exclude_methods.py::test_exclude_automatic_head PASSED        [ 60%]\ntests/test_exclude_methods.py::test_exclude_automatic_options PASSED     [ 70%]\ntests/test_exclude_methods.py::test_exclude_methods_none PASSED          [ 80%]\ntests/test_exclude_methods.py::test_exclude_methods_empty PASSED         [ 90%]\ntests/test_exclude_methods.py::test_exclude_methods_not_in_rule PASSED   [100%]\n\n============================== 10 passed in 0.06s ==============================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_exclude_methods.py\n/patches/tests.patch:15: trailing whitespace.\n    \n/patches/tests.patch:25: trailing whitespace.\n    \n/patches/tests.patch:37: trailing whitespace.\n    \n/patches/tests.patch:50: trailing whitespace.\n    \n/patches/tests.patch:60: trailing whitespace.\n    \nwarning: squelched 6 whitespace errors\nwarning: 11 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
       "verdict": true
@@ -971,7 +1198,7 @@
       "conflicted_files": [
         "src/flask/sansio/app.py"
       ],
-      "output_tail": "BASE_SHA=d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flask/sansio/app.py ---\n            )\n\n<<<<<<< HEAD\n        if callable(provide_automatic_options):\n            provide_automatic_options = provide_automatic_options(self, methods)\n\n        if provide_automatic_options is None:\n            provide_automatic_options = (\n                \"OPTIONS\" not in methods and self.config[\"PROVIDE_AUTOMATIC_OPTIONS\"]\n            )\n=======\n            if provide_automatic_options is None:\n                provide_automatic_options = (\n                    \"OPTIONS\" not in methods\n                    and self.config[\"PROVIDE_AUTOMATIC_OPTIONS\"]\n                )\n>>>>>>> __f1\n\n        if provide_automatic_options:\n            required_methods.add(\"OPTIONS\")\n\n        # Add the required methods now.\n        methods |= required_methods\n\n        rule_obj = self.url_rule_class(rule, methods=methods, **options)\n        rule_obj.provide_automatic_options = provide_automatic_options  # type: ignore[attr-defined]\n\n        self.url_map.add(rule_obj)\n        if view_func is not None:\n            old_func = self.view_functions.get(endpoint)\n            if old_func is not None and old_func != view_func:\n                raise AssertionError(\n                    \"View function mapping is overwriting an existing\"\n                    f\" endpoint function: {endpoint}\"\n                )\n            self.view_functions[endpoint] = view_func\n\n    @t.overload\n    def template_filter(self, name: T_template_filter) -> T_template_filter: ...\n    @t.overload\n    def template_filter(\n        self, name: str | None = None\n    ) -> t.Callable[[T_template_filter], T_template_filter]: ...\n    @setupmethod\n    def template_filter(\n        self, name: T_template_filter | str | None = None\n    ) -> T_template_filter | t.Callable[[T_template_filter], T_template_filter]:\n        \"\"\"Decorate a function to register it as a custom Jinja filter. The name\n        is optional. The decorator may be used without parentheses.\n\n        .. code-block:: python\n\n            @app.template_filter(\"reverse\")\n--- END_FILE ---\n"
+      "output_tail": "BASE_SHA=d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flask/sansio/app.py ---\n            )\n\n<<<<<<< HEAD\n        if strict_methods:\n            provide_automatic_options = False\n        elif provide_automatic_options is None:\n            if \"OPTIONS\" not in methods and self.config[\"PROVIDE_AUTOMATIC_OPTIONS\"]:\n                provide_automatic_options = True\n                required_methods.add(\"OPTIONS\")\n            else:\n                provide_automatic_options = False\n=======\n            if provide_automatic_options is None:\n                provide_automatic_options = (\n                    \"OPTIONS\" not in methods\n                    and self.config[\"PROVIDE_AUTOMATIC_OPTIONS\"]\n                )\n\n        if provide_automatic_options:\n            required_methods.add(\"OPTIONS\")\n>>>>>>> __f1\n\n        # Add the required methods now.\n        methods |= required_methods\n\n        rule_obj = self.url_rule_class(rule, methods=methods, **options)\n        if strict_methods:\n            rule_obj.methods = original_methods\n        rule_obj.provide_automatic_options = provide_automatic_options  # type: ignore[attr-defined]\n\n        self.url_map.add(rule_obj)\n        if view_func is not None:\n            old_func = self.view_functions.get(endpoint)\n            if old_func is not None and old_func != view_func:\n                raise AssertionError(\n                    \"View function mapping is overwriting an existing\"\n                    f\" endpoint function: {endpoint}\"\n                )\n            self.view_functions[endpoint] = view_func\n\n    @t.overload\n    def template_filter(self, name: T_template_filter) -> T_template_filter: ...\n    @t.overload\n    def template_filter(\n        self, name: str | None = None\n    ) -> t.Callable[[T_template_filter], T_template_filter]: ...\n    @setupmethod\n    def template_filter(\n        self, name: T_template_filter | str | None = None\n    ) -> T_template_filter | t.Callable[[T_template_filter], T_template_filter]:\n        \"\"\"Decorate a function to register it as a custom Jinja filter. The name\n        is optional. The decorator may be used without parentheses.\n\n--- END_FILE ---\n"
     },
     {
       "pair": [
@@ -982,18 +1209,16 @@
       "conflicted_files": [
         "src/flask/sansio/app.py"
       ],
-      "output_tail": "BASE_SHA=d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flask/sansio/app.py ---\n            )\n\n<<<<<<< HEAD\n        if provide_automatic_methods is None:\n            provide_automatic_methods = getattr(\n                view_func, \"provide_automatic_methods\", self.config.get(\"AUTOMATIC_METHODS\")\n            )\n\n        if provide_automatic_methods is not None:\n            required_methods.update(m.upper() for m in provide_automatic_methods)\n\n        if provide_automatic_options is None:\n            if \"OPTIONS\" not in methods and self.config[\"PROVIDE_AUTOMATIC_OPTIONS\"]:\n                provide_automatic_options = True\n                required_methods.add(\"OPTIONS\")\n            else:\n                provide_automatic_options = False\n=======\n            if provide_automatic_options is None:\n                provide_automatic_options = (\n                    \"OPTIONS\" not in methods\n                    and self.config[\"PROVIDE_AUTOMATIC_OPTIONS\"]\n                )\n\n        if provide_automatic_options:\n            required_methods.add(\"OPTIONS\")\n>>>>>>> __f1\n\n        # Add the required methods now.\n        methods |= required_methods\n\n        rule_obj = self.url_rule_class(rule, methods=methods, **options)\n        rule_obj.provide_automatic_options = provide_automatic_options  # type: ignore[attr-defined]\n\n        self.url_map.add(rule_obj)\n        if view_func is not None:\n            old_func = self.view_functions.get(endpoint)\n            if old_func is not None and old_func != view_func:\n                raise AssertionError(\n                    \"View function mapping is overwriting an existing\"\n                    f\" endpoint function: {endpoint}\"\n                )\n            self.view_functions[endpoint] = view_func\n\n    @t.overload\n    def template_filter(self, name: T_template_filter) -> T_template_filter: ...\n    @t.overload\n    def template_filter(\n        self, name: str | None = None\n    ) -> t.Callable[[T_template_filter], T_template_filter]: ...\n    @setupmethod\n    def template_filter(\n        self, name: T_template_filter | str | None = None\n--- END_FILE ---\n"
+      "output_tail": "BASE_SHA=d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flask/sansio/app.py ---\n            )\n\n<<<<<<< HEAD\n        if provide_automatic_head is None:\n            provide_automatic_head = getattr(\n                view_func, \"provide_automatic_head\", None\n            )\n\n        if provide_automatic_head is None:\n            provide_automatic_head = self.config[\"PROVIDE_AUTOMATIC_HEAD\"]\n\n        if provide_automatic_options is None:\n            if \"OPTIONS\" not in methods and self.config[\"PROVIDE_AUTOMATIC_OPTIONS\"]:\n                provide_automatic_options = True\n                required_methods.add(\"OPTIONS\")\n            else:\n                provide_automatic_options = False\n=======\n            if provide_automatic_options is None:\n                provide_automatic_options = (\n                    \"OPTIONS\" not in methods\n                    and self.config[\"PROVIDE_AUTOMATIC_OPTIONS\"]\n                )\n\n        if provide_automatic_options:\n            required_methods.add(\"OPTIONS\")\n>>>>>>> __f1\n\n        # Add the required methods now.\n        methods |= required_methods\n\n        rule_obj = self.url_rule_class(rule, methods=methods, **options)\n\n        if provide_automatic_head is not None:\n            if provide_automatic_head:\n                if \"GET\" in rule_obj.methods and \"HEAD\" not in rule_obj.methods:\n                    rule_obj.methods.add(\"HEAD\")\n            elif \"HEAD\" in rule_obj.methods and \"HEAD\" not in methods:\n                rule_obj.methods.remove(\"HEAD\")\n\n        rule_obj.provide_automatic_options = provide_automatic_options  # type: ignore[attr-defined]\n\n        self.url_map.add(rule_obj)\n        if view_func is not None:\n            old_func = self.view_functions.get(endpoint)\n            if old_func is not None and old_func != view_func:\n                raise AssertionError(\n                    \"View function mapping is overwriting an existing\"\n                    f\" endpoint function: {endpoint}\"\n                )\n            self.view_functions[endpoint] = view_func\n\n    @t.overload\n--- END_FILE ---\n"
     },
     {
       "pair": [
         1,
         4
       ],
-      "has_conflict": true,
-      "conflicted_files": [
-        "src/flask/sansio/app.py"
-      ],
-      "output_tail": "BASE_SHA=d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9\n/patches/f2.patch:27: trailing whitespace.\n                if \"OPTIONS\" in {m.upper() for m in automatic_methods}: \nwarning: 1 line adds whitespace errors.\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flask/sansio/app.py ---\n        required_methods: set[str] = set(getattr(view_func, \"required_methods\", ()))\n\n<<<<<<< HEAD\n        # starting with Flask 0.8 the view_func object can disable and\n        # force-enable the automatic options handling.\n        if automatic_methods is None:\n            automatic_methods = getattr(view_func, \"automatic_methods\", None)\n        if automatic_methods is not None:\n            required_methods.update(m.upper() for m in automatic_methods)\n=======\n>>>>>>> __f1\n        if provide_automatic_options is None:\n            provide_automatic_options = getattr(view_func, \"provide_automatic_options\", None)\n            if provide_automatic_options is None and automatic_methods is not None:\n                if \"OPTIONS\" in {m.upper() for m in automatic_methods}: \n                    provide_automatic_options = True\n\n            if provide_automatic_options is None:\n                provide_automatic_options = (\n                    \"OPTIONS\" not in methods\n                    and self.config[\"PROVIDE_AUTOMATIC_OPTIONS\"]\n                )\n\n        if provide_automatic_options:\n            required_methods.add(\"OPTIONS\")\n\n        # Add the required methods now.\n        methods |= required_methods\n\n        rule_obj = self.url_rule_class(rule, methods=methods, **options)\n        rule_obj.provide_automatic_options = provide_automatic_options  # type: ignore[attr-defined]\n\n        self.url_map.add(rule_obj)\n        if view_func is not None:\n            old_func = self.view_functions.get(endpoint)\n            if old_func is not None and old_func != view_func:\n                raise AssertionError(\n                    \"View function mapping is overwriting an existing\"\n                    f\" endpoint function: {endpoint}\"\n                )\n            self.view_functions[endpoint] = view_func\n\n    @t.overload\n    def template_filter(self, name: T_template_filter) -> T_template_filter: ...\n    @t.overload\n    def template_filter(\n        self, name: str | None = None\n    ) -> t.Callable[[T_template_filter], T_template_filter]: ...\n    @setupmethod\n    def template_filter(\n        self, name: T_template_filter | str | None = None\n    ) -> T_template_filter | t.Callable[[T_template_filter], T_template_filter]:\n        \"\"\"Decorate a function to register it as a custom Jinja filter. The name\n--- END_FILE ---\n"
+      "has_conflict": false,
+      "conflicted_files": [],
+      "output_tail": "BASE_SHA=d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9\nMERGE_CLEAN\n"
     },
     {
       "pair": [
@@ -1002,9 +1227,10 @@
       ],
       "has_conflict": true,
       "conflicted_files": [
-        "src/flask/sansio/app.py"
+        "src/flask/sansio/app.py",
+        "src/flask/sansio/scaffold.py"
       ],
-      "output_tail": "w_func object knows its\n        # methods we can use that instead.  If neither exists, we go with\n        # a tuple of only ``GET`` as default.\n        if methods is None:\n            methods = getattr(view_func, \"methods\", None) or (\"GET\",)\n        if isinstance(methods, str):\n            raise TypeError(\n                \"Allowed methods must be a list of strings, for\"\n                ' example: @app.route(..., methods=[\"POST\"])'\n            )\n        methods = {item.upper() for item in methods}\n\n        # Methods that should always be added\n        required_methods: set[str] = set(getattr(view_func, \"required_methods\", ()))\n\n        # starting with Flask 0.8 the view_func object can disable and\n        # force-enable the automatic options handling.\n        if provide_automatic_options is None:\n            provide_automatic_options = getattr(\n                view_func, \"provide_automatic_options\", None\n            )\n\n<<<<<<< HEAD\n        if provide_automatic_methods is None:\n            provide_automatic_methods = getattr(\n                view_func, \"provide_automatic_methods\", self.config.get(\"AUTOMATIC_METHODS\")\n            )\n\n        if provide_automatic_methods is not None:\n            required_methods.update(m.upper() for m in provide_automatic_methods)\n=======\n        if callable(provide_automatic_options):\n            provide_automatic_options = provide_automatic_options(self, methods)\n>>>>>>> __f1\n\n        if provide_automatic_options is None:\n            provide_automatic_options = (\n                \"OPTIONS\" not in methods and self.config[\"PROVIDE_AUTOMATIC_OPTIONS\"]\n            )\n\n        if provide_automatic_options:\n            required_methods.add(\"OPTIONS\")\n\n        # Add the required methods now.\n        methods |= required_methods\n\n        rule_obj = self.url_rule_class(rule, methods=methods, **options)\n        rule_obj.provide_automatic_options = provide_automatic_options  # type: ignore[attr-defined]\n\n        self.url_map.add(rule_obj)\n        if view_func is not None:\n            old_func = self.view_functions.get(endpoint)\n            if old_func is not None and old_func != view_func:\n                raise AssertionError(\n                    \"View function mapping is overwriting an existing\"\n                    f\" endpoint function: {endpoint}\"\n                )\n            self.view_functions[endpoint] = view_func\n\n    @t.overload\n    def template_filter(self, name: T_template_filter) -> T_template_filter: ...\n    @t.overload\n    def template_filter(\n        self, name: str | None = None\n    ) -> t.Callable[[T_template_filter], T_template_filter]: ...\n    @setupmethod\n    def template_filter(\n        self, name: T_template_filter | str | None = None\n    ) -> T_template_filter | t.Callable[[T_template_filter], T_template_filter]:\n        \"\"\"Decorate a function to register it as a custom Jinja filter. The name\n        is optional. The decorator may be used without parentheses.\n\n        .. code-block:: python\n--- END_FILE ---\n"
+      "output_tail": "ting an existing\"\n                    f\" endpoint function: {endpoint}\"\n                )\n            self.view_functions[endpoint] = view_func\n\n    @t.overload\n    def template_filter(self, name: T_template_filter) -> T_template_filter: ...\n    @t.overload\n    def template_filter(\n        self, name: str | None = None\n    ) -> t.Callable[[T_template_filter], T_template_filter]: ...\n    @setupmethod\n    def template_filter(\n        self, name: T_template_filter | str | None = None\n    ) -> T_template_filter | t.Callable[[T_template_filter], T_template_filter]:\n        \"\"\"Decorate a function to register it as a custom Jinja filter. The name\n        is optional. The decorator may be used without parentheses.\n\n        .. code-block:: python\n\n            @app.template_filter(\"reverse\")\n            def reverse_filter(s):\n                return reversed(s)\n\n        The :meth:`add_template_filter` method may be used to register a\n        function later rather than decorating.\n\n        :param name: The name to register the filter as. If not given, uses the\n            function's name.\n        \"\"\"\n        if callable(name):\n--- END_FILE ---\n--- CONFLICT_FILE: src/flask/sansio/scaffold.py ---\n        view_func: ft.RouteCallable | None = None,\n        provide_automatic_options: bool | None = None,\n<<<<<<< HEAD\n        provide_automatic_head: bool | None = None,\n=======\n        strict_methods: bool | None = None,\n>>>>>>> __f1\n        **options: t.Any,\n    ) -> None:\n        \"\"\"Register a rule for routing incoming requests and building\n        URLs. The :meth:`route` decorator is a shortcut to call this\n        with the ``view_func`` argument. These are equivalent:\n\n        .. code-block:: python\n\n            @app.route(\"/\")\n            def index():\n                ...\n\n        .. code-block:: python\n\n            def index():\n                ...\n\n            app.add_url_rule(\"/\", view_func=index)\n\n        See :ref:`url-route-registrations`.\n\n        The endpoint name for the route defaults to the name of the view\n        function if the ``endpoint`` parameter isn't passed. An error\n        will be raised if a function has already been registered for the\n        endpoint.\n\n        The ``methods`` parameter defaults to ``[\"GET\"]``. ``HEAD`` is\n        always added automatically, and ``OPTIONS`` is added\n        automatically by default.\n\n        ``view_func`` does not necessarily need to be passed, but if the\n        rule should participate in routing an endpoint name must be\n        associated with a view function at some point with the\n        :meth:`endpoint` decorator.\n\n        .. code-block:: python\n\n            app.add_url_rule(\"/\", endpoint=\"index\")\n\n            @app.endpoint(\"index\")\n            def index():\n                ...\n\n        If ``view_func`` has a ``required_methods`` attribute, those\n        methods are added to the passed and automatic methods. If it\n        has a ``provide_automatic_methods`` attribute, it is used as the\n--- END_FILE ---\n"
     },
     {
       "pair": [
@@ -1013,9 +1239,10 @@
       ],
       "has_conflict": true,
       "conflicted_files": [
-        "src/flask/sansio/app.py"
+        "src/flask/sansio/app.py",
+        "src/flask/sansio/scaffold.py"
       ],
-      "output_tail": "BASE_SHA=d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9\n/patches/f2.patch:27: trailing whitespace.\n                if \"OPTIONS\" in {m.upper() for m in automatic_methods}: \nwarning: 1 line adds whitespace errors.\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flask/sansio/app.py ---\n        endpoint: str | None = None,\n        view_func: ft.RouteCallable | None = None,\n<<<<<<< HEAD\n        provide_automatic_options: bool | None = None,\n        automatic_methods: t.Iterable[str] | None = None,\n=======\n        provide_automatic_options: bool | t.Callable[[t.Any, t.Collection[str]], bool] | None = None,\n>>>>>>> __f1\n        **options: t.Any,\n    ) -> None:\n        if endpoint is None:\n            endpoint = _endpoint_from_view_func(view_func)  # type: ignore\n        options[\"endpoint\"] = endpoint\n        methods = options.pop(\"methods\", None)\n\n        # if the methods are not given and the view_func object knows its\n        # methods we can use that instead.  If neither exists, we go with\n        # a tuple of only ``GET`` as default.\n        if methods is None:\n            methods = getattr(view_func, \"methods\", None) or (\"GET\",)\n        if isinstance(methods, str):\n            raise TypeError(\n                \"Allowed methods must be a list of strings, for\"\n                ' example: @app.route(..., methods=[\"POST\"])'\n            )\n        methods = {item.upper() for item in methods}\n\n        # Methods that should always be added\n        required_methods: set[str] = set(getattr(view_func, \"required_methods\", ()))\n\n        # starting with Flask 0.8 the view_func object can disable and\n        # force-enable the automatic options handling.\n        if automatic_methods is None:\n            automatic_methods = getattr(view_func, \"automatic_methods\", None)\n        if automatic_methods is not None:\n            required_methods.update(m.upper() for m in automatic_methods)\n        if provide_automatic_options is None:\n            provide_automatic_options = getattr(view_func, \"provide_automatic_options\", None)\n            if provide_automatic_options is None and automatic_methods is not None:\n                if \"OPTIONS\" in {m.upper() for m in automatic_methods}: \n                    provide_automatic_options = True\n\n        if callable(provide_automatic_options):\n            provide_automatic_options = provide_automatic_options(self, methods)\n\n        if provide_automatic_options is None:\n            provide_automatic_options = (\n                \"OPTIONS\" not in methods and self.config[\"PROVIDE_AUTOMATIC_OPTIONS\"]\n            )\n\n        if provide_automatic_options:\n            required_methods.add(\"OPTIONS\")\n\n--- END_FILE ---\n"
+      "output_tail": "   methods = {item.upper() for item in methods}\n        original_methods = set(methods)\n\n        if exclude_methods is None:\n            exclude_methods = getattr(view_func, \"exclude_methods\", None)\n\n        if exclude_methods is not None:\n            exclude_methods = {item.upper() for item in exclude_methods}\n\n        # Methods that should always be added\n        if strict_methods is None:\n            strict_methods = getattr(view_func, \"strict_methods\", False)\n\n        required_methods: set[str] = set()\n\n        if not strict_methods:\n            required_methods.update(getattr(view_func, \"required_methods\", ()))\n\n        # starting with Flask 0.8 the view_func object can disable and\n        # force-enable the automatic options handling.\n        if provide_automatic_options is None:\n            provide_automatic_options = getattr(\n                view_func, \"provide_automatic_options\", None\n            )\n\n        if strict_methods:\n            provide_automatic_options = False\n        elif provide_automatic_options is None:\n            if \"OPTIONS\" not in methods and self.config[\"PROVIDE_AUTOMATIC_OPTIONS\"]:\n--- END_FILE ---\n--- CONFLICT_FILE: src/flask/sansio/scaffold.py ---\n        view_func: ft.RouteCallable | None = None,\n        provide_automatic_options: bool | None = None,\n<<<<<<< HEAD\n        exclude_methods: t.Iterable[str] | None = None,\n=======\n        strict_methods: bool | None = None,\n>>>>>>> __f1\n        **options: t.Any,\n    ) -> None:\n        \"\"\"Register a rule for routing incoming requests and building\n        URLs. The :meth:`route` decorator is a shortcut to call this\n        with the ``view_func`` argument. These are equivalent:\n\n        .. code-block:: python\n\n            @app.route(\"/\")\n            def index():\n                ...\n\n        .. code-block:: python\n\n            def index():\n                ...\n\n            app.add_url_rule(\"/\", view_func=index)\n\n        See :ref:`url-route-registrations`.\n\n        The endpoint name for the route defaults to the name of the view\n        function if the ``endpoint`` parameter isn't passed. An error\n        will be raised if a function has already been registered for the\n        endpoint.\n\n        The ``methods`` parameter defaults to ``[\"GET\"]``. ``HEAD`` is\n        always added automatically, and ``OPTIONS`` is added\n        automatically by default.\n\n        ``view_func`` does not necessarily need to be passed, but if the\n        rule should participate in routing an endpoint name must be\n        associated with a view function at some point with the\n        :meth:`endpoint` decorator.\n\n        .. code-block:: python\n\n            app.add_url_rule(\"/\", endpoint=\"index\")\n\n            @app.endpoint(\"index\")\n            def index():\n                ...\n\n        If ``view_func`` has a ``required_methods`` attribute, those\n        methods are added to the passed and automatic methods. If it\n        has a ``provide_automatic_methods`` attribute, it is used as the\n--- END_FILE ---\n"
     },
     {
       "pair": [
@@ -1024,9 +1251,10 @@
       ],
       "has_conflict": true,
       "conflicted_files": [
-        "src/flask/sansio/app.py"
+        "src/flask/sansio/app.py",
+        "src/flask/sansio/scaffold.py"
       ],
-      "output_tail": "BASE_SHA=d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9\n/patches/f2.patch:27: trailing whitespace.\n                if \"OPTIONS\" in {m.upper() for m in automatic_methods}: \nwarning: 1 line adds whitespace errors.\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flask/sansio/app.py ---\n        view_func: ft.RouteCallable | None = None,\n        provide_automatic_options: bool | None = None,\n<<<<<<< HEAD\n        automatic_methods: t.Iterable[str] | None = None,\n=======\n        provide_automatic_methods: t.Iterable[str] | None = None,\n>>>>>>> __f1\n        **options: t.Any,\n    ) -> None:\n        if endpoint is None:\n            endpoint = _endpoint_from_view_func(view_func)  # type: ignore\n        options[\"endpoint\"] = endpoint\n        methods = options.pop(\"methods\", None)\n\n        # if the methods are not given and the view_func object knows its\n        # methods we can use that instead.  If neither exists, we go with\n        # a tuple of only ``GET`` as default.\n        if methods is None:\n            methods = getattr(view_func, \"methods\", None) or (\"GET\",)\n        if isinstance(methods, str):\n            raise TypeError(\n                \"Allowed methods must be a list of strings, for\"\n                ' example: @app.route(..., methods=[\"POST\"])'\n            )\n        methods = {item.upper() for item in methods}\n\n        # Methods that should always be added\n        required_methods: set[str] = set(getattr(view_func, \"required_methods\", ()))\n\n        # starting with Flask 0.8 the view_func object can disable and\n        # force-enable the automatic options handling.\n        if automatic_methods is None:\n            automatic_methods = getattr(view_func, \"automatic_methods\", None)\n        if automatic_methods is not None:\n            required_methods.update(m.upper() for m in automatic_methods)\n        if provide_automatic_options is None:\n            provide_automatic_options = getattr(view_func, \"provide_automatic_options\", None)\n            if provide_automatic_options is None and automatic_methods is not None:\n                if \"OPTIONS\" in {m.upper() for m in automatic_methods}: \n                    provide_automatic_options = True\n\n        if provide_automatic_methods is None:\n            provide_automatic_methods = getattr(\n                view_func, \"provide_automatic_methods\", self.config.get(\"AUTOMATIC_METHODS\")\n            )\n\n        if provide_automatic_methods is not None:\n            required_methods.update(m.upper() for m in provide_automatic_methods)\n\n        if provide_automatic_options is None:\n            if \"OPTIONS\" not in methods and self.config[\"PROVIDE_AUTOMATIC_OPTIONS\"]:\n                provide_automatic_options = True\n                required_methods.add(\"OPTIONS\")\n--- END_FILE ---\n"
+      "output_tail": "ds}\n\n        if exclude_methods is None:\n            exclude_methods = getattr(view_func, \"exclude_methods\", None)\n\n        if exclude_methods is not None:\n            exclude_methods = {item.upper() for item in exclude_methods}\n\n        # Methods that should always be added\n        required_methods: set[str] = set(getattr(view_func, \"required_methods\", ()))\n\n        # starting with Flask 0.8 the view_func object can disable and\n        # force-enable the automatic options handling.\n        if provide_automatic_options is None:\n            provide_automatic_options = getattr(\n                view_func, \"provide_automatic_options\", None\n            )\n\n        if provide_automatic_head is None:\n            provide_automatic_head = getattr(\n                view_func, \"provide_automatic_head\", None\n            )\n\n        if provide_automatic_head is None:\n            provide_automatic_head = self.config[\"PROVIDE_AUTOMATIC_HEAD\"]\n\n        if provide_automatic_options is None:\n            if \"OPTIONS\" not in methods and self.config[\"PROVIDE_AUTOMATIC_OPTIONS\"]:\n                provide_automatic_options = True\n--- END_FILE ---\n--- CONFLICT_FILE: src/flask/sansio/scaffold.py ---\n        view_func: ft.RouteCallable | None = None,\n        provide_automatic_options: bool | None = None,\n<<<<<<< HEAD\n        exclude_methods: t.Iterable[str] | None = None,\n=======\n        provide_automatic_head: bool | None = None,\n>>>>>>> __f1\n        **options: t.Any,\n    ) -> None:\n        \"\"\"Register a rule for routing incoming requests and building\n        URLs. The :meth:`route` decorator is a shortcut to call this\n        with the ``view_func`` argument. These are equivalent:\n\n        .. code-block:: python\n\n            @app.route(\"/\")\n            def index():\n                ...\n\n        .. code-block:: python\n\n            def index():\n                ...\n\n            app.add_url_rule(\"/\", view_func=index)\n\n        See :ref:`url-route-registrations`.\n\n        The endpoint name for the route defaults to the name of the view\n        function if the ``endpoint`` parameter isn't passed. An error\n        will be raised if a function has already been registered for the\n        endpoint.\n\n        The ``methods`` parameter defaults to ``[\"GET\"]``. ``HEAD`` is\n        always added automatically, and ``OPTIONS`` is added\n        automatically by default.\n\n        ``view_func`` does not necessarily need to be passed, but if the\n        rule should participate in routing an endpoint name must be\n        associated with a view function at some point with the\n        :meth:`endpoint` decorator.\n\n        .. code-block:: python\n\n            app.add_url_rule(\"/\", endpoint=\"index\")\n\n            @app.endpoint(\"index\")\n            def index():\n                ...\n\n        If ``view_func`` has a ``required_methods`` attribute, those\n        methods are added to the passed and automatic methods. If it\n        has a ``provide_automatic_methods`` attribute, it is used as the\n--- END_FILE ---\n"
     }
   ],
   "combined": {
@@ -1362,169 +1590,291 @@
           "missing": [],
           "all_expected_passed": true
         },
-        "output_tail": "                    [ 96%]\ntests/test_views.py::test_view_provide_automatic_options_attr_disable PASSED [ 96%]\ntests/test_views.py::test_view_provide_automatic_options_attr_enable PASSED [ 96%]\ntests/test_views.py::test_provide_automatic_options_method_disable PASSED [ 97%]\ntests/test_views.py::test_implicit_head PASSED                           [ 97%]\ntests/test_views.py::test_explicit_head PASSED                           [ 98%]\ntests/test_views.py::test_endpoint_override PASSED                       [ 98%]\ntests/test_views.py::test_methods_var_inheritance PASSED                 [ 98%]\ntests/test_views.py::test_multiple_inheritance PASSED                    [ 99%]\ntests/test_views.py::test_remove_method_from_parent PASSED               [ 99%]\ntests/test_views.py::test_init_once PASSED                               [100%]\n\n======================== 262 passed, 3 skipped in 1.29s ========================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_apps/blueprintapp/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/admin/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/frontend/__pycache__/\nRemoving tests/test_apps/cliapp/__pycache__/\nRemoving tests/test_apps/helloworld/__pycache__/\n"
+        "output_tail": "                    [ 96%]\ntests/test_views.py::test_view_provide_automatic_options_attr_disable PASSED [ 96%]\ntests/test_views.py::test_view_provide_automatic_options_attr_enable PASSED [ 96%]\ntests/test_views.py::test_provide_automatic_options_method_disable PASSED [ 97%]\ntests/test_views.py::test_implicit_head PASSED                           [ 97%]\ntests/test_views.py::test_explicit_head PASSED                           [ 98%]\ntests/test_views.py::test_endpoint_override PASSED                       [ 98%]\ntests/test_views.py::test_methods_var_inheritance PASSED                 [ 98%]\ntests/test_views.py::test_multiple_inheritance PASSED                    [ 99%]\ntests/test_views.py::test_remove_method_from_parent PASSED               [ 99%]\ntests/test_views.py::test_init_once PASSED                               [100%]\n\n======================== 262 passed, 3 skipped in 1.22s ========================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_apps/blueprintapp/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/admin/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/frontend/__pycache__/\nRemoving tests/test_apps/cliapp/__pycache__/\nRemoving tests/test_apps/helloworld/__pycache__/\n"
       },
       "2": {
         "passed": true,
         "exit_code": 0,
         "expected": [
-          "test_provide_automatic_options_callable",
-          "test_provide_automatic_options_callable_on_view_func",
-          "test_provide_automatic_options_callable_receives_app"
+          "test_strict_methods_default",
+          "test_strict_methods_true",
+          "test_strict_methods_attribute",
+          "test_strict_methods_wins_over_options_true",
+          "test_strict_methods_post_only",
+          "test_strict_methods_false_overrides_attribute",
+          "test_strict_methods_no_methods_given",
+          "test_strict_methods_ignores_required_methods"
         ],
         "parsed": {
           "statuses": {
-            "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable": "PASSED",
-            "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_on_view_func": "PASSED",
-            "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_receives_app": "PASSED"
+            "tests/test_strict_methods.py::test_strict_methods_default": "PASSED",
+            "tests/test_strict_methods.py::test_strict_methods_true": "PASSED",
+            "tests/test_strict_methods.py::test_strict_methods_attribute": "PASSED",
+            "tests/test_strict_methods.py::test_strict_methods_wins_over_options_true": "PASSED",
+            "tests/test_strict_methods.py::test_strict_methods_post_only": "PASSED",
+            "tests/test_strict_methods.py::test_strict_methods_false_overrides_attribute": "PASSED",
+            "tests/test_strict_methods.py::test_strict_methods_no_methods_given": "PASSED",
+            "tests/test_strict_methods.py::test_strict_methods_ignores_required_methods": "PASSED"
           },
-          "passed_count": 3,
+          "passed_count": 8,
           "failed_count": 0,
           "skipped_count": 0,
           "error_count": 0,
           "expected": [
-            "test_provide_automatic_options_callable",
-            "test_provide_automatic_options_callable_on_view_func",
-            "test_provide_automatic_options_callable_receives_app"
+            "test_strict_methods_default",
+            "test_strict_methods_true",
+            "test_strict_methods_attribute",
+            "test_strict_methods_wins_over_options_true",
+            "test_strict_methods_post_only",
+            "test_strict_methods_false_overrides_attribute",
+            "test_strict_methods_no_methods_given",
+            "test_strict_methods_ignores_required_methods"
           ],
           "matched": [
             [
-              "test_provide_automatic_options_callable",
-              "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable",
+              "test_strict_methods_default",
+              "tests/test_strict_methods.py::test_strict_methods_default",
               "PASSED"
             ],
             [
-              "test_provide_automatic_options_callable_on_view_func",
-              "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_on_view_func",
+              "test_strict_methods_true",
+              "tests/test_strict_methods.py::test_strict_methods_true",
               "PASSED"
             ],
             [
-              "test_provide_automatic_options_callable_receives_app",
-              "tests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_receives_app",
+              "test_strict_methods_attribute",
+              "tests/test_strict_methods.py::test_strict_methods_attribute",
+              "PASSED"
+            ],
+            [
+              "test_strict_methods_wins_over_options_true",
+              "tests/test_strict_methods.py::test_strict_methods_wins_over_options_true",
+              "PASSED"
+            ],
+            [
+              "test_strict_methods_post_only",
+              "tests/test_strict_methods.py::test_strict_methods_post_only",
+              "PASSED"
+            ],
+            [
+              "test_strict_methods_false_overrides_attribute",
+              "tests/test_strict_methods.py::test_strict_methods_false_overrides_attribute",
+              "PASSED"
+            ],
+            [
+              "test_strict_methods_no_methods_given",
+              "tests/test_strict_methods.py::test_strict_methods_no_methods_given",
+              "PASSED"
+            ],
+            [
+              "test_strict_methods_ignores_required_methods",
+              "tests/test_strict_methods.py::test_strict_methods_ignores_required_methods",
               "PASSED"
             ]
           ],
           "missing": [],
           "all_expected_passed": true
         },
-        "output_tail": "e'\nApplying feature patch: combined.patch\nApplying test patch: feature2_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_provide_automatic_options_callable.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable PASSED [ 33%]\ntests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_on_view_func PASSED [ 66%]\ntests/test_provide_automatic_options_callable.py::test_provide_automatic_options_callable_receives_app PASSED [100%]\n\n============================== 3 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_provide_automatic_options_callable.py\n/patches/feature2_tests.patch:38: trailing whitespace.\n    \n/patches/feature2_tests.patch:40: trailing whitespace.\n    \n/patches/feature2_tests.patch:53: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\n"
+        "output_tail": ": /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 8 items\n\ntests/test_strict_methods.py::test_strict_methods_default PASSED         [ 12%]\ntests/test_strict_methods.py::test_strict_methods_true PASSED            [ 25%]\ntests/test_strict_methods.py::test_strict_methods_attribute PASSED       [ 37%]\ntests/test_strict_methods.py::test_strict_methods_wins_over_options_true PASSED [ 50%]\ntests/test_strict_methods.py::test_strict_methods_post_only PASSED       [ 62%]\ntests/test_strict_methods.py::test_strict_methods_false_overrides_attribute PASSED [ 75%]\ntests/test_strict_methods.py::test_strict_methods_no_methods_given PASSED [ 87%]\ntests/test_strict_methods.py::test_strict_methods_ignores_required_methods PASSED [100%]\n\n============================== 8 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_strict_methods.py\n/patches/feature2_tests.patch:15: trailing whitespace.\n    \n/patches/feature2_tests.patch:27: trailing whitespace.\n    \n/patches/feature2_tests.patch:38: trailing whitespace.\n    \n/patches/feature2_tests.patch:49: trailing whitespace.\n    \n/patches/feature2_tests.patch:58: trailing whitespace.\n    \nwarning: squelched 3 whitespace errors\nwarning: 8 lines add whitespace errors.\n"
       },
       "3": {
         "passed": true,
         "exit_code": 0,
         "expected": [
-          "test_automatic_methods_config",
-          "test_automatic_methods_override_param",
-          "test_automatic_methods_override_attr",
-          "test_automatic_methods_disabled"
+          "test_automatic_head_default",
+          "test_automatic_head_disabled",
+          "test_automatic_head_enabled_override_config",
+          "test_automatic_head_attribute",
+          "test_automatic_head_global_config",
+          "test_manual_head_not_removed",
+          "test_automatic_head_no_get",
+          "test_automatic_head_blueprint"
         ],
         "parsed": {
           "statuses": {
-            "tests/test_automatic_methods.py::test_automatic_methods_config": "PASSED",
-            "tests/test_automatic_methods.py::test_automatic_methods_override_param": "PASSED",
-            "tests/test_automatic_methods.py::test_automatic_methods_override_attr": "PASSED",
-            "tests/test_automatic_methods.py::test_automatic_methods_disabled": "PASSED"
+            "tests/test_automatic_head.py::test_automatic_head_default": "PASSED",
+            "tests/test_automatic_head.py::test_automatic_head_disabled": "PASSED",
+            "tests/test_automatic_head.py::test_automatic_head_enabled_override_config": "PASSED",
+            "tests/test_automatic_head.py::test_automatic_head_attribute": "PASSED",
+            "tests/test_automatic_head.py::test_automatic_head_global_config": "PASSED",
+            "tests/test_automatic_head.py::test_manual_head_not_removed": "PASSED",
+            "tests/test_automatic_head.py::test_automatic_head_no_get": "PASSED",
+            "tests/test_automatic_head.py::test_automatic_head_blueprint": "PASSED",
+            "tests/test_automatic_head.py::test_automatic_head_priority_arg_over_attr": "PASSED"
           },
-          "passed_count": 4,
+          "passed_count": 9,
           "failed_count": 0,
           "skipped_count": 0,
           "error_count": 0,
           "expected": [
-            "test_automatic_methods_config",
-            "test_automatic_methods_override_param",
-            "test_automatic_methods_override_attr",
-            "test_automatic_methods_disabled"
+            "test_automatic_head_default",
+            "test_automatic_head_disabled",
+            "test_automatic_head_enabled_override_config",
+            "test_automatic_head_attribute",
+            "test_automatic_head_global_config",
+            "test_manual_head_not_removed",
+            "test_automatic_head_no_get",
+            "test_automatic_head_blueprint"
           ],
           "matched": [
             [
-              "test_automatic_methods_config",
-              "tests/test_automatic_methods.py::test_automatic_methods_config",
+              "test_automatic_head_default",
+              "tests/test_automatic_head.py::test_automatic_head_default",
               "PASSED"
             ],
             [
-              "test_automatic_methods_override_param",
-              "tests/test_automatic_methods.py::test_automatic_methods_override_param",
+              "test_automatic_head_disabled",
+              "tests/test_automatic_head.py::test_automatic_head_disabled",
               "PASSED"
             ],
             [
-              "test_automatic_methods_override_attr",
-              "tests/test_automatic_methods.py::test_automatic_methods_override_attr",
+              "test_automatic_head_enabled_override_config",
+              "tests/test_automatic_head.py::test_automatic_head_enabled_override_config",
               "PASSED"
             ],
             [
-              "test_automatic_methods_disabled",
-              "tests/test_automatic_methods.py::test_automatic_methods_disabled",
+              "test_automatic_head_attribute",
+              "tests/test_automatic_head.py::test_automatic_head_attribute",
+              "PASSED"
+            ],
+            [
+              "test_automatic_head_global_config",
+              "tests/test_automatic_head.py::test_automatic_head_global_config",
+              "PASSED"
+            ],
+            [
+              "test_manual_head_not_removed",
+              "tests/test_automatic_head.py::test_manual_head_not_removed",
+              "PASSED"
+            ],
+            [
+              "test_automatic_head_no_get",
+              "tests/test_automatic_head.py::test_automatic_head_no_get",
+              "PASSED"
+            ],
+            [
+              "test_automatic_head_blueprint",
+              "tests/test_automatic_head.py::test_automatic_head_blueprint",
               "PASSED"
             ]
           ],
           "missing": [],
           "all_expected_passed": true
         },
-        "output_tail": "ivate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_automatic_methods.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 4 items\n\ntests/test_automatic_methods.py::test_automatic_methods_config PASSED    [ 25%]\ntests/test_automatic_methods.py::test_automatic_methods_override_param PASSED [ 50%]\ntests/test_automatic_methods.py::test_automatic_methods_override_attr PASSED [ 75%]\ntests/test_automatic_methods.py::test_automatic_methods_disabled PASSED  [100%]\n\n============================== 4 passed in 0.02s ===============================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_automatic_methods.py\n/patches/feature3_tests.patch:13: trailing whitespace.\n    \n/patches/feature3_tests.patch:17: trailing whitespace.\n    \n/patches/feature3_tests.patch:26: trailing whitespace.\n    \n/patches/feature3_tests.patch:30: trailing whitespace.\n    \n/patches/feature3_tests.patch:39: trailing whitespace.\n    \nwarning: squelched 4 whitespace errors\nwarning: 9 lines add whitespace errors.\n"
+        "output_tail": " 9 items\n\ntests/test_automatic_head.py::test_automatic_head_default PASSED         [ 11%]\ntests/test_automatic_head.py::test_automatic_head_disabled PASSED        [ 22%]\ntests/test_automatic_head.py::test_automatic_head_enabled_override_config PASSED [ 33%]\ntests/test_automatic_head.py::test_automatic_head_attribute PASSED       [ 44%]\ntests/test_automatic_head.py::test_automatic_head_global_config PASSED   [ 55%]\ntests/test_automatic_head.py::test_manual_head_not_removed PASSED        [ 66%]\ntests/test_automatic_head.py::test_automatic_head_no_get PASSED          [ 77%]\ntests/test_automatic_head.py::test_automatic_head_blueprint PASSED       [ 88%]\ntests/test_automatic_head.py::test_automatic_head_priority_arg_over_attr PASSED [100%]\n\n============================== 9 passed in 0.05s ===============================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_automatic_head.py\n/patches/feature3_tests.patch:13: trailing whitespace.\n    \n/patches/feature3_tests.patch:23: trailing whitespace.\n    \n/patches/feature3_tests.patch:31: trailing whitespace.\n    \n/patches/feature3_tests.patch:35: trailing whitespace.\n    \n/patches/feature3_tests.patch:46: trailing whitespace.\n    \nwarning: squelched 6 whitespace errors\nwarning: 11 lines add whitespace errors.\n"
       },
       "4": {
         "passed": true,
         "exit_code": 0,
         "expected": [
-          "test_automatic_methods_param",
-          "test_automatic_methods_attr",
-          "test_automatic_methods_options_override",
-          "test_automatic_methods_no_options"
+          "test_exclude_methods_route",
+          "test_exclude_methods_add_url_rule",
+          "test_exclude_methods_attribute",
+          "test_exclude_methods_precedence",
+          "test_exclude_methods_case_insensitivity",
+          "test_exclude_automatic_head",
+          "test_exclude_automatic_options",
+          "test_exclude_methods_none",
+          "test_exclude_methods_empty",
+          "test_exclude_methods_not_in_rule"
         ],
         "parsed": {
           "statuses": {
-            "tests/test_automatic_methods.py::test_automatic_methods_param": "PASSED",
-            "tests/test_automatic_methods.py::test_automatic_methods_attr": "PASSED",
-            "tests/test_automatic_methods.py::test_automatic_methods_options_override": "PASSED",
-            "tests/test_automatic_methods.py::test_automatic_methods_no_options": "PASSED"
+            "tests/test_exclude_methods.py::test_exclude_methods_route": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_methods_add_url_rule": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_methods_attribute": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_methods_precedence": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_methods_case_insensitivity": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_automatic_head": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_automatic_options": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_methods_none": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_methods_empty": "PASSED",
+            "tests/test_exclude_methods.py::test_exclude_methods_not_in_rule": "PASSED"
           },
-          "passed_count": 4,
+          "passed_count": 10,
           "failed_count": 0,
           "skipped_count": 0,
           "error_count": 0,
           "expected": [
-            "test_automatic_methods_param",
-            "test_automatic_methods_attr",
-            "test_automatic_methods_options_override",
-            "test_automatic_methods_no_options"
+            "test_exclude_methods_route",
+            "test_exclude_methods_add_url_rule",
+            "test_exclude_methods_attribute",
+            "test_exclude_methods_precedence",
+            "test_exclude_methods_case_insensitivity",
+            "test_exclude_automatic_head",
+            "test_exclude_automatic_options",
+            "test_exclude_methods_none",
+            "test_exclude_methods_empty",
+            "test_exclude_methods_not_in_rule"
           ],
           "matched": [
             [
-              "test_automatic_methods_param",
-              "tests/test_automatic_methods.py::test_automatic_methods_param",
+              "test_exclude_methods_route",
+              "tests/test_exclude_methods.py::test_exclude_methods_route",
               "PASSED"
             ],
             [
-              "test_automatic_methods_attr",
-              "tests/test_automatic_methods.py::test_automatic_methods_attr",
+              "test_exclude_methods_add_url_rule",
+              "tests/test_exclude_methods.py::test_exclude_methods_add_url_rule",
               "PASSED"
             ],
             [
-              "test_automatic_methods_options_override",
-              "tests/test_automatic_methods.py::test_automatic_methods_options_override",
+              "test_exclude_methods_attribute",
+              "tests/test_exclude_methods.py::test_exclude_methods_attribute",
               "PASSED"
             ],
             [
-              "test_automatic_methods_no_options",
-              "tests/test_automatic_methods.py::test_automatic_methods_no_options",
+              "test_exclude_methods_precedence",
+              "tests/test_exclude_methods.py::test_exclude_methods_precedence",
+              "PASSED"
+            ],
+            [
+              "test_exclude_methods_case_insensitivity",
+              "tests/test_exclude_methods.py::test_exclude_methods_case_insensitivity",
+              "PASSED"
+            ],
+            [
+              "test_exclude_automatic_head",
+              "tests/test_exclude_methods.py::test_exclude_automatic_head",
+              "PASSED"
+            ],
+            [
+              "test_exclude_automatic_options",
+              "tests/test_exclude_methods.py::test_exclude_automatic_options",
+              "PASSED"
+            ],
+            [
+              "test_exclude_methods_none",
+              "tests/test_exclude_methods.py::test_exclude_methods_none",
+              "PASSED"
+            ],
+            [
+              "test_exclude_methods_empty",
+              "tests/test_exclude_methods.py::test_exclude_methods_empty",
+              "PASSED"
+            ],
+            [
+              "test_exclude_methods_not_in_rule",
+              "tests/test_exclude_methods.py::test_exclude_methods_not_in_rule",
               "PASSED"
             ]
           ],
           "missing": [],
           "all_expected_passed": true
         },
-        "output_tail": "ure patch: combined.patch\nApplying test patch: feature4_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_automatic_methods.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 4 items\n\ntests/test_automatic_methods.py::test_automatic_methods_param PASSED     [ 25%]\ntests/test_automatic_methods.py::test_automatic_methods_attr PASSED      [ 50%]\ntests/test_automatic_methods.py::test_automatic_methods_options_override PASSED [ 75%]\ntests/test_automatic_methods.py::test_automatic_methods_no_options PASSED [100%]\n\n============================== 4 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_automatic_methods.py\n/patches/feature4_tests.patch:17: trailing whitespace.\n    \n/patches/feature4_tests.patch:20: trailing whitespace.\n    \n/patches/feature4_tests.patch:36: trailing whitespace.\n    \n/patches/feature4_tests.patch:48: trailing whitespace.\n    \nwarning: 4 lines add whitespace errors.\n"
+        "output_tail": "SED         [ 10%]\ntests/test_exclude_methods.py::test_exclude_methods_add_url_rule PASSED  [ 20%]\ntests/test_exclude_methods.py::test_exclude_methods_attribute PASSED     [ 30%]\ntests/test_exclude_methods.py::test_exclude_methods_precedence PASSED    [ 40%]\ntests/test_exclude_methods.py::test_exclude_methods_case_insensitivity PASSED [ 50%]\ntests/test_exclude_methods.py::test_exclude_automatic_head PASSED        [ 60%]\ntests/test_exclude_methods.py::test_exclude_automatic_options PASSED     [ 70%]\ntests/test_exclude_methods.py::test_exclude_methods_none PASSED          [ 80%]\ntests/test_exclude_methods.py::test_exclude_methods_empty PASSED         [ 90%]\ntests/test_exclude_methods.py::test_exclude_methods_not_in_rule PASSED   [100%]\n\n============================== 10 passed in 0.05s ==============================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_exclude_methods.py\n/patches/feature4_tests.patch:15: trailing whitespace.\n    \n/patches/feature4_tests.patch:25: trailing whitespace.\n    \n/patches/feature4_tests.patch:37: trailing whitespace.\n    \n/patches/feature4_tests.patch:50: trailing whitespace.\n    \n/patches/feature4_tests.patch:60: trailing whitespace.\n    \nwarning: squelched 6 whitespace errors\nwarning: 11 lines add whitespace errors.\n"
       }
     }
   },
   "summary": {
     "features_valid": 4,
     "features_total": 4,
-    "pairs_with_conflict": 6,
+    "pairs_with_conflict": 5,
     "pairs_total": 6,
     "combined_verified": true,
     "all_features_valid": true,
-    "all_pairs_conflict": true
+    "all_pairs_conflict": false,
+    "any_pair_conflict": true
   },
-  "finished_at": "2026-04-17T21:09:32Z"
+  "finished_at": "2026-04-27T00:53:44Z"
 }

@@ -1,0 +1,77 @@
+{
+  "task": "arrow_task/task1099",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 13,
+      "test_lines": 19,
+      "files_modified": [
+        "arrow/parser.py"
+      ],
+      "description": "**Title**: TzinfoParser should support (UTC prefix and trailing text in timezone strings\n\nCurrently, the `TzinfoParser` only recognizes strict offset strings that match the start and end of the input (e.g., `+01:00` or `-05:00`). It fails to parse timezone strings commonly found in email headers or \u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 27,
+      "test_lines": 36,
+      "files_modified": [
+        "arrow/parser.py"
+      ],
+      "description": "**Title**: Support seconds in ISO-style timezone offsets\n\nThe timezone parser currently handles ISO 8601 offsets in `\u00b1HH`, `\u00b1HH:mm`, and `\u00b1HHmm` formats. It does not recognize offsets that include a seconds component.\n\nThe parser should be updated to support offsets in `\u00b1HH:mm:ss` and `\u00b1HHmmss` form\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-21T12:02:09",
+      "cost": 0.08634665,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target arrow/parser.py, specifically the TzinfoParser class. Consider adding support for parsing ISO 8601 extended offset formats (e.g., \u00b1HH:MM:SS) or handling specific named timezone abbreviations that might overlap with the regex logic used for offsets.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-21T12:13:01",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "LLM error: litellm.APIConnectionError: GeminiException - [Errno 54] Connection reset by peer",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.08803165,
+  "consecutive_failures": 0,
+  "final_feature_count": 2,
+  "conflict_pairs": 1,
+  "total_pairs": 1
+}

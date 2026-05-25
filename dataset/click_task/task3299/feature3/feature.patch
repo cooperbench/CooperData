@@ -1,0 +1,63 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index f0a624b..529e15f 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -288,6 +288,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        show_default_format: str | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -433,7 +434,11 @@ class Context:
+             show_default = parent.show_default
+ 
+         #: Show option default values when formatting help text.
++        if show_default_format is None and parent is not None:
++            show_default_format = parent.show_default_format
++
+         self.show_default: bool | None = show_default
++        self.show_default_format: str | None = show_default_format
+ 
+         self._close_callbacks: list[t.Callable[[], t.Any]] = []
+         self._depth = 0
+@@ -2715,6 +2720,7 @@ class Option(Parameter):
+         self,
+         param_decls: cabc.Sequence[str] | None = None,
+         show_default: bool | str | None = None,
++        show_default_format: str | None = None,
+         prompt: bool | str = False,
+         confirmation_prompt: bool | str = False,
+         prompt_required: bool = True,
+@@ -2844,6 +2850,7 @@ class Option(Parameter):
+         self.allow_from_autoenv = allow_from_autoenv
+         self.help = help
+         self.show_default = show_default
++        self.show_default_format = show_default_format
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
+@@ -3037,7 +3044,12 @@ class Option(Parameter):
+                 _("env var: {var}").format(var=", ".join(extra["envvars"]))
+             )
+         if "default" in extra:
+-            extra_items.append(_("default: {default}").format(default=extra["default"]))
++            show_default_format = self.show_default_format
++            if show_default_format is None:
++                show_default_format = ctx.show_default_format
++            if show_default_format is None:
++                show_default_format = _("default: {default}")
++            extra_items.append(show_default_format.format(default=extra["default"]))
+         if "range" in extra:
+             extra_items.append(extra["range"])
+         if "required" in extra:
+@@ -3110,7 +3122,7 @@ class Option(Parameter):
+                 )[1]
+             elif self.is_bool_flag and not self.secondary_opts and not default_value:
+                 default_string = ""
+-            elif default_value == "":
++            elif default_value == "" and self.show_default_format is None:
+                 default_string = '""'
+             else:
+                 default_string = str(default_value)

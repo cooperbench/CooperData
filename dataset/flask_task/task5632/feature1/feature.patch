@@ -1,0 +1,76 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index f2d33c2d81..80c88242d7 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -79,7 +79,7 @@ source = ["src", "*/site-packages"]
+ 
+ [tool.mypy]
+ python_version = "3.9"
+-files = ["src/flask", "tests/typing"]
++files = ["src/flask", "tests/type_check"]
+ show_error_codes = true
+ pretty = true
+ strict = true
+@@ -95,7 +95,7 @@ ignore_missing_imports = true
+ 
+ [tool.pyright]
+ pythonVersion = "3.9"
+-include = ["src/flask", "tests/typing"]
++include = ["src/flask", "tests/type_check"]
+ typeCheckingMode = "basic"
+ 
+ [tool.ruff]
+diff --git a/src/flask/app.py b/src/flask/app.py
+index 5133052fc4..c4f309f3fa 100644
+--- a/src/flask/app.py
++++ b/src/flask/app.py
+@@ -180,6 +180,7 @@ class Flask(App):
+             "TESTING": False,
+             "PROPAGATE_EXCEPTIONS": None,
+             "SECRET_KEY": None,
++            "SECRET_KEY_FALLBACKS": None,
+             "PERMANENT_SESSION_LIFETIME": timedelta(days=31),
+             "USE_X_SENDFILE": False,
+             "SERVER_NAME": None,
+diff --git a/src/flask/sessions.py b/src/flask/sessions.py
+index beb2f3f3ac..c2e6a852cb 100644
+--- a/src/flask/sessions.py
++++ b/src/flask/sessions.py
+@@ -315,14 +315,20 @@ class SecureCookieSessionInterface(SessionInterface):
+     def get_signing_serializer(self, app: Flask) -> URLSafeTimedSerializer | None:
+         if not app.secret_key:
+             return None
+-        signer_kwargs = dict(
+-            key_derivation=self.key_derivation, digest_method=self.digest_method
+-        )
++
++        keys: list[str | bytes] = [app.secret_key]
++
++        if fallbacks := app.config["SECRET_KEY_FALLBACKS"]:
++            keys.extend(fallbacks)
++
+         return URLSafeTimedSerializer(
+-            app.secret_key,
++            keys,  # type: ignore[arg-type]
+             salt=self.salt,
+             serializer=self.serializer,
+-            signer_kwargs=signer_kwargs,
++            signer_kwargs={
++                "key_derivation": self.key_derivation,
++                "digest_method": self.digest_method,
++            },
+         )
+ 
+     def open_session(self, app: Flask, request: Request) -> SecureCookieSession | None:
+diff --git a/tests/typing/typing_app_decorators.py b/tests/type_check/typing_app_decorators.py
+similarity index 100%
+rename from tests/typing/typing_app_decorators.py
+rename to tests/type_check/typing_app_decorators.py
+diff --git a/tests/typing/typing_error_handler.py b/tests/type_check/typing_error_handler.py
+similarity index 100%
+rename from tests/typing/typing_error_handler.py
+rename to tests/type_check/typing_error_handler.py
+diff --git a/tests/typing/typing_route.py b/tests/type_check/typing_route.py
+similarity index 100%
+rename from tests/typing/typing_route.py
+rename to tests/type_check/typing_route.py

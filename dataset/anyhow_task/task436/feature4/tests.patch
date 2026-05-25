@@ -1,0 +1,29 @@
+diff --git a/tests/test_tag.rs b/tests/test_tag.rs
+new file mode 100644
+index 0000000..f229aed
+--- /dev/null
++++ b/tests/test_tag.rs
+@@ -0,0 +1,23 @@
++use anyhow::anyhow;
++
++#[test]
++fn test_anyhow_tag() {
++    // simple
++    let mut err = anyhow!("test error");
++    assert_eq!(err.tag(), 0);
++    assert!(!err.has_tag());
++    err.set_tag(123);
++    assert_eq!(err.tag(), 123);
++    assert!(err.has_tag());
++    err.set_tag(0);
++    assert_eq!(err.tag(), 0);
++    assert!(!err.has_tag());
++
++    // multiple
++    let mut err1 = anyhow!("error 1");
++    let mut err2 = anyhow!("error 2");
++    err1.set_tag(1);
++    err2.set_tag(2);
++    assert_eq!(err1.tag(), 1);
++    assert_eq!(err2.tag(), 2);
++}

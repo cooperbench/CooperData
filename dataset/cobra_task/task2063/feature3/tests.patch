@@ -1,0 +1,83 @@
+diff --git a/completions_test.go b/completions_test.go
+index 7585f88..69ed477 100644
+--- a/completions_test.go
++++ b/completions_test.go
+@@ -3427,3 +3427,78 @@ Completion ended with directive: ShellCompDirectiveNoFileComp
+ 		})
+ 	}
+ }
++
++func TestDefaultFlagCompletion(t *testing.T) {
++	defaultComp := func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++		return []string{"default1", "default2"}, ShellCompDirectiveDefault
++	}
++	specificComp := func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++		return []string{"specific1", "specific2"}, ShellCompDirectiveDefault
++	}
++
++	rootCmd := &Command{
++		Use: "root",
++		Run: emptyRun,
++	}
++	rootCmd.Flags().String("flag1", "", "")
++	rootCmd.Flags().String("flag2", "", "")
++    
++    // 1. Default value (nil)
++    fn, ok := rootCmd.GetFlagCompletionByName("flag1")
++    if ok {
++        t.Errorf("Expected no completion function for flag1")
++    }
++
++	// 2. Non-default value
++	rootCmd.DefaultFlagCompletionFunc = defaultComp
++	err := rootCmd.RegisterFlagCompletionFunc("flag2", specificComp)
++    if err != nil {
++        t.Fatalf("Failed to register flag completion: %v", err)
++    }
++
++	// Test GetFlagCompletionByName
++	// For flag1, it should return defaultComp
++	fn, ok = rootCmd.GetFlagCompletionByName("flag1")
++	if !ok {
++		t.Errorf("Expected completion function for flag1")
++	}
++    res, _ := fn(rootCmd, nil, "")
++    if len(res) != 2 || res[0] != "default1" {
++        t.Errorf("Expected default completions for flag1, got %v", res)
++    }
++
++	// For flag2, it should return specificComp
++	fn, ok = rootCmd.GetFlagCompletionByName("flag2")
++	if !ok {
++		t.Errorf("Expected completion function for flag2")
++	}
++    res, _ = fn(rootCmd, nil, "")
++    if len(res) != 2 || res[0] != "specific1" {
++        t.Errorf("Expected specific completions for flag2, got %v", res)
++    }
++    
++    // 3. actual completion execution
++	// flag1
++	output, err := executeCommand(rootCmd, ShellCompNoDescRequestCmd, "--flag1", "")
++	if err != nil {
++		t.Errorf("Unexpected error: %v", err)
++	}
++	if !strings.Contains(output, "default1") || !strings.Contains(output, "default2") {
++		t.Errorf("Expected default completions in output for --flag1, got %q", output)
++	}
++
++	// flag2
++	output, err = executeCommand(rootCmd, ShellCompNoDescRequestCmd, "--flag2", "")
++	if err != nil {
++		t.Errorf("Unexpected error: %v", err)
++	}
++	if !strings.Contains(output, "specific1") || !strings.Contains(output, "specific2") {
++		t.Errorf("Expected specific completions in output for --flag2, got %q", output)
++	}
++    
++    // 4. Edge case: flag doesn't exist
++    fn, ok = rootCmd.GetFlagCompletionByName("nonexistent")
++    if ok {
++        t.Errorf("Expected no completion function for nonexistent flag")
++    }
++}

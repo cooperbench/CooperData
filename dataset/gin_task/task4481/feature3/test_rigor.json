@@ -1,0 +1,58 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new function GetLocalIPs() should be added to return a slice of strings containing all non-loopback IP addresses assigned to the machine's network interfaces.",
+      "is_pinned": true,
+      "evidence": "TestGetLocalIPs/Mocked: asserts that the returned slice contains the expected non-loopback IP strings from the mocked interface.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The function should filter out standard loopback addresses (specifically 127.0.0.1 and ::1).",
+      "is_pinned": true,
+      "evidence": "TestGetLocalIPs/Mocked: includes 127.0.0.1 and ::1 in the mock and asserts they are not present in the result.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "To support environments where only IPv4 connectivity is relevant, a global configuration variable LocalIPsIPv4Only should be introduced.",
+      "is_pinned": true,
+      "evidence": "TestGetLocalIPs/IPv4Only: directly accesses and modifies the global variable LocalIPsIPv4Only.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should be a boolean defaulting to false.",
+      "is_pinned": true,
+      "evidence": "TestGetLocalIPs/Mocked: this test runs without modifying the global flag; if it defaulted to true, the test would fail as it expects an IPv6 address (fe80::1) to be returned.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When this flag is set to true, GetLocalIPs() should exclude any IPv6 addresses from the resulting list.",
+      "is_pinned": true,
+      "evidence": "TestGetLocalIPs/IPv4Only: sets the flag to true and asserts that the IPv6 address fe80::1 is not contained in the result.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The implementation should handle various network address types provided by the system",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case that provides a *net.IPAddr to the mocked interfaceAddrs to ensure the implementation handles types other than *net.IPNet."
+    },
+    {
+      "claim_from_md": "skip any entries that do not resolve to a valid IP address.",
+      "is_pinned": true,
+      "evidence": "TestGetLocalIPs/Mocked: includes a mockAddr type that does not resolve to an IP and asserts it is excluded from the results.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the underlying system call to retrieve interface addresses fails, GetLocalIPs() should return that error.",
+      "is_pinned": true,
+      "evidence": "TestGetLocalIPs/Error: mocks a failure in interfaceAddrs and asserts that GetLocalIPs returns the expected error.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 8,
+  "claims_pinned": 7,
+  "claims_unpinned": 1,
+  "cost": 0.030211500000000002,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

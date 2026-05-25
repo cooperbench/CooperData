@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "`FlaskClient.open` (and all methods that call it, like `get`, `post`, etc.) now accepts an optional `context_label` string.",
+      "is_pinned": true,
+      "evidence": "test_labeled_context, test_post_context_label, and test_other_methods_context_label verify get, post, put, delete, and patch accept the argument.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When provided, the request context for that call is stored and can be retrieved using the new `client.get_context(label)` method.",
+      "is_pinned": true,
+      "evidence": "test_labeled_context verifies the context is stored and retrieved.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`FlaskClient.get_context(label: str)`: Returns the preserved context associated with the given label.",
+      "is_pinned": true,
+      "evidence": "test_labeled_context verifies the returned object is the correct context.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Raises `KeyError` if the label is not found.",
+      "is_pinned": true,
+      "evidence": "test_labeled_context_default_none and test_multiple_labeled_contexts verify KeyError is raised.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`FlaskClient.preserve_context_labels`: A boolean attribute (defaults to `True`) that controls whether labels are tracked.",
+      "is_pinned": true,
+      "evidence": "test_labeled_context_disabled verifies the flag controls tracking; test_labeled_context verifies it defaults to True.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Labels are only valid for the duration of the current `open()` call.",
+      "is_pinned": true,
+      "evidence": "test_multiple_labeled_contexts verifies that labels do not persist across subsequent requests.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Each new call to `open()` clears any labels stored from previous requests.",
+      "is_pinned": true,
+      "evidence": "test_multiple_labeled_contexts verifies that a second request clears the first request's label.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Labels are also cleared when the client's context manager exits.",
+      "is_pinned": true,
+      "evidence": "test_get_context_raises_after_with_block verifies labels are cleared after the with block.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "In the case of redirects with `follow_redirects=True`, the label is applied to the contexts in the redirect chain.",
+      "is_pinned": true,
+      "evidence": "test_labeled_context_redirect verifies that the label is applied to the chain (specifically the final context).",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If multiple contexts are preserved in one chain with the same label, the last one wins.",
+      "is_pinned": true,
+      "evidence": "test_labeled_context_redirect asserts the context retrieved is the final one in the redirect chain.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 10,
+  "claims_pinned": 10,
+  "claims_unpinned": 0,
+  "cost": 0.046108,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -1,0 +1,33 @@
+diff --git a/command.go b/command.go
+index 36494df..683adab 100644
+--- a/command.go
++++ b/command.go
+@@ -108,6 +108,9 @@ type Command struct {
+ 	// command does not define one.
+ 	Version string
+ 
++	// IncludeVersionInPath defines whether the version should be included in the command path.
++	IncludeVersionInPath bool
++
+ 	// The *Run functions are executed in the following order:
+ 	//   * PersistentPreRun()
+ 	//   * PreRun()
+@@ -1421,10 +1424,16 @@ func (c *Command) PrintErrf(format string, i ...interface{}) {
+ 
+ // CommandPath returns the full path to this command.
+ func (c *Command) CommandPath() string {
++	var path string
+ 	if c.HasParent() {
+-		return c.Parent().CommandPath() + " " + c.Name()
++		path = c.Parent().CommandPath() + " " + c.Name()
++	} else {
++		path = c.Name()
++	}
++	if c.IncludeVersionInPath && c.Version != "" {
++		path += "@" + c.Version
+ 	}
+-	return c.Name()
++	return path
+ }
+ 
+ // UseLine puts out the full usage for a given command (including parents).

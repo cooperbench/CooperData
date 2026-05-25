@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "filename_url: If provided, the filename text inside the span should be wrapped in an <a href=\"...\"> tag pointing to this URL.",
+      "is_pinned": true,
+      "evidence": "test_filename_url: asserts that the filename text is wrapped in an anchor tag with the correct href.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The URL itself should be HTML-escaped.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Provide a filename_url containing characters that require HTML escaping (e.g., '&', '\"') and verify they are escaped in the href attribute of the output."
+    },
+    {
+      "claim_from_md": "filename_id: If provided, the <span class=\"filename\"> element should include this value as its id attribute.",
+      "is_pinned": true,
+      "evidence": "test_filename_id: asserts that the span element contains the correct id attribute.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The ID should be HTML-escaped.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Provide a filename_id containing characters that require HTML escaping (e.g., '\"') and verify they are escaped in the id attribute of the output."
+    },
+    {
+      "claim_from_md": "If both are provided, the span should receive the ID and contain the anchor tag.",
+      "is_pinned": true,
+      "evidence": "test_filename_both: asserts that the span receives the id and contains the anchor tag simultaneously.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The formatter should also be made more robust regarding the filename input; if filename is explicitly passed as None, it should be treated as an empty string to avoid errors during HTML escaping or rendering.",
+      "is_pinned": true,
+      "evidence": "test_filename_none_fix: verifies that passing filename=None does not cause a crash and results in no filename span being rendered.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "These changes should apply to all layouts where the filename is rendered, including both the table-based line number layout and the standard div-wrapped layout.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify the filename header enhancements (URL and ID) are correctly rendered when using the table-based line number layout (linenos='table')."
+    }
+  ],
+  "claims_total": 7,
+  "claims_pinned": 4,
+  "claims_unpinned": 3,
+  "cost": 0.19197050000000002,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

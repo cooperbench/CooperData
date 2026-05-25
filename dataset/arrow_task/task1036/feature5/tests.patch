@@ -1,0 +1,28 @@
+diff --git a/tests/test_feature_fold_fromtimestamp.py b/tests/test_feature_fold_fromtimestamp.py
+new file mode 100644
+index 0000000..d678037
+--- /dev/null
++++ b/tests/test_feature_fold_fromtimestamp.py
+@@ -0,0 +1,22 @@
++import pytest
++import arrow
++from datetime import timezone
++
++def test_fromtimestamp_fold_default():
++    # Test default fold
++    a = arrow.Arrow.fromtimestamp(1699165800, tzinfo=timezone.utc)
++    assert a.fold == 0
++
++def test_fromtimestamp_fold_explicit():
++    # Test explicit fold values
++    a0 = arrow.Arrow.fromtimestamp(1699165800, tzinfo=timezone.utc, fold=0)
++    assert a0.fold == 0
++    a1 = arrow.Arrow.fromtimestamp(1699165800, tzinfo=timezone.utc, fold=1)
++    assert a1.fold == 1
++
++def test_fromtimestamp_fold_invalid():
++    # Test invalid fold values raise ValueError
++    with pytest.raises(ValueError, match="fold must be 0 or 1."):
++        arrow.Arrow.fromtimestamp(1699165800, fold=2)
++    with pytest.raises(ValueError, match="fold must be 0 or 1."):
++        arrow.Arrow.fromtimestamp(1699165800, fold=-1)

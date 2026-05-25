@@ -8,6 +8,8 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+import litellm
+import tenacity
 from rich.console import Console
 
 console = Console()
@@ -31,6 +33,8 @@ def get_base_image_name(repo_name: str, *, registry: str | None = None) -> str:
     """Generate Docker Hub image name for a per-repo base image."""
     reg = registry or REGISTRY
     repo_clean = repo_name.replace("_task", "").replace("_", "-")
+    if not reg:
+        raise ValueError("Docker registry must not be empty; set COOPERDATA_REGISTRY or pass --registry")
     return f"{reg}/{IMAGE_PREFIX}-{repo_clean}:base"
 
 
@@ -61,6 +65,7 @@ class RepoConfig:
     runner_type: str            # "python" | "go" | "js" | "rust"
     install_cmd: str            # exec'd once per task in stage 3 (may be "")
     swesmith_image: str | None  # "jyangballin/swesmith.x86_64...."
+    test_cmd: str               # baked into per-task image's runner.sh
 
 
 def _default_repo_name(repo: str) -> str:
@@ -76,6 +81,42 @@ def _default_repo_url(repo: str) -> str:
 
 _REGISTRY_CACHE = None
 _PROFILE_CACHE: dict[str, object] = {}
+# Pipeline-level overrides for per-repo test_cmd, keyed by repo_name (e.g.
+# "axios_task"). Populated by resolve_repo_config when --test-cmd is passed.
+# Catches profile-drift: a repo whose SWE-smith profile pins commit X with
+# test_cmd Y, but the actual mineable PR window has a different runner (e.g.
+# axios: profile says mocha, PR base commits use vitest).
+_TEST_CMD_OVERRIDES: dict[str, str] = {}
+
+
+def _swesmith_image_from_base_label(repo_name: str, *, registry: str | None = None) -> str | None:
+    """Read the ``swesmith.source`` label baked into the cooperbench base image.
+
+    Stage 0 (``convert_swesmith base``) labels the base image with the
+    SWE-smith image it was built from — including any --swesmith-image
+    override or Hub-probe fallback to jyangballin/x86_64. Stage 1+ should
+    prefer this label over the profile's default so an override at Stage 0
+    propagates to subsequent stages without requiring the user to re-pass
+    ``--swesmith-image`` to the pipeline call.
+
+    Returns the labelled image, or None if the base image isn't present
+    locally or has no label.
+    """
+    import subprocess as _subprocess
+    base = get_base_image_name(repo_name, registry=registry)
+    try:
+        r = _subprocess.run(
+            ["docker", "inspect", "-f",
+             '{{ index .Config.Labels "swesmith.source" }}', base],
+            capture_output=True, text=True, check=False, timeout=10,
+        )
+        if r.returncode == 0:
+            label = r.stdout.strip()
+            if label and label != "<no value>":
+                return label
+    except Exception:
+        pass
+    return None
 
 
 def load_swesmith_registry():
@@ -85,8 +126,8 @@ def load_swesmith_registry():
         return _REGISTRY_CACHE
     try:
         for candidate in [
-            "/home/arpan/SWE-smith",
             os.environ.get("SWESMITH_PATH", ""),
+            os.path.expanduser("~/SWE-smith"),
         ]:
             if candidate and candidate not in sys.path and Path(candidate).exists():
                 sys.path.insert(0, candidate)
@@ -171,7 +212,18 @@ def runner_type_for_repo(*, repo: str | None = None, repo_name: str | None = Non
 
 
 def test_cmd_for_repo(*, repo: str | None = None, repo_name: str | None = None) -> str:
-    """The exact test command for a repo, from its SWE-smith profile."""
+    """The exact test command for a repo.
+
+    Order of resolution:
+      1. A pipeline-level override registered via :func:`resolve_repo_config`
+         with ``test_cmd=...`` (catches profile-drift, e.g. axios's mocha→
+         vitest→mocha churn where the profile pin says mocha but the PR
+         window is vitest-era).
+      2. The SWE-smith profile's ``test_cmd``.
+    """
+    rn = repo_name or (_default_repo_name(repo) if repo else None)
+    if rn and rn in _TEST_CMD_OVERRIDES:
+        return _TEST_CMD_OVERRIDES[rn]
     profile = find_swesmith_profile(repo=repo, repo_name=repo_name)
     if profile is None:
         raise LookupError(
@@ -183,6 +235,15 @@ def test_cmd_for_repo(*, repo: str | None = None, repo_name: str | None = None) 
     return cmd
 
 
+def register_test_cmd_override(repo_name: str, test_cmd: str) -> None:
+    """Pin a test_cmd for a repo, overriding the SWE-smith profile.
+
+    Used by the pipeline's ``--test-cmd`` CLI flag. Must be called before
+    any stage that reads ``test_cmd_for_repo``.
+    """
+    _TEST_CMD_OVERRIDES[repo_name] = test_cmd
+
+
 def resolve_repo_config(
     repo: str,
     *,
@@ -190,6 +251,7 @@ def resolve_repo_config(
     repo_url: str | None = None,
     install_cmd: str | None = None,
     swesmith_image: str | None = None,
+    test_cmd: str | None = None,
 ) -> RepoConfig:
     """Resolve all per-repo settings from a single ``owner/repo`` slug.
 
@@ -216,7 +278,26 @@ def resolve_repo_config(
         install_cmd = " && ".join(profile_icmd) if profile_icmd else ""
 
     if swesmith_image is None:
-        swesmith_image = getattr(profile, "image_name", None)
+        # Prefer the swesmith.source label from the existing cooperbench
+        # base image (Stage 0 may have already resolved a fallback like
+        # jyangballin/x86_64) before falling back to the profile's default.
+        # This propagates Stage 0 --swesmith-image overrides to Stage 1+
+        # automatically — see v1.3 typeguard cons #2.
+        swesmith_image = (
+            _swesmith_image_from_base_label(resolved_name)
+            or getattr(profile, "image_name", None)
+        )
+
+    if test_cmd:
+        register_test_cmd_override(resolved_name, test_cmd)
+        resolved_test_cmd = test_cmd
+    else:
+        profile_cmd = getattr(profile, "test_cmd", None)
+        if not profile_cmd:
+            raise LookupError(
+                f"SWE-smith profile for {repo} has no test_cmd; pass --test-cmd."
+            )
+        resolved_test_cmd = profile_cmd
 
     return RepoConfig(
         repo=repo,
@@ -225,7 +306,18 @@ def resolve_repo_config(
         runner_type=runner_type,
         install_cmd=install_cmd or "",
         swesmith_image=swesmith_image,
+        test_cmd=resolved_test_cmd,
     )
+
+
+@tenacity.retry(
+    retry=tenacity.retry_if_exception_type(litellm.RateLimitError),
+    wait=tenacity.wait_exponential(multiplier=2, min=30, max=300),
+    stop=tenacity.stop_after_attempt(5),
+    before_sleep=tenacity.before_sleep_log(logger, logging.WARNING),
+)
+def llm_completion(**kwargs):
+    return litellm.completion(**kwargs)
 
 
 __all__ = [
@@ -242,4 +334,6 @@ __all__ = [
     "find_swesmith_profile",
     "runner_type_for_repo",
     "test_cmd_for_repo",
+    "llm_completion",
+    "register_test_cmd_override",
 ]

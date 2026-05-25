@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Add support for 'millennium' and 'millennia' frames to the Arrow class, enabling their use in span, floor, ceil, and range methods.",
+      "is_pinned": true,
+      "evidence": "test_span_millennium, test_floor_millennium, test_ceil_millennium, test_range_millennium",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Add support for the 'millennia' keyword argument in the shift method to allow shifting by 1000-year intervals.",
+      "is_pinned": true,
+      "evidence": "test_shift_millennia",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Update the floor and ceil methods to accept and pass through keyword arguments (**kwargs) to the span method.",
+      "is_pinned": true,
+      "evidence": "test_floor_ceil_kwargs",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Update the validation error message for the week_start argument to 'week_start must be in range [1, 7].'",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test that calls span with an invalid week_start (e.g., 0 or 8) and asserts that the ValueError message matches the new string."
+    },
+    {
+      "claim_from_md": "Include 'millennium(s)' in the list of supported frames in the ValueError message for invalid frames.",
+      "is_pinned": true,
+      "evidence": "test_invalid_frame_error_message",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Update the internal _SECS_MAP to include 'millennium' with a value of 1000 times the seconds in a year.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test that uses humanize() or another method relying on _SECS_MAP to verify the duration of a millennium."
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 4,
+  "claims_unpinned": 2,
+  "cost": 0.039839,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

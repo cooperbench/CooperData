@@ -1,12 +1,24 @@
+diff --git a/src/flask/app.py b/src/flask/app.py
+index c17da4b4..6915d502 100644
+--- a/src/flask/app.py
++++ b/src/flask/app.py
+@@ -233,6 +233,7 @@ class Flask(App):
+             "TEMPLATES_AUTO_RELOAD": None,
+             "MAX_COOKIE_SIZE": 4093,
+             "PROVIDE_AUTOMATIC_OPTIONS": True,
++            "PROVIDE_AUTOMATIC_HEAD": True,
+         }
+     )
+ 
 diff --git a/src/flask/sansio/app.py b/src/flask/sansio/app.py
-index e069b908..928861ab 100644
+index e069b908..2200c7f3 100644
 --- a/src/flask/sansio/app.py
 +++ b/src/flask/sansio/app.py
 @@ -605,6 +605,7 @@ class App(Scaffold):
          endpoint: str | None = None,
          view_func: ft.RouteCallable | None = None,
          provide_automatic_options: bool | None = None,
-+        provide_automatic_methods: t.Iterable[str] | None = None,
++        provide_automatic_head: bool | None = None,
          **options: t.Any,
      ) -> None:
          if endpoint is None:
@@ -14,14 +26,41 @@ index e069b908..928861ab 100644
                  view_func, "provide_automatic_options", None
              )
  
-+        if provide_automatic_methods is None:
-+            provide_automatic_methods = getattr(
-+                view_func, "provide_automatic_methods", self.config.get("AUTOMATIC_METHODS")
++        if provide_automatic_head is None:
++            provide_automatic_head = getattr(
++                view_func, "provide_automatic_head", None
 +            )
 +
-+        if provide_automatic_methods is not None:
-+            required_methods.update(m.upper() for m in provide_automatic_methods)
++        if provide_automatic_head is None:
++            provide_automatic_head = self.config["PROVIDE_AUTOMATIC_HEAD"]
 +
          if provide_automatic_options is None:
              if "OPTIONS" not in methods and self.config["PROVIDE_AUTOMATIC_OPTIONS"]:
                  provide_automatic_options = True
+@@ -645,6 +654,14 @@ class App(Scaffold):
+         methods |= required_methods
+ 
+         rule_obj = self.url_rule_class(rule, methods=methods, **options)
++
++        if provide_automatic_head is not None:
++            if provide_automatic_head:
++                if "GET" in rule_obj.methods and "HEAD" not in rule_obj.methods:
++                    rule_obj.methods.add("HEAD")
++            elif "HEAD" in rule_obj.methods and "HEAD" not in methods:
++                rule_obj.methods.remove("HEAD")
++
+         rule_obj.provide_automatic_options = provide_automatic_options  # type: ignore[attr-defined]
+ 
+         self.url_map.add(rule_obj)
+diff --git a/src/flask/sansio/scaffold.py b/src/flask/sansio/scaffold.py
+index a04c38ad..f51632a5 100644
+--- a/src/flask/sansio/scaffold.py
++++ b/src/flask/sansio/scaffold.py
+@@ -371,6 +371,7 @@ class Scaffold:
+         endpoint: str | None = None,
+         view_func: ft.RouteCallable | None = None,
+         provide_automatic_options: bool | None = None,
++        provide_automatic_head: bool | None = None,
+         **options: t.Any,
+     ) -> None:
+         """Register a rule for routing incoming requests and building

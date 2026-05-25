@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A semester is defined as a half-year block:\n- Semester 1: January 1st to June 30th.\n- Semester 2: July 1st to December 31th.",
+      "is_pinned": true,
+      "evidence": "test_semester_floor, test_semester_ceil, test_semester_span: verify boundaries for both halves of the year.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The following methods should be updated to support `semester` (singular) and `semesters` (plural):",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "No test verifies the singular 'semester' keyword for shift(), nor the plural 'semesters' frame for span(), floor(), or ceil()."
+    },
+    {
+      "claim_from_md": "shift(): Should accept a `semesters` keyword argument.",
+      "is_pinned": true,
+      "evidence": "test_semester_shift: verifies shift(semesters=1) and shift(semesters=-1).",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Shifting by 1 semester is equivalent to shifting by 6 months.",
+      "is_pinned": true,
+      "evidence": "test_semester_shift: verifies that shifting by 1 semester results in a 6-month change.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "span(): Should accept `\"semester\"` as a frame.",
+      "is_pinned": true,
+      "evidence": "test_semester_span: verifies span(\"semester\").",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The span of any date in the first half of the year should be Jan 1 to Jun 30; the second half should be Jul 1 to Dec 31.",
+      "is_pinned": true,
+      "evidence": "test_semester_floor, test_semester_ceil, test_semester_span: verify correct start/end dates for both semesters.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "floor() and ceil(): Should accept `\"semester\"` as a frame.",
+      "is_pinned": true,
+      "evidence": "test_semester_floor, test_semester_ceil: verify floor(\"semester\") and ceil(\"semester\").",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Additionally, these methods should be updated to accept and pass `**kwargs` to the underlying `span()` call.",
+      "is_pinned": true,
+      "evidence": "test_floor_ceil_with_week_start: verifies that floor/ceil accept and pass week_start to span.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This allows users to pass parameters like `week_start` directly to `floor` and `ceil`.",
+      "is_pinned": true,
+      "evidence": "test_floor_ceil_with_week_start: verifies passing week_start to floor/ceil.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "range() / span_range(): Should support `\"semester\"` and `\"semesters\"` as valid frames for generating sequences of dates.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "No test verifies span_range() with semester frames, nor range() with the singular 'semester' string."
+    }
+  ],
+  "claims_total": 10,
+  "claims_pinned": 8,
+  "claims_unpinned": 2,
+  "cost": 0.059320500000000005,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

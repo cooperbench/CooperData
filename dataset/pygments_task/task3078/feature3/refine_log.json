@@ -1,0 +1,52 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/test_cssid.py b/test_cssid.py\nnew file mode 100644\nindex 00000000..0801f970\n--- /dev/null\n+++ b/test_cssid.py\n@@ -0,0 +1,28 @@\n+import pytest\n+from pygments.formatters import HtmlFormatter\n+from pygments.lexers import PythonLexer\n+from pygments import highlight\n+\n+def test_cssid_option():\n+    # Test non-default value\n+    code = 'print(\"hello\")'\n+    formatter = HtmlFormatter(cssid='my-id')\n+    output = highlight(code, PythonLexer(), formatter)\n+    assert 'id=\"my-id\"' in output\n+    assert '<div id=\"my-id\"' in output\n+\n+def test_cssid_default():\n+    # Test default value (None/empty)\n+    code = 'print(\"hello\")'\n+    formatter = HtmlFormatter()\n+    output = highlight(code, PythonLexer(), formatter)\n+    assert 'id=' not in output\n+\n+def test_cssid_escaping():\n+    # Test HTML escaping of cssid\n+    code = 'print(\"hello\")'\n+    # Use double quote in cssid to test escaping\n+    formatter = HtmlFormatter(cssid='id\"extra')\n+    output = highlight(code, PythonLexer(), formatter)\n+    # The \" should be escaped as &quot;\n+    assert 'id=\"id&quot;extra\"' in output\ndiff --git a/test_cssid_gaps.py b/test_cssid_gaps.py\nnew file mode 100644\nindex 00000000..f00e9490\n--- /dev/null\n+++ b/test_cssid_gaps.py\n@@ -0,0 +1,22 @@\n+import pytest\n+from pygments.formatters import HtmlFormatter\n+from pygments.lexers import PythonLexer\n+from pygments import highlight\n+\n+def test_cssid_empty_string():\n+    # Gap 1: Test that passing an empty string to the cssid option does not result in an id attribute being rendered.\n+    code = 'print(\"hello\")'\n+    formatter = HtmlFormatter(cssid='')\n+    output = highlight(code, PythonLexer(), formatter)\n+    assert 'id=' not in output\n+\n+def test_cssid_with_class_and_style():\n+    # Gap 2: Test that the id attribute is rendered together with class and style attributes in the same div tag.\n+    code = 'print(\"hello\")'\n+    # cssstyles is used to generate the style attribute on the wrapping div\n+    formatter = HtmlFormatter(cssid='my-id', cssclass='my-class', cssstyles='color: red')\n+    output = highlight(code, PythonLexer(), formatter)\n+    \n+    # Check if all attributes are present in the same div tag\n+    # The order expected from the implementation: id, then class, then style.\n+    assert '<div id=\"my-id\" class=\"my-class\" style=\"color: red\">' in output\n",
+  "agent_cost": 0.18406624999999996,
+  "agent_steps": 40,
+  "critic_cost": 0.0443915,
+  "original_unpinned": 2,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 2,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "HtmlFormatter should accept a new option named cssid.",
+        "is_pinned": true,
+        "evidence": "test_cssid_option: verifies the formatter accepts the cssid parameter.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When this option is provided, its value should be rendered as the id attribute of the wrapping <div>.",
+        "is_pinned": true,
+        "evidence": "test_cssid_option: asserts that the provided cssid is rendered as an id attribute on a div tag.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The cssid value must be HTML-escaped to ensure valid output.",
+        "is_pinned": true,
+        "evidence": "test_cssid_escaping: verifies that special characters in cssid are escaped in the output.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If cssid is not provided or is an empty string, no id attribute should be rendered on the <div>.",
+        "is_pinned": true,
+        "evidence": "test_cssid_default and test_cssid_empty_string: verify that no id attribute is present when cssid is omitted or empty.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The id attribute should appear alongside existing attributes like class and style.",
+        "is_pinned": true,
+        "evidence": "test_cssid_with_class_and_style: asserts that id, class, and style attributes are all present in the same div tag.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 5,
+    "claims_pinned": 5,
+    "claims_unpinned": 0,
+    "cost": 0.0443915,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

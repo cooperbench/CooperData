@@ -1,0 +1,6 @@
+test_path_glob_async_gen
+test_path_rglob_async_gen
+test_path_as_uri_absolute
+test_runvar_peek_and_on_get
+test_name_asyncgen_lineno
+test_socket_from_fd_simple

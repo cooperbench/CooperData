@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "`Context` should accept a new parameter `show_default_globally`.",
+      "is_pinned": true,
+      "evidence": "test_show_default_globally_enabled: verifies the parameter is accepted via context_settings.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a context has a parent, it should inherit the parent's `show_default_globally` value",
+      "is_pinned": true,
+      "evidence": "test_show_default_globally_inheritance: verifies a subcommand inherits the global setting from its parent group.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "...unless explicitly overridden.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test where a subcommand explicitly sets show_default_globally to a different value than its parent and verifies the subcommand's value is used."
+    },
+    {
+      "claim_from_md": "1. The `show_default` flag on the `Option` itself (if not `None`).",
+      "is_pinned": true,
+      "evidence": "test_show_default_globally_disabled_override: verifies that show_default=False on an Option overrides show_default_globally=True on the Context.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "2. The `show_default` flag on the current `Context` (if not `None`).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test where show_default is set in context_settings and verifies it takes precedence over show_default_globally."
+    },
+    {
+      "claim_from_md": "3. The `show_default_globally` flag on the current `Context`.",
+      "is_pinned": true,
+      "evidence": "test_show_default_globally_enabled: verifies that setting this flag on the context causes the default to be shown when other flags are None.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 4,
+  "claims_unpinned": 2,
+  "cost": 0.053507500000000006,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

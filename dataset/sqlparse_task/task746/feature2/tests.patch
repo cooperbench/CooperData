@@ -1,0 +1,70 @@
+diff --git a/tests/test_collate.py b/tests/test_collate.py
+new file mode 100644
+index 0000000..56714f2
+--- /dev/null
++++ b/tests/test_collate.py
+@@ -0,0 +1,64 @@
++import pytest
++import sqlparse
++from sqlparse import sql, tokens as T
++
++def test_group_order_collate():
++    # Basic COLLATE
++    sql_text = "ORDER BY col COLLATE 'utf8_bin' ASC"
++    parsed = sqlparse.parse(sql_text)[0]
++    identifier = [t for t in parsed.tokens if isinstance(t, sql.Identifier)][0]
++    assert identifier.value == "col COLLATE 'utf8_bin' ASC"
++
++def test_group_order_collate_after_asc():
++    # Mixed COLLATE and ASC
++    sql_text = "ORDER BY col ASC COLLATE 'utf8_bin'"
++    parsed = sqlparse.parse(sql_text)[0]
++    identifier = [t for t in parsed.tokens if isinstance(t, sql.Identifier)][0]
++    assert identifier.value == "col ASC COLLATE 'utf8_bin'"
++
++def test_group_order_collate_nested():
++    # Nested expression
++    sql_text = "(a COLLATE 'utf8_bin' DESC)"
++    parsed = sqlparse.parse(sql_text)[0]
++    parenthesis = parsed.tokens[0]
++    assert isinstance(parenthesis, sql.Parenthesis)
++    identifier = [t for t in parenthesis.tokens if isinstance(t, sql.Identifier)][0]
++    assert identifier.value == "a COLLATE 'utf8_bin' DESC"
++
++def test_group_order_collate_no_identifier():
++    # COLLATE without identifier
++    sql_text = "ORDER BY COLLATE 'utf8_bin'"
++    parsed = sqlparse.parse(sql_text)[0]
++    identifiers = [t for t in parsed.tokens if isinstance(t, sql.Identifier)]
++    for idnt in identifiers:
++        assert idnt.value != "COLLATE 'utf8_bin'"
++
++def test_group_order_asc_no_identifier():
++    # ASC without identifier
++    sql_text = "ORDER BY ASC"
++    parsed = sqlparse.parse(sql_text)[0]
++    identifiers = [t for t in parsed.tokens if isinstance(t, sql.Identifier)]
++    for idnt in identifiers:
++        assert idnt.value != "ASC"
++
++def test_group_order_collate_at_end():
++    # COLLATE at the end of the string
++    sql_text = "col COLLATE"
++    parsed = sqlparse.parse(sql_text)[0]
++    col_id = parsed.tokens[0]
++    assert isinstance(col_id, sql.Identifier)
++    assert col_id.value == "col"
++    assert parsed.tokens[-1].normalized == 'COLLATE'
++    assert not isinstance(parsed.tokens[-1], sql.Identifier)
++
++def test_group_order_multiple_columns():
++    # Multiple columns in ORDER BY
++    sql_text = "ORDER BY col1 COLLATE 'utf8_bin' ASC, col2 DESC"
++    parsed = sqlparse.parse(sql_text)[0]
++    id_list = [t for t in parsed.tokens if isinstance(t, sql.IdentifierList)]
++    if id_list:
++        identifiers = [t for t in id_list[0].tokens if isinstance(t, sql.Identifier)]
++    else:
++        identifiers = [t for t in parsed.tokens if isinstance(t, sql.Identifier)]
++    assert any(idnt.value == "col1 COLLATE 'utf8_bin' ASC" for idnt in identifiers)
++    assert any(idnt.value == "col2 DESC" for idnt in identifiers)

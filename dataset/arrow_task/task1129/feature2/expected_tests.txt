@@ -1,0 +1,1 @@
+tests/test_locales.py::TestBengaliLocale::test_ordinal_number

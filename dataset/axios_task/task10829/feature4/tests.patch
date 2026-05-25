@@ -1,0 +1,70 @@
+diff --git a/tests/unit/fromDataURI.test.js b/tests/unit/fromDataURI.test.js
+index ef4f1e3..6e374d8 100644
+--- a/tests/unit/fromDataURI.test.js
++++ b/tests/unit/fromDataURI.test.js
+@@ -1,6 +1,7 @@
+ import { describe, it } from 'vitest';
+ import assert from 'assert';
+ import fromDataURI from '../../lib/helpers/fromDataURI.js';
++import AxiosError from '../../lib/core/AxiosError.js';
+ 
+ describe('helpers::fromDataURI', () => {
+   it('should return buffer from data uri', () => {
+@@ -10,4 +11,57 @@ describe('helpers::fromDataURI', () => {
+ 
+     assert.deepStrictEqual(fromDataURI(dataURI, false), buffer);
+   });
++
++  it('should decompress gzip data', () => {
++    const data = 'H4sIAAAAAAAAA8tIzcnJVyjPL8pJAQCFEUoNCwAAAA=='; // 'hello world' gzipped
++    const uri = 'data:text/plain;compression=gzip;base64,' + data;
++    const result = fromDataURI(uri, false);
++    assert.strictEqual(result.toString(), 'hello world');
++  });
++
++  it('should decompress deflate data', () => {
++    const data = 'eJzLSM3JyVcozy/KSQEAGgsEXQ=='; // 'hello world' deflated
++    const uri = 'data:text/plain;compression=deflate;base64,' + data;
++    const result = fromDataURI(uri, false);
++    assert.strictEqual(result.toString(), 'hello world');
++  });
++
++  it('should skip decompression when decompress option is false', () => {
++    const data = 'eJzLSM3JyVcozy/KSQEAGgsEXQ==';
++    const uri = 'data:text/plain;compression=deflate;base64,' + data;
++    const result = fromDataURI(uri, false, { decompress: false });
++    assert.strictEqual(result.toString('base64'), data);
++  });
++
++  it('should throw error for unsupported compression', () => {
++    const uri = 'data:text/plain;compression=unknown;base64,MTIz';
++    try {
++      fromDataURI(uri, false);
++      assert.fail('Should have thrown');
++    } catch (err) {
++      assert.strictEqual(err instanceof AxiosError, true);
++      assert.strictEqual(err.code, AxiosError.ERR_BAD_OPTION);
++      assert.ok(err.message.includes('Unsupported compression'));
++    }
++  });
++
++  it('should throw error for malformed compressed data', () => {
++    const uri = 'data:text/plain;compression=gzip;base64,MTIz';
++    try {
++      fromDataURI(uri, false);
++      assert.fail('Should have thrown');
++    } catch (err) {
++      assert.strictEqual(err instanceof AxiosError, true);
++      assert.strictEqual(err.code, AxiosError.ERR_BAD_OPTION);
++      assert.ok(err.message.includes('Decompression failed'));
++    }
++  });
++
++  it('should update blob type when decompressing', () => {
++    const data = 'eJzLSM3JyVcozy/KSQEAGgsEXQ==';
++    const uri = 'data:text/plain;compression=deflate;base64,' + data;
++    const blob = fromDataURI(uri, true);
++    assert.strictEqual(blob.type, 'text/plain');
++    assert.strictEqual(blob.size, 11); // 'hello world' length
++  });
+ });

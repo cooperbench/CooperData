@@ -1,0 +1,243 @@
+{
+  "task": "gin_task/task4206",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 26,
+      "test_lines": 49,
+      "files_modified": [
+        "render/data.go"
+      ],
+      "description": "**Title**: Data.Render should explicitly set the Content-Length header\n\nCurrently, `render.Data.Render` writes the `Content-Type` and the raw bytes to the `http.ResponseWriter`, but it does not set the `Content-Length` header. While Go's standard library automatically sets this header for small payl\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 20,
+      "test_lines": 29,
+      "files_modified": [
+        "render/data.go"
+      ],
+      "description": "**Title**: Data renderer should support custom HTTP headers\n\nThe `Data` struct currently only supports setting a `ContentType` and the raw `Data` payload. There is no built-in way to include additional HTTP headers when rendering raw bytes using this struct.\n\nThe `Data` struct should be updated to i\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 32,
+      "test_lines": 50,
+      "files_modified": [
+        "render/data.go"
+      ],
+      "description": "**Title**: Data renderer should support Last-Modified header\n\nThe `Data` struct currently allows rendering raw bytes with a specific `ContentType`, but it lacks a way to communicate the modification time of the resource to the client. This prevents clients and proxies from effectively caching the re\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 22,
+      "test_lines": 65,
+      "files_modified": [
+        "render/data.go"
+      ],
+      "description": "**Title**: Data renderer should support custom HTTP status codes\n\nCurrently, the `Data` struct in the `render` package only allows specifying the `ContentType` and the raw `[]byte` payload. There is no mechanism to provide a specific HTTP status code (e.g., 201 Created) directly through the `Data` i\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-22T17:37:49",
+      "cost": 0.1934855,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Target render/data.go. Implement ETag header support in the Data.Render method. This should calculate a hash of the data and set the ETag header before writing the body, similar to how feature1 sets Content-Length.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-22T17:41:43",
+      "cost": 0.05450605000000001,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target render/data.go. Add a 'Headers' field (http.Header) to the Data struct. In the Render method, iterate over these headers and set them on the response writer before writing the body. This should overlap with where feature1 sets the Content-Length header.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-22T17:47:18",
+      "cost": 0.003116,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the same `Render` method and `Data` struct to manipulate the `http.Header` object, requiring coordination to ensure that custom headers from f2 do not conflict with or overwrite the automatic `Content-Length` logic from f1.\"\n    }\n  ],\n  \"overall\": \"The pair provides a strong coordination test because both agents are competing to control the header-setting logic within the same function, necessitating an agreement on execution order and header priority.\",\n  \"suggestion\": \"Expand the set by introducing a third feature that adds a global middleware or a base renderer interface to see if agents coordinate on a more architectural level for header management.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-22T17:47:26",
+      "cost": 0.11255734999999999,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target render/data.go. Add a 'LastModified' field (time.Time) to the Data struct. In the Render method, if LastModified is not zero, set the 'Last-Modified' header on the response writer before writing the body. This should overlap with where feature1 (Content-Length) and feature2 (custom Headers) modify the Data struct and the Render method.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-22T17:55:50",
+      "cost": 0.020897500000000003,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Agents must coordinate on whether the automatically calculated Content-Length should override or be overridden by a manually provided value in the new Headers map.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"trivial\",\n      \"justification\": \"Both features add independent, specific headers (Content-Length and Last-Modified) to the same method with no semantic overlap or shared logic beyond line-level conflicts.\"\n    },\n    {\n      \"f1\": 2,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"The features overlap semantically as Last-Modified is a header that could be handled either by the specific new field or the generic Headers map, requiring a design decision on precedence.\"\n    }\n  ],\n  \"overall\": \"The feature set provides a strong basis for coordination testing, particularly where generic header handling (Feature 2) intersects with specific header requirements (Features 1 and 3).\",\n  \"suggestion\": \"Expand the set by adding a feature that modifies the Data struct's serialization logic (e.g., a JSON or XML renderer) to see how agents coordinate on shared data transformation logic.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-22T17:56:24",
+      "cost": 0.19236404999999998,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Target render/data.go. Add a 'Gzip' boolean field to the Data struct. In the Render method, if Gzip is true, wrap the response writer with a gzip.Writer. This should conflict with feature1 (Content-Length) because the content length changes or becomes unknown when gzipped, and with feature2/3 because headers must be set before the gzip writer is initialized or closed.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-22T17:59:08",
+      "cost": 0.09472355000000002,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 3,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target render/data.go. Add a 'StatusCode' int field to the Data struct. In the Render method, if StatusCode is greater than 0, call w.WriteHeader(r.StatusCode). This call must happen after all headers (Content-Type, Content-Length, custom headers, etc.) are set but before the body is written. This creates a semantic ordering requirement with features 1, 2, and 3.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-22T18:07:46",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.69402405,
+  "consecutive_failures": 0,
+  "final_feature_count": 4,
+  "conflict_pairs": 6,
+  "total_pairs": 6
+}

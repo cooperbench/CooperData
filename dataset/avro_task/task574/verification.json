@@ -1,0 +1,226 @@
+{
+  "task": "avro_task/task574",
+  "image": "akhatua/cooperbench-avro:task574",
+  "n_features": 2,
+  "started_at": "2026-05-01T02:50:49Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "TestGenerator_GenEnum",
+        "TestGenerator"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/hamba/avro/v2/gen": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestGenerator_GenEnum",
+            "TestGenerator"
+          ],
+          "matched": [],
+          "missing": [
+            "TestGenerator_GenEnum",
+            "TestGenerator"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 07e49cb feat: add SOE codecs (#514)\nApplying test patch: tests.patch\n+ go test -run '^(TestGenerator_GenEnum)$' -v ./...\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2\t0.004s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/cmd/avrogen\t0.008s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/cmd/avrosv\t0.004s [no tests to run]\nFAIL\tgithub.com/hamba/avro/v2/gen [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/internal/bytesx\t0.004s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/ocf\t0.005s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/pkg/crc64\t0.005s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/registry\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/soe\t0.005s [no tests to run]\n?   \tgithub.com/hamba/avro/v2/soe/resolvers\t[no test files]\nFAIL\nHEAD is now at 07e49cb feat: add SOE codecs (#514)\ngo: downloading golang.org/x/tools v0.38.0\ngo: downloading github.com/go-viper/mapstructure/v2 v2.4.0\ngo: downloading golang.org/x/mod v0.29.0\ngo: downloading golang.org/x/sync v0.17.0\n# github.com/hamba/avro/v2/gen_test [github.com/hamba/avro/v2/gen.test]\ngen/gen_test.go:334:68: undefined: gen.WithEnums\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestGenerator_GenEnum": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestGenerator_GenEnum",
+            "TestGenerator"
+          ],
+          "matched": [
+            [
+              "TestGenerator_GenEnum",
+              "TestGenerator_GenEnum",
+              "PASSED"
+            ],
+            [
+              "TestGenerator",
+              "TestGenerator_GenEnum",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 07e49cb feat: add SOE codecs (#514)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestGenerator_GenEnum)$' -v ./...\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/cmd/avrogen\t0.009s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/cmd/avrosv\t0.006s [no tests to run]\n=== RUN   TestGenerator_GenEnum\n--- PASS: TestGenerator_GenEnum (0.00s)\nPASS\nok  \tgithub.com/hamba/avro/v2/gen\t0.010s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/internal/bytesx\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/ocf\t0.008s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/pkg/crc64\t0.005s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/registry\t0.005s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/soe\t0.007s [no tests to run]\n?   \tgithub.com/hamba/avro/v2/soe/resolvers\t[no test files]\nTest execution completed!\nHEAD is now at 07e49cb feat: add SOE codecs (#514)\nRemoving gen/testdata/golden_enum.go\n/patches/feature.patch:136: trailing whitespace.\n\t{{- end }} \n/patches/feature.patch:138: trailing whitespace.\n{{- end }} \nwarning: 2 lines add whitespace errors.\ngo: downloading golang.org/x/tools v0.38.0\ngo: downloading github.com/go-viper/mapstructure/v2 v2.4.0\ngo: downloading golang.org/x/mod v0.29.0\ngo: downloading golang.org/x/sync v0.17.0\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "TestAvroGen_EnumsFlag"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "TestAvroGen_EnumsFlag": "FAILED",
+            "github.com/hamba/avro/v2/cmd/avrogen": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 2,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestAvroGen_EnumsFlag"
+          ],
+          "matched": [
+            [
+              "TestAvroGen_EnumsFlag",
+              "TestAvroGen_EnumsFlag",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 07e49cb feat: add SOE codecs (#514)\nApplying test patch: tests.patch\n+ go test -run '^(TestAvroGen_EnumsFlag)$' -v ./...\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2\t0.005s [no tests to run]\n=== RUN   TestAvroGen_EnumsFlag\n    main_test.go:306: \n        \tError Trace:\t/workspace/repo/cmd/avrogen/main_test.go:306\n        \tError:      \tNot equal: \n        \t            \texpected: 0\n        \t            \tactual  : 1\n        \tTest:       \tTestAvroGen_EnumsFlag\n--- FAIL: TestAvroGen_EnumsFlag (0.00s)\nFAIL\nFAIL\tgithub.com/hamba/avro/v2/cmd/avrogen\t0.008s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/cmd/avrosv\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/gen\t0.007s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/internal/bytesx\t0.005s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/ocf\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/pkg/crc64\t0.005s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/registry\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/soe\t0.005s [no tests to run]\n?   \tgithub.com/hamba/avro/v2/soe/resolvers\t[no test files]\nFAIL\nHEAD is now at 07e49cb feat: add SOE codecs (#514)\n/patches/tests.patch:18: trailing whitespace.\n\t\n/patches/tests.patch:23: trailing whitespace.\n\t\n/patches/tests.patch:32: trailing whitespace.\n\t\nwarning: 3 lines add whitespace errors.\ngo: downloading golang.org/x/tools v0.38.0\ngo: downloading github.com/go-viper/mapstructure/v2 v2.4.0\ngo: downloading golang.org/x/mod v0.29.0\ngo: downloading golang.org/x/sync v0.17.0\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestAvroGen_EnumsFlag": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestAvroGen_EnumsFlag"
+          ],
+          "matched": [
+            [
+              "TestAvroGen_EnumsFlag",
+              "TestAvroGen_EnumsFlag",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 07e49cb feat: add SOE codecs (#514)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestAvroGen_EnumsFlag)$' -v ./...\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2\t0.006s [no tests to run]\n=== RUN   TestAvroGen_EnumsFlag\n--- PASS: TestAvroGen_EnumsFlag (0.01s)\nPASS\nok  \tgithub.com/hamba/avro/v2/cmd/avrogen\t0.019s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/cmd/avrosv\t0.005s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/gen\t0.008s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/internal/bytesx\t0.005s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/ocf\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/pkg/crc64\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/registry\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/soe\t0.006s [no tests to run]\n?   \tgithub.com/hamba/avro/v2/soe/resolvers\t[no test files]\nTest execution completed!\nHEAD is now at 07e49cb feat: add SOE codecs (#514)\nRemoving cmd/avrogen/testdata/enums_test.tmpl\n/patches/tests.patch:18: trailing whitespace.\n\t\n/patches/tests.patch:23: trailing whitespace.\n\t\n/patches/tests.patch:32: trailing whitespace.\n\t\nwarning: 3 lines add whitespace errors.\ngo: downloading golang.org/x/tools v0.38.0\ngo: downloading github.com/go-viper/mapstructure/v2 v2.4.0\ngo: downloading golang.org/x/mod v0.29.0\ngo: downloading golang.org/x/sync v0.17.0\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "gen/gen.go"
+      ],
+      "output_tail": "BASE_SHA=07e49cbb5ae71bd46983dd7f173d67891fefcd97\n/patches/f1.patch:136: trailing whitespace.\n\t{{- end }} \n/patches/f1.patch:138: trailing whitespace.\n{{- end }} \nwarning: 2 lines add whitespace errors.\nMERGE_CONFLICT\n--- CONFLICT_FILE: gen/gen.go ---\n\t\tTypedefs          []typedef\n\t\tMetadata          any\n<<<<<<< HEAD\n\t\tGenEnums          bool\n=======\n\t\tTypeenums         []typeenum\n>>>>>>> __f1\n\t}{\n\t\tWithEncoders: g.encoders,\n\t\tPackageName:  g.pkg,\n\t\tPackageDoc:   g.pkgdoc,\n\t\tImports:      append(g.imports, g.thirdPartyImports...),\n\t\tTypedefs:     g.typedefs,\n\t\tMetadata:     g.metadata,\n<<<<<<< HEAD\n\t\tGenEnums:    g.genEnums,\n=======\n\t\tTypeenums:    g.typeenums,\n>>>>>>> __f1\n\t}\n\treturn parsed.Execute(w, data)\n}\n\ntype typedef struct {\n\tName     string\n\tDoc      string\n\tFields   []field\n\tSchema   string\n\tProps    map[string]any\n\tMetadata any\n}\n\nfunc newType(name, doc string, fields []field, schema string, props map[string]any, metadata any) typedef {\n\treturn typedef{\n\t\tName:     name,\n\t\tDoc:      ensureTrailingPeriod(doc),\n\t\tFields:   fields,\n\t\tSchema:   schema,\n\t\tProps:    props,\n\t\tMetadata: metadata,\n\t}\n}\n\ntype field struct {\n\tName          string\n\tType          string\n\tDoc           string\n\tAvroFieldName string\n\tTags          map[string]TagStyle\n\tProps         map[string]any\n}\n\ntype typeenum struct {\n\tName    string\n\tSymbols []string\n}\n\nfunc newTypeEnum(name string, symbols []string) typeenum {\n\treturn typeenum{\n\t\tName:    name,\n\t\tSymbols: symbols,\n\t}\n}\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestGenerator_GenEnum",
+          "TestGenerator"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestGenerator_GenEnum": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestGenerator_GenEnum",
+            "TestGenerator"
+          ],
+          "matched": [
+            [
+              "TestGenerator_GenEnum",
+              "TestGenerator_GenEnum",
+              "PASSED"
+            ],
+            [
+              "TestGenerator",
+              "TestGenerator_GenEnum",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "g: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/cmd/avrogen\t0.009s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/cmd/avrosv\t0.005s [no tests to run]\n=== RUN   TestGenerator_GenEnum\n--- PASS: TestGenerator_GenEnum (0.00s)\nPASS\nok  \tgithub.com/hamba/avro/v2/gen\t0.010s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/internal/bytesx\t0.005s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/ocf\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/pkg/crc64\t0.005s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/registry\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/soe\t0.006s [no tests to run]\n?   \tgithub.com/hamba/avro/v2/soe/resolvers\t[no test files]\nTest execution completed!\nHEAD is now at 07e49cb feat: add SOE codecs (#514)\nRemoving cmd/avrogen/testdata/enums_test.tmpl\nRemoving gen/testdata/golden_enum.go\n/patches/combined.patch:146: trailing whitespace.\n\t{{- end }} \n/patches/combined.patch:148: trailing whitespace.\n{{- end }} \nwarning: 2 lines add whitespace errors.\ngo: downloading golang.org/x/tools v0.38.0\ngo: downloading github.com/go-viper/mapstructure/v2 v2.4.0\ngo: downloading golang.org/x/mod v0.29.0\ngo: downloading golang.org/x/sync v0.17.0\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestAvroGen_EnumsFlag"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestAvroGen_EnumsFlag": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestAvroGen_EnumsFlag"
+          ],
+          "matched": [
+            [
+              "TestAvroGen_EnumsFlag",
+              "TestAvroGen_EnumsFlag",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "n\nPASS\nok  \tgithub.com/hamba/avro/v2\t0.004s [no tests to run]\n=== RUN   TestAvroGen_EnumsFlag\n--- PASS: TestAvroGen_EnumsFlag (0.01s)\nPASS\nok  \tgithub.com/hamba/avro/v2/cmd/avrogen\t0.019s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/cmd/avrosv\t0.007s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/gen\t0.007s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/internal/bytesx\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/ocf\t0.007s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/pkg/crc64\t0.007s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/registry\t0.007s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/soe\t0.006s [no tests to run]\n?   \tgithub.com/hamba/avro/v2/soe/resolvers\t[no test files]\nTest execution completed!\nHEAD is now at 07e49cb feat: add SOE codecs (#514)\nRemoving cmd/avrogen/testdata/enums_test.tmpl\nRemoving gen/testdata/golden_enum.go\n/patches/combined.patch:146: trailing whitespace.\n\t{{- end }} \n/patches/combined.patch:148: trailing whitespace.\n{{- end }} \nwarning: 2 lines add whitespace errors.\n/patches/feature4_tests.patch:18: trailing whitespace.\n\t\n/patches/feature4_tests.patch:23: trailing whitespace.\n\t\n/patches/feature4_tests.patch:32: trailing whitespace.\n\t\nwarning: 3 lines add whitespace errors.\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 2,
+    "features_total": 2,
+    "pairs_with_conflict": 1,
+    "pairs_total": 1,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-01T02:51:22Z"
+}

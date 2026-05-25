@@ -1,0 +1,5 @@
+TestGetLocalIPs
+TestGetLocalIPs/Real
+TestGetLocalIPs/Mocked
+TestGetLocalIPs/IPv4Only
+TestGetLocalIPs/Error

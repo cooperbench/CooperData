@@ -1,0 +1,7 @@
+should return buffer from data uri
+should decompress gzip data
+should decompress deflate data
+should skip decompression when decompress option is false
+should throw error for unsupported compression
+should throw error for malformed compressed data
+should update blob type when decompressing

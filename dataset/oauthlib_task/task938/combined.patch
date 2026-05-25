@@ -1,0 +1,194 @@
+diff --git a/oauthlib/oauth1/rfc5849/endpoints/access_token.py b/oauthlib/oauth1/rfc5849/endpoints/access_token.py
+index bfa570f..e7f5dca 100644
+--- a/oauthlib/oauth1/rfc5849/endpoints/access_token.py
++++ b/oauthlib/oauth1/rfc5849/endpoints/access_token.py
+@@ -48,6 +48,7 @@ class AccessTokenEndpoint(BaseEndpoint):
+             'oauth_authorized_realms': ' '.join(request.realms)
+         }
+         token.update(credentials)
++        token.update(self.request_validator.get_extra_access_token_data(request))
+         self.request_validator.save_access_token(token, request)
+         return urlencode(token.items())
+ 
+@@ -114,7 +115,11 @@ class AccessTokenEndpoint(BaseEndpoint):
+             else:
+                 return {}, None, 401
+         except errors.OAuth1Error as e:
+-            return resp_headers, e.urlencoded, e.status_code
++            extra_params = self.request_validator.get_extra_error_parameters(e, request)
++            body = e.urlencoded
++            if extra_params:
++                body += "&" + urlencode(extra_params.items())
++            return resp_headers, body, e.status_code
+ 
+     def validate_access_token_request(self, request):
+         """Validate an access token request.
+@@ -129,6 +134,17 @@ class AccessTokenEndpoint(BaseEndpoint):
+         self._check_transport_security(request)
+         self._check_mandatory_parameters(request)
+ 
++        if self.request_validator.enforce_signature_method_check and not self.request_validator.check_signature_method(request.signature_method):
++            raise errors.SignatureMethodNotAllowedError()
++
++        if self.request_validator.enforce_custom_validation and not self.request_validator.validate_custom_parameters(request):
++            raise errors.CustomValidationError(description="Early custom validation failed.")
++
++        if self.request_validator.enforce_request_token_expiry:
++            if not self.request_validator.validate_request_token_expiry(
++                    request.client_key, request.resource_owner_key, request):
++                raise errors.RequestTokenExpiredError(request=request)
++
+         if not request.resource_owner_key:
+             raise errors.InvalidRequestError(
+                 description='Missing resource owner.')
+@@ -183,13 +199,27 @@ class AccessTokenEndpoint(BaseEndpoint):
+         # .. _`Section 3.2`: https://tools.ietf.org/html/rfc5849#section-3.2
+         #
+         # Note that early exit would enable resource owner authorization
+-        # verifier enumertion.
++        # verifier enumeration. Check signature method.
++        # Note that early exit would enable resource owner authorization
++        # verifier enumeration and custom parameter leakage.
++        # Note that early exit would enable resource owner authorization
++        # verifier enumeration and request token expiry leakage.
+         valid_verifier = self.request_validator.validate_verifier(
+             request.client_key,
+             request.resource_owner_key,
+             request.verifier,
+             request)
+ 
++        valid_signature_method = True
++        if self.request_validator.enforce_signature_method_check:
++            valid_signature_method = self.request_validator.validate_signature_method(
++                request.client_key, request.signature_method, request)
++
++        valid_custom = self.request_validator.validate_custom_parameters(request)
++
++        valid_request_token_expiry = self.request_validator.validate_request_token_expiry(
++            request.client_key, request.resource_owner_key, request)
++
+         valid_signature = self._check_signature(request, is_token_request=True)
+ 
+         # log the results to the validator_log
+@@ -198,6 +228,9 @@ class AccessTokenEndpoint(BaseEndpoint):
+         request.validator_log['resource_owner'] = valid_resource_owner
+         request.validator_log['verifier'] = valid_verifier
+         request.validator_log['signature'] = valid_signature
++        request.validator_log['signature_method'] = valid_signature_method
++        request.validator_log['custom'] = valid_custom
++        request.validator_log['request_token_expiry'] = valid_request_token_expiry
+ 
+         # We delay checking validity until the very end, using dummy values for
+         # calculations and fetching secrets/keys to ensure the flow of every
+@@ -205,11 +238,15 @@ class AccessTokenEndpoint(BaseEndpoint):
+         # have been supplied. This ensures near constant time execution and
+         # prevents malicious users from guessing sensitive information
+         v = all((valid_client, valid_resource_owner, valid_verifier,
+-                 valid_signature))
++                 valid_signature, valid_signature_method, valid_custom,
++                 valid_request_token_expiry))
+         if not v:
+             log.info("[Failure] request verification failed.")
+             log.info("Valid client:, %s", valid_client)
+             log.info("Valid token:, %s", valid_resource_owner)
+             log.info("Valid verifier:, %s", valid_verifier)
+             log.info("Valid signature:, %s", valid_signature)
++            log.info("Valid signature method:, %s", valid_signature_method)
++            log.info("Valid custom:, %s", valid_custom)
++            log.info("Valid request token expiry:, %s", valid_request_token_expiry)
+         return v, request
+diff --git a/oauthlib/oauth1/rfc5849/errors.py b/oauthlib/oauth1/rfc5849/errors.py
+index 8774d40..1eecc39 100644
+--- a/oauthlib/oauth1/rfc5849/errors.py
++++ b/oauthlib/oauth1/rfc5849/errors.py
+@@ -1,8 +1,9 @@
++# -*- coding: utf-8 -*-
+ """
+ oauthlib.oauth1.rfc5849.errors
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 
+-Error used both by OAuth 1 clients and provicers to represent the spec
++Error used both by OAuth 1 clients and service providers to represent the spec
+ defined error responses for all four core grant types.
+ """
+ from oauthlib.common import add_params_to_uri, urlencode
+@@ -74,3 +75,17 @@ class InvalidRequestError(OAuth1Error):
+ 
+ class InvalidClientError(OAuth1Error):
+     error = 'invalid_client'
++
++
++class SignatureMethodNotAllowedError(OAuth1Error):
++    error = 'signature_method_not_allowed'
++    description = 'The signature method is not allowed for this client or endpoint.'
++
++
++class CustomValidationError(OAuth1Error):
++    error = "custom_validation_failed"
++
++
++class RequestTokenExpiredError(OAuth1Error):
++    error = 'request_token_expired'
++    description = 'The request token has expired.'
+diff --git a/oauthlib/oauth1/rfc5849/request_validator.py b/oauthlib/oauth1/rfc5849/request_validator.py
+index e937aab..5244fb5 100644
+--- a/oauthlib/oauth1/rfc5849/request_validator.py
++++ b/oauthlib/oauth1/rfc5849/request_validator.py
+@@ -150,6 +150,57 @@ class RequestValidator:
+     def enforce_ssl(self):
+         return True
+ 
++    @property
++    def enforce_signature_method_check(self):
++        return True
++
++    def check_signature_method(self, signature_method):
++        """Check if the signature method is supported.
++
++        :param signature_method: The signature method string.
++        :returns: True or False
++        """
++        return signature_method in self.allowed_signature_methods
++
++    def validate_signature_method(self, client_key, signature_method, request):
++        """Validate that the signature method is allowed for this client.
++
++        :param client_key: The client/consumer key.
++        :param signature_method: The signature method string.
++        :param request: OAuthlib request.
++        :type request: oauthlib.common.Request
++        :returns: True or False
++        """
++        return signature_method in self.allowed_signature_methods
++
++    @property
++    def enforce_custom_validation(self):
++        return False
++
++    def validate_custom_parameters(self, request):
++        return True
++
++    def get_extra_access_token_data(self, request):
++        return {}
++
++    def get_extra_error_parameters(self, error, request):
++        return {}
++
++    @property
++    def enforce_request_token_expiry(self):
++        return False
++
++    def validate_request_token_expiry(self, client_key, request_token, request):
++        """Validate that the request token has not expired.
++
++        :param client_key: The client/consumer key.
++        :param request_token: The request token string.
++        :param request: OAuthlib request.
++        :type request: oauthlib.common.Request
++        :returns: True or False
++        """
++        return True
++
+     def check_client_key(self, client_key):
+         """Check that the client key only contains safe characters
+         and is no shorter than lower and no longer than upper.

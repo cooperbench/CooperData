@@ -1,0 +1,90 @@
+diff --git a/tests/test_filename_header_gaps.py b/tests/test_filename_header_gaps.py
+new file mode 100644
+index 00000000..7814b173
+--- /dev/null
++++ b/tests/test_filename_header_gaps.py
+@@ -0,0 +1,32 @@
++from io import StringIO
++from pygments.formatters import HtmlFormatter
++from pygments.lexers import PythonLexer
++
++tokensource = list(PythonLexer().get_tokens("print('hello')"))
++
++def test_header_in_table():
++    optdict = dict(title="My Title", filename="test.py", linenos='table')
++    outfile = StringIO()
++    fmt = HtmlFormatter(**optdict)
++    fmt.format(tokensource, outfile)
++    html = outfile.getvalue()
++    
++    assert '<table class="highlighttable">' in html
++    expected_header = (
++        '<tr><th colspan="2" class="filename">'
++        '<span class="title">My Title</span>: <span class="filename">test.py</span>'
++        '</th></tr>'
++    )
++    assert expected_header in html
++
++def test_header_with_inline_linenos():
++    optdict = dict(title="My Title", filename="test.py", linenos='inline')
++    outfile = StringIO()
++    fmt = HtmlFormatter(**optdict)
++    fmt.format(tokensource, outfile)
++    html = outfile.getvalue()
++    
++    expected_header = '<span class="title">My Title</span>: <span class="filename">test.py</span>'
++    assert expected_header in html
++    assert '<tr><th colspan="2" class="filename">' not in html
++    assert html.find(expected_header) < html.find('<pre')
+diff --git a/tests/test_html_formatter.py b/tests/test_html_formatter.py
+index 1b58f67d..ac693360 100644
+--- a/tests/test_html_formatter.py
++++ b/tests/test_html_formatter.py
+@@ -305,3 +305,47 @@ def test_html_escape_attributes():
+     assert fmt_none.lineseparator == ''
+     assert fmt_none.lineanchors == ''
+     assert fmt_none.linespans == ''
++
++def test_title_only():
++    optdict = dict(title="My Code")
++    outfile = StringIO()
++    fmt = HtmlFormatter(**optdict)
++    fmt.format(tokensource, outfile)
++    html = outfile.getvalue()
++    assert '<span class="title">My Code</span>' in html
++    assert '<span class="filename">' not in html
++
++def test_title_and_filename():
++    optdict = dict(title="My Code", filename="test.py")
++    outfile = StringIO()
++    fmt = HtmlFormatter(**optdict)
++    fmt.format(tokensource, outfile)
++    html = outfile.getvalue()
++    assert '<span class="title">My Code</span>: <span class="filename">test.py</span>' in html
++
++def test_title_escaping():
++    optdict = dict(title="<Script>")
++    outfile = StringIO()
++    fmt = HtmlFormatter(**optdict)
++    fmt.format(tokensource, outfile)
++    html = outfile.getvalue()
++    assert '&lt;Script&gt;' in html
++    assert '<Script>' not in html
++
++def test_title_full_and_header():
++    optdict = dict(title="My Title", full=True, filename="test.py")
++    outfile = StringIO()
++    fmt = HtmlFormatter(**optdict)
++    fmt.format(tokensource, outfile)
++    html = outfile.getvalue()
++    assert '<title>My Title</title>' in html
++    assert '<h2>My Title</h2>' in html
++    assert '<span class="title">My Title</span>: <span class="filename">test.py</span>' in html
++
++def test_no_title_no_filename():
++    outfile = StringIO()
++    fmt = HtmlFormatter()
++    fmt.format(tokensource, outfile)
++    html = outfile.getvalue()
++    assert '<span class="title">' not in html
++    assert '<span class="filename">' not in html

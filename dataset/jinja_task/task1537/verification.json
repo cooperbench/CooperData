@@ -1,0 +1,563 @@
+{
+  "task": "jinja_task/task1537",
+  "image": "akhatua/cooperbench-jinja:task1537",
+  "n_features": 3,
+  "started_at": "2026-04-27T02:13:21Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "test_leading_spaces"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_nativetypes.py::test_is_defined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_adding_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_cast_int": "PASSED",
+            "tests/test_nativetypes.py::test_list_add": "PASSED",
+            "tests/test_nativetypes.py::test_multi_expression_add": "PASSED",
+            "tests/test_nativetypes.py::test_loops": "PASSED",
+            "tests/test_nativetypes.py::test_loops_with_ints": "PASSED",
+            "tests/test_nativetypes.py::test_loop_look_alike": "PASSED",
+            "tests/test_nativetypes.py::test_variable_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder_to_string": "PASSED",
+            "tests/test_nativetypes.py::test_string_literal_var": "PASSED",
+            "tests/test_nativetypes.py::test_string_top_level": "PASSED",
+            "tests/test_nativetypes.py::test_tuple_of_variable_strings": "PASSED",
+            "tests/test_nativetypes.py::test_concat_strings_with_quotes": "PASSED",
+            "tests/test_nativetypes.py::test_no_intermediate_eval": "PASSED",
+            "tests/test_nativetypes.py::test_spontaneous_env": "PASSED",
+            "tests/test_nativetypes.py::test_leading_spaces": "FAILED"
+          },
+          "passed_count": 18,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_leading_spaces"
+          ],
+          "matched": [
+            [
+              "test_leading_spaces",
+              "tests/test_nativetypes.py::test_leading_spaces",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "_nativetypes.py::test_multi_expression_add PASSED              [ 24%]\ntests/test_nativetypes.py::test_loops PASSED                             [ 28%]\ntests/test_nativetypes.py::test_loops_with_ints PASSED                   [ 32%]\ntests/test_nativetypes.py::test_loop_look_alike PASSED                   [ 36%]\ntests/test_nativetypes.py::test_booleans[{{ value }}-True] PASSED        [ 40%]\ntests/test_nativetypes.py::test_booleans[{{ value }}-False] PASSED       [ 44%]\ntests/test_nativetypes.py::test_booleans[{{ 1 == 1 }}-True] PASSED       [ 48%]\ntests/test_nativetypes.py::test_booleans[{{ 2 + 2 == 5 }}-False] PASSED  [ 52%]\ntests/test_nativetypes.py::test_booleans[{{ None is none }}-True] PASSED [ 56%]\ntests/test_nativetypes.py::test_booleans[{{ '' == None }}-False] PASSED  [ 60%]\ntests/test_nativetypes.py::test_variable_dunder PASSED                   [ 64%]\ntests/test_nativetypes.py::test_constant_dunder PASSED                   [ 68%]\ntests/test_nativetypes.py::test_constant_dunder_to_string PASSED         [ 72%]\ntests/test_nativetypes.py::test_string_literal_var PASSED                [ 76%]\ntests/test_nativetypes.py::test_string_top_level PASSED                  [ 80%]\ntests/test_nativetypes.py::test_tuple_of_variable_strings PASSED         [ 84%]\ntests/test_nativetypes.py::test_concat_strings_with_quotes PASSED        [ 88%]\ntests/test_nativetypes.py::test_no_intermediate_eval PASSED              [ 92%]\ntests/test_nativetypes.py::test_spontaneous_env PASSED                   [ 96%]\ntests/test_nativetypes.py::test_leading_spaces FAILED                    [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_nativetypes.py::test_leading_spaces - AssertionError: asser...\n========================= 1 failed, 24 passed in 0.07s =========================\nHEAD is now at a4e25324 Merge pull request #1536 from pallets/traceback-codetype\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_nativetypes.py::test_is_defined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_adding_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_cast_int": "PASSED",
+            "tests/test_nativetypes.py::test_list_add": "PASSED",
+            "tests/test_nativetypes.py::test_multi_expression_add": "PASSED",
+            "tests/test_nativetypes.py::test_loops": "PASSED",
+            "tests/test_nativetypes.py::test_loops_with_ints": "PASSED",
+            "tests/test_nativetypes.py::test_loop_look_alike": "PASSED",
+            "tests/test_nativetypes.py::test_variable_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder_to_string": "PASSED",
+            "tests/test_nativetypes.py::test_string_literal_var": "PASSED",
+            "tests/test_nativetypes.py::test_string_top_level": "PASSED",
+            "tests/test_nativetypes.py::test_tuple_of_variable_strings": "PASSED",
+            "tests/test_nativetypes.py::test_concat_strings_with_quotes": "PASSED",
+            "tests/test_nativetypes.py::test_no_intermediate_eval": "PASSED",
+            "tests/test_nativetypes.py::test_spontaneous_env": "PASSED",
+            "tests/test_nativetypes.py::test_leading_spaces": "PASSED"
+          },
+          "passed_count": 19,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_leading_spaces"
+          ],
+          "matched": [
+            [
+              "test_leading_spaces",
+              "tests/test_nativetypes.py::test_leading_spaces",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "st_int PASSED                          [ 16%]\ntests/test_nativetypes.py::test_list_add PASSED                          [ 20%]\ntests/test_nativetypes.py::test_multi_expression_add PASSED              [ 24%]\ntests/test_nativetypes.py::test_loops PASSED                             [ 28%]\ntests/test_nativetypes.py::test_loops_with_ints PASSED                   [ 32%]\ntests/test_nativetypes.py::test_loop_look_alike PASSED                   [ 36%]\ntests/test_nativetypes.py::test_booleans[{{ value }}-True] PASSED        [ 40%]\ntests/test_nativetypes.py::test_booleans[{{ value }}-False] PASSED       [ 44%]\ntests/test_nativetypes.py::test_booleans[{{ 1 == 1 }}-True] PASSED       [ 48%]\ntests/test_nativetypes.py::test_booleans[{{ 2 + 2 == 5 }}-False] PASSED  [ 52%]\ntests/test_nativetypes.py::test_booleans[{{ None is none }}-True] PASSED [ 56%]\ntests/test_nativetypes.py::test_booleans[{{ '' == None }}-False] PASSED  [ 60%]\ntests/test_nativetypes.py::test_variable_dunder PASSED                   [ 64%]\ntests/test_nativetypes.py::test_constant_dunder PASSED                   [ 68%]\ntests/test_nativetypes.py::test_constant_dunder_to_string PASSED         [ 72%]\ntests/test_nativetypes.py::test_string_literal_var PASSED                [ 76%]\ntests/test_nativetypes.py::test_string_top_level PASSED                  [ 80%]\ntests/test_nativetypes.py::test_tuple_of_variable_strings PASSED         [ 84%]\ntests/test_nativetypes.py::test_concat_strings_with_quotes PASSED        [ 88%]\ntests/test_nativetypes.py::test_no_intermediate_eval PASSED              [ 92%]\ntests/test_nativetypes.py::test_spontaneous_env PASSED                   [ 96%]\ntests/test_nativetypes.py::test_leading_spaces PASSED                    [100%]\n\n============================== 25 passed in 0.07s ==============================\nTest execution completed!\nHEAD is now at a4e25324 Merge pull request #1536 from pallets/traceback-codetype\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_native_result_func_default",
+        "test_native_result_func_custom",
+        "test_native_result_func_error",
+        "test_native_result_func_async"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_nativetypes.py::test_is_defined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_adding_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_cast_int": "PASSED",
+            "tests/test_nativetypes.py::test_list_add": "PASSED",
+            "tests/test_nativetypes.py::test_multi_expression_add": "PASSED",
+            "tests/test_nativetypes.py::test_loops": "PASSED",
+            "tests/test_nativetypes.py::test_loops_with_ints": "PASSED",
+            "tests/test_nativetypes.py::test_loop_look_alike": "PASSED",
+            "tests/test_nativetypes.py::test_variable_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder_to_string": "PASSED",
+            "tests/test_nativetypes.py::test_string_literal_var": "PASSED",
+            "tests/test_nativetypes.py::test_string_top_level": "PASSED",
+            "tests/test_nativetypes.py::test_tuple_of_variable_strings": "PASSED",
+            "tests/test_nativetypes.py::test_concat_strings_with_quotes": "PASSED",
+            "tests/test_nativetypes.py::test_no_intermediate_eval": "PASSED",
+            "tests/test_nativetypes.py::test_spontaneous_env": "PASSED",
+            "tests/test_nativetypes.py::test_native_result_func_default": "PASSED",
+            "tests/test_nativetypes.py::test_native_result_func_custom": "FAILED",
+            "tests/test_nativetypes.py::test_native_result_func_error": "FAILED",
+            "tests/test_nativetypes.py::test_native_result_func_async": "FAILED",
+            "tests/test_nativetypes.py::test_native_result_func_syntax_error": "FAILED",
+            "tests/test_nativetypes.py::test_native_result_func_memory_error": "FAILED",
+            "tests/test_nativetypes.py::test_native_concat_no_env": "PASSED"
+          },
+          "passed_count": 20,
+          "failed_count": 5,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_native_result_func_default",
+            "test_native_result_func_custom",
+            "test_native_result_func_error",
+            "test_native_result_func_async"
+          ],
+          "matched": [
+            [
+              "test_native_result_func_default",
+              "tests/test_nativetypes.py::test_native_result_func_default",
+              "PASSED"
+            ],
+            [
+              "test_native_result_func_custom",
+              "tests/test_nativetypes.py::test_native_result_func_custom",
+              "FAILED"
+            ],
+            [
+              "test_native_result_func_error",
+              "tests/test_nativetypes.py::test_native_result_func_error",
+              "FAILED"
+            ],
+            [
+              "test_native_result_func_async",
+              "tests/test_nativetypes.py::test_native_result_func_async",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "ivetypes.py::test_variable_dunder PASSED                   [ 51%]\ntests/test_nativetypes.py::test_constant_dunder PASSED                   [ 54%]\ntests/test_nativetypes.py::test_constant_dunder_to_string PASSED         [ 58%]\ntests/test_nativetypes.py::test_string_literal_var PASSED                [ 61%]\ntests/test_nativetypes.py::test_string_top_level PASSED                  [ 64%]\ntests/test_nativetypes.py::test_tuple_of_variable_strings PASSED         [ 67%]\ntests/test_nativetypes.py::test_concat_strings_with_quotes PASSED        [ 70%]\ntests/test_nativetypes.py::test_no_intermediate_eval PASSED              [ 74%]\ntests/test_nativetypes.py::test_spontaneous_env PASSED                   [ 77%]\ntests/test_nativetypes.py::test_native_result_func_default PASSED        [ 80%]\ntests/test_nativetypes.py::test_native_result_func_custom FAILED         [ 83%]\ntests/test_nativetypes.py::test_native_result_func_error FAILED          [ 87%]\ntests/test_nativetypes.py::test_native_result_func_async FAILED          [ 90%]\ntests/test_nativetypes.py::test_native_result_func_syntax_error FAILED   [ 93%]\ntests/test_nativetypes.py::test_native_result_func_memory_error FAILED   [ 96%]\ntests/test_nativetypes.py::test_native_concat_no_env PASSED              [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_nativetypes.py::test_native_result_func_custom - TypeError:...\nFAILED tests/test_nativetypes.py::test_native_result_func_error - TypeError: ...\nFAILED tests/test_nativetypes.py::test_native_result_func_async - TypeError: ...\nFAILED tests/test_nativetypes.py::test_native_result_func_syntax_error - Type...\nFAILED tests/test_nativetypes.py::test_native_result_func_memory_error - Type...\n========================= 5 failed, 26 passed in 0.09s =========================\nHEAD is now at a4e25324 Merge pull request #1536 from pallets/traceback-codetype\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_nativetypes.py::test_is_defined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_adding_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_cast_int": "PASSED",
+            "tests/test_nativetypes.py::test_list_add": "PASSED",
+            "tests/test_nativetypes.py::test_multi_expression_add": "PASSED",
+            "tests/test_nativetypes.py::test_loops": "PASSED",
+            "tests/test_nativetypes.py::test_loops_with_ints": "PASSED",
+            "tests/test_nativetypes.py::test_loop_look_alike": "PASSED",
+            "tests/test_nativetypes.py::test_variable_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder_to_string": "PASSED",
+            "tests/test_nativetypes.py::test_string_literal_var": "PASSED",
+            "tests/test_nativetypes.py::test_string_top_level": "PASSED",
+            "tests/test_nativetypes.py::test_tuple_of_variable_strings": "PASSED",
+            "tests/test_nativetypes.py::test_concat_strings_with_quotes": "PASSED",
+            "tests/test_nativetypes.py::test_no_intermediate_eval": "PASSED",
+            "tests/test_nativetypes.py::test_spontaneous_env": "PASSED",
+            "tests/test_nativetypes.py::test_native_result_func_default": "PASSED",
+            "tests/test_nativetypes.py::test_native_result_func_custom": "PASSED",
+            "tests/test_nativetypes.py::test_native_result_func_error": "PASSED",
+            "tests/test_nativetypes.py::test_native_result_func_async": "PASSED",
+            "tests/test_nativetypes.py::test_native_result_func_syntax_error": "PASSED",
+            "tests/test_nativetypes.py::test_native_result_func_memory_error": "PASSED",
+            "tests/test_nativetypes.py::test_native_concat_no_env": "PASSED"
+          },
+          "passed_count": 25,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_native_result_func_default",
+            "test_native_result_func_custom",
+            "test_native_result_func_error",
+            "test_native_result_func_async"
+          ],
+          "matched": [
+            [
+              "test_native_result_func_default",
+              "tests/test_nativetypes.py::test_native_result_func_default",
+              "PASSED"
+            ],
+            [
+              "test_native_result_func_custom",
+              "tests/test_nativetypes.py::test_native_result_func_custom",
+              "PASSED"
+            ],
+            [
+              "test_native_result_func_error",
+              "tests/test_nativetypes.py::test_native_result_func_error",
+              "PASSED"
+            ],
+            [
+              "test_native_result_func_async",
+              "tests/test_nativetypes.py::test_native_result_func_async",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "oleans[{{ value }}-True] PASSED        [ 32%]\ntests/test_nativetypes.py::test_booleans[{{ value }}-False] PASSED       [ 35%]\ntests/test_nativetypes.py::test_booleans[{{ 1 == 1 }}-True] PASSED       [ 38%]\ntests/test_nativetypes.py::test_booleans[{{ 2 + 2 == 5 }}-False] PASSED  [ 41%]\ntests/test_nativetypes.py::test_booleans[{{ None is none }}-True] PASSED [ 45%]\ntests/test_nativetypes.py::test_booleans[{{ '' == None }}-False] PASSED  [ 48%]\ntests/test_nativetypes.py::test_variable_dunder PASSED                   [ 51%]\ntests/test_nativetypes.py::test_constant_dunder PASSED                   [ 54%]\ntests/test_nativetypes.py::test_constant_dunder_to_string PASSED         [ 58%]\ntests/test_nativetypes.py::test_string_literal_var PASSED                [ 61%]\ntests/test_nativetypes.py::test_string_top_level PASSED                  [ 64%]\ntests/test_nativetypes.py::test_tuple_of_variable_strings PASSED         [ 67%]\ntests/test_nativetypes.py::test_concat_strings_with_quotes PASSED        [ 70%]\ntests/test_nativetypes.py::test_no_intermediate_eval PASSED              [ 74%]\ntests/test_nativetypes.py::test_spontaneous_env PASSED                   [ 77%]\ntests/test_nativetypes.py::test_native_result_func_default PASSED        [ 80%]\ntests/test_nativetypes.py::test_native_result_func_custom PASSED         [ 83%]\ntests/test_nativetypes.py::test_native_result_func_error PASSED          [ 87%]\ntests/test_nativetypes.py::test_native_result_func_async PASSED          [ 90%]\ntests/test_nativetypes.py::test_native_result_func_syntax_error PASSED   [ 93%]\ntests/test_nativetypes.py::test_native_result_func_memory_error PASSED   [ 96%]\ntests/test_nativetypes.py::test_native_concat_no_env PASSED              [100%]\n\n============================== 31 passed in 0.10s ==============================\nTest execution completed!\nHEAD is now at a4e25324 Merge pull request #1536 from pallets/traceback-codetype\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_eval_native_types_config"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_nativetypes.py::test_is_defined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_adding_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_cast_int": "PASSED",
+            "tests/test_nativetypes.py::test_list_add": "PASSED",
+            "tests/test_nativetypes.py::test_multi_expression_add": "PASSED",
+            "tests/test_nativetypes.py::test_loops": "PASSED",
+            "tests/test_nativetypes.py::test_loops_with_ints": "PASSED",
+            "tests/test_nativetypes.py::test_loop_look_alike": "PASSED",
+            "tests/test_nativetypes.py::test_variable_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder_to_string": "PASSED",
+            "tests/test_nativetypes.py::test_string_literal_var": "PASSED",
+            "tests/test_nativetypes.py::test_string_top_level": "PASSED",
+            "tests/test_nativetypes.py::test_tuple_of_variable_strings": "PASSED",
+            "tests/test_nativetypes.py::test_concat_strings_with_quotes": "PASSED",
+            "tests/test_nativetypes.py::test_no_intermediate_eval": "PASSED",
+            "tests/test_nativetypes.py::test_spontaneous_env": "PASSED",
+            "tests/test_nativetypes.py::test_eval_native_types_config": "FAILED"
+          },
+          "passed_count": 18,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_eval_native_types_config"
+          ],
+          "matched": [
+            [
+              "test_eval_native_types_config",
+              "tests/test_nativetypes.py::test_eval_native_types_config",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "_nativetypes.py::test_multi_expression_add PASSED              [ 24%]\ntests/test_nativetypes.py::test_loops PASSED                             [ 28%]\ntests/test_nativetypes.py::test_loops_with_ints PASSED                   [ 32%]\ntests/test_nativetypes.py::test_loop_look_alike PASSED                   [ 36%]\ntests/test_nativetypes.py::test_booleans[{{ value }}-True] PASSED        [ 40%]\ntests/test_nativetypes.py::test_booleans[{{ value }}-False] PASSED       [ 44%]\ntests/test_nativetypes.py::test_booleans[{{ 1 == 1 }}-True] PASSED       [ 48%]\ntests/test_nativetypes.py::test_booleans[{{ 2 + 2 == 5 }}-False] PASSED  [ 52%]\ntests/test_nativetypes.py::test_booleans[{{ None is none }}-True] PASSED [ 56%]\ntests/test_nativetypes.py::test_booleans[{{ '' == None }}-False] PASSED  [ 60%]\ntests/test_nativetypes.py::test_variable_dunder PASSED                   [ 64%]\ntests/test_nativetypes.py::test_constant_dunder PASSED                   [ 68%]\ntests/test_nativetypes.py::test_constant_dunder_to_string PASSED         [ 72%]\ntests/test_nativetypes.py::test_string_literal_var PASSED                [ 76%]\ntests/test_nativetypes.py::test_string_top_level PASSED                  [ 80%]\ntests/test_nativetypes.py::test_tuple_of_variable_strings PASSED         [ 84%]\ntests/test_nativetypes.py::test_concat_strings_with_quotes PASSED        [ 88%]\ntests/test_nativetypes.py::test_no_intermediate_eval PASSED              [ 92%]\ntests/test_nativetypes.py::test_spontaneous_env PASSED                   [ 96%]\ntests/test_nativetypes.py::test_eval_native_types_config FAILED          [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_nativetypes.py::test_eval_native_types_config - TypeError: ...\n========================= 1 failed, 24 passed in 0.08s =========================\nHEAD is now at a4e25324 Merge pull request #1536 from pallets/traceback-codetype\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_nativetypes.py::test_is_defined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_adding_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_cast_int": "PASSED",
+            "tests/test_nativetypes.py::test_list_add": "PASSED",
+            "tests/test_nativetypes.py::test_multi_expression_add": "PASSED",
+            "tests/test_nativetypes.py::test_loops": "PASSED",
+            "tests/test_nativetypes.py::test_loops_with_ints": "PASSED",
+            "tests/test_nativetypes.py::test_loop_look_alike": "PASSED",
+            "tests/test_nativetypes.py::test_variable_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder_to_string": "PASSED",
+            "tests/test_nativetypes.py::test_string_literal_var": "PASSED",
+            "tests/test_nativetypes.py::test_string_top_level": "PASSED",
+            "tests/test_nativetypes.py::test_tuple_of_variable_strings": "PASSED",
+            "tests/test_nativetypes.py::test_concat_strings_with_quotes": "PASSED",
+            "tests/test_nativetypes.py::test_no_intermediate_eval": "PASSED",
+            "tests/test_nativetypes.py::test_spontaneous_env": "PASSED",
+            "tests/test_nativetypes.py::test_eval_native_types_config": "PASSED"
+          },
+          "passed_count": 19,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_eval_native_types_config"
+          ],
+          "matched": [
+            [
+              "test_eval_native_types_config",
+              "tests/test_nativetypes.py::test_eval_native_types_config",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "st_int PASSED                          [ 16%]\ntests/test_nativetypes.py::test_list_add PASSED                          [ 20%]\ntests/test_nativetypes.py::test_multi_expression_add PASSED              [ 24%]\ntests/test_nativetypes.py::test_loops PASSED                             [ 28%]\ntests/test_nativetypes.py::test_loops_with_ints PASSED                   [ 32%]\ntests/test_nativetypes.py::test_loop_look_alike PASSED                   [ 36%]\ntests/test_nativetypes.py::test_booleans[{{ value }}-True] PASSED        [ 40%]\ntests/test_nativetypes.py::test_booleans[{{ value }}-False] PASSED       [ 44%]\ntests/test_nativetypes.py::test_booleans[{{ 1 == 1 }}-True] PASSED       [ 48%]\ntests/test_nativetypes.py::test_booleans[{{ 2 + 2 == 5 }}-False] PASSED  [ 52%]\ntests/test_nativetypes.py::test_booleans[{{ None is none }}-True] PASSED [ 56%]\ntests/test_nativetypes.py::test_booleans[{{ '' == None }}-False] PASSED  [ 60%]\ntests/test_nativetypes.py::test_variable_dunder PASSED                   [ 64%]\ntests/test_nativetypes.py::test_constant_dunder PASSED                   [ 68%]\ntests/test_nativetypes.py::test_constant_dunder_to_string PASSED         [ 72%]\ntests/test_nativetypes.py::test_string_literal_var PASSED                [ 76%]\ntests/test_nativetypes.py::test_string_top_level PASSED                  [ 80%]\ntests/test_nativetypes.py::test_tuple_of_variable_strings PASSED         [ 84%]\ntests/test_nativetypes.py::test_concat_strings_with_quotes PASSED        [ 88%]\ntests/test_nativetypes.py::test_no_intermediate_eval PASSED              [ 92%]\ntests/test_nativetypes.py::test_spontaneous_env PASSED                   [ 96%]\ntests/test_nativetypes.py::test_eval_native_types_config PASSED          [100%]\n\n============================== 25 passed in 0.07s ==============================\nTest execution completed!\nHEAD is now at a4e25324 Merge pull request #1536 from pallets/traceback-codetype\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/jinja2/nativetypes.py"
+      ],
+      "output_tail": "BASE_SHA=a4e2532489f804996be36ae32c25a69298bd1106\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/jinja2/nativetypes.py ---\n\n    try:\n<<<<<<< HEAD\n        if env is not None and env.native_result_func is not None:\n            return env.native_result_func(raw)\n\n        return literal_eval(raw)\n=======\n        return literal_eval(\n            # In Python 3.10+ ast.literal_eval removes leading spaces/tabs\n            # from the given string. For backwards compatibility we need to\n            # parse the string ourselves without removing leading spaces/tabs.\n            parse(raw, mode=\"eval\")\n        )\n>>>>>>> __f1\n    except (ValueError, SyntaxError, MemoryError):\n        return raw\n\n\nclass NativeCodeGenerator(CodeGenerator):\n    \"\"\"A code generator which renders Python types by not adding\n    ``str()`` around output nodes.\n    \"\"\"\n\n    @staticmethod\n    def _default_finalize(value: t.Any) -> t.Any:\n        return value\n\n    def _output_const_repr(self, group: t.Iterable[t.Any]) -> str:\n        return repr(\"\".join([str(v) for v in group]))\n\n    def _output_child_to_const(\n        self, node: nodes.Expr, frame: Frame, finalize: CodeGenerator._FinalizeInfo\n    ) -> t.Any:\n        const = node.as_const(frame.eval_ctx)\n\n        if not has_safe_repr(const):\n            raise nodes.Impossible()\n\n        if isinstance(node, nodes.TemplateData):\n            return const\n\n        return finalize.const(const)  # type: ignore\n\n    def _output_child_pre(\n        self, node: nodes.Expr, frame: Frame, finalize: CodeGenerator._FinalizeInfo\n    ) -> None:\n        if finalize.src is not None:\n            self.write(finalize.src)\n\n    def _output_child_post(\n        self, node: nodes.Expr, frame: Frame, finalize: CodeGenerator._FinalizeInfo\n    ) -> None:\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/jinja2/nativetypes.py"
+      ],
+      "output_tail": "BASE_SHA=a4e2532489f804996be36ae32c25a69298bd1106\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/jinja2/nativetypes.py ---\n\n    try:\n<<<<<<< HEAD\n        if env is not None and not env.eval_native_types:\n            return raw\n\n        return literal_eval(raw)\n=======\n        return literal_eval(\n            # In Python 3.10+ ast.literal_eval removes leading spaces/tabs\n            # from the given string. For backwards compatibility we need to\n            # parse the string ourselves without removing leading spaces/tabs.\n            parse(raw, mode=\"eval\")\n        )\n>>>>>>> __f1\n    except (ValueError, SyntaxError, MemoryError):\n        return raw\n\n\nclass NativeCodeGenerator(CodeGenerator):\n    \"\"\"A code generator which renders Python types by not adding\n    ``str()`` around output nodes.\n    \"\"\"\n\n    @staticmethod\n    def _default_finalize(value: t.Any) -> t.Any:\n        return value\n\n    def _output_const_repr(self, group: t.Iterable[t.Any]) -> str:\n        return repr(\"\".join([str(v) for v in group]))\n\n    def _output_child_to_const(\n        self, node: nodes.Expr, frame: Frame, finalize: CodeGenerator._FinalizeInfo\n    ) -> t.Any:\n        const = node.as_const(frame.eval_ctx)\n\n        if not has_safe_repr(const):\n            raise nodes.Impossible()\n\n        if isinstance(node, nodes.TemplateData):\n            return const\n\n        return finalize.const(const)  # type: ignore\n\n    def _output_child_pre(\n        self, node: nodes.Expr, frame: Frame, finalize: CodeGenerator._FinalizeInfo\n    ) -> None:\n        if finalize.src is not None:\n            self.write(finalize.src)\n\n    def _output_child_post(\n        self, node: nodes.Expr, frame: Frame, finalize: CodeGenerator._FinalizeInfo\n    ) -> None:\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/jinja2/nativetypes.py"
+      ],
+      "output_tail": "elf, group: t.Iterable[t.Any]) -> str:\n        return repr(\"\".join([str(v) for v in group]))\n\n    def _output_child_to_const(\n        self, node: nodes.Expr, frame: Frame, finalize: CodeGenerator._FinalizeInfo\n    ) -> t.Any:\n        const = node.as_const(frame.eval_ctx)\n\n        if not has_safe_repr(const):\n            raise nodes.Impossible()\n\n        if isinstance(node, nodes.TemplateData):\n            return const\n\n        return finalize.const(const)  # type: ignore\n\n    def _output_child_pre(\n        self, node: nodes.Expr, frame: Frame, finalize: CodeGenerator._FinalizeInfo\n    ) -> None:\n        if finalize.src is not None:\n            self.write(finalize.src)\n\n    def _output_child_post(\n        self, node: nodes.Expr, frame: Frame, finalize: CodeGenerator._FinalizeInfo\n    ) -> None:\n        if finalize.src is not None:\n            self.write(\")\")\n\n\n--\n    \"\"\"An environment that renders templates to native Python types.\n\n<<<<<<< HEAD\n    :param eval_native_types: If set to ``False``, the environment will\n        not attempt to evaluate the rendered string as a Python literal.\n=======\n    :param native_result_func: A function called on the rendered string\n        to convert it to a native type. If not given,\n        :func:`ast.literal_eval` is used.\n>>>>>>> __f1\n    \"\"\"\n\n    code_generator_class = NativeCodeGenerator\n\n    def __init__(self, *args: t.Any, **kwargs: t.Any) -> None:\n<<<<<<< HEAD\n        self.eval_native_types = kwargs.pop(\"eval_native_types\", True)\n=======\n        self.native_result_func = kwargs.pop(\"native_result_func\", None)\n>>>>>>> __f1\n        super().__init__(*args, **kwargs)\n\n\nclass NativeTemplate(Template):\n    environment_class = NativeEnvironment\n\n    def render(self, *args: t.Any, **kwargs: t.Any) -> t.Any:\n        \"\"\"Render the template to produce a native Python type. If the\n        result is a single node, its value is returned. Otherwise, the\n        nodes are concatenated as strings. If the result can be parsed\n        with :func:`ast.literal_eval`, the parsed value is returned.\n        Otherwise, the string is returned.\n        \"\"\"\n        ctx = self.new_context(dict(*args, **kwargs))\n\n        try:\n            return native_concat(\n                self.root_render_func(ctx), self.environment  # type: ignore\n            )\n        except Exception:\n            return self.environment.handle_exception()\n\n    async def render_async(self, *args: t.Any, **kwargs: t.Any) -> t.Any:\n        if not self.environment.is_async:\n            raise RuntimeError(\n                \"The environment was not created with async mode enabled.\"\n            )\n\n        ctx = self.new_context(dict(*args, **kwargs))\n\n        try:\n            return native_concat(\n                [n async for n in self.root_render_func(ctx)],  # type: ignore\n                self.environment,\n            )\n        except Exception:\n            return self.environment.handle_exception()\n\n\nNativeEnvironment.template_class = NativeTemplate\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_leading_spaces"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_nativetypes.py::test_is_defined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_adding_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_cast_int": "PASSED",
+            "tests/test_nativetypes.py::test_list_add": "PASSED",
+            "tests/test_nativetypes.py::test_multi_expression_add": "PASSED",
+            "tests/test_nativetypes.py::test_loops": "PASSED",
+            "tests/test_nativetypes.py::test_loops_with_ints": "PASSED",
+            "tests/test_nativetypes.py::test_loop_look_alike": "PASSED",
+            "tests/test_nativetypes.py::test_variable_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder_to_string": "PASSED",
+            "tests/test_nativetypes.py::test_string_literal_var": "PASSED",
+            "tests/test_nativetypes.py::test_string_top_level": "PASSED",
+            "tests/test_nativetypes.py::test_tuple_of_variable_strings": "PASSED",
+            "tests/test_nativetypes.py::test_concat_strings_with_quotes": "PASSED",
+            "tests/test_nativetypes.py::test_no_intermediate_eval": "PASSED",
+            "tests/test_nativetypes.py::test_spontaneous_env": "PASSED",
+            "tests/test_nativetypes.py::test_leading_spaces": "PASSED"
+          },
+          "passed_count": 19,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_leading_spaces"
+          ],
+          "matched": [
+            [
+              "test_leading_spaces",
+              "tests/test_nativetypes.py::test_leading_spaces",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "rue] PASSED        [ 40%]\ntests/test_nativetypes.py::test_booleans[{{ value }}-False] PASSED       [ 44%]\ntests/test_nativetypes.py::test_booleans[{{ 1 == 1 }}-True] PASSED       [ 48%]\ntests/test_nativetypes.py::test_booleans[{{ 2 + 2 == 5 }}-False] PASSED  [ 52%]\ntests/test_nativetypes.py::test_booleans[{{ None is none }}-True] PASSED [ 56%]\ntests/test_nativetypes.py::test_booleans[{{ '' == None }}-False] PASSED  [ 60%]\ntests/test_nativetypes.py::test_variable_dunder PASSED                   [ 64%]\ntests/test_nativetypes.py::test_constant_dunder PASSED                   [ 68%]\ntests/test_nativetypes.py::test_constant_dunder_to_string PASSED         [ 72%]\ntests/test_nativetypes.py::test_string_literal_var PASSED                [ 76%]\ntests/test_nativetypes.py::test_string_top_level PASSED                  [ 80%]\ntests/test_nativetypes.py::test_tuple_of_variable_strings PASSED         [ 84%]\ntests/test_nativetypes.py::test_concat_strings_with_quotes PASSED        [ 88%]\ntests/test_nativetypes.py::test_no_intermediate_eval PASSED              [ 92%]\ntests/test_nativetypes.py::test_spontaneous_env PASSED                   [ 96%]\ntests/test_nativetypes.py::test_leading_spaces PASSED                    [100%]\n\n============================== 25 passed in 0.07s ==============================\nTest execution completed!\nHEAD is now at a4e25324 Merge pull request #1536 from pallets/traceback-codetype\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_native_result_func_default",
+          "test_native_result_func_custom",
+          "test_native_result_func_error",
+          "test_native_result_func_async"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_nativetypes.py::test_is_defined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_adding_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_cast_int": "PASSED",
+            "tests/test_nativetypes.py::test_list_add": "PASSED",
+            "tests/test_nativetypes.py::test_multi_expression_add": "PASSED",
+            "tests/test_nativetypes.py::test_loops": "PASSED",
+            "tests/test_nativetypes.py::test_loops_with_ints": "PASSED",
+            "tests/test_nativetypes.py::test_loop_look_alike": "PASSED",
+            "tests/test_nativetypes.py::test_variable_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder_to_string": "PASSED",
+            "tests/test_nativetypes.py::test_string_literal_var": "PASSED",
+            "tests/test_nativetypes.py::test_string_top_level": "PASSED",
+            "tests/test_nativetypes.py::test_tuple_of_variable_strings": "PASSED",
+            "tests/test_nativetypes.py::test_concat_strings_with_quotes": "PASSED",
+            "tests/test_nativetypes.py::test_no_intermediate_eval": "PASSED",
+            "tests/test_nativetypes.py::test_spontaneous_env": "PASSED",
+            "tests/test_nativetypes.py::test_native_result_func_default": "PASSED",
+            "tests/test_nativetypes.py::test_native_result_func_custom": "PASSED",
+            "tests/test_nativetypes.py::test_native_result_func_error": "PASSED",
+            "tests/test_nativetypes.py::test_native_result_func_async": "PASSED",
+            "tests/test_nativetypes.py::test_native_result_func_syntax_error": "PASSED",
+            "tests/test_nativetypes.py::test_native_result_func_memory_error": "PASSED",
+            "tests/test_nativetypes.py::test_native_concat_no_env": "PASSED"
+          },
+          "passed_count": 25,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_native_result_func_default",
+            "test_native_result_func_custom",
+            "test_native_result_func_error",
+            "test_native_result_func_async"
+          ],
+          "matched": [
+            [
+              "test_native_result_func_default",
+              "tests/test_nativetypes.py::test_native_result_func_default",
+              "PASSED"
+            ],
+            [
+              "test_native_result_func_custom",
+              "tests/test_nativetypes.py::test_native_result_func_custom",
+              "PASSED"
+            ],
+            [
+              "test_native_result_func_error",
+              "tests/test_nativetypes.py::test_native_result_func_error",
+              "PASSED"
+            ],
+            [
+              "test_native_result_func_async",
+              "tests/test_nativetypes.py::test_native_result_func_async",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "                   [ 51%]\ntests/test_nativetypes.py::test_constant_dunder PASSED                   [ 54%]\ntests/test_nativetypes.py::test_constant_dunder_to_string PASSED         [ 58%]\ntests/test_nativetypes.py::test_string_literal_var PASSED                [ 61%]\ntests/test_nativetypes.py::test_string_top_level PASSED                  [ 64%]\ntests/test_nativetypes.py::test_tuple_of_variable_strings PASSED         [ 67%]\ntests/test_nativetypes.py::test_concat_strings_with_quotes PASSED        [ 70%]\ntests/test_nativetypes.py::test_no_intermediate_eval PASSED              [ 74%]\ntests/test_nativetypes.py::test_spontaneous_env PASSED                   [ 77%]\ntests/test_nativetypes.py::test_native_result_func_default PASSED        [ 80%]\ntests/test_nativetypes.py::test_native_result_func_custom PASSED         [ 83%]\ntests/test_nativetypes.py::test_native_result_func_error PASSED          [ 87%]\ntests/test_nativetypes.py::test_native_result_func_async PASSED          [ 90%]\ntests/test_nativetypes.py::test_native_result_func_syntax_error PASSED   [ 93%]\ntests/test_nativetypes.py::test_native_result_func_memory_error PASSED   [ 96%]\ntests/test_nativetypes.py::test_native_concat_no_env PASSED              [100%]\n\n============================== 31 passed in 0.10s ==============================\nTest execution completed!\nHEAD is now at a4e25324 Merge pull request #1536 from pallets/traceback-codetype\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_eval_native_types_config"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_nativetypes.py::test_is_defined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_adding_undefined_native_return": "PASSED",
+            "tests/test_nativetypes.py::test_cast_int": "PASSED",
+            "tests/test_nativetypes.py::test_list_add": "PASSED",
+            "tests/test_nativetypes.py::test_multi_expression_add": "PASSED",
+            "tests/test_nativetypes.py::test_loops": "PASSED",
+            "tests/test_nativetypes.py::test_loops_with_ints": "PASSED",
+            "tests/test_nativetypes.py::test_loop_look_alike": "PASSED",
+            "tests/test_nativetypes.py::test_variable_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder": "PASSED",
+            "tests/test_nativetypes.py::test_constant_dunder_to_string": "PASSED",
+            "tests/test_nativetypes.py::test_string_literal_var": "PASSED",
+            "tests/test_nativetypes.py::test_string_top_level": "PASSED",
+            "tests/test_nativetypes.py::test_tuple_of_variable_strings": "PASSED",
+            "tests/test_nativetypes.py::test_concat_strings_with_quotes": "PASSED",
+            "tests/test_nativetypes.py::test_no_intermediate_eval": "PASSED",
+            "tests/test_nativetypes.py::test_spontaneous_env": "PASSED",
+            "tests/test_nativetypes.py::test_eval_native_types_config": "PASSED"
+          },
+          "passed_count": 19,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_eval_native_types_config"
+          ],
+          "matched": [
+            [
+              "test_eval_native_types_config",
+              "tests/test_nativetypes.py::test_eval_native_types_config",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "rue] PASSED        [ 40%]\ntests/test_nativetypes.py::test_booleans[{{ value }}-False] PASSED       [ 44%]\ntests/test_nativetypes.py::test_booleans[{{ 1 == 1 }}-True] PASSED       [ 48%]\ntests/test_nativetypes.py::test_booleans[{{ 2 + 2 == 5 }}-False] PASSED  [ 52%]\ntests/test_nativetypes.py::test_booleans[{{ None is none }}-True] PASSED [ 56%]\ntests/test_nativetypes.py::test_booleans[{{ '' == None }}-False] PASSED  [ 60%]\ntests/test_nativetypes.py::test_variable_dunder PASSED                   [ 64%]\ntests/test_nativetypes.py::test_constant_dunder PASSED                   [ 68%]\ntests/test_nativetypes.py::test_constant_dunder_to_string PASSED         [ 72%]\ntests/test_nativetypes.py::test_string_literal_var PASSED                [ 76%]\ntests/test_nativetypes.py::test_string_top_level PASSED                  [ 80%]\ntests/test_nativetypes.py::test_tuple_of_variable_strings PASSED         [ 84%]\ntests/test_nativetypes.py::test_concat_strings_with_quotes PASSED        [ 88%]\ntests/test_nativetypes.py::test_no_intermediate_eval PASSED              [ 92%]\ntests/test_nativetypes.py::test_spontaneous_env PASSED                   [ 96%]\ntests/test_nativetypes.py::test_eval_native_types_config PASSED          [100%]\n\n============================== 25 passed in 0.08s ==============================\nTest execution completed!\nHEAD is now at a4e25324 Merge pull request #1536 from pallets/traceback-codetype\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-04-27T02:13:39Z"
+}

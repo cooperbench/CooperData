@@ -1,0 +1,82 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/test_labeled_context_gaps.py b/tests/test_labeled_context_gaps.py\nnew file mode 100644\nindex 00000000..21bd9077\n--- /dev/null\n+++ b/tests/test_labeled_context_gaps.py\n@@ -0,0 +1,41 @@\n+import flask\n+import pytest\n+\n+def test_post_context_label(app, client):\n+    @app.route(\"/\", methods=[\"POST\"])\n+    def index():\n+        return \"ok\"\n+\n+    with client:\n+        client.post(\"/\", context_label=\"my_post\")\n+        ctx = client.get_context(\"my_post\")\n+        assert ctx.request.path == \"/\"\n+        assert ctx.request.method == \"POST\"\n+\n+def test_get_context_raises_after_with_block(app, client):\n+    @app.route(\"/\")\n+    def index():\n+        return \"ok\"\n+\n+    with client:\n+        client.get(\"/\", context_label=\"foo\")\n+        ctx = client.get_context(\"foo\")\n+        assert ctx.request.path == \"/\"\n+    \n+    with pytest.raises(KeyError):\n+        client.get_context(\"foo\")\n+\n+def test_other_methods_context_label(app, client):\n+    @app.route(\"/\", methods=[\"PUT\", \"DELETE\", \"PATCH\"])\n+    def index():\n+        return \"ok\"\n+\n+    with client:\n+        client.put(\"/\", context_label=\"my_put\")\n+        assert client.get_context(\"my_put\").request.method == \"PUT\"\n+\n+        client.delete(\"/\", context_label=\"my_delete\")\n+        assert client.get_context(\"my_delete\").request.method == \"DELETE\"\n+\n+        client.patch(\"/\", context_label=\"my_patch\")\n+        assert client.get_context(\"my_patch\").request.method == \"PATCH\"\ndiff --git a/tests/test_testing.py b/tests/test_testing.py\nindex de052152..c578de71 100644\n--- a/tests/test_testing.py\n+++ b/tests/test_testing.py\n@@ -394,3 +394,72 @@ def test_client_pop_all_preserved(app, req_ctx, client):\n     rv.close()\n     # only req_ctx fixture should still be pushed\n     assert _cv_request.get(None) is req_ctx\n+\n+def test_labeled_context(app, client):\n+    @app.route(\"/\")\n+    def index():\n+        return \"ok\"\n+\n+    with client:\n+        client.get(\"/\", context_label=\"home\")\n+        ctx = client.get_context(\"home\")\n+        assert ctx.request.path == \"/\"\n+\n+def test_labeled_context_default_none(app, client):\n+    @app.route(\"/\")\n+    def index():\n+        return \"ok\"\n+\n+    with client:\n+        client.get(\"/\")\n+        with pytest.raises(KeyError):\n+            client.get_context(\"home\")\n+\n+def test_labeled_context_redirect(app, client, app_ctx):\n+    @app.route(\"/a\")\n+    def a():\n+        return flask.redirect(\"/b\")\n+\n+    @app.route(\"/b\")\n+    def b():\n+        return \"ok\"\n+\n+    with client:\n+        client.get(\"/a\", follow_redirects=True, context_label=\"redir\")\n+        # Both requests in the chain should have been labeled, \n+        # but the last one wins.\n+        ctx = client.get_context(\"redir\")\n+        assert ctx.request.path == \"/b\"\n+\n+def test_labeled_context_disabled(app, client):\n+    @app.route(\"/\")\n+    def index():\n+        return \"ok\"\n+\n+    client.preserve_context_labels = False\n+    with client:\n+        client.get(\"/\", context_label=\"home\")\n+        with pytest.raises(KeyError):\n+            client.get_context(\"home\")\n+\n+def test_multiple_labeled_contexts(app, client):\n+    @app.route(\"/a\")\n+    def a():\n+        return \"a\"\n+\n+    @app.route(\"/b\")\n+    def b():\n+        return \"b\"\n+\n+    with client:\n+        client.get(\"/a\", context_label=\"req_a\")\n+        # In base Flask client, each new request closes the previous context.\n+        ctx_a = client.get_context(\"req_a\")\n+        assert ctx_a.request.path == \"/a\"\n+        \n+        client.get(\"/b\", context_label=\"req_b\")\n+        ctx_b = client.get_context(\"req_b\")\n+        assert ctx_b.request.path == \"/b\"\n+        \n+        with pytest.raises(KeyError):\n+            client.get_context(\"req_a\")\n",
+  "agent_cost": 0.17473025000000003,
+  "agent_steps": 33,
+  "critic_cost": 0.046108,
+  "original_unpinned": 2,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 1,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "`FlaskClient.open` (and all methods that call it, like `get`, `post`, etc.) now accepts an optional `context_label` string.",
+        "is_pinned": true,
+        "evidence": "test_labeled_context, test_post_context_label, and test_other_methods_context_label verify get, post, put, delete, and patch accept the argument.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When provided, the request context for that call is stored and can be retrieved using the new `client.get_context(label)` method.",
+        "is_pinned": true,
+        "evidence": "test_labeled_context verifies the context is stored and retrieved.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "`FlaskClient.get_context(label: str)`: Returns the preserved context associated with the given label.",
+        "is_pinned": true,
+        "evidence": "test_labeled_context verifies the returned object is the correct context.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Raises `KeyError` if the label is not found.",
+        "is_pinned": true,
+        "evidence": "test_labeled_context_default_none and test_multiple_labeled_contexts verify KeyError is raised.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "`FlaskClient.preserve_context_labels`: A boolean attribute (defaults to `True`) that controls whether labels are tracked.",
+        "is_pinned": true,
+        "evidence": "test_labeled_context_disabled verifies the flag controls tracking; test_labeled_context verifies it defaults to True.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Labels are only valid for the duration of the current `open()` call.",
+        "is_pinned": true,
+        "evidence": "test_multiple_labeled_contexts verifies that labels do not persist across subsequent requests.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Each new call to `open()` clears any labels stored from previous requests.",
+        "is_pinned": true,
+        "evidence": "test_multiple_labeled_contexts verifies that a second request clears the first request's label.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Labels are also cleared when the client's context manager exits.",
+        "is_pinned": true,
+        "evidence": "test_get_context_raises_after_with_block verifies labels are cleared after the with block.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "In the case of redirects with `follow_redirects=True`, the label is applied to the contexts in the redirect chain.",
+        "is_pinned": true,
+        "evidence": "test_labeled_context_redirect verifies that the label is applied to the chain (specifically the final context).",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If multiple contexts are preserved in one chain with the same label, the last one wins.",
+        "is_pinned": true,
+        "evidence": "test_labeled_context_redirect asserts the context retrieved is the final one in the redirect chain.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 10,
+    "claims_pinned": 10,
+    "claims_unpinned": 0,
+    "cost": 0.046108,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

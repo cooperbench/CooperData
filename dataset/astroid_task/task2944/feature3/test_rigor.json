@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "JoinedStr should gain a max_inferred_string_length class attribute, defaulting to 1000",
+      "is_pinned": true,
+      "evidence": "test_joined_str_default_limit: verifies the default value of max_inferred_string_length is 1000.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "and a class method is_too_long(string) to check a string against this limit.",
+      "is_pinned": true,
+      "evidence": "test_joined_str_is_too_long_method: verifies the logic of the is_too_long class method.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "In FormattedValue.infer(), if the resulting formatted string exceeds the limit, it should yield util.Uninferable.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "No test directly asserts that FormattedValue.infer() yields Uninferable when the formatted string exceeds the limit."
+    },
+    {
+      "claim_from_md": "Additionally, if the value being formatted is already util.Uninferable, it should yield util.Uninferable immediately.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "No test directly asserts that FormattedValue.infer() yields Uninferable when the value being formatted is already Uninferable."
+    },
+    {
+      "claim_from_md": "In JoinedStr.infer(), the final concatenated string should be checked against the limit. If it exceeds max_inferred_string_length, the inference should yield util.Uninferable instead of a Const node.",
+      "is_pinned": true,
+      "evidence": "test_joined_str_multiple_components_limit: verifies that a multi-component f-string exceeding the limit yields Uninferable.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This applies both to f-strings with a single component and those with multiple components.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test for single-component f-strings (test_joined_str_length_limit) fails because JoinedStr.infer() converts the Uninferable result from FormattedValue.infer() into a Const placeholder node."
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 3,
+  "claims_unpinned": 3,
+  "cost": 0.19173300000000001,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

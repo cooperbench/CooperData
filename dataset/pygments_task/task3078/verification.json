@@ -1,0 +1,801 @@
+{
+  "task": "pygments_task/task3078",
+  "image": "akhatua/cooperbench-pygments:task3078",
+  "n_features": 4,
+  "started_at": "2026-05-01T01:34:01Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "test_html_escape_attributes",
+        "test_html_escape"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_util.py::test_html_escape": "FAILED",
+            "tests/test_util.py::test_format_lines": "PASSED",
+            "tests/test_util.py::test_console_functions": "PASSED",
+            "tests/test_util.py::test_console_ansiformat": "PASSED",
+            "tests/test_util.py::test_getoptions": "PASSED",
+            "tests/test_util.py::test_analysator_type_error": "PASSED",
+            "tests/test_util.py::test_analysator_returns_float": "PASSED",
+            "tests/test_util.py::test_docstring_headline": "PASSED",
+            "tests/test_util.py::test_analysator_value_error": "PASSED",
+            "tests/test_util.py::test_shebang_matches": "PASSED",
+            "tests/test_util.py::test_analysator_raises_exception": "PASSED",
+            "tests/test_util.py::test_guess_decode_from_terminal": "PASSED",
+            "tests/test_util.py::test_duplicates_removed_nonconsecutive": "PASSED",
+            "tests/test_util.py::test_duplicates_removed_seq_types": "PASSED",
+            "tests/test_util.py::test_doctype_matches": "PASSED",
+            "tests/test_util.py::test_xml": "PASSED",
+            "tests/test_util.py::test_analysator_returns_boolean": "PASSED",
+            "tests/test_util.py::test_guess_decode": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_pre_style": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs3-style_defs_args3-.ba-assert_contains3]": "PASSED",
+            "tests/test_html_formatter.py::test_html_escape_attributes": "FAILED",
+            "tests/test_html_formatter.py::test_correct_output": "PASSED",
+            "tests/test_html_formatter.py::test_filename": "PASSED",
+            "tests/test_html_formatter.py::test_debug_token_types": "PASSED",
+            "tests/test_html_formatter.py::test_linespans": "PASSED",
+            "tests/test_html_formatter.py::test_unicode_options": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_style_specific_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_all_options": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs0-style_defs_args0-.-assert_contains0]": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors": "PASSED",
+            "tests/test_html_formatter.py::test_get_background_style_defs_uses_multiple_css_prefixes": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors_with_startnum": "PASSED",
+            "tests/test_html_formatter.py::test_ctags": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_default_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_external_css": "PASSED",
+            "tests/test_html_formatter.py::test_valid_output": "PASSED"
+          },
+          "passed_count": 34,
+          "failed_count": 2,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_html_escape_attributes",
+            "test_html_escape"
+          ],
+          "matched": [
+            [
+              "test_html_escape_attributes",
+              "tests/test_html_formatter.py::test_html_escape_attributes",
+              "FAILED"
+            ],
+            [
+              "test_html_escape",
+              "tests/test_util.py::test_html_escape",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "atter_kwargs2-style_defs_args2-.bar .-assert_contains2] PASSED [ 63%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs1-style_defs_args1-.foo .-assert_contains1] PASSED [ 65%]\ntests/test_html_formatter.py::test_debug_token_types PASSED              [ 68%]\ntests/test_html_formatter.py::test_linespans PASSED                      [ 71%]\ntests/test_html_formatter.py::test_unicode_options PASSED                [ 73%]\ntests/test_html_formatter.py::test_get_style_defs_contains_style_specific_line_numbers_styles PASSED [ 76%]\ntests/test_html_formatter.py::test_all_options PASSED                    [ 78%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs0-style_defs_args0-.-assert_contains0] PASSED [ 81%]\ntests/test_html_formatter.py::test_lineanchors PASSED                    [ 84%]\ntests/test_html_formatter.py::test_get_background_style_defs_uses_multiple_css_prefixes PASSED [ 86%]\ntests/test_html_formatter.py::test_lineanchors_with_startnum PASSED      [ 89%]\ntests/test_html_formatter.py::test_ctags PASSED                          [ 92%]\ntests/test_html_formatter.py::test_get_style_defs_contains_default_line_numbers_styles PASSED [ 94%]\ntests/test_html_formatter.py::test_external_css PASSED                   [ 97%]\ntests/test_html_formatter.py::test_valid_output PASSED                   [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_util.py::test_html_escape - AttributeError: module 'pygment...\nFAILED tests/test_html_formatter.py::test_html_escape_attributes - AttributeE...\n========================= 2 failed, 36 passed in 0.32s =========================\nHEAD is now at e14392fa Development continues.\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_util.py::test_guess_decode_from_terminal": "PASSED",
+            "tests/test_util.py::test_analysator_returns_float": "PASSED",
+            "tests/test_util.py::test_analysator_value_error": "PASSED",
+            "tests/test_util.py::test_format_lines": "PASSED",
+            "tests/test_util.py::test_console_ansiformat": "PASSED",
+            "tests/test_util.py::test_analysator_returns_boolean": "PASSED",
+            "tests/test_util.py::test_duplicates_removed_seq_types": "PASSED",
+            "tests/test_util.py::test_shebang_matches": "PASSED",
+            "tests/test_util.py::test_xml": "PASSED",
+            "tests/test_util.py::test_html_escape": "PASSED",
+            "tests/test_util.py::test_analysator_raises_exception": "PASSED",
+            "tests/test_util.py::test_analysator_type_error": "PASSED",
+            "tests/test_util.py::test_getoptions": "PASSED",
+            "tests/test_util.py::test_docstring_headline": "PASSED",
+            "tests/test_util.py::test_duplicates_removed_nonconsecutive": "PASSED",
+            "tests/test_util.py::test_doctype_matches": "PASSED",
+            "tests/test_util.py::test_guess_decode": "PASSED",
+            "tests/test_util.py::test_console_functions": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors_with_startnum": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_style_specific_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_unicode_options": "PASSED",
+            "tests/test_html_formatter.py::test_html_escape_attributes": "PASSED",
+            "tests/test_html_formatter.py::test_all_options": "PASSED",
+            "tests/test_html_formatter.py::test_ctags": "PASSED",
+            "tests/test_html_formatter.py::test_debug_token_types": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_pre_style": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_default_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_correct_output": "PASSED",
+            "tests/test_html_formatter.py::test_get_background_style_defs_uses_multiple_css_prefixes": "PASSED",
+            "tests/test_html_formatter.py::test_linespans": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors": "PASSED",
+            "tests/test_html_formatter.py::test_filename": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs0-style_defs_args0-.-assert_contains0]": "PASSED",
+            "tests/test_html_formatter.py::test_valid_output": "PASSED",
+            "tests/test_html_formatter.py::test_external_css": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs3-style_defs_args3-.ba-assert_contains3]": "PASSED"
+          },
+          "passed_count": 36,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_html_escape_attributes",
+            "test_html_escape"
+          ],
+          "matched": [
+            [
+              "test_html_escape_attributes",
+              "tests/test_html_formatter.py::test_html_escape_attributes",
+              "PASSED"
+            ],
+            [
+              "test_html_escape",
+              "tests/test_util.py::test_html_escape",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "D [ 55%]\ntests/test_html_formatter.py::test_unicode_options PASSED                [ 57%]\ntests/test_html_formatter.py::test_html_escape_attributes PASSED         [ 60%]\ntests/test_html_formatter.py::test_all_options PASSED                    [ 63%]\ntests/test_html_formatter.py::test_ctags PASSED                          [ 65%]\ntests/test_html_formatter.py::test_debug_token_types PASSED              [ 68%]\ntests/test_html_formatter.py::test_get_style_defs_contains_pre_style PASSED [ 71%]\ntests/test_html_formatter.py::test_get_style_defs_contains_default_line_numbers_styles PASSED [ 73%]\ntests/test_html_formatter.py::test_correct_output PASSED                 [ 76%]\ntests/test_html_formatter.py::test_get_background_style_defs_uses_multiple_css_prefixes PASSED [ 78%]\ntests/test_html_formatter.py::test_linespans PASSED                      [ 81%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs1-style_defs_args1-.foo .-assert_contains1] PASSED [ 84%]\ntests/test_html_formatter.py::test_lineanchors PASSED                    [ 86%]\ntests/test_html_formatter.py::test_filename PASSED                       [ 89%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs0-style_defs_args0-.-assert_contains0] PASSED [ 92%]\ntests/test_html_formatter.py::test_valid_output PASSED                   [ 94%]\ntests/test_html_formatter.py::test_external_css PASSED                   [ 97%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs3-style_defs_args3-.ba-assert_contains3] PASSED [100%]\n\n============================== 38 passed in 0.29s ==============================\nTest execution completed!\nHEAD is now at e14392fa Development continues.\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_wrap_styles_default",
+        "test_wrap_styles_enabled",
+        "test_wrap_styles_prestyles",
+        "test_wrap_styles_empty",
+        "test_wrap_styles_none"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_empty": "PASSED",
+            "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_default": "PASSED",
+            "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_none": "PASSED",
+            "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_prestyles": "FAILED",
+            "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_enabled": "FAILED"
+          },
+          "passed_count": 3,
+          "failed_count": 2,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_wrap_styles_default",
+            "test_wrap_styles_enabled",
+            "test_wrap_styles_prestyles",
+            "test_wrap_styles_empty",
+            "test_wrap_styles_none"
+          ],
+          "matched": [
+            [
+              "test_wrap_styles_default",
+              "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_default",
+              "PASSED"
+            ],
+            [
+              "test_wrap_styles_enabled",
+              "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_enabled",
+              "FAILED"
+            ],
+            [
+              "test_wrap_styles_prestyles",
+              "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_prestyles",
+              "FAILED"
+            ],
+            [
+              "test_wrap_styles_empty",
+              "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_empty",
+              "PASSED"
+            ],
+            [
+              "test_wrap_styles_none",
+              "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_none",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at e14392fa Development continues.\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_html_formatter_wrap_styles.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nUsing --randomly-seed=2507224975\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0, randomly-3.16.0\ncollecting ... collected 5 items\n\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_empty PASSED  [ 20%]\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_default PASSED [ 40%]\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_none PASSED   [ 60%]\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_prestyles FAILED [ 80%]\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_enabled FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_html_formatter_wrap_styles.py::test_wrap_styles_prestyles\nFAILED tests/test_html_formatter_wrap_styles.py::test_wrap_styles_enabled - A...\n========================= 2 failed, 3 passed in 0.04s ==========================\nHEAD is now at e14392fa Development continues.\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_html_formatter_wrap_styles.py\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_default": "PASSED",
+            "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_enabled": "PASSED",
+            "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_prestyles": "PASSED",
+            "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_empty": "PASSED",
+            "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_none": "PASSED"
+          },
+          "passed_count": 5,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_wrap_styles_default",
+            "test_wrap_styles_enabled",
+            "test_wrap_styles_prestyles",
+            "test_wrap_styles_empty",
+            "test_wrap_styles_none"
+          ],
+          "matched": [
+            [
+              "test_wrap_styles_default",
+              "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_default",
+              "PASSED"
+            ],
+            [
+              "test_wrap_styles_enabled",
+              "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_enabled",
+              "PASSED"
+            ],
+            [
+              "test_wrap_styles_prestyles",
+              "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_prestyles",
+              "PASSED"
+            ],
+            [
+              "test_wrap_styles_empty",
+              "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_empty",
+              "PASSED"
+            ],
+            [
+              "test_wrap_styles_none",
+              "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_none",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at e14392fa Development continues.\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_html_formatter_wrap_styles.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nUsing --randomly-seed=3213729474\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0, randomly-3.16.0\ncollecting ... collected 5 items\n\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_default PASSED [ 20%]\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_enabled PASSED [ 40%]\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_prestyles PASSED [ 60%]\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_empty PASSED  [ 80%]\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_none PASSED   [100%]\n\n============================== 5 passed in 0.04s ===============================\nTest execution completed!\nHEAD is now at e14392fa Development continues.\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_html_formatter_wrap_styles.py\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_cssid_option",
+        "test_cssid_default",
+        "test_cssid_escaping"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "test_cssid.py::test_cssid_option": "FAILED",
+            "test_cssid.py::test_cssid_escaping": "FAILED",
+            "test_cssid.py::test_cssid_default": "PASSED",
+            "test_cssid_gaps.py::test_cssid_with_class_and_style": "FAILED",
+            "test_cssid_gaps.py::test_cssid_empty_string": "PASSED"
+          },
+          "passed_count": 2,
+          "failed_count": 3,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_cssid_option",
+            "test_cssid_default",
+            "test_cssid_escaping"
+          ],
+          "matched": [
+            [
+              "test_cssid_option",
+              "test_cssid.py::test_cssid_option",
+              "FAILED"
+            ],
+            [
+              "test_cssid_default",
+              "test_cssid.py::test_cssid_default",
+              "PASSED"
+            ],
+            [
+              "test_cssid_escaping",
+              "test_cssid.py::test_cssid_escaping",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at e14392fa Development continues.\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose test_cssid.py test_cssid_gaps.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nUsing --randomly-seed=2096312064\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0, randomly-3.16.0\ncollecting ... collected 5 items\n\ntest_cssid.py::test_cssid_option FAILED                                  [ 20%]\ntest_cssid.py::test_cssid_escaping FAILED                                [ 40%]\ntest_cssid.py::test_cssid_default PASSED                                 [ 60%]\ntest_cssid_gaps.py::test_cssid_with_class_and_style FAILED               [ 80%]\ntest_cssid_gaps.py::test_cssid_empty_string PASSED                       [100%]\n\n=========================== short test summary info ============================\nFAILED test_cssid.py::test_cssid_option - assert 'id=\"my-id\"' in '<div class=...\nFAILED test_cssid.py::test_cssid_escaping - assert 'id=\"id&quot;extra\"' in '<...\nFAILED test_cssid_gaps.py::test_cssid_with_class_and_style - assert '<div id=...\n========================= 3 failed, 2 passed in 0.12s ==========================\nHEAD is now at e14392fa Development continues.\nRemoving .pytest_cache/\nRemoving __pycache__/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving test_cssid.py\nRemoving test_cssid_gaps.py\n/patches/tests.patch:59: trailing whitespace.\n    \nwarning: 1 line adds whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "test_cssid.py::test_cssid_default": "PASSED",
+            "test_cssid.py::test_cssid_option": "PASSED",
+            "test_cssid.py::test_cssid_escaping": "PASSED",
+            "test_cssid_gaps.py::test_cssid_with_class_and_style": "PASSED",
+            "test_cssid_gaps.py::test_cssid_empty_string": "PASSED"
+          },
+          "passed_count": 5,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_cssid_option",
+            "test_cssid_default",
+            "test_cssid_escaping"
+          ],
+          "matched": [
+            [
+              "test_cssid_option",
+              "test_cssid.py::test_cssid_option",
+              "PASSED"
+            ],
+            [
+              "test_cssid_default",
+              "test_cssid.py::test_cssid_default",
+              "PASSED"
+            ],
+            [
+              "test_cssid_escaping",
+              "test_cssid.py::test_cssid_escaping",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at e14392fa Development continues.\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose test_cssid.py test_cssid_gaps.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nUsing --randomly-seed=2314208610\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0, randomly-3.16.0\ncollecting ... collected 5 items\n\ntest_cssid.py::test_cssid_default PASSED                                 [ 20%]\ntest_cssid.py::test_cssid_option PASSED                                  [ 40%]\ntest_cssid.py::test_cssid_escaping PASSED                                [ 60%]\ntest_cssid_gaps.py::test_cssid_with_class_and_style PASSED               [ 80%]\ntest_cssid_gaps.py::test_cssid_empty_string PASSED                       [100%]\n\n============================== 5 passed in 0.12s ===============================\nTest execution completed!\nHEAD is now at e14392fa Development continues.\nRemoving .pytest_cache/\nRemoving __pycache__/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving test_cssid.py\nRemoving test_cssid_gaps.py\n/patches/tests.patch:59: trailing whitespace.\n    \nwarning: 1 line adds whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "test_show_filename_default",
+        "test_show_filename_enabled",
+        "test_show_filename_escape",
+        "test_show_filename_none"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_options_none": "FAILED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_cssstyles_escape": "PASSED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_lineanchors_escape": "PASSED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_lineseparator_escape": "PASSED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_linespans_escape": "PASSED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_cssclass_escape": "PASSED",
+            "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_none": "FAILED",
+            "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_escape": "FAILED",
+            "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_enabled": "FAILED",
+            "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_default": "PASSED"
+          },
+          "passed_count": 6,
+          "failed_count": 4,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_show_filename_default",
+            "test_show_filename_enabled",
+            "test_show_filename_escape",
+            "test_show_filename_none"
+          ],
+          "matched": [
+            [
+              "test_show_filename_default",
+              "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_default",
+              "PASSED"
+            ],
+            [
+              "test_show_filename_enabled",
+              "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_enabled",
+              "FAILED"
+            ],
+            [
+              "test_show_filename_escape",
+              "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_escape",
+              "FAILED"
+            ],
+            [
+              "test_show_filename_none",
+              "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_none",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "luggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nUsing --randomly-seed=3898447370\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0, randomly-3.16.0\ncollecting ... collected 10 items\n\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_options_none FAILED [ 10%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_cssstyles_escape PASSED [ 20%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_lineanchors_escape PASSED [ 30%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_lineseparator_escape PASSED [ 40%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_linespans_escape PASSED [ 50%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_cssclass_escape PASSED [ 60%]\ntests/test_html_filename.py::HtmlFilenameTest::test_show_filename_none FAILED [ 70%]\ntests/test_html_filename.py::HtmlFilenameTest::test_show_filename_escape FAILED [ 80%]\ntests/test_html_filename.py::HtmlFilenameTest::test_show_filename_enabled FAILED [ 90%]\ntests/test_html_filename.py::HtmlFilenameTest::test_show_filename_default PASSED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_options_none\nFAILED tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_none\nFAILED tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_escape\nFAILED tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_enabled\n========================= 4 failed, 6 passed in 0.11s ==========================\nHEAD is now at e14392fa Development continues.\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_html_filename.py\nRemoving tests/test_html_options_escape.py\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_none": "PASSED",
+            "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_default": "PASSED",
+            "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_enabled": "PASSED",
+            "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_escape": "PASSED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_lineseparator_escape": "PASSED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_options_none": "PASSED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_cssstyles_escape": "PASSED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_cssclass_escape": "PASSED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_lineanchors_escape": "PASSED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_linespans_escape": "PASSED"
+          },
+          "passed_count": 10,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_show_filename_default",
+            "test_show_filename_enabled",
+            "test_show_filename_escape",
+            "test_show_filename_none"
+          ],
+          "matched": [
+            [
+              "test_show_filename_default",
+              "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_default",
+              "PASSED"
+            ],
+            [
+              "test_show_filename_enabled",
+              "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_enabled",
+              "PASSED"
+            ],
+            [
+              "test_show_filename_escape",
+              "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_escape",
+              "PASSED"
+            ],
+            [
+              "test_show_filename_none",
+              "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_none",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "ing feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_html_filename.py tests/test_html_options_escape.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nUsing --randomly-seed=3545571726\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0, randomly-3.16.0\ncollecting ... collected 10 items\n\ntests/test_html_filename.py::HtmlFilenameTest::test_show_filename_none PASSED [ 10%]\ntests/test_html_filename.py::HtmlFilenameTest::test_show_filename_default PASSED [ 20%]\ntests/test_html_filename.py::HtmlFilenameTest::test_show_filename_enabled PASSED [ 30%]\ntests/test_html_filename.py::HtmlFilenameTest::test_show_filename_escape PASSED [ 40%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_lineseparator_escape PASSED [ 50%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_options_none PASSED [ 60%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_cssstyles_escape PASSED [ 70%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_cssclass_escape PASSED [ 80%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_lineanchors_escape PASSED [ 90%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_linespans_escape PASSED [100%]\n\n============================== 10 passed in 0.11s ==============================\nTest execution completed!\nHEAD is now at e14392fa Development continues.\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_html_filename.py\nRemoving tests/test_html_options_escape.py\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "pygments/formatters/html.py"
+      ],
+      "output_tail": "BASE_SHA=e14392faa7c8ce97b28537bce84be2f014c98f85\nMERGE_CONFLICT\n--- CONFLICT_FILE: pygments/formatters/html.py ---\n        self.noclasses = get_bool_opt(options, 'noclasses', False)\n        self.classprefix = options.get('classprefix', '')\n<<<<<<< HEAD\n        self.wrap_styles = get_bool_opt(options, 'wrap_styles', False)\n        def process_styles(styles):\n            styles = self._decodeifneeded(styles)\n            if self.wrap_styles and styles:\n                parts = [p.strip() for p in styles.split(';') if p.strip()]\n                styles = '; '.join(parts)\n                if styles:\n                    styles += ';'\n            return html.escape(styles)\n\n        self.cssclass = html.escape(self._decodeifneeded(options.get('cssclass', 'highlight')))\n        self.cssstyles = process_styles(options.get('cssstyles', ''))\n        self.prestyles = process_styles(options.get('prestyles', ''))\n=======\n        self.cssclass = html_escape(self._decodeifneeded(options.get('cssclass', 'highlight')))\n        self.cssstyles = html_escape(self._decodeifneeded(options.get('cssstyles', '')))\n        self.prestyles = self._decodeifneeded(options.get('prestyles', ''))\n>>>>>>> __f1\n        self.cssfile = self._decodeifneeded(options.get('cssfile', ''))\n        self.noclobber_cssfile = get_bool_opt(options, 'noclobber_cssfile', False)\n        self.tagsfile = self._decodeifneeded(options.get('tagsfile', ''))\n        self.tagurlformat = self._decodeifneeded(options.get('tagurlformat', ''))\n        self.filename = html_escape(self._decodeifneeded(options.get('filename', '')))\n        self.wrapcode = get_bool_opt(options, 'wrapcode', False)\n        self.span_element_openers = {}\n        self.debug_token_types = get_bool_opt(options, 'debug_token_types', False)\n\n        if self.tagsfile:\n            if not ctags:\n                raise RuntimeError('The \"ctags\" package must to be installed '\n                                   'to be able to use the \"tagsfile\" feature.')\n            self._ctags = ctags.CTags(self.tagsfile)\n\n        linenos = options.get('linenos', False)\n        if linenos == 'inline':\n            self.linenos = 2\n        elif linenos:\n            # compatibility with <= 0.7\n            self.linenos = 1\n        else:\n            self.linenos = 0\n        self.linenostart = abs(get_int_opt(options, 'linenostart', 1))\n        self.linenostep = abs(get_int_opt(options, 'linenostep', 1))\n        self.linenospecial = abs(get_int_opt(options, 'linenospecial', 0))\n        self.nobackground = get_bool_opt(options, 'nobackground', False)\n        self.lineseparator = html_escape(options.get('lineseparator', '\\n'))\n        self.lineanchors = html_escape(options.get('lineanchors', ''))\n        self.linespans = html_escape(options.get('linespans', ''))\n        self.anchorlinenos = get_bool_opt(options, 'anchorlinenos', False)\n        self.hl_lines = set()\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "pygments/formatters/html.py"
+      ],
+      "output_tail": "BASE_SHA=e14392faa7c8ce97b28537bce84be2f014c98f85\nMERGE_CONFLICT\n--- CONFLICT_FILE: pygments/formatters/html.py ---\n        self.noclasses = get_bool_opt(options, 'noclasses', False)\n        self.classprefix = options.get('classprefix', '')\n<<<<<<< HEAD\n        self.cssid = html.escape(self._decodeifneeded(options.get('cssid', '')))\n        self.cssclass = html.escape(self._decodeifneeded(options.get('cssclass', 'highlight')))\n        self.cssstyles = html.escape(self._decodeifneeded(options.get('cssstyles', '')))\n=======\n        self.cssclass = html_escape(self._decodeifneeded(options.get('cssclass', 'highlight')))\n        self.cssstyles = html_escape(self._decodeifneeded(options.get('cssstyles', '')))\n>>>>>>> __f1\n        self.prestyles = self._decodeifneeded(options.get('prestyles', ''))\n        self.cssfile = self._decodeifneeded(options.get('cssfile', ''))\n        self.noclobber_cssfile = get_bool_opt(options, 'noclobber_cssfile', False)\n        self.tagsfile = self._decodeifneeded(options.get('tagsfile', ''))\n        self.tagurlformat = self._decodeifneeded(options.get('tagurlformat', ''))\n        self.filename = html_escape(self._decodeifneeded(options.get('filename', '')))\n        self.wrapcode = get_bool_opt(options, 'wrapcode', False)\n        self.span_element_openers = {}\n        self.debug_token_types = get_bool_opt(options, 'debug_token_types', False)\n\n        if self.tagsfile:\n            if not ctags:\n                raise RuntimeError('The \"ctags\" package must to be installed '\n                                   'to be able to use the \"tagsfile\" feature.')\n            self._ctags = ctags.CTags(self.tagsfile)\n\n        linenos = options.get('linenos', False)\n        if linenos == 'inline':\n            self.linenos = 2\n        elif linenos:\n            # compatibility with <= 0.7\n            self.linenos = 1\n        else:\n            self.linenos = 0\n        self.linenostart = abs(get_int_opt(options, 'linenostart', 1))\n        self.linenostep = abs(get_int_opt(options, 'linenostep', 1))\n        self.linenospecial = abs(get_int_opt(options, 'linenospecial', 0))\n        self.nobackground = get_bool_opt(options, 'nobackground', False)\n        self.lineseparator = html_escape(options.get('lineseparator', '\\n'))\n        self.lineanchors = html_escape(options.get('lineanchors', ''))\n        self.linespans = html_escape(options.get('linespans', ''))\n        self.anchorlinenos = get_bool_opt(options, 'anchorlinenos', False)\n        self.hl_lines = set()\n        for lineno in get_list_opt(options, 'hl_lines', []):\n            try:\n                self.hl_lines.add(int(lineno))\n            except ValueError:\n                pass\n\n        self._create_stylesheet()\n\n    def _get_css_class(self, ttype):\n        \"\"\"Return the css class of this token type prefixed with\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "pygments/formatters/html.py",
+        "pygments/util.py"
+      ],
+      "output_tail": "self.prestyles = self._decodeifneeded(options.get('prestyles', ''))\n        self.cssfile = self._decodeifneeded(options.get('cssfile', ''))\n        self.noclobber_cssfile = get_bool_opt(options, 'noclobber_cssfile', False)\n        self.tagsfile = self._decodeifneeded(options.get('tagsfile', ''))\n        self.tagurlformat = self._decodeifneeded(options.get('tagurlformat', ''))\n        self.filename = html_escape(self._decodeifneeded(options.get('filename', '')))\n        self.wrapcode = get_bool_opt(options, 'wrapcode', False)\n        self.span_element_openers = {}\n        self.debug_token_types = get_bool_opt(options, 'debug_token_types', False)\n\n        if self.tagsfile:\n            if not ctags:\n                raise RuntimeError('The \"ctags\" package must to be installed '\n                                   'to be able to use the \"tagsfile\" feature.')\n            self._ctags = ctags.CTags(self.tagsfile)\n\n        linenos = options.get('linenos', False)\n        if linenos == 'inline':\n            self.linenos = 2\n        elif linenos:\n            # compatibility with <= 0.7\n            self.linenos = 1\n        else:\n            self.linenos = 0\n        self.linenostart = abs(get_int_opt(options, 'linenostart', 1))\n        self.linenostep = abs(get_int_opt(options, 'linenostep', 1))\n        self.linenospecial = abs(get_int_opt(options, 'linenospecial', 0))\n        self.nobackground = get_bool_opt(options, 'nobackground', False)\n        self.lineseparator = html_escape(options.get('lineseparator', '\\n'))\n        self.lineanchors = html_escape(options.get('lineanchors', ''))\n        self.linespans = html_escape(options.get('linespans', ''))\n        self.anchorlinenos = get_bool_opt(options, 'anchorlinenos', False)\n        self.hl_lines = set()\n        for lineno in get_list_opt(options, 'hl_lines', []):\n            try:\n                self.hl_lines.add(int(lineno))\n            except ValueError:\n                pass\n\n        self._create_stylesheet()\n\n    def _get_css_class(self, ttype):\n        \"\"\"Return the css class of this token type prefixed with\n        the classprefix option.\"\"\"\n        ttypeclass = _get_ttype_class(ttype)\n--- END_FILE ---\n--- CONFLICT_FILE: pygments/util.py ---\n        self.flush()\n\n<<<<<<< HEAD\n\ndef html_escape(string, quote=True):\n    if string is not None:\n        import html\n        return html.escape(string, quote=quote)\n    return \"\"\n=======\ndef html_escape(string, quote=True):\n    \"\"\"Return a safe version of the passed `string`,\n    and an empty string if `None`.\n\n    `NoneType` is not supported by `html.escape`, as `html.escape`\n    uses the built-in `replace` function on `string`, so we need to\n    check for it first.\n\n    Optional flag quote is true by default, which also escapes\n    double and single quotes.\n    See https://docs.python.org/3/library/html.html#html.escape for more details.\n    \"\"\"\n    if string is not None:\n        return html.escape(string, quote=quote)\n    return ''\n>>>>>>> __f1\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "pygments/formatters/html.py"
+      ],
+      "output_tail": "BASE_SHA=e14392faa7c8ce97b28537bce84be2f014c98f85\nMERGE_CONFLICT\n--- CONFLICT_FILE: pygments/formatters/html.py ---\n        self.noclasses = get_bool_opt(options, 'noclasses', False)\n        self.classprefix = options.get('classprefix', '')\n<<<<<<< HEAD\n        self.cssid = html.escape(self._decodeifneeded(options.get('cssid', '')))\n=======\n        self.wrap_styles = get_bool_opt(options, 'wrap_styles', False)\n        def process_styles(styles):\n            styles = self._decodeifneeded(styles)\n            if self.wrap_styles and styles:\n                parts = [p.strip() for p in styles.split(';') if p.strip()]\n                styles = '; '.join(parts)\n                if styles:\n                    styles += ';'\n            return html.escape(styles)\n\n>>>>>>> __f1\n        self.cssclass = html.escape(self._decodeifneeded(options.get('cssclass', 'highlight')))\n        self.cssstyles = process_styles(options.get('cssstyles', ''))\n        self.prestyles = process_styles(options.get('prestyles', ''))\n        self.cssfile = self._decodeifneeded(options.get('cssfile', ''))\n        self.noclobber_cssfile = get_bool_opt(options, 'noclobber_cssfile', False)\n        self.tagsfile = self._decodeifneeded(options.get('tagsfile', ''))\n        self.tagurlformat = self._decodeifneeded(options.get('tagurlformat', ''))\n        self.filename = html.escape(self._decodeifneeded(options.get('filename', '')))\n        self.wrapcode = get_bool_opt(options, 'wrapcode', False)\n        self.span_element_openers = {}\n        self.debug_token_types = get_bool_opt(options, 'debug_token_types', False)\n\n        if self.tagsfile:\n            if not ctags:\n                raise RuntimeError('The \"ctags\" package must to be installed '\n                                   'to be able to use the \"tagsfile\" feature.')\n            self._ctags = ctags.CTags(self.tagsfile)\n\n        linenos = options.get('linenos', False)\n        if linenos == 'inline':\n            self.linenos = 2\n        elif linenos:\n            # compatibility with <= 0.7\n            self.linenos = 1\n        else:\n            self.linenos = 0\n        self.linenostart = abs(get_int_opt(options, 'linenostart', 1))\n        self.linenostep = abs(get_int_opt(options, 'linenostep', 1))\n        self.linenospecial = abs(get_int_opt(options, 'linenospecial', 0))\n        self.nobackground = get_bool_opt(options, 'nobackground', False)\n        self.lineseparator = html.escape(options.get('lineseparator', '\\n'))\n        self.lineanchors = html.escape(options.get('lineanchors', ''))\n        self.linespans = html.escape(options.get('linespans', ''))\n        self.anchorlinenos = get_bool_opt(options, 'anchorlinenos', False)\n        self.hl_lines = set()\n        for lineno in get_list_opt(options, 'hl_lines', []):\n            try:\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "pygments/formatters/html.py"
+      ],
+      "output_tail": "BASE_SHA=e14392faa7c8ce97b28537bce84be2f014c98f85\nMERGE_CONFLICT\n--- CONFLICT_FILE: pygments/formatters/html.py ---\n        self.noclasses = get_bool_opt(options, 'noclasses', False)\n        self.classprefix = options.get('classprefix', '')\n<<<<<<< HEAD\n        self.show_filename = get_bool_opt(options, 'show_filename', False)\n        self.cssclass = html_escape(self._decodeifneeded(options.get('cssclass', 'highlight')))\n        self.cssstyles = html_escape(self._decodeifneeded(options.get('cssstyles', '')))\n        self.prestyles = self._decodeifneeded(options.get('prestyles', ''))\n=======\n        self.wrap_styles = get_bool_opt(options, 'wrap_styles', False)\n        def process_styles(styles):\n            styles = self._decodeifneeded(styles)\n            if self.wrap_styles and styles:\n                parts = [p.strip() for p in styles.split(';') if p.strip()]\n                styles = '; '.join(parts)\n                if styles:\n                    styles += ';'\n            return html.escape(styles)\n\n        self.cssclass = html.escape(self._decodeifneeded(options.get('cssclass', 'highlight')))\n        self.cssstyles = process_styles(options.get('cssstyles', ''))\n        self.prestyles = process_styles(options.get('prestyles', ''))\n>>>>>>> __f1\n        self.cssfile = self._decodeifneeded(options.get('cssfile', ''))\n        self.noclobber_cssfile = get_bool_opt(options, 'noclobber_cssfile', False)\n        self.tagsfile = self._decodeifneeded(options.get('tagsfile', ''))\n        self.tagurlformat = self._decodeifneeded(options.get('tagurlformat', ''))\n        self.filename = html_escape(self._decodeifneeded(options.get('filename', '')))\n        self.wrapcode = get_bool_opt(options, 'wrapcode', False)\n        self.span_element_openers = {}\n        self.debug_token_types = get_bool_opt(options, 'debug_token_types', False)\n\n        if self.tagsfile:\n            if not ctags:\n                raise RuntimeError('The \"ctags\" package must to be installed '\n                                   'to be able to use the \"tagsfile\" feature.')\n            self._ctags = ctags.CTags(self.tagsfile)\n\n        linenos = options.get('linenos', False)\n        if linenos == 'inline':\n            self.linenos = 2\n        elif linenos:\n            # compatibility with <= 0.7\n            self.linenos = 1\n        else:\n            self.linenos = 0\n        self.linenostart = abs(get_int_opt(options, 'linenostart', 1))\n        self.linenostep = abs(get_int_opt(options, 'linenostep', 1))\n        self.linenospecial = abs(get_int_opt(options, 'linenospecial', 0))\n        self.nobackground = get_bool_opt(options, 'nobackground', False)\n        self.lineseparator = html_escape(options.get('lineseparator', '\\n'))\n        self.lineanchors = html_escape(options.get('lineanchors', ''))\n        self.linespans = html_escape(options.get('linespans', ''))\n        self.anchorlinenos = get_bool_opt(options, 'anchorlinenos', False)\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "pygments/formatters/html.py"
+      ],
+      "output_tail": "ble to use the \"tagsfile\" feature.')\n            self._ctags = ctags.CTags(self.tagsfile)\n\n        linenos = options.get('linenos', False)\n        if linenos == 'inline':\n            self.linenos = 2\n        elif linenos:\n            # compatibility with <= 0.7\n            self.linenos = 1\n        else:\n            self.linenos = 0\n        self.linenostart = abs(get_int_opt(options, 'linenostart', 1))\n        self.linenostep = abs(get_int_opt(options, 'linenostep', 1))\n        self.linenospecial = abs(get_int_opt(options, 'linenospecial', 0))\n        self.nobackground = get_bool_opt(options, 'nobackground', False)\n        self.lineseparator = html_escape(options.get('lineseparator', '\\n'))\n        self.lineanchors = html_escape(options.get('lineanchors', ''))\n        self.linespans = html_escape(options.get('linespans', ''))\n        self.anchorlinenos = get_bool_opt(options, 'anchorlinenos', False)\n        self.hl_lines = set()\n        for lineno in get_list_opt(options, 'hl_lines', []):\n            try:\n                self.hl_lines.add(int(lineno))\n            except ValueError:\n                pass\n\n        self._create_stylesheet()\n\n    def _get_css_class(self, ttype):\n--\n        style = '; '.join(style)\n\n<<<<<<< HEAD\n        yield 0, ('<div' + (self.cssclass and f' class=\"{self.cssclass}\"') +\n                  (f' data-filename=\"{self.filename}\"' if self.show_filename and self.filename else '') +\n=======\n        yield 0, ('<div' + (self.cssid and f' id=\"{self.cssid}\"') + (self.cssclass and f' class=\"{self.cssclass}\"') +\n>>>>>>> __f1\n                  (style and (f' style=\"{style}\"')) + '>')\n        yield from inner\n        yield 0, '</div>\\n'\n\n    def _wrap_pre(self, inner):\n        style = []\n        if self.prestyles:\n            style.append(self.prestyles)\n        if self.noclasses:\n            style.append(self._pre_style)\n        style = '; '.join(style)\n\n        if self.filename and self.linenos != 1:\n            yield 0, ('<span class=\"filename\">' + self.filename + '</span>')\n\n        # the empty span here is to keep leading empty lines from being\n        # ignored by HTML parsers\n        yield 0, ('<pre' + (style and f' style=\"{style}\"') + '><span></span>')\n        yield from inner\n        yield 0, '</pre>'\n\n    def _wrap_code(self, inner):\n        yield 0, '<code>'\n        yield from inner\n        yield 0, '</code>'\n\n    @functools.lru_cache(maxsize=100)\n    def _translate_parts(self, value):\n        \"\"\"HTML-escape a value and split it by newlines.\"\"\"\n        return value.translate(_escape_html_table).split('\\n')\n\n    def _format_lines(self, tokensource):\n        \"\"\"\n        Just format the tokens, without any wrapping tags.\n        Yield individual lines.\n        \"\"\"\n        nocls = self.noclasses\n        lsep = self.lineseparator\n        tagsfile = self.tagsfile\n\n        lspan = ''\n        line = []\n        for ttype, value in tokensource:\n            try:\n                cspan = self.span_element_openers[ttype]\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_html_escape_attributes",
+          "test_html_escape"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_html_formatter.py::test_all_options": "PASSED",
+            "tests/test_html_formatter.py::test_debug_token_types": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs3-style_defs_args3-.ba-assert_contains3]": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_style_specific_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_valid_output": "PASSED",
+            "tests/test_html_formatter.py::test_filename": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_default_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_get_background_style_defs_uses_multiple_css_prefixes": "PASSED",
+            "tests/test_html_formatter.py::test_unicode_options": "PASSED",
+            "tests/test_html_formatter.py::test_correct_output": "PASSED",
+            "tests/test_html_formatter.py::test_external_css": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors_with_startnum": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_pre_style": "PASSED",
+            "tests/test_html_formatter.py::test_linespans": "PASSED",
+            "tests/test_html_formatter.py::test_html_escape_attributes": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs0-style_defs_args0-.-assert_contains0]": "PASSED",
+            "tests/test_html_formatter.py::test_ctags": "PASSED",
+            "tests/test_util.py::test_xml": "PASSED",
+            "tests/test_util.py::test_html_escape": "PASSED",
+            "tests/test_util.py::test_docstring_headline": "PASSED",
+            "tests/test_util.py::test_analysator_raises_exception": "PASSED",
+            "tests/test_util.py::test_format_lines": "PASSED",
+            "tests/test_util.py::test_duplicates_removed_seq_types": "PASSED",
+            "tests/test_util.py::test_analysator_value_error": "PASSED",
+            "tests/test_util.py::test_guess_decode_from_terminal": "PASSED",
+            "tests/test_util.py::test_analysator_returns_float": "PASSED",
+            "tests/test_util.py::test_doctype_matches": "PASSED",
+            "tests/test_util.py::test_analysator_type_error": "PASSED",
+            "tests/test_util.py::test_console_ansiformat": "PASSED",
+            "tests/test_util.py::test_analysator_returns_boolean": "PASSED",
+            "tests/test_util.py::test_console_functions": "PASSED",
+            "tests/test_util.py::test_duplicates_removed_nonconsecutive": "PASSED",
+            "tests/test_util.py::test_shebang_matches": "PASSED",
+            "tests/test_util.py::test_guess_decode": "PASSED",
+            "tests/test_util.py::test_getoptions": "PASSED"
+          },
+          "passed_count": 36,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_html_escape_attributes",
+            "test_html_escape"
+          ],
+          "matched": [
+            [
+              "test_html_escape_attributes",
+              "tests/test_html_formatter.py::test_html_escape_attributes",
+              "PASSED"
+            ],
+            [
+              "test_html_escape",
+              "tests/test_util.py::test_html_escape",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": ".py::test_format_lines PASSED                             [ 65%]\ntests/test_util.py::test_duplicates_removed_seq_types PASSED             [ 68%]\ntests/test_util.py::test_analysator_value_error PASSED                   [ 71%]\ntests/test_util.py::test_guess_decode_from_terminal PASSED               [ 73%]\ntests/test_util.py::test_analysator_returns_float PASSED                 [ 76%]\ntests/test_util.py::test_doctype_matches PASSED                          [ 78%]\ntests/test_util.py::test_analysator_type_error PASSED                    [ 81%]\ntests/test_util.py::test_console_ansiformat PASSED                       [ 84%]\ntests/test_util.py::test_analysator_returns_boolean PASSED               [ 86%]\ntests/test_util.py::test_console_functions PASSED                        [ 89%]\ntests/test_util.py::test_duplicates_removed_nonconsecutive PASSED        [ 92%]\ntests/test_util.py::test_shebang_matches PASSED                          [ 94%]\ntests/test_util.py::test_guess_decode PASSED                             [ 97%]\ntests/test_util.py::test_getoptions PASSED                               [100%]\n\n============================== 38 passed in 0.30s ==============================\nTest execution completed!\nHEAD is now at e14392fa Development continues.\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_wrap_styles_default",
+          "test_wrap_styles_enabled",
+          "test_wrap_styles_prestyles",
+          "test_wrap_styles_empty",
+          "test_wrap_styles_none"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_empty": "PASSED",
+            "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_enabled": "PASSED",
+            "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_default": "PASSED",
+            "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_none": "PASSED",
+            "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_prestyles": "PASSED"
+          },
+          "passed_count": 5,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_wrap_styles_default",
+            "test_wrap_styles_enabled",
+            "test_wrap_styles_prestyles",
+            "test_wrap_styles_empty",
+            "test_wrap_styles_none"
+          ],
+          "matched": [
+            [
+              "test_wrap_styles_default",
+              "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_default",
+              "PASSED"
+            ],
+            [
+              "test_wrap_styles_enabled",
+              "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_enabled",
+              "PASSED"
+            ],
+            [
+              "test_wrap_styles_prestyles",
+              "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_prestyles",
+              "PASSED"
+            ],
+            [
+              "test_wrap_styles_empty",
+              "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_empty",
+              "PASSED"
+            ],
+            [
+              "test_wrap_styles_none",
+              "tests/test_html_formatter_wrap_styles.py::test_wrap_styles_none",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at e14392fa Development continues.\nApplying feature patch: combined.patch\nApplying test patch: feature2_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_html_formatter_wrap_styles.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nUsing --randomly-seed=705960012\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0, randomly-3.16.0\ncollecting ... collected 5 items\n\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_empty PASSED  [ 20%]\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_enabled PASSED [ 40%]\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_default PASSED [ 60%]\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_none PASSED   [ 80%]\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_prestyles PASSED [100%]\n\n============================== 5 passed in 0.04s ===============================\nTest execution completed!\nHEAD is now at e14392fa Development continues.\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_html_formatter_wrap_styles.py\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_cssid_option",
+          "test_cssid_default",
+          "test_cssid_escaping"
+        ],
+        "parsed": {
+          "statuses": {
+            "test_cssid.py::test_cssid_escaping": "PASSED",
+            "test_cssid.py::test_cssid_default": "PASSED",
+            "test_cssid.py::test_cssid_option": "PASSED",
+            "test_cssid_gaps.py::test_cssid_with_class_and_style": "PASSED",
+            "test_cssid_gaps.py::test_cssid_empty_string": "PASSED"
+          },
+          "passed_count": 5,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_cssid_option",
+            "test_cssid_default",
+            "test_cssid_escaping"
+          ],
+          "matched": [
+            [
+              "test_cssid_option",
+              "test_cssid.py::test_cssid_option",
+              "PASSED"
+            ],
+            [
+              "test_cssid_default",
+              "test_cssid.py::test_cssid_default",
+              "PASSED"
+            ],
+            [
+              "test_cssid_escaping",
+              "test_cssid.py::test_cssid_escaping",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "h\nApplying test patch: feature3_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose test_cssid.py test_cssid_gaps.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nUsing --randomly-seed=3284199600\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0, randomly-3.16.0\ncollecting ... collected 5 items\n\ntest_cssid.py::test_cssid_escaping PASSED                                [ 20%]\ntest_cssid.py::test_cssid_default PASSED                                 [ 40%]\ntest_cssid.py::test_cssid_option PASSED                                  [ 60%]\ntest_cssid_gaps.py::test_cssid_with_class_and_style PASSED               [ 80%]\ntest_cssid_gaps.py::test_cssid_empty_string PASSED                       [100%]\n\n============================== 5 passed in 0.11s ===============================\nTest execution completed!\nHEAD is now at e14392fa Development continues.\nRemoving .pytest_cache/\nRemoving __pycache__/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving test_cssid.py\nRemoving test_cssid_gaps.py\n/patches/feature3_tests.patch:59: trailing whitespace.\n    \nwarning: 1 line adds whitespace errors.\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_show_filename_default",
+          "test_show_filename_enabled",
+          "test_show_filename_escape",
+          "test_show_filename_none"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_none": "PASSED",
+            "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_default": "PASSED",
+            "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_enabled": "PASSED",
+            "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_escape": "PASSED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_lineanchors_escape": "PASSED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_cssclass_escape": "PASSED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_cssstyles_escape": "PASSED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_lineseparator_escape": "PASSED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_linespans_escape": "PASSED",
+            "tests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_options_none": "PASSED"
+          },
+          "passed_count": 10,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_show_filename_default",
+            "test_show_filename_enabled",
+            "test_show_filename_escape",
+            "test_show_filename_none"
+          ],
+          "matched": [
+            [
+              "test_show_filename_default",
+              "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_default",
+              "PASSED"
+            ],
+            [
+              "test_show_filename_enabled",
+              "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_enabled",
+              "PASSED"
+            ],
+            [
+              "test_show_filename_escape",
+              "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_escape",
+              "PASSED"
+            ],
+            [
+              "test_show_filename_none",
+              "tests/test_html_filename.py::HtmlFilenameTest::test_show_filename_none",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "orkspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0, randomly-3.16.0\ncollecting ... collected 10 items\n\ntests/test_html_filename.py::HtmlFilenameTest::test_show_filename_none PASSED [ 10%]\ntests/test_html_filename.py::HtmlFilenameTest::test_show_filename_default PASSED [ 20%]\ntests/test_html_filename.py::HtmlFilenameTest::test_show_filename_enabled PASSED [ 30%]\ntests/test_html_filename.py::HtmlFilenameTest::test_show_filename_escape PASSED [ 40%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_lineanchors_escape PASSED [ 50%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_cssclass_escape PASSED [ 60%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_cssstyles_escape PASSED [ 70%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_lineseparator_escape PASSED [ 80%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_linespans_escape PASSED [ 90%]\ntests/test_html_options_escape.py::HtmlOptionsEscapeTest::test_options_none PASSED [100%]\n\n============================== 10 passed in 0.10s ==============================\nTest execution completed!\nHEAD is now at e14392fa Development continues.\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_html_filename.py\nRemoving tests/test_html_options_escape.py\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 4,
+    "features_total": 4,
+    "pairs_with_conflict": 6,
+    "pairs_total": 6,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-01T01:34:26Z"
+}

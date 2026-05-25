@@ -1,0 +1,388 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index cd00b03..56ee746 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -105,6 +105,9 @@ class Locale:
+     past: ClassVar[str]
+     future: ClassVar[str]
+     and_word: ClassVar[Optional[str]] = None
++    compact_past: ClassVar[Optional[str]] = None
++    compact_future: ClassVar[Optional[str]] = None
++    compact_timeframes: ClassVar[Optional[Mapping[TimeFrameLiteral, _TimeFrameElements]]] = None
+ 
+     month_names: ClassVar[List[str]] = []
+     month_abbreviations: ClassVar[List[str]] = []
+@@ -131,6 +134,7 @@ class Locale:
+         timeframe: TimeFrameLiteral,
+         delta: Union[float, int] = 0,
+         only_distance: bool = False,
++        compact: bool = False,
+     ) -> str:
+         """Describes a delta within a timeframe in plain language.
+ 
+@@ -139,9 +143,9 @@ class Locale:
+         :param only_distance: return only distance eg: "11 seconds" without "in" or "ago" keywords
+         """
+ 
+-        humanized = self._format_timeframe(timeframe, trunc(delta))
++        humanized = self._format_timeframe(timeframe, trunc(delta), compact=compact)
+         if not only_distance:
+-            humanized = self._format_relative(humanized, timeframe, delta)
++            humanized = self._format_relative(humanized, timeframe, delta, compact=compact)
+ 
+         return humanized
+ 
+@@ -149,6 +153,7 @@ class Locale:
+         self,
+         timeframes: Sequence[Tuple[TimeFrameLiteral, Union[int, float]]],
+         only_distance: bool = False,
++        compact: bool = False,
+     ) -> str:
+         """Describes a delta within multiple timeframes in plain language.
+ 
+@@ -157,7 +162,7 @@ class Locale:
+         """
+ 
+         parts = [
+-            self._format_timeframe(timeframe, trunc(delta))
++            self._format_timeframe(timeframe, trunc(delta), compact=compact)
+             for timeframe, delta in timeframes
+         ]
+         if self.and_word:
+@@ -174,7 +179,7 @@ class Locale:
+                     break
+ 
+             # Note it doesn't matter the timeframe unit we use on the call, only the value
+-            humanized = self._format_relative(humanized, "seconds", timeframe_value)
++            humanized = self._format_relative(humanized, "seconds", timeframe_value, compact=compact)
+ 
+         return humanized
+ 
+@@ -269,19 +274,29 @@ class Locale:
+     def _name_to_ordinal(self, lst: Sequence[str]) -> Dict[str, int]:
+         return {elem.lower(): i for i, elem in enumerate(lst[1:], 1)}
+ 
+-    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int, compact: bool = False) -> str:
+         # TODO: remove cast
+-        return cast(str, self.timeframes[timeframe]).format(trunc(abs(delta)))
++        timeframes = self.timeframes
++        if compact and self.compact_timeframes is not None:
++            timeframes = self.compact_timeframes
++        form = timeframes.get(timeframe, self.timeframes[timeframe])
++        return cast(str, form).format(trunc(abs(delta)))
+ 
+     def _format_relative(
+         self,
+         humanized: str,
+         timeframe: TimeFrameLiteral,
+         delta: Union[float, int],
++        compact: bool = False,
+     ) -> str:
+         if timeframe == "now":
+             return humanized
+ 
++        if compact:
++            direction = self.compact_past if delta < 0 else self.compact_future
++            if direction is not None:
++                return direction.format(humanized)
++
+         direction = self.past if delta < 0 else self.future
+ 
+         return direction.format(humanized)
+@@ -387,6 +402,7 @@ class EnglishLocale(Locale):
+         timeframe: TimeFrameLiteral,
+         delta: Union[int, float] = 0,
+         only_distance: bool = False,
++        compact: bool = False,
+     ) -> str:
+         """Describes a delta within a timeframe in plain language.
+ 
+@@ -656,8 +672,28 @@ class GreekLocale(Locale):
+ 
+     past = "{0} πριν"
+     future = "σε {0}"
++    compact_past = "{0}"
++    compact_future = "σε {0}"
+     and_word = "και"
+ 
++    compact_timeframes = {
++        "now": "τώρα",
++        "second": "1δ",
++        "seconds": "{0}δ",
++        "minute": "1λ",
++        "minutes": "{0}λ",
++        "hour": "1ω",
++        "hours": "{0}ω",
++        "day": "1ημ",
++        "days": "{0}ημ",
++        "week": "1εβδ",
++        "weeks": "{0}εβδ",
++        "month": "1μ",
++        "months": "{0}μ",
++        "year": "1έ",
++        "years": "{0}έ",
++    }
++
+     timeframes = {
+         "now": "τώρα",
+         "second": "ένα δεύτερο",
+@@ -693,18 +729,18 @@ class GreekLocale(Locale):
+     ]
+     month_abbreviations = [
+         "",
+-        "Ιαν",
+-        "Φεβ",
+-        "Μαρ",
+-        "Απρ",
+-        "Μαϊ",
+-        "Ιον",
+-        "Ιολ",
+-        "Αυγ",
+-        "Σεπ",
+-        "Οκτ",
+-        "Νοε",
+-        "Δεκ",
++        "Ιαν.",
++        "Φεβ.",
++        "Μαρ.",
++        "Απρ.",
++        "Μαΐ.",
++        "Ιουν.",
++        "Ιουλ.",
++        "Αυγ.",
++        "Σεπτ.",
++        "Οκτ.",
++        "Νοεμ.",
++        "Δεκ.",
+     ]
+ 
+     day_names = [
+@@ -922,7 +958,7 @@ class FinnishLocale(Locale):
+ 
+     day_abbreviations = ["", "ma", "ti", "ke", "to", "pe", "la", "su"]
+ 
+-    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int, compact: bool = False) -> str:
+         form = self.timeframes[timeframe]
+ 
+         if isinstance(form, Mapping):
+@@ -1196,6 +1232,7 @@ class KoreanLocale(Locale):
+         humanized: str,
+         timeframe: TimeFrameLiteral,
+         delta: Union[float, int],
++        compact: bool = False,
+     ) -> str:
+         if timeframe in ("day", "days"):
+             special = self.special_dayframes.get(int(delta))
+@@ -1283,7 +1320,7 @@ class DutchLocale(Locale):
+ class SlavicBaseLocale(Locale):
+     timeframes: ClassVar[Mapping[TimeFrameLiteral, Union[str, Mapping[str, str]]]]
+ 
+-    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int, compact: bool = False) -> str:
+         form = self.timeframes[timeframe]
+         delta = abs(delta)
+ 
+@@ -1965,6 +2002,7 @@ class GermanBaseLocale(Locale):
+         timeframe: TimeFrameLiteral,
+         delta: Union[int, float] = 0,
+         only_distance: bool = False,
++        compact: bool = False,
+     ) -> str:
+         """Describes a delta within a timeframe in plain language.
+ 
+@@ -2595,7 +2633,7 @@ class ArabicLocale(Locale):
+     ]
+     day_abbreviations = ["", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت", "أحد"]
+ 
+-    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int, compact: bool = False) -> str:
+         form = self.timeframes[timeframe]
+         delta = abs(delta)
+         if isinstance(form, Mapping):
+@@ -2746,7 +2784,7 @@ class MoroccoArabicLocale(ArabicLocale):
+ 
+ 
+ class IcelandicLocale(Locale):
+-    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int, compact: bool = False) -> str:
+         form = self.timeframes[timeframe]
+ 
+         if isinstance(form, Mapping):
+@@ -3145,7 +3183,7 @@ class CzechLocale(Locale):
+     ]
+     day_abbreviations = ["", "po", "út", "st", "čt", "pá", "so", "ne"]
+ 
+-    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int, compact: bool = False) -> str:
+         """Czech aware time frame format function, takes into account
+         the differences between past and future forms."""
+         abs_delta = abs(delta)
+@@ -3276,7 +3314,7 @@ class SlovakLocale(Locale):
+     ]
+     day_abbreviations = ["", "po", "ut", "st", "št", "pi", "so", "ne"]
+ 
+-    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int, compact: bool = False) -> str:
+         """Slovak aware time frame format function, takes into account
+         the differences between past and future forms."""
+         abs_delta = abs(delta)
+@@ -3442,7 +3480,7 @@ class HebrewLocale(Locale):
+     day_names = ["", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת", "ראשון"]
+     day_abbreviations = ["", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳", "א׳"]
+ 
+-    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int, compact: bool = False) -> str:
+         form = self.timeframes[timeframe]
+         delta = abs(delta)
+         if isinstance(form, Mapping):
+@@ -3459,6 +3497,7 @@ class HebrewLocale(Locale):
+         self,
+         timeframes: Sequence[Tuple[TimeFrameLiteral, Union[int, float]]],
+         only_distance: bool = False,
++        compact: bool = False,
+     ) -> str:
+         """Describes a delta within multiple timeframes in plain language.
+         In Hebrew, the and word behaves a bit differently.
+@@ -3469,7 +3508,7 @@ class HebrewLocale(Locale):
+ 
+         humanized = ""
+         for index, (timeframe, delta) in enumerate(timeframes):
+-            last_humanized = self._format_timeframe(timeframe, trunc(delta))
++            last_humanized = self._format_timeframe(timeframe, trunc(delta), compact=compact)
+             if index == 0:
+                 humanized = last_humanized
+             elif index == len(timeframes) - 1:  # Must have at least 2 items
+@@ -3761,7 +3800,7 @@ class HungarianLocale(Locale):
+ 
+     meridians = {"am": "de", "pm": "du", "AM": "DE", "PM": "DU"}
+ 
+-    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int, compact: bool = False) -> str:
+         form = self.timeframes[timeframe]
+ 
+         if isinstance(form, Mapping):
+@@ -3920,11 +3959,17 @@ class ThaiLocale(Locale):
+         humanized: str,
+         timeframe: TimeFrameLiteral,
+         delta: Union[float, int],
++        compact: bool = False,
+     ) -> str:
+         """Thai normally doesn't have any space between words"""
+         if timeframe == "now":
+             return humanized
+ 
++        if compact:
++            direction = self.compact_past if delta < 0 else self.compact_future
++            if direction is not None:
++                return direction.format(humanized)
++
+         direction = self.past if delta < 0 else self.future
+         relative_string = direction.format(humanized)
+ 
+@@ -4027,11 +4072,17 @@ class LaotianLocale(Locale):
+         humanized: str,
+         timeframe: TimeFrameLiteral,
+         delta: Union[float, int],
++        compact: bool = False,
+     ) -> str:
+         """Lao normally doesn't have any space between words"""
+         if timeframe == "now":
+             return humanized
+ 
++        if compact:
++            direction = self.compact_past if delta < 0 else self.compact_future
++            if direction is not None:
++                return direction.format(humanized)
++
+         direction = self.past if delta < 0 else self.future
+         relative_string = direction.format(humanized)
+ 
+@@ -4540,7 +4591,7 @@ class EstonianLocale(Locale):
+     ]
+     day_abbreviations = ["", "Esm", "Teis", "Kolm", "Nelj", "Re", "Lau", "Püh"]
+ 
+-    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int, compact: bool = False) -> str:
+         form = self.timeframes[timeframe]
+         if delta > 0:
+             _form = form["future"]
+@@ -4792,7 +4843,7 @@ class CroatianLocale(Locale):
+         "ne",
+     ]
+ 
+-    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int, compact: bool = False) -> str:
+         form = self.timeframes[timeframe]
+         delta = abs(delta)
+         if isinstance(form, Mapping):
+@@ -5123,7 +5174,7 @@ class MalteseLocale(Locale):
+         "Ħ",
+     ]
+ 
+-    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int, compact: bool = False) -> str:
+         form = self.timeframes[timeframe]
+         delta = abs(delta)
+         if isinstance(form, Mapping):
+@@ -5383,7 +5434,7 @@ class SerbianLocale(Locale):
+         "ne",  # не
+     ]
+ 
+-    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int, compact: bool = False) -> str:
+         form = self.timeframes[timeframe]
+         delta = abs(delta)
+         if isinstance(form, Mapping):
+@@ -5485,6 +5536,7 @@ class LuxembourgishLocale(Locale):
+         timeframe: TimeFrameLiteral,
+         delta: Union[int, float] = 0,
+         only_distance: bool = False,
++        compact: bool = False,
+     ) -> str:
+         if not only_distance:
+             return super().describe(timeframe, delta, only_distance)
+@@ -5522,7 +5574,7 @@ class ZuluLocale(Locale):
+         "years": {"past": "{0} iminyaka", "future": "{0} eminyakeni"},
+     }
+ 
+-    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int, compact: bool = False) -> str:
+         """Zulu aware time frame format function, takes into account
+         the differences between past and future forms."""
+         abs_delta = abs(delta)
+@@ -5914,7 +5966,7 @@ class SinhalaLocale(Locale):
+     timeframes_only_distance["year"] = "අවුරුද්දක්"
+     timeframes_only_distance["years"] = "අවුරුදු {0}"
+ 
+-    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int, compact: bool = False) -> str:
+         """
+         Sinhala awares time frame format function, takes into account
+         the differences between general, past, and future forms (three different suffixes).
+@@ -5938,6 +5990,7 @@ class SinhalaLocale(Locale):
+         timeframe: TimeFrameLiteral,
+         delta: Union[float, int] = 1,  # key is always future when only_distance=False
+         only_distance: bool = False,
++        compact: bool = False,
+     ) -> str:
+         """Describes a delta within a timeframe in plain language.
+ 
+@@ -6287,7 +6340,7 @@ class AmharicLocale(Locale):
+     def _ordinal_number(self, n: int) -> str:
+         return f"{n}ኛ"
+ 
+-    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
++    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int, compact: bool = False) -> str:
+         """
+         Amharic awares time frame format function, takes into account
+         the differences between general, past, and future forms (three different suffixes).
+@@ -6311,6 +6364,7 @@ class AmharicLocale(Locale):
+         timeframe: TimeFrameLiteral,
+         delta: Union[float, int] = 1,  # key is always future when only_distance=False
+         only_distance: bool = False,
++        compact: bool = False,
+     ) -> str:
+         """Describes a delta within a timeframe in plain language.
+ 

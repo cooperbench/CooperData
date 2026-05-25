@@ -1,0 +1,103 @@
+diff --git a/test/core/templaters/jinja_test.py b/test/core/templaters/jinja_test.py
+index 11de1d133..d31d775d9 100644
+--- a/test/core/templaters/jinja_test.py
++++ b/test/core/templaters/jinja_test.py
+@@ -1996,3 +1996,98 @@ def test__templater_jinja_dotted_context_config():
+ 
+     # The template should render with the nested values
+     assert str(outstr) == "SELECT * FROM `myproject.prod_test.table`"
++
++def test_dbt_builtins_registry_and_extras():
++    """Test the new dbt registry and extra builtins."""
++    from sqlfluff.core.templaters.builtins.dbt import registry, DBT_BUILTINS, RelationEmulator
++    
++    # Test registry
++    builtins = registry.get_builtins()
++    assert "doc" in builtins
++    assert "ref" in builtins
++    
++    # Test doc
++    doc_func = DBT_BUILTINS["doc"]
++    assert doc_func("my_doc") == "doc_my_doc"
++    
++    # Test RelationEmulator extras
++    rel = RelationEmulator(identifier="tab", schema="sch", database="db")
++    assert rel.table == "tab"
++    assert rel.name == "tab"
++    assert rel.render() == "tab"
++    assert rel.schema == "sch"
++    assert rel.database == "db"
++    
++    # Test ref with 2 args
++    ref_func = DBT_BUILTINS["ref"]
++    rel2 = ref_func("my_db", "my_model")
++    assert rel2.database == "my_db"
++    assert rel2.identifier == "my_model"
++
++    # Test source
++    src_func = DBT_BUILTINS["source"]
++    rel3 = src_func("my_src", "my_tab")
++    assert rel3.schema == "my_src"
++    assert rel3.identifier == "my_src_my_tab"
++
++def test_dbt_builtins_registry_and_extras():
++    """Test the new dbt registry and extra builtins."""
++    from sqlfluff.core.templaters.builtins.dbt import registry, DBT_BUILTINS, RelationEmulator
++    
++    # Test registry
++    builtins = registry.get_builtins()
++    assert "doc" in builtins
++    assert "ref" in builtins
++    
++    # Test doc
++    doc_func = DBT_BUILTINS["doc"]
++    assert doc_func("my_doc") == "doc_my_doc"
++    assert doc_func("pkg", "my_doc") == "doc_my_doc"
++    
++    # Test RelationEmulator extras
++    rel = RelationEmulator(identifier="tab", schema="sch", database="db")
++    assert rel.table == "tab"
++    assert rel.name == "tab"
++    assert rel.render() == "tab"
++    assert rel.schema == "sch"
++    assert rel.database == "db"
++    
++    # Test is_ branch in RelationEmulator
++    assert rel.is_awesome is True
++    # Non-is branch returns self
++    assert rel.some_other_attr == rel
++    
++    # Test ref with 2 args
++    ref_func = DBT_BUILTINS["ref"]
++    rel2 = ref_func("my_db", "my_model")
++    assert rel2.database == "my_db"
++    assert rel2.identifier == "my_model"
++
++    # Test source
++    src_func = DBT_BUILTINS["source"]
++    rel3 = src_func("my_src", "my_tab")
++    assert rel3.schema == "my_src"
++    assert rel3.identifier == "my_src_my_tab"
++
++def test_dbt_builtins_registry_and_extras_v2():
++    """Test the new dbt registry and extra builtins with more coverage."""
++    from sqlfluff.core.templaters.builtins.dbt import registry, DBT_BUILTINS, RelationEmulator
++    
++    # Test registry
++    builtins = registry.get_builtins()
++    assert "doc" in builtins
++    
++    # Test doc
++    doc_func = DBT_BUILTINS["doc"]
++    assert doc_func("my_doc") == "doc_my_doc"
++    
++    # Test RelationEmulator
++    rel = RelationEmulator(identifier="tab")
++    assert rel.render() == "tab"
++    assert rel.is_any is True
++    assert rel.any_attr == rel
++    
++    # Test zip
++    zip_func = DBT_BUILTINS["zip"]
++    assert list(zip_func([1], [2])) == [(1, 2)]
++    assert zip_func(1, 2, default="def") == "def"

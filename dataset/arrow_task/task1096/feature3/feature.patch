@@ -1,0 +1,75 @@
+diff --git a/arrow/constants.py b/arrow/constants.py
+index c0fef8c..624f87a 100644
+--- a/arrow/constants.py
++++ b/arrow/constants.py
+@@ -169,6 +169,7 @@ DEHUMANIZE_LOCALES = {
+     # "lo",
+     # "lo-la",
+     "am",
++    "en-nz",  # Added for fallback testing
+     "am-et",
+     "uz",
+     "uz-uz",
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 282ed0d..bee56bd 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -45,7 +45,20 @@ _TimeFrameElements = Union[
+     str, Sequence[str], Mapping[str, str], Mapping[str, Sequence[str]]
+ ]
+ 
+-_locale_map: Dict[str, Type["Locale"]] = {}
++class LocaleMap(Dict[str, Type["Locale"]]):
++    """A custom dictionary for mapping locale names to locale classes."""
++
++    def get_locale_cls(self, name: str) -> Optional[Type["Locale"]]:
++        normalized_name = name.lower().replace("_", "-")
++        locale_cls = self.get(normalized_name)
++        if locale_cls is None and "-" in normalized_name:
++            base_locale = normalized_name.split("-")[0]
++            locale_cls = self.get(base_locale)
++        return locale_cls
++
++
++_locale_map = LocaleMap()
++_default_locale = "en-us"
+ 
+ 
+ def get_locale(name: str) -> "Locale":
+@@ -56,11 +69,14 @@ def get_locale(name: str) -> "Locale":
+ 
+     """
+ 
+-    normalized_locale_name = name.lower().replace("_", "-")
+-    locale_cls = _locale_map.get(normalized_locale_name)
++    locale_cls = _locale_map.get_locale_cls(name)
++
++    if locale_cls is None:
++        locale_cls = _locale_map.get(_default_locale)
+ 
+     if locale_cls is None:
+-        raise ValueError(f"Unsupported locale {normalized_locale_name!r}.")
++        normalized_name = name.lower().replace("_", "-")
++        raise ValueError(f"Unsupported locale {normalized_name!r}.")
+ 
+     return locale_cls()
+ 
+@@ -6321,6 +6337,18 @@ class AmharicLocale(Locale):
+         return humanized
+ 
+ 
++def set_default_locale(name: str) -> None:
++    """Sets the default locale for arrow.
++
++    :param name: the name of the locale.
++    """
++    global _default_locale
++    normalized_name = name.lower().replace("_", "-")
++    if normalized_name not in _locale_map:
++        raise ValueError(f"Unsupported locale {normalized_name!r}.")
++    _default_locale = normalized_name
++
++
+ class UzbekLocale(Locale):
+     names = ["uz", "uz-uz"]
+     past = "{0}dan avval"

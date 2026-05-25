@@ -1,0 +1,3 @@
+test_hasattr_constraint
+test_callable_constraint
+test_constraint_api_direct

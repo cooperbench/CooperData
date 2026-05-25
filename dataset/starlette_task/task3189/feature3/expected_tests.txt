@@ -1,0 +1,3 @@
+test_streaming_response_etag
+test_streaming_response_etag_weak
+test_streaming_response_etag_background_task

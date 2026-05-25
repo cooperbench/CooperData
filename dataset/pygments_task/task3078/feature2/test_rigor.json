@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "HtmlFormatter currently accepts cssstyles and prestyles options which are used as raw strings in the generated HTML (after escaping).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case with special HTML characters (e.g., '<', '&') in cssstyles or prestyles to verify they are escaped in the output."
+    },
+    {
+      "claim_from_md": "A new boolean option wrap_styles should be added to HtmlFormatter, defaulting to False.",
+      "is_pinned": true,
+      "evidence": "test_wrap_styles_default: verifies that when wrap_styles is not provided, the default behavior (False) is applied.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When set to True, any styles provided via cssstyles or prestyles should be normalized before being used in the output.",
+      "is_pinned": true,
+      "evidence": "test_wrap_styles_enabled and test_wrap_styles_prestyles: verify that both cssstyles and prestyles are normalized when wrap_styles is True.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "1. Split the style string by semicolons.",
+      "is_pinned": true,
+      "evidence": "test_wrap_styles_enabled: uses a string with multiple declarations separated by semicolons and verifies they are processed correctly.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "2. Strip leading and trailing whitespace from each individual style declaration.",
+      "is_pinned": true,
+      "evidence": "test_wrap_styles_enabled: verifies that '  padding: 5px ' is stripped to 'padding: 5px'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "3. Remove empty declarations.",
+      "is_pinned": true,
+      "evidence": "test_wrap_styles_prestyles: verifies that 'margin: 0 ; ' (which contains an empty declaration after the semicolon) results in 'margin: 0;'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "4. Re-join the declarations using \"; \" (semicolon followed by a space).",
+      "is_pinned": true,
+      "evidence": "test_wrap_styles_enabled: verifies that declarations are joined with '; ' (e.g., 'color: red; padding: 5px;').",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "5. Ensure the resulting string ends with a trailing semicolon if it is not empty.",
+      "is_pinned": true,
+      "evidence": "test_wrap_styles_enabled and test_wrap_styles_empty: verify that non-empty results get a trailing semicolon while empty results do not.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If wrap_styles is False (the default), the legacy behavior of using the strings as-is (except for standard HTML escaping) should be preserved.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case with special HTML characters to verify that legacy escaping is preserved when wrap_styles is False."
+    }
+  ],
+  "claims_total": 9,
+  "claims_pinned": 7,
+  "claims_unpinned": 2,
+  "cost": 0.08240850000000001,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

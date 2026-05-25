@@ -1,0 +1,2 @@
+Test_func_string_length
+Test_func_number

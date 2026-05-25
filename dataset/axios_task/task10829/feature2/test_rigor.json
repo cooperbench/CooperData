@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "maxContentLength: If provided and greater than 0, the function should throw an AxiosError with the code ERR_DATA_URI_TOO_LARGE and message \"Data URI exceeds maxContentLength\" if the decoded data size exceeds this limit.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test suite does not verify that the error is an instance of AxiosError, nor does it verify that the check is skipped when maxContentLength is 0 or less."
+    },
+    {
+      "claim_from_md": "forcedMimeType: If provided and asBlob is true, the resulting Blob should use this MIME type instead of the one parsed from the URI.",
+      "is_pinned": true,
+      "evidence": "it('should support forcedMimeType option'): verifies that the blob type matches the forcedMimeType instead of the one in the URI.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should handle optional whitespace around the base64 marker and the comma separator (e.g., data:text/plain; base64 ,...).",
+      "is_pinned": true,
+      "evidence": "it('should handle optional whitespace around base64 marker'): verifies successful parsing of a URI with spaces around 'base64' and the comma.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The extracted MIME type should be trimmed of leading and trailing whitespace.",
+      "is_pinned": true,
+      "evidence": "it('should trim mime type'): verifies that a MIME type with surrounding spaces in the URI is correctly trimmed in the resulting Blob.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should gracefully handle URIs where the MIME type is empty (e.g., data:;base64,...).",
+      "is_pinned": true,
+      "evidence": "it('should handle missing mime type'): verifies that a URI with an empty MIME type results in a Blob with an empty type string.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 4,
+  "claims_unpinned": 1,
+  "cost": 0.19153050000000002,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

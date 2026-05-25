@@ -1,0 +1,214 @@
+{
+  "task": "pyparsing_task/task285",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 41,
+      "test_lines": 32,
+      "files_modified": [
+        "pyparsing/helpers.py"
+      ],
+      "description": "**Title**: delimitedList helper should support optional trailing delimiters\n\nThe `delimitedList` helper currently only matches lists that end with an expression. If a list ends with a trailing delimiter (e.g., `item1, item2,`), the parser fails to match the trailing character or stops before it, whi\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 48,
+      "test_lines": 101,
+      "files_modified": [
+        "pyparsing/helpers.py"
+      ],
+      "description": "**Title**: delimitedList() should support min and max constraints\n\n`delimitedList` currently matches one or more repetitions of an expression separated by a delimiter. It should be updated to support `min` and `max` keyword-only arguments to control the number of elements matched, similar to how oth\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 93,
+      "test_lines": 83,
+      "files_modified": [
+        "fix_helpers.py",
+        "pyparsing/helpers.py"
+      ],
+      "description": "**Title**: delimitedList() should support a stopOn expression\n\n`delimitedList()` currently parses a sequence of expressions separated by a delimiter until the sequence is broken. There is no built-in way to terminate the list early based on a specific lookahead expression without manually constructi\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 55,
+      "test_lines": 54,
+      "files_modified": [
+        "pyparsing/helpers.py"
+      ],
+      "description": "**Title**: delimitedList() should support an ignore parameter\n\n`delimitedList()` currently provides a convenient way to define a list of expressions separated by a delimiter (defaulting to a comma). However, it lacks a built-in way to ignore specific patterns, such as comments, that may appear betwe\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-18T14:43:46",
+      "cost": 0.07586805,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target the `delimitedList` function in `pyparsing/helpers.py`. Add support for `min` and `max` arguments to specify the required number of elements in the list. This should overlap with the logic for handling delimiters and trailing delimiters.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-18T14:53:11",
+      "cost": 0.0028785,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": \"f1\",\n      \"f2\": \"f2\",\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the same function signature and core expression logic in delimitedList, requiring agents to integrate new keyword-only arguments and ensure the trailing delimiter logic works correctly alongside the new min/max constraints.\"\n    }\n  ],\n  \"overall\": \"The pair presents a strong coordination challenge as both features significantly refactor the same internal logic of a central helper function.\",\n  \"suggestion\": \"Expand the benchmark by looking for similar cases where multiple independent enhancements are made to a single complex utility function.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-18T14:53:20",
+      "cost": 0.2588493,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target the `delimitedList` function in `pyparsing/helpers.py`. Add a `stop_on` parameter that allows specifying an expression that, if encountered, terminates the list parsing. This should interact with the loop logic, `min`/`max` constraints, and trailing delimiter handling.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-18T15:05:39",
+      "cost": 0.0075320000000000005,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the same function signature and core expression logic, requiring agents to integrate repetition constraints (min/max) with the logic for optional trailing delimiters.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Agents must coordinate to ensure the 'stopOn' lookahead logic correctly interacts with the 'allowTrailingDelim' logic, particularly in how the final expression is concatenated.\"\n    },\n    {\n      \"f1\": 2,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"This pair requires significant coordination to apply the 'stopOn' negative lookaheads within the specific repetition ranges (min/max) used to construct the pyparsing expression.\"\n    }\n  ],\n  \"overall\": \"All three features target the same core helper function in pyparsing, creating dense semantic conflicts in both the API signature and the internal expression-building logic.\",\n  \"suggestion\": \"This set is excellent for testing coordination; next, consider adding a feature that modifies the same function's whitespace/comment handling to further increase the complexity of the shared logic.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-18T15:05:55",
+      "cost": 0.12824635,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 3,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target the `delimitedList` function in `pyparsing/helpers.py`. Add an `ignore` parameter that allows specifying an expression to be ignored (e.g., comments) between the elements and delimiters of the list. This should be applied to the internal expressions being constructed and should coordinate with `min`/`max`, `stopOn`, and trailing delimiter logic.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-18T15:15:04",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.48725545,
+  "consecutive_failures": 0,
+  "final_feature_count": 4,
+  "conflict_pairs": 6,
+  "total_pairs": 6
+}

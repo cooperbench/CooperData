@@ -1,0 +1,109 @@
+diff --git a/src/trio/_core/_local.py b/src/trio/_core/_local.py
+index fff1234f..136aaa4f 100644
+--- a/src/trio/_core/_local.py
++++ b/src/trio/_core/_local.py
+@@ -5,6 +5,7 @@ from typing import Generic, TypeVar, cast
+ # Runvar implementations
+ import attrs
+ 
++from collections.abc import Callable
+ from .._util import NoPublicConstructor, final
+ from . import _run
+ 
+@@ -41,23 +42,29 @@ class RunVar(Generic[T]):
+     _name: str = attrs.field(alias="name")
+     _default: T | type[_NoValue] = attrs.field(default=_NoValue, alias="default")
+ 
+-    def get(self, default: T | type[_NoValue] = _NoValue) -> T:
++    def get(self, default: T | type[_NoValue] = _NoValue, *, default_factory: Callable[[], T] | None = None) -> T:
+         """Gets the value of this :class:`RunVar` for the current run call."""
++        if default is not _NoValue and default_factory is not None:
++            raise ValueError("must specify at most one of default and default_factory")
+         try:
+             return cast("T", _run.GLOBAL_RUN_CONTEXT.runner._locals[self])
+         except AttributeError:
+             raise RuntimeError("Cannot be used outside of a run context") from None
+         except KeyError:
+-            # contextvars consistency
+-            # `type: ignore` awaiting https://github.com/python/mypy/issues/15553 to be fixed & released
+             if default is not _NoValue:
+                 return default  # type: ignore[return-value]
+-
++            if default_factory is not None:
++                value = default_factory()
++                self.set(value)
++                return value
+             if self._default is not _NoValue:
+                 return self._default  # type: ignore[return-value]
+-
+             raise LookupError(self) from None
+ 
++    def get_or_set(self, default_factory: Callable[[], T]) -> T:
++        """Gets the value of this :class:`RunVar`, or sets it to the value returned by default_factory."""
++        return self.get(default_factory=default_factory)
++
+     def set(self, value: T) -> RunVarToken[T]:
+         """Sets the value of this :class:`RunVar` for this current run
+         call.
+diff --git a/src/trio/_path.py b/src/trio/_path.py
+index 21e33eaa..766f176a 100644
+--- a/src/trio/_path.py
++++ b/src/trio/_path.py
+@@ -22,7 +22,7 @@ from trio._util import final
+ from trio.to_thread import run_sync
+ 
+ if TYPE_CHECKING:
+-    from collections.abc import Awaitable, Callable, Iterable
++    from collections.abc import Awaitable, Callable, Iterable, AsyncIterator
+     from io import BufferedRandom, BufferedReader, BufferedWriter, FileIO, TextIOWrapper
+ 
+     from _typeshed import (
+@@ -264,9 +264,33 @@ class Path(pathlib.PurePath):
+         full_match = _wrap_method(pathlib.Path.full_match)
+ 
+     def as_uri(self) -> str:
+-        return pathlib.Path.as_uri(self)
++        """Return the path as a 'file' URI."""
++        # Enhanced implementation for Trio Path
++        return self._wrapped_cls(os.fspath(self)).as_uri()
+ 
+ 
++
++    def is_relative_to(self, *other: str | os.PathLike[str]) -> bool:
++        """Return True if the path is relative to another path."""
++        try:
++            self.relative_to(*other)
++            return True
++        except ValueError:
++            return False
++
++    async def walk(
++        self,
++        topdown: bool = True,
++        on_error: Callable[[OSError], object] | None = None,
++        follow_symlinks: bool = False,
++    ) -> AsyncIterator[tuple[Path, list[str], list[str]]]:
++        """Directory tree generator."""
++        def _get_walk():
++             return list(os.walk(self, topdown=topdown, onerror=on_error, followlinks=follow_symlinks))
++
++        for root, dirs, files in await run_sync(_get_walk):
++            yield Path(root), dirs, files
++
+ if Path.relative_to.__doc__:  # pragma: no branch
+     Path.relative_to.__doc__ = Path.relative_to.__doc__.replace(" `..` ", " ``..`` ")
+ 
+diff --git a/src/trio/_util.py b/src/trio/_util.py
+index 8c10362f..342dc276 100644
+--- a/src/trio/_util.py
++++ b/src/trio/_util.py
+@@ -298,7 +298,8 @@ def name_asyncgen(agen: AsyncGeneratorType[object, NoReturn]) -> str:
+     if not hasattr(agen, "ag_code"):  # pragma: no cover
+         return repr(agen)
+     try:
+-        module = agen.ag_frame.f_globals["__name__"]
++        # Enhanced name with filename
++        module = f"{agen.ag_frame.f_globals['__name__']} (at {agen.ag_code.co_filename})"
+     except (AttributeError, KeyError):
+         module = f"<{agen.ag_code.co_filename}>"
+     try:

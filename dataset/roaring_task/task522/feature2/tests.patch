@@ -1,0 +1,131 @@
+diff --git a/iter_test.go b/iter_test.go
+index 2eae1d3..0a9b3e8 100644
+--- a/iter_test.go
++++ b/iter_test.go
+@@ -480,3 +480,126 @@ func TestUnsetIteratorPeekable(t *testing.T) {
+ 		assert.False(t, it.HasNext())
+ 	})
+ }
++
++func TestReverseRangesFeature(t *testing.T) {
++	t.Run("basic", func(t *testing.T) {
++		b := New()
++		b.AddRange(5, 10)           // [5, 10)
++		b.Add(12)                   // [12, 13)
++		b.AddRange(0xFFF0, 0x10010) // [65520, 65552)
++
++		expected := [][]uint64{
++			{65520, 65552},
++			{12, 13},
++			{5, 10},
++		}
++		actual := make([][]uint64, 0)
++		for start, end := range b.ReverseRanges() {
++			actual = append(actual, []uint64{uint64(start), end})
++		}
++		assert.Equal(t, expected, actual)
++	})
++
++	t.Run("empty", func(t *testing.T) {
++		b := New()
++		count := 0
++		for range b.ReverseRanges() {
++			count++
++		}
++		assert.Equal(t, 0, count)
++	})
++
++	t.Run("single range", func(t *testing.T) {
++		b := New()
++		b.AddRange(100, 200)
++		expected := [][]uint64{{100, 200}}
++		actual := make([][]uint64, 0)
++		for start, end := range b.ReverseRanges() {
++			actual = append(actual, []uint64{uint64(start), end})
++		}
++		assert.Equal(t, expected, actual)
++	})
++
++	t.Run("max value", func(t *testing.T) {
++		b := New()
++		b.Add(MaxUint32)
++		expected := [][]uint64{{4294967295, 4294967296}}
++		actual := make([][]uint64, 0)
++		for start, end := range b.ReverseRanges() {
++			actual = append(actual, []uint64{uint64(start), end})
++		}
++		assert.Equal(t, expected, actual)
++	})
++
++	t.Run("merge across containers", func(t *testing.T) {
++		b := New()
++		b.Add(0xFFFF)
++		b.Add(0x10000)
++		expected := [][]uint64{{0xFFFF, 0x10001}}
++		actual := make([][]uint64, 0)
++		for start, end := range b.ReverseRanges() {
++			actual = append(actual, []uint64{uint64(start), end})
++		}
++		assert.Equal(t, expected, actual)
++	})
++
++	t.Run("early termination", func(t *testing.T) {
++		b := New()
++		b.AddRange(1, 2)
++		b.AddRange(3, 4)
++		b.AddRange(5, 6)
++		
++		actual := make([][]uint64, 0)
++		for start, end := range b.ReverseRanges() {
++			actual = append(actual, []uint64{uint64(start), end})
++			if len(actual) == 2 {
++				break
++			}
++		}
++		expected := [][]uint64{{5, 6}, {3, 4}}
++		assert.Equal(t, expected, actual)
++	})
++    
++	t.Run("bitmap container multiple ranges", func(t *testing.T) {
++		b := New()
++		for i := 0; i < 10000; i += 2 {
++			b.Add(uint32(i))
++		}
++		count := 0
++		prevStart := uint64(20000)
++		for start, end := range b.ReverseRanges() {
++			assert.True(t, uint64(start) < prevStart)
++			assert.Equal(t, uint64(start)+1, end)
++			prevStart = uint64(start)
++			count++
++		}
++		assert.Equal(t, 5000, count)
++	})
++
++	t.Run("array", func(t *testing.T) {
++		b := New()
++		b.Add(1)
++		b.Add(2)
++		b.Add(4)
++		b.Add(5)
++		expected := [][]uint64{{4, 6}, {1, 3}}
++		actual := make([][]uint64, 0)
++		for start, end := range b.ReverseRanges() {
++			actual = append(actual, []uint64{uint64(start), end})
++		}
++		assert.Equal(t, expected, actual)
++	})
++
++	t.Run("run", func(t *testing.T) {
++		b := New()
++		b.AddRange(1, 100)
++		b.AddRange(200, 300)
++		b.RunOptimize()
++		expected := [][]uint64{{200, 300}, {1, 100}}
++		actual := make([][]uint64, 0)
++		for start, end := range b.ReverseRanges() {
++			actual = append(actual, []uint64{uint64(start), end})
++		}
++		assert.Equal(t, expected, actual)
++	})
++}

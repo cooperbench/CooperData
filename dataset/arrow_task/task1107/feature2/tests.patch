@@ -1,0 +1,67 @@
+diff --git a/tests/test_arrow.py b/tests/test_arrow.py
+index 2e2ffe9..f65edf4 100644
+--- a/tests/test_arrow.py
++++ b/tests/test_arrow.py
+@@ -566,11 +566,11 @@ class TestArrowFalsePositiveDst:
+     .to() will change other attributes to be correct whereas .replace() only changes the specified attribute.
+ 
+     Issue 376
+-    >>> arrow.get('2016-11-06').to('America/New_York').ceil('day')
++    >>> arrow.Arrow('2016-11-06').to('America/New_York').ceil('day')
+     < Arrow [2016-11-05T23:59:59.999999-04:00] >
+ 
+     Issue 551
+-    >>> just_before = arrow.get('2018-11-04T01:59:59.999999')
++    >>> just_before = arrow.Arrow('2018-11-04T01:59:59.999999')
+     >>> just_before
+     2018-11-04T01:59:59.999999+00:00
+     >>> just_after = just_before.shift(microseconds=1)
+@@ -3105,3 +3105,48 @@ class TestArrowUtil:
+ 
+         with pytest.raises(ValueError):
+             arrow.Arrow._get_iteration_params(None, None)
++
++class TestRounding:
++
++    def test_round(self):
++        # Rounding up
++        arw = arrow.Arrow(2021, 1, 1, 12, 31)
++        rounded = arw.round("hour")
++        assert rounded == arrow.Arrow(2021, 1, 1, 13, 0)
++
++        # Rounding down
++        arw = arrow.Arrow(2021, 1, 1, 12, 29)
++        rounded = arw.round("hour")
++        assert rounded == arrow.Arrow(2021, 1, 1, 12, 0)
++
++        # Rounding half up
++        arw = arrow.Arrow(2021, 1, 1, 12, 30)
++        rounded = arw.round("hour")
++        assert rounded == arrow.Arrow(2021, 1, 1, 13, 0)
++        
++        # Test with other units
++        arw = arrow.Arrow(2021, 1, 1, 12, 30, 45)
++        assert arw.round("minute") == arrow.Arrow(2021, 1, 1, 12, 31)
++        assert arw.round("minute").second == 0
++
++    def test_dehumanize_with_rounding(self):
++        arw = arrow.Arrow(2021, 1, 1, 12, 0)
++        # arw is 12:00. arw.dehumanize("20 minutes ago") -> 11:40.
++        # Rounded to hour -> 12:00.
++        assert arw.dehumanize("20 minutes ago", rounding="hour") == arrow.Arrow(2021, 1, 1, 12, 0)
++
++        # arw is 12:00. arw.dehumanize("40 minutes ago") -> 11:20.
++        # Rounded to hour -> 11:00.
++        assert arw.dehumanize("40 minutes ago", rounding="hour") == arrow.Arrow(2021, 1, 1, 11, 0)
++
++    def test_dehumanize_default(self):
++        arw = arrow.Arrow(2021, 1, 1, 12, 0)
++        # Default behavior: no rounding
++        assert arw.dehumanize("20 minutes ago") == arrow.Arrow(2021, 1, 1, 11, 40)
++        assert arw.dehumanize("20 minutes ago", rounding=None) == arrow.Arrow(2021, 1, 1, 11, 40)
++        
++    def test_floor_ceil_consistency(self):
++        arw = arrow.Arrow(2021, 1, 1, 12, 30)
++        assert arw.floor("hour") == arrow.Arrow(2021, 1, 1, 12, 0)
++        assert arw.ceil("hour") == arrow.Arrow(2021, 1, 1, 12, 59, 59, 999999)
++

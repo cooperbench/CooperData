@@ -40,15 +40,30 @@ import shutil
 import time
 from pathlib import Path
 
+import litellm
 from dotenv import load_dotenv
 
 from cooperdata.utils import DEFAULT_DATASET_DIR
 
 load_dotenv()
 
+litellm.num_retries = 5
+
 logger = logging.getLogger(__name__)
 
-STAGES = ["collect", "filter", "seed", "generate", "combine", "validate"]
+STAGES = ["collect", "filter", "rank", "seed", "generate", "combine", "validate"]
+
+# Maps each stage name to its on-disk directory. Stage 2.5 (rank) sits
+# between filter and seed without renumbering existing stages.
+STAGE_DIRS = {
+    "collect": "stage1_collect",
+    "filter": "stage2_filter",
+    "rank": "stage2_5_rank",
+    "seed": "stage3_seed",
+    "generate": "stage4_generate",
+    "combine": "stage5_combine",
+    "validate": "stage6_validate",
+}
 
 
 def _run_dir(repo_name: str) -> Path:
@@ -85,9 +100,11 @@ def stage_collect(run_dir: Path, config: dict) -> dict:
 
     repo = config["repo"]
     max_pulls = config.get("max_pulls", 200)
-    sleep_interval = config.get("sleep_interval", 2)
+    sleep_interval = config.get("sleep_interval", 0)
+    max_workers = config.get("collect_max_workers", 24)
 
-    logger.info("=== Stage 1: COLLECT PRs from %s (max=%d) ===", repo, max_pulls)
+    logger.info("=== Stage 1: COLLECT PRs from %s (max=%d, workers=%d) ===",
+                repo, max_pulls, max_workers)
 
     prs_path = collect_prs(repo, stage_dir, max_pulls=max_pulls)
     prs_copy = stage_dir / "prs.jsonl"
@@ -96,12 +113,26 @@ def stage_collect(run_dir: Path, config: dict) -> dict:
 
     repo_slug = repo.replace("/", "-")
     insts_path = stage_dir / f"{repo_slug}-insts.jsonl"
-    # Stop collecting instances once we have enough to supply max_tasks
-    # (10% filter yield × 60% onboard yield → need ~17× max_tasks instances)
+
+    # Early-stop modes. Prefer target_candidates (interleaved filter check)
+    # so we stop as soon as enough candidates have accumulated; fall back
+    # to max_instances scaled from max_tasks for backwards-compat runs.
+    target_candidates = config.get("target_candidates", 0) or 0
     max_tasks = config.get("max_tasks", 0)
-    max_instances = (max_tasks * 20) if max_tasks else 0
-    build_instances(prs_path, insts_path, sleep_interval=sleep_interval,
-                    max_instances=max_instances)
+    max_instances = (max_tasks * 20) if max_tasks and not target_candidates else 0
+    filter_kwargs = {
+        "min_test_lines": config.get("min_test_lines", 5),
+        "max_patch_lines": config.get("max_patch_lines", 500),
+        "max_patch_files": config.get("max_patch_files", 10),
+    }
+    build_instances(
+        prs_path, insts_path,
+        sleep_interval=sleep_interval,
+        max_instances=max_instances,
+        max_workers=max_workers,
+        target_candidates=target_candidates,
+        candidate_filter_kwargs=filter_kwargs,
+    )
 
     n_prs = sum(1 for _ in open(prs_path)) if prs_path.exists() else 0
     n_insts = sum(1 for _ in open(insts_path)) if insts_path.exists() else 0
@@ -231,16 +262,38 @@ def stage_seed(run_dir: Path, config: dict) -> dict:
             f"base --repo {config['repo']}' first."
         )
 
+    # Prefer ranked.jsonl from stage 2.5 when it exists. Falls back to
+    # the raw filter output (backwards-compatible: old run dirs / users
+    # who skip rank still work).
+    rank_dir = run_dir / "stage2_5_rank"
+    ranked_path = rank_dir / "ranked.jsonl"
     cand_path = filter_dir / "candidates.jsonl"
-    if not cand_path.exists():
-        raise FileNotFoundError(f"No candidates JSONL in {filter_dir}")
 
-    candidates = []
-    with open(cand_path) as f:
-        for line in f:
-            line = line.strip()
-            if line:
-                candidates.append(json.loads(line))
+    if ranked_path.exists():
+        candidates = []
+        for line in ranked_path.read_text().splitlines():
+            if line.strip():
+                obj = json.loads(line)
+                candidates.append(obj)
+        seed_cap = config.get("seed_top_n", 0) or 0
+        if seed_cap:
+            candidates = candidates[:seed_cap]
+        logger.info(
+            "Stage 3 reading ranked candidates: %d (seed_top_n=%s)",
+            len(candidates), seed_cap or "all",
+        )
+    elif cand_path.exists():
+        candidates = []
+        with open(cand_path) as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    candidates.append(json.loads(line))
+        logger.info("Stage 3 reading unranked candidates: %d", len(candidates))
+    else:
+        raise FileNotFoundError(
+            f"No ranked.jsonl in {rank_dir} and no candidates.jsonl in {filter_dir}"
+        )
 
     # Process candidates whose per-task image already exists first
     def _has_image(c: dict) -> bool:
@@ -333,6 +386,109 @@ def stage_seed(run_dir: Path, config: dict) -> dict:
     (stage_dir / "result.json").write_text(json.dumps(result, indent=2, default=str))
     logger.info("Onboard done: %d validated, %d failed out of %d processed",
                 len(validated), len(failed), len(results))
+    return result
+
+
+# ---------------------------------------------------------------------------
+# Stage 2.5: Rank (between filter and seed)
+# ---------------------------------------------------------------------------
+
+def stage_rank(run_dir: Path, config: dict) -> dict:
+    """Rank filtered candidates by entanglement + LLM richness.
+
+    Reads ``stage2_filter/candidates.jsonl`` and writes
+    ``stage2_5_rank/ranked.jsonl`` sorted by combined score (desc).
+    Stage 3 (seed) reads ranked.jsonl when present, falling back to
+    candidates.jsonl when this stage was skipped.
+
+    Config keys (all optional):
+      - rank_budget_usd (float, default 50)
+      - target_candidates (int, default 0=keep all)
+      - rank_model (str, default config['model'] which defaults to flash)
+      - skip_rank (bool, default False) — write candidates.jsonl through
+        unchanged when True (useful for resuming without re-spending LLM)
+    """
+    from cooperdata.generation.ingest.rank import rank_candidates
+
+    stage_dir = run_dir / "stage2_5_rank"
+    stage_dir.mkdir(parents=True, exist_ok=True)
+
+    filter_dir = run_dir / "stage2_filter"
+    cand_path = filter_dir / "candidates.jsonl"
+    if not cand_path.exists():
+        raise FileNotFoundError(f"No candidates.jsonl in {filter_dir}")
+
+    candidates = [
+        json.loads(l) for l in cand_path.read_text().splitlines() if l.strip()
+    ]
+    seed_cap = config.get("seed_top_n", 0) or 0
+
+    logger.info("=== Stage 2.5: RANK %d candidates "
+                "(seed_top_n=%s) ===",
+                len(candidates), seed_cap or "all")
+
+    if config.get("skip_rank"):
+        # Pass-through: write candidates as-is, no ranking
+        out_path = stage_dir / "ranked.jsonl"
+        with open(out_path, "w") as f:
+            for i, c in enumerate(candidates):
+                c2 = dict(c)
+                c2["rank"] = {"rank_position": i, "skipped": True}
+                f.write(json.dumps(c2, default=str) + "\n")
+        result = {"total": len(candidates), "skipped": True}
+        (stage_dir / "result.json").write_text(json.dumps(result, indent=2))
+        return result
+
+    ranked = rank_candidates(
+        candidates,
+        model=config.get("rank_model") or config.get("model", "gemini/gemini-3-flash-preview"),
+        cache_path=stage_dir / "richness_cache.json",
+        budget_usd=config.get("rank_budget_usd", 50.0),
+    )
+
+    # All of them get written to ranked.jsonl so future re-runs can re-cut
+    # the seed_top_n without re-scoring.
+    out_path = stage_dir / "ranked.jsonl"
+    with open(out_path, "w") as f:
+        for it in ranked:
+            f.write(json.dumps(it, default=str) + "\n")
+
+    top_n = ranked[:seed_cap] if seed_cap else ranked
+
+    # Also write a human-readable summary
+    summary_path = stage_dir / "ranked.summary.md"
+    with open(summary_path, "w") as f:
+        f.write(f"# Stage 2.5: ranked candidates\n\n")
+        f.write(f"Total: {len(ranked)} candidates ranked\n")
+        if seed_cap:
+            f.write(f"Top-{seed_cap} retained for stage 3 (seed)\n\n")
+        f.write("| Rank | PR | Score | Ent | Rich | Cat | NewAPI | Branches | RigTests | Refactor |\n")
+        f.write("|---|---|---|---|---|---|---|---|---|---|\n")
+        for it in top_n:
+            r = it["rank"]
+            rv = r["richness"]
+            f.write(
+                f"| {r['rank_position']} | "
+                f"#{it.get('pull_number')} | "
+                f"{r['combined_score']} | "
+                f"{r['entanglement_fraction']:.2f} | "
+                f"{rv['score']} | "
+                f"{rv['category']} | "
+                f"{'✓' if rv['introduces_new_public_surface'] else ''} | "
+                f"{'✓' if rv['has_observable_branches'] else ''} | "
+                f"{'✓' if rv['tests_appear_rigorous'] else ''} | "
+                f"{'✓' if rv['is_behaviour_preserving_refactor'] else ''} |\n"
+            )
+
+    result = {
+        "total_ranked": len(ranked),
+        "seed_top_n": seed_cap,
+        "retained": len(top_n),
+        "top_pull_numbers": [it.get("pull_number") for it in top_n],
+    }
+    (stage_dir / "result.json").write_text(json.dumps(result, indent=2))
+    logger.info("Rank done: %d ranked, retained top-%d for seed",
+                len(ranked), len(top_n))
     return result
 
 
@@ -452,10 +608,21 @@ def stage_generate(run_dir: Path, config: dict) -> dict:
     #   between features)
     # Tasks where SOME pairs conflict and others merge cleanly are kept --
     # we try for full pairwise conflicts but do not require it.
+    #
+    # When the controller raises (e.g. transient Gemini API reset), `r` lacks
+    # a `features` key. Don't conflate that with "0 features" — features
+    # accepted earlier are already on disk; count them so we don't rmtree
+    # accepted work just because the final controller call exploded.
     pruned = 0
     for r in results:
         task_dir = dataset_dir / repo_name / f"task{r['task_id']}"
-        if r.get("features", 0) < 2:
+        feature_count = r.get("features")
+        if feature_count is None and task_dir.exists():
+            feature_count = sum(
+                1 for p in task_dir.iterdir()
+                if p.is_dir() and p.name.startswith("feature")
+            )
+        if (feature_count or 0) < 2:
             reason = "single-feature"
         elif r.get("conflict_pairs", 0) < 1:
             reason = "no-pair-conflicts"
@@ -511,11 +678,18 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
     repo_dir = dataset_dir / repo_name
 
     model = config.get("model", "gemini/gemini-3-flash-preview")
-    strong_model = config.get("strong_model", "claude-opus-4-6")
+    # Default strong-model is genuinely stronger than the default flash model
+    # so the retry branch below actually fires. Pre-v1.3 the default was
+    # equal to `model`, leaving the retry dormant — see typeguard cons #3.
+    # Note: must be a valid Gemini model id on the v1alpha API; the bare
+    # name `gemini-3-pro` 404s — use `gemini-3-pro-preview` (the pro pair
+    # to gemini-3-flash-preview).
+    strong_model = config.get("strong_model", "gemini/gemini-3-pro-preview")
     cost_limit = config.get("combined_cost_limit",
                             config.get("resolve_cost_limit", 1.00))
     step_limit = config.get("combined_step_limit", 80)
     timeout = config.get("timeout", 600)
+    check_full_suite = config.get("check_full_suite", True)
 
     if not repo_dir.exists():
         logger.warning("No repo dir %s, skipping combined stage", repo_dir)
@@ -548,15 +722,35 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
                 step_limit=step_limit,
                 timeout=timeout,
                 traj_dir=traj_dir,
+                check_full_suite=check_full_suite,
             )
-            if not r.verified and strong_model and strong_model != model:
+            # Strong-model retry — only on failures a smarter model can plausibly
+            # fix. Collection errors (import / compile failures in combined.patch)
+            # and "some_feature_invalid" (an individual feature is broken) are
+            # not model-quality bugs and would just burn 3× cost. See v1.3
+            # typeguard cons #3.
+            RETRYABLE_REASONS = {
+                "combined_test_failure",
+                "combined_regressed_parametrization",
+                # Pre-v1.3 generic reason; treat as test failure for retry purposes.
+                "verification_failed",
+            }
+            if (
+                not r.verified
+                and strong_model
+                and strong_model != model
+                and r.failure_reason in RETRYABLE_REASONS
+            ):
                 candidate = td / "combined.candidate.patch"
                 if candidate.exists():
-                    candidate.unlink()
+                    # Save first attempt for audit before overwriting
+                    candidate.rename(td / "combined.candidate.first_attempt.patch")
                 logger.info(
-                    "task%d: default model failed, retrying with %s …",
-                    task_id, strong_model,
+                    "task%d: %s failed (reason=%s), retrying with %s (cost=%sx) …",
+                    task_id, model, r.failure_reason, strong_model,
+                    int(cost_limit * 3 / cost_limit) if cost_limit else "n/a",
                 )
+                first_cost = r.agent_cost
                 r = generate_combined_patch(
                     td, repo_name, task_id,
                     model_name=strong_model,
@@ -564,6 +758,13 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
                     step_limit=step_limit,
                     timeout=timeout,
                     traj_dir=traj_dir / "strong_model_retry",
+                    check_full_suite=check_full_suite,
+                )
+                # Surface that we retried + cumulative cost for the per-task entry.
+                r.agent_cost += first_cost
+                r.failure_reason = (
+                    None if r.verified
+                    else f"{r.failure_reason}_after_strong_retry"
                 )
             entry = {
                 "task_id": task_id,
@@ -711,6 +912,7 @@ def stage_validate(run_dir: Path, config: dict) -> dict:
 STAGE_FUNCS = {
     "collect": stage_collect,
     "filter": stage_filter,
+    "rank": stage_rank,
     "seed": stage_seed,
     "generate": stage_generate,
     "combine": stage_combine,
@@ -755,6 +957,15 @@ def run_pipeline(
         elapsed = time.time() - t0
         logger.info("Stage %s completed in %.1fs", stage_name, elapsed)
 
+    # Write a per-run funnel summary (per-stage attrition + failure classes)
+    try:
+        from cooperdata.generation.funnel import write_run_funnel
+        f = write_run_funnel(run_dir)
+        logger.info("Wrote funnel.md (promoted=%d, run=%s)",
+                    f.promoted, run_dir.name)
+    except Exception as e:
+        logger.warning("Funnel summary failed: %s", e)
+
     logger.info("Pipeline complete. Run dir: %s", run_dir)
     return run_dir
 
@@ -785,10 +996,32 @@ def main() -> None:
     parser.add_argument("--fresh", action="store_true",
                         help="Wipe the run dir and start over from scratch.")
 
-    parser.add_argument("--max-pulls", type=int, default=2000)
+    parser.add_argument("--max-pulls", type=int, default=5000,
+                        help="Max PRs to list from GitHub in stage 1. "
+                             "Most healthy repos hit --target-candidates "
+                             "well before this cap; raise it for huge "
+                             "or low-yield repos that need a wider net.")
+    parser.add_argument("--collect-max-workers", type=int, default=24,
+                        help="Parallel workers used in stage 1 build_instances. "
+                             "GitHub authenticated quota is 5000/hr; default 24 "
+                             "is well under burst limits.")
     parser.add_argument("--model", default="gemini/gemini-3-flash-preview")
-    parser.add_argument("--strong-model", default="claude-opus-4-6",
-                        help="Fallback model for combine stage when default model fails.")
+    parser.add_argument("--strong-model", default="gemini/gemini-3-pro-preview",
+                        help="Stronger model used to retry combine when verify "
+                             "fails on a model-fixable reason "
+                             "(combined_test_failure or "
+                             "combined_regressed_parametrization). "
+                             "Pre-v1.3 defaulted to the same as --model, "
+                             "leaving the retry path dormant. "
+                             "Pass an empty string to disable retry entirely.")
+    parser.add_argument("--no-full-suite-check", action="store_true",
+                        help="Skip the post-combine full-suite backward-compat "
+                             "check. By default, after combined.patch passes "
+                             "per-feature verification, the pipeline runs the "
+                             "unfiltered test command twice (baseline + with "
+                             "combined.patch) and demotes the task if any "
+                             "previously-passing test now fails. Disable for "
+                             "repos with very slow test suites.")
     parser.add_argument("--baseline-trials", type=int, default=3,
                         help="pass@N trials per setting in stage validate.")
     parser.add_argument("--baseline-timeout", type=int, default=1800,
@@ -806,6 +1039,34 @@ def main() -> None:
     parser.add_argument("--max-tasks", type=int, default=0,
                         help="Stop seeding after this many validated tasks (0=unlimited)")
 
+    parser.add_argument("--target-candidates", type=int, default=500,
+                        help="Stage 1 + 2.5 pool size: build_instances "
+                             "early-stops once this many filter-passing "
+                             "candidates have accumulated, and stage 2.5 "
+                             "ranks all of them. Default 500 gives the "
+                             "ranker a wide pool to discriminate over. "
+                             "Pass 0 to disable the early-stop (process "
+                             "every PR fetched).")
+    parser.add_argument("--seed-top-n", type=int, default=100,
+                        help="Stage 3 input cap: only the top N candidates "
+                             "(by combined rank) get passed to seed. "
+                             "Default 100 means: collect 500, rank them, "
+                             "attempt to seed only the top 100 in order "
+                             "until --max-tasks validate. Pass 0 to feed "
+                             "every ranked candidate to seed.")
+    parser.add_argument("--skip-rank", action="store_true",
+                        help="Skip the stage 2.5 ranking pass. candidates.jsonl "
+                             "is passed through to seed in arbitrary order "
+                             "(pre-v1.4 behaviour). Use when stage 3+ infra is "
+                             "the constraint, not seed selection.")
+    parser.add_argument("--rank-budget", type=float, default=10.0,
+                        help="Dollar cap on LLM richness calls in stage 2.5. "
+                             "At gemini-3-flash-preview's ~$0.005/PR a 50-PR "
+                             "repo costs ~$0.25; $10 buys ~2000 PR evaluations.")
+    parser.add_argument("--rank-model", default=None,
+                        help="Override the model used for stage 2.5 richness "
+                             "scoring (default: same as --model).")
+
     parser.add_argument("--target-features", type=int, default=8)
     parser.add_argument("--max-features", type=int, default=12)
     parser.add_argument("--max-cost", type=float, default=3.0)
@@ -820,6 +1081,15 @@ def main() -> None:
     # SWE-smith-backed images)
     parser.add_argument("--swesmith-image",
                         help="Override the auto-resolved SWE-smith source image.")
+    parser.add_argument("--test-cmd",
+                        default=None,
+                        help="Override the test_cmd auto-resolved from the "
+                             "SWE-smith profile. Use when the profile pin "
+                             "predates a test-runner migration in the repo "
+                             "and the actual PR window uses a different "
+                             "runner (e.g. axios profile says "
+                             "'npm run test:mocha' but vitest-era PR bases "
+                             "need 'npm run test:vitest').")
     parser.add_argument("--install-cmd",
                         help="Per-task install command run once in stage 3.  "
                              "Default is derived from the repo's SWE-smith profile.")
@@ -857,11 +1127,13 @@ def main() -> None:
         repo_url=args.repo_url,
         install_cmd=args.install_cmd,
         swesmith_image=args.swesmith_image,
+        test_cmd=args.test_cmd,
     )
     logger.info(
-        "Resolved: %s -> repo_name=%s, runner=%s, swesmith=%s, install_cmd=%r",
+        "Resolved: %s -> repo_name=%s, runner=%s, swesmith=%s, install_cmd=%r, test_cmd=%r%s",
         args.repo, rc.repo_name, rc.runner_type,
-        rc.swesmith_image or "(none)", rc.install_cmd,
+        rc.swesmith_image or "(none)", rc.install_cmd, rc.test_cmd,
+        " (overridden)" if args.test_cmd else "",
     )
 
     config = {
@@ -886,6 +1158,13 @@ def main() -> None:
         "max_failures": args.max_failures,
         "concurrency": args.concurrency,
         "timeout": args.timeout,
+        "check_full_suite": not args.no_full_suite_check,
+        "target_candidates": args.target_candidates,
+        "seed_top_n": args.seed_top_n,
+        "skip_rank": args.skip_rank,
+        "rank_budget_usd": args.rank_budget,
+        "rank_model": args.rank_model,
+        "collect_max_workers": args.collect_max_workers,
     }
 
     if args.stage:
@@ -894,16 +1173,20 @@ def main() -> None:
         stages = list(STAGES)
         if args.skip_baseline:
             stages = [s for s in stages if s != "validate"]
+        if args.skip_rank:
+            stages = [s for s in stages if s != "rank"]
 
     run_dir = run_pipeline(config, stages=stages, fresh=args.fresh)
 
-    # Print final summary
+    # Print final summary using the per-stage directory map (handles
+    # stage 2.5 rank, which doesn't fit the stage{N}_<name> pattern).
     print(f"\nRun directory: {run_dir}")
-    for i, stage_name in enumerate(STAGES):
-        result_path = run_dir / f"stage{i + 1}_{stage_name}" / "result.json"
+    for stage_name in STAGES:
+        result_path = run_dir / STAGE_DIRS[stage_name] / "result.json"
         if result_path.exists():
             result = json.loads(result_path.read_text())
-            print(f"  Stage {i + 1} ({stage_name}): {json.dumps({k: v for k, v in result.items() if k != 'tasks'}, default=str)}")
+            print(f"  {stage_name}: "
+                  f"{json.dumps({k: v for k, v in result.items() if k != 'tasks'}, default=str)}")
 
 
 if __name__ == "__main__":

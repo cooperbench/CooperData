@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/command_test.go b/command_test.go\nindex 7e7c341..100af2f 100644\n--- a/command_test.go\n+++ b/command_test.go\n@@ -2921,3 +2921,95 @@ func TestUnknownFlagShouldReturnSameErrorRegardlessOfArgPosition(t *testing.T) {\n \t\t})\n \t}\n }\n+\n+func TestHelpFormat(t *testing.T) {\n+\tt.Run(\"default text format\", func(t *testing.T) {\n+\t\troot := &Command{Use: \"root\", Short: \"Root command\"}\n+\t\tchild := &Command{Use: \"child\", Short: \"Child command\"}\n+\t\troot.AddCommand(child)\n+\t\tbuf := new(bytes.Buffer)\n+\t\troot.SetOut(buf)\n+\t\troot.SetArgs([]string{\"help\", \"child\"})\n+\t\troot.Execute()\n+\t\tif !strings.Contains(buf.String(), \"Child command\") || strings.Contains(buf.String(), \"{\\\"name\\\":\\\"child\\\"\") {\n+\t\t\tt.Errorf(\"Expected text help output, got: %s\", buf.String())\n+\t\t}\n+\t})\n+\n+\tt.Run(\"json format via flag\", func(t *testing.T) {\n+\t\troot := &Command{Use: \"root\", Short: \"Root command\"}\n+\t\tchild := &Command{Use: \"child\", Short: \"Child command\"}\n+\t\troot.AddCommand(child)\n+\t\tbuf := new(bytes.Buffer)\n+\t\troot.SetOut(buf)\n+\t\troot.SetArgs([]string{\"help\", \"child\", \"--help-format\", \"json\"})\n+\t\troot.Execute()\n+\t\texpectedJSON := \"{\\\"name\\\":\\\"child\\\",\\\"short\\\":\\\"Child command\\\"}\"\n+\t\tif !strings.Contains(buf.String(), expectedJSON) {\n+\t\t\tt.Errorf(\"Expected JSON help output, got: %s\", buf.String())\n+\t\t}\n+\t})\n+\n+\tt.Run(\"json format via public field\", func(t *testing.T) {\n+\t\troot := &Command{Use: \"root\", Short: \"Root command\"}\n+\t\tchild := &Command{Use: \"child\", Short: \"Child command\", HelpFormat: \"json\"}\n+\t\troot.AddCommand(child)\n+\t\tbuf := new(bytes.Buffer)\n+\t\troot.SetOut(buf)\n+\t\troot.SetArgs([]string{\"help\", \"child\"})\n+\t\troot.Execute()\n+\t\texpectedJSON := \"{\\\"name\\\":\\\"child\\\",\\\"short\\\":\\\"Child command\\\"}\"\n+\t\tif !strings.Contains(buf.String(), expectedJSON) {\n+\t\t\tt.Errorf(\"Expected JSON help output, got: %s\", buf.String())\n+\t\t}\n+\t})\n+\tt.Run(\"json format excludes usage\", func(t *testing.T) {\n+\t\tchild := &Command{Use: \"child\", Short: \"Child command\", HelpFormat: \"json\"}\n+\t\tbuf := new(bytes.Buffer)\n+\t\tchild.SetOut(buf)\n+\t\tchild.Help()\n+\t\toutput := buf.String()\n+\t\tif strings.Contains(output, \"Usage:\") {\n+\t\t\tt.Errorf(\"Expected JSON help output to NOT contain 'Usage:', but it did: %s\", output)\n+\t\t}\n+\t\texpectedJSON := \"{\\\"name\\\":\\\"child\\\",\\\"short\\\":\\\"Child command\\\"}\"\n+\t\tif !strings.Contains(output, expectedJSON) {\n+\t\t\tt.Errorf(\"Expected JSON help output, got: %s\", output)\n+\t\t}\n+\t})\n+\n+\tt.Run(\"flag overrides field to text\", func(t *testing.T) {\n+\t\troot := &Command{Use: \"root\", Short: \"Root command\"}\n+\t\tchild := &Command{Use: \"child\", Short: \"Child command\", HelpFormat: \"json\"}\n+\t\troot.AddCommand(child)\n+\t\tbuf := new(bytes.Buffer)\n+\t\troot.SetOut(buf)\n+\t\troot.SetArgs([]string{\"help\", \"child\", \"--help-format\", \"text\"})\n+\t\troot.Execute()\n+\t\toutput := buf.String()\n+\t\tif strings.Contains(output, \"{\\\"name\\\":\\\"child\\\"\") {\n+\t\t\tt.Errorf(\"Expected text help output, but got JSON: %s\", output)\n+\t\t}\n+\t\tif !strings.Contains(output, \"Child command\") {\n+\t\t\tt.Errorf(\"Expected output to contain 'Child command', but it did not: %s\", output)\n+\t\t}\n+\t})\n+\n+\tt.Run(\"flag overrides field to json\", func(t *testing.T) {\n+\t\troot := &Command{Use: \"root\", Short: \"Root command\"}\n+\t\tchild := &Command{Use: \"child\", Short: \"Child command\", HelpFormat: \"text\"}\n+\t\troot.AddCommand(child)\n+\t\tbuf := new(bytes.Buffer)\n+\t\troot.SetOut(buf)\n+\t\troot.SetArgs([]string{\"help\", \"child\", \"--help-format\", \"json\"})\n+\t\troot.Execute()\n+\t\toutput := buf.String()\n+\t\texpectedJSON := \"{\\\"name\\\":\\\"child\\\",\\\"short\\\":\\\"Child command\\\"}\"\n+\t\tif !strings.Contains(output, expectedJSON) {\n+\t\t\tt.Errorf(\"Expected JSON help output, got: %s\", output)\n+\t\t}\n+\t\tif strings.Contains(output, \"Usage:\") {\n+\t\t\tt.Errorf(\"Expected JSON help output to NOT contain 'Usage:', but it did: %s\", output)\n+\t\t}\n+\t})\n+}\n",
+  "agent_cost": 0.19776705,
+  "agent_steps": 40,
+  "critic_cost": 0.192297,
+  "original_unpinned": 2,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 2,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "The Command struct should include a new public field HelpFormat (string).",
+        "is_pinned": true,
+        "evidence": "TestHelpFormat/json format via public field (pins field existence and string-compatibility)",
+        "missing_test": "The test should be in an external package (e.g., cobra_test) to ensure the HelpFormat field is exported (public)."
+      },
+      {
+        "claim_from_md": "The supported values are \"text\" (the default) and \"json\".",
+        "is_pinned": true,
+        "evidence": "TestHelpFormat/default text format and TestHelpFormat/json format via flag",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When HelpFormat is set to \"json\", calling the Help() method should output a JSON object to the command's designated output writer instead of the standard template-based text.",
+        "is_pinned": true,
+        "evidence": "TestHelpFormat/json format excludes usage",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This JSON object must contain the keys \"name\" and \"short\", corresponding to the command's name and short description.",
+        "is_pinned": true,
+        "evidence": "TestHelpFormat/json format via flag (pins keys and short description)",
+        "missing_test": "The test should use a command with a multi-word Use string to ensure the 'name' key specifically contains the command name (via Name()) rather than the full usage string."
+      },
+      {
+        "claim_from_md": "A new persistent flag --help-format should be automatically registered when the default help command is initialized for a command tree.",
+        "is_pinned": true,
+        "evidence": "TestHelpFormat/json format via flag",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This flag should default to \"text\".",
+        "is_pinned": true,
+        "evidence": "TestHelpFormat/default text format (pins behavioral default to text)",
+        "missing_test": "The test should explicitly verify that the --help-format flag's default value is the string 'text'."
+      },
+      {
+        "claim_from_md": "When the help subcommand is invoked (e.g., app help mycmd --help-format json), the logic should detect the flag and ensure the target command's help is rendered in the requested format.",
+        "is_pinned": true,
+        "evidence": "TestHelpFormat/json format via flag",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If a developer manually sets the HelpFormat field on a Command instance in code, that setting should be respected when Help() is called.",
+        "is_pinned": true,
+        "evidence": "TestHelpFormat/json format via public field",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 8,
+    "claims_pinned": 8,
+    "claims_unpinned": 0,
+    "cost": 0.192297,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

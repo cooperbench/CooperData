@@ -1,0 +1,77 @@
+diff --git a/tests/brain/test_brain.py b/tests/brain/test_brain.py
+index 64dbdc87..e48e80ad 100644
+--- a/tests/brain/test_brain.py
++++ b/tests/brain/test_brain.py
+@@ -2007,3 +2007,72 @@ def test_no_attributeerror_on_self_referential_length_check() -> None:
+         )
+         assert isinstance(node, nodes.NodeNG)
+         node.inferred()
++
++class TestRandomInferenceAdditional(unittest.TestCase):
++    def test_random_choice(self) -> None:
++        node = astroid.extract_node(
++            """
++        import random
++        random.choice([10, 20, 30]) #@
++        """
++        )
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIn(inferred.value, [10, 20, 30])
++
++    def test_random_choices(self) -> None:
++        node = astroid.extract_node(
++            """
++        import random
++        random.choices(["a", "b"], k=3) #@
++        """
++        )
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(len(inferred.elts), 3)
++        for elt in inferred.elts:
++            self.assertIsInstance(elt, nodes.Const)
++            self.assertIn(elt.value, ["a", "b"])
++
++    def test_random_choice_empty_sequence(self) -> None:
++        node = astroid.extract_node(
++            """
++        import random
++        random.choice([]) #@
++        """
++        )
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, util.UninferableBase)
++
++    def test_random_sample_uninferable_elements(self) -> None:
++        func_node = astroid.extract_node(
++            """
++        import random
++        def func(uninferable_var):
++            return random.sample([uninferable_var, 1], 1)
++        """
++        )
++        return_node = func_node.body[0]
++        call_node = return_node.value
++        inferred = next(call_node.infer())
++        self.assertIsInstance(inferred, util.UninferableBase)
++
++    def test_random_choices_invalid_k(self) -> None:
++        node = astroid.extract_node(
++            """
++        import random
++        random.choices([1, 2], k="invalid") #@
++        """
++        )
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, util.UninferableBase)
++
++    def test_random_choice_uninferable_sequence(self) -> None:
++        node = astroid.extract_node(
++            """
++        import random
++        random.choice(uninferable_var) #@
++        """
++        )
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, util.UninferableBase)

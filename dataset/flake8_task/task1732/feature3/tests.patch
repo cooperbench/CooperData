@@ -1,0 +1,35 @@
+diff --git a/tests/unit/test_options_config.py b/tests/unit/test_options_config.py
+index 43d8104..f0a2493 100644
+--- a/tests/unit/test_options_config.py
++++ b/tests/unit/test_options_config.py
+@@ -252,3 +252,30 @@ def test_invalid_extend_ignore_codes_raise_error(tmpdir, opt_manager):
+     )
+     (msg,) = excinfo.value.args
+     assert msg == expected
++
++def test_expand_config_path():
++    with mock.patch.dict(os.environ, {"FOO": "bar"}):
++        assert config.expand_config_path("$FOO/baz") == "bar/baz"
++        assert config.expand_config_path("${FOO}bar") == "barbar"
++
++
++def test_load_config_expands_vars(tmpdir, monkeypatch):
++    conf = tmpdir.join("test.cfg")
++    conf.write("[flake8]\nindent-size=13\n")
++    monkeypatch.setenv("MY_CONFIG", str(conf))
++
++    with tmpdir.as_cwd():
++        # Test for --config equivalent
++        cfg, _ = config.load_config("$MY_CONFIG", [])
++        assert cfg.get("flake8", "indent-size") == "13"
++
++        # Test for --append-config equivalent
++        cfg, _ = config.load_config(None, ["$MY_CONFIG"])
++        assert cfg.get("flake8", "indent-size") == "13"
++
++
++def test_load_config_expanded_path_missing_raises_error(monkeypatch):
++    monkeypatch.setenv("MISSING_CFG", "non-existent.cfg")
++    with pytest.raises(exceptions.ExecutionError) as excinfo:
++        config.load_config("$MISSING_CFG", [])
++    assert "The specified config file does not exist: non-existent.cfg" in str(excinfo.value)

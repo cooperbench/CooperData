@@ -1,0 +1,47 @@
+diff --git a/tests/oauth1/rfc5849/endpoints/test_access_token.py b/tests/oauth1/rfc5849/endpoints/test_access_token.py
+index 52ee1fd..771e12e 100644
+--- a/tests/oauth1/rfc5849/endpoints/test_access_token.py
++++ b/tests/oauth1/rfc5849/endpoints/test_access_token.py
+@@ -1,7 +1,7 @@
+ from unittest.mock import ANY, MagicMock
+ 
+ from oauthlib.oauth1 import RequestValidator
+-from oauthlib.oauth1.rfc5849 import Client
++from oauthlib.oauth1.rfc5849 import Client, errors
+ from oauthlib.oauth1.rfc5849.endpoints import AccessTokenEndpoint
+ 
+ from tests.unittest import TestCase
+@@ -89,3 +89,33 @@ class AccessTokenEndpointTest(TestCase):
+              request_token=self.client.resource_owner_key)
+         self.validator.invalidate_request_token.assert_called_once_with(
+                 self.client.client_key, self.client.resource_owner_key, ANY)
++
++    def test_request_token_expiry_early_failure(self):
++        self.validator.enforce_request_token_expiry = True
++        self.validator.validate_request_token_expiry.return_value = False
++        _h, b, s = self.endpoint.create_access_token_response(
++                self.uri, headers=self.headers)
++        self.assertEqual(s, 400)
++        self.assertIn('request_token_expired', b)
++
++    def test_request_token_expiry_late_failure(self):
++        self.validator.enforce_request_token_expiry = False
++        self.validator.validate_request_token_expiry.return_value = False
++        _h, _b, s = self.endpoint.create_access_token_response(
++                self.uri, headers=self.headers)
++        self.assertEqual(s, 401)
++        # Check that it was called
++        self.validator.validate_request_token_expiry.assert_called()
++
++    def test_request_token_expiry_success(self):
++        self.validator.enforce_request_token_expiry = True
++        self.validator.validate_request_token_expiry.return_value = True
++        _h, _b, s = self.endpoint.create_access_token_response(
++                self.uri, headers=self.headers)
++        self.assertEqual(s, 200)
++
++    def test_request_token_expiry_default(self):
++        # Default is False for enforce_request_token_expiry, and validate_request_token_expiry returns True
++        _h, _b, s = self.endpoint.create_access_token_response(
++                self.uri, headers=self.headers)
++        self.assertEqual(s, 200)

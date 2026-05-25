@@ -1,0 +1,34 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "To align with other factory methods and improve API flexibility, it should also accept a tz parameter.",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_tz_arg: verifies that the method accepts the 'tz' keyword argument without error.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The tz parameter should support the same inputs as tzinfo (e.g., a tzinfo object or a timezone string).",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_tz_arg: tests passing both a string ('US/Pacific') and a tzinfo object (from tz.gettz) to the 'tz' parameter.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If tz is provided, it should be used to determine the timezone of the resulting Arrow object.",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_tz_arg: asserts that result.tzinfo matches the timezone provided via the 'tz' parameter.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If both tzinfo and tz are passed to the method, it should raise a TypeError.",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_both_args_raises: asserts that calling the method with both 'tzinfo' and 'tz' raises a TypeError.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 4,
+  "claims_pinned": 4,
+  "claims_unpinned": 0,
+  "cost": 0.011688500000000001,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

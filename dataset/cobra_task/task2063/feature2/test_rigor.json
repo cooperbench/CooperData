@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Command should provide a new method RegisterFlagCompletionPattern(pattern string, f func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective)) error",
+      "is_pinned": true,
+      "evidence": "TestFlagCompletionPattern calls RegisterFlagCompletionPattern and checks for errors.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This allows registering a single completion function for all flags matching a shell-style glob pattern (using filepath.Match logic).",
+      "is_pinned": true,
+      "evidence": "TestFlagCompletionPattern uses the pattern '*-dir' and verifies it matches 'foo-dir' and 'bar-dir'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a pattern is malformed, RegisterFlagCompletionPattern should return an error.",
+      "is_pinned": true,
+      "evidence": "TestFlagCompletionPattern asserts that an invalid pattern '[' returns an error.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Specific registrations made via RegisterFlagCompletionFunc take precedence.",
+      "is_pinned": true,
+      "evidence": "TestFlagCompletionPattern verifies that a specific registration for 'foo-dir' overrides the '*-dir' pattern in GetFlagCompletionByName.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If no specific registration exists, the flag name should be checked against registered patterns in the order they were defined.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test that registers two overlapping patterns (e.g., '*-dir' and 'foo-*') and asserts that the one registered first is the one used for completion."
+    },
+    {
+      "claim_from_md": "The first matching pattern's function is used.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test that registers two overlapping patterns and asserts that the first matching pattern's function is the only one executed."
+    },
+    {
+      "claim_from_md": "This resolution logic should be reflected in both the internal completion engine and the public GetFlagCompletionByName method.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test using executeCommand (internal engine) that verifies precedence (specific vs pattern) and pattern matching order, as current tests only verify these for the public method."
+    }
+  ],
+  "claims_total": 7,
+  "claims_pinned": 4,
+  "claims_unpinned": 3,
+  "cost": 0.032433,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -1,0 +1,48 @@
+diff --git a/lib/helpers/progressEventReducer.js b/lib/helpers/progressEventReducer.js
+index 85f109b..85e6388 100644
+--- a/lib/helpers/progressEventReducer.js
++++ b/lib/helpers/progressEventReducer.js
+@@ -2,15 +2,24 @@ import speedometer from './speedometer.js';
+ import throttle from './throttle.js';
+ import utils from '../utils.js';
+ 
+-export const progressEventReducer = (listener, isDownloadStream, freq = 3) => {
++export const progressEventReducer = (listener, isDownloadStream, freq = 3, config = {}) => {
+   let bytesNotified = 0;
+-  const _speedometer = speedometer(50, 250);
++  const opts = typeof config === 'number' ? {total: config} : (config || {});
++  const _speedometer = speedometer(opts.samplesCount || 50, opts.minSampleInterval || 250);
+ 
+   return throttle((e) => {
++    if (!e) {
++      return;
++    }
+     const rawLoaded = e.loaded;
+-    const total = e.lengthComputable ? e.total : undefined;
+-    const loaded = total != null ? Math.min(rawLoaded, total) : rawLoaded;
++    const total = opts.total !== undefined ? opts.total : (e.lengthComputable ? e.total : undefined);
++    const loaded = total !== undefined ? Math.min(rawLoaded, total) : rawLoaded;
+     const progressBytes = Math.max(0, loaded - bytesNotified);
++
++    if (opts.minUpdateBytes > 0 && progressBytes < opts.minUpdateBytes && loaded < (total || 0) && bytesNotified > 0) {
++      return;
++    }
++
+     const rate = _speedometer(progressBytes);
+ 
+     bytesNotified = Math.max(bytesNotified, loaded);
+@@ -27,6 +36,14 @@ export const progressEventReducer = (listener, isDownloadStream, freq = 3) => {
+       [isDownloadStream ? 'download' : 'upload']: true,
+     };
+ 
++    if (total !== undefined) {
++      data.bytesRemaining = total - loaded;
++    }
++
++    if (data.estimated !== undefined) {
++      data.estimatedTimestamp = Date.now() + (data.estimated * 1000);
++    }
++
+     listener(data);
+   }, freq);
+ };

@@ -1,0 +1,78 @@
+diff --git a/cmd/avrogen/main.go b/cmd/avrogen/main.go
+index 39651a2..6965eb9 100644
+--- a/cmd/avrogen/main.go
++++ b/cmd/avrogen/main.go
+@@ -32,6 +32,7 @@ type config struct {
+ 	Initialisms    string
+ 	SchemaRegistry string
+ 	LogicalTypes   logicalTypes
++	EnumsGen       bool
+ }
+ 
+ type logicalTypes []string
+@@ -64,6 +65,7 @@ func realMain(args []string, stdout, stderr io.Writer) int {
+ 	flgs.StringVar(&cfg.Initialisms, "initialisms", "", "Custom initialisms <VAL>[,...] for struct and field names.")
+ 	flgs.StringVar(&cfg.TemplateFileName, "template-filename", "", "Override output template with one loaded from file.")
+ 	flgs.StringVar(&cfg.SchemaRegistry, "schemaregistry", "", "The URL to schema registry, e.g.: http://localhost:8081.")
++	flgs.BoolVar(&cfg.EnumsGen, "enums", false, "Generate Go enums for Avro enums.")
+ 	var lt logicalTypes
+ 	flgs.Var(&lt, "logicaltype",
+ 		"A logical type mapping of the form logicalType,goType[,import]. Can be specified multiple times.")
+@@ -108,6 +110,7 @@ func realMain(args []string, stdout, stderr io.Writer) int {
+ 		gen.WithTemplate(string(template)),
+ 		gen.WithStrictTypes(cfg.StrictTypes),
+ 		gen.WithFullSchema(cfg.FullSchema),
++		gen.WithEnums(cfg.EnumsGen),
+ 	}
+ 	for _, entry := range lt {
+ 		logicalType, err := parseLogicalType(entry)
+diff --git a/cmd/avrogen/testdata/enums_test.tmpl b/cmd/avrogen/testdata/enums_test.tmpl
+new file mode 100644
+index 0000000..e978604
+--- /dev/null
++++ b/cmd/avrogen/testdata/enums_test.tmpl
+@@ -0,0 +1,2 @@
++package {{ .PackageName }}
++// Enums enabled: {{ .GenEnums }}
+diff --git a/gen/gen.go b/gen/gen.go
+index 8ac94b8..107ec15 100644
+--- a/gen/gen.go
++++ b/gen/gen.go
+@@ -177,6 +177,13 @@ func WithMetadata(m any) OptsFunc {
+ 	}
+ }
+ 
++// WithEnums configures the generator to output the enum symbols.
++func WithEnums(b bool) OptsFunc {
++	return func(g *Generator) {
++		g.genEnums = b
++	}
++}
++
+ // LogicalType used when the name of the "LogicalType" field in the Avro schema matches the Name attribute.
+ type LogicalType struct {
+ 	// Name of the LogicalType
+@@ -220,6 +227,7 @@ type Generator struct {
+ 	encoders     bool
+ 	fullSchema   bool
+ 	strictTypes  bool
++	genEnums     bool
+ 	initialisms  []string
+ 	logicalTypes map[avro.LogicalType]LogicalType
+ 	metadata     any
+@@ -471,6 +479,7 @@ func (g *Generator) Write(w io.Writer) error {
+ 		ThirdPartyImports []string
+ 		Typedefs          []typedef
+ 		Metadata          any
++		GenEnums          bool
+ 	}{
+ 		WithEncoders: g.encoders,
+ 		PackageName:  g.pkg,
+@@ -478,6 +487,7 @@ func (g *Generator) Write(w io.Writer) error {
+ 		Imports:      append(g.imports, g.thirdPartyImports...),
+ 		Typedefs:     g.typedefs,
+ 		Metadata:     g.metadata,
++		GenEnums:    g.genEnums,
+ 	}
+ 	return parsed.Execute(w, data)
+ }

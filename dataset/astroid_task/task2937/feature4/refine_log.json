@@ -1,0 +1,52 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/brain/test_brain.py b/tests/brain/test_brain.py\nindex 83c87720..d17f25a3 100644\n--- a/tests/brain/test_brain.py\n+++ b/tests/brain/test_brain.py\n@@ -2021,3 +2021,113 @@ def test_no_attributeerror_on_self_referential_length_check() -> None:\n         )\n         assert isinstance(node, nodes.NodeNG)\n         node.inferred()\n+\n+class TestRandomExtra(unittest.TestCase):\n+    def test_random_uniform_inference(self) -> None:\n+        node = astroid.extract_node(\n+            \"\"\"\n+        import random\n+        random.uniform(1.0, 10.0) #@\n+        \"\"\"\n+        )\n+        inferred = next(node.infer())\n+        self.assertIsInstance(inferred, nodes.Const)\n+        self.assertTrue(1.0 <= inferred.value <= 10.0)\n+        self.assertIsInstance(inferred.value, float)\n+\n+    def test_random_random_inference(self) -> None:\n+        node = astroid.extract_node(\n+            \"\"\"\n+        import random\n+        random.random() #@\n+        \"\"\"\n+        )\n+        inferred = next(node.infer())\n+        self.assertIsInstance(inferred, nodes.Const)\n+        self.assertTrue(0.0 <= inferred.value <= 1.0)\n+        self.assertIsInstance(inferred.value, float)\n+\n+    def test_random_uniform_uninferable(self) -> None:\n+        node = astroid.extract_node(\n+            \"\"\"\n+        import random\n+        random.uniform(1.0, [1, 2]) #@\n+        \"\"\"\n+        )\n+        inferred = next(node.infer())\n+        self.assertIs(inferred, astroid.Uninferable)\n+\n+    def test_random_uniform_wrong_args(self) -> None:\n+        node = astroid.extract_node(\n+            \"\"\"\n+        import random\n+        random.uniform(1.0) #@\n+        \"\"\"\n+        )\n+        inferred = next(node.infer())\n+        self.assertIs(inferred, astroid.Uninferable)\n+\n+    def test_random_random_with_args(self) -> None:\n+        node = astroid.extract_node(\n+            \"\"\"\n+        import random\n+        random.random(1) #@\n+        \"\"\"\n+        )\n+        inferred = next(node.infer())\n+        self.assertIs(inferred, astroid.Uninferable)\n+\n+class TestRandomExtra(unittest.TestCase):\n+    def test_random_uniform_inference(self) -> None:\n+        node = astroid.extract_node(\n+            \"\"\"\n+        import random\n+        random.uniform(1.0, 10.0) #@\n+        \"\"\"\n+        )\n+        inferred = next(node.infer())\n+        self.assertIsInstance(inferred, nodes.Const)\n+        self.assertTrue(1.0 <= inferred.value <= 10.0)\n+        self.assertIsInstance(inferred.value, float)\n+\n+    def test_random_random_inference(self) -> None:\n+        node = astroid.extract_node(\n+            \"\"\"\n+        import random\n+        random.random() #@\n+        \"\"\"\n+        )\n+        inferred = next(node.infer())\n+        self.assertIsInstance(inferred, nodes.Const)\n+        self.assertTrue(0.0 <= inferred.value <= 1.0)\n+        self.assertIsInstance(inferred.value, float)\n+\n+    def test_random_uniform_uninferable(self) -> None:\n+        node = astroid.extract_node(\n+            \"\"\"\n+        import random\n+        random.uniform(1.0, [1, 2]) #@\n+        \"\"\"\n+        )\n+        inferred = next(node.infer())\n+        self.assertIs(inferred, astroid.Uninferable)\n+\n+    def test_random_uniform_wrong_args(self) -> None:\n+        node = astroid.extract_node(\n+            \"\"\"\n+        import random\n+        random.uniform(1.0) #@\n+        \"\"\"\n+        )\n+        inferred = next(node.infer())\n+        self.assertIs(inferred, astroid.Uninferable)\n+\n+    def test_random_random_with_args(self) -> None:\n+        node = astroid.extract_node(\n+            \"\"\"\n+        import random\n+        random.random(1) #@\n+        \"\"\"\n+        )\n+        inferred = next(node.infer())\n+        self.assertIs(inferred, astroid.Uninferable)\ndiff --git a/tests/brain/test_random_gaps.py b/tests/brain/test_random_gaps.py\nnew file mode 100644\nindex 00000000..674009d3\n--- /dev/null\n+++ b/tests/brain/test_random_gaps.py\n@@ -0,0 +1,26 @@\n+import unittest\n+import astroid\n+from astroid import nodes\n+\n+class TestRandomGaps(unittest.TestCase):\n+    def test_random_uniform_int_args(self) -> None:\n+        node = astroid.extract_node(\n+            \"\"\"\n+        import random\n+        random.uniform(1, 10) #@\n+        \"\"\"\n+        )\n+        inferred = next(node.infer())\n+        self.assertIsInstance(inferred, nodes.Const)\n+        self.assertTrue(1.0 <= inferred.value <= 10.0)\n+        self.assertIsInstance(inferred.value, float)\n+\n+    def test_random_uniform_too_many_args(self) -> None:\n+        node = astroid.extract_node(\n+            \"\"\"\n+        import random\n+        random.uniform(1, 10, 100) #@\n+        \"\"\"\n+        )\n+        inferred = next(node.infer())\n+        self.assertIs(inferred, astroid.Uninferable)\n",
+  "agent_cost": 0.13984765000000002,
+  "agent_steps": 35,
+  "critic_cost": 0.050749999999999997,
+  "original_unpinned": 2,
+  "refined_unpinned": 2,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "`random.uniform(a, b)` should infer to a `nodes.Const` float value when both arguments are numeric constants (int or float).",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "An assertion that random.uniform correctly infers a value when arguments are Name nodes or expressions that resolve to numeric constants, rather than just literals."
+      },
+      {
+        "claim_from_md": "If the call does not have exactly two arguments, or if the arguments cannot be inferred as numeric constants, the result should be `Uninferable`.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "An assertion that random.uniform returns Uninferable when arguments are Name nodes that cannot be inferred as numeric constants."
+      },
+      {
+        "claim_from_md": "`random.random()` should infer to a `nodes.Const` float value between 0.0 and 1.0.",
+        "is_pinned": true,
+        "evidence": "test_random_random_inference: verifies result is a nodes.Const float within the 0.0 to 1.0 range.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If any arguments are provided to the call, it should return `Uninferable`.",
+        "is_pinned": true,
+        "evidence": "test_random_random_with_args: verifies Uninferable is returned when one argument is passed.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The logic used to identify calls to `random.sample` should be generalized to support these new functions during registration.",
+        "is_pinned": true,
+        "evidence": "non-testable",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 5,
+    "claims_pinned": 3,
+    "claims_unpinned": 2,
+    "cost": 0.050749999999999997,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

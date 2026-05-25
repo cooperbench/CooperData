@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "If the data URI contains a compression parameter (e.g., data:text/plain;compression=gzip;base64,...), the helper should automatically decompress the payload using the specified algorithm.",
+      "is_pinned": true,
+      "evidence": "should decompress gzip data and should decompress deflate data",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Supported algorithms are gzip and deflate.",
+      "is_pinned": true,
+      "evidence": "should decompress gzip data and should decompress deflate data",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A new decompress property should be supported in the options argument.",
+      "is_pinned": true,
+      "evidence": "should skip decompression when decompress option is false",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should default to true.",
+      "is_pinned": true,
+      "evidence": "should decompress gzip data (omitting options defaults to decompression)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If explicitly set to false, decompression should be skipped even if the compression parameter is present.",
+      "is_pinned": true,
+      "evidence": "should skip decompression when decompress option is false",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When asBlob is true and decompression occurs, the compression parameter should be removed from the resulting Blob's type string to accurately reflect the state of the decompressed data.",
+      "is_pinned": true,
+      "evidence": "should update blob type when decompressing",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Other parameters should be preserved.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test a data URI with multiple parameters (e.g., charset and compression) and verify that the non-compression parameters are still present in the Blob's type after decompression."
+    },
+    {
+      "claim_from_md": "If an unsupported compression algorithm is specified, it should throw an AxiosError with code ERR_BAD_OPTION.",
+      "is_pinned": true,
+      "evidence": "should throw error for unsupported compression",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If decompression fails (e.g., due to corrupted data), it should throw an AxiosError with code ERR_BAD_OPTION and a message indicating the failure.",
+      "is_pinned": true,
+      "evidence": "should throw error for malformed compressed data",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 9,
+  "claims_pinned": 8,
+  "claims_unpinned": 1,
+  "cost": 0.19222799999999998,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

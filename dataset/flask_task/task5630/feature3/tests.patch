@@ -1,0 +1,102 @@
+diff --git a/tests/test_cli.py b/tests/test_cli.py
+index 09995488..2ab1cd9e 100644
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -537,7 +537,7 @@ def test_load_dotenv(monkeypatch):
+     # test env file encoding
+     assert os.environ["HAM"] == "火腿"
+     # Non existent file should not load
+-    assert not load_dotenv("non-existent-file")
++    assert not load_dotenv("non-existent-file", load_defaults=False)
+ 
+ 
+ @need_dotenv
+diff --git a/tests/test_subfeature2.py b/tests/test_subfeature2.py
+new file mode 100644
+index 00000000..640f2d59
+--- /dev/null
++++ b/tests/test_subfeature2.py
+@@ -0,0 +1,83 @@
++import os
++import pytest
++import click
++from flask.cli import FlaskGroup, ScriptInfo, load_dotenv
++
++def test_script_info_load_dotenv_defaults():
++    info = ScriptInfo(load_dotenv_defaults=True)
++    assert info.load_dotenv_defaults is True
++    
++    info = ScriptInfo(load_dotenv_defaults=False)
++    assert info.load_dotenv_defaults is False
++
++def test_flask_group_passes_load_dotenv(monkeypatch):
++    from flask.cli import ScriptInfo as MockScriptInfo
++    
++    received_defaults = []
++    
++    class CapturedScriptInfo(MockScriptInfo):
++        def __init__(self, *args, **kwargs):
++            received_defaults.append(kwargs.get("load_dotenv_defaults"))
++            super().__init__(*args, **kwargs)
++            
++    monkeypatch.setattr("flask.cli.ScriptInfo", CapturedScriptInfo)
++    # Mock parse_args to avoid exiting
++    monkeypatch.setattr("flask.cli.FlaskGroup.parse_args", lambda self, ctx, args: args)
++    
++    cli = FlaskGroup(load_dotenv=False)
++    ctx = cli.make_context("test", [])
++    assert received_defaults[0] is False
++    
++    received_defaults.clear()
++    cli = FlaskGroup(load_dotenv=True)
++    ctx = cli.make_context("test", [])
++    assert received_defaults[0] is True
++
++@pytest.mark.parametrize("value, defaults, expected_call", [
++    ("custom.env", True, ("custom.env", True)),
++    ("custom.env", False, ("custom.env", False)),
++    (None, True, (None, True)),
++])
++def test_env_file_callback(monkeypatch, value, defaults, expected_call):
++    from flask.cli import _env_file_callback
++    import sys
++    from types import ModuleType
++    
++    # Mock dotenv module
++    mock_dotenv = ModuleType("dotenv")
++    sys.modules["dotenv"] = mock_dotenv
++    
++    calls = []
++    def mock_load_dotenv(path, load_defaults=True):
++        calls.append((path, load_defaults))
++        
++    monkeypatch.setattr("flask.cli.load_dotenv", mock_load_dotenv)
++    monkeypatch.setattr("flask.cli.get_load_dotenv", lambda x: x)
++    
++    ctx = click.Context(click.Command("test"))
++    ctx.obj = ScriptInfo(load_dotenv_defaults=defaults)
++    
++    _env_file_callback(ctx, None, value)
++    
++    assert calls == [expected_call]
++
++def test_env_file_callback_no_call_if_both_false(monkeypatch):
++    from flask.cli import _env_file_callback
++    import sys
++    from types import ModuleType
++    
++    # Mock dotenv module
++    mock_dotenv = ModuleType("dotenv")
++    sys.modules["dotenv"] = mock_dotenv
++    
++    calls = []
++    def mock_load_dotenv(path, load_defaults=True):
++        calls.append((path, load_defaults))
++        
++    monkeypatch.setattr("flask.cli.load_dotenv", mock_load_dotenv)
++    
++    ctx = click.Context(click.Command("test"))
++    ctx.obj = ScriptInfo(load_dotenv_defaults=False)
++    
++    _env_file_callback(ctx, None, None)
++    assert calls == []

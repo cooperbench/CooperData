@@ -1,0 +1,5 @@
+should clamp loaded/progress and avoid negative bytes for out-of-order events
+should include stalled property and detect stalled progress
+should support default stalledThreshold
+should handle non-object config and use default stalledThreshold
+should handle missing event object gracefully

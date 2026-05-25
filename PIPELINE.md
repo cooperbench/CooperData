@@ -372,6 +372,370 @@ the v1.2 known issues bite hardest. Likely candidates:
 - **Per-language stub generators** — for 4.5d discrimination probe;
   Go, Rust, JS, TS in addition to Python.
 
+### v1.3 — additional cons surfaced from `dtolnay/anyhow` (first Rust run, 2026-05-09)
+
+Three deterministic Rust-readiness bugs and two LLM-resilience gaps that
+v1.2 silently suffered. Fixed in this commit; documenting here so v1.3
+doesn't regress them.
+
+| Class | What broke | Where | Fix |
+|---|---|---|---|
+| Rust test-file classification | `TEST_FILE_REGEX = r"_test\.rs$"` — Go convention copy-pasted into the Rust language module. anyhow's tests live at `tests/test_*.rs`; **none** matched. The agent's tests-only attempts fell through and validate_feature.sh produced misleading errors | `eval/languages/rust.py:5` | `(^|/)tests/.*\.rs$\|(^|/)test_[^/]*\.rs$\|_test\.rs$`, then OR'd with the existing `_COMMON_PATH_REGEX` |
+| cargo result parser silently returns 0 | (a) pytest regex `r"(\d+) passed"` matched the **first** "test result: ok. 0 passed; …" line in cargo's per-binary output and exited the parser at `passed=0`; (b) the cargo fallback used `re.search` (first match) instead of `findall` (sum across binaries). When `cargo test <name>` runs the same filter against N test binaries and only one binary contains the test, the parser saw only the empty binary's `0 passed; 0 failed` and reported the feature as failing | `eval/sandbox.py:_parse_results` (was 506-556) | Reorder cargo above pytest; use `re.findall` and sum passed/failed across all `test result:` lines |
+| Stage-4 prune deletes accepted features when controller crashes | When the controller raises (e.g. transient `litellm.APIConnectionError`), the result dict has no `features` key. The prune treated `r.get("features", 0)` as 0 < 2 → `shutil.rmtree(task_dir)`, deleting feature1+feature3 that had already been written and verified to disk | `generation/pipeline.py:455` | If `features` is missing, fall back to counting on-disk `featureN/` subdirs |
+| LLM call hangs forever | Three separate hangs observed during `dtolnay/anyhow`: (1) refinement agent stuck in HTTP recv to Gemini for 24min before manual kill; (2) combine agent same pattern, 27min idle with one ESTABLISHED TCP and no log output; (3) Connection-Reset-by-Peer that succeeded the retry but lost the work in critic re-grade. Pipeline has no per-LLM-call timeout, only per-task `--timeout` (default 600s) which doesn't bound a single hung request | LiteLLM call sites under `expand.agent`, `decompose.agent`, `combined.py`, `validate/critic.py`, `generate/refine.py` | Pass an explicit `timeout=` kwarg to litellm.completion (~120s/call), wrap critic+refine LLM calls in retry-with-backoff using `tenacity`, and surface the per-call timeout via `--llm-timeout` |
+| Critic re-grade error fails open as "no improvement" | When the post-refinement critic LLM call errors (connection reset, timeout), `refine.py` returns `reason=critic_error: ...` and the decompose layer treats it as `not improved` — feature gets rejected even though the refinement may have closed every gap | `generate/refine.py` (the path that sets `failure_reason="critic_error: ..."`) and `generate/decompose.py` (the consumer that REJECTS on this) | On critic error, retry up to 3× with backoff. If the retries all fail, fall back to "accept the refinement and skip the re-grade" rather than rejecting the feature outright — the original critic call already flagged the gaps, and the refinement is verified by `external_verify` independently |
+
+#### Other Rust observations from this run
+
+- **`__scoped_test_cmd` Rust regex misses non-`test_` named functions.**
+  `eval/languages/rust.py` looks for `^\+\s*fn\s+(test_|it_)[A-Za-z0-9_]+`. `it_` is JS/Mocha
+  not Rust. Idiomatic Rust tests use `#[test]` attribute on the line above, with ANY `fn`
+  name (e.g. anyhow has `fn macros_no_args`). Result is correct on anyhow only because
+  its convention happens to match `test_*`; brittle for ripgrep/clap/serde-json. Fix:
+  match on prior-line `#[test]` / `#[tokio::test]` / `#[rstest]` like SWE-smith's
+  `RustProfile._build_test_name_to_files_map`.
+
+- **`_extract_new_test_functions` is Python-only.** `validator.py:230` only matches
+  `+def test_…(`. For Rust/Go/JS it returns an empty list, so `runner.sh` falls back to
+  the unfiltered test command. Combined with `__scoped_test_cmd`, this can cause cargo
+  to compile the entire workspace per check rather than just the relevant binaries.
+
+- **Per-task `runner.sh` written by `onboard.RUNNER_SH_TEMPLATE` has unrendered `{{`
+  braces** — leftover Python f-string formatting brackets that never got `.format()`-ed.
+  Bash happens to parse `cleanup() {{ ... }}` as a nested brace group, so it works,
+  but it's confusing in code review. The actual in-image runner.sh is the universal one
+  from `runners.py`, so this file in `dataset_unverified/<task>/runner.sh` is unused.
+
+- **Gemini API was the bottleneck, not the pipeline.** Stage 4 success rate dropped
+  from 100% (flask v1.2) to ~20% (anyhow): 2 of 5 tasks failed with API errors before
+  producing any feature, and the remaining 3 produced 0 additional features after the
+  seed. Whether this is Gemini load-shedding or a flash-3 quirk is unclear; either way
+  v1.3 should not assume LLM calls succeed.
+
+#### Worked example: critic-blind tautological tests (task436/feature3)
+
+The strongest concrete evidence for prioritising the deferred discrimination
+probe (4.5d) came from `anyhow_task/task436/feature3` after combine ran on
+2026-05-10:
+
+- **Feature**: a 100% behaviour-preserving refactor — replace
+  `as *mut E` / `as *const T` with `.cast_mut()` / `.cast_const()` in
+  `src/error.rs` and `src/ptr.rs`. feature.md explicitly states "the
+  observable behavior of the library […] should remain unchanged."
+- **Tests** (`tests/test_modernization.rs`): exercise `downcast_ref` and
+  `downcast_mut` and assert the returned values are correct.
+- **What the LLM critic said**: 4/4 claims pinned. Accepted, no refinement
+  needed.
+- **What stage-5 noop+oracle said** (`verification.json`):
+
+  ```
+  feature 3:
+    noop:   exit=0, expected_tests_passed=True, noop_is_valid=False
+    oracle: exit=0, expected_tests_passed=True, oracle_is_valid=True
+    verdict=False
+  ```
+
+  The tests pass against the **un-modified** code (because the original
+  pointer casts produce identical observable behaviour to `.cast_mut()`),
+  so noop_is_valid=False — the test suite cannot distinguish patched from
+  unpatched. The combined.patch is byte-correct; the conflict gate fires
+  correctly (1/1 pair); but `all_features_valid=False` keeps the task off
+  the promote queue.
+
+This is the v1.0 con table's first row ("Test compiles, doesn't exercise
+feature") in unmistakable form, and it slipped past v1.2's critic+refine
+because the LLM-level question "is this claim pinned?" answered "yes" — the
+claim *was* about preserved behaviour, and tests *did* assert preserved
+behaviour. The critic doesn't run a stub. Only the discrimination probe
+does.
+
+**Implication for v1.3:** 4.5d shouldn't be deferred; without it, refactor
+features ship as long as tests check the stated behaviour, regardless of
+whether the patch caused that behaviour. The probe is one extra container
+run per feature (no LLM call) — cheap relative to the full critic+refine
+loop, and would have rejected feature3 deterministically in stage 4.5.
+
+### v1.3 — additional cons surfaced from `agronholm/typeguard` (Python; Rosetta-emulated x86_64, 2026-05-10)
+
+First v1.2 run on a Python repo since flask. 110 PRs → 40 instances → 13
+candidates → 2 seeded; **task551 fully VERIFIED, task544 verification
+FAILED**. ~67 min wall, ~$2.30. Both per-task gates passed (4 features,
+4/6 conflict pairs each), but task544's combined.patch broke the base
+test suite — exposing failure classes that v1.2's per-feature checks miss.
+
+The cons below are framed by **reusability impact**: each one will recur
+on the next Python/Go/JS/Rust repo unless fixed. **All seven shipped in
+this commit**; the goals list below documents what to keep an eye on as
+the new behaviour rolls out.
+
+| Class | What broke | Where | Fix |
+|---|---|---|---|
+| Profile claims a Docker image that doesn't exist on Hub | SWE-smith profile for `agronholm/typeguard` reports `swebench/swesmith.arm64.agronholm_1776_typeguard.b6a7e438` (driven by registry's `org_dh='swebench', arch='arm64'` fields). That image is unpublished — only `jyangballin/swesmith.x86_64.agronholm_1776_typeguard.b6a7e438` exists. Stage 0 hard-fails on `docker pull` with no actionable error. Native arm64 build is also blocked: `PythonProfile.build_image` hardcodes `BASE_IMAGE_KEY = f"{ORG_NAME_DH}/swesmith.x86_64"` regardless of `--arch`, AND the base image `swebench/swesmith.arm64` itself isn't on Hub. **Reusability impact: every future repo whose profile reports arm64-only-on-paper will hard-fail Stage 0 on Mac/M-series hosts.** | `cooperdata/utils.py:resolve_repo_config` (consumes profile blindly); `convert_swesmith.convert_repo_base` (hard-pulls without fallback) | Probe Docker Hub for the profile's `image_name`; on 404 fall back to the `jyangballin/x86_64` variant + `DOCKER_DEFAULT_PLATFORM=linux/amd64`. Log one `WARN: profile image not on Hub, using x86_64 + Rosetta (≈3-10× slower)` line so reviewers know |
+| `--swesmith-image` override at Stage 0 doesn't propagate to Stages 1-5 | After overriding at Stage 0, `cooperdata.generation.pipeline --repo …` re-resolved from the profile and logged `swesmith=swebench/swesmith.arm64.agronholm_1776_typeguard.b6a7e438` — the image that doesn't exist. It worked by luck (the pipeline uses `akhatua/cooperbench-typeguard:base`, not the SWE-smith image directly), but any future code path that re-pulls would crash, and the bogus log line will mislead anyone debugging. **Reusability impact: every batch run that splits Stage 0 from Stages 1-5 carries a stale image reference in its logs.** | `cooperdata.generation.pipeline._main` has no `--swesmith-image` flag | Either (a) accept `--swesmith-image` on the pipeline CLI and stash on `RepoConfig`, or (b) cache the resolved image at Stage 0 by labelling the cooperbench base image (`LABEL cooperdata.swesmith_image=…`) and look it up later |
+| Strong-model combine retry was implemented in v1.2 but dormant by default | PIPELINE.md v1.0 §Pros says "Strong-model retry rescues most combined.patch failures." Reality (initial diagnosis was incomplete): the retry branch exists at `pipeline.py:563-578` but its trigger condition is `strong_model != model`, AND the default config sets both to `gemini/gemini-3-flash-preview` — so the equality check is False and the retry never fires. task544's verification failed; no retry was attempted. **Reusability impact: every default-config run since v1.2 has had the safety net silently disabled** | `cooperdata/generation/pipeline.py:524-525` (defaults made retry dormant) + missing CLI knob | Default `--strong-model` to `gemini/gemini-3-pro` so the retry actually fires. Promote it to a documented CLI flag (set to empty string to disable). Make retry-eligible failures explicit: `combined_test_failure` and `combined_regressed_parametrization` only — `combined_collection_error` and `some_feature_invalid` are not model-quality bugs and would just burn 3× cost |
+| Combine writes a patch that breaks the BASE test suite when one feature ships a non-default mode | task544 feature3 added a `strict_typeddict` config option. In combined.patch the strict mode was effectively on, rejecting every existing TypedDict fixture — broke 5 base tests (`test_typed_dict[typing-correct]`, etc.). Combine MSA's in-container `validate.sh` passed because it only runs each feature's `expected_tests`, not the unfiltered suite. `verify_task` (host-side, post-agent) caught the regression but only after the agent had submitted. **Reusability impact: any repo whose features include strict-mode flags, deprecations, or behaviour toggles can regress base tests this way. Will recur for any config-knob feature, in any language.** | `combined._build_prompt` doesn't enforce backward-compatibility; in-container `validate.sh` only checks per-feature `expected_tests` | Add a `validate_full_suite.sh` step in the combine container that runs the unfiltered test command and fails the agent if any previously-passing test now fails. Add to combine prompt: "After applying combined.patch, the FULL existing test suite must pass. Defaults for any new config knob MUST preserve pre-feature behaviour." |
+| Combine drops one half of a paired parametrization | task544 combined.patch handled `typing.Required` but not `typing_extensions.Required` — `test_required_*[typing]` passed, `[typing_extensions]` failed. The original feature.patch (pre-combine) handled both; per-feature noop+oracle had passed. The combine MSA edited the typing path and forgot the parameter twin. **Reusability impact: every repo with parametrized tests — `pytest.mark.parametrize` (Python), table-driven tests (Go), `#[rstest]` (Rust), `describe.each` (JS) — will lose half a fix this way.** | `combined._build_prompt` doesn't surface paired identifiers | When per-test-id pass rate in combined verification is *strictly less than* the same id's pass rate in single-feature oracle verification, surface a distinct `combined_regressed_parametrization` failure class. Optionally pre-extract paired identifiers from each `tests.patch` and bake into the combine prompt as "must continue to pass: …" |
+| `verify_task` collapses test-collection errors into the generic `verification_failed` | task544 feature4 in combined verification exited with code 2 (pytest collection error: the new test file failed to import). The pipeline reported `failure_reason="verification_failed"` — same as a normal test failure. Reviewers can't tell "tests imported and N failed" from "tests didn't even import" without opening `verification.json`. **Reusability impact: every language has an "import error" exit (pytest=2, cargo=101, go=2, node=1) and the current grouping conflates them all.** | `cooperdata/generation/generate/combined.py:283-289` (failure_reason ladder is uniform on `combined_ok=False`) | Distinguish `combined_collection_error` from `combined_test_failure` based on the runner-specific exit code that means "tests didn't load" |
+| Pipeline log noise: `=== Step 1: Extracting patches ===` lines bleed into host log | An agent helper script prints `=== Step 1: Extracting patches ===` to stdout; `subprocess.run(... capture_output=True)` buffers and dumps it into the host log unprefixed. The `===` anchor is exactly what reviewers and the `/pipeline` skill's `Monitor` filters use to track stage transitions, so the noise eats the signal. The log gets ~50+ such lines per task. **Reusability impact: observability tooling (filters, dashboards, this skill's monitor) breaks on every run, not just this one.** | helper script(s) invoked from `expand`/`combined`/`refine` (grep for `Extracting patches`) | Either (a) prefix the helper's output with `[agent-helper]` before re-emitting from the host, or (b) drop the `===` markers from the helper script — they're meant for human readability inside the container, not for the host log |
+
+#### Other typeguard observations
+
+- **Refinement agent hits `LimitsExceeded` (40 steps) routinely.** 3+ occurrences
+  in 90 min (task551 f3 + f5, task544 f4). Agent burns its step budget before
+  submitting. Refinement is narrower-scope than generation — either raise its
+  step budget specifically (e.g. 80 steps), or accept that `LimitsExceeded` is
+  the common case and don't log it as WARN.
+- **`features=N/M` (from `eval/verify.py` DONE summary) and `features=False`
+  (from `combined.py` WARNING) refer to different criteria.** Both report per-feature
+  validation, but reviewers see them as inconsistent. Pick one signal and use
+  it consistently across the pipeline.
+- **`verification.json` per-feature entries have `ok=None`.** The schema
+  doesn't populate a final boolean; reviewers parse noop/oracle exit codes
+  themselves. Add an `ok: bool` field per feature so PR templates can render
+  a clean ✓/✗ checklist without re-deriving the verdict.
+- **`assess_quality` verdicts still informational.** Same as flask v1.2;
+  noted for completeness.
+
+#### v1.3 goals updated
+
+Add (highest-leverage first):
+
+7. **LLM resilience layer.** Every LLM call site wraps in `tenacity.retry` (≤3
+   attempts, exponential backoff) with explicit `timeout=` kwarg. Critic errors
+   fall back to "accept refinement, skip re-grade" rather than reject the feature.
+8. **Don't rmtree on controller exception.** Stage-4 prune counts on-disk features
+   when `r.get("features")` is None.
+9. **(partially shipped)** Language-aware test extraction. Rust
+   `__scoped_test_cmd` (`eval/languages/rust.py`) now arms on an added
+   `#[test]` / `#[<path>::test]` attribute line and takes the fn name from
+   the following added line, instead of matching a `test_`/`it_` name
+   prefix that idiomatic Rust never uses — surfaced by the
+   `console-rs/indicatif` pre-flight (2026-05-14): indicatif's tests are
+   `fn basic_progress_bar()`, so the old regex extracted zero names and
+   every validation fell back to recompiling the full cargo suite.
+   `_extract_new_test_functions` (`validator.py`) is still Python-only but
+   is now **vestigial**: the universal `runner.sh` (`runners.py`) ignores
+   its `$3` output entirely and scopes solely via `__scoped_test_cmd`, so
+   the Rust gap is closed by the `env.sh` fix alone. Go/JS still want the
+   attribute/`describe`-aware treatment if their `__scoped_test_cmd`s
+   prove brittle.
+10. **cargo result parser correctness regression test.** Add a unit test for
+    `_parse_results` against captured cargo-test output with multiple `test result:`
+    lines, since the existing test suite didn't catch the silent 0-passed bug.
+11. **(shipped)** Profile→image resolution probes Hub before pulling. When the
+    SWE-smith profile's `image_name` 404s on Docker Hub, `convert_repo_base`
+    falls back to the `jyangballin/x86_64` variant + sets
+    `DOCKER_DEFAULT_PLATFORM=linux/amd64` automatically with one WARN line.
+    Removes the manual `--swesmith-image` step for every Mac/M-series Stage 0.
+    (`convert_swesmith.py:_hub_image_exists` + `_x86_64_fallback`.)
+12. **(shipped)** Stage-0 `--swesmith-image` override propagates to Stages 1-5
+    automatically via the `swesmith.source` label baked into the cooperbench
+    base image. `resolve_repo_config` reads the label first and only falls
+    back to the profile's default if absent. (`utils.py:_swesmith_image_from_base_label`.)
+13. **(shipped)** Strong-model combine retry now actually fires by default.
+    `--strong-model` defaults to `gemini/gemini-3-pro-preview` (the pro pair
+    to `gemini-3-flash-preview`; the bare `gemini-3-pro` 404s on v1alpha —
+    typeguard run 2026-05-10 caught this and burned ~$1 on failed retries
+    before the rename); retry triggers only
+    on `combined_test_failure` or `combined_regressed_parametrization`
+    (skipping `combined_collection_error` and `some_feature_invalid` — not
+    model-quality bugs). Failed first attempt is preserved as
+    `combined.candidate.first_attempt.patch` for audit. Pass `--strong-model ""`
+    to disable. (`pipeline.py:combine_stage` + new flag.)
+14. **(shipped)** Full-test-suite backward-compat check. After per-feature
+    combined verify, the pipeline captures the unfiltered test suite on the
+    base image, then re-runs with combined.patch applied; any previously-
+    passing test that now fails sets `failure_reason="combined_breaks_base_suite"`.
+    Combine prompt now includes a "Backward compatibility" section that
+    surfaces this contract to the agent. Default-on; opt out via
+    `--no-full-suite-check` for repos with very slow suites. (`verify.py:verify_full_suite`.)
+15. **(shipped)** Collection-error failure class distinguished from
+    test-failure. `verify.py:COLLECTION_ERROR_EXIT_CODES` maps runner_type to
+    the exit codes that mean "tests didn't load" (pytest=2, cargo=101, go=2);
+    `verify_combined` surfaces this per-feature; `combined.py` failure ladder
+    sets `failure_reason="combined_collection_error"` distinctly from
+    `combined_test_failure`. JS exit codes are too overloaded to disambiguate
+    cleanly — left for follow-up.
+16. **(shipped)** `===` markers stripped from agent helper-script output.
+    `expand.py` and `refine.py` heredoc scripts now use `[validate-feature]`
+    and `[validate-refine]` prefixes so the pipeline's own `=== Stage N:`
+    anchors don't collide with helper noise.
+17. **(shipped)** Per-test-id pass-rate regression check in `verify_task`.
+    When any test id passed in single-feature oracle but fails in combined
+    per-feature verification, the verify report surfaces it as
+    `regressed_tests` per feature and aggregates into a
+    `combined_regressed_parametrization` summary flag. Catches the
+    typing/typing\_extensions twin-drop class deterministically (validated
+    against the stored task544 verification.json: feature1 has 2 regressions,
+    feature3 has 27, all matching the diagnosis).
+
+### v1.3 — additional cons surfaced from `console-rs/indicatif` (2nd Rust run, 2026-05-14)
+
+Second Rust repo after `dtolnay/anyhow`. Pre-flight + a one-task smoke
+test caught a *cluster* of four readiness gaps before they could waste a
+full run — exactly the pattern the operating notes predict for a new
+repo. Each recurs on the next repo of its kind unless fixed.
+
+| Class | What broke | Where | Fix |
+|---|---|---|---|
+| Rust `__scoped_test_cmd` name-prefix matching | matched `^\+\s*fn\s+(test_\|it_)…`; idiomatic Rust marks tests with a `#[test]` attribute on an arbitrarily-named `fn` (indicatif: `fn basic_progress_bar()`). Extracted **zero** names → every validation fell back to recompiling the full cargo suite. (`it_` is Mocha, not Rust — copy-paste from JS) | `eval/languages/rust.py` | awk that arms on an added `#[test]` / `#[<path>::test]` line and takes the fn name from the next added line. POSIX-only (runs under the container's mawk). Goal #9, shipped. |
+| Profile `test_cmd` omits `--all-features`; test file is feature-gated | indicatif's `tests/render.rs` is `#![cfg(feature = "in_memory")]`; the `Indicatifdbd26eb18` profile inherits the bare `RustProfile.test_cmd = "cargo test --verbose"` (other Rust profiles in the same file *do* set `--all-features`). Result: `tests/render.rs` compiled to **`running 0 tests`** — 12 of 14 candidates put their tests there, so noop and oracle were byte-identical "ok" and the suite could not discriminate the feature. The seed smoke test caught it; without it, 8 tasks would have shipped to Stage 5 and *all* failed the v1.0 "test compiles, doesn't exercise feature" class. **Reusability impact: any repo whose feature-gated test files aren't reached by the profile's `test_cmd`.** | profile is authoritative; no per-repo override in CooperData | Ran with `--test-cmd "cargo test --verbose --all-features"` (matches indicatif's own CI). v1.4 candidate: probe the repo for `#![cfg(feature = …)]` at the top of test files and warn when the profile `test_cmd` wouldn't enable them. |
+| Login-shell PATH reset hides the toolchain from the agent | mini-swe-agent runs the generation/refine/combine agent's commands via `bash -lc`; `/etc/profile` resets `PATH`, dropping `/usr/local/cargo/bin`. `runner.sh` already sources `env.sh` so the *test run* worked — but the agent's **own** `cargo build`/`cargo check` calls hit `cargo: command not found`, so it could never iterate and burned all 50 steps → `LimitsExceeded` with an empty submission. 6 agents/~$1.40 wasted before the run was paused. **Reusability impact: every non-Python language whose toolchain lives off the default PATH — Rust (cargo), Go (`/usr/local/go/bin`), possibly JS — the agent's dev loop is broken even though Python's conda-on-PATH masked it.** | `eval/runners.py:install_runner_bundle` wrote env.sh + test_cmd + runner.sh but nothing for login shells | **(shipped)** `install_runner_bundle` now also bakes `/etc/profile.d/cooperdata.sh`, which sources `/etc/cooperdata/env.sh` — so login shells get the same language env runner.sh already had. Language-agnostic; baked at Stage 0. |
+| **`cargo` exit 101 conflated: collection-error vs test-failure** | `verify.py:COLLECTION_ERROR_EXIT_CODES` maps `cargo → 101` as "tests didn't load" (goal #15). But `cargo test` returns **101 for *both*** a compile/collection error **and** an ordinary test-assertion failure. So every Rust combine test-failure is tagged `combined_collection_error` — which goal #13 deliberately makes **not** strong-retry-eligible. Net effect: **Rust combine failures never get the strong-model retry**, even the ones that are genuine `combined_test_failure`s. Caught on task671: feature2's `orphan_limit` test *ran and failed an assertion* under the merge (`error: test failed, to rerun pass --test orphan_limit`) but was reported as `combined_collection_error`. | `eval/verify.py` exit-code classification | **(not yet shipped — proposed)** For `cargo`, don't classify on exit code alone; inspect output: `error[E\d+]` / `could not compile` / `running 0 tests` ⇒ collection error; `test result: FAILED` / `error: test failed, to rerun` ⇒ test failure. Then `combined_test_failure` becomes retry-eligible for Rust as intended. |
+
+#### Other indicatif observations
+
+- **Seed yield 8/13 = 62%** (5 failed: 4× exit 101, 1× exit 1 — oracle's
+  `cargo test --all-features` not green at those base commits; thin
+  1-line test patches over-represented among the failures). Healthy for
+  a first run.
+- **`_extract_new_test_functions` (`validator.py`) is still Python-only
+  but confirmed vestigial** — the universal `runner.sh` ignores its `$3`
+  output entirely; scoping is 100% `__scoped_test_cmd`. (See goal #9.)
+- **Smoke-test ROI, quantified.** The one-task smoke test (~15 min) caught
+  the `--all-features` discrimination gap *and* validated the cargo
+  parser. The `LimitsExceeded` PATH bug slipped past it only because the
+  smoke test exercised `runner.sh` directly, not the agent loop — worth
+  adding a one-step "agent can run the toolchain" check to the smoke
+  procedure.
+
+#### Empirical results — `console-rs/indicatif`, `--max-tasks 8 --target-features 3`
+
+```
+Stage 1 collect:  332 PRs → 324 instances (16 with non-empty test_patch)
+Stage 2 filter:   14 candidates (all touch tests/render.rs|multi-autodrop.rs)
+Stage 3 seed:     8/13 validated (62%)
+Stage 4 generate: 8 tasks → 3 survive with 2 features each; 5 pruned
+                  (single-feature). 13 Submitted / 66 agent runs (~20%,
+                  matches anyhow Rust-on-flash). $6.74.
+Stage 5 combine:  0/3 verified.
+                  - task395: combined ≡ feature2 → §5a subset-reject
+                    (feature1 ⊂ feature2 — both make the identical
+                    `use std::{fmt, mem}` edit; generate-stage distinctness
+                    miss, gate worked)
+                  - task628: all_features_valid=False + non-compiling merge
+                  - task671: both features valid + conflicting, but the
+                    merged Drop impl (f1) × max_orphan_lines cap (f2)
+                    genuinely changes behaviour → f2's orphan_limit test
+                    fails under the merge. Flash AND gemini-3-pro retries
+                    both fail; not a model-quality bug, a real feature
+                    interaction the spec/tests don't accommodate.
+Promotable:       0/8.  ~$10 total, ~2h wall.
+```
+
+**Takeaway.** Every quality gate fired correctly — subset-reject, per-feature
+validation, combined verification all did their job; they rejected
+everything because flash-on-Rust produces low-distinctness features and
+fragile merges. The two *blocking* bugs (Rust `__scoped_test_cmd`,
+login-shell PATH) are shipped. The remaining yield problem is model
+quality on Rust, not pipeline correctness — consistent with the anyhow
+run. For Rust, either budget for `gemini-3-pro` as the **generate** model
+(not just the combine retry) or accept ~0–1 promotable per 8 mined.
+
+### v1.3 — profile-drift class surfaced from `axios/axios` (2026-05-13)
+
+First run on `axios/axios` exposed a structural readiness gap that PIPELINE.md
+hadn't enumerated. Documenting here so v1.3 doesn't regress and future JS/TS
+runs have an escape hatch ready.
+
+| Class | What broke | Where | Fix |
+|---|---|---|---|
+| Profile-drift: `test_cmd` valid at profile pin but wrong for the actual PR window | SWE-smith profile for `axios/axios` pins commit `ef36347fb559` (2025-06-27) with `test_cmd="npm run test:mocha -- --verbose"`. axios's test infra churns mocha → vitest → mocha; the profile sits at a mocha-rollback commit, but **51 of 54 candidate PR base commits are vitest-era**. Every seed validation failed with `npm error Missing script: "test:mocha"`. **Reusability impact: any churn-y JS/TS repo will trip this — the profile's `test_cmd` is a constant string, but the per-PR-commit `package.json` evolves independently.** | profile is authoritative at `cooperdata.utils.test_cmd_for_repo` with no override path; pipeline CLI had no escape hatch | `--test-cmd` flag on both `convert_swesmith base` and the pipeline CLI; threads through `RepoConfig.test_cmd` and a module-level override registry (`utils._TEST_CMD_OVERRIDES`) so `test_cmd_for_repo(repo_name=...)` returns the pinned value. v1.4 candidate: per-PR-base auto-detect (probe `package.json` for known runners — mocha / vitest / jest / jasmine — and pick the first one present) |
+
+#### v1.3 goals updated
+
+18. **(shipped)** `--test-cmd` override at both `convert_swesmith base`
+    and pipeline CLI. Resolution order in `test_cmd_for_repo`: pipeline
+    override → SWE-smith `profile.test_cmd`. Documented in `RepoConfig`
+    and surfaced in the Stage 1 "Resolved:" log line with `(overridden)`
+    marker so reviewers see the deviation.
+19. **(future)** Per-PR-base test-runner auto-detect. Probe
+    `package.json` at `base_commit` for `test:mocha` / `test:vitest` /
+    `test:jest` (priority order); pick the first present script and skip
+    the candidate entirely if none match. Removes the need to pass
+    `--test-cmd` manually on churn-y repos.
+
+### v1.3 — JS-readiness gaps surfaced from `axios/axios` (2026-05-13)
+
+First run on a JavaScript repo exposed two structural blockers that
+PIPELINE.md hadn't enumerated. Fixed in this commit; documenting so
+v1.3 doesn't regress them and the next JS/TS repo run is one flag away
+from working.
+
+| Class | What broke | Where | Fix |
+|---|---|---|---|
+| JS runner.sh wipes `node_modules` on every invocation, with no install hook | `runner.sh` runs `git clean -fdx` between checkout and patches. `node_modules` is .gitignored, so it gets wiped on every run. Python repos survive (`pip install -e` lands in site-packages); Rust survives (`cargo test` rebuilds on demand); **JS has no equivalent self-heal** — `npm run <script>` does not install missing deps. Even with the right `test_cmd`, the test-runner binary isn't on disk. **Reusability impact: this is a flat blocker for every JS/TS repo until fixed.** | `cooperdata.eval.runners.UNIVERSAL_RUNNER_SH` had no install hook between patches and `eval $TEST_CMD`; `cooperdata.eval.languages.js.ENV_SETUP` had no `__prepare_runtime` function | Add `__prepare_runtime` shell-function hook in runner.sh, called after patches and before `__scoped_test_cmd`. JS env.sh implements it as `npm ci --no-audit --no-fund --silent` (fall back to `npm install --legacy-peer-deps` when the lockfile drifts from package.json — common after a test/feature patch). ~5-30s warm (`~/.npm` cache survives `git clean`), ~30-60s cold |
+| SWE-smith JS base image ships Node 18; modern vitest/rolldown needs Node 20+ | `vitest` 4.x's rolldown bundler imports `styleText` from `node:util`, which was added in Node 20.12. axios's vitest-era PR bases pin vitest 4.x. With the Node 18 binary at `/usr/local/bin/node` ahead of `/usr/bin/node` in PATH, even installing Node 22 from NodeSource leaves the old binary winning. **Reusability impact: every JS/TS repo whose pinned dev deps post-date Node 20 is blocked.** | `convert_repo_base` made no provision for the SWE-smith images' Node version vs. the repo's actual toolchain need | Stage 0 installs Node 22 LTS via NodeSource for `runner_type == "js"`, then symlinks `node`/`npm`/`npx` from `/usr/bin` → `/usr/local/bin` so the new binary wins PATH resolution. Idempotent (no-op if `/usr/bin/node` is already v22). |
+
+#### Other axios observations
+
+- **Per-task npm-install cost compounds in Stage 4.** Every validation
+  round in expand/decompose triggers a fresh `__prepare_runtime`. On
+  warm npm cache (`~/.npm` survives `git clean`) this is ~5-10s; cold
+  is ~30-60s. Stage 4 burns this 10-30× per task. Could be mitigated
+  by baking `node_modules` into the per-task image at Tier 2 *and*
+  relaxing `git clean` to preserve it — left for follow-up; the
+  always-reinstall path ships here.
+- **`install_cmd` from the JavaScriptProfile is `None`** (axios profile
+  has no `install_cmds` field). Stage 0's `convert_repo_base` therefore
+  does **not** pre-install deps in the cooperbench base image, even
+  though it could. Could shave the cold-cache cost off the first
+  per-task install by defaulting `install_cmd` to `npm install` for
+  JS profiles with empty `install_cmds`.
+
+#### v1.3 goals updated
+
+20. **(shipped)** `__prepare_runtime` hook in `UNIVERSAL_RUNNER_SH`,
+    called between patches and `__scoped_test_cmd`. JS env.sh
+    implements it as `npm ci || npm install --legacy-peer-deps`.
+    Pattern is language-agnostic — Rust/Go/Python don't define the
+    function, so `declare -F` skips it (no behaviour change for
+    shipping Python/Rust tasks).
+21. **(shipped)** Stage 0 installs Node 22 LTS via NodeSource for
+    `runner_type == "js"` and overrides `/usr/local/bin/node` to point
+    at the new binary, so JS tooling that needs Node 20+ (vitest 4.x,
+    rolldown, etc.) actually runs.
+22. **(future)** Bake `node_modules` into per-task image at Tier 2
+    (one `npm install` per task image, ~30-60s) AND teach `runner.sh`
+    to preserve `node_modules/` through `git clean`. Trades disk for a
+    ~10× per-task wall-clock win in Stage 4. Skipped here because the
+    always-reinstall path is simpler and correct.
+
+### v1.3 — repo suitability: entanglement, not size, predicts yield (surfaced from `Qix-/color`, 2026-05-14)
+
+The previous v1.3 cons are **readiness** problems — pipeline broken on
+a repo until fixed. The `Qix-/color` run surfaced a different category:
+the pipeline ran *correctly* end-to-end but the repo still yielded 0
+promotable tasks. Documenting this as a class so future runs don't
+re-discover it by spending Stage-4 budget on a poor-fit repo.
+
+| Class | What broke | Why size/file-count misled | Real predictor |
+|---|---|---|---|
+| Low-entanglement repo: features can't conflict | `Qix-/color` (one source file `index.js`, 48 merged PRs, 11 candidates after filter, 8 seeded) had **0 conflict pairs across all 8 tasks** in Stage 4 — every expand-agent's feature2 patch landed in a different method than feature1 and `git merge --no-ff` resolved cleanly. All 8 pruned at the `<2 features → drop` gate. $3.77 wasted on Stage 4 expand. | "Single file" sounded like "everything conflicts." It doesn't: `Color.prototype.hue() / .mix() / .lighten() / ...` are line-disjoint helpers. Adding a method touches different lines from modifying another method, so the conflict gate never fires regardless of how much the agent is prompted to "overlap with feature 1". The repo is a *bag of independent functions*, not a hot path. | **Entanglement**: do real PRs *churn the same regions* in the same files/functions? Skim `git log -p --follow <hot file>` for overlapping hunks across PRs. axios (rich entanglement around `dispatchRequest`, `mergeConfig`, interceptors) yielded 3 promotable tasks of 10; color (line-disjoint methods) yielded 0 of 8 with the same flags. |
+
+**This is a suitability finding, not a readiness one.** No code fix
+unlocks color — the all-pairs-conflict gate is a deliberate design
+contract (PIPELINE.md §"Design principles") and the agent really did
+its job (it submitted 8 feature.patches, each individually valid). The
+gate just isn't satisfiable on repos where source naturally factors
+into independent pieces.
+
+**Pre-flight predictor for future runs.** Before kicking off
+`--max-tasks 10` on a new repo, eyeball 2-3 random merged PRs and ask:
+do they touch overlapping line ranges in the same files (good), or
+each edit an independent helper / method / module (bad)? If most PRs
+are line-disjoint, the all-pairs-conflict gate can't be satisfied no
+matter how much you spend on expand — pick a more entangled repo or
+expect 0 yield. **Now documented in the pipeline skill's pre-flight
+checklist alongside the readiness items.**
+
+**Possible future work (not yet a v1.4 goal):** relax the conflict
+gate for low-entanglement repos — e.g. accept tasks where features
+merely *interact* (one feature's tests reference another's
+identifiers) without requiring textual conflict. Would broaden the
+addressable repo set but dilute the design contract; defer.
+
 ---
 
 ## §5 Prompt redesigns for v1.1
@@ -544,6 +908,244 @@ Iterate validate.sh until exit 0, then submit. If validate.sh keeps
 failing, the spec may be ambiguous OR your impl may differ from intent.
 Submit your best attempt with a final note on what you'd want clarified.
 ```
+
+---
+
+## v1.4 — seed-selection ranker + funnel logging (sketch, 2026-05-19)
+
+### Motivation
+
+Through v1.3, every cons table item has been about *what happens after a
+seed PR is chosen*. The seed itself was picked in arbitrary order from
+`filter_instances`'s output — typically 4-50 PRs that passed the binary
+gate. Empirically observed pattern: stage 4 + stage 5 burn ~$1-2/task,
+and a meaningful fraction of that spend goes to seeds that were never
+going to ship (PIPELINE.md §v1.3 worked example: anyhow task436/feature3
+shipped a behaviour-preserving refactor PR as feature1; the ranker
+flags exactly this class).
+
+The fix is *pre-generation selection*: rank candidates before spending
+stage-4 budget. Two scores per PR:
+
+1. **Entanglement** (deterministic, no LLM): fraction of *other*
+   candidate PRs in the same repo whose patch touches an overlapping
+   `(file, line range)`. Metadata files (Cargo.toml, package.json,
+   .github/, CHANGELOG, etc.) are excluded so dep bumps don't inflate
+   the score. High entanglement = touches a hot region multiple PRs
+   co-modify = downstream conflict gate has a chance of firing.
+2. **Richness** (one LLM call per PR, ~$0.005 on flash-3): few-shot
+   prompt over PR title/body/feature_patch/test_patch returning a
+   0-10 score, a category label (`new_public_api`, `add_param_or_option`,
+   `new_config_knob`, `behaviour_change`, `bugfix_with_test`,
+   `error_path`, `refactor_behaviour_preserving`, `internal_only`,
+   `dep_or_chore`, `docs_or_typo`, `test_only`, `multi_concern`),
+   and four boolean fields (introduces_new_public_surface,
+   has_observable_branches, tests_appear_rigorous, is_behaviour_preserving_refactor).
+   Cached per `(repo, pull_number)` so re-runs are free.
+
+Combined score = `1·richness + 3·entanglement·10 - 4·refactor_flag - 5·dud_category - 1·no_new_surface`.
+
+### Architecture
+
+New stage **2.5** sits between filter and seed:
+
+```
+collect ─► filter ─► RANK (new) ─► seed ─► generate ─► combine ─► validate
+                       │
+                       ├─ entanglement (Python, deterministic)
+                       ├─ richness LLM call per PR (concurrent, cached)
+                       └─ combined_score sort
+```
+
+Stage 3 (seed) reads `stage2_5_rank/ranked.jsonl` when present, falling
+back to `stage2_filter/candidates.jsonl` for backwards compatibility
+(or when `--skip-rank` is passed). `--target-candidates N` caps the
+ranked output passed to seed at the top N.
+
+### New CLI surface
+
+- `--max-pulls N` (default **5000**, raised from 2000): cap on PRs listed
+  from GitHub in stage 1. Most healthy repos hit `--target-candidates`
+  before this cap fires; the cap matters for huge repos where you don't
+  want to walk the entire history, and for low-yield repos where you
+  want to bound how hard the script tries.
+- `--target-candidates N` (default **500**): **pool size** for stage 1
+  + stage 2.5. `build_instances` early-stops once this many
+  filter-passing candidates have accumulated (interleaved fetch+filter);
+  stage 2.5 then ranks all of them. Pass 0 to disable the early-stop.
+- `--seed-top-n N` (default **100**): **seed input cap** for stage 3.
+  Only the top N candidates by combined rank get passed to seed. Stage
+  3 still respects `--max-tasks` (validated tasks ceiling) on top of
+  this cap. Pass 0 to feed every ranked candidate to seed.
+- `--collect-max-workers N` (default 24): parallel workers in stage 1
+  `build_instances`. GitHub auth quota is 5000/hr; 24-32 workers comfortably
+  fits that budget and burst limits.
+
+The pool-size vs seed-cap split lets the ranker discriminate over a wide
+pool (e.g. 500) while stage 3 spends generation budget only on the top
+slice (e.g. 100). Cost is on the rank side: 500 PRs × ~$0.005 ≈ $2.50
+per repo, one-time (cached). Cost is *not* on the seed side: stage 3
+still stops at `--max-tasks` validated, typically <20% of the cap.
+
+When `--target-candidates` isn't met (either the PR pool was exhausted
+or `--max-pulls` was the binding constraint), `build_instances` emits
+a `WARNING: Target unmet: X/Y candidates …` line distinguishing the two
+cases. Users acting on this can either lower the target (most likely
+for low-yield repos) or raise `--max-pulls` (for repos where the cap
+fired before pagination finished).
+- `--skip-rank`: bypass stage 2.5 entirely (pre-v1.4 behaviour).
+- `--rank-budget $X` (default 10.0): hard cap on richness LLM cost per run.
+- `--rank-model NAME` (default: same as `--model`): override the model
+  used for richness scoring.
+
+Standalone CLI: `python -m cooperdata.generation.ingest.rank rank|eval|quality ...`
+
+### Stage 1 parallel collect (shipped alongside v1.4 ranker)
+
+`build_instances` was serial pre-v1.4: ~3-5 sec per PR (2 GitHub API calls
++ `sleep_interval`). For `--max-pulls 1500` on flask that's 60-75 min wall.
+
+v1.4 ships `ThreadPoolExecutor`-based parallelism in `_build_one_instance`:
+each worker fetches commit info + diff for one PR, splits feature/test
+patches, and returns an instance dict. A file lock serializes writes;
+proactive rate-limit detection in `_gh_request` still pauses when
+`X-RateLimit-Remaining` drops below 100.
+
+Combined with `--target-candidates`, an interleaved filter check
+inside `build_instances` triggers `stop_event` as soon as enough
+candidates have accumulated — typically the first 200-400 instances
+of a 1500-PR pool.
+
+Empirical numbers (gemini-3-flash-preview, 24-32 workers):
+
+| Repo | --max-pulls | --target-candidates | Workers | Wall | Instances | Candidates |
+|---|---|---|---|---|---|---|
+| flask v1.3 serial | 1500 | — | 1 | ~75 min | 270 | 41 |
+| flask v1.4 parallel | 1500 | 60 | 24 | **43 sec** | 392 | 60 |
+| django v1.4 parallel | 3000 | 100 | 32 | **2:42** | 233 | 7 |
+
+The django run shows the second value of the parallel path: even on
+a repo where the pre-filter (`total_lines`, `changed_files`) rejects
+93% of merged PRs upfront, fetching 3000 PRs end-to-end completes in
+under 3 minutes. The corresponding serial estimate is ~3-4 hours.
+
+Overshoot on instances (392 vs the 60 target) is expected: workers
+in flight when `stop_event` fires complete their requests, then exit.
+Cleaner cancellation would require a custom `_gh_request` with
+per-call interrupt support; current overshoot is bounded by
+`max_workers` and is the right trade-off.
+
+### Funnel logger (new module `cooperdata.generation.funnel`)
+
+Every pipeline run now writes `funnel.json` + `funnel.md` at the run-dir
+root, with per-stage totals and failure-class buckets. A `roll-up` CLI
+aggregates across runs:
+
+```
+| Repo | Collected | Filtered | Ranked | Seeded | Generated ≥2f | Combined OK | Promoted |
+```
+
+The rank stage's funnel row breaks the candidate corpus down by
+category, surfacing the taxonomy at a glance.
+
+### Calibration runs (2026-05-19, gemini-3-flash-preview)
+
+Empirical separation between top-K (what stage 3 would seed if
+`--target-candidates K`) and bottom-K (what we'd correctly skip):
+
+| Repo | N candidates | Top-10 rich | Top-10 dud | Bot-10 rich | Bot-10 dud | Refactor flag (top-10 / bot-10) |
+|---|---|---|---|---|---|---|
+| flask  | 41 | 7  | 0 | 0 | 6 | 0 / 2 |
+| anyhow | 34 | 2  | 0 | 1 | 5 | 0 / 3 |
+| caddy  | 30 | 5  | 0 | 1 | 0 | 0 / 0 |
+| axios  |  9 | 1  | 0 | 1 | 0 | 0 / 0 |
+
+Rich = `new_public_api | new_config_knob | add_param_or_option`.
+Dud = `dep_or_chore | docs_or_typo | refactor_behaviour_preserving | internal_only | test_only | parse_error`.
+
+**Across all four repos: 0 duds in top-10 (out of 39 positions), 0 refactors in top-10; 11 duds and 5 refactors in bottom-10.**
+
+Cost: ~$0.005/PR × 30-40 candidates ≈ $0.15-0.25 per repo. Cache means
+re-runs are free. Total calibration spend across the four runs: <$1.
+
+### Worked example: anyhow PR #436 (the "promoted by luck" seed)
+
+PIPELINE.md §v1.3 anyhow worked example documents task436's feature3
+as a behaviour-preserving refactor that slipped the critic. The
+*seed* for task436 is PR #436, which the v1.4 ranker scores:
+
+```
+score=1, category="dep_or_chore",
+introduces_new_public_surface=false, has_observable_branches=false,
+is_behaviour_preserving_refactor=true,
+justification="version bump and internal cleanup of compatibility shims,
+ which does not introduce new logic"
+```
+
+Combined score: −0.27 (refactor + dud_category + no_new_surface penalties).
+Rank: 31 of 34 in the anyhow corpus. With `--target-candidates 10`, this
+PR would never have reached stage 3, avoiding the entire downstream
+critic-blind / refactor cycle.
+
+Title of PR #436: *"Raise required compiler to Rust 1.68"*. The patch is
+a CI matrix bump, a `rust-version` change in `Cargo.toml`, a clippy-allow
+addition, and a `let ... else` style change in `build.rs`. The previous
+filter passed it through because tests.patch is non-empty (clippy-allow
+additions). The ranker reads the patch content and correctly classifies
+the seed.
+
+### Limitations / known weaknesses
+
+1. **Ground-truth labels are noisy.** Validating against "PRs the existing
+   pipeline picked and promoted" gives marginal lift over random because
+   the existing picks are *arbitrary*, not *best*. The richer signal is
+   rich-vs-dud separation in top-K vs bottom-K (table above), which is
+   strong.
+2. **Tolerance=5 for line-range overlap is a heuristic.** Could miss
+   genuinely co-modifying PRs that touch lines >5 apart in the same
+   function. Tunable; default chosen empirically.
+3. **Metadata path list (`_METADATA_PATH_PATTERNS`) is curated, not
+   exhaustive.** Likely-to-recur omissions surface as anomalously
+   high entanglement for dep-bump PRs — easy to spot in the ranked
+   summary.
+4. **LLM richness is `gemini-3-flash-preview` only by default.** Strong
+   model would presumably be more accurate but at 6-10× cost. Per-PR
+   accuracy looks good enough on flash; consider pro for repos where
+   flash mis-categorizes >10% of top-10.
+5. **Ranker doesn't help cases where the repo itself is unsuitable** —
+   color, caddy. The entanglement column makes this visible at-a-glance
+   (caddy: max ent 0.03), but doesn't fix it; the v1.3 entanglement
+   pre-flight checklist is still the right tool there.
+
+### When NOT to use
+
+If you don't yet have 30+ candidates from filter, the ranker won't
+discriminate well (entanglement needs a corpus). For tiny repos
+(typst, niche libraries), skip the rank stage or pass `--skip-rank`.
+Cost is low either way; expected value is small when N < 20.
+
+### Files
+
+- `src/cooperdata/generation/ingest/rank.py` — scorer + CLI.
+- `src/cooperdata/generation/funnel.py` — per-stage attrition logger + roll-up.
+- `src/cooperdata/generation/pipeline.py` — new `stage_rank`,
+  `--target-candidates`/`--skip-rank` CLI flags, funnel writer at
+  end of `run_pipeline`.
+- `logs/manual/rank_calibration/` — flask/anyhow/axios/caddy calibration runs.
+
+### Followups for v1.5
+
+- **Aggressive seed-stage validation**: feed top-N ranked candidates
+  through `validate_task` (noop+oracle), expected to be a much higher
+  hit-rate than blind iteration. Cost-effective alternative to
+  increasing max_pulls.
+- **Per-language category weights**: Rust macro PRs cluster as
+  `behaviour_change` even when they add new public surface; might
+  warrant a small Rust-specific bias.
+- **Active learning loop**: as more tasks ship via the v1.4 ranker, log
+  per-rank shipping outcomes and refit weights to maximize promoted
+  yield. This requires per-PR shipping outcome tracking, which the new
+  funnel logger now records.
 
 ---
 

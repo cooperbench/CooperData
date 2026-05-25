@@ -1,0 +1,134 @@
+diff --git a/tests/unit/test_decision_engine.py b/tests/unit/test_decision_engine.py
+index 27ced3f..1950cae 100644
+--- a/tests/unit/test_decision_engine.py
++++ b/tests/unit/test_decision_engine.py
+@@ -17,6 +17,7 @@ def create_options(**kwargs):
+     kwargs.setdefault("extended_default_select", [])
+     kwargs.setdefault("extended_default_ignore", [])
+     kwargs.setdefault("disable_noqa", False)
++    kwargs.setdefault("minimal", False)
+     return argparse.Namespace(**kwargs)
+ 
+ 
+@@ -243,3 +244,23 @@ def test_plugin_extends_default_ignore_but_extend_selected():
+     )
+ 
+     assert decider.decision_for("P002") is style_guide.Decision.Selected
++
++def test_minimal_overrides_everything():
++    """Verify that --minimal overrides all other selection options."""
++    decider = style_guide.DecisionEngine(
++        create_options(
++            minimal=True,
++            select=["E"],
++            ignore=["F"],
++            extend_select=["W"],
++            extend_ignore=["F401"],
++        )
++    )
++
++    assert decider.decision_for("F401") is style_guide.Decision.Selected
++    assert decider.decision_for("F821") is style_guide.Decision.Selected
++    assert decider.decision_for("E111") is style_guide.Decision.Ignored
++    assert decider.decision_for("W503") is style_guide.Decision.Ignored
++
++    assert decider.was_selected("F401") is style_guide.Selected.Explicitly
++    assert decider.was_ignored("F401") is style_guide.Selected.Implicitly
+diff --git a/tests/unit/test_minimal_option_registration.py b/tests/unit/test_minimal_option_registration.py
+new file mode 100644
+index 0000000..48e50f3
+--- /dev/null
++++ b/tests/unit/test_minimal_option_registration.py
+@@ -0,0 +1,43 @@
++from __future__ import annotations
++import configparser
++import pytest
++from flake8.main.options import register_default_options
++from flake8.options.manager import OptionManager
++from flake8.options import config
++
++@pytest.fixture
++def opt_manager():
++    ret = OptionManager(
++        version="123", plugin_versions="", parents=[], formatter_names=[]
++    )
++    register_default_options(ret)
++    return ret
++
++def test_minimal_option_registration(opt_manager):
++    # Verify --minimal is registered in OptionManager (Gap 1)
++    minimal_option = next((opt for opt in opt_manager.options if opt.long_option_name == "--minimal"), None)
++    assert minimal_option is not None
++    assert minimal_option.default is False
++    assert minimal_option.action == "store_true"
++    assert minimal_option.parse_from_config is True
++
++def test_minimal_option_cli_parsing(opt_manager):
++    # Verify --minimal is correctly parsed from CLI arguments (Gap 2 part 1)
++    options = opt_manager.parse_args(["--minimal"])
++    assert options.minimal is True
++    
++    options = opt_manager.parse_args([])
++    assert options.minimal is False
++
++def test_minimal_option_config_parsing(tmp_path, opt_manager):
++    # Verify --minimal is correctly parsed from config files (Gap 2 part 2)
++    cfg = configparser.RawConfigParser()
++    cfg.add_section("flake8")
++    cfg.set("flake8", "minimal", "true")
++    
++    parsed_config = config.parse_config(opt_manager, cfg, str(tmp_path))
++    assert parsed_config["minimal"] is True
++    
++    cfg.set("flake8", "minimal", "false")
++    parsed_config = config.parse_config(opt_manager, cfg, str(tmp_path))
++    assert parsed_config["minimal"] is False
+diff --git a/tests/unit/test_style_guide.py b/tests/unit/test_style_guide.py
+index 94fcb26..f683f0a 100644
+--- a/tests/unit/test_style_guide.py
++++ b/tests/unit/test_style_guide.py
+@@ -23,6 +23,7 @@ def create_options(**kwargs):
+     kwargs.setdefault("disable_noqa", False)
+     kwargs.setdefault("enable_extensions", [])
+     kwargs.setdefault("per_file_ignores", [])
++    kwargs.setdefault("minimal", False)
+     return argparse.Namespace(**kwargs)
+ 
+ 
+@@ -145,3 +146,36 @@ def test_style_guide_manager_style_guide_for(filename, expected):
+ 
+     file_guide = guide.style_guide_for(filename)
+     assert file_guide.filename == expected
++
++def test_minimal_selects_only_f_errors():
++    """Verify that --minimal only selects F errors."""
++    formatter = mock.create_autospec(base.BaseFormatter, instance=True)
++    # Test with default minimal=True
++    options = create_options(minimal=True, select=['E', 'W'], ignore=['F401'])
++    guide = style_guide.StyleGuide(
++        options,
++        formatter=formatter,
++        stats=statistics.Statistics(),
++    )
++
++    # F errors should be selected even if ignored in options
++    assert 1 == guide.handle_error("F401", "file.py", 1, 1, "error", "")
++    assert 1 == guide.handle_error("F821", "file.py", 1, 1, "error", "")
++
++    # E and W errors should be ignored even if selected in options
++    assert 0 == guide.handle_error("E123", "file.py", 1, 1, "error", "")
++    assert 0 == guide.handle_error("W503", "file.py", 1, 1, "error", "")
++
++def test_no_minimal_preserves_behavior():
++    """Verify that without --minimal, behavior is normal."""
++    formatter = mock.create_autospec(base.BaseFormatter, instance=True)
++    # Test with minimal=False
++    options = create_options(minimal=False, select=['E'], ignore=['F'])
++    guide = style_guide.StyleGuide(
++        options,
++        formatter=formatter,
++        stats=statistics.Statistics(),
++    )
++
++    assert 1 == guide.handle_error("E123", "file.py", 1, 1, "error", "")
++    assert 0 == guide.handle_error("F401", "file.py", 1, 1, "error", "")

@@ -1,0 +1,72 @@
+diff --git a/tests/test_feature_http.py b/tests/test_feature_http.py
+new file mode 100644
+index 0000000..3b8d50e
+--- /dev/null
++++ b/tests/test_feature_http.py
+@@ -0,0 +1,32 @@
++import arrow
++from arrow import FORMAT_HTTP
++
++def test_format_http_utc():
++    dt = arrow.get("2023-01-01T12:00:00Z")
++    formatted = dt.format(FORMAT_HTTP)
++    # RFC 7231: ddd, DD MMM YYYY HH:mm:ss GMT
++    assert formatted == "Sun, 01 Jan 2023 12:00:00 GMT"
++
++def test_format_http_with_offset():
++    # Even if it has an offset, FORMAT_HTTP with ZZZZ will show the offset
++    # if it's not UTC, but GMT if it is.
++    dt = arrow.get("2023-01-01T12:00:00+05:00")
++    formatted = dt.format(FORMAT_HTTP)
++    # ddd, DD MMM YYYY HH:mm:ss ZZZZ
++    # ZZZZ for non-zero offset is same as Z (+HHMM)
++    assert formatted == "Sun, 01 Jan 2023 12:00:00 +0500"
++
++def test_zzzz_token_utc():
++    dt = arrow.get("2023-01-01T12:00:00Z")
++    assert dt.format("ZZZZ") == "GMT"
++
++def test_zzzz_token_non_utc():
++    dt = arrow.get("2023-01-01T12:00:00+01:00")
++    assert dt.format("ZZZZ") == "+0100"
++    
++    dt2 = arrow.get("2023-01-01T12:00:00-07:00")
++    assert dt2.format("ZZZZ") == "-0700"
++
++def test_format_http_exported():
++    assert "FORMAT_HTTP" in arrow.__all__
++    assert arrow.FORMAT_HTTP == "ddd, DD MMM YYYY HH:mm:ss ZZZZ"
+diff --git a/tests/test_formatter.py b/tests/test_formatter.py
+index b09b778..adfdf63 100644
+--- a/tests/test_formatter.py
++++ b/tests/test_formatter.py
+@@ -17,6 +17,7 @@ from arrow import (
+     FORMAT_RFC1123,
+     FORMAT_RFC2822,
+     FORMAT_RFC3339,
++    FORMAT_HTTP,
+     FORMAT_RSS,
+     FORMAT_W3C,
+ )
+@@ -26,6 +27,11 @@ from .utils import make_full_tz_list
+ 
+ @pytest.mark.usefixtures("arrow_formatter")
+ class TestFormatterFormatToken:
++    def test_format_http(self):
++        from arrow.arrow import Arrow
++        dt = Arrow(2023, 11, 22, 10, 0, 0, tzinfo=timezone.utc)
++        assert dt.format(FORMAT_HTTP) == "Wed, 22 Nov 2023 10:00:00 GMT"
++
+     def test_format(self):
+         dt = datetime(2013, 2, 5, 12, 32, 51)
+ 
+@@ -269,3 +275,9 @@ class TestFormatterBuiltinFormats:
+             self.formatter.format(self.datetime, FORMAT_W3C)
+             == "1975-12-25 14:15:16-05:00"
+         )
++
++import arrow
++def test_format_http_standalone():
++    from arrow import FORMAT_HTTP
++    dt = arrow.get("2023-11-22T10:00:00Z")
++    assert dt.format(FORMAT_HTTP) == "Wed, 22 Nov 2023 10:00:00 GMT"

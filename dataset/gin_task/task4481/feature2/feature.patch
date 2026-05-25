@@ -1,0 +1,30 @@
+diff --git a/utils.go b/utils.go
+index 971e943..3021727 100644
+--- a/utils.go
++++ b/utils.go
+@@ -19,6 +19,25 @@ import (
+ // BindKey indicates a default bind key.
+ const BindKey = "_gin-gonic/gin/bindkey"
+ 
++// IsLoopback reports whether the address is a loopback address.
++func IsLoopback(address string) bool {
++	for _, loopback := range GetLoopbackAddresses() {
++		if address == loopback && address != "" {
++			return true
++		}
++	}
++	return false
++}
++
++// GetLoopbackAddresses returns a list of loopback addresses.
++func GetLoopbackAddresses() []string {
++	loopbacks := []string{"127.0.0.1", "::1"}
++	if custom := os.Getenv("GIN_LOOPBACK_ADDRESSES"); custom != "" {
++		loopbacks = append(loopbacks, strings.Split(custom, ",")...)
++	}
++	return loopbacks
++}
++
+ // Bind is a helper function for given interface object and returns a Gin middleware.
+ func Bind(val any) HandlerFunc {
+ 	value := reflect.ValueOf(val)

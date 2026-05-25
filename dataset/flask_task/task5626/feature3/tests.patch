@@ -1,0 +1,62 @@
+diff --git a/tests/test_form_resource_limits.py b/tests/test_form_resource_limits.py
+new file mode 100644
+index 00000000..496f5d3b
+--- /dev/null
++++ b/tests/test_form_resource_limits.py
+@@ -0,0 +1,56 @@
++from __future__ import annotations
++from flask import Flask, Request, request
++
++def test_form_limit_config(app: Flask):
++    app.config["MAX_FORM_MEMORY_SIZE"] = 50
++    app.config["MAX_FORM_PARTS"] = 3
++    r = Request({})
++
++    # no app context, use Werkzeug defaults
++    assert r.max_form_memory_size == 500_000
++    assert r.max_form_parts == 1_000
++
++    # in app context, use config
++    with app.app_context():
++        assert r.max_form_memory_size == 50
++        assert r.max_form_parts == 3
++
++    # regardless of app context, use override
++    r.max_form_memory_size = 30
++    r.max_form_parts = 4
++
++    assert r.max_form_memory_size == 30
++    assert r.max_form_parts == 4
++
++    with app.app_context():
++        assert r.max_form_memory_size == 30
++        assert r.max_form_parts == 4
++
++def test_form_limits_at_runtime(app, client):
++    app.config["MAX_FORM_MEMORY_SIZE"] = 10
++    
++    @app.route("/", methods=["POST"])
++    def index():
++        return request.form["foo"]
++
++    @app.route("/override", methods=["POST"])
++    def override():
++        request.max_form_memory_size = 30
++        return request.form["foo"]
++
++    @app.errorhandler(413)
++    def catcher(error):
++        return "too large", 413
++
++    # Within limit
++    rv = client.post("/", data={"foo": "bar"})
++    assert rv.data == b"bar"
++
++    # Exceed limit
++    rv = client.post("/", data={"foo": "a" * 20})
++    assert rv.status_code == 413
++    assert rv.data == b"too large"
++
++    # Now 20 should be okay
++    rv = client.post("/override", data={"foo": "a" * 20})
++    assert rv.data == b"a" * 20

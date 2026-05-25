@@ -1,0 +1,171 @@
+{
+  "task": "flask_task/task5797",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 31,
+      "test_lines": 47,
+      "files_modified": [
+        "CHANGES.rst",
+        "src/flask/testing.py"
+      ],
+      "description": "**Title**: Flask test client pushes preserved contexts in incorrect order\n\nWhen using the Flask test client as a context manager (e.g., `with client:`), contexts preserved during requests\u2014particularly during redirect chains with `follow_redirects=True`\u2014are currently re-pushed onto the internal stack\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 66,
+      "test_lines": 73,
+      "files_modified": [
+        "src/flask/testing.py"
+      ],
+      "description": "**Title**: Control context preservation in FlaskClient\n\nBy default, `FlaskClient` clears any preserved request or application contexts before each new request to prevent state leakage across multiple calls or redirects within a `with client:` block. This behavior can now be configured.\n\n`FlaskClient\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 96,
+      "test_lines": 124,
+      "files_modified": [
+        "src/flask/testing.py"
+      ],
+      "description": "**Title**: Support labeled request contexts in FlaskClient\n\nWhen using `FlaskClient` in a `with` block, request contexts are preserved. However, accessing these contexts can be difficult when multiple requests or redirects occur. This change introduces the ability to label contexts for easy retrieva\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-04-26T23:39:14",
+      "cost": 0.1586041,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "weak_tests_after_refinement",
+      "failure_detail": "Conflicts with: [1]",
+      "hints_given": "Target src/flask/testing.py, specifically the FlaskClient class and its context management logic (like __enter__, __exit__, or how it handles preserved contexts). A feature that modifies how sessions are handled or how the environment is built for requests within a 'with client:' block would likely conflict with feature 1.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-26T23:50:58",
+      "cost": 0.20436424999999997,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target src/flask/testing.py. Modify FlaskClient to add a 'clear_preserved_contexts' method and integrate it into the context manager cleanup logic (__exit__). This should interact with the 'self._preserved_contexts' list that feature 1 modifies. Ensure the tests verify that contexts are cleared correctly even when multiple requests are made within a 'with client:' block.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-04-26T23:58:16",
+      "cost": 0.00523,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": \"f1\",\n      \"f2\": \"f2\",\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the same logic for re-pushing preserved contexts, where F1 fixes the iteration order and F2 refactors the logic into a helper method, requiring agents to coordinate on the final implementation of the helper.\"\n    }\n  ],\n  \"overall\": \"The pair presents a strong semantic conflict where a bug fix (F1) must be integrated into a structural refactor (F2) within the same functional block.\",\n  \"suggestion\": \"Expand the set with features that modify the FlaskClient lifecycle or session handling to create more complex multi-agent scenarios.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-26T23:58:28",
+      "cost": 0.15263025000000002,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target src/flask/testing.py and the FlaskClient class. Modify how preserved contexts are stored and managed. Instead of a simple list 'self._preserved_contexts', change it to a more complex structure (like a dictionary or a list of objects) that allows for 'named' contexts or metadata-based filtering. Update the 'open' method and the context manager logic (__enter__/__exit__) to handle this new structure. This should create significant conflicts with feature 1 (which assumes a list and specific order) and feature 2 (which refactors the clearing/pushing logic).",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-04-27T00:08:35",
+      "cost": 0.006092500000000001,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"F1 fixes the iteration order in a loop that F2 refactors into a separate method, requiring the fix to be correctly integrated into the new method structure.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the same loop in the open method, with F1 changing the iteration direction and F3 changing the data structure from a list of managers to a list of tuples.\"\n    },\n    {\n      \"f2\": 2,\n      \"f3\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"F2 refactors context management into new helper methods that F3 must then adapt to handle its new labeling state and dictionary-based storage.\"\n    }\n  ],\n  \"overall\": \"This set of features provides high-quality coordination scenarios because they all target the same internal context-stack logic in Flask's testing module with different but overlapping goals (ordering, configuration, and labeling).\",\n  \"suggestion\": \"Proceed to verification for all three pairs as they represent non-trivial semantic conflicts in a core component.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-04-27T00:08:50",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "The current set of 3 features (f1, f2, f3) provides a highly entangled and semantically rich set of conflicts. All pairs (f1-f2, f1-f3, f2-f3) have been assessed as 'rich' by the quality assessment tool. They all target the same core logic in `src/flask/testing.py` regarding how `FlaskClient` manages preserved contexts, involving changes to data structures, iteration order, and functional refactoring. This creates ideal scenarios for AI agent coordination. Further expansion risks diluting this high-quality core or exceeding the complexity limits.",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.5428364499999999,
+  "consecutive_failures": 0,
+  "final_feature_count": 3,
+  "conflict_pairs": 3,
+  "total_pairs": 3
+}

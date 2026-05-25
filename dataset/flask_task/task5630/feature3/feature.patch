@@ -1,0 +1,108 @@
+diff --git a/src/flask/cli.py b/src/flask/cli.py
+index 8e72db5a..05ac8040 100644
+--- a/src/flask/cli.py
++++ b/src/flask/cli.py
+@@ -294,9 +294,10 @@ class ScriptInfo:
+     """Helper object to deal with Flask applications.  This is usually not
+     necessary to interface with as it's used internally in the dispatching
+     to click.  In future versions of Flask this object will most likely play
+-    a bigger role.  Typically it's created automatically by the
+-    :class:`FlaskGroup` but you can also manually create it and pass it
+-    onwards as click object.
++    a bigger role.
++
++    .. versionchanged:: 3.1
++        Added the ``load_dotenv_defaults`` parameter and attribute.
+     """
+ 
+     def __init__(
+@@ -304,6 +305,7 @@ class ScriptInfo:
+         app_import_path: str | None = None,
+         create_app: t.Callable[..., Flask] | None = None,
+         set_debug_flag: bool = True,
++        load_dotenv_defaults: bool = True,
+     ) -> None:
+         #: Optionally the import path for the Flask application.
+         self.app_import_path = app_import_path
+@@ -314,6 +316,15 @@ class ScriptInfo:
+         #: this script info.
+         self.data: dict[t.Any, t.Any] = {}
+         self.set_debug_flag = set_debug_flag
++
++        self.load_dotenv_defaults = get_load_dotenv(load_dotenv_defaults)
++        """Whether default .flaskenv and .env files should be loaded.
++
++        ScriptInfo doesn\'t load anything, this is for reference when doing
++        the load elsewhere during processing.
++
++        .. versionadded:: 3.1
++        """
+         self._loaded_app: Flask | None = None
+ 
+     def load_app(self) -> Flask:
+@@ -479,23 +490,22 @@ _debug_option = click.Option(
+ def _env_file_callback(
+     ctx: click.Context, param: click.Option, value: str | None
+ ) -> str | None:
+-    if value is None:
+-        return None
+-
+-    import importlib
+-
+     try:
+-        importlib.import_module("dotenv")
++        import dotenv  # noqa: F401
+     except ImportError:
+-        raise click.BadParameter(
+-            "python-dotenv must be installed to load an env file.",
+-            ctx=ctx,
+-            param=param,
+-        ) from None
++        # Only show an error if a value was passed, otherwise we still want to
++        # call load_dotenv and show a message without exiting.
++        if value is not None:
++            raise click.BadParameter(
++                "python-dotenv must be installed to load an env file.",
++                ctx=ctx,
++                param=param,
++            ) from None
++
++    # Load if a value was passed, or we want to load default files, or both.
++    if value is not None or ctx.obj.load_dotenv_defaults:
++        load_dotenv(value, load_defaults=ctx.obj.load_dotenv_defaults)
+ 
+-    # Don't check FLASK_SKIP_DOTENV, that only disables automatically
+-    # loading .env and .flaskenv files.
+-    load_dotenv(value)
+     return value
+ 
+ 
+@@ -654,14 +664,11 @@ class FlaskGroup(AppGroup):
+         # when importing, blocking whatever command is being called.
+         os.environ["FLASK_RUN_FROM_CLI"] = "true"
+ 
+-        # Attempt to load .env and .flask env files. The --env-file
+-        # option can cause another file to be loaded.
+-        if get_load_dotenv(self.load_dotenv):
+-            load_dotenv()
+-
+         if "obj" not in extra and "obj" not in self.context_settings:
+             extra["obj"] = ScriptInfo(
+-                create_app=self.create_app, set_debug_flag=self.set_debug_flag
++                create_app=self.create_app,
++                set_debug_flag=self.set_debug_flag,
++                load_dotenv_defaults=self.load_dotenv,
+             )
+ 
+         return super().make_context(info_name, args, parent=parent, **extra)
+@@ -684,7 +691,9 @@ def _path_is_ancestor(path: str, other: str) -> bool:
+     return os.path.join(path, other[len(path) :].lstrip(os.sep)) == other
+ 
+ 
+-def load_dotenv(path: str | os.PathLike[str] | None = None) -> bool:
++def load_dotenv(
++    path: str | os.PathLike[str] | None = None, load_defaults: bool = True
++) -> bool:
+     """Load "dotenv" files in order of precedence to set environment variables.
+ 
+     If an env var is already set it is not overwritten, so earlier files in the

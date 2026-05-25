@@ -1,0 +1,58 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new keyword argument source_tz should be added to get(). It accepts a timezone expression (string or tzinfo).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case where source_tz is passed as a tzinfo object rather than a string."
+    },
+    {
+      "claim_from_md": "For naive datetime objects or naive ISO-8601 strings: treat the input as being in source_tz instead of defaulting to UTC.",
+      "is_pinned": true,
+      "evidence": "TestSourceTz.test_get_datetime_naive_with_source_tz and TestSourceTz.test_get_string_with_source_tz verify that naive inputs are localized to source_tz.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "For date objects: create the Arrow object in source_tz.",
+      "is_pinned": true,
+      "evidence": "TestSourceTz.test_get_date_with_source_tz verifies that date objects are localized to source_tz.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a target timezone is also provided (via the tzinfo keyword or as the second positional argument), the input is first localized to source_tz and then converted to the target timezone.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add tests for date and ISO-8601 string inputs that provide both source_tz and a target timezone (keyword or positional) to verify conversion."
+    },
+    {
+      "claim_from_md": "Aware datetime objects (those with tzinfo already set) should ignore source_tz.",
+      "is_pinned": true,
+      "evidence": "TestSourceTz.test_get_datetime_aware_with_source_tz verifies that aware datetimes retain their original timezone.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "get() should also be updated to accept datetime.time objects.",
+      "is_pinned": true,
+      "evidence": "TestSourceTz.test_get_time_with_source_tz verifies that datetime.time objects are accepted.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This should return an Arrow object representing the current date at the specified time.",
+      "is_pinned": true,
+      "evidence": "TestSourceTz.test_get_time_with_source_tz asserts that the resulting year, month, and day match the current date.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The timezone used to determine \"today\" and the resulting object's timezone should be source_tz if provided, otherwise the target tzinfo, defaulting to UTC.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add tests for time objects where source_tz is absent but tzinfo is present, and where both are absent to verify the fallback to UTC."
+    }
+  ],
+  "claims_total": 8,
+  "claims_pinned": 5,
+  "claims_unpinned": 3,
+  "cost": 0.045873500000000005,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

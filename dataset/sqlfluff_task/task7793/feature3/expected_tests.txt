@@ -1,0 +1,4 @@
+test_dbt_mock_object_behavior
+test_relation_emulator_behavior
+test_dbt_mock_string_behavior
+test_dbt_builtins_integration

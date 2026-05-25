@@ -1,0 +1,72 @@
+diff --git a/tests/test_factory.py b/tests/test_factory.py
+index 4bb81e8..9e7f9b0 100644
+--- a/tests/test_factory.py
++++ b/tests/test_factory.py
+@@ -426,3 +426,67 @@ class TestNow:
+     def test_tz_str(self):
+ 
+         assert_datetime_equality(self.factory.now("EST"), datetime.now(tz.gettz("EST")))
++
++
++@pytest.mark.usefixtures("arrow_factory")
++class TestSourceTz:
++    def test_get_datetime_naive_with_source_tz(self):
++        dt = datetime(2023, 1, 1, 12, 0, 0)
++        # Without source_tz, it defaults to UTC
++        assert self.factory.get(dt).tzinfo == tz.tzutc()
++        
++        # With source_tz, it should be in that timezone
++        result = self.factory.get(dt, source_tz='US/Pacific')
++        assert result.tzinfo == tz.gettz('US/Pacific')
++        assert result.hour == 12
++
++    def test_get_datetime_naive_with_source_tz_and_tzinfo(self):
++        dt = datetime(2023, 1, 1, 12, 0, 0)
++        # Treat as US/Pacific, then convert to UTC
++        result = self.factory.get(dt, source_tz='US/Pacific', tzinfo='UTC')
++        assert result.tzinfo == tz.tzutc()
++        assert result.hour == 20  # 12:00 PST is 20:00 UTC
++
++    def test_get_date_with_source_tz(self):
++        d = date(2023, 1, 1)
++        result = self.factory.get(d, source_tz='US/Pacific')
++        assert result.tzinfo == tz.gettz('US/Pacific')
++        assert result.year == 2023
++        assert result.month == 1
++        assert result.day == 1
++
++    def test_get_datetime_aware_with_source_tz(self):
++        # Aware datetime should ignore source_tz (as it's only for naive inputs)
++        dt = datetime(2023, 1, 1, 12, 0, 0, tzinfo=tz.gettz('Europe/Paris'))
++        result = self.factory.get(dt, source_tz='US/Pacific')
++        assert result.tzinfo == tz.gettz('Europe/Paris')
++        assert result.hour == 12
++
++    def test_get_string_with_source_tz(self):
++        s = '2023-01-01T12:00:00'
++        result = self.factory.get(s, source_tz='US/Pacific')
++        assert result.tzinfo == tz.gettz('US/Pacific')
++        assert result.hour == 12
++
++    def test_get_arg2_datetime_with_source_tz(self):
++        dt = datetime(2023, 1, 1, 12, 0, 0)
++        # arrow.get(dt, 'US/Pacific') treats naive dt as US/Pacific.
++        # If we also provide source_tz, it should treat naive dt as source_tz then convert to arg2.
++        result = self.factory.get(dt, 'UTC', source_tz='US/Pacific')
++        assert result.tzinfo == tz.tzutc()
++        assert result.hour == 20
++
++    def test_get_time_with_source_tz(self):
++        from datetime import time as dt_time
++        t = dt_time(12, 0, 0)
++        # Using source_tz should set the base 'now' to that timezone
++        result = self.factory.get(t, source_tz='US/Pacific')
++        assert result.tzinfo == tz.gettz('US/Pacific')
++        assert result.hour == 12
++        
++        # Check that it's actually today's date
++        from arrow.factory import ArrowFactory
++        now = ArrowFactory().now('US/Pacific')
++        assert result.year == now.year
++        assert result.month == now.month
++        assert result.day == now.day

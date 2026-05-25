@@ -1,0 +1,12 @@
+diff --git a/tests/test_monitor.py b/tests/test_monitor.py
+index dcb0adb6..e143d544 100644
+--- a/tests/test_monitor.py
++++ b/tests/test_monitor.py
+@@ -34,6 +34,7 @@ def __init__(self,
+             "single_line": single_line,
+             "fd": False,
+             "channel": 'vcan0',
++            "filter_regex": '',
+         }
+ 
+         if legacy_args:

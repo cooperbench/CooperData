@@ -1,0 +1,58 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "delimitedList() should accept a keyword-only argument stopOn.",
+      "is_pinned": true,
+      "evidence": "test_gap1_stopOn_keyword_only asserts TypeError when stopOn is passed positionally.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This parameter should take a pyparsing expression.",
+      "is_pinned": true,
+      "evidence": "test_delimited_list_with_stop_on uses pp.Literal(\"STOP\") as the stopOn argument.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If this expression is encountered during parsing, the list should terminate and return the tokens matched up to that point.",
+      "is_pinned": true,
+      "evidence": "test_delimited_list_with_stop_on asserts that [\"a\", \"b\"] is returned for input \"a,b,STOP\".",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The check for stopOn should occur before matching each delimiter",
+      "is_pinned": true,
+      "evidence": "test_delimited_list_with_stop_on (case expr_stop_delim) verifies the list stops when the delimiter matches stopOn.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The check for stopOn should occur ... before matching each subsequent item in the list.",
+      "is_pinned": true,
+      "evidence": "test_delimited_list_with_stop_on (case expr_stop_early) verifies the list stops when the second item matches stopOn.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The string representation of the expression (the value used in setName()) should be updated to include (stopOn=...) when the parameter is provided.",
+      "is_pinned": true,
+      "evidence": "test_gap2_str_representation_with_stopOn verifies the exact string format including (stopOn='STOP').",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The implementation should support both the default behavior and the combine=True mode.",
+      "is_pinned": true,
+      "evidence": "test_delimited_list_with_stop_on tests both the default (list) output and the combine=True (string) output.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When combine is enabled, the returned expression should still be wrapped in Combine, producing a single string of matched tokens and delimiters up to the stop point.",
+      "is_pinned": true,
+      "evidence": "test_delimited_list_with_stop_on (case expr_comb) asserts that the result is a single string \"a,b\".",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 8,
+  "claims_pinned": 8,
+  "claims_unpinned": 0,
+  "cost": 0.06562655,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

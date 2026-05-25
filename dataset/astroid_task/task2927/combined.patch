@@ -1,0 +1,401 @@
+diff --git a/ChangeLog b/ChangeLog
+index 00619bd5..1a3247da 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -7,6 +7,10 @@ What's New in astroid 4.1.0?
+ ============================
+ Release date: TBA
+ 
++* Add support for equality constraints (``==``, ``!=``) in inference.
++  Closes pylint-dev/pylint#3632
++  Closes pylint-dev/pylint#3633
++
+ * Ensure ``ast.JoinedStr`` nodes are ``Uninferable`` when the ``ast.FormattedValue`` is
+   ``Uninferable``. This prevents ``unexpected-keyword-arg`` messages in Pylint
+   where the ``Uninferable`` string appeared in function arguments that were
+diff --git a/astroid/constraint.py b/astroid/constraint.py
+index 68f8248a..6f5e4987 100644
+--- a/astroid/constraint.py
++++ b/astroid/constraint.py
+@@ -11,8 +11,8 @@ from abc import ABC, abstractmethod
+ from collections.abc import Iterator
+ from typing import TYPE_CHECKING
+ 
+-from astroid import helpers, nodes, util
+-from astroid.exceptions import AstroidTypeError, InferenceError, MroError
++from astroid import helpers, nodes, util, bases
++from astroid.exceptions import AstroidTypeError, InferenceError, MroError, ResolveError
+ from astroid.typing import InferenceResult
+ 
+ if sys.version_info >= (3, 11):
+@@ -47,7 +47,7 @@ class Constraint(ABC):
+         """
+ 
+     @abstractmethod
+-    def satisfied_by(self, inferred: InferenceResult) -> bool:
++    def satisfied_by(self, value: InferenceResult) -> bool:
+         """Return True if this constraint is satisfied by the given inferred value."""
+ 
+ 
+@@ -76,14 +76,14 @@ class NoneConstraint(Constraint):
+ 
+         return None
+ 
+-    def satisfied_by(self, inferred: InferenceResult) -> bool:
++    def satisfied_by(self, value: InferenceResult) -> bool:
+         """Return True if this constraint is satisfied by the given inferred value."""
+         # Assume true if uninferable
+-        if inferred is util.Uninferable:
++        if value is util.Uninferable:
+             return True
+ 
+-        # Return the XOR of self.negate and matches(inferred, self.CONST_NONE)
+-        return self.negate ^ _matches(inferred, self.CONST_NONE)
++        # Return the XOR of self.negate and matches(value, self.CONST_NONE)
++        return self.negate ^ _matches(value, self.CONST_NONE)
+ 
+ 
+ class BooleanConstraint(Constraint):
+@@ -112,14 +112,14 @@ class BooleanConstraint(Constraint):
+ 
+         return None
+ 
+-    def satisfied_by(self, inferred: InferenceResult) -> bool:
++    def satisfied_by(self, value: InferenceResult) -> bool:
+         """Return True for uninferable results, or depending on negate flag:
+ 
+         - negate=False: satisfied if boolean value is True
+         - negate=True: satisfied if boolean value is False
+         """
+-        inferred_booleaness = inferred.bool_value()
+-        if inferred is util.Uninferable or inferred_booleaness is util.Uninferable:
++        inferred_booleaness = value.bool_value()
++        if value is util.Uninferable or inferred_booleaness is util.Uninferable:
+             return True
+ 
+         return self.negate ^ inferred_booleaness
+@@ -153,18 +153,18 @@ class TypeConstraint(Constraint):
+ 
+         return None
+ 
+-    def satisfied_by(self, inferred: InferenceResult) -> bool:
++    def satisfied_by(self, value: InferenceResult) -> bool:
+         """Return True for uninferable results, or depending on negate flag:
+ 
+-        - negate=False: satisfied when inferred is an instance of the checked types.
+-        - negate=True: satisfied when inferred is not an instance of the checked types.
++        - negate=False: satisfied when value is an instance of the checked types.
++        - negate=True: satisfied when value is not an instance of the checked types.
+         """
+-        if inferred is util.Uninferable:
++        if value is util.Uninferable:
+             return True
+ 
+         try:
+             types = helpers.class_or_tuple_to_container(self.classinfo)
+-            matches_checked_types = helpers.object_isinstance(inferred, types)
++            matches_checked_types = helpers.object_isinstance(value, types)
+ 
+             if matches_checked_types is util.Uninferable:
+                 return True
+@@ -174,6 +174,259 @@ class TypeConstraint(Constraint):
+             return True
+ 
+ 
++class EqualityConstraint(Constraint):
++    """Represents a "==" or "!=" constraint."""
++
++    def __init__(self, node: nodes.NodeNG, operand: nodes.NodeNG, negate: bool) -> None:
++        super().__init__(node=node, negate=negate)
++        self.operand = operand
++
++    @classmethod
++    def match(
++        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False
++    ) -> Self | None:
++        """Return a new constraint for node if expr matches one of these patterns:
++
++        - "node == operand" or "operand == node": use given negate value
++        - "node != operand" or "operand != node": flip negate value
++
++        Return None if no pattern matches.
++        """
++        if isinstance(expr, nodes.Compare) and len(expr.ops) == 1:
++            left = expr.left
++            op, right = expr.ops[0]
++            matches_left = _matches(left, node)
++
++            if op in {"==", "!="} and (matches_left or _matches(right, node)):
++                operand = right if matches_left else left
++                negate = (op == "==" and negate) or (op == "!=" and not negate)
++                return cls(node=node, operand=operand, negate=negate)
++
++        return None
++
++    def satisfied_by(self, value: InferenceResult) -> bool:
++        """Return True for uninferable/ambiguous results, or depending on negate flag:
++
++        - negate=False: satisfied when both operands are equal.
++        - negate=True: satisfied when both operands are not equal.
++
++        Only comparisons between constants and callables are supported.
++        """
++        if value is util.Uninferable:
++            return True
++
++        operand_inferred = util.safe_infer(self.operand)
++        if operand_inferred is util.Uninferable or operand_inferred is None:
++            return True
++
++        if isinstance(value, nodes.Const) and isinstance(
++            operand_inferred, nodes.Const
++        ):
++            return self.negate ^ (value.value == operand_inferred.value)
++
++        if value.callable() and operand_inferred.callable():
++            return self.negate ^ (value is operand_inferred)
++
++        return True
++
++
++class IdentityConstraint(Constraint):
++    """Represents an "is" or "is not" constraint."""
++
++    def __init__(self, node: nodes.NodeNG, operand: nodes.NodeNG, negate: bool) -> None:
++        super().__init__(node=node, negate=negate)
++        self.operand = operand
++
++    @classmethod
++    def match(
++        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False
++    ) -> Self | None:
++        """Return a new constraint for node if expr matches the "is" or "is not" pattern."""
++        if isinstance(expr, nodes.Compare) and len(expr.ops) == 1:
++            left = expr.left
++            op, right = expr.ops[0]
++            matches_left = _matches(left, node)
++            if op in {"is", "is not"} and (matches_left or _matches(right, node)):
++                operand = right if matches_left else left
++                # Avoid overlapping with NoneConstraint for clarity
++                if isinstance(operand, nodes.Const) and operand.value is None:
++                    return None
++                negate = (op == "is" and negate) or (op == "is not" and not negate)
++                return cls(node=node, operand=operand, negate=negate)
++        return None
++
++    def satisfied_by(self, value: InferenceResult) -> bool:
++        """Return True if the constraint is satisfied."""
++        if value is util.Uninferable:
++            return True
++        operand_inferred = util.safe_infer(self.operand)
++        if operand_inferred is util.Uninferable or operand_inferred is None:
++            return True
++        return self.negate ^ _matches(value, operand_inferred)
++
++
++class IssubclassConstraint(Constraint):
++    """Represents an "issubclass(x, y)" constraint."""
++
++    def __init__(
++        self, node: nodes.NodeNG, classinfo: nodes.NodeNG, negate: bool
++    ) -> None:
++        super().__init__(node=node, negate=negate)
++        self.classinfo = classinfo
++
++    @classmethod
++    def match(
++        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False
++    ) -> Self | None:
++        """Return a new constraint for node if expr matches "issubclass(x, y)"."""
++        if (
++            isinstance(expr, nodes.Call)
++            and isinstance(expr.func, nodes.Name)
++            and expr.func.name == "issubclass"
++            and not expr.keywords
++            and len(expr.args) == 2
++            and _matches(expr.args[0], node)
++        ):
++            return cls(node=node, classinfo=expr.args[1], negate=negate)
++        return None
++
++    def satisfied_by(self, value: InferenceResult) -> bool:
++        """Return True if the constraint is satisfied."""
++        if value is util.Uninferable:
++            return True
++        try:
++            types = helpers.class_or_tuple_to_container(self.classinfo)
++            matches_checked_types = helpers.object_issubclass(value, types)
++            if matches_checked_types is util.Uninferable:
++                return True
++            return self.negate ^ matches_checked_types
++        except (InferenceError, AstroidTypeError, MroError, TypeError):
++            return True
++
++
++class MembershipConstraint(Constraint):
++    """Represents an "in" or "not in" constraint."""
++
++    def __init__(self, node: nodes.NodeNG, container: nodes.NodeNG, negate: bool) -> None:
++        super().__init__(node=node, negate=negate)
++        self.container = container
++
++    @classmethod
++    def match(
++        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False
++    ) -> Self | None:
++        """Return a new constraint for node if expr matches "in" or "not in" pattern."""
++        if isinstance(expr, nodes.Compare) and len(expr.ops) == 1:
++            left = expr.left
++            op, right = expr.ops[0]
++            if op in {"in", "not in"} and _matches(left, node):
++                negate = (op == "in" and negate) or (op == "not in" and not negate)
++                return cls(node=node, container=right, negate=negate)
++        return None
++
++    def satisfied_by(self, value: InferenceResult) -> bool:
++        """Return True if the constraint is satisfied."""
++        if value is util.Uninferable:
++            return True
++
++        container_inferred = util.safe_infer(self.container)
++        if container_inferred is util.Uninferable or container_inferred is None:
++            return True
++
++        if isinstance(container_inferred, (nodes.List, nodes.Tuple, nodes.Set)):
++            for elt in container_inferred.elts:
++                elt_inferred = util.safe_infer(elt)
++                if elt_inferred is util.Uninferable:
++                    return True  # Unsure
++                if elt_inferred is not None and _matches(value, elt_inferred):
++                    return not self.negate
++            return self.negate
++
++        if isinstance(container_inferred, nodes.Dict):
++            for key, _ in container_inferred.items:
++                if key is None:
++                    return True  # Unsure about **kwargs
++                key_inferred = util.safe_infer(key)
++                if key_inferred is util.Uninferable:
++                    return True  # Unsure
++                if key_inferred is not None and _matches(value, key_inferred):
++                    return not self.negate
++            return self.negate
++
++        return True
++
++
++class AttributeConstraint(Constraint):
++    """Represents a "hasattr(x, 'attr')" or "not hasattr(x, 'attr')" constraint."""
++
++    def __init__(self, node: nodes.NodeNG, attr_name: str, negate: bool) -> None:
++        super().__init__(node=node, negate=negate)
++        self.attr_name = attr_name
++
++    @classmethod
++    def match(
++        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False
++    ) -> Self | None:
++        """Return a new constraint for node if expr matches "hasattr(x, 'attr')"."""
++        if (
++            isinstance(expr, nodes.Call)
++            and isinstance(expr.func, nodes.Name)
++            and expr.func.name == "hasattr"
++            and not expr.keywords
++            and len(expr.args) == 2
++            and _matches(expr.args[0], node)
++            and isinstance(expr.args[1], nodes.Const)
++            and isinstance(expr.args[1].value, str)
++        ):
++            return cls(node=node, attr_name=expr.args[1].value, negate=negate)
++        return None
++
++    def satisfied_by(self, value: InferenceResult) -> bool:
++        """Return True for uninferable results, or depending on negate flag:
++
++        - negate=False: satisfied when value has the specified attribute.
++        - negate=True: satisfied when value does not have the specified attribute.
++        """
++        if value is util.Uninferable:
++            return True
++        try:
++            value.getattr(self.attr_name)
++            has_attr = True
++        except (ResolveError, AttributeError):
++            has_attr = False
++        return self.negate ^ has_attr
++
++
++class CallableConstraint(Constraint):
++    """Represents a "callable(x)" or "not callable(x)" constraint."""
++
++    @classmethod
++    def match(
++        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False
++    ) -> Self | None:
++        """Return a new constraint for node if expr matches "callable(x)"."""
++        if (
++            isinstance(expr, nodes.Call)
++            and isinstance(expr.func, nodes.Name)
++            and expr.func.name == "callable"
++            and not expr.keywords
++            and len(expr.args) == 1
++            and _matches(expr.args[0], node)
++        ):
++            return cls(node=node, negate=negate)
++        return None
++
++    def satisfied_by(self, value: InferenceResult) -> bool:
++        """Return True for uninferable results, or depending on negate flag:
++
++        - negate=False: satisfied when value is callable.
++        - negate=True: satisfied when value is not callable.
++        """
++        if value is util.Uninferable:
++            return True
++        return self.negate ^ value.callable()
++
++
+ def get_constraints(
+     expr: _NameNodes, frame: nodes.LocalsDictNodeNG
+ ) -> dict[nodes.If | nodes.IfExp, set[Constraint]]:
+@@ -209,6 +462,12 @@ ALL_CONSTRAINT_CLASSES = frozenset(
+         NoneConstraint,
+         BooleanConstraint,
+         TypeConstraint,
++        EqualityConstraint,
++        IdentityConstraint,
++        IssubclassConstraint,
++        MembershipConstraint,
++        AttributeConstraint,
++        CallableConstraint,
+     )
+ )
+ """All supported constraint types."""
+@@ -222,6 +481,8 @@ def _matches(node1: nodes.NodeNG | bases.Proxy, node2: nodes.NodeNG) -> bool:
+         return node1.attrname == node2.attrname and _matches(node1.expr, node2.expr)
+     if isinstance(node1, nodes.Const) and isinstance(node2, nodes.Const):
+         return node1.value == node2.value
++    if node1 is node2:
++        return True
+ 
+     return False
+ 
+@@ -230,6 +491,18 @@ def _match_constraint(
+     node: _NameNodes, expr: nodes.NodeNG, invert: bool = False
+ ) -> Iterator[Constraint]:
+     """Yields all constraint patterns for node that match."""
++    if expr is None:
++        return
++    if isinstance(expr, nodes.UnaryOp) and expr.op == "not":
++        yield from _match_constraint(node, expr.operand, invert=not invert)
++        return
++
++    if isinstance(expr, nodes.BoolOp):
++        if (expr.op == "and" and not invert) or (expr.op == "or" and invert):
++            for value in expr.values:
++                yield from _match_constraint(node, value, invert)
++        return
++
+     for constraint_cls in ALL_CONSTRAINT_CLASSES:
+         constraint = constraint_cls.match(node, expr, invert)
+         if constraint:

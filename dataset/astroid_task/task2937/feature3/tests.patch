@@ -1,0 +1,76 @@
+diff --git a/tests/brain/test_random.py b/tests/brain/test_random.py
+new file mode 100644
+index 00000000..131667bd
+--- /dev/null
++++ b/tests/brain/test_random.py
+@@ -0,0 +1,70 @@
++# Licensed under the LGPL: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.en.html
++# For details: https://github.com/pylint-dev/astroid/blob/main/LICENSE
++# Copyright (c) https://github.com/pylint-dev/astroid/blob/main/CONTRIBUTORS.txt
++
++import unittest
++import random
++from astroid import builder, nodes, exceptions, util
++
++class RandomBrainTest(unittest.TestCase):
++    def test_randint_inference(self):
++        node = builder.extract_node("""
++            import random
++            random.randint(1, 1) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertEqual(inferred.value, 1)
++
++    def test_randint_range_inference(self):
++        node = builder.extract_node("""
++            import random
++            random.randint(1, 10) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertTrue(1 <= inferred.value <= 10)
++
++    def test_randrange_inference(self):
++        node = builder.extract_node("""
++            import random
++            random.randrange(1, 2) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertEqual(inferred.value, 1)
++
++    def test_randrange_single_arg(self):
++        node = builder.extract_node("""
++            import random
++            random.randrange(2, 3) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertEqual(inferred.value, 2)
++        
++    def test_randrange_step(self):
++        node = builder.extract_node("""
++            import random
++            random.randrange(1, 10, 2) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIn(inferred.value, [1, 3, 5, 7, 9])
++
++    def test_random_errors(self):
++        # Invalid arguments for randint (a > b)
++        node = builder.extract_node("""
++            import random
++            random.randint(10, 1) #@
++        """)
++        inferred = next(node.infer())
++        self.assertEqual(inferred, util.Uninferable)
++             
++    def test_random_invalid_types(self):
++        node = builder.extract_node("""
++            import random
++            random.randint("a", "b") #@
++        """)
++        inferred = next(node.infer())
++        self.assertEqual(inferred, util.Uninferable)

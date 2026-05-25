@@ -1,0 +1,22 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new template key `percent_fraction` should be added.",
+      "is_pinned": true,
+      "evidence": "progress_bar_percent_fraction uses `{percent_fraction}` in the template and asserts the output",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should render the current position of the bar as a fraction of the total length, formatted as a float with exactly two decimal places.",
+      "is_pinned": true,
+      "evidence": "progress_bar_percent_fraction asserts the output ends with '0.00', '0.40', and '1.00' at 0, 4/10, and 10/10 progress respectively",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 2,
+  "claims_pinned": 2,
+  "claims_unpinned": 0,
+  "cost": 0.021696,
+  "model": "gemini/gemini-3-pro-preview",
+  "error": null
+}

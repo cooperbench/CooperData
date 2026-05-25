@@ -1,0 +1,41 @@
+diff --git a/lib/core/settle.js b/lib/core/settle.js
+index 8629ad0..f70770e 100644
+--- a/lib/core/settle.js
++++ b/lib/core/settle.js
+@@ -12,17 +12,30 @@ import AxiosError from './AxiosError.js';
+  * @returns {object} The response.
+  */
+ export default function settle(resolve, reject, response) {
+-  const validateStatus = response.config.validateStatus;
++  const config = response.config || {};
++  const validateStatus = config.validateStatus;
+   if (!response.status || !validateStatus || validateStatus(response.status)) {
+     resolve(response);
+   } else {
++    const status = response.status;
++    const errorCodeMap = config.errorCodeMap;
++    let code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][
++      Math.floor(status / 100) - 4
++    ];
++
++    if (errorCodeMap) {
++      if (Object.prototype.hasOwnProperty.call(errorCodeMap, status)) {
++        code = errorCodeMap[status];
++      } else if (Object.prototype.hasOwnProperty.call(errorCodeMap, Math.floor(status / 100) + 'xx')) {
++        code = errorCodeMap[Math.floor(status / 100) + 'xx'];
++      }
++    }
++
+     reject(
+       new AxiosError(
+-        'Request failed with status code ' + response.status,
+-        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][
+-          Math.floor(response.status / 100) - 4
+-        ],
+-        response.config,
++        'Request failed with status code ' + status,
++        code,
++        config,
+         response.request,
+         response
+       )

@@ -1,0 +1,79 @@
+diff --git a/utils.go b/utils.go
+index 971e943..63f7a38 100644
+--- a/utils.go
++++ b/utils.go
+@@ -7,6 +7,7 @@ package gin
+ import (
+ 	"encoding/xml"
+ 	"math"
++	"net"
+ 	"net/http"
+ 	"os"
+ 	"path"
+@@ -19,6 +20,66 @@ import (
+ // BindKey indicates a default bind key.
+ const BindKey = "_gin-gonic/gin/bindkey"
+ 
++// localhostIP indicates the default localhost IP address.
++const localhostIP = "127.0.0.1"
++
++// localhostIPv6 indicates the default localhost IPv6 address.
++const localhostIPv6 = "::1"
++
++// IsLoopback reports whether the address is a loopback address.
++func IsLoopback(address string) bool {
++	for _, loopback := range GetLoopbackAddresses() {
++		if address == loopback && address != "" {
++			return true
++		}
++	}
++	return false
++}
++
++// GetLoopbackAddresses returns a list of loopback addresses.
++func GetLoopbackAddresses() []string {
++	loopbacks := []string{"127.0.0.1", "::1"}
++	if custom := os.Getenv("GIN_LOOPBACK_ADDRESSES"); custom != "" {
++		loopbacks = append(loopbacks, strings.Split(custom, ",")...)
++	}
++	return loopbacks
++}
++
++var interfaceAddrs = net.InterfaceAddrs
++
++// LocalIPsIPv4Only when set to true, GetLocalIPs will only return IPv4 addresses.
++var LocalIPsIPv4Only = false
++
++// GetLocalIPs returns a list of all non-loopback IP addresses for the machine.
++func GetLocalIPs() ([]string, error) {
++	var ips []string
++	addrs, err := interfaceAddrs()
++	if err != nil {
++		return nil, err
++	}
++	for _, addr := range addrs {
++		var ip net.IP
++		switch v := addr.(type) {
++		case *net.IPNet:
++			ip = v.IP
++		case *net.IPAddr:
++			ip = v.IP
++		}
++		if ip == nil {
++			continue
++		}
++		ipStr := ip.String()
++		if ipStr == "127.0.0.1" || ipStr == "::1" {
++			continue
++		}
++		if LocalIPsIPv4Only && ip.To4() == nil {
++			continue
++		}
++		ips = append(ips, ipStr)
++	}
++	return ips, nil
++}
++
+ // Bind is a helper function for given interface object and returns a Gin middleware.
+ func Bind(val any) HandlerFunc {
+ 	value := reflect.ValueOf(val)

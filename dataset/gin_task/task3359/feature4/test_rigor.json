@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The `Engine` struct should support a new field `TrustedProxyCheck`, which is a function with the signature `func(ip string) bool`.",
+      "is_pinned": true,
+      "evidence": "TestContextClientIPWithTrustedProxyCheck: assigns a function of the specified signature to the new Engine field.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When `TrustedProxyCheck` is defined, the engine should use it to determine if an IP address is trusted.",
+      "is_pinned": true,
+      "evidence": "TestContextClientIPWithTrustedProxyCheck: Case 3 and 4 verify the engine uses the check to identify trusted proxies.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "An IP should be considered trusted if it either matches the existing CIDR-based allowlist or if `TrustedProxyCheck` returns `true`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test verifying that an IP is still trusted if it matches the CIDR allowlist even when TrustedProxyCheck is defined but returns false for that IP."
+    },
+    {
+      "claim_from_md": "This check must be integrated into the `ClientIP()` resolution logic.",
+      "is_pinned": true,
+      "evidence": "TestContextClientIPWithTrustedProxyCheck: calls ClientIP() and asserts the result depends on the custom check.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the immediate `RemoteAddr` or intermediate IPs in headers like `X-Forwarded-For` are identified as trusted via this custom check, the engine should continue parsing the headers to find the original client IP.",
+      "is_pinned": true,
+      "evidence": "TestContextClientIPWithTrustedProxyCheck: Case 3 (RemoteAddr) and Case 4 (intermediate IPs) verify header parsing continues when the check returns true.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 4,
+  "claims_unpinned": 1,
+  "cost": 0.1913355,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

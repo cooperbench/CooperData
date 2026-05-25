@@ -1,0 +1,52 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/test_automatic_head.py b/tests/test_automatic_head.py\nnew file mode 100644\nindex 00000000..535e43b6\n--- /dev/null\n+++ b/tests/test_automatic_head.py\n@@ -0,0 +1,101 @@\n+import flask\n+\n+def test_automatic_head_default(app, client):\n+    @app.route(\"/get1\")\n+    def get():\n+        return \"OK\"\n+    \n+    rv = client.get(\"/get1\")\n+    assert rv.status_code == 200\n+    rv = client.head(\"/get1\")\n+    assert rv.status_code == 200\n+\n+def test_automatic_head_disabled(app, client):\n+    @app.route(\"/get2\", provide_automatic_head=False)\n+    def get():\n+        return \"OK\"\n+    \n+    rv = client.get(\"/get2\")\n+    assert rv.status_code == 200\n+    rv = client.head(\"/get2\")\n+    assert rv.status_code == 405\n+\n+def test_automatic_head_enabled_override_config(app, client):\n+    app.config[\"PROVIDE_AUTOMATIC_HEAD\"] = False\n+    \n+    @app.route(\"/get3\", provide_automatic_head=True)\n+    def get():\n+        return \"OK\"\n+    \n+    rv = client.get(\"/get3\")\n+    assert rv.status_code == 200\n+    rv = client.head(\"/get3\")\n+    assert rv.status_code == 200\n+\n+def test_automatic_head_attribute(app, client):\n+    def get():\n+        return \"OK\"\n+    get.provide_automatic_head = False\n+    app.add_url_rule(\"/get4\", view_func=get)\n+    \n+    rv = client.get(\"/get4\")\n+    assert rv.status_code == 200\n+    rv = client.head(\"/get4\")\n+    assert rv.status_code == 405\n+\n+def test_automatic_head_global_config(app, client):\n+    app.config[\"PROVIDE_AUTOMATIC_HEAD\"] = False\n+    \n+    @app.route(\"/get5\")\n+    def get():\n+        return \"OK\"\n+    \n+    rv = client.get(\"/get5\")\n+    assert rv.status_code == 200\n+    rv = client.head(\"/get5\")\n+    assert rv.status_code == 405\n+\n+def test_manual_head_not_removed(app, client):\n+    @app.route(\"/get6\", methods=[\"GET\", \"HEAD\"], provide_automatic_head=False)\n+    def get():\n+        return \"OK\"\n+    \n+    rv = client.get(\"/get6\")\n+    assert rv.status_code == 200\n+    rv = client.head(\"/get6\")\n+    assert rv.status_code == 200\n+\n+def test_automatic_head_no_get(app, client):\n+    # If GET is not present, HEAD should not be added even if provide_automatic_head is True\n+    @app.route(\"/post7\", methods=[\"POST\"], provide_automatic_head=True)\n+    def post():\n+        return \"OK\"\n+    \n+    rv = client.post(\"/post7\")\n+    assert rv.status_code == 200\n+    rv = client.head(\"/post7\")\n+    assert rv.status_code == 405\n+\n+def test_automatic_head_blueprint(app, client):\n+    bp = flask.Blueprint(\"bp\", __name__)\n+    @bp.route(\"/get8\", provide_automatic_head=False)\n+    def get():\n+        return \"OK\"\n+    app.register_blueprint(bp)\n+    \n+    rv = client.get(\"/get8\")\n+    assert rv.status_code == 200\n+    rv = client.head(\"/get8\")\n+    assert rv.status_code == 405\n+\n+def test_automatic_head_priority_arg_over_attr(app, client):\n+    def get_arg_over_attr():\n+        return \"OK\"\n+    get_arg_over_attr.provide_automatic_head = False\n+    # arg (True) should take precedence over attr (False)\n+    app.add_url_rule(\"/get_arg_over_attr\", view_func=get_arg_over_attr, provide_automatic_head=True)\n+    \n+    rv = client.get(\"/get_arg_over_attr\")\n+    assert rv.status_code == 200\n+    rv = client.head(\"/get_arg_over_attr\")\n+    assert rv.status_code == 200\n",
+  "agent_cost": 0.15912124999999996,
+  "agent_steps": 40,
+  "critic_cost": 0.042635,
+  "original_unpinned": 1,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 1,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "A new configuration key `PROVIDE_AUTOMATIC_HEAD` is added to the app, defaulting to `True`.",
+        "is_pinned": true,
+        "evidence": "test_automatic_head_default and test_automatic_head_global_config",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The `add_url_rule` method (and the `@app.route` decorator) now accepts a `provide_automatic_head` boolean parameter.",
+        "is_pinned": true,
+        "evidence": "test_automatic_head_disabled and test_automatic_head_priority_arg_over_attr",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The priority for determining if a route should automatically handle `HEAD` is: 1. The `provide_automatic_head` argument passed to the route registration. 2. The `provide_automatic_head` attribute on the view function. 3. The `PROVIDE_AUTOMATIC_HEAD` app configuration.",
+        "is_pinned": true,
+        "evidence": "test_automatic_head_priority_arg_over_attr (1 vs 2), test_automatic_head_enabled_override_config (1 vs 3), and test_automatic_head_attribute (2 vs 3)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If this setting is `True`, and the route handles `GET` but not `HEAD`, `HEAD` is added to the rule's methods.",
+        "is_pinned": true,
+        "evidence": "test_automatic_head_default and test_automatic_head_no_get",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If this setting is `False`, `HEAD` is removed from the rule's methods (unless it was explicitly included in the `methods` argument during registration).",
+        "is_pinned": true,
+        "evidence": "test_automatic_head_disabled and test_manual_head_not_removed",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 5,
+    "claims_pinned": 5,
+    "claims_unpinned": 0,
+    "cost": 0.042635,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The Command struct should include a new field, DefaultFlagCompletionFunc, which allows developers to define a global completion handler for the command's flags.",
+      "is_pinned": true,
+      "evidence": "TestDefaultFlagCompletion: verifies the field can be set on a Command instance and is subsequently utilized during completion.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a flag has a specific completion function registered (e.g., via RegisterFlagCompletionFunc), that function must be used.",
+      "is_pinned": true,
+      "evidence": "TestDefaultFlagCompletion: verifies that 'flag2' (with a specific completion) returns 'specific1' via both GetFlagCompletionByName and executeCommand.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If no specific function is registered for a flag, the command's DefaultFlagCompletionFunc should be used if it is defined.",
+      "is_pinned": true,
+      "evidence": "TestDefaultFlagCompletion: verifies that 'flag1' (with no specific completion) returns 'default1' via both GetFlagCompletionByName and executeCommand.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If neither is defined, the default shell completion behavior (usually file completion) remains.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test suite should verify that the internal completion engine (via executeCommand) still provides default shell completion behavior for flags when no specific or default completion functions are defined."
+    },
+    {
+      "claim_from_md": "This fallback logic should be respected by both the internal completion engine and the public GetFlagCompletionByName method.",
+      "is_pinned": true,
+      "evidence": "TestDefaultFlagCompletion: exercises both GetFlagCompletionByName and the internal engine (via executeCommand) to verify the priority logic for specific and default completions.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 4,
+  "claims_unpinned": 1,
+  "cost": 0.055208,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

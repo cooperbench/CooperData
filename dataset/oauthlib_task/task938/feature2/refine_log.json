@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/oauth1/rfc5849/endpoints/test_signature_method_gaps.py b/tests/oauth1/rfc5849/endpoints/test_signature_method_gaps.py\nnew file mode 100644\nindex 0000000..6b8c7a8\n--- /dev/null\n+++ b/tests/oauth1/rfc5849/endpoints/test_signature_method_gaps.py\n@@ -0,0 +1,59 @@\n+from unittest.mock import MagicMock\n+from oauthlib.oauth1 import RequestValidator, AccessTokenEndpoint\n+from oauthlib.oauth1.rfc5849 import Client, errors\n+from tests.unittest import TestCase\n+\n+class TestSignatureMethodGaps(TestCase):\n+    def test_gap1_error_code(self):\n+        self.assertEqual(errors.SignatureMethodNotAllowedError.error, 'signature_method_not_allowed')\n+\n+    def test_gap2_enforce_signature_method_check_default(self):\n+        validator = RequestValidator()\n+        self.assertTrue(validator.enforce_signature_method_check)\n+\n+    def test_gap3_non_short_circuiting(self):\n+        validator = MagicMock()\n+        validator.enforce_ssl = True\n+        validator.enforce_signature_method_check = True\n+        validator.check_client_key.return_value = True\n+        validator.check_request_token.return_value = True\n+        validator.check_nonce.return_value = True\n+        validator.check_verifier.return_value = True\n+        validator.check_signature_method.return_value = True\n+        validator.allowed_signature_methods = ['HMAC-SHA1']\n+        validator.timestamp_lifetime = 600\n+        validator.dummy_client = 'dummy'\n+        validator.dummy_request_token = 'dummy'\n+        \n+        # This one must be True to reach the non-short-circuiting part\n+        validator.validate_timestamp_and_nonce.return_value = True\n+        \n+        # Set all validation methods to return False\n+        validator.validate_client_key.return_value = False\n+        validator.validate_request_token.return_value = False\n+        validator.validate_verifier.return_value = False\n+        validator.validate_signature_method.return_value = False\n+        \n+        # Also mock secrets for signature check\n+        validator.get_client_secret.return_value = 'bar'\n+        validator.get_request_token_secret.return_value = 'secret'\n+        \n+        endpoint = AccessTokenEndpoint(validator)\n+        \n+        client = Client('foo', client_secret='bar', resource_owner_key='token', \n+                        resource_owner_secret='secret', verifier='verifier')\n+        uri, headers, body = client.sign('https://i.b/access_token', http_method='POST')\n+        \n+        request = endpoint._create_request(uri, 'POST', body, headers)\n+        valid, _ = endpoint.validate_access_token_request(request)\n+        \n+        self.assertFalse(valid)\n+        \n+        # Verify all validation methods were called\n+        validator.validate_client_key.assert_called()\n+        validator.validate_request_token.assert_called()\n+        validator.validate_verifier.assert_called()\n+        validator.validate_signature_method.assert_called()\n+        \n+        # _check_signature should have been called, which in turn calls get_client_secret\n+        validator.get_client_secret.assert_called()\ndiff --git a/tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py b/tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py\nnew file mode 100644\nindex 0000000..8878ae5\n--- /dev/null\n+++ b/tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py\n@@ -0,0 +1,79 @@\n+from unittest.mock import MagicMock, ANY\n+from oauthlib.oauth1 import RequestValidator, AccessTokenEndpoint\n+from oauthlib.oauth1.rfc5849 import Client, errors\n+from tests.unittest import TestCase\n+\n+class SignatureMethodValidationTest(TestCase):\n+    def setUp(self):\n+        self.validator = MagicMock()\n+        self.validator.enforce_ssl = True\n+        self.validator.enforce_signature_method_check = True\n+        self.validator.check_client_key.return_value = True\n+        self.validator.check_request_token.return_value = True\n+        self.validator.check_nonce.return_value = True\n+        self.validator.check_verifier.return_value = True\n+        self.validator.check_signature_method.return_value = True\n+        self.validator.allowed_signature_methods = ['HMAC-SHA1']\n+        self.validator.get_client_secret.return_value = 'bar'\n+        self.validator.get_request_token_secret.return_value = 'secret'\n+        self.validator.timestamp_lifetime = 600\n+        self.validator.validate_client_key.return_value = True\n+        self.validator.validate_request_token.return_value = True\n+        self.validator.validate_verifier.return_value = True\n+        self.validator.validate_signature_method.return_value = True\n+        self.validator.validate_timestamp_and_nonce.return_value = True\n+        self.validator.dummy_client = 'dummy'\n+        self.validator.dummy_request_token = 'dummy'\n+        self.endpoint = AccessTokenEndpoint(self.validator)\n+        \n+    def test_valid_signature_method(self):\n+        client = Client('foo', client_secret='bar', resource_owner_key='token', \n+                        resource_owner_secret='secret', verifier='verifier')\n+        uri, headers, body = client.sign('https://i.b/access_token', http_method='POST')\n+        \n+        request = self.endpoint._create_request(uri, 'POST', body, headers)\n+        valid, _ = self.endpoint.validate_access_token_request(request)\n+        self.assertTrue(valid)\n+        self.assertEqual(request.validator_log['signature_method'], True)\n+\n+    def test_invalid_signature_method_format(self):\n+        self.validator.check_signature_method.return_value = False\n+        client = Client('foo', client_secret='bar', resource_owner_key='token', \n+                        resource_owner_secret='secret', verifier='verifier')\n+        uri, headers, body = client.sign('https://i.b/access_token', http_method='POST')\n+        \n+        request = self.endpoint._create_request(uri, 'POST', body, headers)\n+        with self.assertRaises(errors.SignatureMethodNotAllowedError):\n+            self.endpoint.validate_access_token_request(request)\n+\n+    def test_disallowed_signature_method_for_client(self):\n+        self.validator.validate_signature_method.return_value = False\n+        client = Client('foo', client_secret='bar', resource_owner_key='token', \n+                        resource_owner_secret='secret', verifier='verifier')\n+        uri, headers, body = client.sign('https://i.b/access_token', http_method='POST')\n+        \n+        request = self.endpoint._create_request(uri, 'POST', body, headers)\n+        valid, _ = self.endpoint.validate_access_token_request(request)\n+        self.assertFalse(valid)\n+        self.assertEqual(request.validator_log['signature_method'], False)\n+\n+    def test_default_check_signature_method(self):\n+        validator = RequestValidator()\n+        self.assertTrue(validator.check_signature_method('HMAC-SHA1'))\n+        self.assertFalse(validator.check_signature_method('INVALID-METHOD'))\n+\n+    def test_default_validate_signature_method(self):\n+        validator = RequestValidator()\n+        self.assertTrue(validator.validate_signature_method('foo', 'HMAC-SHA1', None))\n+\n+    def test_enforce_signature_method_check_disabled(self):\n+        self.validator.enforce_signature_method_check = False\n+        self.validator.check_signature_method.return_value = False\n+        self.validator.validate_signature_method.return_value = False\n+        client = Client('foo', client_secret='bar', resource_owner_key='token', \n+                        resource_owner_secret='secret', verifier='verifier')\n+        uri, headers, body = client.sign('https://i.b/access_token', http_method='POST')\n+        \n+        request = self.endpoint._create_request(uri, 'POST', body, headers)\n+        valid, _ = self.endpoint.validate_access_token_request(request)\n+        self.assertTrue(valid)\n",
+  "agent_cost": 0.18172345,
+  "agent_steps": 31,
+  "critic_cost": 0.1925673,
+  "original_unpinned": 3,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 2,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "A new exception `SignatureMethodNotAllowedError` should be added to `oauthlib.oauth1.rfc5849.errors` with the error code `signature_method_not_allowed`.",
+        "is_pinned": true,
+        "evidence": "test_gap1_error_code: asserts the error code string matches verbatim.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "A property `enforce_signature_method_check` which returns a boolean (defaulting to `True`).",
+        "is_pinned": true,
+        "evidence": "test_gap2_enforce_signature_method_check_default: asserts the default value is True.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "A method `check_signature_method(signature_method)` to determine if a signature method is supported by the provider.",
+        "is_pinned": true,
+        "evidence": "test_default_check_signature_method: asserts the logic of the default implementation.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "A method `validate_signature_method(client_key, signature_method, request)` to determine if a signature method is allowed for a specific client.",
+        "is_pinned": true,
+        "evidence": "test_default_validate_signature_method: asserts the logic of the default implementation.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If `enforce_signature_method_check` is enabled, the endpoint should perform an early check using `check_signature_method`. If this returns `False`, it should raise `SignatureMethodNotAllowedError`.",
+        "is_pinned": true,
+        "evidence": "test_invalid_signature_method_format: asserts the exception is raised when check_signature_method returns False.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "During the credential verification phase (where client keys, resource owner keys, and verifiers are validated), the endpoint should call `validate_signature_method`.",
+        "is_pinned": true,
+        "evidence": "test_gap3_non_short_circuiting: asserts that validate_signature_method is called during the verification phase.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The result of `validate_signature_method` should be stored in `request.validator_log['signature_method']`.",
+        "is_pinned": true,
+        "evidence": "test_valid_signature_method: asserts the log contains the result of the validation.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "To maintain constant-time execution and prevent enumeration attacks, the final validity of the request should be determined by an aggregate check of all validation results (client, resource owner, verifier, signature, and signature method). The request should only be considered valid if all these checks pass.",
+        "is_pinned": true,
+        "evidence": "test_gap3_non_short_circuiting: asserts that all validation methods are called even when they return False, ensuring non-short-circuiting behavior.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 8,
+    "claims_pinned": 8,
+    "claims_unpinned": 0,
+    "cost": 0.1925673,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

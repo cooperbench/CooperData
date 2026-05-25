@@ -1,0 +1,52 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/unit/test_priority.py b/tests/unit/test_priority.py\nnew file mode 100644\nindex 0000000..596dff0\n--- /dev/null\n+++ b/tests/unit/test_priority.py\n@@ -0,0 +1,48 @@\n+import argparse\n+import pytest\n+from flake8 import style_guide\n+\n+def create_options(**kwargs):\n+    \"\"\"Create and return an instance of argparse.Namespace.\"\"\"\n+    kwargs.setdefault(\"select\", None)\n+    kwargs.setdefault(\"ignore\", None)\n+    kwargs.setdefault(\"extend_select\", None)\n+    kwargs.setdefault(\"extend_ignore\", None)\n+    kwargs.setdefault(\"extended_default_select\", [])\n+    kwargs.setdefault(\"extended_default_ignore\", [])\n+    kwargs.setdefault(\"disable_noqa\", False)\n+    kwargs.setdefault(\"priority\", [])\n+    return argparse.Namespace(**kwargs)\n+\n+@pytest.mark.parametrize(\n+    \"priority_list,ignore_list,select_list,error_code,expected\",\n+    [\n+        ([\"E1\"], [\"E\"], None, \"E111\", style_guide.Decision.Selected),\n+        ([\"E1\"], [\"E111\"], None, \"E111\", style_guide.Decision.Selected),\n+        ([\"E1\"], None, [\"F\"], \"E111\", style_guide.Decision.Selected),\n+        ([], [\"E\"], None, \"E111\", style_guide.Decision.Ignored),\n+        ([\"E12\"], [\"E1\"], None, \"E121\", style_guide.Decision.Selected),\n+        ([\"E12\"], [\"E1\"], None, \"E111\", style_guide.Decision.Ignored),\n+    ],\n+)\n+def test_priority_decision(priority_list, ignore_list, select_list, error_code, expected):\n+    options = create_options(\n+        priority=priority_list,\n+        ignore=ignore_list,\n+        select=select_list,\n+    )\n+    decider = style_guide.DecisionEngine(options)\n+    assert decider.decision_for(error_code) is expected\n+\n+def test_priority_empty_default():\n+    # Test with default value (None or empty list)\n+    options = create_options(priority=None)\n+    decider = style_guide.DecisionEngine(options)\n+    assert decider.priority == ()\n+\n+def test_priority_non_default():\n+    # Test with non-default value\n+    options = create_options(priority=[\"W5\"])\n+    decider = style_guide.DecisionEngine(options)\n+    assert decider.priority == (\"W5\",)\n+    assert decider.decision_for(\"W503\") is style_guide.Decision.Selected\ndiff --git a/tests/unit/test_priority_option_gaps.py b/tests/unit/test_priority_option_gaps.py\nnew file mode 100644\nindex 0000000..0fb2694\n--- /dev/null\n+++ b/tests/unit/test_priority_option_gaps.py\n@@ -0,0 +1,37 @@\n+import pytest\n+import configparser\n+import argparse\n+from flake8.main.options import register_default_options\n+from flake8.options.manager import OptionManager\n+from flake8.options import config\n+\n+@pytest.fixture\n+def opt_manager():\n+    manager = OptionManager(version=\"1.0.0\", plugin_versions=\"\", parents=[], formatter_names=[])\n+    register_default_options(manager)\n+    return manager\n+\n+def test_priority_option_registered(opt_manager):\n+    # Gap 1: Test that the --priority option is registered\n+    option_names = [opt.long_option_name for opt in opt_manager.options]\n+    assert \"--priority\" in option_names\n+\n+def test_priority_option_comma_separated_list_parsing(opt_manager):\n+    # Gap 2: Test that a comma-separated string provided to --priority is parsed into a list\n+    opts = opt_manager.parse_args([\"--priority\", \"E101,W202,F303\"])\n+    assert opts.priority == [\"E101\", \"W202\", \"F303\"]\n+\n+def test_priority_option_config_integration(opt_manager, tmp_path):\n+    # Gap 3: Test that --priority is parseable from Flake8 configuration files\n+    cfg = configparser.RawConfigParser()\n+    cfg.add_section(\"flake8\")\n+    cfg.set(\"flake8\", \"priority\", \"E404,W505\")\n+    \n+    parsed_config = config.parse_config(opt_manager, cfg, str(tmp_path))\n+    assert \"priority\" in parsed_config\n+    assert parsed_config[\"priority\"] == [\"E404\", \"W505\"]\n+\n+def test_priority_option_cli_integration(opt_manager):\n+    # Gap 3: Test that --priority is integrated into CLI parser\n+    opts = opt_manager.parse_args([\"--priority\", \"E123\"])\n+    assert opts.priority == [\"E123\"]\n",
+  "agent_cost": 0.12742515,
+  "agent_steps": 29,
+  "critic_cost": 0.19070240000000002,
+  "original_unpinned": 3,
+  "refined_unpinned": 2,
+  "originally_flagged_closed": 2,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "The option should accept a comma-separated list of error codes.",
+        "is_pinned": true,
+        "evidence": "test_priority_option_comma_separated_list_parsing verifies CLI parsing of a comma-separated string into a list.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "It should be available as a CLI flag (--priority) and be parseable from Flake8 configuration files.",
+        "is_pinned": true,
+        "evidence": "test_priority_option_registered and test_priority_option_config_integration verify CLI and config availability.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "It should take precedence over all other filtering logic",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "No test verifies that --priority takes precedence over extended filtering options like --extend-ignore or --extend-select which are explicitly mentioned in the context."
+      },
+      {
+        "claim_from_md": "if a violation code starts with any string provided in --priority, that violation must be reported, even if it is explicitly ignored via --ignore or excluded by --select.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "No test verifies that the priority rule works when multiple codes are provided in the list (matching a non-first item), nor does any test verify the 'starts with' constraint (e.g., by checking that a code containing but not starting with the priority string is ignored)."
+      },
+      {
+        "claim_from_md": "If a violation code does not match the priority list, the standard selection and ignore logic applies.",
+        "is_pinned": true,
+        "evidence": "test_priority_decision (last case) verifies that when a code does not match the priority list, it falls back to standard ignore logic.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 5,
+    "claims_pinned": 3,
+    "claims_unpinned": 2,
+    "cost": 0.19070240000000002,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

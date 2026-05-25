@@ -1,0 +1,149 @@
+diff --git a/tests/test_errors.py b/tests/test_errors.py
+new file mode 100644
+index 0000000..dc6df12
+--- /dev/null
++++ b/tests/test_errors.py
+@@ -0,0 +1,143 @@
++import unittest
++from unittest.mock import MagicMock, patch, AsyncMock
++import requests
++import tweepy
++from tweepy.errors import HTTPException, TooManyRequests
++
++class TestHTTPExceptionAttributes(unittest.TestCase):
++    def test_http_exception_response_json_attribute(self):
++        response = MagicMock(spec=requests.Response)
++        response.status_code = 400
++        response.reason = "Bad Request"
++        response.headers = {}
++        response_json = {"errors": [{"code": 32, "message": "Error"}], "extra": "info"}
++        response.json.return_value = response_json
++        
++        exc = HTTPException(response, response_json=response_json)
++        self.assertEqual(exc.response_json, response_json)
++        self.assertEqual(exc.response_json["extra"], "info")
++
++    def test_http_exception_rate_limit_attributes(self):
++        response = MagicMock(spec=requests.Response)
++        response.status_code = 429
++        response.reason = "Too Many Requests"
++        response.headers = {
++            "x-rate-limit-limit": "100",
++            "x-rate-limit-remaining": "0",
++            "x-rate-limit-reset": "1600000000"
++        }
++        response_json = {"errors": [{"code": 88, "message": "Rate limit exceeded"}]}
++        response.json.return_value = response_json
++        
++        exc = TooManyRequests(response, response_json=response_json)
++        self.assertEqual(exc.rate_limit_limit, 100)
++        self.assertEqual(exc.rate_limit_remaining, 0)
++        self.assertEqual(exc.rate_limit_reset, 1600000000)
++
++    def test_http_exception_partial_rate_limit_headers(self):
++        response = MagicMock(spec=requests.Response)
++        response.status_code = 403
++        response.reason = "Forbidden"
++        response.headers = {
++            "x-rate-limit-limit": "15",
++            # missing remaining and reset
++        }
++        response.json.return_value = {}
++        
++        exc = HTTPException(response)
++        self.assertEqual(exc.rate_limit_limit, 15)
++        self.assertIsNone(exc.rate_limit_remaining)
++        self.assertIsNone(exc.rate_limit_reset)
++
++    def test_http_exception_invalid_rate_limit_headers(self):
++        response = MagicMock(spec=requests.Response)
++        response.status_code = 200
++        response.reason = "OK"
++        response.headers = {
++            "x-rate-limit-limit": "invalid",
++            "x-rate-limit-reset": "also-invalid"
++        }
++        response.json.return_value = {}
++        
++        exc = HTTPException(response)
++        self.assertIsNone(exc.rate_limit_limit)
++        self.assertIsNone(exc.rate_limit_reset)
++
++class TestExceptionIntegration(unittest.TestCase):
++    @patch('requests.Session.request')
++    def test_api_raises_with_rate_limit_info(self, mock_request):
++        mock_resp = MagicMock(spec=requests.Response)
++        mock_resp.status_code = 429
++        mock_resp.reason = "Too Many Requests"
++        mock_resp.headers = {
++            "x-rate-limit-limit": "15",
++            "x-rate-limit-remaining": "0",
++            "x-rate-limit-reset": "1600000000"
++        }
++        mock_resp.json.return_value = {"errors": [{"code": 88, "message": "Rate limit exceeded"}]}
++        mock_request.return_value = mock_resp
++        
++        api = tweepy.API(MagicMock())
++        try:
++            api.home_timeline()
++        except TooManyRequests as e:
++            self.assertEqual(e.rate_limit_limit, 15)
++            self.assertEqual(e.rate_limit_remaining, 0)
++            self.assertEqual(e.rate_limit_reset, 1600000000)
++        else:
++            self.fail("TooManyRequests not raised")
++
++    @patch('requests.Session.request')
++    def test_client_raises_with_rate_limit_info(self, mock_request):
++        mock_resp = MagicMock(spec=requests.Response)
++        mock_resp.status_code = 429
++        mock_resp.reason = "Too Many Requests"
++        mock_resp.headers = {
++            "x-rate-limit-limit": "10",
++            "x-rate-limit-remaining": "0",
++            "x-rate-limit-reset": "1700000000"
++        }
++        mock_resp.json.return_value = {"errors": [{"detail": "Rate limit exceeded"}]}
++        mock_resp.__enter__.return_value = mock_resp
++        mock_request.return_value = mock_resp
++        
++        client = tweepy.Client("bearer_token", wait_on_rate_limit=False)
++        try:
++            client.get_tweet(123)
++        except TooManyRequests as e:
++            self.assertEqual(e.rate_limit_limit, 10)
++            self.assertEqual(e.rate_limit_remaining, 0)
++            self.assertEqual(e.rate_limit_reset, 1700000000)
++        else:
++            self.fail("TooManyRequests not raised")
++
++from tweepy.asynchronous import AsyncClient
++
++class TestAsyncExceptionIntegration(unittest.IsolatedAsyncioTestCase):
++    @patch('aiohttp.ClientSession.request')
++    async def test_async_client_raises_with_rate_limit_info(self, mock_request):
++        mock_resp = AsyncMock()
++        mock_resp.status = 429
++        mock_resp.reason = "Too Many Requests"
++        mock_resp.headers = {
++            "x-rate-limit-limit": "10",
++            "x-rate-limit-remaining": "0",
++            "x-rate-limit-reset": "1800000000"
++        }
++        mock_resp.json.return_value = {"errors": [{"detail": "Rate limit exceeded"}]}
++        mock_resp.read.return_value = b""
++        
++        # mock_request.return_value is the context manager
++        cm = MagicMock()
++        cm.__aenter__.return_value = mock_resp
++        mock_request.return_value = cm
++        
++        client = AsyncClient("bearer_token", wait_on_rate_limit=False)
++        try:
++            await client.get_tweet(123)
++        except TooManyRequests as e:
++            self.assertEqual(e.rate_limit_limit, 10)
++            self.assertEqual(e.rate_limit_remaining, 0)
++            self.assertEqual(e.rate_limit_reset, 1800000000)
++        else:
++            self.fail("TooManyRequests not raised")

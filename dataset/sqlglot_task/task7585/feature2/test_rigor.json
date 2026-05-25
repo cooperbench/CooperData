@@ -1,0 +1,34 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The ApproxQuantile expression should be updated to include a continuous boolean argument in its arg_types.",
+      "is_pinned": true,
+      "evidence": "test_approx_percentile: construction of ApproxQuantile with continuous=True/False and subsequent SQL generation would fail to produce the correct function name if the argument was not registered in arg_types.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The parser should be updated to handle the APPROXIMATE keyword when followed by PERCENTILE_CONT or PERCENTILE_DISC inside a WITHIN GROUP clause.",
+      "is_pinned": true,
+      "evidence": "test_approx_percentile: validate_all verifies that Redshift SQL strings containing APPROXIMATE PERCENTILE_CONT/DISC are correctly parsed.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "These should be mapped to an ApproxQuantile expression where the this argument is the column from the ORDER BY clause, the quantile is the function argument, and continuous is set based on the specific function used.",
+      "is_pinned": true,
+      "evidence": "test_approx_percentile: validate_all ensures that the parsed components (column, quantile, and distribution type) are correctly preserved and round-tripped.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The generator should be updated to produce the APPROXIMATE <FUNC>(<QUANTILE>) WITHIN GROUP (ORDER BY <COLUMN>) syntax when encountering an ApproxQuantile expression.",
+      "is_pinned": true,
+      "evidence": "test_approx_percentile: explicit assertions on expr.sql(\"redshift\") for both continuous and discrete ApproxQuantile expressions verify the generated syntax.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 4,
+  "claims_pinned": 4,
+  "claims_unpinned": 0,
+  "cost": 0.017521500000000002,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -1,0 +1,38 @@
+diff --git a/tests/test_unit.py b/tests/test_unit.py
+index e633d64..06999f5 100644
+--- a/tests/test_unit.py
++++ b/tests/test_unit.py
+@@ -8432,3 +8432,33 @@ default_suite_context = ppt.reset_pyparsing_context().save()
+ pp.ParserElement.enable_left_recursion()
+ recursion_suite_context = ppt.reset_pyparsing_context().save()
+ default_suite_context.restore()
++
++class TestCloseMatchEnhancements(TestCase):
++    def testCloseMatchSimilarity(self):
++        import pyparsing as pp
++        def my_sim(s1, s2):
++            matches = sum(1 for a, b in zip(s1, s2) if a == b)
++            return matches / len(s1)
++
++        # Test with default min_similarity (0.7)
++        cm = pp.CloseMatch("ATCATCGAATGGA", similarity_func=my_sim)
++        
++        # 13 chars. 2 mismatches -> score 11/13 = 0.846 >= 0.7, should match
++        res = cm.parse_string("ATCAXXGAATGGA")
++        self.assertEqual(res[0], "ATCAXXGAATGGA")
++        
++        # 4 mismatches -> score 9/13 = 0.692 < 0.7, should fail
++        with self.assertRaises(pp.ParseException):
++            cm.parse_string("ATCAXXGAATGXX")
++
++        # Test with custom min_similarity (0.6)
++        cm2 = pp.CloseMatch("ATCATCGAATGGA", similarity_func=my_sim, min_similarity=0.6)
++        # 4 mismatches -> score 0.692 >= 0.6, should match
++        res2 = cm2.parse_string("ATCAXXGAATGXX")
++        self.assertEqual(res2[0], "ATCAXXGAATGXX")
++        
++        # Test edge case: perfect match
++        cm3 = pp.CloseMatch("ABC", similarity_func=my_sim, min_similarity=1.0)
++        cm3.parse_string("ABC")
++        with self.assertRaises(pp.ParseException):
++            cm3.parse_string("ABD")

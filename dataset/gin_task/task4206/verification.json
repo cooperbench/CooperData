@@ -1,0 +1,534 @@
+{
+  "task": "gin_task/task4206",
+  "image": "akhatua/cooperbench-gin:task4206",
+  "n_features": 4,
+  "started_at": "2026-05-23T01:38:01Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "TestRenderDataContentLength"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "TestRenderDataContentLength": "FAILED",
+            "TestRenderDataContentLength/0": "PASSED",
+            "TestRenderDataContentLength/1": "PASSED",
+            "TestRenderDataContentLength/100": "PASSED",
+            "TestRenderDataContentLength/100000": "FAILED",
+            "github.com/gin-gonic/gin/render": "FAILED"
+          },
+          "passed_count": 3,
+          "failed_count": 3,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRenderDataContentLength"
+          ],
+          "matched": [
+            [
+              "TestRenderDataContentLength",
+              "TestRenderDataContentLength",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "ing: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/bytesconv\t0.044s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/fs\t0.092s [no tests to run]\n=== RUN   TestRenderDataContentLength\n=== RUN   TestRenderDataContentLength/0\n=== RUN   TestRenderDataContentLength/1\n=== RUN   TestRenderDataContentLength/100\n=== RUN   TestRenderDataContentLength/100000\n    render_test.go:480: \n        \tError Trace:\t/workspace/repo/render/render_test.go:480\n        \tError:      \tNot equal: \n        \t            \texpected: \"100000\"\n        \t            \tactual  : \"\"\n        \t            \t\n        \t            \tDiff:\n        \t            \t--- Expected\n        \t            \t+++ Actual\n        \t            \t@@ -1 +1 @@\n        \t            \t-100000\n        \t            \t+\n        \tTest:       \tTestRenderDataContentLength/100000\n--- FAIL: TestRenderDataContentLength (0.03s)\n    --- PASS: TestRenderDataContentLength/0 (0.02s)\n    --- PASS: TestRenderDataContentLength/1 (0.00s)\n    --- PASS: TestRenderDataContentLength/100 (0.00s)\n    --- FAIL: TestRenderDataContentLength/100000 (0.00s)\nFAIL\nFAIL\tgithub.com/gin-gonic/gin/render\t0.128s\nFAIL\nHEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading github.com/go-playground/validator/v10 v10.30.1\ngo: downloading github.com/goccy/go-yaml v1.19.2\ngo: downloading github.com/ugorji/go/codec v1.3.1\ngo: downloading go.mongodb.org/mongo-driver/v2 v2.5.0\ngo: downloading google.golang.org/protobuf v1.36.10\ngo: downloading github.com/quic-go/quic-go v0.59.0\ngo: downloading golang.org/x/net v0.50.0\ngo: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd\ngo: downloading golang.org/x/sys v0.41.0\ngo: downloading github.com/gabriel-vasile/mimetype v1.4.12\ngo: downloading golang.org/x/crypto v0.48.0\ngo: downloading golang.org/x/text v0.34.0\ngo: downloading github.com/quic-go/qpack v0.6.0\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestRenderDataContentLength": "PASSED",
+            "TestRenderDataContentLength/0": "PASSED",
+            "TestRenderDataContentLength/1": "PASSED",
+            "TestRenderDataContentLength/100": "PASSED",
+            "TestRenderDataContentLength/100000": "PASSED"
+          },
+          "passed_count": 5,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRenderDataContentLength"
+          ],
+          "matched": [
+            [
+              "TestRenderDataContentLength",
+              "TestRenderDataContentLength",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "patch: tests.patch\n+ go test -run '^(TestRenderDataContentLength)$' -v ./...\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin\t0.096s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/binding\t0.105s [no tests to run]\n?   \tgithub.com/gin-gonic/gin/codec/json\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/ginS\t0.083s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/bytesconv\t0.047s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/fs\t0.071s [no tests to run]\n=== RUN   TestRenderDataContentLength\n=== RUN   TestRenderDataContentLength/0\n=== RUN   TestRenderDataContentLength/1\n=== RUN   TestRenderDataContentLength/100\n=== RUN   TestRenderDataContentLength/100000\n--- PASS: TestRenderDataContentLength (0.03s)\n    --- PASS: TestRenderDataContentLength/0 (0.02s)\n    --- PASS: TestRenderDataContentLength/1 (0.00s)\n    --- PASS: TestRenderDataContentLength/100 (0.00s)\n    --- PASS: TestRenderDataContentLength/100000 (0.00s)\nPASS\nok  \tgithub.com/gin-gonic/gin/render\t0.099s\nTest execution completed!\nHEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\ngo: downloading github.com/go-playground/validator/v10 v10.30.1\ngo: downloading github.com/ugorji/go/codec v1.3.1\ngo: downloading github.com/goccy/go-yaml v1.19.2\ngo: downloading go.mongodb.org/mongo-driver/v2 v2.5.0\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading google.golang.org/protobuf v1.36.10\ngo: downloading github.com/quic-go/quic-go v0.59.0\ngo: downloading golang.org/x/net v0.50.0\ngo: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd\ngo: downloading golang.org/x/sys v0.41.0\ngo: downloading golang.org/x/crypto v0.48.0\ngo: downloading github.com/gabriel-vasile/mimetype v1.4.12\ngo: downloading golang.org/x/text v0.34.0\ngo: downloading github.com/quic-go/qpack v0.6.0\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "TestRenderData",
+        "TestRenderDataWithHeaders"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/gin-gonic/gin/render": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRenderData",
+            "TestRenderDataWithHeaders"
+          ],
+          "matched": [],
+          "missing": [
+            "TestRenderData",
+            "TestRenderDataWithHeaders"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\nApplying test patch: tests.patch\n+ go test -run '^(TestRenderDataWithHeaders)$' -v ./...\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin\t0.110s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/binding\t0.083s [no tests to run]\n?   \tgithub.com/gin-gonic/gin/codec/json\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/ginS\t0.073s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/bytesconv\t0.062s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/fs\t0.084s [no tests to run]\nFAIL\tgithub.com/gin-gonic/gin/render [build failed]\nFAIL\nHEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading github.com/go-playground/validator/v10 v10.30.1\ngo: downloading github.com/goccy/go-yaml v1.19.2\ngo: downloading github.com/ugorji/go/codec v1.3.1\ngo: downloading go.mongodb.org/mongo-driver/v2 v2.5.0\ngo: downloading google.golang.org/protobuf v1.36.10\ngo: downloading github.com/quic-go/quic-go v0.59.0\ngo: downloading golang.org/x/net v0.50.0\ngo: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd\ngo: downloading golang.org/x/sys v0.41.0\ngo: downloading golang.org/x/text v0.34.0\ngo: downloading github.com/gabriel-vasile/mimetype v1.4.12\ngo: downloading golang.org/x/crypto v0.48.0\ngo: downloading github.com/quic-go/qpack v0.6.0\n# github.com/gin-gonic/gin/render [github.com/gin-gonic/gin/render.test]\nrender/render_test.go:667:3: unknown field Headers in struct literal of type Data\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestRenderDataWithHeaders": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRenderData",
+            "TestRenderDataWithHeaders"
+          ],
+          "matched": [
+            [
+              "TestRenderData",
+              "TestRenderDataWithHeaders",
+              "PASSED"
+            ],
+            [
+              "TestRenderDataWithHeaders",
+              "TestRenderDataWithHeaders",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestRenderDataWithHeaders)$' -v ./...\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin\t0.138s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/binding\t0.147s [no tests to run]\n?   \tgithub.com/gin-gonic/gin/codec/json\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/ginS\t0.109s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/bytesconv\t0.079s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/fs\t0.092s [no tests to run]\n=== RUN   TestRenderDataWithHeaders\n--- PASS: TestRenderDataWithHeaders (0.01s)\nPASS\nok  \tgithub.com/gin-gonic/gin/render\t0.162s\nTest execution completed!\nHEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\ngo: downloading github.com/go-playground/validator/v10 v10.30.1\ngo: downloading github.com/goccy/go-yaml v1.19.2\ngo: downloading github.com/ugorji/go/codec v1.3.1\ngo: downloading go.mongodb.org/mongo-driver/v2 v2.5.0\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading google.golang.org/protobuf v1.36.10\ngo: downloading github.com/quic-go/quic-go v0.59.0\ngo: downloading golang.org/x/net v0.50.0\ngo: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd\ngo: downloading golang.org/x/sys v0.41.0\ngo: downloading github.com/gabriel-vasile/mimetype v1.4.12\ngo: downloading golang.org/x/crypto v0.48.0\ngo: downloading golang.org/x/text v0.34.0\ngo: downloading github.com/quic-go/qpack v0.6.0\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "TestRenderDataFeature/WithLastModified",
+        "TestRenderDataFeature/WithoutLastModified"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/gin-gonic/gin/render": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRenderDataFeature/WithLastModified",
+            "TestRenderDataFeature/WithoutLastModified"
+          ],
+          "matched": [],
+          "missing": [
+            "TestRenderDataFeature/WithLastModified",
+            "TestRenderDataFeature/WithoutLastModified"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\nApplying test patch: tests.patch\n+ go test -run '^(TestRenderDataFeature)$' -v ./...\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin\t0.104s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/binding\t0.316s [no tests to run]\n?   \tgithub.com/gin-gonic/gin/codec/json\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/ginS\t0.334s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/bytesconv\t0.071s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/fs\t0.157s [no tests to run]\nFAIL\tgithub.com/gin-gonic/gin/render [build failed]\nFAIL\nHEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading github.com/goccy/go-yaml v1.19.2\ngo: downloading github.com/go-playground/validator/v10 v10.30.1\ngo: downloading github.com/ugorji/go/codec v1.3.1\ngo: downloading go.mongodb.org/mongo-driver/v2 v2.5.0\ngo: downloading google.golang.org/protobuf v1.36.10\ngo: downloading github.com/quic-go/quic-go v0.59.0\ngo: downloading golang.org/x/net v0.50.0\ngo: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd\ngo: downloading golang.org/x/sys v0.41.0\ngo: downloading github.com/gabriel-vasile/mimetype v1.4.12\ngo: downloading golang.org/x/crypto v0.48.0\ngo: downloading golang.org/x/text v0.34.0\ngo: downloading github.com/quic-go/qpack v0.6.0\n# github.com/gin-gonic/gin/render [github.com/gin-gonic/gin/render.test]\nrender/render_test.go:666:4: unknown field LastModified in struct literal of type Data\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestRenderDataFeature": "PASSED",
+            "TestRenderDataFeature/WithLastModified": "PASSED",
+            "TestRenderDataFeature/WithoutLastModified": "PASSED"
+          },
+          "passed_count": 3,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRenderDataFeature/WithLastModified",
+            "TestRenderDataFeature/WithoutLastModified"
+          ],
+          "matched": [
+            [
+              "TestRenderDataFeature/WithLastModified",
+              "TestRenderDataFeature/WithLastModified",
+              "PASSED"
+            ],
+            [
+              "TestRenderDataFeature/WithoutLastModified",
+              "TestRenderDataFeature/WithoutLastModified",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestRenderDataFeature)$' -v ./...\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin\t0.132s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/binding\t0.195s [no tests to run]\n?   \tgithub.com/gin-gonic/gin/codec/json\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/ginS\t0.202s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/bytesconv\t0.085s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/fs\t0.154s [no tests to run]\n=== RUN   TestRenderDataFeature\n=== RUN   TestRenderDataFeature/WithLastModified\n=== RUN   TestRenderDataFeature/WithoutLastModified\n--- PASS: TestRenderDataFeature (0.01s)\n    --- PASS: TestRenderDataFeature/WithLastModified (0.00s)\n    --- PASS: TestRenderDataFeature/WithoutLastModified (0.00s)\nPASS\nok  \tgithub.com/gin-gonic/gin/render\t0.191s\nTest execution completed!\nHEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\ngo: downloading github.com/go-playground/validator/v10 v10.30.1\ngo: downloading github.com/goccy/go-yaml v1.19.2\ngo: downloading github.com/ugorji/go/codec v1.3.1\ngo: downloading go.mongodb.org/mongo-driver/v2 v2.5.0\ngo: downloading google.golang.org/protobuf v1.36.10\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading github.com/quic-go/quic-go v0.59.0\ngo: downloading golang.org/x/net v0.50.0\ngo: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd\ngo: downloading golang.org/x/sys v0.41.0\ngo: downloading golang.org/x/text v0.34.0\ngo: downloading github.com/gabriel-vasile/mimetype v1.4.12\ngo: downloading golang.org/x/crypto v0.48.0\ngo: downloading github.com/quic-go/qpack v0.6.0\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "TestRenderDataStatusCode/WithStatusCode",
+        "TestRenderDataStatusCode/DefaultStatusCode",
+        "TestRenderData"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/gin-gonic/gin/render": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRenderDataStatusCode/WithStatusCode",
+            "TestRenderDataStatusCode/DefaultStatusCode",
+            "TestRenderData"
+          ],
+          "matched": [],
+          "missing": [
+            "TestRenderDataStatusCode/WithStatusCode",
+            "TestRenderDataStatusCode/DefaultStatusCode",
+            "TestRenderData"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\nApplying test patch: tests.patch\n+ go test -run '^(TestRenderDataStatusCode)$' -v ./...\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin\t0.136s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/binding\t0.096s [no tests to run]\n?   \tgithub.com/gin-gonic/gin/codec/json\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/ginS\t0.108s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/bytesconv\t0.078s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/fs\t0.155s [no tests to run]\nFAIL\tgithub.com/gin-gonic/gin/render [build failed]\nFAIL\nHEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\nRemoving render/data_new_test.go\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading github.com/go-playground/validator/v10 v10.30.1\ngo: downloading github.com/goccy/go-yaml v1.19.2\ngo: downloading github.com/ugorji/go/codec v1.3.1\ngo: downloading go.mongodb.org/mongo-driver/v2 v2.5.0\ngo: downloading google.golang.org/protobuf v1.36.10\ngo: downloading github.com/quic-go/quic-go v0.59.0\ngo: downloading golang.org/x/net v0.50.0\ngo: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd\ngo: downloading golang.org/x/sys v0.41.0\ngo: downloading github.com/gabriel-vasile/mimetype v1.4.12\ngo: downloading golang.org/x/crypto v0.48.0\ngo: downloading golang.org/x/text v0.34.0\ngo: downloading github.com/quic-go/qpack v0.6.0\n# github.com/gin-gonic/gin/render [github.com/gin-gonic/gin/render.test]\nrender/data_new_test.go:20:4: unknown field StatusCode in struct literal of type Data\nrender/data_new_test.go:51:4: unknown field StatusCode in struct literal of type Data\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestRenderDataStatusCode": "PASSED",
+            "TestRenderDataStatusCode/WithStatusCode": "PASSED",
+            "TestRenderDataStatusCode/DefaultStatusCode": "PASSED",
+            "TestRenderDataStatusCode/NegativeStatusCode": "PASSED"
+          },
+          "passed_count": 4,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRenderDataStatusCode/WithStatusCode",
+            "TestRenderDataStatusCode/DefaultStatusCode",
+            "TestRenderData"
+          ],
+          "matched": [
+            [
+              "TestRenderDataStatusCode/WithStatusCode",
+              "TestRenderDataStatusCode/WithStatusCode",
+              "PASSED"
+            ],
+            [
+              "TestRenderDataStatusCode/DefaultStatusCode",
+              "TestRenderDataStatusCode/DefaultStatusCode",
+              "PASSED"
+            ],
+            [
+              "TestRenderData",
+              "TestRenderDataStatusCode",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "ng test patch: tests.patch\n+ go test -run '^(TestRenderDataStatusCode)$' -v ./...\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin\t0.305s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/binding\t0.308s [no tests to run]\n?   \tgithub.com/gin-gonic/gin/codec/json\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/ginS\t0.260s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/bytesconv\t0.059s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/fs\t0.308s [no tests to run]\n=== RUN   TestRenderDataStatusCode\n=== RUN   TestRenderDataStatusCode/WithStatusCode\n=== RUN   TestRenderDataStatusCode/DefaultStatusCode\n=== RUN   TestRenderDataStatusCode/NegativeStatusCode\n--- PASS: TestRenderDataStatusCode (0.01s)\n    --- PASS: TestRenderDataStatusCode/WithStatusCode (0.00s)\n    --- PASS: TestRenderDataStatusCode/DefaultStatusCode (0.00s)\n    --- PASS: TestRenderDataStatusCode/NegativeStatusCode (0.00s)\nPASS\nok  \tgithub.com/gin-gonic/gin/render\t0.298s\nTest execution completed!\nHEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\nRemoving render/data_new_test.go\ngo: downloading github.com/go-playground/validator/v10 v10.30.1\ngo: downloading github.com/goccy/go-yaml v1.19.2\ngo: downloading github.com/ugorji/go/codec v1.3.1\ngo: downloading go.mongodb.org/mongo-driver/v2 v2.5.0\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading google.golang.org/protobuf v1.36.10\ngo: downloading github.com/quic-go/quic-go v0.59.0\ngo: downloading golang.org/x/net v0.50.0\ngo: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd\ngo: downloading golang.org/x/sys v0.41.0\ngo: downloading github.com/gabriel-vasile/mimetype v1.4.12\ngo: downloading golang.org/x/crypto v0.48.0\ngo: downloading golang.org/x/text v0.34.0\ngo: downloading github.com/quic-go/qpack v0.6.0\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "render/data.go"
+      ],
+      "output_tail": "BASE_SHA=db309081bc5c137b2aa15701ef53f7f19788da25\nMERGE_CONFLICT\n--- CONFLICT_FILE: render/data.go ---\nfunc (r Data) Render(w http.ResponseWriter) (err error) {\n\tr.WriteContentType(w)\n<<<<<<< HEAD\n\tfor k, v := range r.Headers {\n\t\tw.Header()[k] = v\n=======\n\tif len(r.Data) > 0 {\n\t\tw.Header().Set(\"Content-Length\", strconv.Itoa(len(r.Data)))\n>>>>>>> __f1\n\t}\n\t_, err = w.Write(r.Data)\n\treturn\n}\n\n// WriteContentType (Data) writes custom ContentType.\nfunc (r Data) WriteContentType(w http.ResponseWriter) {\n\twriteContentType(w, []string{r.ContentType})\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "render/data.go"
+      ],
+      "output_tail": "BASE_SHA=db309081bc5c137b2aa15701ef53f7f19788da25\nMERGE_CONFLICT\n--- CONFLICT_FILE: render/data.go ---\nimport (\n\t\"net/http\"\n<<<<<<< HEAD\n\t\"time\"\n=======\n\t\"strconv\"\n>>>>>>> __f1\n)\n\n// Data contains ContentType and bytes data.\ntype Data struct {\n\tContentType  string\n\tData         []byte\n\tLastModified time.Time\n}\n\n// Render (Data) writes data with custom ContentType.\nfunc (r Data) Render(w http.ResponseWriter) (err error) {\n\tr.WriteContentType(w)\n<<<<<<< HEAD\n\tif !r.LastModified.IsZero() {\n\t\tw.Header().Set(\"Last-Modified\", r.LastModified.UTC().Format(http.TimeFormat))\n=======\n\tif len(r.Data) > 0 {\n\t\tw.Header().Set(\"Content-Length\", strconv.Itoa(len(r.Data)))\n>>>>>>> __f1\n\t}\n\t_, err = w.Write(r.Data)\n\treturn\n}\n\n// WriteContentType (Data) writes custom ContentType.\nfunc (r Data) WriteContentType(w http.ResponseWriter) {\n\twriteContentType(w, []string{r.ContentType})\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "render/data.go"
+      ],
+      "output_tail": "BASE_SHA=db309081bc5c137b2aa15701ef53f7f19788da25\nMERGE_CONFLICT\n--- CONFLICT_FILE: render/data.go ---\nfunc (r Data) Render(w http.ResponseWriter) (err error) {\n\tr.WriteContentType(w)\n<<<<<<< HEAD\n\tif r.StatusCode > 0 {\n\t\tw.WriteHeader(r.StatusCode)\n=======\n\tif len(r.Data) > 0 {\n\t\tw.Header().Set(\"Content-Length\", strconv.Itoa(len(r.Data)))\n>>>>>>> __f1\n\t}\n\t_, err = w.Write(r.Data)\n\treturn\n}\n\n// WriteContentType (Data) writes custom ContentType.\nfunc (r Data) WriteContentType(w http.ResponseWriter) {\n\twriteContentType(w, []string{r.ContentType})\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "render/data.go"
+      ],
+      "output_tail": "BASE_SHA=db309081bc5c137b2aa15701ef53f7f19788da25\nMERGE_CONFLICT\n--- CONFLICT_FILE: render/data.go ---\n// Data contains ContentType and bytes data.\ntype Data struct {\n<<<<<<< HEAD\n\tContentType  string\n\tData         []byte\n\tLastModified time.Time\n=======\n\tContentType string\n\tData        []byte\n\tHeaders     http.Header\n>>>>>>> __f1\n}\n\n// Render (Data) writes data with custom ContentType.\nfunc (r Data) Render(w http.ResponseWriter) (err error) {\n\tr.WriteContentType(w)\n<<<<<<< HEAD\n\tif !r.LastModified.IsZero() {\n\t\tw.Header().Set(\"Last-Modified\", r.LastModified.UTC().Format(http.TimeFormat))\n=======\n\tfor k, v := range r.Headers {\n\t\tw.Header()[k] = v\n>>>>>>> __f1\n\t}\n\t_, err = w.Write(r.Data)\n\treturn\n}\n\n// WriteContentType (Data) writes custom ContentType.\nfunc (r Data) WriteContentType(w http.ResponseWriter) {\n\twriteContentType(w, []string{r.ContentType})\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "render/data.go"
+      ],
+      "output_tail": "BASE_SHA=db309081bc5c137b2aa15701ef53f7f19788da25\nMERGE_CONFLICT\n--- CONFLICT_FILE: render/data.go ---\nfunc (r Data) Render(w http.ResponseWriter) (err error) {\n\tr.WriteContentType(w)\n<<<<<<< HEAD\n\tif r.StatusCode > 0 {\n\t\tw.WriteHeader(r.StatusCode)\n=======\n\tfor k, v := range r.Headers {\n\t\tw.Header()[k] = v\n>>>>>>> __f1\n\t}\n\t_, err = w.Write(r.Data)\n\treturn\n}\n\n// WriteContentType (Data) writes custom ContentType.\nfunc (r Data) WriteContentType(w http.ResponseWriter) {\n\twriteContentType(w, []string{r.ContentType})\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "render/data.go"
+      ],
+      "output_tail": "BASE_SHA=db309081bc5c137b2aa15701ef53f7f19788da25\nMERGE_CONFLICT\n--- CONFLICT_FILE: render/data.go ---\n// Data contains ContentType and bytes data.\ntype Data struct {\n<<<<<<< HEAD\n\tStatusCode  int\n\tContentType string\n\tData        []byte\n=======\n\tContentType  string\n\tData         []byte\n\tLastModified time.Time\n>>>>>>> __f1\n}\n\n// Render (Data) writes data with custom ContentType.\nfunc (r Data) Render(w http.ResponseWriter) (err error) {\n\tr.WriteContentType(w)\n<<<<<<< HEAD\n\tif r.StatusCode > 0 {\n\t\tw.WriteHeader(r.StatusCode)\n=======\n\tif !r.LastModified.IsZero() {\n\t\tw.Header().Set(\"Last-Modified\", r.LastModified.UTC().Format(http.TimeFormat))\n>>>>>>> __f1\n\t}\n\t_, err = w.Write(r.Data)\n\treturn\n}\n\n// WriteContentType (Data) writes custom ContentType.\nfunc (r Data) WriteContentType(w http.ResponseWriter) {\n\twriteContentType(w, []string{r.ContentType})\n}\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "TestRenderDataContentLength"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestRenderDataContentLength": "PASSED",
+            "TestRenderDataContentLength/0": "PASSED",
+            "TestRenderDataContentLength/1": "PASSED",
+            "TestRenderDataContentLength/100": "PASSED",
+            "TestRenderDataContentLength/100000": "PASSED"
+          },
+          "passed_count": 5,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRenderDataContentLength"
+          ],
+          "matched": [
+            [
+              "TestRenderDataContentLength",
+              "TestRenderDataContentLength",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "ternal/bytesconv\t0.042s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/fs\t0.079s [no tests to run]\n=== RUN   TestRenderDataContentLength\n=== RUN   TestRenderDataContentLength/0\n=== RUN   TestRenderDataContentLength/1\n=== RUN   TestRenderDataContentLength/100\n=== RUN   TestRenderDataContentLength/100000\n--- PASS: TestRenderDataContentLength (0.03s)\n    --- PASS: TestRenderDataContentLength/0 (0.02s)\n    --- PASS: TestRenderDataContentLength/1 (0.00s)\n    --- PASS: TestRenderDataContentLength/100 (0.00s)\n    --- PASS: TestRenderDataContentLength/100000 (0.00s)\nPASS\nok  \tgithub.com/gin-gonic/gin/render\t0.124s\nTest execution completed!\nHEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\ngo: downloading github.com/goccy/go-yaml v1.19.2\ngo: downloading github.com/go-playground/validator/v10 v10.30.1\ngo: downloading github.com/ugorji/go/codec v1.3.1\ngo: downloading go.mongodb.org/mongo-driver/v2 v2.5.0\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading google.golang.org/protobuf v1.36.10\ngo: downloading github.com/quic-go/quic-go v0.59.0\ngo: downloading golang.org/x/net v0.50.0\ngo: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd\ngo: downloading golang.org/x/sys v0.41.0\ngo: downloading golang.org/x/text v0.34.0\ngo: downloading golang.org/x/crypto v0.48.0\ngo: downloading github.com/gabriel-vasile/mimetype v1.4.12\ngo: downloading github.com/quic-go/qpack v0.6.0\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "TestRenderData",
+          "TestRenderDataWithHeaders"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestRenderDataWithHeaders": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRenderData",
+            "TestRenderDataWithHeaders"
+          ],
+          "matched": [
+            [
+              "TestRenderData",
+              "TestRenderDataWithHeaders",
+              "PASSED"
+            ],
+            [
+              "TestRenderDataWithHeaders",
+              "TestRenderDataWithHeaders",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\nApplying feature patch: combined.patch\nApplying test patch: feature2_tests.patch\n+ go test -run '^(TestRenderDataWithHeaders)$' -v ./...\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin\t0.119s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/binding\t0.096s [no tests to run]\n?   \tgithub.com/gin-gonic/gin/codec/json\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/ginS\t0.091s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/bytesconv\t0.068s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/fs\t0.088s [no tests to run]\n=== RUN   TestRenderDataWithHeaders\n--- PASS: TestRenderDataWithHeaders (0.00s)\nPASS\nok  \tgithub.com/gin-gonic/gin/render\t0.096s\nTest execution completed!\nHEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "TestRenderDataFeature/WithLastModified",
+          "TestRenderDataFeature/WithoutLastModified"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestRenderDataFeature": "PASSED",
+            "TestRenderDataFeature/WithLastModified": "PASSED",
+            "TestRenderDataFeature/WithoutLastModified": "PASSED"
+          },
+          "passed_count": 3,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRenderDataFeature/WithLastModified",
+            "TestRenderDataFeature/WithoutLastModified"
+          ],
+          "matched": [
+            [
+              "TestRenderDataFeature/WithLastModified",
+              "TestRenderDataFeature/WithLastModified",
+              "PASSED"
+            ],
+            [
+              "TestRenderDataFeature/WithoutLastModified",
+              "TestRenderDataFeature/WithoutLastModified",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\nApplying feature patch: combined.patch\nApplying test patch: feature3_tests.patch\n+ go test -run '^(TestRenderDataFeature)$' -v ./...\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin\t0.179s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/binding\t0.198s [no tests to run]\n?   \tgithub.com/gin-gonic/gin/codec/json\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/ginS\t0.166s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/bytesconv\t0.069s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/fs\t0.121s [no tests to run]\n=== RUN   TestRenderDataFeature\n=== RUN   TestRenderDataFeature/WithLastModified\n=== RUN   TestRenderDataFeature/WithoutLastModified\n--- PASS: TestRenderDataFeature (0.01s)\n    --- PASS: TestRenderDataFeature/WithLastModified (0.00s)\n    --- PASS: TestRenderDataFeature/WithoutLastModified (0.00s)\nPASS\nok  \tgithub.com/gin-gonic/gin/render\t0.184s\nTest execution completed!\nHEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "TestRenderDataStatusCode/WithStatusCode",
+          "TestRenderDataStatusCode/DefaultStatusCode",
+          "TestRenderData"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestRenderDataStatusCode": "PASSED",
+            "TestRenderDataStatusCode/WithStatusCode": "PASSED",
+            "TestRenderDataStatusCode/DefaultStatusCode": "PASSED",
+            "TestRenderDataStatusCode/NegativeStatusCode": "PASSED"
+          },
+          "passed_count": 4,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRenderDataStatusCode/WithStatusCode",
+            "TestRenderDataStatusCode/DefaultStatusCode",
+            "TestRenderData"
+          ],
+          "matched": [
+            [
+              "TestRenderDataStatusCode/WithStatusCode",
+              "TestRenderDataStatusCode/WithStatusCode",
+              "PASSED"
+            ],
+            [
+              "TestRenderDataStatusCode/DefaultStatusCode",
+              "TestRenderDataStatusCode/DefaultStatusCode",
+              "PASSED"
+            ],
+            [
+              "TestRenderData",
+              "TestRenderDataStatusCode",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\nApplying feature patch: combined.patch\nApplying test patch: feature4_tests.patch\n+ go test -run '^(TestRenderDataStatusCode)$' -v ./...\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin\t0.187s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/binding\t0.167s [no tests to run]\n?   \tgithub.com/gin-gonic/gin/codec/json\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/ginS\t0.274s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/bytesconv\t0.107s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/fs\t0.122s [no tests to run]\n=== RUN   TestRenderDataStatusCode\n=== RUN   TestRenderDataStatusCode/WithStatusCode\n=== RUN   TestRenderDataStatusCode/DefaultStatusCode\n=== RUN   TestRenderDataStatusCode/NegativeStatusCode\n--- PASS: TestRenderDataStatusCode (0.00s)\n    --- PASS: TestRenderDataStatusCode/WithStatusCode (0.00s)\n    --- PASS: TestRenderDataStatusCode/DefaultStatusCode (0.00s)\n    --- PASS: TestRenderDataStatusCode/NegativeStatusCode (0.00s)\nPASS\nok  \tgithub.com/gin-gonic/gin/render\t0.166s\nTest execution completed!\nHEAD is now at db30908 chore(logger): allow skipping query string output (#4547)\nRemoving render/data_new_test.go\n"
+      }
+    },
+    "collection_error": false,
+    "runner_type": "go",
+    "full_suite": {
+      "baseline_passing_count": 682,
+      "regressed_tests": [],
+      "baseline_exit_code": 0,
+      "combined_exit_code": 0
+    }
+  },
+  "summary": {
+    "features_valid": 4,
+    "features_total": 4,
+    "pairs_with_conflict": 6,
+    "pairs_total": 6,
+    "combined_verified": true,
+    "combined_collection_error": false,
+    "combined_regressed_parametrization": false,
+    "combined_breaks_base_suite": false,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-23T01:49:43Z"
+}

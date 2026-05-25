@@ -1,0 +1,28 @@
+diff --git a/tests/test_common.py b/tests/test_common.py
+index 7f0e35b..42944ce 100644
+--- a/tests/test_common.py
++++ b/tests/test_common.py
+@@ -161,6 +161,23 @@ class RequestTest(TestCase):
+     def test_dict_body(self):
+         r = Request(URI, body=PARAMS_DICT)
+         self.assertCountEqual(r.decoded_body, PARAMS_TWOTUPLE)
++    def test_audience_param(self):
++        # Default value
++        r = Request(URI)
++        self.assertIsNone(r.audience)
++
++        # Non-default value from query string
++        r2 = Request(URI + "?audience=https%3A%2F%2Fapi.example.com")
++        self.assertEqual(r2.audience, "https://api.example.com")
++
++        # Non-default value from body
++        r3 = Request(URI, http_method="POST",
++                    body="grant_type=authorization_code&audience=https%3A%2F%2Fapi.example.com")
++        self.assertEqual(r3.audience, "https://api.example.com")
++
++        # Multiple audience parameters
++        r4 = Request(URI + "?audience=aud1&audience=aud2")
++        self.assertEqual(r4.audience, "aud2")
+ 
+     def test_getattr_existing_attribute(self):
+         r = Request(URI, body='foo bar')

@@ -1,0 +1,52 @@
+diff --git a/tests/test_show_default_globally.py b/tests/test_show_default_globally.py
+new file mode 100644
+index 0000000..383dcc6
+--- /dev/null
++++ b/tests/test_show_default_globally.py
+@@ -0,0 +1,46 @@
++import click
++from click.testing import CliRunner
++
++def test_show_default_globally_default():
++    @click.command()
++    @click.option("--name", default="guest")
++    def cli(name):
++        pass
++
++    runner = CliRunner()
++    result = runner.invoke(cli, ["--help"])
++    assert "[default: guest]" not in result.output
++
++def test_show_default_globally_enabled():
++    @click.command(context_settings={"show_default_globally": True})
++    @click.option("--name", default="guest")
++    def cli(name):
++        pass
++
++    runner = CliRunner()
++    result = runner.invoke(cli, ["--help"])
++    assert "[default: guest]" in result.output
++
++def test_show_default_globally_disabled_override():
++    @click.command(context_settings={"show_default_globally": True})
++    @click.option("--name", default="guest", show_default=False)
++    def cli(name):
++        pass
++
++    runner = CliRunner()
++    result = runner.invoke(cli, ["--help"])
++    assert "[default: guest]" not in result.output
++
++def test_show_default_globally_inheritance():
++    @click.group(context_settings={"show_default_globally": True})
++    def cli():
++        pass
++
++    @cli.command()
++    @click.option("--name", default="guest")
++    def sub(name):
++        pass
++
++    runner = CliRunner()
++    result = runner.invoke(cli, ["sub", "--help"])
++    assert "[default: guest]" in result.output

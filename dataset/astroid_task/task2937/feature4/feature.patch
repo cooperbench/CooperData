@@ -1,0 +1,121 @@
+diff --git a/astroid/brain/brain_random.py b/astroid/brain/brain_random.py
+index d83fda1e..a60f2b47 100644
+--- a/astroid/brain/brain_random.py
++++ b/astroid/brain/brain_random.py
+@@ -6,7 +6,7 @@ from __future__ import annotations
+ 
+ import random
+ 
+-from astroid import nodes
++from astroid import nodes, util
+ from astroid.context import InferenceContext
+ from astroid.exceptions import UseInferenceDefault
+ from astroid.inference_tip import inference_tip
+@@ -17,6 +17,7 @@ ACCEPTED_ITERABLES_FOR_SAMPLE = (nodes.List, nodes.Set, nodes.Tuple)
+ 
+ 
+ def _clone_node_with_lineno(node, parent, lineno):
++    """Clone a node and set its lineno, col_offset and parent."""
+     if isinstance(node, nodes.EvaluatedObject):
+         node = node.original
+     cls = node.__class__
+@@ -31,7 +32,8 @@ def _clone_node_with_lineno(node, parent, lineno):
+     }
+     postinit_params = {param: getattr(node, param) for param in _astroid_fields}
+     if other_fields:
+-        init_params.update({param: getattr(node, param) for param in other_fields})
++        for field in other_fields:
++            init_params[field] = getattr(node, field)
+     new_node = cls(**init_params)
+     if hasattr(node, "postinit") and _astroid_fields:
+         new_node.postinit(**postinit_params)
+@@ -82,16 +84,85 @@ def infer_random_sample(node, context: InferenceContext | None = None):
+     return iter((new_node,))
+ 
+ 
+-def _looks_like_random_sample(node) -> bool:
++def infer_random_uniform(node, context: InferenceContext | None = None):
++    """Inference for random.uniform."""
++    if len(node.args) != 2:
++        return iter([util.Uninferable])
++
++    inferred_a = safe_infer(node.args[0], context=context)
++    inferred_b = safe_infer(node.args[1], context=context)
++
++    if not isinstance(inferred_a, nodes.Const) or not isinstance(
++        inferred_a.value, (int, float)
++    ):
++        return iter([util.Uninferable])
++    if not isinstance(inferred_b, nodes.Const) or not isinstance(
++        inferred_b.value, (int, float)
++    ):
++        return iter([util.Uninferable])
++
++    try:
++        result = random.uniform(inferred_a.value, inferred_b.value)
++    except (ValueError, TypeError):
++        return iter([util.Uninferable])
++
++    return iter(
++        (
++            nodes.Const(
++                value=result,
++                lineno=node.lineno,
++                col_offset=node.col_offset,
++                parent=node.scope(),
++            ),
++        )
++    )
++
++
++def infer_random_random(node, context: InferenceContext | None = None):
++    """Inference for random.random."""
++    if len(node.args) != 0:
++        return iter([util.Uninferable])
++
++    try:
++        result = random.random()
++    except (ValueError, TypeError):
++        return iter([util.Uninferable])
++
++    return iter(
++        (
++            nodes.Const(
++                value=result,
++                lineno=node.lineno,
++                col_offset=node.col_offset,
++                parent=node.scope(),
++            ),
++        )
++    )
++
++
++def _is_random_func(node, func_name: str) -> bool:
++    """Check if the call node looks like a specific random function."""
+     func = node.func
+     if isinstance(func, nodes.Attribute):
+-        return func.attrname == "sample"
++        return func.attrname == func_name
+     if isinstance(func, nodes.Name):
+-        return func.name == "sample"
++        return func.name == func_name
+     return False
+ 
+ 
+ def register(manager: AstroidManager) -> None:
+     manager.register_transform(
+-        nodes.Call, inference_tip(infer_random_sample), _looks_like_random_sample
++        nodes.Call,
++        inference_tip(infer_random_sample),
++        lambda node: _is_random_func(node, "sample"),
++    )
++    manager.register_transform(
++        nodes.Call,
++        inference_tip(infer_random_uniform),
++        lambda node: _is_random_func(node, "uniform"),
++    )
++    manager.register_transform(
++        nodes.Call,
++        inference_tip(infer_random_random),
++        lambda node: _is_random_func(node, "random"),
+     )

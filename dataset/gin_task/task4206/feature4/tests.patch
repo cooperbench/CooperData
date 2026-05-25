@@ -1,0 +1,65 @@
+diff --git a/render/data_new_test.go b/render/data_new_test.go
+new file mode 100644
+index 0000000..54fecf5
+--- /dev/null
++++ b/render/data_new_test.go
+@@ -0,0 +1,59 @@
++package render
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++)
++
++func TestRenderDataStatusCode(t *testing.T) {
++	t.Run("WithStatusCode", func(t *testing.T) {
++		w := httptest.NewRecorder()
++		data := []byte("some data")
++
++		err := (Data{
++			ContentType: "text/plain",
++			Data:        data,
++			StatusCode:  http.StatusCreated,
++		}).Render(w)
++
++		require.NoError(t, err)
++		assert.Equal(t, "some data", w.Body.String())
++		assert.Equal(t, "text/plain", w.Header().Get("Content-Type"))
++		assert.Equal(t, http.StatusCreated, w.Code)
++	})
++
++	t.Run("DefaultStatusCode", func(t *testing.T) {
++		w := httptest.NewRecorder()
++		data := []byte("some data")
++
++		err := (Data{
++			ContentType: "text/plain",
++			Data:        data,
++		}).Render(w)
++
++		require.NoError(t, err)
++		assert.Equal(t, "some data", w.Body.String())
++		assert.Equal(t, "text/plain", w.Header().Get("Content-Type"))
++		assert.Equal(t, http.StatusOK, w.Code)
++	})
++
++	t.Run("NegativeStatusCode", func(t *testing.T) {
++		w := httptest.NewRecorder()
++		data := []byte("some data")
++
++		err := (Data{
++			ContentType: "text/plain",
++			Data:        data,
++			StatusCode:  -1,
++		}).Render(w)
++
++		require.NoError(t, err)
++		assert.Equal(t, "some data", w.Body.String())
++		assert.Equal(t, "text/plain", w.Header().Get("Content-Type"))
++		assert.Equal(t, http.StatusOK, w.Code)
++	})
++}

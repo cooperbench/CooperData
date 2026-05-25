@@ -1,0 +1,34 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "string-length() currently returns the number of bytes in a string rather than the number of Unicode characters (runes).",
+      "is_pinned": true,
+      "evidence": "Test_func_string_length: string-length(\"\ud83d\ude0a\") is asserted to be 1, which would fail if bytes (4) were counted.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Additionally, it [string-length()] does not correctly handle non-string arguments (like booleans or numbers) or empty node sets by converting them to their string representation before measurement.",
+      "is_pinned": true,
+      "evidence": "Test_func_string_length: string-length(true()), string-length(123), and string-length(//nonexistent) verify conversion of booleans, numbers, and empty node sets to strings.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "when a query resulting in an empty node set is passed to number() ... it should instead evaluate to an empty string, which results in NaN when converted to a number.",
+      "is_pinned": true,
+      "evidence": "Test_func_number: math.IsNaN(number(//nonexistent)) confirms that empty node sets passed to the number() function result in NaN.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "when a query resulting in an empty node set is ... used in a numeric context, it currently evaluates to 0. It should instead evaluate to an empty string, which results in NaN when converted to a number.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An assertion checking that an empty node set used in an arithmetic operation (e.g., '//nonexistent + 1') evaluates to NaN rather than 1."
+    }
+  ],
+  "claims_total": 4,
+  "claims_pinned": 3,
+  "claims_unpinned": 1,
+  "cost": 0.0428565,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

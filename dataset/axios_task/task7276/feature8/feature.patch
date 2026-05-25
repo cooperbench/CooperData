@@ -1,0 +1,42 @@
+diff --git a/lib/core/settle.js b/lib/core/settle.js
+index 8629ad0..498af16 100644
+--- a/lib/core/settle.js
++++ b/lib/core/settle.js
+@@ -12,20 +12,26 @@ import AxiosError from './AxiosError.js';
+  * @returns {object} The response.
+  */
+ export default function settle(resolve, reject, response) {
+-  const validateStatus = response.config.validateStatus;
++  const config = response.config || {};
++  const validateStatus = config.validateStatus;
+   if (!response.status || !validateStatus || validateStatus(response.status)) {
+     resolve(response);
+   } else {
+-    reject(
+-      new AxiosError(
+-        'Request failed with status code ' + response.status,
+-        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][
+-          Math.floor(response.status / 100) - 4
+-        ],
+-        response.config,
+-        response.request,
+-        response
+-      )
++    const error = new AxiosError(
++      'Request failed with status code ' + response.status,
++      [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][
++        Math.floor(response.status / 100) - 4
++      ],
++      config,
++      response.request,
++      response
+     );
++
++    const errorData = config.errorData;
++    if (errorData && typeof errorData === 'object') {
++      Object.assign(error, errorData);
++    }
++
++    reject(error);
+   }
+ }

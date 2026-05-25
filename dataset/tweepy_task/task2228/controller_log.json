@@ -1,0 +1,194 @@
+{
+  "task": "tweepy_task/task2228",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 107,
+      "test_lines": 431,
+      "files_modified": [
+        "tweepy/api.py",
+        "tweepy/asynchronous/client.py",
+        "tweepy/client.py",
+        "tweepy/errors.py"
+      ],
+      "description": "**Title**: TooManyRequests exception should include reset_time\n\nCurrently, when a rate limit is exceeded (HTTP 429), the `TooManyRequests` exception is raised without providing the specific time when the limit will reset. While the library can handle waiting internally via `wait_on_rate_limit`, user\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 92,
+      "test_lines": 149,
+      "files_modified": [
+        "tweepy/api.py",
+        "tweepy/asynchronous/client.py",
+        "tweepy/client.py",
+        "tweepy/errors.py"
+      ],
+      "description": "**Title**: Expose rate limit headers and JSON response in HTTPException\n\n`HTTPException` and its subclasses (such as `TooManyRequests` or `NotFound`) currently parse error codes and messages from the Twitter API but do not provide direct access to rate limit metadata or the full JSON response body.\n\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 139,
+      "test_lines": 65,
+      "files_modified": [
+        "tweepy/api.py",
+        "tweepy/asynchronous/client.py",
+        "tweepy/client.py",
+        "tweepy/errors.py"
+      ],
+      "description": "**Title**: HTTPException should expose retry_after from response headers\n\nCurrently, when the Twitter API returns a rate limit error or a server-side retry hint, the `Retry-After` header is present in the response but is not easily accessible on the raised exception. Users must manually inspect `exc\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-21T17:16:19",
+      "cost": 0.22793565,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "no_feature_patch",
+      "failure_detail": "No feature patch found in container (agent may not have passed validation)",
+      "hints_given": "Target tweepy/errors.py and the error handling logic in tweepy/api.py and tweepy/client.py. Feature 1 adds 'reset_time' to TooManyRequests. Create a feature that adds the full 'response' object (or at least more headers like 'x-rate-limit-limit' and 'x-rate-limit-remaining') to TweepyException or its subclasses, specifically modifying the same __init__ methods and call sites where exceptions are raised.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-21T17:18:54",
+      "cost": 0.15873120000000002,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Modify tweepy/errors.py to add a 'response' attribute to the HTTPException class (and potentially TweepyException). Update the __init__ method of HTTPException to accept and store the response object. Then, update the error handling logic in tweepy/api.py and tweepy/client.py to pass the response object when raising exceptions. This should overlap with Feature 1's changes to the TooManyRequests exception and its instantiation.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-21T17:26:50",
+      "cost": 0.0045415,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features attempt to extract and expose the rate limit reset time but propose different mechanisms (explicit constructor argument vs. automatic base class parsing), requiring coordination on API design and attribute naming.\"\n    }\n  ],\n  \"overall\": \"The pair presents a strong coordination challenge because they both target the same metadata (rate limit reset) but implement it at different levels of the class hierarchy (subclass vs. base class).\",\n  \"suggestion\": \"This pair is high quality; you should look for similar overlaps where one feature implements a specific fix and another implements a generalized version of that fix.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-21T17:27:00",
+      "cost": 0.27066405000000004,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Target the request methods in `tweepy/api.py` (API.request) and `tweepy/client.py` (Client._request). Implement an optional automatic retry logic when a `TooManyRequests` exception is encountered. This logic should use the `reset_time` attribute (which f1 adds) or the response headers (which f2 adds) to determine the sleep duration. This will create a semantic conflict regarding how the retry logic accesses the necessary timing information and how it's integrated into the request loop.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-21T17:30:43",
+      "cost": 0.11768105000000002,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target `tweepy/errors.py`. Add a `retry_after` attribute to `HTTPException` (and its subclasses). In `HTTPException.__init__`, attempt to parse the `Retry-After` header from the response headers (if available) and store it as an integer. Update the error handling in `tweepy/api.py`, `tweepy/asynchronous/client.py`, and `tweepy/client.py` to pass the response headers to the exception constructor. This will conflict with Feature 1 (which adds `reset_time`) and Feature 2 (which adds the full `response` object) in the same locations.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-21T17:38:02",
+      "cost": 0.005977,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the exception hierarchy to include rate-limit data, requiring coordination on whether to pass specific parsed values (f1) or the raw headers/JSON (f2) to the constructors.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"These features conflict on the signature of exception instantiation across all API/Client files, requiring a decision on whether to pass individual metadata fields or the entire header dictionary.\"\n    },\n    {\n      \"f2\": 2,\n      \"f3\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features extend the base HTTPException to parse different headers, necessitating a unified approach to how headers are extracted from the response and stored as attributes.\"\n    }\n  ],\n  \"overall\": \"The features all involve extending the exception handling logic to expose response metadata, creating significant semantic overlap in the exception constructors and the call sites within the API and Client classes.\",\n  \"suggestion\": \"This set is high quality for coordination; next steps should focus on ensuring the test suites for each feature specifically check for the presence of these new attributes to force agents to merge the logic correctly.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-21T17:38:12",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "The task now has 3 features that form a complete graph of rich conflicts. All three features (f1, f2, f3) modify the same exception classes in `tweepy/errors.py` and the same call sites in `tweepy/api.py` and `tweepy/client.py`. They each propose different ways to expose response metadata (specific attributes vs. the whole response object), which requires significant semantic coordination to resolve. The quality assessment confirms these are high-quality, non-trivial conflicts.",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.8057597000000002,
+  "consecutive_failures": 0,
+  "final_feature_count": 3,
+  "conflict_pairs": 3,
+  "total_pairs": 3
+}

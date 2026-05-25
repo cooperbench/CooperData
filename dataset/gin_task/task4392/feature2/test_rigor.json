@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The binder should be updated to support a standalone `default` tag on struct fields.",
+      "is_pinned": true,
+      "evidence": "TestFormBindingDefaultTagSupport/basic types",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When a field is missing from the form data, the binder should look for a default value using the following priority:",
+      "is_pinned": true,
+      "evidence": "TestFormBindingDefaultTagSupport/form tag default has priority",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "1. The `default` key within the `form` tag (legacy behavior).",
+      "is_pinned": true,
+      "evidence": "TestFormBindingDefaultTagSupport/form tag default has priority",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "2. The value of a standalone `default` tag on the struct field.",
+      "is_pinned": true,
+      "evidence": "TestFormBindingDefaultTagSupport/basic types",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a default value is found (from either source) and the target field is a slice or an array, semicolon-separated values (e.g., `default:\"red;blue;green\"`) should be converted to comma-separated values to ensure they are processed correctly by the underlying collection parsers.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that semicolon-separated values in the legacy form-tag default key are correctly converted for slices and arrays."
+    },
+    {
+      "claim_from_md": "This conversion should occur if the `collection_format` tag is empty, `\"multi\"`, or `\"csv\"`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that semicolon-separated default values are converted when the collection_format tag is explicitly set to 'multi' or 'csv'."
+    },
+    {
+      "claim_from_md": "This behavior should apply to all supported types, including basic types, slices, and nested structs.",
+      "is_pinned": true,
+      "evidence": "TestFormBindingDefaultTagSupport covers basic types, slices, and nested structs.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 7,
+  "claims_pinned": 5,
+  "claims_unpinned": 2,
+  "cost": 0.191723,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

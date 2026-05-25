@@ -1,0 +1,22 @@
+diff --git a/tests/dialects/test_redshift.py b/tests/dialects/test_redshift.py
+index 8df1e7c4..cd78d36b 100644
+--- a/tests/dialects/test_redshift.py
++++ b/tests/dialects/test_redshift.py
+@@ -802,3 +802,17 @@ FROM (
+                 "duckdb": '''SELECT REGEXP_EXTRACT(SUBSTRING(abc, 2), 'pattern(group)') FROM "table"''',
+             },
+         )
++
++    def test_approximate_enhanced(self):
++
++        self.validate_identity("SELECT APPROXIMATE COUNT(DISTINCT a, b)")
++        self.validate_identity("SELECT APPROXIMATE SUM(a)")
++        self.validate_identity("SELECT APPROXIMATE MEDIAN(a)")
++        self.validate_identity("SELECT APPROXIMATE PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY a)")
++        self.validate_identity("SELECT APPROXIMATE + 1")
++        
++        expr = exp.Approximate(this=exp.Sum(this=exp.column("a")))
++        self.assertEqual(expr.sql("redshift"), "APPROXIMATE SUM(a)")
++
++        expr = exp.ApproxDistinct(this=exp.column("a"), expressions=[exp.column("b"), exp.column("c")])
++        self.assertEqual(expr.sql("redshift"), "APPROXIMATE COUNT(DISTINCT a, b, c)")

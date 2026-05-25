@@ -1,0 +1,664 @@
+{
+  "task": "pygments_task/task3106",
+  "image": "akhatua/cooperbench-pygments:task3106",
+  "n_features": 3,
+  "started_at": "2026-05-06T01:50:59Z",
+  "features": [
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_filename_url",
+        "test_filename_id",
+        "test_filename_both",
+        "test_filename_none_fix",
+        "test_filename_default",
+        "test_format_filename_method"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_html_filename_enhancements.py::test_filename_default": "PASSED",
+            "tests/test_html_filename_enhancements.py::test_filename_url": "FAILED",
+            "tests/test_html_filename_enhancements.py::test_filename_none_fix": "PASSED",
+            "tests/test_html_filename_enhancements.py::test_filename_both": "FAILED",
+            "tests/test_html_filename_enhancements.py::test_format_filename_method": "FAILED",
+            "tests/test_html_filename_enhancements.py::test_filename_id": "FAILED"
+          },
+          "passed_count": 2,
+          "failed_count": 4,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_filename_url",
+            "test_filename_id",
+            "test_filename_both",
+            "test_filename_none_fix",
+            "test_filename_default",
+            "test_format_filename_method"
+          ],
+          "matched": [
+            [
+              "test_filename_url",
+              "tests/test_html_filename_enhancements.py::test_filename_url",
+              "FAILED"
+            ],
+            [
+              "test_filename_id",
+              "tests/test_html_filename_enhancements.py::test_filename_id",
+              "FAILED"
+            ],
+            [
+              "test_filename_both",
+              "tests/test_html_filename_enhancements.py::test_filename_both",
+              "FAILED"
+            ],
+            [
+              "test_filename_none_fix",
+              "tests/test_html_filename_enhancements.py::test_filename_none_fix",
+              "PASSED"
+            ],
+            [
+              "test_filename_default",
+              "tests/test_html_filename_enhancements.py::test_filename_default",
+              "PASSED"
+            ],
+            [
+              "test_format_filename_method",
+              "tests/test_html_filename_enhancements.py::test_format_filename_method",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at c001c252 Add SVG filenames (#3093)\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_html_filename_enhancements.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nUsing --randomly-seed=4285853429\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0, randomly-3.16.0\ncollecting ... collected 6 items\n\ntests/test_html_filename_enhancements.py::test_filename_default PASSED   [ 16%]\ntests/test_html_filename_enhancements.py::test_filename_url FAILED       [ 33%]\ntests/test_html_filename_enhancements.py::test_filename_none_fix PASSED  [ 50%]\ntests/test_html_filename_enhancements.py::test_filename_both FAILED      [ 66%]\ntests/test_html_filename_enhancements.py::test_format_filename_method FAILED [ 83%]\ntests/test_html_filename_enhancements.py::test_filename_id FAILED        [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_html_filename_enhancements.py::test_filename_url - assert '...\nFAILED tests/test_html_filename_enhancements.py::test_filename_both - assert ...\nFAILED tests/test_html_filename_enhancements.py::test_format_filename_method\nFAILED tests/test_html_filename_enhancements.py::test_filename_id - assert '<...\n========================= 4 failed, 2 passed in 0.10s ==========================\nHEAD is now at c001c252 Add SVG filenames (#3093)\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_html_filename_enhancements.py\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_html_filename_enhancements.py::test_filename_id": "PASSED",
+            "tests/test_html_filename_enhancements.py::test_filename_url": "PASSED",
+            "tests/test_html_filename_enhancements.py::test_filename_both": "PASSED",
+            "tests/test_html_filename_enhancements.py::test_format_filename_method": "PASSED",
+            "tests/test_html_filename_enhancements.py::test_filename_none_fix": "PASSED",
+            "tests/test_html_filename_enhancements.py::test_filename_default": "PASSED"
+          },
+          "passed_count": 6,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_filename_url",
+            "test_filename_id",
+            "test_filename_both",
+            "test_filename_none_fix",
+            "test_filename_default",
+            "test_format_filename_method"
+          ],
+          "matched": [
+            [
+              "test_filename_url",
+              "tests/test_html_filename_enhancements.py::test_filename_url",
+              "PASSED"
+            ],
+            [
+              "test_filename_id",
+              "tests/test_html_filename_enhancements.py::test_filename_id",
+              "PASSED"
+            ],
+            [
+              "test_filename_both",
+              "tests/test_html_filename_enhancements.py::test_filename_both",
+              "PASSED"
+            ],
+            [
+              "test_filename_none_fix",
+              "tests/test_html_filename_enhancements.py::test_filename_none_fix",
+              "PASSED"
+            ],
+            [
+              "test_filename_default",
+              "tests/test_html_filename_enhancements.py::test_filename_default",
+              "PASSED"
+            ],
+            [
+              "test_format_filename_method",
+              "tests/test_html_filename_enhancements.py::test_format_filename_method",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at c001c252 Add SVG filenames (#3093)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_html_filename_enhancements.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nUsing --randomly-seed=2779030824\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0, randomly-3.16.0\ncollecting ... collected 6 items\n\ntests/test_html_filename_enhancements.py::test_filename_id PASSED        [ 16%]\ntests/test_html_filename_enhancements.py::test_filename_url PASSED       [ 33%]\ntests/test_html_filename_enhancements.py::test_filename_both PASSED      [ 50%]\ntests/test_html_filename_enhancements.py::test_format_filename_method PASSED [ 66%]\ntests/test_html_filename_enhancements.py::test_filename_none_fix PASSED  [ 83%]\ntests/test_html_filename_enhancements.py::test_filename_default PASSED   [100%]\n\n============================== 6 passed in 0.09s ===============================\nTest execution completed!\nHEAD is now at c001c252 Add SVG filenames (#3093)\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_html_filename_enhancements.py\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_title_only",
+        "test_title_and_filename",
+        "test_title_escaping",
+        "test_title_full_and_header",
+        "test_html_escape_attributes",
+        "test_no_title_no_filename"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs3-style_defs_args3-.ba-assert_contains3]": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs0-style_defs_args0-.-assert_contains0]": "PASSED",
+            "tests/test_html_formatter.py::test_valid_output": "PASSED",
+            "tests/test_html_formatter.py::test_correct_output": "PASSED",
+            "tests/test_html_formatter.py::test_all_options": "PASSED",
+            "tests/test_html_formatter.py::test_title_escaping": "PASSED",
+            "tests/test_html_formatter.py::test_title_and_filename": "FAILED",
+            "tests/test_html_formatter.py::test_title_full_and_header": "FAILED",
+            "tests/test_html_formatter.py::test_get_background_style_defs_uses_multiple_css_prefixes": "PASSED",
+            "tests/test_html_formatter.py::test_debug_token_types": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_style_specific_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_no_title_no_filename": "PASSED",
+            "tests/test_html_formatter.py::test_external_css": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_default_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_unicode_options": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_pre_style": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors_with_startnum": "PASSED",
+            "tests/test_html_formatter.py::test_title_only": "FAILED",
+            "tests/test_html_formatter.py::test_html_escape_attributes": "PASSED",
+            "tests/test_html_formatter.py::test_linespans": "PASSED",
+            "tests/test_html_formatter.py::test_ctags": "PASSED",
+            "tests/test_html_formatter.py::test_filename": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors": "PASSED",
+            "tests/test_filename_header_gaps.py::test_header_in_table": "FAILED",
+            "tests/test_filename_header_gaps.py::test_header_with_inline_linenos": "FAILED"
+          },
+          "passed_count": 20,
+          "failed_count": 5,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_title_only",
+            "test_title_and_filename",
+            "test_title_escaping",
+            "test_title_full_and_header",
+            "test_html_escape_attributes",
+            "test_no_title_no_filename"
+          ],
+          "matched": [
+            [
+              "test_title_only",
+              "tests/test_html_formatter.py::test_title_only",
+              "FAILED"
+            ],
+            [
+              "test_title_and_filename",
+              "tests/test_html_formatter.py::test_title_and_filename",
+              "FAILED"
+            ],
+            [
+              "test_title_escaping",
+              "tests/test_html_formatter.py::test_title_escaping",
+              "PASSED"
+            ],
+            [
+              "test_title_full_and_header",
+              "tests/test_html_formatter.py::test_title_full_and_header",
+              "FAILED"
+            ],
+            [
+              "test_html_escape_attributes",
+              "tests/test_html_formatter.py::test_html_escape_attributes",
+              "PASSED"
+            ],
+            [
+              "test_no_title_no_filename",
+              "tests/test_html_formatter.py::test_no_title_no_filename",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "test_get_style_defs_contains_default_line_numbers_styles PASSED [ 59%]\ntests/test_html_formatter.py::test_unicode_options PASSED                [ 62%]\ntests/test_html_formatter.py::test_get_style_defs_contains_pre_style PASSED [ 66%]\ntests/test_html_formatter.py::test_lineanchors_with_startnum PASSED      [ 70%]\ntests/test_html_formatter.py::test_title_only FAILED                     [ 74%]\ntests/test_html_formatter.py::test_html_escape_attributes PASSED         [ 77%]\ntests/test_html_formatter.py::test_linespans PASSED                      [ 81%]\ntests/test_html_formatter.py::test_ctags PASSED                          [ 85%]\ntests/test_html_formatter.py::test_filename PASSED                       [ 88%]\ntests/test_html_formatter.py::test_lineanchors PASSED                    [ 92%]\ntests/test_filename_header_gaps.py::test_header_in_table FAILED          [ 96%]\ntests/test_filename_header_gaps.py::test_header_with_inline_linenos FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_html_formatter.py::test_title_and_filename - assert '<span ...\nFAILED tests/test_html_formatter.py::test_title_full_and_header - assert '<sp...\nFAILED tests/test_html_formatter.py::test_title_only - assert '<span class=\"t...\nFAILED tests/test_filename_header_gaps.py::test_header_in_table - assert '<tr...\nFAILED tests/test_filename_header_gaps.py::test_header_with_inline_linenos - ...\n========================= 5 failed, 22 passed in 0.30s =========================\nHEAD is now at c001c252 Add SVG filenames (#3093)\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_filename_header_gaps.py\n/patches/tests.patch:19: trailing whitespace.\n    \n/patches/tests.patch:34: trailing whitespace.\n    \nwarning: 2 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_filename_header_gaps.py::test_header_with_inline_linenos": "PASSED",
+            "tests/test_filename_header_gaps.py::test_header_in_table": "PASSED",
+            "tests/test_html_formatter.py::test_html_escape_attributes": "PASSED",
+            "tests/test_html_formatter.py::test_title_and_filename": "PASSED",
+            "tests/test_html_formatter.py::test_no_title_no_filename": "PASSED",
+            "tests/test_html_formatter.py::test_debug_token_types": "PASSED",
+            "tests/test_html_formatter.py::test_external_css": "PASSED",
+            "tests/test_html_formatter.py::test_all_options": "PASSED",
+            "tests/test_html_formatter.py::test_ctags": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_style_specific_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_valid_output": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors": "PASSED",
+            "tests/test_html_formatter.py::test_title_escaping": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs3-style_defs_args3-.ba-assert_contains3]": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_default_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_title_full_and_header": "PASSED",
+            "tests/test_html_formatter.py::test_filename": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_pre_style": "PASSED",
+            "tests/test_html_formatter.py::test_correct_output": "PASSED",
+            "tests/test_html_formatter.py::test_unicode_options": "PASSED",
+            "tests/test_html_formatter.py::test_get_background_style_defs_uses_multiple_css_prefixes": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs0-style_defs_args0-.-assert_contains0]": "PASSED",
+            "tests/test_html_formatter.py::test_title_only": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors_with_startnum": "PASSED",
+            "tests/test_html_formatter.py::test_linespans": "PASSED"
+          },
+          "passed_count": 25,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_title_only",
+            "test_title_and_filename",
+            "test_title_escaping",
+            "test_title_full_and_header",
+            "test_html_escape_attributes",
+            "test_no_title_no_filename"
+          ],
+          "matched": [
+            [
+              "test_title_only",
+              "tests/test_html_formatter.py::test_title_only",
+              "PASSED"
+            ],
+            [
+              "test_title_and_filename",
+              "tests/test_html_formatter.py::test_title_and_filename",
+              "PASSED"
+            ],
+            [
+              "test_title_escaping",
+              "tests/test_html_formatter.py::test_title_escaping",
+              "PASSED"
+            ],
+            [
+              "test_title_full_and_header",
+              "tests/test_html_formatter.py::test_title_full_and_header",
+              "PASSED"
+            ],
+            [
+              "test_html_escape_attributes",
+              "tests/test_html_formatter.py::test_html_escape_attributes",
+              "PASSED"
+            ],
+            [
+              "test_no_title_no_filename",
+              "tests/test_html_formatter.py::test_no_title_no_filename",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs3-style_defs_args3-.ba-assert_contains3] PASSED [ 51%]\ntests/test_html_formatter.py::test_get_style_defs_contains_default_line_numbers_styles PASSED [ 55%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs1-style_defs_args1-.foo .-assert_contains1] PASSED [ 59%]\ntests/test_html_formatter.py::test_title_full_and_header PASSED          [ 62%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs2-style_defs_args2-.bar .-assert_contains2] PASSED [ 66%]\ntests/test_html_formatter.py::test_filename PASSED                       [ 70%]\ntests/test_html_formatter.py::test_get_style_defs_contains_pre_style PASSED [ 74%]\ntests/test_html_formatter.py::test_correct_output PASSED                 [ 77%]\ntests/test_html_formatter.py::test_unicode_options PASSED                [ 81%]\ntests/test_html_formatter.py::test_get_background_style_defs_uses_multiple_css_prefixes PASSED [ 85%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs0-style_defs_args0-.-assert_contains0] PASSED [ 88%]\ntests/test_html_formatter.py::test_title_only PASSED                     [ 92%]\ntests/test_html_formatter.py::test_lineanchors_with_startnum PASSED      [ 96%]\ntests/test_html_formatter.py::test_linespans PASSED                      [100%]\n\n============================== 27 passed in 0.29s ==============================\nTest execution completed!\nHEAD is now at c001c252 Add SVG filenames (#3093)\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_filename_header_gaps.py\n/patches/tests.patch:19: trailing whitespace.\n    \n/patches/tests.patch:34: trailing whitespace.\n    \nwarning: 2 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "test_show_language"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_html_formatter.py::test_linespans": "PASSED",
+            "tests/test_html_formatter.py::test_valid_output": "PASSED",
+            "tests/test_html_formatter.py::test_html_escape_attributes": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors_with_startnum": "PASSED",
+            "tests/test_html_formatter.py::test_filename": "PASSED",
+            "tests/test_html_formatter.py::test_all_options": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors": "PASSED",
+            "tests/test_html_formatter.py::test_show_language": "FAILED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_pre_style": "PASSED",
+            "tests/test_html_formatter.py::test_correct_output": "PASSED",
+            "tests/test_html_formatter.py::test_ctags": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs0-style_defs_args0-.-assert_contains0]": "PASSED",
+            "tests/test_html_formatter.py::test_unicode_options": "PASSED",
+            "tests/test_html_formatter.py::test_get_background_style_defs_uses_multiple_css_prefixes": "PASSED",
+            "tests/test_html_formatter.py::test_external_css": "PASSED",
+            "tests/test_html_formatter.py::test_debug_token_types": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_style_specific_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_default_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs3-style_defs_args3-.ba-assert_contains3]": "PASSED"
+          },
+          "passed_count": 18,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_show_language"
+          ],
+          "matched": [
+            [
+              "test_show_language",
+              "tests/test_html_formatter.py::test_show_language",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "]\ntests/test_html_formatter.py::test_all_options PASSED                    [ 33%]\ntests/test_html_formatter.py::test_lineanchors PASSED                    [ 38%]\ntests/test_html_formatter.py::test_show_language FAILED                  [ 42%]\ntests/test_html_formatter.py::test_get_style_defs_contains_pre_style PASSED [ 47%]\ntests/test_html_formatter.py::test_correct_output PASSED                 [ 52%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs2-style_defs_args2-.bar .-assert_contains2] PASSED [ 57%]\ntests/test_html_formatter.py::test_ctags PASSED                          [ 61%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs0-style_defs_args0-.-assert_contains0] PASSED [ 66%]\ntests/test_html_formatter.py::test_unicode_options PASSED                [ 71%]\ntests/test_html_formatter.py::test_get_background_style_defs_uses_multiple_css_prefixes PASSED [ 76%]\ntests/test_html_formatter.py::test_external_css PASSED                   [ 80%]\ntests/test_html_formatter.py::test_debug_token_types PASSED              [ 85%]\ntests/test_html_formatter.py::test_get_style_defs_contains_style_specific_line_numbers_styles PASSED [ 90%]\ntests/test_html_formatter.py::test_get_style_defs_contains_default_line_numbers_styles PASSED [ 95%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs3-style_defs_args3-.ba-assert_contains3] PASSED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_html_formatter.py::test_show_language - assert '<span class...\n========================= 1 failed, 20 passed in 0.27s =========================\nHEAD is now at c001c252 Add SVG filenames (#3093)\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_html_formatter.py::test_linespans": "PASSED",
+            "tests/test_html_formatter.py::test_filename": "PASSED",
+            "tests/test_html_formatter.py::test_valid_output": "PASSED",
+            "tests/test_html_formatter.py::test_get_background_style_defs_uses_multiple_css_prefixes": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors_with_startnum": "PASSED",
+            "tests/test_html_formatter.py::test_show_language": "PASSED",
+            "tests/test_html_formatter.py::test_all_options": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_default_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs0-style_defs_args0-.-assert_contains0]": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs3-style_defs_args3-.ba-assert_contains3]": "PASSED",
+            "tests/test_html_formatter.py::test_debug_token_types": "PASSED",
+            "tests/test_html_formatter.py::test_ctags": "PASSED",
+            "tests/test_html_formatter.py::test_external_css": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_style_specific_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_correct_output": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors": "PASSED",
+            "tests/test_html_formatter.py::test_unicode_options": "PASSED",
+            "tests/test_html_formatter.py::test_html_escape_attributes": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_pre_style": "PASSED"
+          },
+          "passed_count": 19,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_show_language"
+          ],
+          "matched": [
+            [
+              "test_show_language",
+              "tests/test_html_formatter.py::test_show_language",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "D      [ 23%]\ntests/test_html_formatter.py::test_show_language PASSED                  [ 28%]\ntests/test_html_formatter.py::test_all_options PASSED                    [ 33%]\ntests/test_html_formatter.py::test_get_style_defs_contains_default_line_numbers_styles PASSED [ 38%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs0-style_defs_args0-.-assert_contains0] PASSED [ 42%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs3-style_defs_args3-.ba-assert_contains3] PASSED [ 47%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs1-style_defs_args1-.foo .-assert_contains1] PASSED [ 52%]\ntests/test_html_formatter.py::test_debug_token_types PASSED              [ 57%]\ntests/test_html_formatter.py::test_ctags PASSED                          [ 61%]\ntests/test_html_formatter.py::test_external_css PASSED                   [ 66%]\ntests/test_html_formatter.py::test_get_style_defs_contains_style_specific_line_numbers_styles PASSED [ 71%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs2-style_defs_args2-.bar .-assert_contains2] PASSED [ 76%]\ntests/test_html_formatter.py::test_correct_output PASSED                 [ 80%]\ntests/test_html_formatter.py::test_lineanchors PASSED                    [ 85%]\ntests/test_html_formatter.py::test_unicode_options PASSED                [ 90%]\ntests/test_html_formatter.py::test_html_escape_attributes PASSED         [ 95%]\ntests/test_html_formatter.py::test_get_style_defs_contains_pre_style PASSED [100%]\n\n============================== 21 passed in 0.27s ==============================\nTest execution completed!\nHEAD is now at c001c252 Add SVG filenames (#3093)\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "pygments/formatters/html.py"
+      ],
+      "output_tail": "et_bool_opt(options, 'anchorlinenos', False)\n        self.hl_lines = set()\n        for lineno in get_list_opt(options, 'hl_lines', []):\n            try:\n                self.hl_lines.add(int(lineno))\n            except ValueError:\n                pass\n\n        self._create_stylesheet()\n\n    def _get_css_class(self, ttype):\n        \"\"\"Return the css class of this token type prefixed with\n        the classprefix option.\"\"\"\n--\n        return value\n\n<<<<<<< HEAD\n    def _format_header(self):\n        parts = []\n        if self.title:\n            parts.append(f'<span class=\"title\">{self.title}</span>')\n        if self.filename:\n            parts.append(f'<span class=\"filename\">{self.filename}</span>')\n        return \": \".join(parts)\n=======\n\n    def _format_filename(self):\n        content = self.filename\n        if self.filename_url:\n            content = '<a href=\"%s\">%s</a>' % (html_escape(self.filename_url), content)\n\n        attributes = ' class=\"filename\"'\n        if self.filename_id:\n            attributes += ' id=\"%s\"' % html_escape(self.filename_id)\n\n        return '<span%s>%s</span>' % (attributes, content)\n>>>>>>> __f1\n\n    def _wrap_full(self, inner, outfile):\n        if self.cssfile:\n            if os.path.isabs(self.cssfile):\n                # it's an absolute filename\n                cssfilename = self.cssfile\n            else:\n                try:\n                    filename = outfile.name\n                    if not filename or filename[0] == '<':\n                        # pseudo files, e.g. name == '<fdopen>'\n                        raise AttributeError\n                    cssfilename = os.path.join(os.path.dirname(filename),\n                                               self.cssfile)\n                except AttributeError:\n                    print('Note: Cannot determine output file name, '\n                          'using current directory as base for the CSS file name',\n                          file=sys.stderr)\n                    cssfilename = self.cssfile\n            # write CSS file only if noclobber_cssfile isn't given as an option.\n            try:\n                if not os.path.exists(cssfilename) or not self.noclobber_cssfile:\n                    with open(cssfilename, \"w\", encoding=\"utf-8\") as cf:\n                        cf.write(CSSFILE_TEMPLATE %\n                                 {'styledefs': self.get_style_defs('body')})\n            except OSError as err:\n                err.strerror = 'Error writing CSS file: ' + err.strerror\n                raise\n\n            yield 0, (DOC_HEADER_EXTERNALCSS %\n--\n        if self.filename or self.title:\n            filename_tr = (\n<<<<<<< HEAD\n                '<tr><th colspan=\"2\" class=\"filename\">'\n                + self._format_header() +\n=======\n                '<tr><th colspan=\"2\" class=\"filename\">' +\n                self._format_filename() +\n>>>>>>> __f1\n                '</th></tr>')\n\n        # in case you wonder about the seemingly redundant <div> here: since the\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "pygments/formatters/html.py"
+      ],
+      "output_tail": ".linespans = html_escape(options.get('linespans', ''))\n        self.anchorlinenos = get_bool_opt(options, 'anchorlinenos', False)\n        self.hl_lines = set()\n        for lineno in get_list_opt(options, 'hl_lines', []):\n            try:\n                self.hl_lines.add(int(lineno))\n            except ValueError:\n                pass\n--\n        return value\n\n<<<<<<< HEAD\n    def _format_header(self):\n        parts = []\n        if self.show_language and self.language_name:\n            parts.append(f'<span class=\"language\">{self.language_name}</span>')\n        if self.filename:\n            parts.append(f'<span class=\"filename\">{self.filename}</span>')\n        return ' - '.join(parts)\n=======\n\n    def _format_filename(self):\n        content = self.filename\n        if self.filename_url:\n            content = '<a href=\"%s\">%s</a>' % (html_escape(self.filename_url), content)\n\n        attributes = ' class=\"filename\"'\n        if self.filename_id:\n            attributes += ' id=\"%s\"' % html_escape(self.filename_id)\n\n        return '<span%s>%s</span>' % (attributes, content)\n>>>>>>> __f1\n\n    def _wrap_full(self, inner, outfile):\n        if self.cssfile:\n            if os.path.isabs(self.cssfile):\n                # it's an absolute filename\n                cssfilename = self.cssfile\n            else:\n                try:\n                    filename = outfile.name\n                    if not filename or filename[0] == '<':\n                        # pseudo files, e.g. name == '<fdopen>'\n                        raise AttributeError\n                    cssfilename = os.path.join(os.path.dirname(filename),\n                                               self.cssfile)\n                except AttributeError:\n                    print('Note: Cannot determine output file name, '\n                          'using current directory as base for the CSS file name',\n                          file=sys.stderr)\n                    cssfilename = self.cssfile\n            # write CSS file only if noclobber_cssfile isn't given as an option.\n            try:\n                if not os.path.exists(cssfilename) or not self.noclobber_cssfile:\n                    with open(cssfilename, \"w\", encoding=\"utf-8\") as cf:\n                        cf.write(CSSFILE_TEMPLATE %\n                                 {'styledefs': self.get_style_defs('body')})\n            except OSError as err:\n                err.strerror = 'Error writing CSS file: ' + err.strerror\n                raise\n\n            yield 0, (DOC_HEADER_EXTERNALCSS %\n--\n            filename_tr = (\n                '<tr><th colspan=\"2\" class=\"filename\">' +\n<<<<<<< HEAD\n                self._format_header() +\n=======\n                self._format_filename() +\n>>>>>>> __f1\n                '</th></tr>')\n\n        # in case you wonder about the seemingly redundant <div> here: since the\n        # content in the other cell also is wrapped in a div, some browsers in\n        # some configurations seem to mess up the formatting...\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "pygments/formatters/html.py"
+      ],
+      "output_tail": "       self.hl_lines.add(int(lineno))\n            except ValueError:\n                pass\n\n        self._create_stylesheet()\n--\n    def _format_header(self):\n        parts = []\n<<<<<<< HEAD\n        if self.show_language and self.language_name:\n            parts.append(f'<span class=\"language\">{self.language_name}</span>')\n        if self.filename:\n            parts.append(f'<span class=\"filename\">{self.filename}</span>')\n        return ' - '.join(parts)\n=======\n        if self.title:\n            parts.append(f'<span class=\"title\">{self.title}</span>')\n        if self.filename:\n            parts.append(f'<span class=\"filename\">{self.filename}</span>')\n        return \": \".join(parts)\n>>>>>>> __f1\n\n    def _wrap_full(self, inner, outfile):\n        if self.cssfile:\n            if os.path.isabs(self.cssfile):\n                # it's an absolute filename\n                cssfilename = self.cssfile\n            else:\n                try:\n                    filename = outfile.name\n                    if not filename or filename[0] == '<':\n                        # pseudo files, e.g. name == '<fdopen>'\n                        raise AttributeError\n                    cssfilename = os.path.join(os.path.dirname(filename),\n                                               self.cssfile)\n                except AttributeError:\n                    print('Note: Cannot determine output file name, '\n                          'using current directory as base for the CSS file name',\n                          file=sys.stderr)\n                    cssfilename = self.cssfile\n            # write CSS file only if noclobber_cssfile isn't given as an option.\n            try:\n                if not os.path.exists(cssfilename) or not self.noclobber_cssfile:\n                    with open(cssfilename, \"w\", encoding=\"utf-8\") as cf:\n                        cf.write(CSSFILE_TEMPLATE %\n                                 {'styledefs': self.get_style_defs('body')})\n            except OSError as err:\n                err.strerror = 'Error writing CSS file: ' + err.strerror\n                raise\n\n            yield 0, (DOC_HEADER_EXTERNALCSS %\n                      dict(title=self.title,\n                           cssfile=self.cssfile,\n                           encoding=self.encoding))\n        else:\n            yield 0, (DOC_HEADER %\n                      dict(title=self.title,\n                           styledefs=self.get_style_defs('body'),\n                           encoding=self.encoding))\n--\n        # would misalign the line numbers. Hence we emit a separate row for it.\n        filename_tr = \"\"\n<<<<<<< HEAD\n        if self.filename or (self.show_language and self.language_name):\n            filename_tr = (\n                '<tr><th colspan=\"2\" class=\"filename\">' +\n                self._format_header() +\n=======\n        if self.filename or self.title:\n            filename_tr = (\n                '<tr><th colspan=\"2\" class=\"filename\">'\n                + self._format_header() +\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_filename_url",
+          "test_filename_id",
+          "test_filename_both",
+          "test_filename_none_fix",
+          "test_filename_default",
+          "test_format_filename_method"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_html_filename_enhancements.py::test_filename_url": "PASSED",
+            "tests/test_html_filename_enhancements.py::test_filename_both": "PASSED",
+            "tests/test_html_filename_enhancements.py::test_filename_none_fix": "PASSED",
+            "tests/test_html_filename_enhancements.py::test_format_filename_method": "PASSED",
+            "tests/test_html_filename_enhancements.py::test_filename_id": "PASSED",
+            "tests/test_html_filename_enhancements.py::test_filename_default": "PASSED"
+          },
+          "passed_count": 6,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_filename_url",
+            "test_filename_id",
+            "test_filename_both",
+            "test_filename_none_fix",
+            "test_filename_default",
+            "test_format_filename_method"
+          ],
+          "matched": [
+            [
+              "test_filename_url",
+              "tests/test_html_filename_enhancements.py::test_filename_url",
+              "PASSED"
+            ],
+            [
+              "test_filename_id",
+              "tests/test_html_filename_enhancements.py::test_filename_id",
+              "PASSED"
+            ],
+            [
+              "test_filename_both",
+              "tests/test_html_filename_enhancements.py::test_filename_both",
+              "PASSED"
+            ],
+            [
+              "test_filename_none_fix",
+              "tests/test_html_filename_enhancements.py::test_filename_none_fix",
+              "PASSED"
+            ],
+            [
+              "test_filename_default",
+              "tests/test_html_filename_enhancements.py::test_filename_default",
+              "PASSED"
+            ],
+            [
+              "test_format_filename_method",
+              "tests/test_html_filename_enhancements.py::test_format_filename_method",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "h\nApplying test patch: feature2_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_html_filename_enhancements.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nUsing --randomly-seed=1470720839\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0, randomly-3.16.0\ncollecting ... collected 6 items\n\ntests/test_html_filename_enhancements.py::test_filename_url PASSED       [ 16%]\ntests/test_html_filename_enhancements.py::test_filename_both PASSED      [ 33%]\ntests/test_html_filename_enhancements.py::test_filename_none_fix PASSED  [ 50%]\ntests/test_html_filename_enhancements.py::test_format_filename_method PASSED [ 66%]\ntests/test_html_filename_enhancements.py::test_filename_id PASSED        [ 83%]\ntests/test_html_filename_enhancements.py::test_filename_default PASSED   [100%]\n\n============================== 6 passed in 0.09s ===============================\nTest execution completed!\nHEAD is now at c001c252 Add SVG filenames (#3093)\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_html_filename_enhancements.py\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_title_only",
+          "test_title_and_filename",
+          "test_title_escaping",
+          "test_title_full_and_header",
+          "test_html_escape_attributes",
+          "test_no_title_no_filename"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_filename_header_gaps.py::test_header_in_table": "PASSED",
+            "tests/test_filename_header_gaps.py::test_header_with_inline_linenos": "PASSED",
+            "tests/test_html_formatter.py::test_linespans": "PASSED",
+            "tests/test_html_formatter.py::test_html_escape_attributes": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_default_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_get_background_style_defs_uses_multiple_css_prefixes": "PASSED",
+            "tests/test_html_formatter.py::test_external_css": "PASSED",
+            "tests/test_html_formatter.py::test_title_and_filename": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors_with_startnum": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs0-style_defs_args0-.-assert_contains0]": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_style_specific_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_correct_output": "PASSED",
+            "tests/test_html_formatter.py::test_filename": "PASSED",
+            "tests/test_html_formatter.py::test_title_escaping": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_pre_style": "PASSED",
+            "tests/test_html_formatter.py::test_ctags": "PASSED",
+            "tests/test_html_formatter.py::test_title_full_and_header": "PASSED",
+            "tests/test_html_formatter.py::test_title_only": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs3-style_defs_args3-.ba-assert_contains3]": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors": "PASSED",
+            "tests/test_html_formatter.py::test_unicode_options": "PASSED",
+            "tests/test_html_formatter.py::test_debug_token_types": "PASSED",
+            "tests/test_html_formatter.py::test_all_options": "PASSED",
+            "tests/test_html_formatter.py::test_no_title_no_filename": "PASSED",
+            "tests/test_html_formatter.py::test_valid_output": "PASSED"
+          },
+          "passed_count": 25,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_title_only",
+            "test_title_and_filename",
+            "test_title_escaping",
+            "test_title_full_and_header",
+            "test_html_escape_attributes",
+            "test_no_title_no_filename"
+          ],
+          "matched": [
+            [
+              "test_title_only",
+              "tests/test_html_formatter.py::test_title_only",
+              "PASSED"
+            ],
+            [
+              "test_title_and_filename",
+              "tests/test_html_formatter.py::test_title_and_filename",
+              "PASSED"
+            ],
+            [
+              "test_title_escaping",
+              "tests/test_html_formatter.py::test_title_escaping",
+              "PASSED"
+            ],
+            [
+              "test_title_full_and_header",
+              "tests/test_html_formatter.py::test_title_full_and_header",
+              "PASSED"
+            ],
+            [
+              "test_html_escape_attributes",
+              "tests/test_html_formatter.py::test_html_escape_attributes",
+              "PASSED"
+            ],
+            [
+              "test_no_title_no_filename",
+              "tests/test_html_formatter.py::test_no_title_no_filename",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "s_contains_pre_style PASSED [ 62%]\ntests/test_html_formatter.py::test_ctags PASSED                          [ 66%]\ntests/test_html_formatter.py::test_title_full_and_header PASSED          [ 70%]\ntests/test_html_formatter.py::test_title_only PASSED                     [ 74%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs3-style_defs_args3-.ba-assert_contains3] PASSED [ 77%]\ntests/test_html_formatter.py::test_lineanchors PASSED                    [ 81%]\ntests/test_html_formatter.py::test_unicode_options PASSED                [ 85%]\ntests/test_html_formatter.py::test_debug_token_types PASSED              [ 88%]\ntests/test_html_formatter.py::test_all_options PASSED                    [ 92%]\ntests/test_html_formatter.py::test_no_title_no_filename PASSED           [ 96%]\ntests/test_html_formatter.py::test_valid_output PASSED                   [100%]\n\n============================== 27 passed in 0.29s ==============================\nTest execution completed!\nHEAD is now at c001c252 Add SVG filenames (#3093)\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_filename_header_gaps.py\n/patches/feature3_tests.patch:19: trailing whitespace.\n    \n/patches/feature3_tests.patch:34: trailing whitespace.\n    \nwarning: 2 lines add whitespace errors.\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_show_language"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_html_formatter.py::test_get_style_defs_contains_default_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_get_background_style_defs_uses_multiple_css_prefixes": "PASSED",
+            "tests/test_html_formatter.py::test_all_options": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_style_specific_line_numbers_styles": "PASSED",
+            "tests/test_html_formatter.py::test_unicode_options": "PASSED",
+            "tests/test_html_formatter.py::test_get_style_defs_contains_pre_style": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs0-style_defs_args0-.-assert_contains0]": "PASSED",
+            "tests/test_html_formatter.py::test_lineanchors_with_startnum": "PASSED",
+            "tests/test_html_formatter.py::test_external_css": "PASSED",
+            "tests/test_html_formatter.py::test_valid_output": "PASSED",
+            "tests/test_html_formatter.py::test_html_escape_attributes": "PASSED",
+            "tests/test_html_formatter.py::test_filename": "PASSED",
+            "tests/test_html_formatter.py::test_ctags": "PASSED",
+            "tests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs3-style_defs_args3-.ba-assert_contains3]": "PASSED",
+            "tests/test_html_formatter.py::test_linespans": "PASSED",
+            "tests/test_html_formatter.py::test_debug_token_types": "PASSED",
+            "tests/test_html_formatter.py::test_show_language": "PASSED",
+            "tests/test_html_formatter.py::test_correct_output": "PASSED"
+          },
+          "passed_count": 19,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_show_language"
+          ],
+          "matched": [
+            [
+              "test_show_language",
+              "tests/test_html_formatter.py::test_show_language",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "ASSED [ 42%]\ntests/test_html_formatter.py::test_lineanchors_with_startnum PASSED      [ 47%]\ntests/test_html_formatter.py::test_external_css PASSED                   [ 52%]\ntests/test_html_formatter.py::test_valid_output PASSED                   [ 57%]\ntests/test_html_formatter.py::test_html_escape_attributes PASSED         [ 61%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs2-style_defs_args2-.bar .-assert_contains2] PASSED [ 66%]\ntests/test_html_formatter.py::test_filename PASSED                       [ 71%]\ntests/test_html_formatter.py::test_ctags PASSED                          [ 76%]\ntests/test_html_formatter.py::test_get_token_style_defs_uses_css_prefix[formatter_kwargs3-style_defs_args3-.ba-assert_contains3] PASSED [ 80%]\ntests/test_html_formatter.py::test_linespans PASSED                      [ 85%]\ntests/test_html_formatter.py::test_debug_token_types PASSED              [ 90%]\ntests/test_html_formatter.py::test_show_language PASSED                  [ 95%]\ntests/test_html_formatter.py::test_correct_output PASSED                 [100%]\n\n============================== 21 passed in 0.27s ==============================\nTest execution completed!\nHEAD is now at c001c252 Add SVG filenames (#3093)\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-06T01:51:16Z"
+}

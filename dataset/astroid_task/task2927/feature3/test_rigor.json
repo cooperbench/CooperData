@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new `MembershipConstraint` should be implemented to handle these cases.",
+      "is_pinned": true,
+      "evidence": "test_membership_constraint_list: verifies the constraint is implemented and active.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should be capable of matching `nodes.Compare` expressions that use a single `in` or `not in` operation.",
+      "is_pinned": true,
+      "evidence": "test_membership_constraint_list and test_membership_constraint_not_in_list: verify matching for both operators.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "For `List`, `Tuple`, and `Set` containers, the inferred value should be compared against the inferred values of the container's elements.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add an assertion to test_membership_constraint_tuple_set that verifies values NOT in the tuple/set are correctly narrowed out."
+    },
+    {
+      "claim_from_md": "For `Dict` containers, the inferred value should be compared against the inferred values of the dictionary keys.",
+      "is_pinned": true,
+      "evidence": "test_membership_constraint_dict: verifies narrowing based on dictionary keys.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the operator is `not in`, the satisfaction logic should be inverted.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case for 'not in' using a Dict, Set, or Tuple container to ensure inversion logic is applied across all supported types."
+    },
+    {
+      "claim_from_md": "If the container itself or any elements/keys within it are `Uninferable`, the constraint should return `True` (satisfied) to avoid incorrect narrowing.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case for 'not in' where the container or an element is Uninferable to ensure the constraint returns True (avoiding narrowing)."
+    },
+    {
+      "claim_from_md": "This new constraint class must be registered with the existing constraint discovery logic so that it is utilized during inference.",
+      "is_pinned": true,
+      "evidence": "test_membership_constraint_list: narrowing only occurs if the class is registered and utilized.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 7,
+  "claims_pinned": 4,
+  "claims_unpinned": 3,
+  "cost": 0.19221850000000001,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

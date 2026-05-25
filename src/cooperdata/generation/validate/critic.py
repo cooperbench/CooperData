@@ -161,11 +161,12 @@ def critique_tests(
 
     try:
         import litellm  # local import keeps module import cheap
+        from cooperdata.utils import llm_completion
         # temperature=0: deterministic re-grades.  The refinement loop
         # compares pre/post critic outputs claim-by-claim, so any sampling
         # noise looks like the critic shifting which claims it flags --
         # masking real improvements.  Reproducible verdicts > diversity here.
-        resp = litellm.completion(
+        resp = llm_completion(
             model=model_name,
             messages=[
                 {"role": "system", "content": _SYSTEM_PROMPT},

@@ -1,0 +1,94 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "If it is an object, it should support: total: A fixed total byte count that overrides the total provided by progress events.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case where options is an object containing a total property and verify it overrides the event total."
+    },
+    {
+      "claim_from_md": "samplesCount: The number of samples used by the internal speedometer to calculate the rate (default: 50).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify that the speedometer uses a 50-sample window when samplesCount is not provided in the options object."
+    },
+    {
+      "claim_from_md": "minSampleInterval: The minimum time in milliseconds between samples (default: 250).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify that the speedometer enforces a 250ms minimum interval between samples when minSampleInterval is not provided."
+    },
+    {
+      "claim_from_md": "startTime: The start timestamp in milliseconds (default: Date.now()).",
+      "is_pinned": true,
+      "evidence": "should support estimatedArrival and totalDuration (implicitly verifies default startTime via elapsed calculation)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "elapsed: Time in seconds since the start.",
+      "is_pinned": true,
+      "evidence": "should support estimatedArrival and totalDuration",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "estimatedArrival: A Date object representing the estimated completion time (calculated if estimated time is available).",
+      "is_pinned": true,
+      "evidence": "should support estimatedArrival and totalDuration",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "totalDuration: The total estimated time for the operation in seconds (elapsed + estimated).",
+      "is_pinned": true,
+      "evidence": "should support estimatedArrival and totalDuration",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "'stagnant': If the first measured rate is 0.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case where the first measured rate is 0 and verify the trend is 'stagnant'."
+    },
+    {
+      "claim_from_md": "'accelerating': If the current rate is more than 10% faster than the previous rate.",
+      "is_pinned": true,
+      "evidence": "should detect trend changes",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "'slowing': If the current rate is more than 10% slower than the previous rate.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case where the current rate is more than 10% slower than the previous rate and verify the trend is 'slowing'."
+    },
+    {
+      "claim_from_md": "'stable': If the rate is within 10% of the previous rate, or if it's the first non-zero rate measured.",
+      "is_pinned": true,
+      "evidence": "should support estimatedArrival and totalDuration",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The reducer should ensure that loaded bytes never exceed the total bytes if the total is known.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case where e.loaded exceeds the total and verify that the returned loaded value is capped at total."
+    },
+    {
+      "claim_from_md": "The bytes field should continue to represent the delta of bytes loaded since the last notification.",
+      "is_pinned": true,
+      "evidence": "should notify progress",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If options is a number, it should be treated as the total byte count.",
+      "is_pinned": true,
+      "evidence": "should support total override as a number",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 14,
+  "claims_pinned": 8,
+  "claims_unpinned": 6,
+  "cost": 0.193667,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

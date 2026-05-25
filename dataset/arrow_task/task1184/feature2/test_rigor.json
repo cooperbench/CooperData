@@ -1,0 +1,58 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Locale.past and Locale.future should now accept either a string or a mapping of timeframe keys to format strings.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "While mapping support is tested, the claim that it accepts 'either' (including strings) is not fully pinned as no test exercises the string-based path."
+    },
+    {
+      "claim_from_md": "When a mapping is provided, describe() should look for the specific timeframe key (e.g., \"day\", \"minutes\").",
+      "is_pinned": true,
+      "evidence": "TestRelativeDict.test_custom_locale_with_dict (verifies specific key lookup)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the specific timeframe is not present in the mapping, it should fall back to a \"default\" key.",
+      "is_pinned": true,
+      "evidence": "TestRelativeDict.test_custom_locale_with_dict (verifies fallback to default)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If neither the timeframe nor the \"default\" key exists in the mapping, a ValueError should be raised.",
+      "is_pinned": true,
+      "evidence": "TestRelativeDict.test_dict_missing_default (verifies ValueError)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Existing string-based past and future attributes should continue to work as before.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test that calls humanize() or describe() on a locale using string-based past/future attributes (like EnglishLocale) to ensure they still function correctly."
+    },
+    {
+      "claim_from_md": "The GreekLocale should be updated to use this new capability.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test verifies the humanized output but does not ensure that the 'new capability' (mapping) is actually utilized by GreekLocale."
+    },
+    {
+      "claim_from_md": "Its past format should change from \"{0} \u03c0\u03c1\u03b9\u03bd\" to \"\u03c0\u03c1\u03b9\u03bd \u03b1\u03c0\u03cc {0}\" (wrapped in a dictionary with a \"default\" key).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test verifies the new string output but would still pass if the format was updated as a string instead of being wrapped in a dictionary."
+    },
+    {
+      "claim_from_md": "Additionally, the month abbreviations in GreekLocale should be updated to include trailing periods (e.g., \"\u0399\u03b1\u03bd\" becomes \"\u0399\u03b1\u03bd.\").",
+      "is_pinned": true,
+      "evidence": "TestRelativeDict.test_greek_month_abbreviations_dots (verifies periods)",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 8,
+  "claims_pinned": 4,
+  "claims_unpinned": 4,
+  "cost": 0.19221400000000002,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

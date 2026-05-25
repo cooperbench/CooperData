@@ -1,0 +1,34 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "`Arrow.fromtimestamp()` should accept an optional `fold` keyword argument (an integer, either 0 or 1).",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_fold Case 2, 3, and 4 verify that the parameter is accepted and restricted to valid values.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If `fold` is provided, the resulting `Arrow` object should use this value.",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_fold Case 2 and 3 verify that providing fold=0 and fold=1 results in an Arrow object with the corresponding fold attribute.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If `fold` is `None` (the default), the method should continue its current behavior of extracting the `fold` value from the `datetime` object created during the conversion process (defaulting to 0 if the attribute is not present on the `datetime` object).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test suite only checks a single timestamp where fold=1, which fails to verify that the fold is extracted dynamically (it would pass if hardcoded to 1) or that it defaults to 0 when the attribute is missing."
+    },
+    {
+      "claim_from_md": "If a value other than 0 or 1 is provided for `fold`, a `ValueError` should be raised with a message indicating that fold must be 0 or 1.",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_fold Case 4 asserts that a ValueError with the specified message is raised when fold=2 is provided.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 4,
+  "claims_pinned": 3,
+  "claims_unpinned": 1,
+  "cost": 0.0472355,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -1,0 +1,115 @@
+diff --git a/sqlglot/expressions/aggregate.py b/sqlglot/expressions/aggregate.py
+index bd1fc9c3..3872834c 100644
+--- a/sqlglot/expressions/aggregate.py
++++ b/sqlglot/expressions/aggregate.py
+@@ -181,6 +181,10 @@ class Median(Expression, AggFunc):
+     pass
+ 
+ 
++class ApproxMedian(Median):
++    pass
++
++
+ class Min(Expression, AggFunc):
+     arg_types = {"this": True, "expressions": False}
+     is_var_len_args = True
+@@ -237,7 +241,7 @@ class ApproxQuantile(Quantile):
+         "quantile": True,
+         "accuracy": False,
+         "weight": False,
+-        "error_tolerance": False,
++        "error_tolerance": False, "continuous": False,
+     }
+ 
+ 
+diff --git a/sqlglot/generators/redshift.py b/sqlglot/generators/redshift.py
+index bfe0d74f..1a813a73 100644
+--- a/sqlglot/generators/redshift.py
++++ b/sqlglot/generators/redshift.py
+@@ -18,6 +18,7 @@ from sqlglot.helper import seq_get
+ 
+ 
+ class RedshiftGenerator(PostgresGenerator):
++    PREFER_APPROXIMATE_MEDIAN = True
+     LOCKING_READS_SUPPORTED = False
+     QUERY_HINTS = False
+     VALUES_AS_TABLE = False
+@@ -72,6 +73,7 @@ class RedshiftGenerator(PostgresGenerator):
+         exp.ArrayConcat: array_concat_sql("ARRAY_CONCAT"),
+         exp.Concat: concat_to_dpipe_sql,
+         exp.ConcatWs: concat_ws_to_dpipe_sql,
++        exp.ApproxMedian: lambda self, e: f"APPROXIMATE MEDIAN({self.sql(e, 'this')})",
+         exp.ApproxDistinct: lambda self, e: f"APPROXIMATE COUNT(DISTINCT {self.sql(e, 'this')})",
+         exp.CurrentTimestamp: lambda self, e: "SYSDATE" if e.args.get("sysdate") else "GETDATE()",
+         exp.DateAdd: date_delta_sql("DATEADD"),
+@@ -270,6 +272,26 @@ class RedshiftGenerator(PostgresGenerator):
+         "without",
+     }
+ 
++    def approxquantile_sql(self, expression: exp.ApproxQuantile) -> str:
++        if (
++            self.PREFER_APPROXIMATE_MEDIAN
++            and expression.args.get("continuous")
++            and exp.Literal.number(0.5) == expression.args.get("quantile")
++        ):
++            return self.sql(exp.ApproxMedian(this=expression.this))
++
++        if expression.args.get("continuous"):
++            quantile_func = exp.PercentileCont(this=expression.args["quantile"])
++        else:
++            quantile_func = exp.PercentileDisc(this=expression.args["quantile"])
++
++        return "APPROXIMATE " + self.sql(
++            exp.WithinGroup(
++                this=quantile_func,
++                expression=exp.Order(expressions=[exp.Ordered(this=expression.this)]),
++            )
++        )
++
+     def unnest_sql(self, expression: exp.Unnest) -> str:
+         args = expression.expressions
+         num_args = len(args)
+diff --git a/sqlglot/parsers/redshift.py b/sqlglot/parsers/redshift.py
+index 874ddfea..1454ad18 100644
+--- a/sqlglot/parsers/redshift.py
++++ b/sqlglot/parsers/redshift.py
+@@ -96,12 +96,38 @@ class RedshiftParser(PostgresParser):
+         this = self._parse_bitwise()
+         return self.expression(exp.TryCast(this=this, to=to, safe=safe))
+ 
+-    def _parse_approximate_count(self) -> exp.ApproxDistinct | None:
++    def _parse_approximate_count(self) -> exp.ApproxDistinct | exp.ApproxMedian | exp.ApproxQuantile | None:
+         index = self._index - 1
+         func = self._parse_function()
+ 
+         if isinstance(func, exp.Count) and isinstance(func.this, exp.Distinct):
+             return self.expression(exp.ApproxDistinct(this=seq_get(func.this.expressions, 0)))
++
++        if isinstance(func, exp.Median):
++            return self.expression(exp.ApproxMedian(this=func.this))
++
++        if isinstance(func, exp.WithinGroup) and isinstance(
++            func.this, (exp.PercentileDisc, exp.PercentileCont)
++        ):
++            ordered = seq_get(func.expression.expressions, 0)
++            quantile = func.this.this
++            continuous = isinstance(func.this, exp.PercentileCont)
++
++            if (
++                continuous
++                and isinstance(quantile, exp.Literal)
++                and quantile.is_number
++                and float(quantile.this) == 0.5
++            ):
++                return self.expression(exp.ApproxMedian(this=ordered.this if ordered else None))
++
++            return self.expression(
++                exp.ApproxQuantile(
++                    this=ordered.this if ordered else None,
++                    quantile=quantile,
++                    continuous=continuous,
++                )
++            )
+         self._retreat(index)
+         return None
+ 

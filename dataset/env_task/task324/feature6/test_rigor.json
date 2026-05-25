@@ -1,0 +1,34 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The `env` struct tag should support a new `trim` option.",
+      "is_pinned": true,
+      "evidence": "TestTrim/trim option enabled: verifies that the 'trim' tag is recognized and processed by the parser.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When this option is enabled for a field, the value retrieved from the environment should have all leading and trailing whitespace removed (matching the behavior of `strings.TrimSpace`).",
+      "is_pinned": true,
+      "evidence": "TestTrim/trim option enabled: asserts that '  value  ' is correctly trimmed to 'value'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the `expand` option is used in conjunction with `trim`, the trimming should be performed on the resulting string after environment variable expansion has occurred.",
+      "is_pinned": true,
+      "evidence": "TestTrim/trim with expand: verifies that whitespace introduced by the expanded variable itself is also trimmed, which only happens if trimming occurs after expansion.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "By default, if the `trim` option is not specified, the value should remain untrimmed to preserve backward compatibility.",
+      "is_pinned": true,
+      "evidence": "TestTrim/trim option disabled (default): asserts that '  value  ' remains '  value  ' when the tag is absent.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 4,
+  "claims_pinned": 4,
+  "claims_unpinned": 0,
+  "cost": 0.0099875,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

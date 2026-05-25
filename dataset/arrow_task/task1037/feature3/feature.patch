@@ -1,0 +1,36 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index 874f96e..7ec3c9d 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -241,16 +241,22 @@ class Arrow:
+         cls,
+         timestamp: Union[int, float, str],
+         tzinfo: Optional[TZ_EXPR] = None,
++        fold: Optional[int] = None,
+     ) -> "Arrow":
+         """Constructs an :class:`Arrow <arrow.arrow.Arrow>` object from a timestamp, converted to
+         the given timezone.
+ 
+         :param timestamp: an ``int`` or ``float`` timestamp, or a ``str`` that converts to either.
+         :param tzinfo: (optional) a ``tzinfo`` object.  Defaults to UTC time.
++        :param fold: (optional) 0 or 1, whether it's the first or second occurrence of the time.
+ 
+         """
+ 
++        if fold is not None and fold not in (0, 1):
++            raise ValueError("fold must be 0 or 1.")
++
+         if tzinfo is None:
++            # Use UTC as the default timezone.
+             tzinfo = dateutil_tz.tzutc()
+         elif isinstance(tzinfo, str):
+             tzinfo = parser.TzinfoParser.parse(tzinfo)
+@@ -270,7 +276,7 @@ class Arrow:
+             dt.second,
+             dt.microsecond,
+             dt.tzinfo,
+-            fold=getattr(dt, "fold", 0),
++            fold=fold if fold is not None else getattr(dt, "fold", 0),
+         )
+ 
+     @classmethod

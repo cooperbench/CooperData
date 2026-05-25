@@ -1,0 +1,70 @@
+diff --git a/tests/test_block_args.py b/tests/test_block_args.py
+new file mode 100644
+index 00000000..b5051962
+--- /dev/null
++++ b/tests/test_block_args.py
+@@ -0,0 +1,64 @@
++import asyncio
++import pytest
++from jinja2 import Environment, DictLoader
++from jinja2.runtime import BlockReference, Undefined
++
++def test_block_call_with_args():
++    env = Environment(loader=DictLoader({
++        'child': '{% extends "parent" %}{% block myblock %}Child {{ val }}{{ super(val=val+1) }}{% endblock %}',
++        'parent': '{% block myblock %}Parent {{ val }}{% endblock %}'
++    }))
++    t = env.get_template('child')
++    # Test passing val through super(val=...)
++    # If kwargs are ignored, it would output 'Child 10Parent 10'
++    assert t.render(val=10) == 'Child 10Parent 11'
++
++def test_manual_block_call_with_args():
++    env = Environment(loader=DictLoader({
++        'a': '{% block myblock %}Value {{ val }}{% endblock %}'
++    }))
++    t = env.get_template('a')
++    ctx = t.new_context({'val': 1})
++    ref = BlockReference('myblock', ctx, ctx.blocks['myblock'], 0)
++    # Test manual call with kwargs
++    assert ref(val=42) == 'Value 42'
++    # Test manual call without kwargs (uses context value)
++    assert ref() == 'Value 1'
++
++def test_async_block_call_with_args():
++    async def run():
++        env = Environment(loader=DictLoader({
++            'child': '{% extends "parent" %}{% block myblock %}Child {{ val }}{{ super(val=val+1) }}{% endblock %}',
++            'parent': '{% block myblock %}Parent {{ val }}{% endblock %}'
++        }), enable_async=True)
++        t = env.get_template('child')
++        return await t.render_async(val=10)
++
++    assert asyncio.run(run()) == 'Child 10Parent 11'
++
++def test_block_properties():
++    env = Environment(loader=DictLoader({
++        'child': '{% extends "parent" %}{% block myblock %}{{ self.myblock.has_parent }} {{ self.myblock.depth }}{% endblock %}',
++        'parent': '{% block myblock %}parent{% endblock %}'
++    }))
++    t = env.get_template('child')
++    # self.myblock in template refers to depth 0
++    assert t.render().strip() == 'True 0'
++
++def test_block_has_parent_false():
++    env = Environment(loader=DictLoader({
++        'a': '{% block myblock %}{{ self.myblock.has_parent }}{% endblock %}'
++    }))
++    t = env.get_template('a')
++    assert t.render().strip() == 'False'
++
++def test_block_super_undefined_on_no_parent():
++    env = Environment(loader=DictLoader({
++        'a': '{% block myblock %}{% endblock %}'
++    }))
++    t = env.get_template('a')
++    ctx = t.new_context()
++    ref = BlockReference('myblock', ctx, ctx.blocks['myblock'], 0)
++    assert ref.has_parent is False
++    assert isinstance(ref.super, Undefined)
++    assert ref.depth == 0

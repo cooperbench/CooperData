@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "CloseMatch should support custom similarity functions",
+      "is_pinned": true,
+      "evidence": "testCloseMatchSimilarity (verifies that a custom similarity function can be used to determine match success)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "CloseMatch currently determines a match by counting character-by-character mismatches between the input and a target string.",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This approach is limited to simple Hamming-distance-style comparisons and cannot support more complex fuzzy matching logic like Levenshtein distance or Jaro-Winkler similarity.",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "CloseMatch should be updated to support custom similarity scoring.",
+      "is_pinned": true,
+      "evidence": "testCloseMatchSimilarity (verifies that custom scoring logic is applied during parsing)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "similarity_func: A callable that accepts two strings (the candidate text and the target match_string) and returns a float similarity score.",
+      "is_pinned": true,
+      "evidence": "testCloseMatchSimilarity (defines and passes a two-argument callable returning a float ratio)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "min_similarity: A float (defaulting to 0.7) representing the threshold for a successful match.",
+      "is_pinned": true,
+      "evidence": "testCloseMatchSimilarity (verifies default behavior at 0.7 threshold and custom behavior at 0.6)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When similarity_func is provided, the token should use it to evaluate the candidate string.",
+      "is_pinned": true,
+      "evidence": "testCloseMatchSimilarity (verifies that the provided function determines the outcome of the parse)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the returned score is greater than or equal to min_similarity, the match is successful.",
+      "is_pinned": true,
+      "evidence": "testCloseMatchSimilarity (verifies success when score is exactly 1.0 with min_similarity=1.0)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "In this mode, the mismatches key in the resulting ParseResults should be an empty list, as specific mismatch indices are not relevant to the similarity score.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add an assertion to testCloseMatchSimilarity verifying that res['mismatches'] is an empty list when a similarity_func is used."
+    },
+    {
+      "claim_from_md": "If similarity_func is not provided, CloseMatch should maintain its current behavior of using max_mismatches to validate the input.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case for CloseMatch without a similarity_func to ensure it still respects the max_mismatches parameter."
+    }
+  ],
+  "claims_total": 10,
+  "claims_pinned": 8,
+  "claims_unpinned": 2,
+  "cost": 0.0324005,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

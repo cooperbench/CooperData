@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The progressEventReducer function should accept a fourth argument, options.",
+      "is_pinned": true,
+      "evidence": "should use total override from config if provided",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This parameter can be either an object with a total property or a number (which serves as a shorthand for the total).",
+      "is_pinned": true,
+      "evidence": "should use total override from config if provided and should support number shorthand for total override",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It takes precedence over the total provided in the event object.",
+      "is_pinned": true,
+      "evidence": "should use total override from config if provided",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "lengthComputable should be true in the resulting progress data.",
+      "is_pinned": true,
+      "evidence": "should use total override from config if provided",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The loaded value reported to the listener should be clamped so it does not exceed the total.",
+      "is_pinned": true,
+      "evidence": "should handle total override of 0",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The progress, estimated time, and other calculations should use this overridden total.",
+      "is_pinned": true,
+      "evidence": "should use total override from config if provided and should calculate estimated time using total override",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Additionally, the progress data object passed to the listener should include a new bytesRemaining property.",
+      "is_pinned": true,
+      "evidence": "should use total override from config if provided",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This property should represent the difference between the total and the loaded bytes, provided the total is known.",
+      "is_pinned": true,
+      "evidence": "should use total override from config if provided and should handle undefined total correctly",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The reducer should also be updated to handle cases where the event object itself is null or undefined by returning early.",
+      "is_pinned": true,
+      "evidence": "should skip processing if event is missing",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 9,
+  "claims_pinned": 9,
+  "claims_unpinned": 0,
+  "cost": 0.041587,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -1,0 +1,110 @@
+diff --git a/CHANGES.rst b/CHANGES.rst
+index de9bd455..e859ab3f 100644
+--- a/CHANGES.rst
++++ b/CHANGES.rst
+@@ -7,6 +7,8 @@ Unreleased
+ 
+ -   Fix traceback rewriting internals for Python 3.10 and 3.11.
+     :issue:`1535`
++-   Fix how the native environment treats leading and trailing spaces
++    when parsing values on Python 3.10. :pr:`1537`
+ 
+ 
+ Version 3.0.2
+diff --git a/src/jinja2/nativetypes.py b/src/jinja2/nativetypes.py
+index 88eeecc4..d99c834f 100644
+--- a/src/jinja2/nativetypes.py
++++ b/src/jinja2/nativetypes.py
+@@ -1,5 +1,6 @@
+ import typing as t
+ from ast import literal_eval
++from ast import parse
+ from itertools import chain
+ from itertools import islice
+ 
+@@ -11,7 +12,9 @@ from .environment import Environment
+ from .environment import Template
+ 
+ 
+-def native_concat(values: t.Iterable[t.Any]) -> t.Optional[t.Any]:
++def native_concat(
++    values: t.Iterable[t.Any], env: t.Optional["NativeEnvironment"] = None
++) -> t.Optional[t.Any]:
+     """Return a native Python type from the list of compiled nodes. If
+     the result is a single node, its value is returned. Otherwise, the
+     nodes are concatenated as strings. If the result can be parsed with
+@@ -19,6 +22,8 @@ def native_concat(values: t.Iterable[t.Any]) -> t.Optional[t.Any]:
+     the string is returned.
+ 
+     :param values: Iterable of outputs to concatenate.
++    :param env: The :class:`NativeEnvironment` that is rendering the
++        template.
+     """
+     head = list(islice(values, 2))
+ 
+@@ -33,7 +38,19 @@ def native_concat(values: t.Iterable[t.Any]) -> t.Optional[t.Any]:
+         raw = "".join([str(v) for v in chain(head, values)])
+ 
+     try:
+-        return literal_eval(raw)
++        if env is not None:
++            if not env.eval_native_types:
++                return raw
++
++            if env.native_result_func is not None:
++                return env.native_result_func(raw)
++
++        return literal_eval(
++            # In Python 3.10+ ast.literal_eval removes leading spaces/tabs
++            # from the given string. For backwards compatibility we need to
++            # parse the string ourselves without removing leading spaces/tabs.
++            parse(raw, mode="eval")
++        )
+     except (ValueError, SyntaxError, MemoryError):
+         return raw
+ 
+@@ -77,10 +94,22 @@ class NativeCodeGenerator(CodeGenerator):
+ 
+ 
+ class NativeEnvironment(Environment):
+-    """An environment that renders templates to native Python types."""
++    """An environment that renders templates to native Python types.
++
++    :param native_result_func: A function called on the rendered string
++        to convert it to a native type. If not given,
++        :func:`ast.literal_eval` is used.
++    :param eval_native_types: If set to ``False``, the environment will
++        not attempt to evaluate the rendered string as a Python literal.
++    """
+ 
+     code_generator_class = NativeCodeGenerator
+ 
++    def __init__(self, *args: t.Any, **kwargs: t.Any) -> None:
++        self.native_result_func = kwargs.pop("native_result_func", None)
++        self.eval_native_types = kwargs.pop("eval_native_types", True)
++        super().__init__(*args, **kwargs)
++
+ 
+ class NativeTemplate(Template):
+     environment_class = NativeEnvironment
+@@ -95,7 +124,9 @@ class NativeTemplate(Template):
+         ctx = self.new_context(dict(*args, **kwargs))
+ 
+         try:
+-            return native_concat(self.root_render_func(ctx))  # type: ignore
++            return native_concat(
++                self.root_render_func(ctx), self.environment  # type: ignore
++            )
+         except Exception:
+             return self.environment.handle_exception()
+ 
+@@ -109,7 +140,8 @@ class NativeTemplate(Template):
+ 
+         try:
+             return native_concat(
+-                [n async for n in self.root_render_func(ctx)]  # type: ignore
++                [n async for n in self.root_render_func(ctx)],  # type: ignore
++                self.environment,
+             )
+         except Exception:
+             return self.environment.handle_exception()

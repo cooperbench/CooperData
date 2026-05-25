@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "response_json: The parsed JSON response body (as a dict), if available.",
+      "is_pinned": true,
+      "evidence": "test_http_exception_response_json_attribute: verifies the attribute exists and stores the dict.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "rate_limit_limit: The value of the x-rate-limit-limit header as an int.",
+      "is_pinned": true,
+      "evidence": "test_http_exception_rate_limit_attributes: verifies the attribute exists and stores the header value as an int.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "rate_limit_remaining: The value of the x-rate-limit-remaining header as an int.",
+      "is_pinned": true,
+      "evidence": "test_http_exception_rate_limit_attributes: verifies the attribute exists and stores the header value as an int.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "rate_limit_reset: The value of the x-rate-limit-reset header as an int.",
+      "is_pinned": true,
+      "evidence": "test_http_exception_rate_limit_attributes: verifies the attribute exists and stores the header value as an int.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The constructor for HTTPException should accept an optional response_json keyword argument.",
+      "is_pinned": true,
+      "evidence": "test_http_exception_response_json_attribute: instantiates HTTPException using the response_json keyword argument.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Upon initialization, the exception should attempt to extract the rate limit values from the response headers.",
+      "is_pinned": true,
+      "evidence": "test_http_exception_rate_limit_attributes: verifies that attributes are populated from the headers object passed in the response.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a header is missing or contains a value that cannot be converted to an integer, the corresponding attribute should be None.",
+      "is_pinned": true,
+      "evidence": "test_http_exception_partial_rate_limit_headers and test_http_exception_invalid_rate_limit_headers: verify None is returned for missing or non-integer header values.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The request handling logic in API, Client, and AsyncClient should be updated to ensure that when an HTTPException (or subclass) is raised, the response_json is passed if it has already been parsed",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add assertions to integration tests (test_api_raises_with_rate_limit_info, test_client_raises_with_rate_limit_info, test_async_client_raises_with_rate_limit_info) to verify that the raised exception's response_json attribute is correctly populated."
+    },
+    {
+      "claim_from_md": "The request handling logic in API, Client, and AsyncClient should be updated to ensure that ... the exception has access to the response headers to populate the rate limit attributes.",
+      "is_pinned": true,
+      "evidence": "test_api_raises_with_rate_limit_info, test_client_raises_with_rate_limit_info, and test_async_client_raises_with_rate_limit_info: verify that rate limit attributes are correctly populated on exceptions raised by these clients.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 9,
+  "claims_pinned": 8,
+  "claims_unpinned": 1,
+  "cost": 0.0456965,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

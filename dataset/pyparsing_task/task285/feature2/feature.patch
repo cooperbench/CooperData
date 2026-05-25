@@ -1,0 +1,48 @@
+diff --git a/pyparsing/helpers.py b/pyparsing/helpers.py
+index a5bc2cc..5cc6f9c 100644
+--- a/pyparsing/helpers.py
++++ b/pyparsing/helpers.py
+@@ -6,7 +6,7 @@ from .util import _bslash, _flatten, _escapeRegexRangeChars
+ #
+ # global helpers
+ #
+-def delimitedList(expr, delim=",", combine=False):
++def delimitedList(expr, delim=",", combine=False, *, min=None, max=None):
+     """Helper to define a delimited list of expressions - the delimiter
+     defaults to ','. By default, the list elements and delimiters can
+     have intervening whitespace, and comments, but this can be
+@@ -21,11 +21,32 @@ def delimitedList(expr, delim=",", combine=False):
+         delimitedList(Word(alphas)).parseString("aa,bb,cc") # -> ['aa', 'bb', 'cc']
+         delimitedList(Word(hexnums), delim=':', combine=True).parseString("AA:BB:CC:DD:EE") # -> ['AA:BB:CC:DD:EE']
+     """
++    if min is not None and min < 0:
++        raise ValueError("min must be >= 0")
++    if max is not None and min is not None and max < min:
++        raise ValueError("max must be >= min")
++    if min is None:
++        min = 1
++
+     dlName = str(expr) + " [" + str(delim) + " " + str(expr) + "]..."
++
++    if not combine:
++        inner_delim = Suppress(delim)
++    else:
++        inner_delim = delim
++
++    if min > 0:
++        res = expr + (inner_delim + expr) * (min - 1, (max - 1) if max is not None else None)
++    else:
++        if max is not None and max == 0:
++            res = Empty()
++        else:
++            res = Optional(expr + (inner_delim + expr) * (0, (max - 1) if max is not None else None))
++
+     if combine:
+-        return Combine(expr + ZeroOrMore(delim + expr)).setName(dlName)
++        return Combine(res).setName(dlName)
+     else:
+-        return (expr + ZeroOrMore(Suppress(delim) + expr)).setName(dlName)
++        return res.setName(dlName)
+ 
+ 
+ def countedArray(expr, intExpr=None):

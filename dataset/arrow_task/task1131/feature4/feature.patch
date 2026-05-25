@@ -1,0 +1,75 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index 1ede107..5439ae9 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -1312,29 +1312,34 @@ class Arrow:
+                 "Please consider making a contribution to this locale."
+             )
+ 
+-    def dehumanize(self, input_string: str, locale: str = "en_us") -> "Arrow":
+-        """Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, that represents
+-        the time difference relative to the attrbiutes of the
++    def dehumanize(
++        self,
++        input_string: str,
++        locale: str = "en_us",
++        base: Optional["Arrow"] = None,
++    ) -> "Arrow":
++        """Returns a new :class:`Arrow <arrow.arrow.Arrow>` object that represents
++        the time difference relative to the attributes of the
+         :class:`Arrow <arrow.arrow.Arrow>` object.
+ 
+-        :param timestring: a ``str`` representing a humanized relative time.
+-        :param locale: (optional) a ``str`` specifying a locale.  Defaults to 'en-us'.
++        :param input_string: a ``str`` representing a humanized relative time.
++        :param locale: (optional) a ``str`` specifying a locale.  Defaults to 'en_us'.
++        :param base: (optional) an :class:`Arrow <arrow.arrow.Arrow>` object to use as the base
++            for the dehumanization. Defaults to the current :class:`Arrow <arrow.arrow.Arrow>` object.
+ 
+         Usage::
+ 
+-                >>> arw = arrow.utcnow()
++                >>> arw = arrow.get("2021-04-20 22:27:34")
+                 >>> arw
+-                <Arrow [2021-04-20T22:27:34.787885+00:00]>
++                <Arrow [2021-04-20T22:27:34+00:00]>
+                 >>> earlier = arw.dehumanize("2 days ago")
+                 >>> earlier
+-                <Arrow [2021-04-18T22:27:34.787885+00:00]>
++                <Arrow [2021-04-18T22:27:34+00:00]>
+ 
+-                >>> arw = arrow.utcnow()
+-                >>> arw
+-                <Arrow [2021-04-20T22:27:34.787885+00:00]>
+-                >>> later = arw.dehumanize("in a month")
++                >>> base = arrow.get("2021-05-20 22:27:34")
++                >>> later = arw.dehumanize("in a month", base=base)
+                 >>> later
+-                <Arrow [2021-05-18T22:27:34.787885+00:00]>
++                <Arrow [2021-06-20T22:27:34+00:00]>
+ 
+         """
+ 
+@@ -1349,7 +1354,12 @@ class Arrow:
+                 f"Dehumanize does not currently support the {locale} locale, please consider making a contribution to add support for this locale."
+             )
+ 
+-        current_time = self.fromdatetime(self._datetime)
++        if base is None:
++            current_time = self.fromdatetime(self._datetime)
++        elif isinstance(base, Arrow):
++            current_time = base
++        else:
++            raise TypeError(f"base must be an Arrow object, not {type(base).__name__}")
+ 
+         # Create an object containing the relative time info
+         time_object_info = dict.fromkeys(
+@@ -1419,7 +1429,7 @@ class Arrow:
+         # Assert error if string does not modify any units
+         if not any([True for k, v in unit_visited.items() if v]):
+             raise ValueError(
+-                "Input string not valid. Note: Some locales do not support the week granulairty in Arrow. "
++                "Input string not valid. Note that some locales do not support the week granularity in Arrow. "
+                 "If you are attempting to use the week granularity on an unsupported locale, this could be the cause of this error."
+             )
+ 

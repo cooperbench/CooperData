@@ -1,0 +1,56 @@
+diff --git a/tests/test_ensure_error_syntax.rs b/tests/test_ensure_error_syntax.rs
+new file mode 100644
+index 0000000..35145f0
+--- /dev/null
++++ b/tests/test_ensure_error_syntax.rs
+@@ -0,0 +1,50 @@
++use anyhow::{ensure, Result};
++use thiserror::Error;
++
++#[derive(Error, Debug, PartialEq, Eq)]
++#[error("custom error")]
++struct MyError;
++
++#[test]
++fn test_ensure_error_keyword() -> Result<()> {
++    // Basic
++    let res: Result<()> = (|| {
++        ensure!(1 == 2, error: MyError);
++        Ok(())
++    })();
++    match res {
++        Err(e) => assert_eq!(e.downcast_ref::<MyError>(), Some(&MyError)),
++        Ok(_) => panic!("should have failed"),
++    }
++    
++    // Fancy
++    let x = 1;
++    let y = 2;
++    let res: Result<()> = (|| {
++        ensure!(x == y, error: MyError);
++        Ok(())
++    })();
++    match res {
++        Err(e) => assert_eq!(e.downcast_ref::<MyError>(), Some(&MyError)),
++        Ok(_) => panic!("should have failed"),
++    }
++
++    // Fallback
++    let res: Result<()> = (|| {
++        ensure!(false, error: MyError);
++        Ok(())
++    })();
++    match res {
++        Err(e) => assert_eq!(e.downcast_ref::<MyError>(), Some(&MyError)),
++        Ok(_) => panic!("should have failed"),
++    }
++
++    // Success cases
++    ensure!(1 == 1, error: MyError);
++    let x = 1;
++    let y = 1;
++    ensure!(x == y, error: MyError);
++    ensure!(true, error: MyError);
++    
++    Ok(())
++}

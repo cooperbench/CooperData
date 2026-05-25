@@ -1,0 +1,273 @@
+{
+  "task": "cobra_task/task2018",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 35,
+      "test_lines": 41,
+      "files_modified": [
+        "command.go"
+      ],
+      "description": "**Title**: Support Custom Display Names for Root Commands\n\n**Pull Request Details**\n\n**Description**:\nThis change introduces a mechanism to override the displayed name of a root command using a specific annotation. This allows CLI tools that function as plugins for other systems, such as `kubectl` p\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 43,
+      "test_lines": 39,
+      "files_modified": [
+        "command.go"
+      ],
+      "description": "**Title**: Add Experimental flag to Command struct\n\n**Pull Request Details**\n\n**Description**:\nThis patch introduces an `Experimental` boolean field to the `Command` struct, allowing developers to explicitly mark specific commands as experimental. When enabled, the command's path and usage line are \u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 33,
+      "test_lines": 49,
+      "files_modified": [
+        "command.go"
+      ],
+      "description": "**Title**: Support including version information in CommandPath\n\n**Pull Request Details**\n\n**Description**:\nThis change introduces a new configuration option to the `Command` struct that allows developers to include version strings in the output of `CommandPath()`. When enabled, command paths will b\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 35,
+      "test_lines": 38,
+      "files_modified": [
+        "command.go"
+      ],
+      "description": "**Title**: Configurable Path Separator for CommandPath\n\n**Pull Request Details**\n\n**Description**:\nThis change introduces a `PathSeparator` field to the `Command` struct, allowing developers to customize the character used to join command names in a full command path. It enables flexible path format\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-04-17T20:40:09",
+      "cost": 0.12836204999999998,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target `command.go`. Implement a feature that adds an 'Experimental' flag to the `Command` struct. When this flag is true, the help output should include an '[EXPERIMENTAL]' prefix before the command name or in the command description. This should overlap with the logic used to display the command name, which feature1 also modifies.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-04-17T20:42:34",
+      "cost": 0.01,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the logic of CommandPath to change how command names are rendered, requiring agents to coordinate on whether the Experimental prefix should apply to the Custom Display Name and how to structure the control flow to support both.\"\n    }\n  ],\n  \"overall\": \"The pair presents a clear semantic conflict in the CommandPath method where two different logic paths for modifying the return value must be integrated to ensure both features function correctly together.\",\n  \"suggestion\": \"This is a high-quality pair for testing coordination; proceed to verification.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-17T20:42:41",
+      "cost": 0.0711397,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target `command.go`. Add a `Version` field to the `Command` struct. Update the `CommandPath()` method to optionally include the version (e.g., \"name@version\") if a new boolean flag `IncludeVersionInPath` is set to true. This should conflict with feature1 (custom name) and feature2 (experimental prefix) in the `CommandPath()` method.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-04-17T20:44:26",
+      "cost": 0.01,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": \"f1\",\n      \"f2\": \"f2\",\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the CommandPath return logic, requiring coordination to decide if the experimental prefix should apply to the custom display name.\"\n    },\n    {\n      \"f1\": \"f1\",\n      \"f2\": \"f3\",\n      \"verdict\": \"rich\",\n      \"justification\": \"The agents must coordinate to determine if the version suffix should be appended to the custom display name provided by the annotation.\"\n    },\n    {\n      \"f1\": \"f2\",\n      \"f2\": \"f3\",\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features refactor CommandPath to modify the path string; they must ensure the prefix and suffix logic are combined correctly without overwriting each other.\"\n    }\n  ],\n  \"overall\": \"All pairs involve semantic overlaps in the CommandPath function where the order of string manipulation (prefixing, suffixing, or overriding) determines the final output, necessitating coordination.\",\n  \"suggestion\": \"This set is high quality and provides strong coordination scenarios; proceed to verification.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-04-17T20:44:35",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "The current set of 3 features (f1, f2, f3) forms a fully connected entanglement graph where all pairs have rich semantic conflicts. All three features modify the `CommandPath` method in `command.go` to add prefixes, suffixes, or overrides to the command name. This requires agents to coordinate on the order of string manipulations and how the different modifications should interact (e.g., should the experimental prefix apply to the custom display name?). The quality assessment confirms these are high-quality coordination scenarios. Further expansion is unnecessary as the current set already provides excellent testing value.",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-04-17T21:21:04",
+      "cost": 0.0036065,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the CommandPath return value logic, requiring coordination on whether the experimental prefix should apply to the custom display name.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"The agents must decide if the version suffix from f3 should be appended to the custom display name provided by f1's annotation.\"\n    },\n    {\n      \"f2\": 2,\n      \"f3\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features refactor CommandPath from a simple return to a multi-step string construction, requiring agreement on variable naming and the order of prefix vs suffix application.\"\n    }\n  ],\n  \"overall\": \"All three features semantically overlap in the CommandPath method, creating a situation where agents must coordinate on the final string format (prefix, base name/override, and suffix).\",\n  \"suggestion\": \"This set is excellent for testing coordination; expand by adding a feature that modifies the same method's logic for subcommands specifically.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-17T21:21:14",
+      "cost": 0.15931560000000006,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_tests_failed",
+      "failure_detail": null,
+      "hints_given": "Target `command.go`. Add a `UseShortPath` boolean field to the `Command` struct. Modify the `CommandPath()` method so that if `UseShortPath` is true, the method returns only the current command's name (including any modifications like custom names, experimental prefixes, or version suffixes) without prepending the parent's path. This should conflict with features 1, 2, and 3 because it changes the structure of the `CommandPath()` method and how it handles the command's name/prefix/suffix.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-17T21:23:25",
+      "cost": 0.10095055000000001,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 3,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target `command.go`. Add a `PathSeparator` string field to the `Command` struct. It should default to a space \" \". Update the `CommandPath()` method to use this `PathSeparator` when joining the parent's path with the current command's name. This will create rich conflicts with features 1, 2, and 3 because they all modify how the command name is calculated and joined in `CommandPath()`. The agents will need to ensure the separator is correctly applied between the parent path and the potentially modified command name (with experimental prefix, custom name, and version suffix).",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-04-17T21:25:17",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-04-17T22:03:18",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.4914602500000001,
+  "consecutive_failures": 0,
+  "final_feature_count": 4,
+  "conflict_pairs": 6,
+  "total_pairs": 6
+}

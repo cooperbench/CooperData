@@ -1,0 +1,47 @@
+diff --git a/pyparsing/core.py b/pyparsing/core.py
+index 1bb13b8..61730c6 100644
+--- a/pyparsing/core.py
++++ b/pyparsing/core.py
+@@ -2384,6 +2384,7 @@ class CloseMatch(Token):
+ 
+      - ``match_string`` - string to be matched
+      - ``max_mismatches`` - (``default=1``) maximum number of
++     - ``include_score`` - a boolean indicating whether to include the similarity score in the results
+        mismatches allowed to count as a match
+ 
+     The results from a successful parse will contain the matched text
+@@ -2392,6 +2393,7 @@ class CloseMatch(Token):
+      - ``mismatches`` - a list of the positions within the
+        match_string where mismatches were found
+      - ``original`` - the original match_string used to compare
++     - ``score`` - the similarity score calculated during matching (if ``include_score`` is True)
+        against the input string
+ 
+     If ``mismatches`` is an empty list, then the match was an exact
+@@ -2412,12 +2414,13 @@ class CloseMatch(Token):
+     """
+ 
+     def __init__(
+-        self, match_string: str, max_mismatches: int = None, *, maxMismatches: int = 1
++        self, match_string: str, max_mismatches: int = None, *, maxMismatches: int = 1, include_score: bool = False
+     ):
+         maxMismatches = max_mismatches if max_mismatches is not None else maxMismatches
+         super().__init__()
+         self.match_string = match_string
+         self.maxMismatches = maxMismatches
++        self.include_score = include_score
+         self.errmsg = "Expected {!r} (with up to {} mismatches)".format(
+             self.match_string, self.maxMismatches
+         )
+@@ -2451,6 +2454,11 @@ class CloseMatch(Token):
+                 results = ParseResults([instring[start:loc]])
+                 results["original"] = match_string
+                 results["mismatches"] = mismatches
++                if self.include_score:
++                    if len(match_string) > 0:
++                        results["score"] = (len(match_string) - len(mismatches)) / len(match_string)
++                    else:
++                        results["score"] = 1.0
+                 return loc, results
+ 
+         raise ParseException(instring, loc, self.errmsg, self)

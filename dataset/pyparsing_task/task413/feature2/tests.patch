@@ -1,0 +1,59 @@
+diff --git a/tests/test_literal_caseless.py b/tests/test_literal_caseless.py
+new file mode 100644
+index 0000000..25d0f75
+--- /dev/null
++++ b/tests/test_literal_caseless.py
+@@ -0,0 +1,53 @@
++import unittest
++import pyparsing as pp
++
++class TestLiteralCaseless(unittest.TestCase):
++    def test_literal_caseless(self):
++        # Default behavior (caseless=False)
++        lit = pp.Literal("ABC")
++        self.assertEqual(lit.parse_string("ABC").as_list(), ["ABC"])
++        with self.assertRaises(pp.ParseException):
++            lit.parse_string("abc")
++        
++        # Caseless behavior (caseless=True)
++        lit_caseless = pp.Literal("ABC", caseless=True)
++        self.assertEqual(lit_caseless.parse_string("ABC").as_list(), ["ABC"])
++        self.assertEqual(lit_caseless.parse_string("abc").as_list(), ["ABC"])
++        self.assertEqual(lit_caseless.parse_string("AbC").as_list(), ["ABC"])
++        
++        # Check that it still returns the original string, not the matched one
++        res = lit_caseless.parse_string("abc")
++        self.assertEqual(res[0], "ABC")
++        with self.assertRaises(pp.ParseException): lit_caseless.parse_string("ABD")
++
++    def test_literal_caseless_single_char(self):
++        # Default behavior
++        lit = pp.Literal("A")
++        with self.assertRaises(pp.ParseException):
++            lit.parse_string("a")
++            
++        # Caseless behavior
++        lit_c = pp.Literal("A", caseless=True)
++        self.assertEqual(lit_c.parse_string("a").as_list(), ["A"])
++        self.assertEqual(lit_c.parse_string("A").as_list(), ["A"])
++        with self.assertRaises(pp.ParseException):
++            lit_c.parse_string("b")
++    
++    def test_literal_caseless_matchString_kwarg(self):
++        # Test matchString keyword argument with caseless=True
++        lit = pp.Literal(matchString="ABC", caseless=True)
++        self.assertEqual(lit.parse_string("abc").as_list(), ["ABC"])
++        
++        # Test matchString keyword argument with caseless=False
++        lit2 = pp.Literal(matchString="ABC", caseless=False)
++        with self.assertRaises(pp.ParseException):
++            lit2.parse_string("abc")
++
++    def test_literal_caseless_copy(self):
++        import copy
++        lit = pp.Literal("ABC", caseless=True)
++        lit2 = copy.copy(lit)
++        # These will fail if caseless is not implemented or not preserved
++        self.assertTrue(lit2.caseless)
++        self.assertEqual(lit2.match, "ABC")
++        self.assertEqual(lit2.parse_string("abc").as_list(), ["ABC"])

@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "If a value is a dictionary, Locale should use a new method _get_plural_key(n) to determine which key to use (e.g., \"one\", \"two\", \"few\", \"other\").",
+      "is_pinned": true,
+      "evidence": "test_custom_locale_with_mapping and test_slovenian_humanize",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The default implementation of _get_plural_key should return \"one\" if n == 1 and \"other\" otherwise.",
+      "is_pinned": true,
+      "evidence": "test_default_plural_key",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a value is a callable, it should be passed the absolute integer delta and return the formatted string.",
+      "is_pinned": true,
+      "evidence": "test_custom_locale_with_callable",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The SlovenianLocale should be updated to utilize this mapping support.",
+      "is_pinned": true,
+      "evidence": "test_slovenian_humanize",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Its _get_plural_key implementation should handle its specific dual and paucal forms based on n % 100.",
+      "is_pinned": true,
+      "evidence": "test_slovenian_plural_keys",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A new method _post_process(humanized) should be added to the Locale class.",
+      "is_pinned": true,
+      "evidence": "test_default_post_process",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This method should be called on the final string before it is returned by describe, describe_multi, and _format_relative.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "No tests verify that _post_process is called within describe_multi or _format_relative (specifically for the 'now' case)."
+    },
+    {
+      "claim_from_md": "By default, it should return the string unchanged.",
+      "is_pinned": true,
+      "evidence": "test_default_post_process",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This allows locales to perform final adjustments (like casing or whitespace handling) regardless of whether the delta was past, future, or \"now\".",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test suite does not verify that the _post_process hook is applied to 'past' or 'now' timeframes, only 'future' ones."
+    }
+  ],
+  "claims_total": 9,
+  "claims_pinned": 7,
+  "claims_unpinned": 2,
+  "cost": 0.19320050000000002,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

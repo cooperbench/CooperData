@@ -1,0 +1,52 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/test_debug.py b/tests/test_debug.py\nnew file mode 100644\nindex 0000000..7ac3da9\n--- /dev/null\n+++ b/tests/test_debug.py\n@@ -0,0 +1,16 @@\n+import arrow\n+import os\n+\n+def test_debug_source():\n+    source_path = arrow.__file__\n+    with open(source_path, 'r') as f:\n+        content = f.read()\n+    print(f\"\\nSOURCE PATH: {source_path}\")\n+    # Print the part around _get_frames\n+    lines = content.splitlines()\n+    for i, line in enumerate(lines):\n+        if \"_get_frames\" in line:\n+            for j in range(i, i + 40):\n+                if j < len(lines):\n+                    print(lines[j])\n+            break\ndiff --git a/tests/test_decade_century.py b/tests/test_decade_century.py\nnew file mode 100644\nindex 0000000..f3d8a35\n--- /dev/null\n+++ b/tests/test_decade_century.py\n@@ -0,0 +1,56 @@\n+import pytest\n+import arrow\n+from datetime import datetime\n+\n+class TestDecadeCentury:\n+\n+    def test_span_decade(self):\n+        arw = arrow.get(2023, 5, 15, 12, 30, 45)\n+        floor, ceil = arw.span(\"decade\")\n+        \n+        assert floor == arrow.get(2020, 1, 1)\n+        assert ceil == arrow.get(2029, 12, 31, 23, 59, 59, 999999)\n+\n+    def test_span_century(self):\n+        arw = arrow.get(2023, 5, 15, 12, 30, 45)\n+        floor, ceil = arw.span(\"century\")\n+        \n+        assert floor == arrow.get(2000, 1, 1)\n+        assert ceil == arrow.get(2099, 12, 31, 23, 59, 59, 999999)\n+\n+    def test_floor_decade(self):\n+        arw = arrow.get(2023, 5, 15, 12, 30, 45)\n+        assert arw.floor(\"decade\") == arrow.get(2020, 1, 1)\n+        assert arw.floor(\"decades\") == arrow.get(2020, 1, 1)\n+\n+    def test_ceil_decade(self):\n+        arw = arrow.get(2023, 5, 15, 12, 30, 45)\n+        assert arw.ceil(\"decade\") == arrow.get(2029, 12, 31, 23, 59, 59, 999999)\n+        assert arw.ceil(\"decades\") == arrow.get(2029, 12, 31, 23, 59, 59, 999999)\n+\n+    def test_floor_century(self):\n+        arw = arrow.get(2023, 5, 15, 12, 30, 45)\n+        assert arw.floor(\"century\") == arrow.get(2000, 1, 1)\n+        assert arw.floor(\"centuries\") == arrow.get(2000, 1, 1)\n+\n+    def test_ceil_century(self):\n+        arw = arrow.get(2023, 5, 15, 12, 30, 45)\n+        assert arw.ceil(\"century\") == arrow.get(2099, 12, 31, 23, 59, 59, 999999)\n+        assert arw.ceil(\"centuries\") == arrow.get(2099, 12, 31, 23, 59, 59, 999999)\n+\n+    def test_range_decade(self):\n+        start = datetime(2000, 1, 1)\n+        end = datetime(2030, 1, 1)\n+        decades = list(arrow.Arrow.range('decade', start, end))\n+        \n+        assert len(decades) == 4\n+        assert decades[0] == arrow.get(2000, 1, 1)\n+        assert decades[1] == arrow.get(2010, 1, 1)\n+        assert decades[2] == arrow.get(2020, 1, 1)\n+        assert decades[3] == arrow.get(2030, 1, 1)\n+\n+    def test_invalid_frame(self):\n+        arw = arrow.get(2023, 5, 15)\n+        with pytest.raises(ValueError, match=\"not supported\"):\n+            arw.span(\"invalid\")\n+\ndiff --git a/tests/test_gap_coverage.py b/tests/test_gap_coverage.py\nnew file mode 100644\nindex 0000000..824ac40\n--- /dev/null\n+++ b/tests/test_gap_coverage.py\n@@ -0,0 +1,38 @@\n+import pytest\n+import arrow\n+from datetime import datetime\n+\n+class TestGapCoverage:\n+\n+    def test_range_century(self):\n+        start = datetime(1800, 1, 1)\n+        end = datetime(2100, 1, 1)\n+        centuries = list(arrow.Arrow.range('century', start, end))\n+        \n+        assert len(centuries) == 4\n+        assert centuries[0] == arrow.get(1800, 1, 1)\n+        assert centuries[1] == arrow.get(1900, 1, 1)\n+        assert centuries[2] == arrow.get(2000, 1, 1)\n+        assert centuries[3] == arrow.get(2100, 1, 1)\n+\n+    def test_range_centuries(self):\n+        start = datetime(1800, 1, 1)\n+        end = datetime(2000, 1, 1)\n+        centuries = list(arrow.Arrow.range('centuries', start, end))\n+        \n+        assert len(centuries) == 3\n+        assert centuries[0] == arrow.get(1800, 1, 1)\n+        assert centuries[1] == arrow.get(1900, 1, 1)\n+        assert centuries[2] == arrow.get(2000, 1, 1)\n+\n+    def test_invalid_frame_message_content(self):\n+        arw = arrow.get(2023, 5, 15)\n+        with pytest.raises(ValueError) as excinfo:\n+            arw.span(\"invalid\")\n+        \n+        msg = str(excinfo.value)\n+        assert \"decade(s)\" in msg\n+        assert \"century(s)\" in msg\n+        # The actual error message from the code:\n+        expected_msg = \"Range or span over frame invalid not supported. Supported frames: year(s), month(s), day(s), hour(s), minute(s), second(s), microsecond(s), week(s), quarter(s), decade(s), century(s).\"\n+        assert msg == expected_msg\n",
+  "agent_cost": 0.1757353,
+  "agent_steps": 40,
+  "critic_cost": 0.192538,
+  "original_unpinned": 2,
+  "refined_unpinned": 2,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "Arrow.floor(), Arrow.ceil(), and Arrow.span() should accept decade (or decades) and century (or centuries) as valid frame arguments.",
+        "is_pinned": true,
+        "evidence": "test_floor_decade, test_ceil_decade, test_floor_century, test_ceil_century, test_span_decade, test_span_century cover all singular and plural variants for these methods.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "A decade is defined as a 10-year period starting at the year ending in 0 and ending at the year ending in 9 (e.g., 2020\u20132029).",
+        "is_pinned": true,
+        "evidence": "test_span_decade verifies that 2023-05-15 floors to 2020-01-01 and ceils to 2029-12-31.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "A century is defined as a 100-year period starting at the year ending in 00 and ending at the year ending in 99 (e.g., 2000\u20132099).",
+        "is_pinned": true,
+        "evidence": "test_span_century verifies that 2023-05-15 floors to 2000-01-01 and ceils to 2099-12-31.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Arrow.range() should also support these units to generate sequences of dates at 10-year or 100-year intervals.",
+        "is_pinned": false,
+        "evidence": "test_range_decade, test_range_century, test_range_centuries",
+        "missing_test": "No test verifies that Arrow.range() accepts the plural unit 'decades'."
+      },
+      {
+        "claim_from_md": "When an unsupported frame is passed to these methods, the resulting ValueError message should include decade(s) and century(s) in the list of supported units.",
+        "is_pinned": false,
+        "evidence": "test_invalid_frame_message_content (only for span)",
+        "missing_test": "No test verifies that floor(), ceil(), or range() produce this specific ValueError message when passed an unsupported frame."
+      }
+    ],
+    "claims_total": 5,
+    "claims_pinned": 3,
+    "claims_unpinned": 2,
+    "cost": 0.192538,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

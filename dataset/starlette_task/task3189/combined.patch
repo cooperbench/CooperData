@@ -1,0 +1,132 @@
+diff --git a/starlette/responses.py b/starlette/responses.py
+index 03d82ac..b95acab 100644
+--- a/starlette/responses.py
++++ b/starlette/responses.py
+@@ -23,7 +23,7 @@ from starlette.background import BackgroundTask
+ from starlette.concurrency import iterate_in_threadpool
+ from starlette.datastructures import URL, Headers, MutableHeaders
+ from starlette.requests import ClientDisconnect
+-from starlette.types import Receive, Scope, Send
++from starlette.types import Message, Receive, Scope, Send
+ 
+ 
+ class Response:
+@@ -131,6 +131,15 @@ class Response:
+         cookie_val = cookie.output(header="").strip()
+         self.raw_headers.append((b"set-cookie", cookie_val.encode("latin-1")))
+ 
++    def _wrap_websocket_denial_send(self, send: Send) -> Send:
++        async def wrapped(message: Message) -> None:
++            message_type = message["type"]
++            if message_type in {"http.response.start", "http.response.body"}:  # pragma: no branch
++                message = {**message, "type": "websocket." + message_type}
++            await send(message)
++
++        return wrapped
++
+     def delete_cookie(
+         self,
+         key: str,
+@@ -152,15 +161,10 @@ class Response:
+         )
+ 
+     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+-        prefix = "websocket." if scope["type"] == "websocket" else ""
+-        await send(
+-            {
+-                "type": prefix + "http.response.start",
+-                "status": self.status_code,
+-                "headers": self.raw_headers,
+-            }
+-        )
+-        await send({"type": prefix + "http.response.body", "body": self.body})
++        if scope.get("type") == "websocket":
++            send = self._wrap_websocket_denial_send(send)
++        await send({"type": "http.response.start", "status": self.status_code, "headers": self.raw_headers})
++        await send({"type": "http.response.body", "body": self.body})
+ 
+         if self.background is not None:
+             await self.background()
+@@ -224,7 +228,7 @@ class StreamingResponse(Response):
+         status_code: int = 200,
+         headers: Mapping[str, str] | None = None,
+         media_type: str | None = None,
+-        background: BackgroundTask | None = None,
++        background: BackgroundTask | None = None, etag: str | None = None,
+     ) -> None:
+         if isinstance(content, AsyncIterable):
+             self.body_iterator = content
+@@ -234,6 +238,8 @@ class StreamingResponse(Response):
+         self.media_type = self.media_type if media_type is None else media_type
+         self.background = background
+         self.init_headers(headers)
++        if etag is not None:
++            self.headers.setdefault("etag", etag if etag.startswith(('W/', '"')) else f'"{etag}"')
+ 
+     async def listen_for_disconnect(self, receive: Receive) -> None:
+         while True:
+@@ -242,13 +248,7 @@ class StreamingResponse(Response):
+                 break
+ 
+     async def stream_response(self, send: Send) -> None:
+-        await send(
+-            {
+-                "type": "http.response.start",
+-                "status": self.status_code,
+-                "headers": self.raw_headers,
+-            }
+-        )
++        await send({"type": "http.response.start", "status": self.status_code, "headers": self.raw_headers})
+         async for chunk in self.body_iterator:
+             if not isinstance(chunk, bytes | memoryview):
+                 chunk = chunk.encode(self.charset)
+@@ -257,6 +257,30 @@ class StreamingResponse(Response):
+         await send({"type": "http.response.body", "body": b"", "more_body": False})
+ 
+     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
++        if scope.get("type") == "websocket":
++            send = self._wrap_websocket_denial_send(send)
++            await self.stream_response(send)
++            if self.background is not None:
++                await self.background()
++            return
++
++        if scope.get("type") == "http" and "headers" in scope:
++            request_headers = Headers(scope=scope)
++            if request_headers.get("expect") == "100-continue":
++                await send({"type": "http.response.start", "status": 100, "headers": []})
++
++            etag = self.headers.get("etag")
++            if etag and request_headers.get("if-none-match") == etag:
++                await send({
++                    "type": "http.response.start",
++                    "status": 304,
++                    "headers": self.raw_headers,
++                })
++                await send({"type": "http.response.body", "body": b"", "more_body": False})
++                if self.background is not None:
++                    await self.background()
++                return
++
+         spec_version = tuple(map(int, scope.get("asgi", {}).get("spec_version", "2.0").split(".")))
+ 
+         if spec_version >= (2, 4):
+@@ -334,8 +358,16 @@ class FileResponse(Response):
+         self.headers.setdefault("etag", etag)
+ 
+     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+-        send_header_only: bool = scope["method"].upper() == "HEAD"
+-        send_pathsend: bool = "http.response.pathsend" in scope.get("extensions", {})
++        if scope.get("type") == "http" and "headers" in scope:
++            headers = Headers(scope=scope)
++            if headers.get("expect") == "100-continue":
++                await send({"type": "http.response.start", "status": 100, "headers": []})
++
++        scope_type = scope.get("type")
++        send_header_only: bool = scope_type == "http" and scope["method"].upper() == "HEAD"
++        send_pathsend: bool = scope_type == "http" and "http.response.pathsend" in scope.get("extensions", {})
++        if scope_type == "websocket":
++            send = self._wrap_websocket_denial_send(send)
+ 
+         if self.stat_result is None:
+             try:

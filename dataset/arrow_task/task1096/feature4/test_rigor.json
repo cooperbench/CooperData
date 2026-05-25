@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "All Locale subclasses should now require a native_name class attribute.",
+      "is_pinned": true,
+      "evidence": "TestLocaleValidation (looping through subclasses) and test_mandatory_native_name verify the requirement and its enforcement.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This attribute should be a string representing the name of the locale in its native language (e.g., 'English' for EnglishLocale, 'Espa\u00f1ol' for SpanishLocale, '\u65e5\u672c\u8a9e' for JapaneseLocale).",
+      "is_pinned": true,
+      "evidence": "test_native_name_values verifies the native names for English, Italian, Spanish, and French locales, and the TestLocaleValidation loop ensures it is a non-empty string for all.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The Locale base class __init__ method should check for the presence of native_name. If it is missing, it should raise a ValueError with a message indicating the class must define it.",
+      "is_pinned": true,
+      "evidence": "test_mandatory_native_name verifies that the base class __init__ raises a ValueError with the expected message when the attribute is missing.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The get_locale function should verify that the instantiated locale has a native_name attribute before returning it, raising a ValueError if it is missing.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test should verify that `get_locale` raises a `ValueError` with the specific message 'is missing native_name' when the attribute is absent (e.g. by bypassing the `__init__` check), ensuring this specific validation logic is active."
+    },
+    {
+      "claim_from_md": "All existing concrete locale implementations in arrow/locales.py must be updated to include their respective native_name.",
+      "is_pinned": true,
+      "evidence": "TestLocaleValidation iterates through all subclasses of Locale and asserts they have a non-empty native_name attribute.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 4,
+  "claims_unpinned": 1,
+  "cost": 0.042142500000000006,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -1,0 +1,64 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/test_html_formatter.py b/tests/test_html_formatter.py\nindex 1b58f67d..124bd671 100644\n--- a/tests/test_html_formatter.py\n+++ b/tests/test_html_formatter.py\n@@ -305,3 +305,73 @@ def test_html_escape_attributes():\n     assert fmt_none.lineseparator == ''\n     assert fmt_none.lineanchors == ''\n     assert fmt_none.linespans == ''\n+\n+def test_show_language():\n+    from pygments.token import Token\n+    from io import StringIO\n+    # Test default: show_language=False\n+    tokens = [(Token.Keyword, 'print'), (Token.Text, ' '), (Token.String, '\"hello\"')]\n+    fmt = HtmlFormatter(language_name='Python')\n+    outfile = StringIO()\n+    fmt.format(tokens, outfile)\n+    content = outfile.getvalue()\n+    assert 'Python' not in content\n+    assert 'language' not in content\n+\n+    # Test show_language=True with language_name\n+    fmt = HtmlFormatter(show_language=True, language_name='Python')\n+    outfile = StringIO()\n+    fmt.format(tokens, outfile)\n+    content = outfile.getvalue()\n+    assert '<span class=\"language\">Python</span>' in content\n+\n+    # Test show_language=True with filename and language_name\n+    fmt = HtmlFormatter(show_language=True, language_name='Python', filename='test.py')\n+    outfile = StringIO()\n+    fmt.format(tokens, outfile)\n+    content = outfile.getvalue()\n+    assert '<span class=\"language\">Python</span>' in content\n+    assert '<span class=\"filename\">test.py</span>' in content\n+    assert 'Python</span> - <span class=\"filename\">test.py' in content\n+\n+    # Test HTML escaping of language_name\n+    fmt = HtmlFormatter(show_language=True, language_name='<Python>')\n+    outfile = StringIO()\n+    fmt.format(tokens, outfile)\n+    content = outfile.getvalue()\n+    assert '&lt;Python&gt;' in content\n+\n+    # Test with table linenos\n+    fmt = HtmlFormatter(show_language=True, language_name='Python', linenos='table')\n+    outfile = StringIO()\n+    fmt.format(tokens, outfile)\n+    content = outfile.getvalue()\n+    assert '<tr><th colspan=\"2\" class=\"filename\">' in content\n+    assert '<span class=\"language\">Python</span>' in content\n+\n+    # Test with filename=None (should not crash)\n+    fmt = HtmlFormatter(show_language=True, language_name='Python', filename=None)\n+    outfile = StringIO()\n+    fmt.format(tokens, outfile)\n+    content = outfile.getvalue()\n+    assert '<span class=\"language\">Python</span>' in content\n+    assert 'class=\"filename\"' not in content\n+\n+def test_language_name_default_empty_string_gap1():\n+    from pygments.formatters import HtmlFormatter\n+    from pygments.token import Token\n+    from io import StringIO\n+    fmt = HtmlFormatter(show_language=True)\n+    outfile = StringIO()\n+    fmt.format([(Token.Keyword, 'print')], outfile)\n+    assert '<span class=\"language\">' not in outfile.getvalue()\n+\n+def test_language_span_in_th_gap2():\n+    from pygments.formatters import HtmlFormatter\n+    from pygments.token import Token\n+    from io import StringIO\n+    fmt = HtmlFormatter(show_language=True, language_name='Python', linenos='table')\n+    outfile = StringIO()\n+    fmt.format([(Token.Keyword, 'print')], outfile)\n+    assert 'class=\"filename\"' in outfile.getvalue()\n+    assert '<span class=\"language\">Python</span>' in outfile.getvalue()\n",
+  "agent_cost": 0.19324129999999998,
+  "agent_steps": 40,
+  "critic_cost": 0.1919835,
+  "original_unpinned": 2,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "HtmlFormatter should accept two new options: show_language (boolean, defaults to False) and language_name (string, defaults to an empty string).",
+        "is_pinned": true,
+        "evidence": "test_show_language and test_language_name_default_empty_string_gap1 verify the default behavior and option acceptance.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When show_language is True and a language_name is provided, the formatter should include the language name in the output header, wrapped in a <span class=\"language\">...</span> tag.",
+        "is_pinned": true,
+        "evidence": "test_show_language asserts the presence of the span tag with the correct class and content.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If a filename is also provided, the two should be displayed together, separated by \" - \".",
+        "is_pinned": true,
+        "evidence": "test_show_language asserts the presence of the separator string between the language and filename spans.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The header (containing the language, the filename, or both) should appear in both the standard div wrap and the table-based line number layout (linenos='table').",
+        "is_pinned": true,
+        "evidence": "test_show_language checks both the default (div) and table layouts.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "In the table layout, the header should be placed within the <th> element of the filename row.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Verify that the language name span is nested inside the <th> element in the table layout output."
+      },
+      {
+        "claim_from_md": "The language_name must be HTML-escaped before being rendered.",
+        "is_pinned": true,
+        "evidence": "test_show_language verifies that special characters in language_name are escaped in the output.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If show_language is False, the language_name should not be displayed even if provided.",
+        "is_pinned": true,
+        "evidence": "test_show_language verifies that the language name is absent when show_language is False.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 7,
+    "claims_pinned": 6,
+    "claims_unpinned": 1,
+    "cost": 0.1919835,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

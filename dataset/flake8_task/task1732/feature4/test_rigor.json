@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new boolean flag --list-configs should be added.",
+      "is_pinned": true,
+      "evidence": "test_stage1_arg_parser_list_configs: verifies that the --list-configs flag is correctly parsed into the options object.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When this flag is present, Flake8 should identify all configuration files it would normally load",
+      "is_pinned": true,
+      "evidence": "test_load_config_list_configs_output and test_load_config_list_configs_discovery: verify that both explicitly provided and automatically discovered configuration files are identified.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "print their absolute paths to standard output (one per line)",
+      "is_pinned": true,
+      "evidence": "test_load_config_list_configs_one_per_line_and_absolute_strict: asserts that the output contains absolute paths and matches the expected list of lines exactly.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "and then exit the process with a status code of 0.",
+      "is_pinned": true,
+      "evidence": "test_load_config_list_configs_exit_zero: mocks sys.exit and verifies it is called with 0 when list_configs is True.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If --config is specified, that file should be listed if it exists.",
+      "is_pinned": true,
+      "evidence": "test_load_config_list_configs_output: verifies that a file passed as the primary config argument is included in the output.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If no explicit config is provided, the standard discovery logic should be used to find the primary configuration file.",
+      "is_pinned": true,
+      "evidence": "test_load_config_list_configs_discovery: verifies that the discovery mechanism (finding .flake8) is active when no config is provided.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Any valid files provided via --append-config should be included in the list.",
+      "is_pinned": true,
+      "evidence": "test_load_config_list_configs_output: verifies that files passed in the 'extra' list (corresponding to --append-config) are included in the output.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If --isolated is used, no configuration files are loaded, so the output should be empty before exiting.",
+      "is_pinned": true,
+      "evidence": "test_load_config_list_configs_isolated: verifies that when isolated=True, the output is empty and the process exits with 0.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Only files that are successfully read/loaded should be displayed.",
+      "is_pinned": true,
+      "evidence": "test_load_config_list_configs_excludes_non_existent_files_strict: verifies that a non-existent file provided via append-config is filtered out of the output.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 9,
+  "claims_pinned": 9,
+  "claims_unpinned": 0,
+  "cost": 0.033808000000000005,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

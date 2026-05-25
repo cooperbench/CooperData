@@ -1,0 +1,102 @@
+diff --git a/patch.py b/patch.py
+new file mode 100644
+index 0000000..0cc02e6
+--- /dev/null
++++ b/patch.py
+@@ -0,0 +1,30 @@
++import re
++
++with open("src/style.rs", "r") as f:
++    content = f.read()
++
++pattern = r'(\s*"percent"\s*=>\s*buf\s*\.write_fmt\(format_args!\("\{:\.\*\}",\s*0,\s*state\.fraction\(\)\s*\*\s*100f32\)\)\s*\.unwrap\(\),)'
++
++replacement = r'''\1
++                            "percent_fraction" => buf
++                                .write_fmt(format_args!("{:.2}", state.fraction()))
++                                .unwrap(),'''
++
++content = re.sub(pattern, replacement, content)
++
++with open("src/style.rs", "w") as f:
++    f.write(content)
++
++with open("src/lib.rs", "r") as f:
++    content = f.read()
++
++pattern_lib = r'(\/\/!\s*\*\s*`percent`: renders the current position of the bar as a percentage of the total length\.)'
++
++replacement_lib = r'''\1
++//! * `percent_fraction`: renders the current position of the bar as a fraction.'''
++
++content = re.sub(pattern_lib, replacement_lib, content)
++
++with open("src/lib.rs", "w") as f:
++    f.write(content)
++
+diff --git a/patch_script.sh b/patch_script.sh
+new file mode 100644
+index 0000000..8beac06
+--- /dev/null
++++ b/patch_script.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++set -e
++git checkout src/style.rs src/lib.rs tests/render.rs || true
++
++sed -i '/"percent" => buf/,/\.unwrap(),/!b;//!d;/\.unwrap(),/!d;/.unwrap(),/a\                            "percent_fraction" => buf\n                                .write_fmt(format_args!("{:.2}", state.fraction()))\n                                .unwrap(),' src/style.rs
++
+diff --git a/patch_tests.py b/patch_tests.py
+new file mode 100644
+index 0000000..ae9d3e4
+--- /dev/null
++++ b/patch_tests.py
+@@ -0,0 +1,22 @@
++import re
++
++with open("tests/render.rs", "r") as f:
++    content = f.read()
++
++content = content.replace(
++    '"░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ 0.00"',
++    '"░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ 0.00"'
++)
++
++content = content.replace(
++    '"███████████████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ 0.40"',
++    '"██████████████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ 0.40"'
++)
++
++content = content.replace(
++    '"████████████████████████████████████████████████████████████████████████████ 1.00"',
++    '"███████████████████████████████████████████████████████████████████████████ 1.00"'
++)
++
++with open("tests/render.rs", "w") as f:
++    f.write(content)
+diff --git a/src/lib.rs b/src/lib.rs
+index 85fb314..e99c72c 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -191,6 +191,7 @@
+ //! * `human_len`: renders the total length of the bar as an integer, with commas as the thousands
+ //! separator.
+ //! * `percent`: renders the current position of the bar as a percentage of the total length.
++//! * `percent_fraction`: renders the current position of the bar as a fraction.
+ //! * `bytes`: renders the current position of the bar as bytes (alias of `binary_bytes`).
+ //! * `total_bytes`: renders the total length of the bar as bytes (alias of `binary_total_bytes`).
+ //! * `decimal_bytes`: renders the current position of the bar as bytes using
+diff --git a/src/style.rs b/src/style.rs
+index e3f3970..b2aa478 100644
+--- a/src/style.rs
++++ b/src/style.rs
+@@ -282,6 +282,9 @@ impl ProgressStyle {
+                             "percent" => buf
+                                 .write_fmt(format_args!("{:.*}", 0, state.fraction() * 100f32))
+                                 .unwrap(),
++                            "percent_fraction" => buf
++                                .write_fmt(format_args!("{:.2}", state.fraction()))
++                                .unwrap(),
+                             "bytes" => buf.write_fmt(format_args!("{}", HumanBytes(pos))).unwrap(),
+                             "total_bytes" => {
+                                 buf.write_fmt(format_args!("{}", HumanBytes(len))).unwrap();
