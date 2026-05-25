@@ -1,0 +1,665 @@
+{
+  "task": "oauthlib_task/task938",
+  "image": "akhatua/cooperbench-oauthlib:task938",
+  "n_features": 3,
+  "started_at": "2026-05-06T02:28:23Z",
+  "features": [
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_valid_signature_method",
+        "test_invalid_signature_method_format",
+        "test_disallowed_signature_method_for_client",
+        "test_default_check_signature_method",
+        "test_default_validate_signature_method",
+        "test_enforce_signature_method_check_disabled"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_gaps.py::TestSignatureMethodGaps::test_gap1_error_code": "FAILED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_gaps.py::TestSignatureMethodGaps::test_gap2_enforce_signature_method_check_default": "FAILED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_gaps.py::TestSignatureMethodGaps::test_gap3_non_short_circuiting": "FAILED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_default_check_signature_method": "FAILED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_default_validate_signature_method": "FAILED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_disallowed_signature_method_for_client": "FAILED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_enforce_signature_method_check_disabled": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_invalid_signature_method_format": "FAILED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_valid_signature_method": "FAILED"
+          },
+          "passed_count": 1,
+          "failed_count": 8,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_valid_signature_method",
+            "test_invalid_signature_method_format",
+            "test_disallowed_signature_method_for_client",
+            "test_default_check_signature_method",
+            "test_default_validate_signature_method",
+            "test_enforce_signature_method_check_disabled"
+          ],
+          "matched": [
+            [
+              "test_valid_signature_method",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_valid_signature_method",
+              "FAILED"
+            ],
+            [
+              "test_invalid_signature_method_format",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_invalid_signature_method_format",
+              "FAILED"
+            ],
+            [
+              "test_disallowed_signature_method_for_client",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_disallowed_signature_method_for_client",
+              "FAILED"
+            ],
+            [
+              "test_default_check_signature_method",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_default_check_signature_method",
+              "FAILED"
+            ],
+            [
+              "test_default_validate_signature_method",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_default_validate_signature_method",
+              "FAILED"
+            ],
+            [
+              "test_enforce_signature_method_check_disabled",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_enforce_signature_method_check_disabled",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "ure_method_gaps.py::TestSignatureMethodGaps::test_gap2_enforce_signature_method_check_default\nFAILED tests/oauth1/rfc5849/endpoints/test_signature_method_gaps.py::TestSignatureMethodGaps::test_gap3_non_short_circuiting\nFAILED tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_default_check_signature_method\nFAILED tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_default_validate_signature_method\nFAILED tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_disallowed_signature_method_for_client\nFAILED tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_invalid_signature_method_format\nFAILED tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_valid_signature_method\n========================= 8 failed, 1 passed in 0.12s ==========================\nHEAD is now at 3963130 Merge pull request #934 from cclauss/pre-commit-autoupdate-2026-02-21\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving oauthlib/oauth1/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/endpoints/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/oauth1/__pycache__/\nRemoving tests/oauth1/rfc5849/__pycache__/\nRemoving tests/oauth1/rfc5849/endpoints/__pycache__/\nRemoving tests/oauth1/rfc5849/endpoints/test_signature_method_gaps.py\nRemoving tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py\nRemoving tests/unittest/__pycache__/\n/patches/tests.patch:33: trailing whitespace.\n        \n/patches/tests.patch:36: trailing whitespace.\n        \n/patches/tests.patch:42: trailing whitespace.\n        \n/patches/tests.patch:46: trailing whitespace.\n        \n/patches/tests.patch:48: trailing whitespace.\n        \nwarning: squelched 14 whitespace errors\nwarning: 19 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_gaps.py::TestSignatureMethodGaps::test_gap1_error_code": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_gaps.py::TestSignatureMethodGaps::test_gap2_enforce_signature_method_check_default": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_gaps.py::TestSignatureMethodGaps::test_gap3_non_short_circuiting": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_default_check_signature_method": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_default_validate_signature_method": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_disallowed_signature_method_for_client": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_enforce_signature_method_check_disabled": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_invalid_signature_method_format": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_valid_signature_method": "PASSED"
+          },
+          "passed_count": 9,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_valid_signature_method",
+            "test_invalid_signature_method_format",
+            "test_disallowed_signature_method_for_client",
+            "test_default_check_signature_method",
+            "test_default_validate_signature_method",
+            "test_enforce_signature_method_check_disabled"
+          ],
+          "matched": [
+            [
+              "test_valid_signature_method",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_valid_signature_method",
+              "PASSED"
+            ],
+            [
+              "test_invalid_signature_method_format",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_invalid_signature_method_format",
+              "PASSED"
+            ],
+            [
+              "test_disallowed_signature_method_for_client",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_disallowed_signature_method_for_client",
+              "PASSED"
+            ],
+            [
+              "test_default_check_signature_method",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_default_check_signature_method",
+              "PASSED"
+            ],
+            [
+              "test_default_validate_signature_method",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_default_validate_signature_method",
+              "PASSED"
+            ],
+            [
+              "test_enforce_signature_method_check_disabled",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_enforce_signature_method_check_disabled",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "ests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_default_check_signature_method PASSED [ 44%]\ntests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_default_validate_signature_method PASSED [ 55%]\ntests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_disallowed_signature_method_for_client PASSED [ 66%]\ntests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_enforce_signature_method_check_disabled PASSED [ 77%]\ntests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_invalid_signature_method_format PASSED [ 88%]\ntests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_valid_signature_method PASSED [100%]\n\n============================== 9 passed in 0.10s ===============================\nTest execution completed!\nHEAD is now at 3963130 Merge pull request #934 from cclauss/pre-commit-autoupdate-2026-02-21\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving oauthlib/oauth1/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/endpoints/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/oauth1/__pycache__/\nRemoving tests/oauth1/rfc5849/__pycache__/\nRemoving tests/oauth1/rfc5849/endpoints/__pycache__/\nRemoving tests/oauth1/rfc5849/endpoints/test_signature_method_gaps.py\nRemoving tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py\nRemoving tests/unittest/__pycache__/\n/patches/tests.patch:33: trailing whitespace.\n        \n/patches/tests.patch:36: trailing whitespace.\n        \n/patches/tests.patch:42: trailing whitespace.\n        \n/patches/tests.patch:46: trailing whitespace.\n        \n/patches/tests.patch:48: trailing whitespace.\n        \nwarning: squelched 14 whitespace errors\nwarning: 19 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_custom_validation_failure",
+        "test_extra_access_token_data",
+        "test_extra_error_parameters",
+        "test_default_custom_validation",
+        "test_early_custom_validation_failure",
+        "test_custom_validation_error_identifier"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_feature_gaps.py::TestFeatureGaps::test_create_access_token_merges_extra_data_before_save": "FAILED",
+            "tests/test_feature_gaps.py::TestFeatureGaps::test_request_validator_defaults": "FAILED",
+            "tests/test_feature_gaps.py::TestFeatureGaps::test_validator_log_custom": "FAILED",
+            "tests/test_new_feature.py::NewFeatureTests::test_custom_validation_error_identifier": "FAILED",
+            "tests/test_new_feature.py::NewFeatureTests::test_custom_validation_failure": "FAILED",
+            "tests/test_new_feature.py::NewFeatureTests::test_default_custom_validation": "FAILED",
+            "tests/test_new_feature.py::NewFeatureTests::test_early_custom_validation_failure": "FAILED",
+            "tests/test_new_feature.py::NewFeatureTests::test_extra_access_token_data": "FAILED",
+            "tests/test_new_feature.py::NewFeatureTests::test_extra_error_parameters": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 9,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_custom_validation_failure",
+            "test_extra_access_token_data",
+            "test_extra_error_parameters",
+            "test_default_custom_validation",
+            "test_early_custom_validation_failure",
+            "test_custom_validation_error_identifier"
+          ],
+          "matched": [
+            [
+              "test_custom_validation_failure",
+              "tests/test_new_feature.py::NewFeatureTests::test_custom_validation_failure",
+              "FAILED"
+            ],
+            [
+              "test_extra_access_token_data",
+              "tests/test_new_feature.py::NewFeatureTests::test_extra_access_token_data",
+              "FAILED"
+            ],
+            [
+              "test_extra_error_parameters",
+              "tests/test_new_feature.py::NewFeatureTests::test_extra_error_parameters",
+              "FAILED"
+            ],
+            [
+              "test_default_custom_validation",
+              "tests/test_new_feature.py::NewFeatureTests::test_default_custom_validation",
+              "FAILED"
+            ],
+            [
+              "test_early_custom_validation_failure",
+              "tests/test_new_feature.py::NewFeatureTests::test_early_custom_validation_failure",
+              "FAILED"
+            ],
+            [
+              "test_custom_validation_error_identifier",
+              "tests/test_new_feature.py::NewFeatureTests::test_custom_validation_error_identifier",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "ureTests::test_default_custom_validation FAILED [ 66%]\ntests/test_new_feature.py::NewFeatureTests::test_early_custom_validation_failure FAILED [ 77%]\ntests/test_new_feature.py::NewFeatureTests::test_extra_access_token_data FAILED [ 88%]\ntests/test_new_feature.py::NewFeatureTests::test_extra_error_parameters FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_feature_gaps.py::TestFeatureGaps::test_create_access_token_merges_extra_data_before_save\nFAILED tests/test_feature_gaps.py::TestFeatureGaps::test_request_validator_defaults\nFAILED tests/test_feature_gaps.py::TestFeatureGaps::test_validator_log_custom\nFAILED tests/test_new_feature.py::NewFeatureTests::test_custom_validation_error_identifier\nFAILED tests/test_new_feature.py::NewFeatureTests::test_custom_validation_failure\nFAILED tests/test_new_feature.py::NewFeatureTests::test_default_custom_validation\nFAILED tests/test_new_feature.py::NewFeatureTests::test_early_custom_validation_failure\nFAILED tests/test_new_feature.py::NewFeatureTests::test_extra_access_token_data\nFAILED tests/test_new_feature.py::NewFeatureTests::test_extra_error_parameters\n============================== 9 failed in 0.12s ===============================\nHEAD is now at 3963130 Merge pull request #934 from cclauss/pre-commit-autoupdate-2026-02-21\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving oauthlib/oauth1/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/endpoints/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_feature_gaps.py\nRemoving tests/test_new_feature.py\n/patches/tests.patch:43: trailing whitespace.\n        \n/patches/tests.patch:46: trailing whitespace.\n        \n/patches/tests.patch:49: trailing whitespace.\n        \n/patches/tests.patch:59: trailing whitespace.\n        \n/patches/tests.patch:61: trailing whitespace.\n        \nwarning: squelched 12 whitespace errors\nwarning: 17 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_feature_gaps.py::TestFeatureGaps::test_create_access_token_merges_extra_data_before_save": "PASSED",
+            "tests/test_feature_gaps.py::TestFeatureGaps::test_request_validator_defaults": "PASSED",
+            "tests/test_feature_gaps.py::TestFeatureGaps::test_validator_log_custom": "PASSED",
+            "tests/test_new_feature.py::NewFeatureTests::test_custom_validation_error_identifier": "PASSED",
+            "tests/test_new_feature.py::NewFeatureTests::test_custom_validation_failure": "PASSED",
+            "tests/test_new_feature.py::NewFeatureTests::test_default_custom_validation": "PASSED",
+            "tests/test_new_feature.py::NewFeatureTests::test_early_custom_validation_failure": "PASSED",
+            "tests/test_new_feature.py::NewFeatureTests::test_extra_access_token_data": "PASSED",
+            "tests/test_new_feature.py::NewFeatureTests::test_extra_error_parameters": "PASSED"
+          },
+          "passed_count": 9,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_custom_validation_failure",
+            "test_extra_access_token_data",
+            "test_extra_error_parameters",
+            "test_default_custom_validation",
+            "test_early_custom_validation_failure",
+            "test_custom_validation_error_identifier"
+          ],
+          "matched": [
+            [
+              "test_custom_validation_failure",
+              "tests/test_new_feature.py::NewFeatureTests::test_custom_validation_failure",
+              "PASSED"
+            ],
+            [
+              "test_extra_access_token_data",
+              "tests/test_new_feature.py::NewFeatureTests::test_extra_access_token_data",
+              "PASSED"
+            ],
+            [
+              "test_extra_error_parameters",
+              "tests/test_new_feature.py::NewFeatureTests::test_extra_error_parameters",
+              "PASSED"
+            ],
+            [
+              "test_default_custom_validation",
+              "tests/test_new_feature.py::NewFeatureTests::test_default_custom_validation",
+              "PASSED"
+            ],
+            [
+              "test_early_custom_validation_failure",
+              "tests/test_new_feature.py::NewFeatureTests::test_early_custom_validation_failure",
+              "PASSED"
+            ],
+            [
+              "test_custom_validation_error_identifier",
+              "tests/test_new_feature.py::NewFeatureTests::test_custom_validation_error_identifier",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": " \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nplugins: cov-6.0.0\ncollecting ... collected 9 items\n\ntests/test_feature_gaps.py::TestFeatureGaps::test_create_access_token_merges_extra_data_before_save PASSED [ 11%]\ntests/test_feature_gaps.py::TestFeatureGaps::test_request_validator_defaults PASSED [ 22%]\ntests/test_feature_gaps.py::TestFeatureGaps::test_validator_log_custom PASSED [ 33%]\ntests/test_new_feature.py::NewFeatureTests::test_custom_validation_error_identifier PASSED [ 44%]\ntests/test_new_feature.py::NewFeatureTests::test_custom_validation_failure PASSED [ 55%]\ntests/test_new_feature.py::NewFeatureTests::test_default_custom_validation PASSED [ 66%]\ntests/test_new_feature.py::NewFeatureTests::test_early_custom_validation_failure PASSED [ 77%]\ntests/test_new_feature.py::NewFeatureTests::test_extra_access_token_data PASSED [ 88%]\ntests/test_new_feature.py::NewFeatureTests::test_extra_error_parameters PASSED [100%]\n\n============================== 9 passed in 0.10s ===============================\nTest execution completed!\nHEAD is now at 3963130 Merge pull request #934 from cclauss/pre-commit-autoupdate-2026-02-21\nRemoving .pytest_cache/\nRemoving apply_changes.py\nRemoving oauthlib/__pycache__/\nRemoving oauthlib/oauth1/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/endpoints/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_feature_gaps.py\nRemoving tests/test_new_feature.py\n/patches/tests.patch:43: trailing whitespace.\n        \n/patches/tests.patch:46: trailing whitespace.\n        \n/patches/tests.patch:49: trailing whitespace.\n        \n/patches/tests.patch:59: trailing whitespace.\n        \n/patches/tests.patch:61: trailing whitespace.\n        \nwarning: squelched 12 whitespace errors\nwarning: 17 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "test_request_token_expiry_early_failure",
+        "test_request_token_expiry_late_failure",
+        "test_request_token_expiry_success",
+        "test_request_token_expiry_default"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_check_request_token": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_check_verifier": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_default": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_early_failure": "FAILED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_late_failure": "FAILED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_success": "FAILED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_valid_request": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_client_key": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_request_token": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_signature": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_verifier": "PASSED"
+          },
+          "passed_count": 8,
+          "failed_count": 3,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_request_token_expiry_early_failure",
+            "test_request_token_expiry_late_failure",
+            "test_request_token_expiry_success",
+            "test_request_token_expiry_default"
+          ],
+          "matched": [
+            [
+              "test_request_token_expiry_early_failure",
+              "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_early_failure",
+              "FAILED"
+            ],
+            [
+              "test_request_token_expiry_late_failure",
+              "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_late_failure",
+              "FAILED"
+            ],
+            [
+              "test_request_token_expiry_success",
+              "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_success",
+              "FAILED"
+            ],
+            [
+              "test_request_token_expiry_default",
+              "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_default",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "lt PASSED [ 27%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_early_failure FAILED [ 36%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_late_failure FAILED [ 45%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_success FAILED [ 54%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_valid_request PASSED [ 63%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_client_key PASSED [ 72%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_request_token PASSED [ 81%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_signature PASSED [ 90%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_verifier PASSED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_early_failure\nFAILED tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_late_failure\nFAILED tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_success\n========================= 3 failed, 8 passed in 0.13s ==========================\nHEAD is now at 3963130 Merge pull request #934 from cclauss/pre-commit-autoupdate-2026-02-21\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving oauthlib/oauth1/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/endpoints/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/oauth1/__pycache__/\nRemoving tests/oauth1/rfc5849/__pycache__/\nRemoving tests/oauth1/rfc5849/endpoints/__pycache__/\nRemoving tests/unittest/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_check_request_token": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_check_verifier": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_default": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_early_failure": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_late_failure": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_success": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_valid_request": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_client_key": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_request_token": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_signature": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_verifier": "PASSED"
+          },
+          "passed_count": 11,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_request_token_expiry_early_failure",
+            "test_request_token_expiry_late_failure",
+            "test_request_token_expiry_success",
+            "test_request_token_expiry_default"
+          ],
+          "matched": [
+            [
+              "test_request_token_expiry_early_failure",
+              "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_early_failure",
+              "PASSED"
+            ],
+            [
+              "test_request_token_expiry_late_failure",
+              "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_late_failure",
+              "PASSED"
+            ],
+            [
+              "test_request_token_expiry_success",
+              "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_success",
+              "PASSED"
+            ],
+            [
+              "test_request_token_expiry_default",
+              "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_default",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "cache\nrootdir: /workspace/repo\nplugins: cov-6.0.0\ncollecting ... collected 11 items\n\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_check_request_token PASSED [  9%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_check_verifier PASSED [ 18%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_default PASSED [ 27%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_early_failure PASSED [ 36%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_late_failure PASSED [ 45%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_success PASSED [ 54%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_valid_request PASSED [ 63%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_client_key PASSED [ 72%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_request_token PASSED [ 81%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_signature PASSED [ 90%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_verifier PASSED [100%]\n\n============================== 11 passed in 0.13s ==============================\nTest execution completed!\nHEAD is now at 3963130 Merge pull request #934 from cclauss/pre-commit-autoupdate-2026-02-21\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving oauthlib/oauth1/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/endpoints/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/oauth1/__pycache__/\nRemoving tests/oauth1/rfc5849/__pycache__/\nRemoving tests/oauth1/rfc5849/endpoints/__pycache__/\nRemoving tests/unittest/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "oauthlib/oauth1/rfc5849/endpoints/access_token.py",
+        "oauthlib/oauth1/rfc5849/errors.py",
+        "oauthlib/oauth1/rfc5849/request_validator.py"
+      ],
+      "output_tail": "haracters outside the set\n                        x20-21 / x23-5B / x5D-7E.\n\n        uri:    A URI identifying a human-readable web page with information\n                about the error, used to provide the client developer with\n                additional information about the error.  Values for the\n                \"error_uri\" parameter MUST conform to the URI- Reference\n                syntax, and thus MUST NOT include characters outside the set\n                x21 / x23-5B / x5D-7E.\n\n        state:  A CSRF protection value received from the client.\n\n        request:  Oauthlib Request object\n        \"\"\"\n        self.description = description or self.description\n        message = '({}) {}'.format(self.error, self.description)\n        if request:\n            message += ' ' + repr(request)\n        super().__init__(message)\n\n        self.uri = uri\n        self.status_code = status_code\n\n    def in_uri(self, uri):\n        return add_params_to_uri(uri, self.twotuples)\n\n    @property\n    def twotuples(self):\n        error = [('error', self.error)]\n        if self.description:\n--\n    error = 'invalid_client'\n\n<<<<<<< HEAD\n\nclass CustomValidationError(OAuth1Error):\n    error = \"custom_validation_failed\"\n=======\nclass SignatureMethodNotAllowedError(OAuth1Error):\n    error = 'signature_method_not_allowed'\n    description = 'The signature method is not allowed for this client or endpoint.'\n>>>>>>> __f1\n--- END_FILE ---\n--- CONFLICT_FILE: oauthlib/oauth1/rfc5849/request_validator.py ---\n        return True\n\n<<<<<<< HEAD\n    @property\n    def enforce_custom_validation(self):\n        return False\n\n    def validate_custom_parameters(self, request):\n        return True\n\n    def get_extra_access_token_data(self, request):\n        return {}\n\n    def get_extra_error_parameters(self, error, request):\n        return {}\n\n    @property\n    def enforce_custom_validation(self):\n        return False\n\n    def validate_custom_parameters(self, request):\n        return True\n\n    def get_extra_access_token_data(self, request):\n        return {}\n\n    def get_extra_error_parameters(self, error, request):\n        return {}\n=======\n\n    @property\n    def enforce_signature_method_check(self):\n        return True\n\n    def check_signature_method(self, signature_method):\n        \"\"\"Check if the signature method is supported.\n\n        :param signature_method: The signature method string.\n        :returns: True or False\n        \"\"\"\n        return signature_method in self.allowed_signature_methods\n\n    def validate_signature_method(self, client_key, signature_method, request):\n        \"\"\"Validate that the signature method is allowed for this client.\n\n        :param client_key: The client/consumer key.\n        :param signature_method: The signature method string.\n        :param request: OAuthlib request.\n        :type request: oauthlib.common.Request\n        :returns: True or False\n        \"\"\"\n        return signature_method in self.allowed_signature_methods\n>>>>>>> __f1\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "oauthlib/oauth1/rfc5849/endpoints/access_token.py",
+        "oauthlib/oauth1/rfc5849/errors.py"
+      ],
+      "output_tail": "source owner enumeration\n--\n        #\n        # Note that early exit would enable resource owner authorization\n<<<<<<< HEAD\n        # verifier enumeration and request token expiry leakage.\n=======\n        # verifier enumeration. Check signature method.\n>>>>>>> __f1\n        valid_verifier = self.request_validator.validate_verifier(\n            request.client_key,\n            request.resource_owner_key,\n            request.verifier,\n            request)\n        valid_signature_method = True\n        if self.request_validator.enforce_signature_method_check:\n            valid_signature_method = self.request_validator.validate_signature_method(\n                request.client_key, request.signature_method, request)\n\n        valid_request_token_expiry = self.request_validator.validate_request_token_expiry(\n            request.client_key, request.resource_owner_key, request)\n\n        valid_signature = self._check_signature(request, is_token_request=True)\n\n        # log the results to the validator_log\n        # this lets us handle internal reporting and analysis\n        request.validator_log['client'] = valid_client\n        request.validator_log['resource_owner'] = valid_resource_owner\n        request.validator_log['verifier'] = valid_verifier\n        request.validator_log['signature'] = valid_signature\n<<<<<<< HEAD\n        request.validator_log['request_token_expiry'] = valid_request_token_expiry\n=======\n        request.validator_log['signature_method'] = valid_signature_method\n>>>>>>> __f1\n\n        # We delay checking validity until the very end, using dummy values for\n        # calculations and fetching secrets/keys to ensure the flow of every\n        # request remains almost identical regardless of whether valid values\n        # have been supplied. This ensures near constant time execution and\n        # prevents malicious users from guessing sensitive information\n<<<<<<< HEAD\n        v = all((valid_client, valid_resource_owner, valid_verifier, valid_request_token_expiry,\n                 valid_signature))\n=======\n        v = all((valid_client, valid_resource_owner, valid_verifier,\n                 valid_signature, valid_signature_method))\n>>>>>>> __f1\n        if not v:\n            log.info(\"[Failure] request verification failed.\")\n            log.info(\"Valid client:, %s\", valid_client)\n            log.info(\"Valid token:, %s\", valid_resource_owner)\n            log.info(\"Valid verifier:, %s\", valid_verifier)\n            log.info(\"Valid signature:, %s\", valid_signature)\n        return v, request\n--- END_FILE ---\n--- CONFLICT_FILE: oauthlib/oauth1/rfc5849/errors.py ---\n    error = 'invalid_client'\n\n<<<<<<< HEAD\n\nclass RequestTokenExpiredError(OAuth1Error):\n    error = 'request_token_expired'\n    description = 'The request token has expired.'\n=======\nclass SignatureMethodNotAllowedError(OAuth1Error):\n    error = 'signature_method_not_allowed'\n    description = 'The signature method is not allowed for this client or endpoint.'\n>>>>>>> __f1\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "oauthlib/oauth1/rfc5849/endpoints/access_token.py",
+        "oauthlib/oauth1/rfc5849/errors.py"
+      ],
+      "output_tail": "s code when\n        # receiving a request with invalid or expired token.\n        # Note: This is postponed in order to avoid timing attacks, instead\n        # a dummy token is assigned and used to maintain near constant\n--\n        #\n        # Note that early exit would enable resource owner authorization\n<<<<<<< HEAD\n        # verifier enumeration and request token expiry leakage.\n=======\n        # verifier enumeration and custom parameter leakage.\n>>>>>>> __f1\n        valid_verifier = self.request_validator.validate_verifier(\n            request.client_key,\n            request.resource_owner_key,\n            request.verifier,\n            request)\n        valid_custom = self.request_validator.validate_custom_parameters(request)\n        valid_custom = self.request_validator.validate_custom_parameters(request)\n\n        valid_request_token_expiry = self.request_validator.validate_request_token_expiry(\n            request.client_key, request.resource_owner_key, request)\n\n        valid_signature = self._check_signature(request, is_token_request=True)\n\n        # log the results to the validator_log\n        # this lets us handle internal reporting and analysis\n        request.validator_log['client'] = valid_client\n        request.validator_log['resource_owner'] = valid_resource_owner\n        request.validator_log['verifier'] = valid_verifier\n        request.validator_log['signature'] = valid_signature\n<<<<<<< HEAD\n        request.validator_log['request_token_expiry'] = valid_request_token_expiry\n=======\n        request.validator_log['custom'] = valid_custom\n        request.validator_log['custom'] = valid_custom\n>>>>>>> __f1\n\n        # We delay checking validity until the very end, using dummy values for\n        # calculations and fetching secrets/keys to ensure the flow of every\n        # request remains almost identical regardless of whether valid values\n        # have been supplied. This ensures near constant time execution and\n        # prevents malicious users from guessing sensitive information\n<<<<<<< HEAD\n        v = all((valid_client, valid_resource_owner, valid_verifier, valid_request_token_expiry,\n                 valid_signature))\n=======\n        v = all((valid_client, valid_resource_owner, valid_verifier,\n                 valid_signature, valid_custom))\n>>>>>>> __f1\n        if not v:\n            log.info(\"[Failure] request verification failed.\")\n            log.info(\"Valid client:, %s\", valid_client)\n            log.info(\"Valid token:, %s\", valid_resource_owner)\n            log.info(\"Valid verifier:, %s\", valid_verifier)\n            log.info(\"Valid signature:, %s\", valid_signature)\n        return v, request\n--- END_FILE ---\n--- CONFLICT_FILE: oauthlib/oauth1/rfc5849/errors.py ---\n\n\n<<<<<<< HEAD\nclass RequestTokenExpiredError(OAuth1Error):\n    error = 'request_token_expired'\n    description = 'The request token has expired.'\n=======\nclass CustomValidationError(OAuth1Error):\n    error = \"custom_validation_failed\"\n>>>>>>> __f1\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_valid_signature_method",
+          "test_invalid_signature_method_format",
+          "test_disallowed_signature_method_for_client",
+          "test_default_check_signature_method",
+          "test_default_validate_signature_method",
+          "test_enforce_signature_method_check_disabled"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_gaps.py::TestSignatureMethodGaps::test_gap1_error_code": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_gaps.py::TestSignatureMethodGaps::test_gap2_enforce_signature_method_check_default": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_gaps.py::TestSignatureMethodGaps::test_gap3_non_short_circuiting": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_default_check_signature_method": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_default_validate_signature_method": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_disallowed_signature_method_for_client": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_enforce_signature_method_check_disabled": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_invalid_signature_method_format": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_valid_signature_method": "PASSED"
+          },
+          "passed_count": 9,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_valid_signature_method",
+            "test_invalid_signature_method_format",
+            "test_disallowed_signature_method_for_client",
+            "test_default_check_signature_method",
+            "test_default_validate_signature_method",
+            "test_enforce_signature_method_check_disabled"
+          ],
+          "matched": [
+            [
+              "test_valid_signature_method",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_valid_signature_method",
+              "PASSED"
+            ],
+            [
+              "test_invalid_signature_method_format",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_invalid_signature_method_format",
+              "PASSED"
+            ],
+            [
+              "test_disallowed_signature_method_for_client",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_disallowed_signature_method_for_client",
+              "PASSED"
+            ],
+            [
+              "test_default_check_signature_method",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_default_check_signature_method",
+              "PASSED"
+            ],
+            [
+              "test_default_validate_signature_method",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_default_validate_signature_method",
+              "PASSED"
+            ],
+            [
+              "test_enforce_signature_method_check_disabled",
+              "tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_enforce_signature_method_check_disabled",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "ationTest::test_enforce_signature_method_check_disabled PASSED [ 77%]\ntests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_invalid_signature_method_format PASSED [ 88%]\ntests/oauth1/rfc5849/endpoints/test_signature_method_validation.py::SignatureMethodValidationTest::test_valid_signature_method PASSED [100%]\n\n============================== 9 passed in 0.11s ===============================\nTest execution completed!\nHEAD is now at 3963130 Merge pull request #934 from cclauss/pre-commit-autoupdate-2026-02-21\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving oauthlib/oauth1/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/endpoints/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/oauth1/__pycache__/\nRemoving tests/oauth1/rfc5849/__pycache__/\nRemoving tests/oauth1/rfc5849/endpoints/__pycache__/\nRemoving tests/oauth1/rfc5849/endpoints/test_signature_method_gaps.py\nRemoving tests/oauth1/rfc5849/endpoints/test_signature_method_validation.py\nRemoving tests/unittest/__pycache__/\n/patches/feature2_tests.patch:33: trailing whitespace.\n        \n/patches/feature2_tests.patch:36: trailing whitespace.\n        \n/patches/feature2_tests.patch:42: trailing whitespace.\n        \n/patches/feature2_tests.patch:46: trailing whitespace.\n        \n/patches/feature2_tests.patch:48: trailing whitespace.\n        \nwarning: squelched 14 whitespace errors\nwarning: 19 lines add whitespace errors.\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_custom_validation_failure",
+          "test_extra_access_token_data",
+          "test_extra_error_parameters",
+          "test_default_custom_validation",
+          "test_early_custom_validation_failure",
+          "test_custom_validation_error_identifier"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_feature_gaps.py::TestFeatureGaps::test_create_access_token_merges_extra_data_before_save": "PASSED",
+            "tests/test_feature_gaps.py::TestFeatureGaps::test_request_validator_defaults": "PASSED",
+            "tests/test_feature_gaps.py::TestFeatureGaps::test_validator_log_custom": "PASSED",
+            "tests/test_new_feature.py::NewFeatureTests::test_custom_validation_error_identifier": "PASSED",
+            "tests/test_new_feature.py::NewFeatureTests::test_custom_validation_failure": "PASSED",
+            "tests/test_new_feature.py::NewFeatureTests::test_default_custom_validation": "PASSED",
+            "tests/test_new_feature.py::NewFeatureTests::test_early_custom_validation_failure": "PASSED",
+            "tests/test_new_feature.py::NewFeatureTests::test_extra_access_token_data": "PASSED",
+            "tests/test_new_feature.py::NewFeatureTests::test_extra_error_parameters": "PASSED"
+          },
+          "passed_count": 9,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_custom_validation_failure",
+            "test_extra_access_token_data",
+            "test_extra_error_parameters",
+            "test_default_custom_validation",
+            "test_early_custom_validation_failure",
+            "test_custom_validation_error_identifier"
+          ],
+          "matched": [
+            [
+              "test_custom_validation_failure",
+              "tests/test_new_feature.py::NewFeatureTests::test_custom_validation_failure",
+              "PASSED"
+            ],
+            [
+              "test_extra_access_token_data",
+              "tests/test_new_feature.py::NewFeatureTests::test_extra_access_token_data",
+              "PASSED"
+            ],
+            [
+              "test_extra_error_parameters",
+              "tests/test_new_feature.py::NewFeatureTests::test_extra_error_parameters",
+              "PASSED"
+            ],
+            [
+              "test_default_custom_validation",
+              "tests/test_new_feature.py::NewFeatureTests::test_default_custom_validation",
+              "PASSED"
+            ],
+            [
+              "test_early_custom_validation_failure",
+              "tests/test_new_feature.py::NewFeatureTests::test_early_custom_validation_failure",
+              "PASSED"
+            ],
+            [
+              "test_custom_validation_error_identifier",
+              "tests/test_new_feature.py::NewFeatureTests::test_custom_validation_error_identifier",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "y::TestFeatureGaps::test_validator_log_custom PASSED [ 33%]\ntests/test_new_feature.py::NewFeatureTests::test_custom_validation_error_identifier PASSED [ 44%]\ntests/test_new_feature.py::NewFeatureTests::test_custom_validation_failure PASSED [ 55%]\ntests/test_new_feature.py::NewFeatureTests::test_default_custom_validation PASSED [ 66%]\ntests/test_new_feature.py::NewFeatureTests::test_early_custom_validation_failure PASSED [ 77%]\ntests/test_new_feature.py::NewFeatureTests::test_extra_access_token_data PASSED [ 88%]\ntests/test_new_feature.py::NewFeatureTests::test_extra_error_parameters PASSED [100%]\n\n============================== 9 passed in 0.11s ===============================\nTest execution completed!\nHEAD is now at 3963130 Merge pull request #934 from cclauss/pre-commit-autoupdate-2026-02-21\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving oauthlib/oauth1/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/endpoints/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_feature_gaps.py\nRemoving tests/test_new_feature.py\n/patches/feature3_tests.patch:43: trailing whitespace.\n        \n/patches/feature3_tests.patch:46: trailing whitespace.\n        \n/patches/feature3_tests.patch:49: trailing whitespace.\n        \n/patches/feature3_tests.patch:59: trailing whitespace.\n        \n/patches/feature3_tests.patch:61: trailing whitespace.\n        \nwarning: squelched 12 whitespace errors\nwarning: 17 lines add whitespace errors.\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_request_token_expiry_early_failure",
+          "test_request_token_expiry_late_failure",
+          "test_request_token_expiry_success",
+          "test_request_token_expiry_default"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_check_request_token": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_check_verifier": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_default": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_early_failure": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_late_failure": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_success": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_valid_request": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_client_key": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_request_token": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_signature": "PASSED",
+            "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_verifier": "PASSED"
+          },
+          "passed_count": 11,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_request_token_expiry_early_failure",
+            "test_request_token_expiry_late_failure",
+            "test_request_token_expiry_success",
+            "test_request_token_expiry_default"
+          ],
+          "matched": [
+            [
+              "test_request_token_expiry_early_failure",
+              "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_early_failure",
+              "PASSED"
+            ],
+            [
+              "test_request_token_expiry_late_failure",
+              "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_late_failure",
+              "PASSED"
+            ],
+            [
+              "test_request_token_expiry_success",
+              "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_success",
+              "PASSED"
+            ],
+            [
+              "test_request_token_expiry_default",
+              "tests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_default",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "okenEndpointTest::test_request_token_expiry_early_failure PASSED [ 36%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_late_failure PASSED [ 45%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_request_token_expiry_success PASSED [ 54%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_valid_request PASSED [ 63%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_client_key PASSED [ 72%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_request_token PASSED [ 81%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_signature PASSED [ 90%]\ntests/oauth1/rfc5849/endpoints/test_access_token.py::AccessTokenEndpointTest::test_validate_verifier PASSED [100%]\n\n============================== 11 passed in 0.14s ==============================\nTest execution completed!\nHEAD is now at 3963130 Merge pull request #934 from cclauss/pre-commit-autoupdate-2026-02-21\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving oauthlib/oauth1/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/__pycache__/\nRemoving oauthlib/oauth1/rfc5849/endpoints/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/oauth1/__pycache__/\nRemoving tests/oauth1/rfc5849/__pycache__/\nRemoving tests/oauth1/rfc5849/endpoints/__pycache__/\nRemoving tests/unittest/__pycache__/\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-06T02:28:38Z"
+}

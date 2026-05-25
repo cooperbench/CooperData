@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "enforce_custom_validation: A property (defaulting to False) that determines if custom validation should trigger an early failure.",
+      "is_pinned": true,
+      "evidence": "test_request_validator_defaults (checks default) and test_early_custom_validation_failure (checks early failure trigger)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "validate_custom_parameters(request): A method (defaulting to True) for arbitrary validation logic.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that the actual request object is passed to validate_custom_parameters during the validation process."
+    },
+    {
+      "claim_from_md": "get_extra_access_token_data(request): A method (defaulting to {}) to provide additional fields for the successful access token response.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that the actual request object is passed to get_extra_access_token_data during token creation."
+    },
+    {
+      "claim_from_md": "get_extra_error_parameters(error, request): A method (defaulting to {}) to provide additional fields for error responses.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that the actual error and request objects are passed to get_extra_error_parameters during error response creation."
+    },
+    {
+      "claim_from_md": "In validate_access_token_request, if enforce_custom_validation is True, validate_custom_parameters should be checked early.",
+      "is_pinned": true,
+      "evidence": "test_early_custom_validation_failure (verifies 400 status code vs 401 for late failure)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If it returns False, a new CustomValidationError (inheriting from OAuth1Error with the error code custom_validation_failed) should be raised.",
+      "is_pinned": true,
+      "evidence": "test_early_custom_validation_failure and test_custom_validation_error_identifier",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "To prevent timing attacks and parameter leakage, validate_custom_parameters should also be called during the main validation block alongside signature and verifier checks.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that validate_custom_parameters is called even when signature or verifier validation fails to ensure timing attack protection."
+    },
+    {
+      "claim_from_md": "Its result should be recorded in request.validator_log['custom'] and included in the final aggregate validity check.",
+      "is_pinned": true,
+      "evidence": "test_validator_log_custom",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "create_access_token should merge the dictionary returned by get_extra_access_token_data into the token credentials before saving and returning them.",
+      "is_pinned": true,
+      "evidence": "test_create_access_token_merges_extra_data_before_save",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "create_access_token_response should catch OAuth1Error, retrieve extra parameters via get_extra_error_parameters, and append them to the URL-encoded error body.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that extra error parameters are properly URL-encoded when they contain special characters like ampersands or spaces."
+    }
+  ],
+  "claims_total": 10,
+  "claims_pinned": 5,
+  "claims_unpinned": 5,
+  "cost": 0.04993045,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
