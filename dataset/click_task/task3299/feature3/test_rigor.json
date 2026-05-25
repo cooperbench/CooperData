@@ -1,0 +1,58 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new parameter `show_default_format` should be added to `click.Option` and `click.Context` (accessible via `context_settings`).",
+      "is_pinned": true,
+      "evidence": "test_show_default_format_option and test_show_default_format_context verify the parameter exists and is functional on both classes.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This parameter accepts a format string that can contain a `{default}` placeholder.",
+      "is_pinned": true,
+      "evidence": "test_show_default_format_option verifies that the {default} placeholder is correctly replaced.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The format string should be resolved using the following precedence: 1. The `show_default_format` value defined on the `Option`.",
+      "is_pinned": true,
+      "evidence": "test_show_default_format_option verifies that the value defined on the Option is used instead of the legacy default.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "2. The `show_default_format` value defined on the current `Context`.",
+      "is_pinned": true,
+      "evidence": "test_show_default_format_context verifies that the value defined on the Context is used instead of the legacy default.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "3. The `show_default_format` value inherited from a parent `Context`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test verifying that a subcommand inherits the show_default_format from its parent group's context."
+    },
+    {
+      "claim_from_md": "4. The legacy system default: `_(\"default: {default}\")`.",
+      "is_pinned": true,
+      "evidence": "test_show_default_format_default verifies the legacy format is used when no custom format is provided.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When a custom format is provided, it should be applied to the default value's string representation.",
+      "is_pinned": true,
+      "evidence": "test_show_default_format_option verifies the format is applied to the string representation of the default value (42).",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the default value is an empty string and a custom format is active, the format should be used; previously, empty strings were hardcoded to display as `\"\"` regardless of configuration.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test verifying that an empty string default value uses the custom format instead of the hardcoded double-quotes."
+    }
+  ],
+  "claims_total": 8,
+  "claims_pinned": 6,
+  "claims_unpinned": 2,
+  "cost": 0.058467,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
