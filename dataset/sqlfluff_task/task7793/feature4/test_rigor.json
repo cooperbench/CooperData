@@ -1,0 +1,76 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The dbt templating built-ins are currently defined in a static dictionary. This should be refactored to use a registry system to allow for cleaner registration of mock functions and objects.",
+      "is_pinned": true,
+      "evidence": "test_dbt_builtins_registry_and_extras: verifies registry.get_builtins() contains expected keys.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should accept optional `schema` and `database` arguments in its constructor.",
+      "is_pinned": true,
+      "evidence": "test_dbt_builtins_registry_and_extras: asserts rel.schema and rel.database after initialization.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should provide `table` and `name` properties as aliases for the `identifier`.",
+      "is_pinned": true,
+      "evidence": "test_dbt_builtins_registry_and_extras: asserts rel.table == 'tab' and rel.name == 'tab'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should implement a `render()` method that returns the string representation of the relation.",
+      "is_pinned": true,
+      "evidence": "test_dbt_builtins_registry_and_extras: asserts rel.render() == 'tab'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should support subscripting (e.g., `relation['something']`), returning the emulator instance itself.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add an assertion verifying that RelationEmulator instances return themselves when subscripted (e.g., rel['key'] == rel)."
+    },
+    {
+      "claim_from_md": "ref() should support two positional arguments. If two are provided, the first is treated as the `database` and the second as the `identifier`.",
+      "is_pinned": true,
+      "evidence": "test_dbt_builtins_registry_and_extras: asserts rel2.database == 'my_db' and rel2.identifier == 'my_model' for 2-arg call.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If only one is provided, it is the `identifier`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add an assertion verifying that ref() with a single argument sets the identifier correctly (e.g., ref('my_model').identifier == 'my_model')."
+    },
+    {
+      "claim_from_md": "source(source_name, table_name) should set the `schema` of the resulting relation to the `source_name` argument.",
+      "is_pinned": true,
+      "evidence": "test_dbt_builtins_registry_and_extras: asserts rel3.schema == 'my_src'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The `identifier` should remain as `f\"{source_name}_{table_name}\"` for backward compatibility.",
+      "is_pinned": true,
+      "evidence": "test_dbt_builtins_registry_and_extras: asserts rel3.identifier == 'my_src_my_tab'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A new `doc()` built-in should be added. It should accept one or two arguments (an optional package name and the doc name) and return the doc name prefixed with `doc_`.",
+      "is_pinned": true,
+      "evidence": "test_dbt_builtins_registry_and_extras: asserts doc_func('my_doc') == 'doc_my_doc' and doc_func('pkg', 'my_doc') == 'doc_my_doc'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The `DBT_BUILTINS` dictionary should be populated via a registry that supports registering callables (using decorators) and objects.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "No test verifies that the registry correctly handles object registration (e.g., for the 'this' object) or that these objects appear in DBT_BUILTINS."
+    }
+  ],
+  "claims_total": 11,
+  "claims_pinned": 8,
+  "claims_unpinned": 3,
+  "cost": 0.066522,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
