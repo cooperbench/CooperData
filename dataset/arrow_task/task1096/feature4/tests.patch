@@ -1,0 +1,50 @@
+diff --git a/tests/test_locales.py b/tests/test_locales.py
+index 2927a49..b8de68b 100644
+--- a/tests/test_locales.py
++++ b/tests/test_locales.py
+@@ -30,6 +30,8 @@ class TestLocaleValidation:
+             assert all(locale_cls.month_abbreviations[1:])
+ 
+             assert len(locale_cls.names) > 0
++            assert hasattr(locale_cls, "native_name")
++            assert locale_cls.native_name != ""
+             assert locale_cls.past is not None
+             assert locale_cls.future is not None
+ 
+@@ -51,6 +53,20 @@ class TestLocaleValidation:
+                 names = ["en-us"]
+ 
+ 
++
++    def test_mandatory_native_name(self):
++        class BadLocale(locales.Locale):
++            pass
++
++        with pytest.raises(ValueError, match="must define 'native_name'"):
++            BadLocale()
++
++    def test_native_name_values(self):
++        assert locales.get_locale("en").native_name == "English"
++        assert locales.get_locale("it").native_name == "Italiano"
++        assert locales.get_locale("es").native_name == "Español"
++        assert locales.get_locale("fr").native_name == "Français"
++
+ class TestModule:
+     def test_get_locale(self, mocker):
+         mock_locale = mocker.Mock()
+@@ -97,6 +113,7 @@ class TestModule:
+ class TestCustomLocale:
+     def test_custom_locale_subclass(self):
+         class CustomLocale1(locales.Locale):
++            native_name = "Custom"
+             names = ["foo", "foo-BAR"]
+ 
+         assert locales.get_locale("foo") is not None
+@@ -104,6 +121,7 @@ class TestCustomLocale:
+         assert locales.get_locale("foo_bar") is not None
+ 
+         class CustomLocale2(locales.Locale):
++            native_name = "Custom 2"
+             names = ["underscores_ok"]
+ 
+         assert locales.get_locale("underscores_ok") is not None

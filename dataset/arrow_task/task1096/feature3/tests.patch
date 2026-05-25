@@ -1,0 +1,67 @@
+diff --git a/tests/test_locales.py b/tests/test_locales.py
+index 2927a49..c2d7378 100644
+--- a/tests/test_locales.py
++++ b/tests/test_locales.py
+@@ -57,8 +57,9 @@ class TestModule:
+         mock_locale_cls = mocker.Mock()
+         mock_locale_cls.return_value = mock_locale
+ 
+-        with pytest.raises(ValueError):
+-            arrow.locales.get_locale("locale-name")
++        # Now falls back to EnglishLocale instead of raising ValueError
++        result = arrow.locales.get_locale("locale-name")
++        assert isinstance(result, locales.EnglishLocale)
+ 
+         cls_dict = arrow.locales._locale_map
+         mocker.patch.dict(cls_dict, {"locale-name": mock_locale_cls})
+@@ -3131,3 +3132,50 @@ class TestUzbekLocale:
+         assert self.locale._format_timeframe("months", 11) == "11 oy"
+         assert self.locale._format_timeframe("year", 1) == "bir yil"
+         assert self.locale._format_timeframe("years", 12) == "12 yil"
++
++class TestLocaleFallback:
++    def test_get_locale_fallback_to_base(self):
++        # 'en-nz' is not explicitly registered, but 'en' is.
++        # It should fall back to 'en'.
++        locale = locales.get_locale("en-nz")
++        assert isinstance(locale, locales.EnglishLocale)
++        
++        # 'fr-be' is not explicitly registered, but 'fr' is.
++        locale = locales.get_locale("fr-be")
++        assert isinstance(locale, locales.FrenchLocale)
++
++    def test_get_locale_fallback_to_default(self):
++        # 'non-existent' is not registered and has no base.
++        # It should fall back to the default locale (initially 'en-us').
++        locale = locales.get_locale("non-existent")
++        assert isinstance(locale, locales.EnglishLocale)
++
++    def test_set_default_locale(self):
++        # Change default to French
++        locales.set_default_locale("fr")
++        
++        # Now 'non-existent' should fall back to French
++        locale = locales.get_locale("non-existent")
++        assert isinstance(locale, locales.FrenchLocale)
++        
++        # Reset default to English
++        locales.set_default_locale("en-us")
++        locale = locales.get_locale("non-existent")
++        assert isinstance(locale, locales.EnglishLocale)
++
++    def test_set_default_locale_invalid(self):
++        with pytest.raises(ValueError):
++            locales.set_default_locale("non-existent-at-all")
++            
++    def test_get_locale_with_underscore(self):
++        # Underscore should be replaced by hyphen and still work with fallback
++        locale = locales.get_locale("en_NZ")
++        assert isinstance(locale, locales.EnglishLocale)
++    def test_get_locale_fallback_preference(self):
++        # Set default to French
++        locales.set_default_locale("fr")
++        # Request en-nz. Should fall back to en, not fr.
++        locale = locales.get_locale("en-nz")
++        assert isinstance(locale, locales.EnglishLocale)
++        # Reset default
++        locales.set_default_locale("en-us")
