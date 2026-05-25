@@ -1,0 +1,65 @@
+diff --git a/tests/test_errors_retry_after.py b/tests/test_errors_retry_after.py
+new file mode 100644
+index 0000000..0d2198e
+--- /dev/null
++++ b/tests/test_errors_retry_after.py
+@@ -0,0 +1,59 @@
++import unittest
++from unittest.mock import MagicMock
++from tweepy.errors import HTTPException, TooManyRequests
++
++class TestRetryAfter(unittest.TestCase):
++    def test_retry_after_from_headers(self):
++        response = MagicMock()
++        response.status_code = 429
++        response.reason = "Too Many Requests"
++        response.headers = {"Retry-After": "60"}
++        response.json.return_value = {"errors": [{"code": 88, "message": "Rate limit exceeded"}]}
++        
++        exc = HTTPException(response)
++        assert exc.retry_after == 60
++
++    def test_retry_after_manual(self):
++        response = MagicMock()
++        response.status_code = 429
++        response.reason = "Too Many Requests"
++        response.headers = {}
++        response.json.return_value = {"errors": [{"code": 88, "message": "Rate limit exceeded"}]}
++        
++        # Testing manual override
++        exc = HTTPException(response, headers={"Retry-After": "120"})
++        assert exc.retry_after == 120
++
++    def test_retry_after_invalid_header(self):
++        response = MagicMock()
++        response.status_code = 429
++        response.reason = "Too Many Requests"
++        response.headers = {"Retry-After": "abc"}
++        response.json.return_value = {"errors": [{"code": 88, "message": "Rate limit exceeded"}]}
++        
++        exc = HTTPException(response)
++        assert exc.retry_after is None
++
++    def test_retry_after_default_none(self):
++        response = MagicMock()
++        response.status_code = 429
++        response.reason = "Too Many Requests"
++        response.headers = {}
++        response.json.return_value = {"errors": [{"code": 88, "message": "Rate limit exceeded"}]}
++        
++        exc = HTTPException(response)
++        assert exc.retry_after is None
++
++    def test_retry_after_aiohttp_style(self):
++        response = MagicMock(spec=["status", "reason", "headers", "json"])
++        response.status = 429
++        response.reason = "Too Many Requests"
++        response.headers = {"Retry-After": "45"}
++        response.json.return_value = {"errors": [{"code": 88, "message": "Rate limit exceeded"}]}
++        
++        # Ensure status_code access raises AttributeError
++        del response.status_code
++        
++        exc = TooManyRequests(response)
++        assert exc.retry_after == 45
++        assert exc.response == response

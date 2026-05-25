@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "HTTPException and all its subclasses (including TooManyRequests, TwitterServerError, BadRequest, etc.) should include a new public attribute retry_after.",
+      "is_pinned": true,
+      "evidence": "test_retry_after_from_headers and test_retry_after_aiohttp_style verify the attribute on HTTPException and TooManyRequests.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "retry_after should be an int if the Retry-After header is present in the response and contains a valid integer.",
+      "is_pinned": true,
+      "evidence": "test_retry_after_from_headers asserts that a string '60' in headers results in an int 60.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "retry_after should be None if the header is missing or contains a non-integer value.",
+      "is_pinned": true,
+      "evidence": "test_retry_after_invalid_header and test_retry_after_default_none verify None is returned for 'abc' or missing keys.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "the HTTPException constructor should accept an optional headers keyword argument.",
+      "is_pinned": true,
+      "evidence": "test_retry_after_manual passes a headers dictionary to the constructor.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When initializing, the exception should look for the \"Retry-After\" key in the provided headers mapping.",
+      "is_pinned": true,
+      "evidence": "test_retry_after_manual verifies the value is pulled from the provided headers mapping.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If headers is not explicitly provided, it should attempt to extract them from the response object.",
+      "is_pinned": true,
+      "evidence": "test_retry_after_from_headers verifies extraction from response.headers when no kwarg is passed.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "All locations in the library that raise HTTPException or its subclasses\u2014specifically within the synchronous API, the version 2 Client, and the AsyncClient\u2014should be updated to pass the response headers into the exception constructor to ensure this data is captured.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify that API, Client, and AsyncClient methods correctly propagate response headers to the raised exceptions during error handling."
+    }
+  ],
+  "claims_total": 7,
+  "claims_pinned": 6,
+  "claims_unpinned": 1,
+  "cost": 0.035413,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
