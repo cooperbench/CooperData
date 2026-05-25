@@ -1,0 +1,32 @@
+diff --git a/render/data.go b/render/data.go
+index a653ea3..945528c 100644
+--- a/render/data.go
++++ b/render/data.go
+@@ -4,17 +4,24 @@
+ 
+ package render
+ 
+-import "net/http"
++import (
++	"net/http"
++	"time"
++)
+ 
+ // Data contains ContentType and bytes data.
+ type Data struct {
+-	ContentType string
+-	Data        []byte
++	ContentType  string
++	Data         []byte
++	LastModified time.Time
+ }
+ 
+ // Render (Data) writes data with custom ContentType.
+ func (r Data) Render(w http.ResponseWriter) (err error) {
+ 	r.WriteContentType(w)
++	if !r.LastModified.IsZero() {
++		w.Header().Set("Last-Modified", r.LastModified.UTC().Format(http.TimeFormat))
++	}
+ 	_, err = w.Write(r.Data)
+ 	return
+ }
