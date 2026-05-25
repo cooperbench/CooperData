@@ -1,0 +1,2 @@
+test_fromtimestamp_tz_arg
+test_fromtimestamp_both_args_raises

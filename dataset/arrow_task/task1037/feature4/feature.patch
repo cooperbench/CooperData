@@ -1,0 +1,42 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index 874f96e..e81c972 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -241,12 +241,14 @@ class Arrow:
+         cls,
+         timestamp: Union[int, float, str],
+         tzinfo: Optional[TZ_EXPR] = None,
++        unit: Optional[str] = None,
+     ) -> "Arrow":
+         """Constructs an :class:`Arrow <arrow.arrow.Arrow>` object from a timestamp, converted to
+         the given timezone.
+ 
+         :param timestamp: an ``int`` or ``float`` timestamp, or a ``str`` that converts to either.
+         :param tzinfo: (optional) a ``tzinfo`` object.  Defaults to UTC time.
++        :param unit: (optional) the unit of the timestamp (s, ms, us). Defaults to None.
+ 
+         """
+ 
+@@ -258,7 +260,21 @@ class Arrow:
+         if not util.is_timestamp(timestamp):
+             raise ValueError(f"The provided timestamp {timestamp!r} is invalid.")
+ 
+-        timestamp = util.normalize_timestamp(float(timestamp))
++        if unit is not None:
++            unit = unit.lower()
++            if unit in ("s", "seconds"):
++                timestamp = float(timestamp)
++            elif unit in ("ms", "milliseconds"):
++                timestamp = float(timestamp) / 1000
++            elif unit in ("us", "microseconds"):
++                timestamp = float(timestamp) / 1_000_000
++            else:
++                raise ValueError(
++                    "Invalid unit. Please select between 's', 'ms', or 'us'."
++                )
++        else:
++            timestamp = util.normalize_timestamp(float(timestamp))
++
+         dt = dt_datetime.fromtimestamp(timestamp, tzinfo)
+ 
+         return cls(

@@ -1,0 +1,29 @@
+diff --git a/tests/test_arrow.py b/tests/test_arrow.py
+index cd963ab..21685e7 100644
+--- a/tests/test_arrow.py
++++ b/tests/test_arrow.py
+@@ -123,6 +123,24 @@ class TestTestArrowFactory:
+         with pytest.raises(ValueError):
+             arrow.Arrow.fromtimestamp("invalid timestamp")
+ 
++
++    def test_fromtimestamp_fold(self):
++        timestamp = 1600000000
++        # Default fold should be 0 for this timestamp
++        result = arrow.Arrow.fromtimestamp(timestamp)
++        assert result.fold == 0
++
++        # Explicit fold=1
++        result = arrow.Arrow.fromtimestamp(timestamp, fold=1)
++        assert result.fold == 1
++
++        # Explicit fold=0
++        result = arrow.Arrow.fromtimestamp(timestamp, fold=0)
++        assert result.fold == 0
++
++        # Invalid fold
++        with pytest.raises(ValueError, match="fold must be 0 or 1."):
++            arrow.Arrow.fromtimestamp(timestamp, fold=2)
+     def test_utcfromtimestamp(self):
+ 
+         timestamp = time.time()
