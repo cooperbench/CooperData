@@ -1,0 +1,31 @@
+diff --git a/tests/dialects/test_redshift.py b/tests/dialects/test_redshift.py
+index 8df1e7c4..dd3dc832 100644
+--- a/tests/dialects/test_redshift.py
++++ b/tests/dialects/test_redshift.py
+@@ -128,6 +128,26 @@ class TestRedshift(Validator):
+             },
+         )
+ 
++    def test_approx_percentile(self):
++        self.validate_all(
++            "SELECT APPROXIMATE PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY totalprice)",
++            write={
++                "redshift": "SELECT APPROXIMATE PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY totalprice)",
++            },
++        )
++        self.validate_all(
++            "SELECT APPROXIMATE PERCENTILE_DISC(0.5) WITHIN GROUP (ORDER BY totalprice)",
++            write={
++                "redshift": "SELECT APPROXIMATE PERCENTILE_DISC(0.5) WITHIN GROUP (ORDER BY totalprice)",
++            },
++        )
++        
++        expr = exp.ApproxQuantile(this=exp.column("totalprice"), quantile=exp.Literal.number(0.5), continuous=True)
++        self.assertEqual(expr.sql("redshift"), "APPROXIMATE PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY totalprice)")
++        
++        expr_disc = exp.ApproxQuantile(this=exp.column("totalprice"), quantile=exp.Literal.number(0.5), continuous=False)
++        self.assertEqual(expr_disc.sql("redshift"), "APPROXIMATE PERCENTILE_DISC(0.5) WITHIN GROUP (ORDER BY totalprice)")
++
+         self.validate_all(
+             "x is true",
+             write={
