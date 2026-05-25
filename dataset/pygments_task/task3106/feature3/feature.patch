@@ -1,0 +1,55 @@
+diff --git a/pygments/formatters/html.py b/pygments/formatters/html.py
+index 827cf3fa..c983674f 100644
+--- a/pygments/formatters/html.py
++++ b/pygments/formatters/html.py
+@@ -429,8 +429,9 @@ class HtmlFormatter(Formatter):
+         self.noclobber_cssfile = get_bool_opt(options, 'noclobber_cssfile', False)
+         self.tagsfile = self._decodeifneeded(options.get('tagsfile', ''))
+         self.tagurlformat = self._decodeifneeded(options.get('tagurlformat', ''))
+-        self.filename = html_escape(self._decodeifneeded(options.get('filename', '')))
+-        self.wrapcode = get_bool_opt(options, 'wrapcode', False)
++        self.filename = html_escape(self._decodeifneeded(options.get("filename") or ""))
++        self.title = html_escape(self._decodeifneeded(self.title or ""))
++        self.wrapcode = get_bool_opt(options, "wrapcode", False)
+         self.span_element_openers = {}
+         self.debug_token_types = get_bool_opt(options, 'debug_token_types', False)
+ 
+@@ -619,6 +620,14 @@ class HtmlFormatter(Formatter):
+             return value.decode()
+         return value
+ 
++    def _format_header(self):
++        parts = []
++        if self.title:
++            parts.append(f'<span class="title">{self.title}</span>')
++        if self.filename:
++            parts.append(f'<span class="filename">{self.filename}</span>')
++        return ": ".join(parts)
++
+     def _wrap_full(self, inner, outfile):
+         if self.cssfile:
+             if os.path.isabs(self.cssfile):
+@@ -710,10 +719,10 @@ class HtmlFormatter(Formatter):
+         # If a filename was specified, we can't put it into the code table as it
+         # would misalign the line numbers. Hence we emit a separate row for it.
+         filename_tr = ""
+-        if self.filename:
++        if self.filename or self.title:
+             filename_tr = (
+                 '<tr><th colspan="2" class="filename">'
+-                '<span class="filename">' + self.filename + '</span>'
++                + self._format_header() +
+                 '</th></tr>')
+ 
+         # in case you wonder about the seemingly redundant <div> here: since the
+@@ -815,8 +824,8 @@ class HtmlFormatter(Formatter):
+             style.append(self._pre_style)
+         style = '; '.join(style)
+ 
+-        if self.filename and self.linenos != 1:
+-            yield 0, ('<span class="filename">' + self.filename + '</span>')
++        if (self.filename or self.title) and self.linenos != 1:
++            yield 0, self._format_header()
+ 
+         # the empty span here is to keep leading empty lines from being
+         # ignored by HTML parsers

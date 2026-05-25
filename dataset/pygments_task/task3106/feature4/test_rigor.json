@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "HtmlFormatter should accept two new options: show_language (boolean, defaults to False)",
+      "is_pinned": true,
+      "evidence": "test_show_language: asserts that 'Python' is not in content when show_language is not provided, confirming it defaults to False.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "language_name (string, defaults to an empty string)",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify that language_name defaults to an empty string by enabling show_language without providing a name and asserting no language span is rendered."
+    },
+    {
+      "claim_from_md": "When show_language is True and a language_name is provided, the formatter should include the language name in the output header",
+      "is_pinned": true,
+      "evidence": "test_show_language: asserts that '<span class=\"language\">Python</span>' is in the content when show_language=True and language_name='Python'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "wrapped in a <span class=\"language\">...</span> tag.",
+      "is_pinned": true,
+      "evidence": "test_show_language: explicitly asserts the presence of the span tag with the 'language' class.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a filename is also provided, the two should be displayed together, separated by \" - \".",
+      "is_pinned": true,
+      "evidence": "test_show_language: asserts 'Python</span> - <span class=\"filename\">test.py' is in the content.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The header (containing the language, the filename, or both) should appear in ... the standard div wrap",
+      "is_pinned": true,
+      "evidence": "test_show_language: the second test case uses default options (linenos=False), which triggers the standard div wrap, and asserts the language span is present.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The header (containing the language, the filename, or both) should appear in ... the table-based line number layout (linenos='table').",
+      "is_pinned": true,
+      "evidence": "test_show_language: the fifth test case sets linenos='table' and asserts the language span is present.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "In the table layout, the header should be placed within the <th> element of the filename row.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assert that the <span class=\"language\"> tag is a child of the <th> tag in the table-based output."
+    },
+    {
+      "claim_from_md": "The language_name must be HTML-escaped before being rendered.",
+      "is_pinned": true,
+      "evidence": "test_show_language: asserts that language_name='<Python>' results in '&lt;Python&gt;' in the output.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If show_language is False, the language_name should not be displayed even if provided.",
+      "is_pinned": true,
+      "evidence": "test_show_language: the first test case provides a language_name but leaves show_language as False and asserts the name is not in the output.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 10,
+  "claims_pinned": 8,
+  "claims_unpinned": 2,
+  "cost": 0.034744,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

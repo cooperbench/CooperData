@@ -1,0 +1,6 @@
+test_filename_url
+test_filename_id
+test_filename_both
+test_filename_none_fix
+test_filename_default
+test_format_filename_method
