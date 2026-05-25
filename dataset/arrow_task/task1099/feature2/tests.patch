@@ -1,0 +1,36 @@
+diff --git a/tests/test_parser.py b/tests/test_parser.py
+index bb4ab14..c8d35f4 100644
+--- a/tests/test_parser.py
++++ b/tests/test_parser.py
+@@ -1382,6 +1382,31 @@ class TestTzinfoParser:
+         assert self.parser.parse("+01") == tz.tzoffset(None, 3600)
+         assert self.parser.parse("-01") == tz.tzoffset(None, -3600)
+ 
++    def test_parse_iso_with_seconds(self):
++
++        assert self.parser.parse("01:00:30") == tz.tzoffset(None, 3600 + 30)
++        assert self.parser.parse("+01:00:30") == tz.tzoffset(None, 3600 + 30)
++        assert self.parser.parse("-01:00:30") == tz.tzoffset(None, -(3600 + 30))
++
++        assert self.parser.parse("010030") == tz.tzoffset(None, 3600 + 30)
++        assert self.parser.parse("+010030") == tz.tzoffset(None, 3600 + 30)
++        assert self.parser.parse("-010030") == tz.tzoffset(None, -(3600 + 30))
++
++        # Test that it still works for hours and minutes
++        assert self.parser.parse("+01:00") == tz.tzoffset(None, 3600)
++        assert self.parser.parse("+0100") == tz.tzoffset(None, 3600)
++        assert self.parser.parse("+01") == tz.tzoffset(None, 3600)
++
++    def test_gap_1(self):
++        assert self.parser.parse("01") == tz.tzoffset(None, 3600)
++        assert self.parser.parse("01:30") == tz.tzoffset(None, 3600 + 1800)
++        assert self.parser.parse("0130") == tz.tzoffset(None, 3600 + 1800)
++        assert self.parser.parse("+0130") == tz.tzoffset(None, 3600 + 1800)
++        assert self.parser.parse("-0130") == tz.tzoffset(None, -(3600 + 1800))
++
++    def test_gap_2(self):
++        assert self.parser.parse("05:30:15") == tz.tzoffset(None, 5 * 3600 + 30 * 60 + 15)
++
+     def test_parse_str(self):
+ 
+         assert self.parser.parse("US/Pacific") == tz.gettz("US/Pacific")
