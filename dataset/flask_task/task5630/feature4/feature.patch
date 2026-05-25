@@ -1,0 +1,89 @@
+diff --git a/src/flask/cli.py b/src/flask/cli.py
+index 8e72db5a..c068545e 100644
+--- a/src/flask/cli.py
++++ b/src/flask/cli.py
+@@ -304,6 +304,7 @@ class ScriptInfo:
+         app_import_path: str | None = None,
+         create_app: t.Callable[..., Flask] | None = None,
+         set_debug_flag: bool = True,
++        config_file: str | None = None,
+     ) -> None:
+         #: Optionally the import path for the Flask application.
+         self.app_import_path = app_import_path
+@@ -314,6 +315,7 @@ class ScriptInfo:
+         #: this script info.
+         self.data: dict[t.Any, t.Any] = {}
+         self.set_debug_flag = set_debug_flag
++        self.config_file = config_file
+         self._loaded_app: Flask | None = None
+ 
+     def load_app(self) -> Flask:
+@@ -354,6 +356,14 @@ class ScriptInfo:
+             # other values repopulate as well.
+             app.debug = get_debug_flag()
+ 
++        if self.config_file:
++            abs_path = os.path.abspath(self.config_file)
++            if self.config_file.endswith(".json"):
++                import json
++                app.config.from_file(abs_path, load=json.load)
++            else:
++                app.config.from_pyfile(abs_path)
++
+         self._loaded_app = app
+         return app
+ 
+@@ -509,6 +519,25 @@ _env_file_option = click.Option(
+     expose_value=False,
+     callback=_env_file_callback,
+ )
++def _config_file_callback(
++    ctx: click.Context, param: click.Option, value: str | None
++) -> str | None:
++    if value is None:
++        return None
++
++    info = ctx.ensure_object(ScriptInfo)
++    info.config_file = value
++    return value
++
++
++_config_file_option = click.Option(
++    ["-c", "--config"],
++    type=click.Path(exists=True, dir_okay=False),
++    help="Load configuration from this file (Python or JSON).",
++    is_eager=True,
++    expose_value=False,
++    callback=_config_file_callback,
++)
+ 
+ 
+ class FlaskGroup(AppGroup):
+@@ -554,7 +583,7 @@ class FlaskGroup(AppGroup):
+         # callback. This allows users to make a custom group callback
+         # without losing the behavior. --env-file must come first so
+         # that it is eagerly evaluated before --app.
+-        params.extend((_env_file_option, _app_option, _debug_option))
++        params.extend((_env_file_option, _app_option, _debug_option, _config_file_option))
+ 
+         if add_version_option:
+             params.append(version_option)
+@@ -661,7 +690,9 @@ class FlaskGroup(AppGroup):
+ 
+         if "obj" not in extra and "obj" not in self.context_settings:
+             extra["obj"] = ScriptInfo(
+-                create_app=self.create_app, set_debug_flag=self.set_debug_flag
++                create_app=self.create_app,
++                set_debug_flag=self.set_debug_flag,
++                config_file=None,
+             )
+ 
+         return super().make_context(info_name, args, parent=parent, **extra)
+@@ -673,6 +704,7 @@ class FlaskGroup(AppGroup):
+             # see commands from app.cli.
+             _env_file_option.handle_parse_result(ctx, {}, [])
+             _app_option.handle_parse_result(ctx, {}, [])
++            _config_file_option.handle_parse_result(ctx, {}, [])
+ 
+         return super().parse_args(ctx, args)
+ 
