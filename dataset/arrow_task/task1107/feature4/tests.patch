@@ -1,0 +1,26 @@
+diff --git a/tests/test_arrow.py b/tests/test_arrow.py
+index 2e2ffe9..1cd6431 100644
+--- a/tests/test_arrow.py
++++ b/tests/test_arrow.py
+@@ -2571,6 +2571,21 @@ def slavic_locales() -> List[str]:
+ 
+ 
+ class TestArrowDehumanize:
++    def test_dehumanize_use_exact_provider(self):
++        arw = arrow.Arrow(2021, 1, 1, 12, 0, 0)
++        res_default = arw.dehumanize("a month ago")
++        assert res_default == arrow.Arrow(2020, 12, 1, 12, 0, 0)
++        res_exact = arw.dehumanize("a month ago", use_exact_provider=True)
++        expected_exact = arw.shift(days=-30.436875)
++        assert res_exact == expected_exact
++        assert res_exact != res_default
++
++    def test_dehumanize_use_exact_provider_years(self):
++        arw = arrow.Arrow(2021, 1, 1, 12, 0, 0)
++        res_exact = arw.dehumanize("a year ago", use_exact_provider=True)
++        expected_exact = arw.shift(days=-365.2425)
++        assert res_exact == expected_exact
++
+     def test_now(self, locale_list_no_weeks: List[str]):
+ 
+         for lang in locale_list_no_weeks:

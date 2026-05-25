@@ -1,0 +1,282 @@
+diff --git a/.pre-commit-config.yaml b/.pre-commit-config.yaml
+index 28b5f8a..b352b70 100644
+--- a/.pre-commit-config.yaml
++++ b/.pre-commit-config.yaml
+@@ -2,7 +2,7 @@ default_language_version:
+   python: python3
+ repos:
+   - repo: https://github.com/pre-commit/pre-commit-hooks
+-    rev: v4.1.0
++    rev: v4.2.0
+     hooks:
+       - id: check-ast
+       - id: check-yaml
+@@ -22,7 +22,7 @@ repos:
+     hooks:
+       - id: isort
+   - repo: https://github.com/asottile/pyupgrade
+-    rev: v2.30.1
++    rev: v2.32.0
+     hooks:
+       - id: pyupgrade
+         args: [--py36-plus]
+@@ -38,7 +38,7 @@ repos:
+       - id: rst-inline-touching-normal
+       - id: text-unicode-replacement-char
+   - repo: https://github.com/psf/black
+-    rev: 21.12b0
++    rev: 22.3.0
+     hooks:
+       - id: black
+         args: [--safe, --quiet, --target-version=py36]
+@@ -48,7 +48,7 @@ repos:
+       - id: flake8
+         additional_dependencies: [flake8-bugbear,flake8-annotations]
+   - repo: https://github.com/pre-commit/mirrors-mypy
+-    rev: 'v0.930'
++    rev: 'v0.950'
+     hooks:
+       - id: mypy
+         additional_dependencies: [types-python-dateutil]
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index 21b0347..a741e25 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -631,7 +631,31 @@ class Arrow:
+ 
+         return self.span(frame)[1]
+ 
++    def round(self, frame: _T_FRAMES) -> "Arrow":
++        """Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, representing the
++        rounding of the :class:`Arrow <arrow.arrow.Arrow>` object to the nearest timespan
++        in a given timeframe.
++
++        :param frame: the timeframe. Can be any ``datetime`` property (day, hour, minute...).
++
++        Usage::
++
++            >>> arrow.get(2021, 1, 1, 12, 40).round('hour')
++            <Arrow [2021-01-01T13:00:00+00:00]>
++            >>> arrow.get(2021, 1, 1, 12, 20).round('hour')
++            <Arrow [2021-01-01T12:00:00+00:00]>
++
++        """
++        start, end = self.span(frame)
++        next_start = end.shift(microseconds=1)
++
++        if (self - start) < (next_start - self):
++            return start
++        else:
++            return next_start
++
+     @classmethod
++
+     def span_range(
+         cls,
+         frame: _T_FRAMES,
+@@ -1131,6 +1155,8 @@ class Arrow:
+         :param other: (optional) an :class:`Arrow <arrow.arrow.Arrow>` or ``datetime`` object.
+             Defaults to now in the current :class:`Arrow <arrow.arrow.Arrow>` object's timezone.
+         :param locale: (optional) a ``str`` specifying a locale.  Defaults to 'en-us'.
++        :param sum_units: (optional) a ``bool`` specifying whether to sum multiple occurrences of the same unit. Defaults to True.
++        :param use_exact_provider: (optional) a ``bool`` specifying whether to use more precise year/month durations. Defaults to False.
+         :param only_distance: (optional) returns only time difference eg: "11 seconds" without "in" or "ago" part.
+         :param granularity: (optional) defines the precision of the output. Set it to strings 'second', 'minute',
+                            'hour', 'day', 'week', 'month' or 'year' or a list of any combination of these strings
+@@ -1312,13 +1338,22 @@ class Arrow:
+                 "Please consider making a contribution to this locale."
+             )
+ 
+-    def dehumanize(self, input_string: str, locale: str = "en_us") -> "Arrow":
++    def dehumanize(
++        self,
++        input_string: str,
++        locale: str = "en_us",
++        rounding: Optional[_T_FRAMES] = None,
++        sum_units: bool = True,
++        use_exact_provider: bool = False,
++    ) -> "Arrow":
+         """Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, that represents
+         the time difference relative to the attrbiutes of the
+         :class:`Arrow <arrow.arrow.Arrow>` object.
+ 
+         :param timestring: a ``str`` representing a humanized relative time.
+         :param locale: (optional) a ``str`` specifying a locale.  Defaults to 'en-us'.
++        :param sum_units: (optional) a ``bool`` specifying whether to sum multiple occurrences of the same unit. Defaults to True.
++        :param use_exact_provider: (optional) a ``bool`` specifying whether to use more precise year/month durations. Defaults to False.
+ 
+         Usage::
+ 
+@@ -1353,7 +1388,7 @@ class Arrow:
+ 
+         # Create an object containing the relative time info
+         time_object_info = dict.fromkeys(
+-            ["seconds", "minutes", "hours", "days", "weeks", "months", "years"], 0
++            ["seconds", "minutes", "hours", "days", "weeks", "months", "years"], 0.0
+         )
+ 
+         # Create an object representing if unit has been seen
+@@ -1363,33 +1398,40 @@ class Arrow:
+         )
+ 
+         # Create a regex pattern object for numbers
+-        num_pattern = re.compile(r"\d+")
++        num_pattern = re.compile(r"\d+(?:\.\d+)?")
+ 
+         # Search input string for each time unit within locale
++        # Collect all patterns to search, sorted by length descending to avoid matching substrings
++        patterns_to_search = []
+         for unit, unit_object in locale_obj.timeframes.items():
+-
+-            # Need to check the type of unit_object to create the correct dictionary
+             if isinstance(unit_object, Mapping):
+                 strings_to_search = unit_object
+             else:
+                 strings_to_search = {unit: str(unit_object)}
+-
+-            # Search for any matches that exist for that locale's unit.
+-            # Needs to cycle all through strings as some locales have strings that
+-            # could overlap in a regex match, since input validation isn't being performed.
+             for time_delta, time_string in strings_to_search.items():
++                patterns_to_search.append((unit, time_delta, time_string))
+ 
+-                # Replace {0} with regex \d representing digits
+-                search_string = str(time_string)
+-                search_string = search_string.format(r"\d+")
++        patterns_to_search.sort(key=lambda x: len(str(x[2])), reverse=True)
+ 
+-                # Create search pattern and find within string
+-                pattern = re.compile(fr"(^|\b|\d){search_string}")
+-                match = pattern.search(input_string)
++        working_string = input_string
++        for unit, time_delta, time_string in patterns_to_search:
++            # Replace {0} with regex representing digits (including fractions)
++            search_string = str(time_string)
++            search_string = search_string.format(r"\d+(?:\.\d+)?")
+ 
+-                # If there is no match continue to next iteration
+-                if not match:
+-                    continue
++            # Create search pattern and find within string
++            # Added (?P<prefix>) for better group tracking (conflicts with feature1)
++            pattern = re.compile(rf"(^|\b|(?P<prefix>\d)){search_string}")
++            matches = list(pattern.finditer(working_string))
++
++            # If there is no match continue to next iteration
++            if not matches:
++                continue
++
++            for match in matches:
++                # blank out matched string to prevent overlapping matches
++                start, end = match.span()
++                working_string = working_string[:start] + ' ' * (end - start) + working_string[end:]
+ 
+                 match_string = match.group()
+                 num_match = num_pattern.search(match_string)
+@@ -1398,10 +1440,10 @@ class Arrow:
+                 # Need for absolute value as some locales have signs included in their objects
+                 if not num_match:
+                     change_value = (
+-                        1 if not time_delta.isnumeric() else abs(int(time_delta))
++                        1.0 if not time_delta.isnumeric() else float(abs(int(time_delta)))
+                     )
+                 else:
+-                    change_value = int(num_match.group())
++                    change_value = float(num_match.group())
+ 
+                 # No time to update if now is the unit
+                 if unit == "now":
+@@ -1413,7 +1455,11 @@ class Arrow:
+                 time_unit_to_change += (
+                     "s" if (str(time_unit_to_change)[-1] != "s") else ""
+                 )
+-                time_object_info[time_unit_to_change] = change_value
++                
++                if sum_units:
++                    time_object_info[time_unit_to_change] += change_value
++                else:
++                    time_object_info[time_unit_to_change] = change_value
+                 unit_visited[time_unit_to_change] = True
+ 
+         # Assert error if string does not modify any units
+@@ -1426,12 +1472,12 @@ class Arrow:
+         # Sign logic
+         future_string = locale_obj.future
+         future_string = future_string.format(".*")
+-        future_pattern = re.compile(fr"^{future_string}$")
++        future_pattern = re.compile(rf"^{future_string}$")
+         future_pattern_match = future_pattern.findall(input_string)
+ 
+         past_string = locale_obj.past
+         past_string = past_string.format(".*")
+-        past_pattern = re.compile(fr"^{past_string}$")
++        past_pattern = re.compile(rf"^{past_string}$")
+         past_pattern_match = past_pattern.findall(input_string)
+ 
+         # If a string contains the now unit, there will be no relative units, hence the need to check if the now unit
+@@ -1449,9 +1495,30 @@ class Arrow:
+                 "Ex: 'in 5 seconds' or '5 seconds ago'."
+             )
+ 
++        if use_exact_provider:
++            from arrow.constants import AVG_DAYS_PER_MONTH
++            time_object_info["days"] += time_object_info.pop("months", 0.0) * AVG_DAYS_PER_MONTH
++            time_object_info["days"] += time_object_info.pop("years", 0.0) * AVG_DAYS_PER_MONTH * 12
++        else:
++            # Handle fractional years and months as relativedelta doesn't support them
++            if time_object_info["years"] % 1 != 0:
++                years = time_object_info["years"]
++                time_object_info["years"] = int(years)
++                time_object_info["months"] += (years % 1) * 12
++
++            if time_object_info["months"] % 1 != 0:
++                months = time_object_info["months"]
++                time_object_info["months"] = int(months)
++                # Use average days per month
++                time_object_info["days"] += (months % 1) * 30.436875
++
+         time_changes = {k: sign_val * v for k, v in time_object_info.items()}
++        result = current_time.shift(**time_changes)
++
++        if rounding is not None:
++            result = result.round(rounding)
+ 
+-        return current_time.shift(**time_changes)
++        return result
+ 
+     # query functions
+ 
+diff --git a/arrow/constants.py b/arrow/constants.py
+index 4c6fa5c..919b643 100644
+--- a/arrow/constants.py
++++ b/arrow/constants.py
+@@ -21,7 +21,8 @@ except (OverflowError, ValueError, OSError):  # pragma: no cover
+     # Must get max value of ctime on Windows based on architecture (x32 vs x64)
+     # https://docs.microsoft.com/en-us/cpp/c-runtime-library/reference/ctime-ctime32-ctime64-wctime-wctime32-wctime64
+     # Note: this may occur on both 32-bit Linux systems (issue #930) along with Windows systems
+-    is_64bits = sys.maxsize > 2 ** 32
++    # Calculate if we are on a 64-bit platform for timestamp limitations.
++    is_64bits = sys.maxsize > 2**32
+     _MAX_TIMESTAMP = (
+         datetime(3000, 1, 1, 23, 59, 59, 999999).timestamp()
+         if is_64bits
+@@ -35,6 +36,9 @@ MAX_TIMESTAMP_US: Final[float] = MAX_TIMESTAMP * 1_000_000
+ MAX_ORDINAL: Final[int] = datetime.max.toordinal()
+ MIN_ORDINAL: Final[int] = 1
+ 
++AVG_DAYS_PER_MONTH = 30.436875
++AVG_DAYS_PER_YEAR = 365.2425
++
+ DEFAULT_LOCALE: Final[str] = "en-us"
+ 
+ # Supported dehumanize locales
+diff --git a/tox.ini b/tox.ini
+index fefa3e7..c51432a 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -45,4 +45,4 @@ include_trailing_comma = true
+ 
+ [flake8]
+ per-file-ignores = arrow/__init__.py:F401,tests/*:ANN001,ANN201
+-ignore = E203,E501,W503,ANN101,ANN102
++ignore = E203,E501,W503,ANN101,ANN102,ANN401
