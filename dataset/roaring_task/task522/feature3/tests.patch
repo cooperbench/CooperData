@@ -1,0 +1,199 @@
+diff --git a/iter_test.go b/iter_test.go
+index 2eae1d3..cc6d1df 100644
+--- a/iter_test.go
++++ b/iter_test.go
+@@ -480,3 +480,194 @@ func TestUnsetIteratorPeekable(t *testing.T) {
+ 		assert.False(t, it.HasNext())
+ 	})
+ }
++
++func TestEachRange(t *testing.T) {
++	t.Run("empty bitmap", func(t *testing.T) {
++		b := New()
++		it := b.EachRange(true)
++		count := 0
++		it(func(start uint32, end uint64) bool {
++			count++
++			return true
++		})
++		assert.Equal(t, 0, count)
++	})
++
++	t.Run("single range in one container", func(t *testing.T) {
++		b := New()
++		b.AddRange(10, 20)
++		it := b.EachRange(true)
++		var starts []uint32
++		var ends []uint64
++		it(func(start uint32, end uint64) bool {
++			starts = append(starts, start)
++			ends = append(ends, end)
++			return true
++		})
++		assert.Equal(t, []uint32{10}, starts)
++		assert.Equal(t, []uint64{20}, ends)
++	})
++
++	t.Run("multiple ranges in one container", func(t *testing.T) {
++		b := New()
++		b.AddRange(10, 20)
++		b.AddRange(30, 40)
++		it := b.EachRange(true)
++		var starts []uint32
++		var ends []uint64
++		it(func(start uint32, end uint64) bool {
++			starts = append(starts, start)
++			ends = append(ends, end)
++			return true
++		})
++		assert.Equal(t, []uint32{10, 30}, starts)
++		assert.Equal(t, []uint64{20, 40}, ends)
++	})
++
++	t.Run("merge across containers - default", func(t *testing.T) {
++		b := New()
++		b.AddRange(0xFFF0, 0x10000) // end of first container
++		b.AddRange(0x10000, 0x10010) // start of second container
++		
++		// mergeAcross = true
++		it := b.EachRange(true)
++		var ranges []BitRange
++		it(func(start uint32, end uint64) bool {
++			ranges = append(ranges, BitRange{Start: start, End: end})
++			return true
++		})
++		assert.Equal(t, 1, len(ranges))
++		assert.Equal(t, uint32(0xFFF0), ranges[0].Start)
++		assert.Equal(t, uint64(0x10010), ranges[0].End)
++	})
++
++	t.Run("no merge across containers", func(t *testing.T) {
++		b := New()
++		b.AddRange(0xFFF0, 0x10000)
++		b.AddRange(0x10000, 0x10010)
++		
++		// mergeAcross = false
++		it := b.EachRange(false)
++		var ranges []BitRange
++		it(func(start uint32, end uint64) bool {
++			ranges = append(ranges, BitRange{Start: start, End: end})
++			return true
++		})
++		assert.Equal(t, 2, len(ranges))
++		assert.Equal(t, uint32(0xFFF0), ranges[0].Start)
++		assert.Equal(t, uint64(0x10000), ranges[0].End)
++		assert.Equal(t, uint32(0x10000), ranges[1].Start)
++		assert.Equal(t, uint64(0x10010), ranges[1].End)
++	})
++
++	t.Run("container types - run", func(t *testing.T) {
++		b := New()
++		b.AddRange(10, 20)
++		b.RunOptimize()
++		it := b.EachRange(true)
++		it(func(start uint32, end uint64) bool {
++			assert.Equal(t, uint32(10), start)
++			assert.Equal(t, uint64(20), end)
++			return true
++		})
++	})
++
++	t.Run("container types - array", func(t *testing.T) {
++		b := New()
++		b.Add(10)
++		b.Add(20)
++		b.Add(30)
++		// Array container because few bits
++		it := b.EachRange(true)
++		var starts []uint32
++		it(func(start uint32, end uint64) bool {
++			starts = append(starts, start)
++			assert.Equal(t, uint64(start+1), end)
++			return true
++		})
++		assert.Equal(t, []uint32{10, 20, 30}, starts)
++	})
++
++	t.Run("container types - bitmap", func(t *testing.T) {
++		b := New()
++		for i := 0; i < 10000; i += 2 {
++			b.Add(uint32(i))
++		}
++		// Bitmap container because many non-contiguous bits
++		it := b.EachRange(true)
++		count := 0
++		it(func(start uint32, end uint64) bool {
++			assert.Equal(t, uint64(start+1), end)
++			count++
++			return true
++		})
++		assert.Equal(t, 5000, count)
++	})
++    
++    t.Run("early termination", func(t *testing.T) {
++        b := New()
++        b.AddRange(10, 20)
++        b.AddRange(30, 40)
++        it := b.EachRange(true)
++        count := 0
++        it(func(start uint32, end uint64) bool {
++            count++
++            return false // Stop after first range
++        })
++        assert.Equal(t, 1, count)
++    })
++
++	t.Run("containerScanner coverage", func(t *testing.T) {
++		b := New()
++		b.Add(0)
++		b.Add(0x10000)
++		scanner := containerScanner{
++			keys: b.highlowcontainer.keys,
++			containers: b.highlowcontainer.containers,
++		}
++		hs, c, ok := scanner.next()
++		assert.True(t, ok)
++		assert.Equal(t, uint64(0), hs)
++		assert.NotNil(t, c)
++		
++		hs, c, ok = scanner.next()
++		assert.True(t, ok)
++		assert.Equal(t, uint64(0x10000), hs)
++		assert.NotNil(t, c)
++		
++		hs, c, ok = scanner.next()
++		assert.False(t, ok)
++	})
++    
++    t.Run("bitmap spanning multiple words", func(t *testing.T) {
++        b := New()
++        b.AddRange(0, 128) // Two full 64-bit words
++        it := b.EachRange(true)
++        count := 0
++        it(func(start uint32, end uint64) bool {
++            assert.Equal(t, uint32(0), start)
++            assert.Equal(t, uint64(128), end)
++            count++
++            return true
++        })
++        assert.Equal(t, 1, count)
++    })
++    
++    t.Run("bitmap with complex patterns", func(t *testing.T) {
++        b := New()
++        b.AddRange(0, 4)
++        b.AddRange(64, 128)
++        b.AddRange(128, 160)
++        
++        it := b.EachRange(true)
++        var ranges []BitRange
++        it(func(start uint32, end uint64) bool {
++            ranges = append(ranges, BitRange{Start: start, End: end})
++            return true
++        })
++        
++        assert.Equal(t, 2, len(ranges))
++        assert.Equal(t, BitRange{0, 4}, ranges[0])
++        assert.Equal(t, BitRange{64, 160}, ranges[1])
++    })
++}
