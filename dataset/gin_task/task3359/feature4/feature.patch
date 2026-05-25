@@ -1,0 +1,36 @@
+diff --git a/context.go b/context.go
+index c42459f..f9147ad 100644
+--- a/context.go
++++ b/context.go
+@@ -985,7 +985,7 @@ func (c *Context) ClientIP() string {
+ 	if remoteIP == nil {
+ 		return ""
+ 	}
+-	trusted := c.engine.isTrustedProxy(remoteIP)
++	trusted := c.engine.isTrustedProxy(remoteIP) || (c.engine.TrustedProxyCheck != nil && c.engine.TrustedProxyCheck(remoteIP.String()))
+ 
+ 	if trusted && c.engine.ForwardedByClientIP && c.engine.RemoteIPHeaders != nil {
+ 		for _, headerName := range c.engine.RemoteIPHeaders {
+diff --git a/gin.go b/gin.go
+index 2e033bf..5c66b4f 100644
+--- a/gin.go
++++ b/gin.go
+@@ -157,6 +157,8 @@ type Engine struct {
+ 	// `(*gin.Context).Request.RemoteAddr` is matched by at least one of the
+ 	// network origins of list defined by `(*gin.Engine).SetTrustedProxies()`.
+ 	RemoteIPHeaders []string
++	// TrustedProxyCheck is a custom function to check if the remote IP is a trusted proxy.
++	TrustedProxyCheck func(ip string) bool
+ 
+ 	// TrustedPlatform if set to a constant of value gin.Platform*, trusts the headers set by
+ 	// that platform, for example to determine the client IP
+@@ -467,6 +469,9 @@ func (engine *Engine) parseTrustedProxies() error {
+ 
+ // isTrustedProxy will check whether the IP address is included in the trusted list according to Engine.trustedCIDRs
+ func (engine *Engine) isTrustedProxy(ip net.IP) bool {
++	if engine.TrustedProxyCheck != nil && engine.TrustedProxyCheck(ip.String()) {
++		return true
++	}
+ 	if engine.trustedCIDRs == nil {
+ 		return false
+ 	}

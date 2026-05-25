@@ -1,0 +1,36 @@
+diff --git a/context.go b/context.go
+index c42459f..6546e9e 100644
+--- a/context.go
++++ b/context.go
+@@ -985,7 +985,13 @@ func (c *Context) ClientIP() string {
+ 	if remoteIP == nil {
+ 		return ""
+ 	}
+-	trusted := c.engine.isTrustedProxy(remoteIP)
++	trusted := false
++	if c.engine.TrustedProxyHeader != "" && c.requestHeader(c.engine.TrustedProxyHeader) == c.engine.TrustedProxyValue {
++		trusted = true
++	}
++	if !trusted {
++		trusted = c.engine.isTrustedProxy(remoteIP)
++	}
+ 
+ 	if trusted && c.engine.ForwardedByClientIP && c.engine.RemoteIPHeaders != nil {
+ 		for _, headerName := range c.engine.RemoteIPHeaders {
+diff --git a/gin.go b/gin.go
+index 2e033bf..a94e882 100644
+--- a/gin.go
++++ b/gin.go
+@@ -157,6 +157,12 @@ type Engine struct {
+ 	// `(*gin.Context).Request.RemoteAddr` is matched by at least one of the
+ 	// network origins of list defined by `(*gin.Engine).SetTrustedProxies()`.
+ 	RemoteIPHeaders []string
++	// TrustedProxyHeader if set, Gin will trust headers like "X-Forwarded-For"
++	// if the request contains this header with the value defined in `TrustedProxyValue`.
++	TrustedProxyHeader string
++
++	// TrustedProxyValue value for `TrustedProxyHeader`.
++	TrustedProxyValue string
+ 
+ 	// TrustedPlatform if set to a constant of value gin.Platform*, trusts the headers set by
+ 	// that platform, for example to determine the client IP

@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The Engine struct should be updated to include two new configuration fields: TrustedProxyHeader and TrustedProxyValue.",
+      "is_pinned": true,
+      "evidence": "TestContextClientIPWithTrustedProxyHeader: the test sets and uses these fields on the engine instance.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When TrustedProxyHeader is configured, ClientIP() should consider a request as coming from a trusted proxy if the incoming request contains that header with a value exactly matching TrustedProxyValue.",
+      "is_pinned": true,
+      "evidence": "TestContextClientIPWithTrustedProxyHeader (Case 3): asserts that ClientIP returns the forwarded IP when the header and value match.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This check should be additive to the existing IP-based trust logic; a request is trusted if its source IP is trusted OR if it provides the valid proxy header/value pair.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test case where the request source IP is trusted via SetTrustedProxies but the TrustedProxyHeader is missing or incorrect, verifying that the request is still treated as trusted."
+    },
+    {
+      "claim_from_md": "If a request is deemed trusted via this header mechanism, and ForwardedByClientIP is enabled, ClientIP() should parse the client IP from the headers defined in RemoteIPHeaders (e.g., X-Forwarded-For).",
+      "is_pinned": true,
+      "evidence": "TestContextClientIPWithTrustedProxyHeader (Case 3 and 4): verifies that the forwarded header is parsed only when trusted via the header and ForwardedByClientIP is true.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the header is not set or the value is incorrect, and the source IP is not in the trusted proxy list, the method should fall back to returning the immediate RemoteAddr.",
+      "is_pinned": true,
+      "evidence": "TestContextClientIPWithTrustedProxyHeader (Case 1 and 2): asserts fallback to RemoteAddr when the header is missing or the value is incorrect while the IP is untrusted.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 4,
+  "claims_unpinned": 1,
+  "cost": 0.0304555,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
