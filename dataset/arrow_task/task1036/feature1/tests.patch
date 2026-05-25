@@ -1,0 +1,19 @@
+diff --git a/tests/test_arrow.py b/tests/test_arrow.py
+index 096b9701..cd963ab0 100644
+--- a/tests/test_arrow.py
++++ b/tests/test_arrow.py
+@@ -102,11 +102,10 @@ def test_utcnow(self):
+ 
+     def test_fromtimestamp(self):
+ 
+-        timestamp = time.time()
+-
+-        result = arrow.Arrow.fromtimestamp(timestamp)
++        timestamp = datetime.utcnow().timestamp()
++        result = arrow.Arrow.fromtimestamp(timestamp, tzinfo=tz.tzutc())
+         assert_datetime_equality(
+-            result._datetime, datetime.now().replace(tzinfo=tz.tzlocal())
++            result._datetime, datetime.fromtimestamp(timestamp, tz=tz.tzutc())
+         )
+ 
+         result = arrow.Arrow.fromtimestamp(timestamp, tzinfo=tz.gettz("Europe/Paris"))
