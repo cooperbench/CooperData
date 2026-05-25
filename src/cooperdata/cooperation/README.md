@@ -83,6 +83,49 @@ If your task fits "2 agents alternating JSON tool calls", reuse the
 
 ---
 
+## Ingesting recorded sessions (not a rollout)
+
+Some sources are **already-recorded** trajectories — there's nothing to
+roll out. Those live under [`ingest/`](ingest/) and reuse the `CoopTask`
++ `Trajectory` dataclasses to emit format-identical output, without
+pretending to be a live `TaskHarness`.
+
+[`ingest/convert_swechat.py`](ingest/convert_swechat.py) converts
+[SWE-chat](https://huggingface.co/datasets/SALT-NLP/SWE-chat) (real
+human↔AI coding sessions) into **cooperbench coop run logs**:
+`agent1 = human` (holds the task intent), `agent2 = assistant` (has the
+tools). The two talk via cooperbench's message convention — human
+prompts are injected as `[Message from human]: …`, assistant replies are
+received as `[Message from assistant]: …` — and the assistant's tool
+calls / thinking become standard litellm `assistant`/`tool` messages
+(its private work between messages). Grading uses SWE-chat's
+`session_success` annotation (a soft label; the dataset has no held-out
+tests, so `eval.json` is marked `verified: false`).
+
+Output mirrors the cooperbench runner layout (under `./data` by default):
+
+```
+data/<run_name>/coop/<owner_repo>_task/<task_id>/f1_f2/
+    agent1_traj.json   agent1.patch      # human  (feature 1)
+    agent2_traj.json   agent2.patch      # assistant, litellm message log
+    conversation.json  result.json
+    eval.json          metadata.json     # + full SWE-chat session metadata
+data/<run_name>/config.json   summary.json
+```
+
+Three things are read from the dataset rather than guessed: the agent's
+genuine questions (response ends in `?`), what each human reply *is*
+(SWE-chat's `prompt_intent`/`prompt_pushback`), and system-injected
+pseudo-prompts (slash expansions, `<task-notification>`, interrupts),
+which are dropped from the dialogue.
+
+```bash
+# Needs HF_TOKEN in .env (SWE-chat is gated). Reads parquet over hf://,
+# or pass --data-dir <dir> with locally-downloaded tables (much faster).
+python -m cooperdata.cooperation.ingest.convert_swechat \
+    --agent "Claude Code" --min-success 70 --limit 20
+```
+
 ## How to add a new task
 
 A task is one file under `tasks/`. It subclasses `TaskHarness` and
