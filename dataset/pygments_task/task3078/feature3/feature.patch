@@ -1,0 +1,21 @@
+diff --git a/pygments/formatters/html.py b/pygments/formatters/html.py
+index 17e67414..2380627e 100644
+--- a/pygments/formatters/html.py
++++ b/pygments/formatters/html.py
+@@ -424,6 +424,7 @@ class HtmlFormatter(Formatter):
+         self.nowrap = get_bool_opt(options, 'nowrap', False)
+         self.noclasses = get_bool_opt(options, 'noclasses', False)
+         self.classprefix = options.get('classprefix', '')
++        self.cssid = html.escape(self._decodeifneeded(options.get('cssid', '')))
+         self.cssclass = html.escape(self._decodeifneeded(options.get('cssclass', 'highlight')))
+         self.cssstyles = html.escape(self._decodeifneeded(options.get('cssstyles', '')))
+         self.prestyles = self._decodeifneeded(options.get('prestyles', ''))
+@@ -804,7 +805,7 @@ class HtmlFormatter(Formatter):
+             style.append(self.cssstyles)
+         style = '; '.join(style)
+ 
+-        yield 0, ('<div' + (self.cssclass and f' class="{self.cssclass}"') +
++        yield 0, ('<div' + (self.cssid and f' id="{self.cssid}"') + (self.cssclass and f' class="{self.cssclass}"') +
+                   (style and (f' style="{style}"')) + '>')
+         yield from inner
+         yield 0, '</div>\n'

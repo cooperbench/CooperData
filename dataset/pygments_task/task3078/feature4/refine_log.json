@@ -1,0 +1,58 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/test_html_filename.py b/tests/test_html_filename.py\nnew file mode 100644\nindex 00000000..6372bd5f\n--- /dev/null\n+++ b/tests/test_html_filename.py\n@@ -0,0 +1,37 @@\n+import unittest\n+from pygments.formatters import HtmlFormatter\n+from pygments.lexers import PythonLexer\n+from pygments import highlight\n+\n+class HtmlFilenameTest(unittest.TestCase):\n+    def test_show_filename_default(self):\n+        # Test contract: default vs non-default\n+        # Default show_filename is False, should not show data-filename\n+        code = 'print(\"hello\")'\n+        formatter = HtmlFormatter(filename='test.py')\n+        result = highlight(code, PythonLexer(), formatter)\n+        self.assertNotIn('data-filename=', result)\n+\n+    def test_show_filename_enabled(self):\n+        # Test contract: default vs non-default\n+        # When show_filename is True, should show data-filename\n+        code = 'print(\"hello\")'\n+        formatter = HtmlFormatter(filename='test.py', show_filename=True)\n+        result = highlight(code, PythonLexer(), formatter)\n+        self.assertIn('data-filename=\"test.py\"', result)\n+\n+    def test_show_filename_escape(self):\n+        # Test contract: edge / error paths\n+        # filename should be escaped in data-filename\n+        code = 'print(\"hello\")'\n+        formatter = HtmlFormatter(filename='test \".py', show_filename=True)\n+        result = highlight(code, PythonLexer(), formatter)\n+        self.assertIn('data-filename=\"test &quot;.py\"', result)\n+\n+    def test_show_filename_none(self):\n+        # Test contract: edge / error paths\n+        # If filename is None and show_filename is True, no data-filename attribute\n+        code = 'print(\"hello\")'\n+        formatter = HtmlFormatter(filename=None, show_filename=True)\n+        result = highlight(code, PythonLexer(), formatter)\n+        self.assertNotIn('data-filename=', result)\ndiff --git a/tests/test_html_options_escape.py b/tests/test_html_options_escape.py\nnew file mode 100644\nindex 00000000..4a427412\n--- /dev/null\n+++ b/tests/test_html_options_escape.py\n@@ -0,0 +1,50 @@\n+import unittest\n+from pygments.formatters import HtmlFormatter\n+from pygments.lexers import PythonLexer\n+from pygments import highlight\n+\n+class HtmlOptionsEscapeTest(unittest.TestCase):\n+    def test_cssclass_escape(self):\n+        formatter = HtmlFormatter(cssclass='highlight\" onmouseover=\"alert(1)')\n+        result = highlight('print(\"hello\")', PythonLexer(), formatter)\n+        # html.escape('highlight\" onmouseover=\"alert(1)') -> 'highlight&quot; onmouseover=&quot;alert(1)'\n+        self.assertIn('class=\"highlight&quot; onmouseover=&quot;alert(1)\"', result)\n+\n+    def test_cssstyles_escape(self):\n+        formatter = HtmlFormatter(cssstyles='color: red; \" onmouseover=\"alert(1)')\n+        result = highlight('print(\"hello\")', PythonLexer(), formatter)\n+        # html.escape('color: red; \" onmouseover=\"alert(1)') -> 'color: red; &quot; onmouseover=&quot;alert(1)'\n+        self.assertIn('style=\"color: red; &quot; onmouseover=&quot;alert(1)\"', result)\n+\n+    def test_lineanchors_escape(self):\n+        formatter = HtmlFormatter(lineanchors='anchor\" onmouseover=\"alert(1)')\n+        result = highlight('print(\"hello\")', PythonLexer(), formatter)\n+        self.assertIn('id=\"anchor&quot; onmouseover=&quot;alert(1)-1\"', result)\n+\n+    def test_linespans_escape(self):\n+        formatter = HtmlFormatter(linespans='span\" onmouseover=\"alert(1)')\n+        result = highlight('print(\"hello\")', PythonLexer(), formatter)\n+        self.assertIn('id=\"span&quot; onmouseover=&quot;alert(1)-1\"', result)\n+\n+    def test_lineseparator_escape(self):\n+        # lineseparator is used as-is, but if it contains HTML special chars, they should be escaped\n+        formatter = HtmlFormatter(lineseparator='<br>')\n+        result = highlight('print(\"hello\")', PythonLexer(), formatter)\n+        self.assertIn('&lt;br&gt;', result)\n+\n+    def test_options_none(self):\n+        # Test that None values don't cause a crash and result in empty strings/defaults\n+        formatter = HtmlFormatter(\n+            cssclass=None,\n+            cssstyles=None,\n+            lineanchors=None,\n+            linespans=None,\n+            lineseparator=None\n+        )\n+        result = highlight('print(\"hello\")', PythonLexer(), formatter)\n+        # Check that the wrapping div does not have class or style attributes\n+        self.assertTrue(result.strip().startswith('<div>'))\n+        # Check that no anchors or spans are created with empty IDs\n+        self.assertNotIn('id=\"-1\"', result)\n+        # Check that the result is what we expect with no separator\n+        self.assertIn('</span></pre></div>', result.strip())\n",
+  "agent_cost": 0.15451755,
+  "agent_steps": 34,
+  "critic_cost": 0.192313,
+  "original_unpinned": 2,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 1,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "HtmlFormatter should support a new boolean option, show_filename, which defaults to False.",
+        "is_pinned": true,
+        "evidence": "HtmlFilenameTest.test_show_filename_default: verifies that data-filename is not present by default.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When show_filename is True and a filename is provided to the formatter, the wrapping <div> element should include a data-filename attribute containing the filename.",
+        "is_pinned": true,
+        "evidence": "HtmlFilenameTest.test_show_filename_enabled: verifies data-filename attribute presence and value.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The filename and other string-based options (such as cssclass, cssstyles, lineseparator, lineanchors, and linespans) should be consistently HTML-escaped.",
+        "is_pinned": true,
+        "evidence": "HtmlFilenameTest.test_show_filename_escape, HtmlOptionsEscapeTest.test_cssclass_escape, HtmlOptionsEscapeTest.test_cssstyles_escape, HtmlOptionsEscapeTest.test_lineanchors_escape, HtmlOptionsEscapeTest.test_linespans_escape, HtmlOptionsEscapeTest.test_lineseparator_escape.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "A utility function should be used to handle this escaping",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "An assertion that verifies the internal use of pygments.util.html_escape (e.g., via mocking) rather than direct use of html.escape."
+      },
+      {
+        "claim_from_md": "ensuring that None values are treated as empty strings to avoid errors during formatting.",
+        "is_pinned": true,
+        "evidence": "HtmlOptionsEscapeTest.test_options_none: verifies that None values for various options result in expected output without crashing.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If show_filename is True but no filename is provided, or if show_filename is False (the default), the data-filename attribute should not be rendered in the HTML.",
+        "is_pinned": true,
+        "evidence": "HtmlFilenameTest.test_show_filename_none and HtmlFilenameTest.test_show_filename_default.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 6,
+    "claims_pinned": 5,
+    "claims_unpinned": 1,
+    "cost": 0.192313,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

@@ -1,0 +1,99 @@
+diff --git a/tests/test_html_filename.py b/tests/test_html_filename.py
+new file mode 100644
+index 00000000..6372bd5f
+--- /dev/null
++++ b/tests/test_html_filename.py
+@@ -0,0 +1,37 @@
++import unittest
++from pygments.formatters import HtmlFormatter
++from pygments.lexers import PythonLexer
++from pygments import highlight
++
++class HtmlFilenameTest(unittest.TestCase):
++    def test_show_filename_default(self):
++        # Test contract: default vs non-default
++        # Default show_filename is False, should not show data-filename
++        code = 'print("hello")'
++        formatter = HtmlFormatter(filename='test.py')
++        result = highlight(code, PythonLexer(), formatter)
++        self.assertNotIn('data-filename=', result)
++
++    def test_show_filename_enabled(self):
++        # Test contract: default vs non-default
++        # When show_filename is True, should show data-filename
++        code = 'print("hello")'
++        formatter = HtmlFormatter(filename='test.py', show_filename=True)
++        result = highlight(code, PythonLexer(), formatter)
++        self.assertIn('data-filename="test.py"', result)
++
++    def test_show_filename_escape(self):
++        # Test contract: edge / error paths
++        # filename should be escaped in data-filename
++        code = 'print("hello")'
++        formatter = HtmlFormatter(filename='test ".py', show_filename=True)
++        result = highlight(code, PythonLexer(), formatter)
++        self.assertIn('data-filename="test &quot;.py"', result)
++
++    def test_show_filename_none(self):
++        # Test contract: edge / error paths
++        # If filename is None and show_filename is True, no data-filename attribute
++        code = 'print("hello")'
++        formatter = HtmlFormatter(filename=None, show_filename=True)
++        result = highlight(code, PythonLexer(), formatter)
++        self.assertNotIn('data-filename=', result)
+diff --git a/tests/test_html_options_escape.py b/tests/test_html_options_escape.py
+new file mode 100644
+index 00000000..4a427412
+--- /dev/null
++++ b/tests/test_html_options_escape.py
+@@ -0,0 +1,50 @@
++import unittest
++from pygments.formatters import HtmlFormatter
++from pygments.lexers import PythonLexer
++from pygments import highlight
++
++class HtmlOptionsEscapeTest(unittest.TestCase):
++    def test_cssclass_escape(self):
++        formatter = HtmlFormatter(cssclass='highlight" onmouseover="alert(1)')
++        result = highlight('print("hello")', PythonLexer(), formatter)
++        # html.escape('highlight" onmouseover="alert(1)') -> 'highlight&quot; onmouseover=&quot;alert(1)'
++        self.assertIn('class="highlight&quot; onmouseover=&quot;alert(1)"', result)
++
++    def test_cssstyles_escape(self):
++        formatter = HtmlFormatter(cssstyles='color: red; " onmouseover="alert(1)')
++        result = highlight('print("hello")', PythonLexer(), formatter)
++        # html.escape('color: red; " onmouseover="alert(1)') -> 'color: red; &quot; onmouseover=&quot;alert(1)'
++        self.assertIn('style="color: red; &quot; onmouseover=&quot;alert(1)"', result)
++
++    def test_lineanchors_escape(self):
++        formatter = HtmlFormatter(lineanchors='anchor" onmouseover="alert(1)')
++        result = highlight('print("hello")', PythonLexer(), formatter)
++        self.assertIn('id="anchor&quot; onmouseover=&quot;alert(1)-1"', result)
++
++    def test_linespans_escape(self):
++        formatter = HtmlFormatter(linespans='span" onmouseover="alert(1)')
++        result = highlight('print("hello")', PythonLexer(), formatter)
++        self.assertIn('id="span&quot; onmouseover=&quot;alert(1)-1"', result)
++
++    def test_lineseparator_escape(self):
++        # lineseparator is used as-is, but if it contains HTML special chars, they should be escaped
++        formatter = HtmlFormatter(lineseparator='<br>')
++        result = highlight('print("hello")', PythonLexer(), formatter)
++        self.assertIn('&lt;br&gt;', result)
++
++    def test_options_none(self):
++        # Test that None values don't cause a crash and result in empty strings/defaults
++        formatter = HtmlFormatter(
++            cssclass=None,
++            cssstyles=None,
++            lineanchors=None,
++            linespans=None,
++            lineseparator=None
++        )
++        result = highlight('print("hello")', PythonLexer(), formatter)
++        # Check that the wrapping div does not have class or style attributes
++        self.assertTrue(result.strip().startswith('<div>'))
++        # Check that no anchors or spans are created with empty IDs
++        self.assertNotIn('id="-1"', result)
++        # Check that the result is what we expect with no separator
++        self.assertIn('</span></pre></div>', result.strip())

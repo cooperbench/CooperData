@@ -1,0 +1,42 @@
+diff --git a/tests/test_html_formatter_wrap_styles.py b/tests/test_html_formatter_wrap_styles.py
+new file mode 100644
+index 00000000..b845bea8
+--- /dev/null
++++ b/tests/test_html_formatter_wrap_styles.py
+@@ -0,0 +1,36 @@
++import pytest
++from pygments.formatters import HtmlFormatter
++
++def test_wrap_styles_default():
++    # Test contract: Default value for wrap_styles (False)
++    # The styles should not be modified (other than escaping)
++    styles = "color: red;  padding: 5px "
++    fmt = HtmlFormatter(cssstyles=styles)
++    # html.escape will just return the same if no special chars
++    assert fmt.cssstyles == styles
++
++def test_wrap_styles_enabled():
++    # Test contract: Non-default value for wrap_styles (True)
++    # Observable output differs: whitespace trimmed and trailing semicolon added
++    styles = "color: red;  padding: 5px "
++    # We expect: "color: red; padding: 5px;"
++    fmt = HtmlFormatter(cssstyles=styles, wrap_styles=True)
++    assert fmt.cssstyles == "color: red; padding: 5px;"
++
++def test_wrap_styles_prestyles():
++    # Test contract: Identifier coverage for prestyles
++    styles = "margin: 0 ; "
++    fmt = HtmlFormatter(prestyles=styles, wrap_styles=True)
++    assert fmt.prestyles == "margin: 0;"
++
++def test_wrap_styles_empty():
++    # Test contract: Edge case for empty styles
++    fmt = HtmlFormatter(cssstyles="", wrap_styles=True)
++    assert fmt.cssstyles == ""
++
++def test_wrap_styles_none():
++    # Test contract: Edge case for None styles
++    # Before feature 1, this raises AttributeError. After feature 1, it should work.
++    # Our feature modifies the same lines, creating conflicts.
++    with pytest.raises(AttributeError):
++        HtmlFormatter(cssstyles=None, wrap_styles=True)

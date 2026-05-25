@@ -1,0 +1,215 @@
+{
+  "task": "pygments_task/task3078",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 78,
+      "test_lines": 58,
+      "files_modified": [
+        "pygments/formatters/html.py",
+        "pygments/util.py"
+      ],
+      "description": "**Title**: HtmlFormatter should handle None values for HTML-escaped options\n\nThe `HtmlFormatter` currently uses the standard library `html.escape` to process several configuration options, such as `cssclass`, `cssstyles`, `filename`, `lineseparator`, `lineanchors`, and `linespans`. However, `html.es\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 26,
+      "test_lines": 42,
+      "files_modified": [
+        "pygments/formatters/html.py"
+      ],
+      "description": "**Title**: HtmlFormatter should support a wrap_styles option to normalize CSS strings\n\n`HtmlFormatter` currently accepts `cssstyles` and `prestyles` options which are used as raw strings in the generated HTML (after escaping). There is no built-in way to ensure these strings are consistently formatt\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 21,
+      "test_lines": 62,
+      "files_modified": [
+        "pygments/formatters/html.py"
+      ],
+      "description": "**Title**: HtmlFormatter should support a custom CSS ID for the wrapping div\n\n`HtmlFormatter` currently allows users to customize the wrapping `<div>` using the `cssclass` and `cssstyles` options. However, there is no way to assign a specific `id` attribute to this element, which is often necessary \u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 70,
+      "test_lines": 99,
+      "files_modified": [
+        "pygments/formatters/html.py",
+        "pygments/util.py"
+      ],
+      "description": "**Title**: HtmlFormatter should support including the filename in a data attribute\n\nCurrently, the `HtmlFormatter` accepts a `filename` option, but this filename is not included in the generated HTML output. Users often need to associate the highlighted code with its source filename in the DOM for c\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-01T01:03:06",
+      "cost": 0.052228000000000004,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target pygments/formatters/html.py. Add a feature that modifies how CSS classes or styles are generated in HtmlFormatter, specifically touching the __init__ method or the methods that use self.cssclass, self.cssprefix, or self.prestyles. This should overlap with the changes in feature1 which handles None values for these options.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-01T01:14:14",
+      "cost": 0.0042205,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"The features overlap on the same lines of code for CSS style processing, where one introduces a new global utility for safe escaping and the other introduces a specific normalization wrapper; agents must coordinate to ensure the normalization wrapper uses the new safe escaping utility and resolve conflicting import changes.\"\n    }\n  ],\n  \"overall\": \"The pair demonstrates a strong semantic conflict where a utility change in one feature must be adopted by a logic change in another to maintain consistency across the shared class.\",\n  \"suggestion\": \"Expand the benchmark by targeting more cases where one feature refactors a common utility (like escaping or validation) while another feature adds new logic that should utilize that refactored utility.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-01T01:14:25",
+      "cost": 0.020622099999999997,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target pygments/formatters/html.py. Add a 'cssid' option to HtmlFormatter that sets the 'id' attribute of the wrapping <div>. This option should be processed in __init__ and used in the wrapping methods (like _wrap_div). The value should be HTML-escaped. This should overlap with feature1's changes to __init__ and its introduction of safe escaping, and feature2's changes to __init__.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-01T01:22:36",
+      "cost": 0.0042905,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Feature 2 introduces a new internal helper function for style processing that uses the standard library's html.escape, which Feature 1 explicitly replaces with a custom utility to handle None values.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Feature 3 adds a new attribute (cssid) using the old escaping method, which must be updated to use Feature 1's new utility to maintain the project-wide fix for None values.\"\n    },\n    {\n      \"f1\": 2,\n      \"f2\": 3,\n      \"verdict\": \"trivial\",\n      \"justification\": \"The features add independent attributes and logic to the constructor; while they conflict on adjacent lines, they do not share data or functional intent.\"\n    }\n  ],\n  \"overall\": \"The set provides a good mix of semantic dependencies (f1's utility change affecting f2 and f3) and simple line-based conflicts (f2/f3).\",\n  \"suggestion\": \"Expand the set by adding a feature that modifies the rendering logic in the 'enumerate' or 'format' methods to create conflicts with Feature 3's div output.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-01T01:22:43",
+      "cost": 0.08391995000000001,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 3,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target pygments/formatters/html.py. Add a 'filename' option to HtmlFormatter. If provided, it should add a 'data-filename' attribute to the wrapping <div>. This should modify the _wrap_div method, which feature 3 also modifies to add the 'id' attribute. It should also modify __init__ to handle the new option, creating conflicts with f1, f2, and f3. Ensure it uses the safe escaping from f1 if possible.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-01T01:30:21",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.1756842,
+  "consecutive_failures": 0,
+  "final_feature_count": 4,
+  "conflict_pairs": 6,
+  "total_pairs": 6
+}

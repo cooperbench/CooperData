@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "HtmlFormatter should accept a new option named cssid.",
+      "is_pinned": true,
+      "evidence": "test_cssid_option: verifies the formatter accepts the cssid parameter.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When this option is provided, its value should be rendered as the id attribute of the wrapping <div>.",
+      "is_pinned": true,
+      "evidence": "test_cssid_option: asserts that the provided cssid is rendered as an id attribute on a div tag.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The cssid value must be HTML-escaped to ensure valid output.",
+      "is_pinned": true,
+      "evidence": "test_cssid_escaping: verifies that special characters in cssid are escaped in the output.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If cssid is not provided or is an empty string, no id attribute should be rendered on the <div>.",
+      "is_pinned": true,
+      "evidence": "test_cssid_default and test_cssid_empty_string: verify that no id attribute is present when cssid is omitted or empty.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The id attribute should appear alongside existing attributes like class and style.",
+      "is_pinned": true,
+      "evidence": "test_cssid_with_class_and_style: asserts that id, class, and style attributes are all present in the same div tag.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 5,
+  "claims_unpinned": 0,
+  "cost": 0.0443915,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

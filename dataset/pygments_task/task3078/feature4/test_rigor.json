@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "HtmlFormatter should support a new boolean option, show_filename, which defaults to False.",
+      "is_pinned": true,
+      "evidence": "HtmlFilenameTest.test_show_filename_default: verifies that data-filename is not present by default.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When show_filename is True and a filename is provided to the formatter, the wrapping <div> element should include a data-filename attribute containing the filename.",
+      "is_pinned": true,
+      "evidence": "HtmlFilenameTest.test_show_filename_enabled: verifies data-filename attribute presence and value.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The filename and other string-based options (such as cssclass, cssstyles, lineseparator, lineanchors, and linespans) should be consistently HTML-escaped.",
+      "is_pinned": true,
+      "evidence": "HtmlFilenameTest.test_show_filename_escape, HtmlOptionsEscapeTest.test_cssclass_escape, HtmlOptionsEscapeTest.test_cssstyles_escape, HtmlOptionsEscapeTest.test_lineanchors_escape, HtmlOptionsEscapeTest.test_linespans_escape, HtmlOptionsEscapeTest.test_lineseparator_escape.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A utility function should be used to handle this escaping",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An assertion that verifies the internal use of pygments.util.html_escape (e.g., via mocking) rather than direct use of html.escape."
+    },
+    {
+      "claim_from_md": "ensuring that None values are treated as empty strings to avoid errors during formatting.",
+      "is_pinned": true,
+      "evidence": "HtmlOptionsEscapeTest.test_options_none: verifies that None values for various options result in expected output without crashing.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If show_filename is True but no filename is provided, or if show_filename is False (the default), the data-filename attribute should not be rendered in the HTML.",
+      "is_pinned": true,
+      "evidence": "HtmlFilenameTest.test_show_filename_none and HtmlFilenameTest.test_show_filename_default.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 5,
+  "claims_unpinned": 1,
+  "cost": 0.192313,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
