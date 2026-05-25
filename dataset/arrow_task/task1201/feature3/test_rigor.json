@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new constant FORMAT_ISO8601_BASIC should be added to the arrow module and arrow.formatter with the pattern \"YYYYMMDDTHHmmssZ\".",
+      "is_pinned": true,
+      "evidence": "test_iso8601_basic verifies the constant is available in the arrow module and produces the expected output format.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The formatter should be updated to support case modifiers that can be prefixed to any valid token",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Assertions verifying that case modifiers work with all supported tokens, such as day names (dddd) or AM/PM (A), rather than just a subset."
+    },
+    {
+      "claim_from_md": "!u prefix: Forces the resulting token string to uppercase.",
+      "is_pinned": true,
+      "evidence": "test_case_modifiers and test_case_modifiers_with_locale verify that !u results in uppercase output for month tokens.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "!l prefix: Forces the resulting token string to lowercase.",
+      "is_pinned": true,
+      "evidence": "test_case_modifiers and test_case_modifiers_with_locale verify that !l results in lowercase output for month tokens.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "For example, !uMMM should produce JAN and !lMMMM should produce january.",
+      "is_pinned": true,
+      "evidence": "test_case_modifiers explicitly asserts these exact examples.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a token does not produce alphabetic characters (like YYYY), the modifier should have no effect on the output but the token should still be parsed and rendered correctly.",
+      "is_pinned": true,
+      "evidence": "test_case_modifiers_non_alpha verifies that !uYYYY and !lMM are rendered correctly without case changes.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Modifiers inside escaped blocks (e.g., [!uMMM]) should be treated as literal text.",
+      "is_pinned": true,
+      "evidence": "test_case_modifiers_escaped verifies that [!uMMM] is rendered as literal text.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 7,
+  "claims_pinned": 6,
+  "claims_unpinned": 1,
+  "cost": 0.048136000000000005,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}
