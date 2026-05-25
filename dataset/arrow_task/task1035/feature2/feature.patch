@@ -1,0 +1,36 @@
+diff --git a/arrow/factory.py b/arrow/factory.py
+index 5787dcf..0bef967 100644
+--- a/arrow/factory.py
++++ b/arrow/factory.py
+@@ -7,8 +7,8 @@ construction scenarios.
+ 
+ 
+ import calendar
+-from datetime import date, datetime
+-from datetime import tzinfo as dt_tzinfo
++from datetime import date, datetime, time
++from datetime import tzinfo as dt_tzinfo  # Modified
+ from time import struct_time
+ from typing import Any, List, Optional, Tuple, Type, Union, overload
+ 
+@@ -218,6 +218,9 @@ class ArrowFactory:
+ 
+         if arg_count == 1:
+             arg = args[0]
++            if isinstance(arg, (bytes, bytearray)): arg = arg.decode("utf-8")
++            if isinstance(arg, time): return self.now(tz).replace(hour=arg.hour, minute=arg.minute, second=arg.second, microsecond=arg.microsecond)
++            if isinstance(arg, dict): return self.type(**arg)
+ 
+             # (None) -> raises an exception
+             if arg is None:
+@@ -279,6 +282,10 @@ class ArrowFactory:
+ 
+             elif isinstance(arg_1, date):
+ 
++                # (date, time) -> combine
++                if isinstance(arg_2, time):
++                    return self.type.fromdatetime(datetime.combine(arg_1, arg_2), tzinfo=tz)
++
+                 # (date, tzinfo/str) -> fromdate @ tzinfo
+                 if isinstance(arg_2, (dt_tzinfo, str)):
+                     return self.type.fromdate(arg_1, tzinfo=arg_2)
