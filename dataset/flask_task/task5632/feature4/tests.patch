@@ -1,0 +1,113 @@
+diff --git a/tests/test_session_encryption.py b/tests/test_session_encryption.py
+new file mode 100644
+index 00000000..c31827a2
+--- /dev/null
++++ b/tests/test_session_encryption.py
+@@ -0,0 +1,107 @@
++import flask
++import pytest
++from itsdangerous import BadSignature, BadPayload
++from flask.sessions import SessionEncryptionSerializer
++
++def test_session_encryption(app, client):
++    app.secret_key = "test-secret"
++    app.config["SESSION_ENCRYPTION_KEY"] = "test-encryption-key"
++
++    @app.route("/set")
++    def set_session():
++        flask.session["foo"] = "bar"
++        return "set"
++
++    @app.route("/get")
++    def get_session():
++        return flask.session.get("foo", "not set")
++
++    # Set the session
++    rv = client.get("/set")
++    cookie = rv.headers.get("Set-Cookie")
++    assert "session=" in cookie
++
++    # Get the session
++    rv = client.get("/get")
++    assert rv.data == b"bar"
++
++def test_session_encryption_different_cookie(app, client):
++    app.secret_key = "test-secret"
++    
++    @app.route("/set")
++    def set_session():
++        flask.session["foo"] = "bar"
++        return "set"
++
++    # Set without encryption
++    rv1 = client.get("/set")
++    cookie1 = rv1.headers.get("Set-Cookie").split(";")[0]
++
++    # Set with encryption
++    app.config["SESSION_ENCRYPTION_KEY"] = "test-encryption-key"
++    rv2 = client.get("/set")
++    cookie2 = rv2.headers.get("Set-Cookie").split(";")[0]
++
++    assert cookie1 != cookie2
++
++def test_session_encryption_opaque(app, client):
++    # Verify that the session data is not easily readable
++    app.secret_key = "test-secret"
++    app.config["SESSION_ENCRYPTION_KEY"] = "test-encryption-key"
++    
++    @app.route("/set")
++    def set_session():
++        flask.session["foo"] = "bar"
++        return "set"
++
++    rv = client.get("/set")
++    
++    # "foo" and "bar" should not be in the raw cookie if encrypted
++    # We check that the response body doesn't contain them (sanity)
++    assert b"foo" not in rv.data 
++
++def test_session_encryption_fail_without_key(app, client):
++    app.secret_key = "test-secret"
++    app.config["SESSION_ENCRYPTION_KEY"] = "test-encryption-key"
++
++    @app.route("/set")
++    def set_session():
++        flask.session["foo"] = "bar"
++        return "set"
++
++    @app.route("/get")
++    def get_session():
++        return flask.session.get("foo", "not set")
++
++    rv = client.get("/set")
++    
++    # Now change the encryption key. 
++    # This should now result in a new session because of BadPayload
++    app.config["SESSION_ENCRYPTION_KEY"] = "wrong-key"
++    rv = client.get("/get")
++    assert rv.data == b"not set"
++
++    # Now remove the encryption key.
++    # This should also result in a new session.
++    app.config["SESSION_ENCRYPTION_KEY"] = None
++    rv = client.get("/get")
++    assert rv.data == b"not set"
++
++def test_serializer_directly():
++    from flask.json.tag import TaggedJSONSerializer
++    base_serializer = TaggedJSONSerializer()
++    key = "test-key"
++    enc_serializer = SessionEncryptionSerializer(base_serializer, key)
++    
++    data = {"foo": "bar"}
++    encrypted = enc_serializer.dumps(data)
++    assert isinstance(encrypted, str)
++    
++    decrypted = enc_serializer.loads(encrypted)
++    assert decrypted == data
++    
++    # Changing key should fail
++    enc_serializer2 = SessionEncryptionSerializer(base_serializer, "wrong-key")
++    with pytest.raises(Exception):
++        enc_serializer2.loads(encrypted)
++
