@@ -1,0 +1,95 @@
+{
+  "task": "arrow_task/task1077",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 60,
+      "test_lines": 104,
+      "files_modified": [
+        "arrow/arrow.py",
+        "arrow/constants.py",
+        "arrow/locales.py"
+      ],
+      "description": "**Title**: Support dehumanize() for Slavic locales\n\nThe `dehumanize()` method currently lacks support for Slavic locales, which often feature complex pluralization and declension rules for relative time strings. \n\nThe following changes should be implemented:\n\n1.  **Locale Enablement**: Add support f\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 92,
+      "test_lines": 85,
+      "files_modified": [
+        "arrow/arrow.py",
+        "arrow/constants.py"
+      ],
+      "description": "**Title**: dehumanize() should support fractional values and new locales\n\n`dehumanize()` currently only recognizes integer values in strings (e.g., \"2 hours ago\"). It should be updated to support fractional values using either a period or a comma as a decimal separator (e.g., \"1.5 hours ago\" or \"1,5\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-21T14:59:56",
+      "cost": 0.20732899999999999,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "no_feature_patch",
+      "failure_detail": "No feature patch found in container (agent may not have passed validation)",
+      "hints_given": "Target the `dehumanize` method in `arrow/arrow.py` and the regex patterns in `arrow/constants.py`. Consider adding support for another locale with complex pluralization, like Arabic, or adding a feature that changes how `dehumanize` parses relative time strings (e.g. handling 'ago' vs 'from now' more flexibly).",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-21T15:02:31",
+      "cost": 0.23369025000000002,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Modify `arrow/arrow.py` and `arrow/constants.py` to support parsing fractional units in the `dehumanize()` method (e.g., \"1.5 hours ago\"). This will require updating the regex patterns used for parsing and the logic that converts the parsed strings into time deltas. This should overlap with the changes made for Slavic locales in Feature 1.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-22T05:10:16",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "LLM error: litellm.Timeout: Connection timed out after None seconds.",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.44557075,
+  "consecutive_failures": 0,
+  "final_feature_count": 2,
+  "conflict_pairs": 1,
+  "total_pairs": 1
+}
