@@ -911,6 +911,244 @@ Submit your best attempt with a final note on what you'd want clarified.
 
 ---
 
+## v1.4 — seed-selection ranker + funnel logging (sketch, 2026-05-19)
+
+### Motivation
+
+Through v1.3, every cons table item has been about *what happens after a
+seed PR is chosen*. The seed itself was picked in arbitrary order from
+`filter_instances`'s output — typically 4-50 PRs that passed the binary
+gate. Empirically observed pattern: stage 4 + stage 5 burn ~$1-2/task,
+and a meaningful fraction of that spend goes to seeds that were never
+going to ship (PIPELINE.md §v1.3 worked example: anyhow task436/feature3
+shipped a behaviour-preserving refactor PR as feature1; the ranker
+flags exactly this class).
+
+The fix is *pre-generation selection*: rank candidates before spending
+stage-4 budget. Two scores per PR:
+
+1. **Entanglement** (deterministic, no LLM): fraction of *other*
+   candidate PRs in the same repo whose patch touches an overlapping
+   `(file, line range)`. Metadata files (Cargo.toml, package.json,
+   .github/, CHANGELOG, etc.) are excluded so dep bumps don't inflate
+   the score. High entanglement = touches a hot region multiple PRs
+   co-modify = downstream conflict gate has a chance of firing.
+2. **Richness** (one LLM call per PR, ~$0.005 on flash-3): few-shot
+   prompt over PR title/body/feature_patch/test_patch returning a
+   0-10 score, a category label (`new_public_api`, `add_param_or_option`,
+   `new_config_knob`, `behaviour_change`, `bugfix_with_test`,
+   `error_path`, `refactor_behaviour_preserving`, `internal_only`,
+   `dep_or_chore`, `docs_or_typo`, `test_only`, `multi_concern`),
+   and four boolean fields (introduces_new_public_surface,
+   has_observable_branches, tests_appear_rigorous, is_behaviour_preserving_refactor).
+   Cached per `(repo, pull_number)` so re-runs are free.
+
+Combined score = `1·richness + 3·entanglement·10 - 4·refactor_flag - 5·dud_category - 1·no_new_surface`.
+
+### Architecture
+
+New stage **2.5** sits between filter and seed:
+
+```
+collect ─► filter ─► RANK (new) ─► seed ─► generate ─► combine ─► validate
+                       │
+                       ├─ entanglement (Python, deterministic)
+                       ├─ richness LLM call per PR (concurrent, cached)
+                       └─ combined_score sort
+```
+
+Stage 3 (seed) reads `stage2_5_rank/ranked.jsonl` when present, falling
+back to `stage2_filter/candidates.jsonl` for backwards compatibility
+(or when `--skip-rank` is passed). `--target-candidates N` caps the
+ranked output passed to seed at the top N.
+
+### New CLI surface
+
+- `--max-pulls N` (default **5000**, raised from 2000): cap on PRs listed
+  from GitHub in stage 1. Most healthy repos hit `--target-candidates`
+  before this cap fires; the cap matters for huge repos where you don't
+  want to walk the entire history, and for low-yield repos where you
+  want to bound how hard the script tries.
+- `--target-candidates N` (default **500**): **pool size** for stage 1
+  + stage 2.5. `build_instances` early-stops once this many
+  filter-passing candidates have accumulated (interleaved fetch+filter);
+  stage 2.5 then ranks all of them. Pass 0 to disable the early-stop.
+- `--seed-top-n N` (default **100**): **seed input cap** for stage 3.
+  Only the top N candidates by combined rank get passed to seed. Stage
+  3 still respects `--max-tasks` (validated tasks ceiling) on top of
+  this cap. Pass 0 to feed every ranked candidate to seed.
+- `--collect-max-workers N` (default 24): parallel workers in stage 1
+  `build_instances`. GitHub auth quota is 5000/hr; 24-32 workers comfortably
+  fits that budget and burst limits.
+
+The pool-size vs seed-cap split lets the ranker discriminate over a wide
+pool (e.g. 500) while stage 3 spends generation budget only on the top
+slice (e.g. 100). Cost is on the rank side: 500 PRs × ~$0.005 ≈ $2.50
+per repo, one-time (cached). Cost is *not* on the seed side: stage 3
+still stops at `--max-tasks` validated, typically <20% of the cap.
+
+When `--target-candidates` isn't met (either the PR pool was exhausted
+or `--max-pulls` was the binding constraint), `build_instances` emits
+a `WARNING: Target unmet: X/Y candidates …` line distinguishing the two
+cases. Users acting on this can either lower the target (most likely
+for low-yield repos) or raise `--max-pulls` (for repos where the cap
+fired before pagination finished).
+- `--skip-rank`: bypass stage 2.5 entirely (pre-v1.4 behaviour).
+- `--rank-budget $X` (default 10.0): hard cap on richness LLM cost per run.
+- `--rank-model NAME` (default: same as `--model`): override the model
+  used for richness scoring.
+
+Standalone CLI: `python -m cooperdata.generation.ingest.rank rank|eval|quality ...`
+
+### Stage 1 parallel collect (shipped alongside v1.4 ranker)
+
+`build_instances` was serial pre-v1.4: ~3-5 sec per PR (2 GitHub API calls
++ `sleep_interval`). For `--max-pulls 1500` on flask that's 60-75 min wall.
+
+v1.4 ships `ThreadPoolExecutor`-based parallelism in `_build_one_instance`:
+each worker fetches commit info + diff for one PR, splits feature/test
+patches, and returns an instance dict. A file lock serializes writes;
+proactive rate-limit detection in `_gh_request` still pauses when
+`X-RateLimit-Remaining` drops below 100.
+
+Combined with `--target-candidates`, an interleaved filter check
+inside `build_instances` triggers `stop_event` as soon as enough
+candidates have accumulated — typically the first 200-400 instances
+of a 1500-PR pool.
+
+Empirical numbers (gemini-3-flash-preview, 24-32 workers):
+
+| Repo | --max-pulls | --target-candidates | Workers | Wall | Instances | Candidates |
+|---|---|---|---|---|---|---|
+| flask v1.3 serial | 1500 | — | 1 | ~75 min | 270 | 41 |
+| flask v1.4 parallel | 1500 | 60 | 24 | **43 sec** | 392 | 60 |
+| django v1.4 parallel | 3000 | 100 | 32 | **2:42** | 233 | 7 |
+
+The django run shows the second value of the parallel path: even on
+a repo where the pre-filter (`total_lines`, `changed_files`) rejects
+93% of merged PRs upfront, fetching 3000 PRs end-to-end completes in
+under 3 minutes. The corresponding serial estimate is ~3-4 hours.
+
+Overshoot on instances (392 vs the 60 target) is expected: workers
+in flight when `stop_event` fires complete their requests, then exit.
+Cleaner cancellation would require a custom `_gh_request` with
+per-call interrupt support; current overshoot is bounded by
+`max_workers` and is the right trade-off.
+
+### Funnel logger (new module `cooperdata.generation.funnel`)
+
+Every pipeline run now writes `funnel.json` + `funnel.md` at the run-dir
+root, with per-stage totals and failure-class buckets. A `roll-up` CLI
+aggregates across runs:
+
+```
+| Repo | Collected | Filtered | Ranked | Seeded | Generated ≥2f | Combined OK | Promoted |
+```
+
+The rank stage's funnel row breaks the candidate corpus down by
+category, surfacing the taxonomy at a glance.
+
+### Calibration runs (2026-05-19, gemini-3-flash-preview)
+
+Empirical separation between top-K (what stage 3 would seed if
+`--target-candidates K`) and bottom-K (what we'd correctly skip):
+
+| Repo | N candidates | Top-10 rich | Top-10 dud | Bot-10 rich | Bot-10 dud | Refactor flag (top-10 / bot-10) |
+|---|---|---|---|---|---|---|
+| flask  | 41 | 7  | 0 | 0 | 6 | 0 / 2 |
+| anyhow | 34 | 2  | 0 | 1 | 5 | 0 / 3 |
+| caddy  | 30 | 5  | 0 | 1 | 0 | 0 / 0 |
+| axios  |  9 | 1  | 0 | 1 | 0 | 0 / 0 |
+
+Rich = `new_public_api | new_config_knob | add_param_or_option`.
+Dud = `dep_or_chore | docs_or_typo | refactor_behaviour_preserving | internal_only | test_only | parse_error`.
+
+**Across all four repos: 0 duds in top-10 (out of 39 positions), 0 refactors in top-10; 11 duds and 5 refactors in bottom-10.**
+
+Cost: ~$0.005/PR × 30-40 candidates ≈ $0.15-0.25 per repo. Cache means
+re-runs are free. Total calibration spend across the four runs: <$1.
+
+### Worked example: anyhow PR #436 (the "promoted by luck" seed)
+
+PIPELINE.md §v1.3 anyhow worked example documents task436's feature3
+as a behaviour-preserving refactor that slipped the critic. The
+*seed* for task436 is PR #436, which the v1.4 ranker scores:
+
+```
+score=1, category="dep_or_chore",
+introduces_new_public_surface=false, has_observable_branches=false,
+is_behaviour_preserving_refactor=true,
+justification="version bump and internal cleanup of compatibility shims,
+ which does not introduce new logic"
+```
+
+Combined score: −0.27 (refactor + dud_category + no_new_surface penalties).
+Rank: 31 of 34 in the anyhow corpus. With `--target-candidates 10`, this
+PR would never have reached stage 3, avoiding the entire downstream
+critic-blind / refactor cycle.
+
+Title of PR #436: *"Raise required compiler to Rust 1.68"*. The patch is
+a CI matrix bump, a `rust-version` change in `Cargo.toml`, a clippy-allow
+addition, and a `let ... else` style change in `build.rs`. The previous
+filter passed it through because tests.patch is non-empty (clippy-allow
+additions). The ranker reads the patch content and correctly classifies
+the seed.
+
+### Limitations / known weaknesses
+
+1. **Ground-truth labels are noisy.** Validating against "PRs the existing
+   pipeline picked and promoted" gives marginal lift over random because
+   the existing picks are *arbitrary*, not *best*. The richer signal is
+   rich-vs-dud separation in top-K vs bottom-K (table above), which is
+   strong.
+2. **Tolerance=5 for line-range overlap is a heuristic.** Could miss
+   genuinely co-modifying PRs that touch lines >5 apart in the same
+   function. Tunable; default chosen empirically.
+3. **Metadata path list (`_METADATA_PATH_PATTERNS`) is curated, not
+   exhaustive.** Likely-to-recur omissions surface as anomalously
+   high entanglement for dep-bump PRs — easy to spot in the ranked
+   summary.
+4. **LLM richness is `gemini-3-flash-preview` only by default.** Strong
+   model would presumably be more accurate but at 6-10× cost. Per-PR
+   accuracy looks good enough on flash; consider pro for repos where
+   flash mis-categorizes >10% of top-10.
+5. **Ranker doesn't help cases where the repo itself is unsuitable** —
+   color, caddy. The entanglement column makes this visible at-a-glance
+   (caddy: max ent 0.03), but doesn't fix it; the v1.3 entanglement
+   pre-flight checklist is still the right tool there.
+
+### When NOT to use
+
+If you don't yet have 30+ candidates from filter, the ranker won't
+discriminate well (entanglement needs a corpus). For tiny repos
+(typst, niche libraries), skip the rank stage or pass `--skip-rank`.
+Cost is low either way; expected value is small when N < 20.
+
+### Files
+
+- `src/cooperdata/generation/ingest/rank.py` — scorer + CLI.
+- `src/cooperdata/generation/funnel.py` — per-stage attrition logger + roll-up.
+- `src/cooperdata/generation/pipeline.py` — new `stage_rank`,
+  `--target-candidates`/`--skip-rank` CLI flags, funnel writer at
+  end of `run_pipeline`.
+- `logs/manual/rank_calibration/` — flask/anyhow/axios/caddy calibration runs.
+
+### Followups for v1.5
+
+- **Aggressive seed-stage validation**: feed top-N ranked candidates
+  through `validate_task` (noop+oracle), expected to be a much higher
+  hit-rate than blind iteration. Cost-effective alternative to
+  increasing max_pulls.
+- **Per-language category weights**: Rust macro PRs cluster as
+  `behaviour_change` even when they add new public surface; might
+  warrant a small Rust-specific bias.
+- **Active learning loop**: as more tasks ship via the v1.4 ranker, log
+  per-rank shipping outcomes and refit weights to maximize promoted
+  yield. This requires per-PR shipping outcome tracking, which the new
+  funnel logger now records.
+
+---
+
 ## §6 Implementation order
 
 1. Prompt rewrites §5.1, 5.2, 5.7, 5.8. Zero code; ship behind `--prompt-version v1.1` for A/B.

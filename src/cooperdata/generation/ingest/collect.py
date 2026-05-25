@@ -195,27 +195,111 @@ def _split_diff(full_diff: str) -> tuple[str, str]:
     return "".join(feature_lines), "".join(test_lines)
 
 
+def _build_one_instance(
+    pull: dict, owner: str, name: str, headers: dict, json_headers: dict
+) -> dict | None:
+    """Fetch + assemble one instance dict. Returns None on skip/error.
+
+    Pure function: no shared state, safe to call from a worker thread.
+    """
+    if pull.get("merged_at") is None:
+        return None
+
+    pr_num = pull["number"]
+    instance_id = f"{owner}__{name}-{pr_num}"
+
+    additions = pull.get("additions") or 0
+    deletions = pull.get("deletions") or 0
+    changed_files = pull.get("changed_files") or 0
+    total_lines = additions + deletions
+    if total_lines and (total_lines < 5 or total_lines > 1000):
+        return None
+    if changed_files and changed_files > 15:
+        return None
+
+    merge_sha = pull.get("merge_commit_sha", "")
+    if not merge_sha:
+        return None
+
+    try:
+        commit_data = _gh_get(
+            f"https://api.github.com/repos/{owner}/{name}/commits/{merge_sha}",
+            json_headers,
+        )
+        parents = commit_data.get("parents", [])
+        if not parents:
+            return None
+        base_commit = parents[0]["sha"]
+
+        diff_body, _ = _gh_request(
+            f"https://api.github.com/repos/{owner}/{name}/compare/{base_commit}...{merge_sha}",
+            headers,
+        )
+        full_diff = diff_body.decode("utf-8", errors="replace")
+        patch, test_patch = _split_diff(full_diff)
+    except Exception as exc:
+        logger.warning("Skipping PR #%s: %s", pr_num, exc)
+        return None
+
+    if not patch:
+        return None
+
+    body = pull.get("body") or ""
+    title = pull.get("title") or ""
+    problem_statement = f"{title}\n\n{body}".strip()
+
+    return {
+        "repo": f"{owner}/{name}",
+        "pull_number": pr_num,
+        "instance_id": instance_id,
+        "base_commit": base_commit,
+        "patch": patch,
+        "test_patch": test_patch,
+        "problem_statement": problem_statement,
+        "created_at": pull.get("created_at", ""),
+    }
+
+
 def build_instances(
     prs_path: Path,
     output_path: Path,
     token: str | None = None,
-    sleep_interval: int = 2,
+    sleep_interval: int = 0,
     max_instances: int = 0,
+    max_workers: int = 24,
+    target_candidates: int = 0,
+    candidate_filter_kwargs: dict | None = None,
+    progress_every: int = 50,
 ) -> Path:
     """Convert raw PR JSONL into SWE-bench-style instances using GitHub API.
 
     Uses the compare API (merge_commit_sha^ → merge_commit_sha) to get a diff
     that is guaranteed to apply cleanly at base_commit.
 
+    Parallelism: PRs are fetched concurrently in ``max_workers`` threads;
+    GitHub's authenticated quota (5000 req/hr) is the limiting factor and
+    ``_gh_request`` already pauses when the remaining-quota header is low.
+    The legacy ``sleep_interval`` param defaults to 0 — concurrent fetches
+    don't need a per-call sleep.
+
+    Early-stop modes:
+      - ``max_instances`` caps total instances written
+      - ``target_candidates`` caps when ``filter_instances(written) >= N``
+        (interleaved candidate accumulation — saves API budget when most
+        of the corpus you'd fetch is going to be filtered out anyway).
+
     Returns the path to the instances JSONL file.
     """
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    from threading import Lock
+
     token = token or os.environ.get("GITHUB_TOKEN", "")
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     headers = {
         "User-Agent": "cooperdata",
-        "Accept": "application/vnd.github.diff",  # raw diff format
+        "Accept": "application/vnd.github.diff",
     }
     if token:
         headers["Authorization"] = f"token {token}"
@@ -238,97 +322,130 @@ def build_instances(
     with open(prs_path) as pf:
         pulls = [json.loads(line) for line in pf]
 
+    if not pulls:
+        logger.warning("No PRs in %s", prs_path)
+        return output_path
+
     first_pr = pulls[0]
     repo_full = first_pr.get("base", {}).get("repo", {}).get("full_name", "")
     if not repo_full:
         repo_full = "/".join(prs_path.stem.replace("-prs", "").split("-", 1))
     owner, name = repo_full.split("/", 1) if "/" in repo_full else (repo_full, "")
 
+    # Skip already-seen PRs upfront
+    pulls = [
+        p for p in pulls
+        if f"{owner}__{name}-{p.get('number','')}" not in seen
+        and p.get("merged_at") is not None
+    ]
+    logger.info("Building %d instances from %s with %d workers (target_candidates=%s, max_instances=%s)",
+                len(pulls), repo_full, max_workers,
+                target_candidates or "—", max_instances or "—")
+
     write_mode = "a" if seen else "w"
     written = 0
+    candidates_so_far = 0
+    file_lock = Lock()
+    stop_event = __import__("threading").Event()
 
-    with open(output_path, write_mode) as out:
-        for ix, pull in enumerate(pulls):
-            if pull.get("merged_at") is None:
-                continue
+    # Optional in-stream filter for target_candidates mode
+    if candidate_filter_kwargs is None:
+        candidate_filter_kwargs = {}
 
-            pr_num = pull["number"]
-            instance_id = f"{owner}__{name}-{pr_num}"
-            if instance_id in seen:
-                continue
+    def _is_candidate(inst: dict) -> bool:
+        test_patch = inst.get("test_patch", "").strip()
+        patch = inst.get("patch", "").strip()
+        if not test_patch or not patch:
+            return False
+        if not _has_runnable_test_files(test_patch):
+            return False
+        min_test_lines = candidate_filter_kwargs.get("min_test_lines", 5)
+        max_patch_lines = candidate_filter_kwargs.get("max_patch_lines", 500)
+        max_patch_files = candidate_filter_kwargs.get("max_patch_files", 10)
+        if len(test_patch.splitlines()) < min_test_lines:
+            return False
+        if len(patch.splitlines()) > max_patch_lines:
+            return False
+        file_count = sum(1 for l in patch.splitlines() if l.startswith("diff --git"))
+        if file_count > max_patch_files:
+            return False
+        return True
 
-            # Pre-filter using PR metadata before making any extra API calls
-            # Note: list API may omit these fields; only filter when present and non-zero
-            additions = pull.get("additions") or 0
-            deletions = pull.get("deletions") or 0
-            changed_files = pull.get("changed_files") or 0
-            total_lines = additions + deletions
-            if total_lines and (total_lines < 5 or total_lines > 1000):
-                continue
-            if changed_files and changed_files > 15:
-                continue
-
-            merge_sha = pull.get("merge_commit_sha", "")
-            if not merge_sha:
-                time.sleep(sleep_interval)
-                continue
-
-            try:
-                # Get the merge commit to find its parent (the true base)
-                commit_data = _gh_get(
-                    f"https://api.github.com/repos/{owner}/{name}/commits/{merge_sha}",
-                    json_headers,
-                )
-                parents = commit_data.get("parents", [])
-                if not parents:
-                    time.sleep(sleep_interval)
-                    continue
-                base_commit = parents[0]["sha"]
-
-                # Use raw diff format: guaranteed to apply at base_commit
-                diff_body, _ = _gh_request(
-                    f"https://api.github.com/repos/{owner}/{name}/compare/{base_commit}...{merge_sha}",
-                    headers,  # Accept: application/vnd.github.diff
-                )
-                full_diff = diff_body.decode("utf-8", errors="replace")
-
-                patch, test_patch = _split_diff(full_diff)
-            except Exception as exc:
-                logger.warning("Skipping PR #%s: %s", pr_num, exc)
-                time.sleep(sleep_interval)
-                continue
-
-            if not patch:
-                time.sleep(sleep_interval)
-                continue
-
-            body = pull.get("body") or ""
-            title = pull.get("title") or ""
-            problem_statement = f"{title}\n\n{body}".strip()
-
-            instance = {
-                "repo": f"{owner}/{name}",
-                "pull_number": pr_num,
-                "instance_id": instance_id,
-                "base_commit": base_commit,  # merge_commit_sha^ — applies cleanly
-                "patch": patch,
-                "test_patch": test_patch,
-                "problem_statement": problem_statement,
-                "created_at": pull.get("created_at", ""),
+    out_f = open(output_path, write_mode)
+    try:
+        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+            futures = {
+                pool.submit(_build_one_instance, p, owner, name, headers, json_headers): p
+                for p in pulls
             }
-            print(json.dumps(instance), file=out, flush=True)
-            written += 1
+            try:
+                for fut in as_completed(futures):
+                    if stop_event.is_set():
+                        break
+                    inst = fut.result()
+                    if inst is None:
+                        continue
+                    with file_lock:
+                        out_f.write(json.dumps(inst) + "\n")
+                        out_f.flush()
+                        written += 1
+                        if _is_candidate(inst):
+                            candidates_so_far += 1
 
-            if max_instances and written >= max_instances:
-                logger.info("Reached max_instances=%d, stopping early", max_instances)
-                break
+                    if written % progress_every == 0:
+                        logger.info(
+                            "Progress: %d/%d PRs fetched, %d instances, %d candidates",
+                            written, len(pulls), written, candidates_so_far,
+                        )
 
-            if ix % 20 == 0:
-                logger.info("Progress: %d/%d PRs, %d instances written", ix + 1, len(pulls), written)
+                    if max_instances and written >= max_instances:
+                        logger.info("Reached max_instances=%d, stopping early",
+                                    max_instances)
+                        stop_event.set()
+                    if target_candidates and candidates_so_far >= target_candidates:
+                        logger.info(
+                            "Reached target_candidates=%d (after %d instances), "
+                            "stopping early", target_candidates, written,
+                        )
+                        stop_event.set()
+            finally:
+                if stop_event.is_set():
+                    # Cancel pending work to release threads quickly
+                    for f in futures:
+                        f.cancel()
+    finally:
+        out_f.close()
 
-            time.sleep(sleep_interval)
+    logger.info("Done — %d instances written to %s (%d candidates)",
+                written, output_path, candidates_so_far)
 
-    logger.info("Done — %d instances written to %s", written, output_path)
+    # Diagnostic: if target_candidates was set but not reached, surface the
+    # gap. Users may want to raise --max-pulls (if collect_prs's cap was
+    # binding) or lower --target-candidates (if the repo simply doesn't
+    # have enough filter-passing PRs).
+    if target_candidates and candidates_so_far < target_candidates:
+        # If stop_event didn't fire, we processed every fetched PR — so
+        # the cap on the listing phase (--max-pulls in collect_prs) is the
+        # only thing that could have given us more.
+        if not stop_event.is_set():
+            yield_pct = (candidates_so_far / max(1, written)) * 100
+            logger.warning(
+                "Target unmet: %d/%d candidates after processing all %d "
+                "available PRs (yield %.1f%% of built instances). "
+                "Either this repo doesn't have %d filter-passing PRs in "
+                "the merged window, or --max-pulls (used by collect_prs) "
+                "was the binding constraint. Raise --max-pulls to widen "
+                "the listing window, or lower --target-candidates.",
+                candidates_so_far, target_candidates, len(pulls),
+                yield_pct, target_candidates,
+            )
+        else:
+            logger.warning(
+                "Target unmet: %d/%d candidates after %d instances built. "
+                "Stop event fired early — check earlier log lines for "
+                "rate-limit pauses or max_instances cap.",
+                candidates_so_far, target_candidates, written,
+            )
     return output_path
 
 
@@ -427,16 +544,24 @@ def collect_and_filter(
     repo: str,
     output_dir: str | Path,
     max_pulls: int = 200,
-    sleep_interval: int = 2,
+    sleep_interval: int = 0,
+    max_workers: int = 24,
+    target_candidates: int = 0,
     **filter_kwargs,
 ) -> list[dict]:
-    """Collect PRs, build instances, and filter — all in one call."""
+    """Collect PRs, build instances (parallel), and filter — all in one call."""
     output_dir = Path(output_dir)
     repo_slug = repo.replace("/", "-")
 
     prs_path = collect_prs(repo, output_dir, max_pulls=max_pulls)
     insts_path = output_dir / "tasks" / f"{repo_slug}-insts.jsonl"
-    build_instances(prs_path, insts_path, sleep_interval=sleep_interval)
+    build_instances(
+        prs_path, insts_path,
+        sleep_interval=sleep_interval,
+        max_workers=max_workers,
+        target_candidates=target_candidates,
+        candidate_filter_kwargs=filter_kwargs,
+    )
     return filter_instances(insts_path, **filter_kwargs)
 
 
@@ -466,8 +591,10 @@ def main() -> None:
     )
 
     parser.add_argument("--output", default="logs/pr_collection", help="Output directory (default: logs/pr_collection)")
-    parser.add_argument("--max-pulls", type=int, default=200, help="Max PRs to fetch (default: 200)")
-    parser.add_argument("--sleep", type=int, default=2, help="Seconds between GitHub API calls (default: 2)")
+    parser.add_argument("--max-pulls", type=int, default=5000, help="Max PRs to fetch (default: 5000)")
+    parser.add_argument("--sleep", type=int, default=0, help="Seconds between GitHub API calls per worker (default: 0 — concurrent fetches don't need per-call sleep)")
+    parser.add_argument("--max-workers", type=int, default=24, help="Parallel build_instances workers (default: 24). GitHub authenticated quota is 5000/hr; the lower bound is fine up to ~50 concurrent before bursting matters.")
+    parser.add_argument("--target-candidates", type=int, default=200, help="Stop fetching once this many candidates have passed filter (default: 200). Pass 0 to process all PRs in the prs file.")
     parser.add_argument("--min-test-lines", type=int, default=5, help="Min lines in test_patch (default: 5)")
     parser.add_argument("--max-patch-lines", type=int, default=500, help="Max lines in patch (default: 500)")
     parser.add_argument("--max-patch-files", type=int, default=10, help="Max files touched by patch (default: 10)")
@@ -490,6 +617,8 @@ def main() -> None:
             args.output,
             max_pulls=args.max_pulls,
             sleep_interval=args.sleep,
+            max_workers=args.max_workers,
+            target_candidates=args.target_candidates,
             **filter_kwargs,
         )
 
