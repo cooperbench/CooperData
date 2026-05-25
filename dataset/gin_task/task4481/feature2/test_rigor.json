@@ -1,0 +1,76 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "IsLoopback(address string) bool should be implemented to report whether a given string is a recognized loopback address.",
+      "is_pinned": true,
+      "evidence": "TestIsLoopback: asserts true for loopbacks and false for non-loopbacks",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should return false if the address is an empty string.",
+      "is_pinned": true,
+      "evidence": "TestIsLoopback: asserts false for empty string",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "GetLoopbackAddresses() []string should be implemented to return the full list of addresses recognized as loopback.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test should use assert.Equal or assert.Len to verify that the returned list contains exactly the expected addresses and no others."
+    },
+    {
+      "claim_from_md": "This list should include the hardcoded defaults \"127.0.0.1\" and \"::1\".",
+      "is_pinned": true,
+      "evidence": "TestIsLoopback: asserts that GetLoopbackAddresses contains 127.0.0.1 and ::1",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The list of recognized addresses should be extensible via the environment variable GIN_LOOPBACK_ADDRESSES.",
+      "is_pinned": true,
+      "evidence": "TestIsLoopback: sets GIN_LOOPBACK_ADDRESSES and verifies the new addresses are recognized",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If this variable is present, its value should be parsed as a comma-separated list of strings and appended to the default loopback addresses.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test should use assert.Equal to verify that the custom addresses are appended to the end of the default list, rather than just checking for their presence."
+    },
+    {
+      "claim_from_md": "IsLoopback(\"127.0.0.1\") // true",
+      "is_pinned": true,
+      "evidence": "TestIsLoopback: asserts true for 127.0.0.1",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "IsLoopback(\"::1\")       // true",
+      "is_pinned": true,
+      "evidence": "TestIsLoopback: asserts true for ::1",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "IsLoopback(\"8.8.8.8\")   // false",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test should verify that IsLoopback returns false for the specific non-loopback address '8.8.8.8' mentioned in the documentation."
+    },
+    {
+      "claim_from_md": "IsLoopback(\"10.0.0.1\") // true",
+      "is_pinned": true,
+      "evidence": "TestIsLoopback: asserts true for 10.0.0.1",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "GetLoopbackAddresses() // [\"127.0.0.1\", \"::1\", \"10.0.0.1\", \"172.16.0.1\"]",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test should verify the exact content and order of the returned slice as shown in the example using assert.Equal."
+    }
+  ],
+  "claims_total": 11,
+  "claims_pinned": 7,
+  "claims_unpinned": 4,
+  "cost": 0.192451,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

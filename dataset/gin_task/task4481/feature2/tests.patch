@@ -1,0 +1,40 @@
+diff --git a/utils_test.go b/utils_test.go
+index 893ebc8..c68c881 100644
+--- a/utils_test.go
++++ b/utils_test.go
+@@ -10,6 +10,7 @@ import (
+ 	"fmt"
+ 	"math"
+ 	"net/http"
++	"os"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/assert"
+@@ -159,3 +160,27 @@ func TestSafeUint16(t *testing.T) {
+ 	assert.Equal(t, uint16(100), safeUint16(100))
+ 	assert.Equal(t, uint16(math.MaxUint16), safeUint16(int(math.MaxUint16)+123))
+ }
++
++func TestIsLoopback(t *testing.T) {
++	// Default loopbacks
++	assert.True(t, IsLoopback("127.0.0.1"))
++	assert.True(t, IsLoopback("::1"))
++	assert.False(t, IsLoopback("192.168.1.1"))
++	assert.False(t, IsLoopback(""))
++
++	// Custom loopbacks
++	os.Setenv("GIN_LOOPBACK_ADDRESSES", "10.0.0.1,172.16.0.1")
++	defer os.Unsetenv("GIN_LOOPBACK_ADDRESSES")
++
++	assert.True(t, IsLoopback("10.0.0.1"))
++	assert.True(t, IsLoopback("172.16.0.1"))
++	assert.True(t, IsLoopback("127.0.0.1")) // Still works
++	assert.False(t, IsLoopback("10.0.0.2"))
++
++	// Test GetLoopbackAddresses
++	addrs := GetLoopbackAddresses()
++	assert.Contains(t, addrs, "127.0.0.1")
++	assert.Contains(t, addrs, "::1")
++	assert.Contains(t, addrs, "10.0.0.1")
++	assert.Contains(t, addrs, "172.16.0.1")
++}
