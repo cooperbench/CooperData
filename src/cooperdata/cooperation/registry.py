@@ -56,6 +56,7 @@ def _autoload() -> None:
     for mod in (
         "cooperdata.cooperation.tasks.asym_grid",
         "cooperdata.cooperation.tasks.name_game",
+        "cooperdata.cooperation.tasks.collab_overcooked",
     ):
         try:
             importlib.import_module(mod)
