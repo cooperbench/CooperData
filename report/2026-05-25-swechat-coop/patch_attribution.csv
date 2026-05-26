@@ -1,0 +1,6 @@
+label,runs,share,meaning
+matched,3465,59.9%,patch matches the agent's edited files (≥80% overlap)
+no_patch,1939,33.5%,session has no linked commit (conversation only)
+partial,197,3.4%,patch partially overlaps the edits
+mismatch,121,2.1%,patch unrelated to the session (Entire CLI committed pre-existing work)
+unknown,63,1.1%,no files_touched to compare

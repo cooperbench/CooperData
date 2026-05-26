@@ -49,3 +49,9 @@ dataset_unverified/
 # OS
 .DS_Store
 Thumbs.db
+
+# SWE-chat local parquet cache (analysis/dev)
+.scratch_swechat/
+
+# SWE-chat coop conversion output (regenerate via cooperation.ingest.convert_swechat)
+data/
