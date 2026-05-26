@@ -647,7 +647,7 @@ wheels = [
 
 [[package]]
 name = "cooperbench"
-version = "0.0.14"
+version = "0.0.17"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bashlex" },
@@ -682,9 +682,9 @@ dependencies = [
     { name = "tom-swe" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/05/b5/4c489320073ef2f3238523c191e2b33de530ed827112d10361a936b0e1ba/cooperbench-0.0.14.tar.gz", hash = "sha256:2ece12bbc4d0b1e900d1c3b82521283e7b21fd1a7c08ea7e400c30d171564601", size = 830057, upload-time = "2026-04-30T23:28:15.956Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ea/fb/7e45c177eb10df2e002f88dbe4e35c9b1b6cebb7e870591aef04faef941e/cooperbench-0.0.17.tar.gz", hash = "sha256:757fe764e5303369674dbba885f296019a57951ea6feb6ee707b534fbf420cfd", size = 949940, upload-time = "2026-05-26T01:23:09.642Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3c/08/191c10f22ddbd4d2b27a7c536ff4af2c5c655722a2d819af934a11117783/cooperbench-0.0.14-py3-none-any.whl", hash = "sha256:f40984469d370629e4c671d7a0054086f27633b562dc36a3d6efc77cedeb4ad7", size = 730646, upload-time = "2026-04-30T23:28:17.322Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/9b/ffc688401932fab508bd8bc0902782bd3b8081d28f713dd5671694572fd6/cooperbench-0.0.17-py3-none-any.whl", hash = "sha256:b720108572d6e7fae0fddf500222ba5ac9b7d0f2ab001463b7605d7d503190a3", size = 817424, upload-time = "2026-05-26T01:23:07.954Z" },
 ]
 
 [[package]]

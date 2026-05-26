@@ -1,19 +1,24 @@
-"""Serve Qwen3.5-9B on Modal with vLLM (32K context, single H100).
+"""Serve Qwen3.5-9B on Modal with vLLM (single H100).
 
 Used as the baseline model for task validation runs.  The container
 warms on first request and scales down after 15 min of no traffic.
 
-Deploy::
+Context length is controlled via ``QWEN_MAX_MODEL_LEN`` (defaults to
+32768).  The Modal app name and per-replica concurrency are derived
+from it so the 32K and 128K variants are independent deployments.
+
+Deploy 32K (default)::
 
     modal deploy src/cooperdata/eval/serve/qwen_modal.py
 
-Endpoint is OpenAI-compatible at ``<serve.web_url>/v1``.  Point any
-LiteLLM-backed client at it with::
+Deploy 128K::
 
-    OPENAI_API_BASE=<serve.web_url>/v1 \\
-    OPENAI_API_KEY=any-non-empty-string \\
-    ... -m openai/Qwen/Qwen3.5-9B ...
+    QWEN_MAX_MODEL_LEN=131072 modal deploy src/cooperdata/eval/serve/qwen_modal.py
+
+Endpoint is OpenAI-compatible at ``<serve.web_url>/v1``.
 """
+
+import os
 
 import modal
 
@@ -22,15 +27,25 @@ N_GPU = 1
 VLLM_PORT = 8000
 MINUTES = 60
 
+MAX_MODEL_LEN = int(os.environ.get("QWEN_MAX_MODEL_LEN", "32768"))
+# 32K → 32 concurrent seqs; 128K → 8.  Each in-flight sequence pins KV
+# cache proportional to context, so concurrency has to scale inversely.
+MAX_NUM_SEQS = max(4, (32 * 32768) // MAX_MODEL_LEN)
+CTX_LABEL = f"{MAX_MODEL_LEN // 1024}k"
+
 vllm_image = (
     modal.Image.from_registry("nvidia/cuda:12.8.0-devel-ubuntu22.04", add_python="3.12")
     .entrypoint([])
     .uv_pip_install("vllm==0.19.0")
     .uv_pip_install("transformers==5.5.4", "huggingface-hub[hf_xet]>=0.36.0")
-    .env({"HF_XET_HIGH_PERFORMANCE": "1"})
+    # Bake QWEN_MAX_MODEL_LEN into the image so the container re-imports
+    # this module with the same context length the deploying client used.
+    # Without this, the container env is clean and MAX_MODEL_LEN falls
+    # back to its 32768 default regardless of how the app was deployed.
+    .env({"HF_XET_HIGH_PERFORMANCE": "1", "QWEN_MAX_MODEL_LEN": str(MAX_MODEL_LEN)})
 )
 
-app = modal.App("qwen35-9b-32k")
+app = modal.App(f"qwen35-9b-{CTX_LABEL}")
 
 hf_cache_vol = modal.Volume.from_name("huggingface-cache", create_if_missing=True)
 vllm_cache_vol = modal.Volume.from_name("vllm-cache", create_if_missing=True)
@@ -46,7 +61,7 @@ vllm_cache_vol = modal.Volume.from_name("vllm-cache", create_if_missing=True)
         "/root/.cache/vllm": vllm_cache_vol,
     },
 )
-@modal.concurrent(max_inputs=32)
+@modal.concurrent(max_inputs=MAX_NUM_SEQS)
 @modal.web_server(port=VLLM_PORT, startup_timeout=20 * MINUTES)
 def serve():
     import subprocess
@@ -64,7 +79,9 @@ def serve():
         "--tensor-parallel-size",
         str(N_GPU),
         "--max-model-len",
-        "32768",
+        str(MAX_MODEL_LEN),
+        "--max-num-seqs",
+        str(MAX_NUM_SEQS),
         "--gpu-memory-utilization",
         "0.92",
         "--dtype",
@@ -77,8 +94,8 @@ def serve():
         # parser but the 9B variant needs qwen3_coder/qwen3_xml.
         "--tool-call-parser",
         "qwen3_coder",
-        "--reasoning-parser",
-        "qwen3",
+        # "--reasoning-parser",
+        # "qwen3",
         "--enable-prefix-caching",
         "--enable-chunked-prefill",
         "--kv-cache-dtype",

@@ -1,4 +1,4 @@
-FROM swebench/swesmith.arm64.agronholm_1776_typeguard.b6a7e438
+FROM jyangballin/swesmith.x86_64.agronholm_1776_typeguard.b6a7e438
 
 # Clone the real repo with full git history
 WORKDIR /workspace

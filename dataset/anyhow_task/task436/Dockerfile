@@ -1,4 +1,4 @@
-FROM swebench/swesmith.arm64.dtolnay_1776_anyhow.2c0bda4c
+FROM jyangballin/swesmith.x86_64.dtolnay_1776_anyhow.2c0bda4c
 
 # Clone the real repo with full git history
 WORKDIR /workspace
