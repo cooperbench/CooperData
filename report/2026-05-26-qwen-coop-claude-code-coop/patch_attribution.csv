@@ -1,0 +1,8 @@
+attribution,count,share_pct
+both_applied,206,56.0
+agent1_only,78,21.2
+neither,40,10.9
+agent2_only,38,10.3
+agent1_failed_apply,3,0.8
+agent2_failed_apply,2,0.5
+both_failed_apply,1,0.3

@@ -1,0 +1,7 @@
+setting,grade,count,share_pct
+coop,both_passed,33,9.0
+coop,exactly_one_passed,76,20.7
+coop,neither_passed,259,70.4
+solo,both_passed,60,16.3
+solo,exactly_one_passed,92,25.0
+solo,neither_passed,216,58.7
