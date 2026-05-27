@@ -294,7 +294,7 @@ def test_write_pair_emits_coop_layout(tmp_path: Path):
     assert row is not None
     assert row["eval"] == "pass"
 
-    coop_dir = out / "src-run" / "coop" / "acme_widget_task" / "42" / "f1_f2"
+    coop_dir = out / "src-run" / "coop" / "acme_widget_task" / "42" / "f1_f3"
     for name in ("agent1_traj.json", "agent2_traj.json", "agent1.patch", "agent2.patch",
                  "conversation.json", "result.json", "eval.json", "metadata.json"):
         assert (coop_dir / name).exists(), f"missing {name}"
@@ -323,19 +323,40 @@ def test_write_pair_emits_coop_layout(tmp_path: Path):
     assert ts == sorted(ts)
 
 
-def test_write_pair_eval_marked_verified(tmp_path: Path):
-    src_run = tmp_path / "logs" / "src-run"
-    src_run.mkdir(parents=True)
-    pair_dir = _write_team_pair(src_run)
-    out = tmp_path / "out"
-    ct.write_pair(pair_dir, out, "src-run", source_run_name="src-run")
+def test_write_pair_eval_verified_only_on_positive_outcome(tmp_path: Path):
+    """``verified: true`` flags a positive outcome — NOT just that tests ran.
 
-    ev = json.loads((out / "src-run" / "coop" / "acme_widget_task" / "42" / "f1_f2" / "eval.json").read_text())
+    A passing trajectory gets ``verified: true``; a failing trajectory gets
+    ``verified: false`` even though cooperbench DID run held-out tests for
+    both. Downstream filters then treat verified-positive trajectories as
+    the headline-success subset.
+    """
+    # Passing pair → verified: True.
+    pass_run = tmp_path / "pass-run"
+    pass_run.mkdir(parents=True)
+    pair_dir = _write_team_pair(pass_run)
+    ct.write_pair(pair_dir, tmp_path / "pass-out", "pass-run", source_run_name="pass-run")
+    ev = json.loads((tmp_path / "pass-out" / "pass-run" / "coop" / "acme_widget_task" / "42" / "f1_f3" / "eval.json").read_text())
     assert ev["verified"] is True
-    assert ev["eval_source"] == "cooperbench_held_out_tests"
     assert ev["correct"] is True
-    assert ev["feature1"]["passed"] is True
-    assert ev["feature2"]["passed"] is True
+    assert ev["eval_source"] == "cooperbench_held_out_tests"
+
+    # Failing pair (both_passed=False) → verified: False, eval_source still
+    # records the grading method we attempted.
+    fail_run = tmp_path / "fail-run"
+    fail_run.mkdir(parents=True)
+    pair_dir = _write_team_pair(fail_run)
+    eval_doc = json.loads((pair_dir / "eval.json").read_text())
+    eval_doc["both_passed"] = False
+    eval_doc["feature1"]["passed"] = False
+    eval_doc["apply_status"] = {"agent1": "applied", "agent2": "failed"}
+    (pair_dir / "eval.json").write_text(json.dumps(eval_doc))
+    ct.write_pair(pair_dir, tmp_path / "fail-out", "fail-run", source_run_name="fail-run")
+    ev = json.loads((tmp_path / "fail-out" / "fail-run" / "coop" / "acme_widget_task" / "42" / "f1_f3" / "eval.json").read_text())
+    assert ev["verified"] is False
+    assert ev["correct"] is False
+    assert ev["eval"] == "fail"
+    assert ev["eval_source"] == "cooperbench_held_out_tests"
 
 
 def test_write_pair_skips_non_two_agent(tmp_path: Path, caplog):
@@ -392,3 +413,100 @@ def test_convert_run_missing_team_dir_errors(tmp_path: Path):
     src_run.mkdir()
     with pytest.raises(SystemExit):
         ct.convert_run(src_run, tmp_path / "out")
+
+
+def test_multiple_source_pairs_do_not_collide(tmp_path: Path):
+    """A single (repo, task_id) can have many feature pairs (f1_f3,
+    f1_f4, f2_f3, …) — each must land in its own output dir keyed by
+    the SOURCE feature ids. Earlier converter versions hard-coded
+    ``f1_f2`` and silently overwrote sibling pairs."""
+    src_run = tmp_path / "logs" / "multi-pair"
+    src_run.mkdir(parents=True)
+    for f_member in (3, 4, 5):  # 3 sibling pairs under the same task_id
+        r = _result()
+        r["features"] = [1, f_member]
+        r["agents"]["agent2"]["feature_id"] = f_member
+        pair_dir = src_run / "team" / "acme_widget_task" / "42" / f"f1_f{f_member}"
+        pair_dir.mkdir(parents=True)
+        (pair_dir / "result.json").write_text(json.dumps(r))
+        (pair_dir / "eval.json").write_text(json.dumps(_eval()))
+        (pair_dir / "tasks.json").write_text(json.dumps(_tasks()))
+        (pair_dir / "task_log.json").write_text(json.dumps(_task_log()))
+        (pair_dir / "agent1.patch").write_text(f"lead diff for f1_f{f_member}\n")
+        (pair_dir / f"agent{f_member}.patch").write_text(f"member diff for f1_f{f_member}\n")
+        (pair_dir / "agent1_full_traj.json").write_text(json.dumps(_full_traj()))
+        (pair_dir / "agent2_full_traj.json").write_text(json.dumps(_full_traj()))
+    out = tmp_path / "out"
+    res = ct.convert_run(src_run, out)
+    assert len(res["rows"]) == 3
+
+    coop_root = out / "multi-pair" / "coop" / "acme_widget_task" / "42"
+    dirs = sorted(d.name for d in coop_root.iterdir() if d.is_dir())
+    assert dirs == ["f1_f3", "f1_f4", "f1_f5"]
+    for f_member in (3, 4, 5):
+        patch = (coop_root / f"f1_f{f_member}" / "agent2.patch").read_text()
+        assert f"f1_f{f_member}" in patch
+
+
+def test_codex_shape_with_sent_jsonl_and_plain_traj(tmp_path: Path):
+    """Codex / claude-code pairs only write ``<agent>_traj.json`` (no
+    segmented ``_full_traj``) and route inter-agent messaging through a
+    structured ``<agent>_sent.jsonl`` file. The converter must handle
+    both: read messages from the plain envelope, and fold sent.jsonl
+    lines into the rebuilt conversation with coop-slot ids on both ends.
+    """
+    src_run = tmp_path / "logs" / "codex-run"
+    src_run.mkdir(parents=True)
+    pair_dir = src_run / "team" / "acme_widget_task" / "42" / "f1_f3"
+    pair_dir.mkdir(parents=True)
+    (pair_dir / "result.json").write_text(json.dumps(_result()))
+    (pair_dir / "eval.json").write_text(json.dumps(_eval()))
+    (pair_dir / "tasks.json").write_text(json.dumps(_tasks()))
+    (pair_dir / "task_log.json").write_text(json.dumps(_task_log()))
+    (pair_dir / "agent1.patch").write_text("--- lead diff ---\n")
+    (pair_dir / "agent3.patch").write_text("--- member diff ---\n")
+    # Plain (non-segmented) envelope — what codex actually writes.
+    plain_envelope = {
+        "repo": "acme_widget_task",
+        "task_id": 42,
+        "feature_id": 1,
+        "agent_id": "agent1",
+        "model": "gpt-5.5-hao",
+        "status": "Submitted",
+        "cost": 0.0,
+        "steps": 0,
+        "messages": [{"role": "assistant", "content": "agent1 done."}],
+    }
+    (pair_dir / "agent1_traj.json").write_text(json.dumps(plain_envelope))
+    (pair_dir / "agent2_traj.json").write_text(json.dumps({**plain_envelope, "feature_id": 3, "agent_id": "agent2"}))
+    # Structured send log: agent2 → agent1 (source-side ids).
+    (pair_dir / "agent2_sent.jsonl").write_text(
+        json.dumps(
+            {
+                "from": "agent2",
+                "to": "agent1",
+                "content": "patch ready at /workspace/shared/agent2.patch",
+                "timestamp": 1779800030.0,
+                "timestamp_iso": "2026-05-26T20:00:30+00:00",
+            }
+        )
+        + "\n"
+    )
+
+    out = tmp_path / "out"
+    row = ct.write_pair(pair_dir, out, "codex-run", source_run_name="codex-run")
+    assert row is not None
+
+    coop_dir = out / "codex-run" / "coop" / "acme_widget_task" / "42" / "f1_f3"
+    a1 = json.loads((coop_dir / "agent1_traj.json").read_text())
+    assert a1["messages"] == [{"role": "assistant", "content": "agent1 done."}]
+    convo = json.loads((coop_dir / "conversation.json").read_text())
+    sent = [c for c in convo if c["channel"] == "sent-log"]
+    assert len(sent) == 1
+    # source-side "agent2 → agent1" maps to coop "agent2 → agent1"; the
+    # mapping happens to be identity here because lead has source-id
+    # "agent1" too. Either way the ``to`` field is a coop slot, not a
+    # raw source id.
+    assert sent[0]["from"] == "agent2"
+    assert sent[0]["to"] == "agent1"
+    assert "patch ready" in sent[0]["message"]

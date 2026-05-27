@@ -41,8 +41,11 @@ Differences from the SWE-chat converter:
     entry. Team mode has no structured conversation log because agents
     message peers by running the Redis-backed CLI; this surfaces that
     traffic.
-  * **eval.json is ``verified: true``** — cooperbench runs each feature
-    pair against held-out tests in a Docker image (no soft annotation).
+  * **``eval.json.verified`` tracks the OUTCOME, not the grading
+    method.** Cooperbench runs each feature pair against held-out
+    tests, but ``verified: true`` is only set when ``correct: true``
+    — it flags a *positive outcome confirmed by tests*, not the mere
+    fact that tests were available. Failures get ``verified: false``.
   * **mini_swe segments preserved losslessly** — the agent trajectory
     file flattens solver segments into a single litellm message list
     *and* keeps the raw ``mini_swe_segments`` + ``mini_swe_info`` under
@@ -180,7 +183,9 @@ def flatten_messages(full_traj: dict[str, Any]) -> list[dict[str, Any]]:
     once; subsequent segments' system messages are dropped.
 
     Falls back to the top-level ``messages`` field for trajectories that
-    don't expose a segments list.
+    don't expose a segments list (codex / claude-code / other adapters
+    write the cooperbench traj envelope directly, with a single flat
+    messages array).
     """
     segments = full_traj.get("segments") or []
     solver_segments = [s for s in segments if s.get("kind") == "solver"]
@@ -193,6 +198,51 @@ def flatten_messages(full_traj: dict[str, Any]) -> list[dict[str, Any]]:
             if j == 0 and m.get("role") == "system" and i > 0:
                 continue
             out.append(m)
+    return out
+
+
+def load_agent_trajectory(pair_dir: Path, src_id: str) -> dict[str, Any]:
+    """Load the per-agent trajectory in either of the two on-disk shapes.
+
+    cooperbench writes one of two files per agent:
+
+    * ``<agent_id>_full_traj.json`` — mini_swe's raw, segmented log
+      (``solver`` + ``summarizer`` segments, each carrying a litellm
+      message list).
+    * ``<agent_id>_traj.json`` — the cooperbench traj envelope
+      (``{repo, task_id, feature_id, agent_id, messages, ...}``); used
+      by codex / claude-code / other one-shot adapters that don't
+      segment.
+
+    Returns the file that exists, preferring the richer ``_full_traj``
+    when both are present.
+    """
+    full = pair_dir / f"{src_id}_full_traj.json"
+    if full.exists():
+        return _read_json(full) or {}
+    plain = pair_dir / f"{src_id}_traj.json"
+    return _read_json(plain) or {}
+
+
+def load_sent_messages(pair_dir: Path, src_id: str) -> list[dict[str, Any]]:
+    """Parse ``<agent>_sent.jsonl`` (cooperbench's structured send log).
+
+    Each line is ``{from, to, content, timestamp, timestamp_iso}``.
+    Returns ``[]`` when the file is absent (e.g., a mini_swe run that
+    routed messages through bash tool calls instead).
+    """
+    path = pair_dir / f"{src_id}_sent.jsonl"
+    if not path.exists():
+        return []
+    out: list[dict[str, Any]] = []
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            out.append(json.loads(line))
+        except json.JSONDecodeError:
+            logger.warning("malformed sent.jsonl line in %s", path)
     return out
 
 
@@ -363,7 +413,16 @@ def write_pair(pair_dir: Path, out_root: Path, run_name: str, *, source_run_name
 
     repo = result.get("repo") or pair_dir.parents[1].name
     task_id = int(result.get("task_id") or 0)
-    out_dir = out_root / run_name / "coop" / repo / str(task_id) / FEATURE_STR
+    # Coop SLOTS are always (1, 2), but a single task in cooperbench has
+    # many feature pairs (f1_f3, f1_f4, f2_f3, …). Use the source pair's
+    # feature ids in the directory name so they don't collide — the
+    # directory name mirrors the source ``f1_fN`` layout. ``result.json``
+    # still carries ``features: [1, 2]`` (the coop slot ids); the source
+    # feature ids live under ``team.source_features``.
+    src_f1 = _feature_id_for(agents.get(src_agent1) or {})
+    src_f2 = _feature_id_for(agents.get(src_agent2) or {})
+    feature_dir = f"f{src_f1}_f{src_f2}" if src_f1 and src_f2 else FEATURE_STR
+    out_dir = out_root / run_name / "coop" / repo / str(task_id) / feature_dir
     out_dir.mkdir(parents=True, exist_ok=True)
 
     eval_doc = _read_json(pair_dir / "eval.json") or {}
@@ -381,7 +440,7 @@ def write_pair(pair_dir: Path, out_root: Path, run_name: str, *, source_run_name
         patch_text = patch_path.read_text() if patch_path and patch_path.exists() else ""
         (out_dir / f"agent{idx}.patch").write_text(patch_text)
 
-        full_traj = _read_json(pair_dir / f"{src_id}_full_traj.json") or {}
+        full_traj = load_agent_trajectory(pair_dir, src_id)
         messages = flatten_messages(full_traj)
 
         agent_doc = agent_traj_doc(
@@ -413,6 +472,22 @@ def write_pair(pair_dir: Path, out_root: Path, run_name: str, *, source_run_name
         _dump(out_dir / f"agent{idx}_traj.json", agent_doc)
 
         convo.extend(extract_coop_sends(full_traj, from_agent=f"agent{idx}"))
+        # Codex / claude-code adapters log structured sends to
+        # ``<agent>_sent.jsonl``. ``to`` is a source-side agent id; map
+        # it to the coop slot so the conversation is self-consistent.
+        for sent in load_sent_messages(pair_dir, src_id):
+            to_src = sent.get("to") or ""
+            to_idx = role_by_id.get(to_src)
+            convo.append(
+                {
+                    "from": f"agent{idx}",
+                    "to": f"agent{to_idx}" if to_idx else (to_src or "*"),
+                    "message": sent.get("content") or "",
+                    "timestamp": sent.get("timestamp_iso") or _to_iso(sent.get("timestamp")),
+                    "channel": "sent-log",
+                    "kind": "send",
+                }
+            )
 
     convo.extend(conversation_from_task_log(task_log_doc, tasks_doc, role_by_id))
     convo.sort(key=lambda m: (_ts_float(m.get("timestamp")) or 0.0))
@@ -438,7 +513,7 @@ def write_pair(pair_dir: Path, out_root: Path, run_name: str, *, source_run_name
             "error": summary.get("error"),
         }
 
-    log_dir_rel = str(Path(run_name) / "coop" / repo / str(task_id) / FEATURE_STR)
+    log_dir_rel = str(Path(run_name) / "coop" / repo / str(task_id) / feature_dir)
     coop_result = {
         "repo": repo,
         "task_id": task_id,
@@ -469,11 +544,16 @@ def write_pair(pair_dir: Path, out_root: Path, run_name: str, *, source_run_name
     }
     _dump(out_dir / "result.json", coop_result)
 
+    # ``verified`` flags a POSITIVE outcome confirmed by held-out tests —
+    # it must be True only when ``correct`` is True. Failures (or runs
+    # whose grading never produced a pass) get ``verified: False`` even
+    # though cooperbench *did* run tests, so downstream filters can
+    # treat verified-positive trajectories as the headline successes.
     coop_eval = {
         "correct": correct,
         "score": 1.0 if correct else 0.0,
         "eval": "pass" if correct else "fail",
-        "verified": True,
+        "verified": correct,
         "eval_source": "cooperbench_held_out_tests",
         "both_passed": correct,
         "feature1": eval_doc.get("feature1"),
@@ -513,7 +593,7 @@ def write_pair(pair_dir: Path, out_root: Path, run_name: str, *, source_run_name
     _dump(out_dir / "metadata.json", metadata)
 
     return {
-        "task": f"{repo}/{task_id}/{','.join(str(f) for f in FEATURES)}",
+        "task": f"{repo}/{task_id}/{src_f1},{src_f2}",
         "source_pair_dir": str(pair_dir),
         "status": "completed",
         "cost": float(result.get("total_cost") or 0.0),
