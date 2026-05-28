@@ -1,0 +1,3 @@
+component,model
+raw_agent,Qwen/Qwen3.5-9B (claude_code framework)
+synthesizer,gemini/gemini-3.5-flash

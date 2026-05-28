@@ -55,3 +55,6 @@ Thumbs.db
 
 # SWE-chat coop conversion output (regenerate via cooperation.ingest.convert_swechat)
 data/
+
+# HF upload staging dirs (transient, mirrored on HF after push)
+report/_hf-stage-*/

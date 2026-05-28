@@ -1,0 +1,12 @@
+metric,value
+n_pairs,347
+n_trajectories,694
+total_raw_steps,48942
+total_synth_steps,18032
+dropped_pct,63.2%
+mean_steps_per_agent,26.0
+median_steps_per_agent,25.0
+agents_in_30_50_range,243/694 (35.0%)
+total_input_tokens,6989070
+total_output_tokens,2352632
+total_cost_usd,31.61
