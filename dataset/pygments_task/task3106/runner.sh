@@ -1,16 +1,15 @@
 #!/bin/bash
 set -e
 
-# Activate the conda environment used by SWE-smith images
+# Activate the conda env used by SWE-smith Python images.
 source /opt/miniconda3/etc/profile.d/conda.sh
 conda activate testbed
 
-cleanup() {{
-    echo "Cleaning up repository..."
+cleanup() {
     cd /workspace/repo 2>/dev/null || true
     git reset --hard HEAD 2>/dev/null || true
     git clean -fdx 2>/dev/null || true
-}}
+}
 trap cleanup EXIT INT TERM
 
 TEST_PATCH="$1"
@@ -25,7 +24,6 @@ cd /workspace/repo
 git reset --hard HEAD
 git clean -fdx
 
-# Apply feature patch if provided
 if [[ -n "$FEATURE_PATCH" ]]; then
     echo "Applying feature patch: $FEATURE_PATCH"
     if [[ -f "/patches/$FEATURE_PATCH" ]]; then
@@ -37,7 +35,6 @@ if [[ -n "$FEATURE_PATCH" ]]; then
     fi
 fi
 
-# Apply test patch
 echo "Applying test patch: $TEST_PATCH"
 if [[ -f "/patches/$TEST_PATCH" ]]; then
     git apply --ignore-whitespace --ignore-space-change "/patches/$TEST_PATCH" \
@@ -47,18 +44,25 @@ else
     exit 1
 fi
 
-# Re-install package so code changes are picked up
+# Re-install in case the patch touches package files.
 pip install -e . 2>/dev/null || true
 
-# Auto-detect test files from the test patch
-TEST_FILES=$(grep '^diff --git a/' "/patches/$TEST_PATCH" 2>/dev/null \
-    | sed 's|diff --git a/\([^ ]*\) b/.*|\1|')
+# Restrict pytest to the files added/modified by the test patch so we
+# don't run the whole suite (which may have flakes unrelated to the
+# agent's feature).
+TEST_FILES=$(grep '^+++ b/' "/patches/$TEST_PATCH" 2>/dev/null \
+    | sed 's|^+++ b/||' | grep -v '^/dev/null$' | tr '\n' ' ')
 if [[ -z "$TEST_FILES" ]]; then
-    echo "Warning: Could not detect test files from patch, running tests/"
+    echo "Warning: Could not detect test files from patch; running tests/"
     TEST_FILES="tests/"
 fi
 
-echo "Running tests: $TEST_FILES"
-python -m pytest $TEST_FILES -x -v
+echo "Running pytest on: $TEST_FILES"
+# Detect optional pytest plugins so we don't pass flags that aren't recognized.
+PYTEST_EXTRA=""
+if python -c "import pytest_cov" 2>/dev/null; then
+    PYTEST_EXTRA="$PYTEST_EXTRA --no-cov"
+fi
+timeout 300 python -m pytest --disable-warnings --color=no --tb=short --verbose $PYTEST_EXTRA $TEST_FILES
 
 echo "Test execution completed!"
