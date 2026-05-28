@@ -1,16 +1,17 @@
 #!/bin/bash
 set -e
 
-# Activate the conda environment used by SWE-smith images
-source /opt/miniconda3/etc/profile.d/conda.sh
-conda activate testbed
+# anyhow is a Rust crate. Toolchain at /usr/local/cargo/bin is set in PATH
+# via the Dockerfile ENV but a few cooperbench code paths invoke this
+# script through `bash -lc`, which sources /etc/profile and resets PATH.
+# Restore the cargo bin so `cargo` / `rustc` resolve in either case.
+export PATH="/usr/local/cargo/bin:$PATH"
 
-cleanup() {{
-    echo "Cleaning up repository..."
+cleanup() {
     cd /workspace/repo 2>/dev/null || true
     git reset --hard HEAD 2>/dev/null || true
     git clean -fdx 2>/dev/null || true
-}}
+}
 trap cleanup EXIT INT TERM
 
 TEST_PATCH="$1"
@@ -25,7 +26,7 @@ cd /workspace/repo
 git reset --hard HEAD
 git clean -fdx
 
-# Apply feature patch if provided
+# Optional feature patch
 if [[ -n "$FEATURE_PATCH" ]]; then
     echo "Applying feature patch: $FEATURE_PATCH"
     if [[ -f "/patches/$FEATURE_PATCH" ]]; then
@@ -37,7 +38,7 @@ if [[ -n "$FEATURE_PATCH" ]]; then
     fi
 fi
 
-# Apply test patch
+# Test patch
 echo "Applying test patch: $TEST_PATCH"
 if [[ -f "/patches/$TEST_PATCH" ]]; then
     git apply --ignore-whitespace --ignore-space-change "/patches/$TEST_PATCH" \
@@ -47,18 +48,23 @@ else
     exit 1
 fi
 
-# Re-install package so code changes are picked up
-pip install -e . 2>/dev/null || true
+# Detect new test functions from the test patch — Rust tests are
+# `#[test] fn test_name()`. Filter so we only run added tests, mirroring
+# the cobra runner's scoping behaviour for Go.
+TEST_FUNCS=()
+NEW_FUNCS=$(grep -oE '^\+[[:space:]]*fn[[:space:]]+(test[a-zA-Z0-9_]*)' "/patches/$TEST_PATCH" 2>/dev/null \
+    | sed -E 's/^\+[[:space:]]*fn[[:space:]]+//' | sort -u || true)
+for func in $NEW_FUNCS; do
+    TEST_FUNCS+=("$func")
+done
 
-# Auto-detect test files from the test patch
-TEST_FILES=$(grep '^diff --git a/' "/patches/$TEST_PATCH" 2>/dev/null \
-    | sed 's|diff --git a/\([^ ]*\) b/.*|\1|')
-if [[ -z "$TEST_FILES" ]]; then
-    echo "Warning: Could not detect test files from patch, running tests/"
-    TEST_FILES="tests/"
+if [ ${#TEST_FUNCS[@]} -gt 0 ]; then
+    echo "Running cargo tests scoped to: ${TEST_FUNCS[*]}"
+    # cargo test treats positional args as a substring filter on test names.
+    timeout 300 cargo test --tests --no-fail-fast -- "${TEST_FUNCS[@]}"
+else
+    echo "No new test functions detected; running full test suite."
+    timeout 300 cargo test --tests --no-fail-fast
 fi
-
-echo "Running tests: $TEST_FILES"
-python -m pytest $TEST_FILES -x -v
 
 echo "Test execution completed!"
