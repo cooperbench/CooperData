@@ -104,7 +104,11 @@
       <tr><th>Model</th><td>Qwen/Qwen3.5-9B (vLLM 0.19.0 on Modal H100, 128K ctx, fp8 KV cache)</td></tr>
       <tr><th>Generation</th><td>cooperbench <code>--setting coop --git -c 4</code> · <code>--setting solo -c 6</code> · agent <code>claude_code</code> · owner Arpan · 2026-05-26</td></tr>
       <tr><th>Coverage</th><td>26 repos · 368 coop pairs · 368 solo pairs · 50,764 + 22,060 agent turns</td></tr>
-      <tr><th>Storage</th><td>github.com/cooperbench/CooperData (this PR) · <code>logs/</code> is gitignored. Regenerate via <code>.venv/bin/cooperbench run --base-url https://cooperbench--qwen35-9b-128k-serve.modal.run --auth-token dummy -m Qwen/Qwen3.5-9B -a claude_code --setting coop --git -c 4 -n qwen-coop-claude-code</code> and <code>.venv/bin/cooperbench run --base-url https://cooperbench--qwen35-9b-128k-serve.modal.run --auth-token dummy -m Qwen/Qwen3.5-9B -a claude_code --setting solo -c 6 -n qwen-solo-claude-code</code>.</td></tr>
+      <tr><th>Storage</th><td>
+        <a href="https://huggingface.co/datasets/CooperBench/qwen9b-coop-claude-code">CooperBench/qwen9b-coop-claude-code</a> ·
+        <a href="https://huggingface.co/datasets/CooperBench/qwen9b-solo-claude-code">CooperBench/qwen9b-solo-claude-code</a> (HuggingFace) ·
+        <code>logs/</code> is gitignored locally. Regenerate via <code>.venv/bin/cooperbench run --base-url https://cooperbench--qwen35-9b-128k-serve.modal.run --auth-token dummy -m Qwen/Qwen3.5-9B -a claude_code --setting coop --git -c 4 -n qwen-coop-claude-code</code> and <code>.venv/bin/cooperbench run --base-url https://cooperbench--qwen35-9b-128k-serve.modal.run --auth-token dummy -m Qwen/Qwen3.5-9B -a claude_code --setting solo -c 6 -n qwen-solo-claude-code</code>.
+      </td></tr>
       <tr><th>Caveats</th><td>3 infra fixes were required mid-experiment (axios Node bump, anyhow/avro/click/pygments/oauthlib/sqlfluff/typeguard runner.sh templating bug); affected evals were re-run against the fixed images. Cooperbench's cargo parser undercounts multi-binary cargo output — corrected via post-eval re-parse for anyhow.</td></tr>
     </table>
   </section>
