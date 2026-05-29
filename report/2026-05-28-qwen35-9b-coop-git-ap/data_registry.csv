@@ -1,0 +1,2 @@
+data_id,transform,source_run,model,agent_framework,setting,n_pairs,n_trajectories,both_pass_rate,per_feature_pass_rate,total_steps,mean_steps_per_pair,mean_msgs_per_pair,storage_path,owner,date,caveats
+qwen35-9b-coop-git-ap-v1,none (raw live run),qwen35-9b-git-coop,openai/Qwen/Qwen3.5-9B,mini_swe_agent,coop (--git),211,422,5.7%,16.0%,54442,258.0,2.44,https://huggingface.co/datasets/CooperBench/qwen9B-git-coop,Arya,2026-05-28,token counts are 0 (model endpoint did not return token usage); cost is $0.00 for same reason

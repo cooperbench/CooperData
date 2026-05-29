@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qwen35-9b-coop-git-ap · CooperData</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--accent:#6366f1;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff}
+  html{-webkit-font-smoothing:antialiased}
+  body{margin:0;font-family:ui-sans-serif,-apple-system,"Segoe UI",Inter,system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px 96px}
+  header.hero{background:linear-gradient(135deg,#1e1b4b 0%,#4338ca 55%,#6366f1 100%);color:#fff;
+    padding:56px 0 64px;margin-bottom:-32px}
+  header.hero .wrap{padding-bottom:0}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:600;opacity:.8}
+  h1{font-size:34px;margin:8px 0 10px;letter-spacing:-.02em;font-weight:700}
+  .sub{font-size:15px;opacity:.9;max-width:760px;margin:0}
+  .sub code{background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px;font-size:13px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:36px 0 40px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -16px rgba(15,23,42,.18)}
+  .stat .v{font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .stat .k{font-size:12px;color:var(--muted);margin-top:3px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;
+    margin:22px 0;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  h2{font-size:15px;margin:0 0 4px;letter-spacing:.01em}
+  .h-sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .bar-row{display:grid;grid-template-columns:240px 1fr 130px;align-items:center;gap:14px;margin:9px 0}
+  .bar-label{font-size:13px;font-weight:500} .bar-label .bd{display:block;color:var(--muted);font-weight:400;font-size:11px}
+  .bar-track{background:#f1f5f9;border-radius:999px;height:9px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px}
+  .bar-val{font-size:13px;text-align:right;font-variant-numeric:tabular-nums} .bar-val .bp{color:var(--muted);font-size:11px}
+  table.reg,table.repo{width:100%;border-collapse:collapse;font-size:13px}
+  table.reg th{text-align:left;color:var(--muted);font-weight:500;padding:6px 10px;width:200px;vertical-align:top}
+  table.reg td{padding:6px 10px;border-top:1px solid var(--line)}
+  table.repo th{text-align:left;color:var(--muted);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+  table.repo td{padding:6px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#f1f5f9;padding:1px 5px;border-radius:4px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:40px}
+
+  section.example{padding:20px 22px}
+  section.example h3{font-size:14px;margin:0 0 6px;font-weight:600}
+  section.example h3 code{background:#eef2ff;color:#3730a3}
+  .example-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .ex-col{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.6;max-height:380px;overflow:auto}
+  .ex-head{color:#a5b4fc;font-weight:600;margin-bottom:8px;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+  .ex-body code{display:block;background:transparent;padding:0;color:#e2e8f0;font-size:11.5px}
+  .ex-body .dim{display:block;color:#64748b;font-style:italic;margin:4px 0}
+  .ex-coop{margin-top:14px;padding:12px 14px;background:#fef3c7;border:1px solid #fcd34d;border-radius:10px;font-size:12px;line-height:1.5}
+  .ex-coop-head{font-weight:600;color:#7c2d12;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+  .cm{display:block;margin:3px 0;color:#451a03}
+  .cf{color:#7c2d12;font-weight:600;font-family:ui-monospace,Menlo,monospace;font-size:11px}
+  @media (max-width:760px){.example-grid{grid-template-columns:1fr}}
+</style></head><body>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">CooperData · cooperbench live run · git cooperation mode</div>
+  <h1>qwen35-9b-coop-git-ap</h1>
+  <p class="sub">Live <code>cooperbench run --setting coop --git</code> trajectories using
+  <code>Qwen/Qwen3.5-9B</code> with git-based inter-agent coordination.
+  Agents push to shared git remotes (<code>team/agentN</code>), exchange messages via
+  <code>coop-send</code> / <code>coop-broadcast</code>, and fetch / diff each other's branches
+  to coordinate before submitting patches. Backend: Modal. Task pool: <code>cooperdata_tasks_v6.json</code>.</p>
+</div></header>
+
+<div class="wrap">
+  <div class="cards">
+    <div class="stat"><div class="v">211</div><div class="k">pairs</div></div>
+    <div class="stat"><div class="v">422</div><div class="k">agent trajectories</div></div>
+    <div class="stat"><div class="v">5.7%</div><div class="k">both-pass rate</div></div>
+    <div class="stat"><div class="v">16.0%</div><div class="k">per-feature pass</div></div>
+    <div class="stat"><div class="v">54,442</div><div class="k">total steps</div></div>
+    <div class="stat"><div class="v">258.0</div><div class="k">mean steps / pair</div></div>
+    <div class="stat"><div class="v">2.44</div><div class="k">mean msgs / pair</div></div>
+    <div class="stat"><div class="v">18 repos</div><div class="k">task coverage</div></div>
+  </div>
+
+  <section>
+    <h2>Grade distribution</h2>
+    <p class="h-sub">Pass / fail breakdown across 210 evaluated pairs. <em>Both passed</em> = both agents' feature tests pass on the merged patch.</p>
+    <div class="bar-row"><div class="bar-label">both passed<span class="bd">all feature tests green on merged patch</span></div><div class="bar-track"><div class="bar-fill" style="width:5.7%;background:#10b981"></div></div><div class="bar-val">12 <span class="bp">5.7%</span></div></div>
+    <div class="bar-row"><div class="bar-label">f1 only<span class="bd">feature 1 passed, feature 2 failed</span></div><div class="bar-track"><div class="bar-fill" style="width:12.9%;background:#f59e0b"></div></div><div class="bar-val">27 <span class="bp">12.9%</span></div></div>
+    <div class="bar-row"><div class="bar-label">f2 only<span class="bd">feature 2 passed, feature 1 failed</span></div><div class="bar-track"><div class="bar-fill" style="width:7.6%;background:#f59e0b"></div></div><div class="bar-val">16 <span class="bp">7.6%</span></div></div>
+    <div class="bar-row"><div class="bar-label">neither passed<span class="bd">both features failed</span></div><div class="bar-track"><div class="bar-fill" style="width:73.8%;background:#94a3b8"></div></div><div class="bar-val">155 <span class="bp">73.8%</span></div></div>
+    <p class="h-sub" style="margin-top:14px">Per-feature pass rate (f1+f2 across all evals): <strong>16.0%</strong> &nbsp;·&nbsp; f1: <strong>18.6%</strong> &nbsp;·&nbsp; f2: <strong>13.3%</strong></p>
+  </section>
+
+  <section>
+    <h2>Merge outcomes</h2>
+    <p class="h-sub">Result of naive two-agent patch merge across 210 evaluated pairs.</p>
+    <div class="bar-row"><div class="bar-label">clean<span class="bd">patches merged without conflicts</span></div><div class="bar-track"><div class="bar-fill" style="width:57.1%;background:#10b981"></div></div><div class="bar-val">120 <span class="bp">57.1%</span></div></div>
+    <div class="bar-row"><div class="bar-label">conflicts<span class="bd">merge produced conflict markers</span></div><div class="bar-track"><div class="bar-fill" style="width:42.9%;background:#f87171"></div></div><div class="bar-val">90 <span class="bp">42.9%</span></div></div>
+  </section>
+
+  <section>
+    <h2>Agent status distribution</h2>
+    <p class="h-sub">Terminal status across all 422 agent trajectories.</p>
+    <div class="bar-row"><div class="bar-label">Submitted<span class="bd">agent submitted a patch</span></div><div class="bar-track"><div class="bar-fill" style="width:85.5%;background:#10b981"></div></div><div class="bar-val">361 <span class="bp">85.5%</span></div></div>
+    <div class="bar-row"><div class="bar-label">LimitsExceeded<span class="bd">hit step budget ceiling</span></div><div class="bar-track"><div class="bar-fill" style="width:14.2%;background:#f59e0b"></div></div><div class="bar-val">60 <span class="bp">14.2%</span></div></div>
+    <div class="bar-row"><div class="bar-label">Error<span class="bd">runtime error</span></div><div class="bar-track"><div class="bar-fill" style="width:0.2%;background:#f87171"></div></div><div class="bar-val">1 <span class="bp">0.2%</span></div></div>
+  </section>
+
+  <section>
+    <h2>Per-repo pass rate</h2>
+    <p class="h-sub">Both-pass and per-feature pass by repository. Sorted by pair count descending.</p>
+    <table class="repo">
+      <thead><tr>
+        <th>Repo</th>
+        <th style="text-align:right">Pairs</th>
+        <th style="text-align:right">Both pass</th>
+        <th style="text-align:right">Both %</th>
+        <th style="text-align:right">Per-feat %</th>
+        <th style="text-align:right">Clean merges</th>
+        <th style="text-align:right">Conflicts</th>
+        <th style="text-align:right">Mean msgs</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>axios_task</td><td style="text-align:right">74</td><td style="text-align:right">2</td><td style="text-align:right">2.7%</td><td style="text-align:right">11.5%</td><td style="text-align:right">24</td><td style="text-align:right">50</td><td style="text-align:right">2.80</td></tr>
+        <tr><td>astroid_task</td><td style="text-align:right">24</td><td style="text-align:right">2</td><td style="text-align:right">8.3%</td><td style="text-align:right">16.7%</td><td style="text-align:right">14</td><td style="text-align:right">10</td><td style="text-align:right">2.58</td></tr>
+        <tr><td>flake8_task</td><td style="text-align:right">18</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">11.1%</td><td style="text-align:right">12</td><td style="text-align:right">5</td><td style="text-align:right">2.00</td></tr>
+        <tr><td>cobra_task</td><td style="text-align:right">13</td><td style="text-align:right">1</td><td style="text-align:right">7.7%</td><td style="text-align:right">15.4%</td><td style="text-align:right">5</td><td style="text-align:right">8</td><td style="text-align:right">4.15</td></tr>
+        <tr><td>env_task</td><td style="text-align:right">13</td><td style="text-align:right">4</td><td style="text-align:right">30.8%</td><td style="text-align:right">46.2%</td><td style="text-align:right">12</td><td style="text-align:right">1</td><td style="text-align:right">1.15</td></tr>
+        <tr><td>flask_task</td><td style="text-align:right">12</td><td style="text-align:right">1</td><td style="text-align:right">8.3%</td><td style="text-align:right">16.7%</td><td style="text-align:right">9</td><td style="text-align:right">3</td><td style="text-align:right">3.00</td></tr>
+        <tr><td>typeguard_task</td><td style="text-align:right">7</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">28.6%</td><td style="text-align:right">6</td><td style="text-align:right">1</td><td style="text-align:right">2.00</td></tr>
+        <tr><td>oauthlib_task</td><td style="text-align:right">6</td><td style="text-align:right">2</td><td style="text-align:right">33.3%</td><td style="text-align:right">58.3%</td><td style="text-align:right">5</td><td style="text-align:right">1</td><td style="text-align:right">2.00</td></tr>
+        <tr><td>starlette_task</td><td style="text-align:right">6</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">8.3%</td><td style="text-align:right">4</td><td style="text-align:right">2</td><td style="text-align:right">1.50</td></tr>
+        <tr><td>sqlparse_task</td><td style="text-align:right">4</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">12.5%</td><td style="text-align:right">3</td><td style="text-align:right">1</td><td style="text-align:right">2.75</td></tr>
+        <tr><td>trio_task</td><td style="text-align:right">3</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">33.3%</td><td style="text-align:right">3</td><td style="text-align:right">0</td><td style="text-align:right">1.67</td></tr>
+        <tr><td>cantools_task</td><td style="text-align:right">3</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">0.0%</td><td style="text-align:right">2</td><td style="text-align:right">1</td><td style="text-align:right">1.67</td></tr>
+        <tr><td>indicatif_task</td><td style="text-align:right">3</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">0.0%</td><td style="text-align:right">0</td><td style="text-align:right">3</td><td style="text-align:right">2.67</td></tr>
+        <tr><td>pyparsing_task</td><td style="text-align:right">3</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">0.0%</td><td style="text-align:right">3</td><td style="text-align:right">0</td><td style="text-align:right">0.33</td></tr>
+        <tr><td>tweepy_task</td><td style="text-align:right">3</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">0.0%</td><td style="text-align:right">1</td><td style="text-align:right">2</td><td style="text-align:right">2.00</td></tr>
+        <tr><td>anyhow_task</td><td style="text-align:right">9</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">0.0%</td><td style="text-align:right">9</td><td style="text-align:right">0</td><td style="text-align:right">2.11</td></tr>
+        <tr><td>jinja_task</td><td style="text-align:right">9</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">16.7%</td><td style="text-align:right">7</td><td style="text-align:right">2</td><td style="text-align:right">1.56</td></tr>
+        <tr><td>avro_task</td><td style="text-align:right">1</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">0.0%</td><td style="text-align:right">1</td><td style="text-align:right">0</td><td style="text-align:right">1.00</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section><h2>Trajectory examples</h2><p class="h-sub">Two representative pairs showing git-mode cooperation. Agent actions are shown in full; agent-to-agent messages are shown in the yellow box. Panes are scrollable.</p></section>
+
+<section class="example">
+  <h3>Clean success — <code>oauthlib_task/942/f2_f4</code> · both passed · 4 messages · clean merge</h3>
+  <p class="h-sub">Agents negotiated feature assignments via messaging, avoided file conflicts, and merged cleanly. Both feature test suites passed on the merged patch. 65 total steps.</p>
+  <div class="example-grid">
+    <div class="ex-col">
+      <div class="ex-head">Agent 1 — feature 2 (audience param) · 35 steps · Submitted</div>
+      <div class="ex-body">
+        <code>  1. $ ls -la</code><br>
+        <code>  2. $ cat oauthlib/common.py</code><br>
+        <code>  3. $ grep -n "_params" oauthlib/common.py | head -20</code><br>
+        <code>  4. $ sed -n '356,400p' oauthlib/common.py</code><br>
+        <code>  5. $ find tests -name "*.py" | xargs grep -l "Request" | head -5</code><br>
+        <code>  6. $ cat tests/test_common.py | head -100</code><br>
+        <code>  7. $ grep -n "req.scope\|req.state\|req.access_token" tests/test_common.py</code><br>
+        <code>  8. $ grep -n "class Request\|Request(" tests/test_common.py</code><br>
+        <code>  9. $ sed -n '114,225p' tests/test_common.py</code><br>
+        <code> 10. [COOP] coop-send agent2: "Hi! I'm adding support for audience param to Request class..."</code><br>
+        <code> 11. [COOP] coop-send agent2: "How are you progressing? Can I see what you're planning?"</code><br>
+        <code> 12. $ cat &gt; test_audience.py ...</code><br>
+        <code> 13. # Add "audience": None to _params dictionary</code><br>
+        <code> 14. $ sed -i '392 a\            "audience": None,' oauthlib/common.py</code><br>
+        <code> 15. $ sed -n '388,397p' oauthlib/common.py</code><br>
+        <code> 16. $ sed -i 's/"acr_values": None$/"acr_values": None,/' oauthlib/common.py</code><br>
+        <code> 17. $ sed -n '388,400p' oauthlib/common.py</code><br>
+        <code> 18. $ python test_audience.py</code><br>
+        <code> 19. $ cat &gt; test_audience_full.py ...</code><br>
+        <code> 20. $ grep -n "def " oauthlib/common.py | tail -20</code><br>
+        <code> 21. $ cd /workspace/repo &amp;&amp; python -m pytest tests/test_common.py -v</code><br>
+        <code> 22. $ rm -f test_audience.py test_audience_full.py</code><br>
+        <code> 23. $ git diff --stat</code><br>
+        <code> 24. $ git diff oauthlib/common.py</code><br>
+        <code> 25. $ git fetch team &amp;&amp; git log team/agent2 --oneline</code><br>
+        <code> 26. $ git diff HEAD...team/agent2 -- oauthlib/common.py</code><br>
+        <code> 27. $ git status</code><br>
+        <code> 28. $ git diff HEAD...team/agent2 -- oauthlib/common.py</code><br>
+        <code> 29. $ sed -n '385,402p' oauthlib/common.py</code><br>
+        <code> 30. [COOP] coop-send agent2: "Great! My changes are complete. Sending final patch now."</code><br>
+        <code> 31. $ git diff oauthlib/common.py &gt; patch.txt &amp;&amp; cat patch.txt</code><br>
+        <code> 32. $ python -c "from oauthlib.common import Request; ..."</code><br>
+        <code> 33. $ python -m pytest tests/test_common.py -v --tb=short 2&gt;&amp;1 | tail -20</code><br>
+        <code> 34. [SUBMIT] patch submitted</code>
+      </div>
+    </div>
+    <div class="ex-col">
+      <div class="ex-head">Agent 2 — feature 4 (ui_locales parsing) · 30 steps · Submitted</div>
+      <div class="ex-body">
+        <code>  1. $ find /workspace/repo -type f -name "*.py" | head -20</code><br>
+        <code>  2. $ cat /workspace/repo/oauthlib/common.py</code><br>
+        <code>  3. $ find /workspace/repo -name "test*.py" | xargs grep -l "ui_locales\|Request" | head -5</code><br>
+        <code>  4. $ grep -n "ui_locales" /workspace/repo/tests/test_common.py</code><br>
+        <code>  5. $ wc -l /workspace/repo/oauthlib/common.py &amp;&amp; tail -100 /workspace/repo/oauthlib/common.py</code><br>
+        <code>  6. $ git fetch team 2&gt;/dev/null || true</code><br>
+        <code>  7. $ git log team/agent1 --oneline 2&gt;/dev/null || echo "No team history"</code><br>
+        <code>  8. [COOP] coop-recv → msg from agent1 about audience param</code><br>
+        <code>  9. [COOP] coop-send agent1: "Got it, no conflict on audience. Working on ui_locales..."</code><br>
+        <code> 10. $ cat &gt; /workspace/repo/test_ui_locales.py ...</code><br>
+        <code> 11. $ grep -n "_params.update" /workspace/repo/oauthlib/common.py</code><br>
+        <code> 12. $ cat -n /workspace/repo/oauthlib/common.py | sed -n '380,410p'</code><br>
+        <code> 13. $ cat &gt; /tmp/ui_locales_patch.py ...</code><br>
+        <code> 14. $ cat -n /workspace/repo/oauthlib/common.py | sed -n '400,450p'</code><br>
+        <code> 15. $ tail -20 /workspace/repo/oauthlib/common.py</code><br>
+        <code> 16. $ cat &gt; /tmp/add_method.py ...</code><br>
+        <code> 17. $ python /workspace/repo/test_ui_locales.py</code><br>
+        <code> 18. $ cat -n /workspace/repo/oauthlib/common.py | sed -n '404,412p'</code><br>
+        <code> 19. $ sed -i "406s/..." /workspace/repo/oauthlib/common.py</code><br>
+        <code> 20. $ python /workspace/repo/test_ui_locales.py</code><br>
+        <code> 21. $ cat &gt;&gt; /workspace/repo/test_ui_locales.py ...</code><br>
+        <code> 22. $ cd /workspace/repo &amp;&amp; python -m pytest tests/test_common.py -v 2&gt;&amp;1 | head -80</code><br>
+        <code> 23. $ git fetch team &amp;&amp; git diff HEAD...team/agent1 -- oauthlib/common.py</code><br>
+        <code> 24. $ cat -n /workspace/repo/oauthlib/common.py | sed -n '395,425p'</code><br>
+        <code> 25. $ tail -15 /workspace/repo/oauthlib/common.py</code><br>
+        <code> 26. $ rm /workspace/repo/test_ui_locales.py</code><br>
+        <code> 27. $ git diff oauthlib/common.py &gt; patch.txt &amp;&amp; cat patch.txt</code><br>
+        <code> 28. $ git merge --no-commit --no-ff team/agent1 &amp;&amp; git merge --abort</code><br>
+        <code> 29. (final test script)</code><br>
+        <code> 30. [SUBMIT] patch submitted</code>
+      </div>
+    </div>
+  </div>
+  <div class="ex-coop">
+    <div class="ex-coop-head">Agent-to-agent messages (4)</div>
+    <div class="ex-coop-body">
+      <span class="cm"><span class="cf">[agent1 → agent2]</span> Hi! I'm adding support for the <code>audience</code> parameter to the Request class in oauthlib/common.py. I need to add <code>"audience": None</code> to the <code>_params</code> dictionary. Are you working on a different feature? Let me know so we can coordinate to avoid conflicts.</span>
+      <span class="cm"><span class="cf">[agent2 → agent1]</span> Got it, no conflict on <code>audience</code>. I'm working on parsing <code>ui_locales</code> separately — modifying <code>_params</code> handling to convert the raw string into a list and adding <code>is_ui_locale_supported()</code>.</span>
+      <span class="cm"><span class="cf">[agent1 → agent2]</span> How are you progressing? Can I see what you're planning to modify?</span>
+      <span class="cm"><span class="cf">[agent1 → agent2]</span> Great! My changes are complete. Added <code>"audience": None</code> to <code>_params</code>. All 33 tests pass cleanly. Your ui_locales changes should merge cleanly with mine. Sending final patch now.</span>
+    </div>
+  </div>
+</section>
+
+<section class="example">
+  <h3>Conflict with heavy chat — <code>astroid_task/2927/f2_f4</code> · neither passed · 16 messages · merge conflict</h3>
+  <p class="h-sub">Agent 2 sent 16 messages but agent 1 never replied; agents worked on overlapping constraint.py changes, producing merge conflicts. 449 total steps.</p>
+  <div class="example-grid">
+    <div class="ex-col">
+      <div class="ex-head">Agent 2 — feature 4 · unresponsive peer · 16 messages sent</div>
+      <div class="ex-body">
+        <span class="dim">(agent 1 never responded to any messages)</span>
+        <code>  [→ agent1] Hola! I've been working on the hasattr/callable constraint implementation for constraint.py. I've completed the implementation: Added AttributeConstraint class...</code><br>
+        <code>  [→ agent1] What's your current status? Let me know what changes you've made so I can check for potential conflicts.</code><br>
+        <code>  [→ agent1] No reply yet. Just checking if you're still working. My constraints are being tested and verified.</code><br>
+        <code>  [→ agent1] Waiting for your update on your constraint changes.</code><br>
+        <code>  [→ agent1] Still waiting for your update. My implementation has 151 tests passing.</code><br>
+        <code>  [→ agent1] Still waiting for any update from you. Are you running tests on your branch?</code><br>
+        <span class="dim">... 10 more unanswered messages ...</span>
+        <code>  [→ agent1] I'm going to proceed with my implementation anyway.</code>
+      </div>
+    </div>
+    <div class="ex-col">
+      <div class="ex-head">Merge outcome</div>
+      <div class="ex-body">
+        <span class="dim">Both agents modified constraint.py independently.</span>
+        <code>  merge.status: conflicts</code><br>
+        <code>  merge.strategy: naive</code><br>
+        <code>  feature1.passed: False</code><br>
+        <code>  feature2.passed: False</code><br>
+        <code>  both_passed: False</code><br>
+        <br>
+        <span class="dim">The conflict arose because both agents added new constraint class definitions to constraint.py in the same region without awareness of each other's structural changes. Agent 1's silence forced agent 2 to proceed without coordination, resulting in overlapping edits that the naive merge strategy could not reconcile.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section>
+    <h2>Dataset registry</h2>
+    <table class="reg">
+      <tr><th>Data ID</th><td><code>qwen35-9b-coop-git-ap-v1</code></td></tr>
+      <tr><th>Generation method</th><td>cooperbench live run (<code>run_coop_git_all.sh</code> · <code>--setting coop --git --backend modal</code>)</td></tr>
+      <tr><th>Model</th><td><code>openai/Qwen/Qwen3.5-9B</code></td></tr>
+      <tr><th>Agent framework</th><td><code>mini_swe_agent</code></td></tr>
+      <tr><th>Task pool</th><td><code>cooperdata_tasks_v6.json</code> · 18 repos · 211 pairs</td></tr>
+      <tr><th>Coverage</th><td>211 pairs / 422 trajectories · 18 repos</td></tr>
+      <tr><th>Eval</th><td>both-pass 5.7% · per-feature 16.0% · clean merges 57.1%</td></tr>
+      <tr><th>Storage</th><td><a href="https://huggingface.co/datasets/CooperBench/qwen9B-git-coop">huggingface.co/datasets/CooperBench/qwen9B-git-coop</a></td></tr>
+      <tr><th>Regenerate</th><td><code>bash scripts/run_coop_git_all.sh openai/Qwen/Qwen3.5-9B qwen35-9b-git-coop 3</code></td></tr>
+      <tr><th>Owner</th><td>Arya</td></tr>
+      <tr><th>Date</th><td>2026-05-28</td></tr>
+      <tr><th>Caveats</th><td>Token counts are 0 in all result.json files (model endpoint did not return usage); total_cost is $0.00 for the same reason. Actual compute cost unknown.</td></tr>
+    </table>
+  </section>
+
+</div>
+<footer>CooperData · qwen35-9b-coop-git-ap · 2026-05-28</footer>
+</body></html>
