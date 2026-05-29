@@ -1,0 +1,8 @@
+a1_status,a2_status,count
+applied,applied,175
+applied,skipped,83
+skipped,applied,60
+skipped,skipped,42
+failed,applied,4
+failed,skipped,2
+unknown,unknown,2
