@@ -1,0 +1,7 @@
+setting,grade,count,total
+coop,both,19,368
+coop,exactly_one,97,368
+coop,neither,252,368
+solo,both,57,368
+solo,exactly_one,70,368
+solo,neither,241,368
