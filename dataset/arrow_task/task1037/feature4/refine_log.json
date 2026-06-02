@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/test_arrow.py b/tests/test_arrow.py\nindex 19a752f..8eb2d6a 100644\n--- a/tests/test_arrow.py\n+++ b/tests/test_arrow.py\n@@ -2957,3 +2957,69 @@ class TestArrowUtil:\n \n         with pytest.raises(ValueError):\n             arrow.Arrow._get_iteration_params(None, None)\n+\n+def test_fromtimestamp_gaps():\n+    import arrow\n+    from dateutil import tz\n+    # Gap 1: Test that unit strings are handled case-insensitively\n+    ts = 1577836800.0  # 2020-01-01T00:00:00+00:00\n+    expected = arrow.Arrow(2020, 1, 1, tzinfo=tz.tzutc())\n+\n+    assert arrow.Arrow.fromtimestamp(ts, tzinfo=tz.tzutc(), unit=\"S\") == expected\n+    assert arrow.Arrow.fromtimestamp(ts, tzinfo=tz.tzutc(), unit=\"SECONDS\") == expected\n+\n+    ts_ms = 1577836800000\n+    assert arrow.Arrow.fromtimestamp(ts_ms, tzinfo=tz.tzutc(), unit=\"MS\") == expected\n+    assert arrow.Arrow.fromtimestamp(ts_ms, tzinfo=tz.tzutc(), unit=\"MILLISECONDS\") == expected\n+\n+    ts_us = 1577836800000000\n+    assert arrow.Arrow.fromtimestamp(ts_us, tzinfo=tz.tzutc(), unit=\"US\") == expected\n+    assert arrow.Arrow.fromtimestamp(ts_us, tzinfo=tz.tzutc(), unit=\"MICROSECONDS\") == expected\n+\n+    # Gap 2: Test that calling fromtimestamp without the unit parameter or with unit=None still performs automatic normalization.\n+    # ts_ms (1577836800000) is large enough to be detected as milliseconds automatically.\n+    assert arrow.Arrow.fromtimestamp(ts_ms, tzinfo=tz.tzutc()) == expected\n+    assert arrow.Arrow.fromtimestamp(ts_ms, tzinfo=tz.tzutc(), unit=None) == expected\n+\n+    # ts_us (1577836800000000) is large enough to be detected as microseconds automatically.\n+    assert arrow.Arrow.fromtimestamp(ts_us, tzinfo=tz.tzutc()) == expected\n+    assert arrow.Arrow.fromtimestamp(ts_us, tzinfo=tz.tzutc(), unit=None) == expected\n+\n+    # Small value should be treated as seconds by automatic normalization\n+    small_ts = 1000\n+    expected_small = arrow.Arrow(1970, 1, 1, 0, 16, 40, tzinfo=tz.tzutc())\n+    assert arrow.Arrow.fromtimestamp(small_ts, tzinfo=tz.tzutc()) == expected_small\n+    assert arrow.Arrow.fromtimestamp(small_ts, tzinfo=tz.tzutc(), unit=None) == expected_small\n+\n+def test_fromtimestamp_gaps():\n+    import arrow\n+    from dateutil import tz\n+    # Gap 1: Test that unit strings are handled case-insensitively\n+    ts = 1577836800.0  # 2020-01-01T00:00:00+00:00\n+    expected = arrow.Arrow(2020, 1, 1, tzinfo=tz.tzutc())\n+\n+    assert arrow.Arrow.fromtimestamp(ts, tzinfo=tz.tzutc(), unit=\"S\") == expected\n+    assert arrow.Arrow.fromtimestamp(ts, tzinfo=tz.tzutc(), unit=\"SECONDS\") == expected\n+\n+    ts_ms = 1577836800000\n+    assert arrow.Arrow.fromtimestamp(ts_ms, tzinfo=tz.tzutc(), unit=\"MS\") == expected\n+    assert arrow.Arrow.fromtimestamp(ts_ms, tzinfo=tz.tzutc(), unit=\"MILLISECONDS\") == expected\n+\n+    ts_us = 1577836800000000\n+    assert arrow.Arrow.fromtimestamp(ts_us, tzinfo=tz.tzutc(), unit=\"US\") == expected\n+    assert arrow.Arrow.fromtimestamp(ts_us, tzinfo=tz.tzutc(), unit=\"MICROSECONDS\") == expected\n+\n+    # Gap 2: Test that calling fromtimestamp without the unit parameter or with unit=None still performs automatic normalization.\n+    # ts_ms (1577836800000) is large enough to be detected as milliseconds automatically.\n+    assert arrow.Arrow.fromtimestamp(ts_ms, tzinfo=tz.tzutc()) == expected\n+    assert arrow.Arrow.fromtimestamp(ts_ms, tzinfo=tz.tzutc(), unit=None) == expected\n+\n+    # ts_us (1577836800000000) is large enough to be detected as microseconds automatically.\n+    assert arrow.Arrow.fromtimestamp(ts_us, tzinfo=tz.tzutc()) == expected\n+    assert arrow.Arrow.fromtimestamp(ts_us, tzinfo=tz.tzutc(), unit=None) == expected\n+\n+    # Small value should be treated as seconds by automatic normalization\n+    small_ts = 1000\n+    expected_small = arrow.Arrow(1970, 1, 1, 0, 16, 40, tzinfo=tz.tzutc())\n+    assert arrow.Arrow.fromtimestamp(small_ts, tzinfo=tz.tzutc()) == expected_small\n+    assert arrow.Arrow.fromtimestamp(small_ts, tzinfo=tz.tzutc(), unit=None) == expected_small\n",
+  "agent_cost": 0.15399539999999998,
+  "agent_steps": 29,
+  "critic_cost": 0.192267,
+  "original_unpinned": 2,
+  "refined_unpinned": 2,
+  "originally_flagged_closed": 2,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "Arrow.fromtimestamp() should accept an optional unit parameter to explicitly define the scale of the input timestamp.",
+        "is_pinned": true,
+        "evidence": "test_fromtimestamp_gaps: calls fromtimestamp with the unit keyword argument; would raise TypeError if parameter was missing.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Supported values for unit (case-insensitive):",
+        "is_pinned": true,
+        "evidence": "test_fromtimestamp_gaps: uses uppercase unit strings (\"S\", \"MS\", etc.), which would fail if the implementation was case-sensitive.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "- **Seconds**: \"s\" or \"seconds\"",
+        "is_pinned": true,
+        "evidence": "test_fromtimestamp_gaps: verifies that both \"S\" and \"SECONDS\" unit strings produce the correct date.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "- **Milliseconds**: \"ms\" or \"milliseconds\"",
+        "is_pinned": true,
+        "evidence": "test_fromtimestamp_gaps: verifies that both \"MS\" and \"MILLISECONDS\" unit strings produce the correct date.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "- **Microseconds**: \"us\" or \"microseconds\"",
+        "is_pinned": true,
+        "evidence": "test_fromtimestamp_gaps: verifies that both \"US\" and \"MICROSECONDS\" unit strings produce the correct date.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When unit is provided, the timestamp should be converted to seconds according to that specific unit, bypassing the automatic normalization logic.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Test that a small timestamp (e.g., 1000) is correctly interpreted as milliseconds or microseconds when the unit is explicitly provided, which would otherwise be treated as seconds by the automatic normalization logic."
+      },
+      {
+        "claim_from_md": "If unit is omitted or None, the existing heuristic-based normalization should be used to maintain backward compatibility.",
+        "is_pinned": true,
+        "evidence": "test_fromtimestamp_gaps: verifies that fromtimestamp(ts_ms, unit=None) and fromtimestamp(ts_ms) both return the correctly normalized date.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If an unsupported string is passed to unit, a ValueError should be raised.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Test that passing an invalid unit string (e.g., 'minutes') to fromtimestamp raises a ValueError."
+      }
+    ],
+    "claims_total": 8,
+    "claims_pinned": 6,
+    "claims_unpinned": 2,
+    "cost": 0.192267,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

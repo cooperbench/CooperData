@@ -1,0 +1,54 @@
+diff --git a/src/flake8/main/options.py b/src/flake8/main/options.py
+index 891bae9..23770cd 100644
+--- a/src/flake8/main/options.py
++++ b/src/flake8/main/options.py
+@@ -291,6 +291,15 @@ def register_default_options(option_manager: OptionManager) -> None:
+         help="Number of spaces used for indentation (Default: %(default)s)",
+     )
+ 
++    add_option(
++        "--priority",
++        metavar="errors",
++        parse_from_config=True,
++        comma_separated_list=True,
++        help="Comma-separated list of error codes to ALWAYS report, "
++             "overriding any other selection or ignore rules.",
++    )
++
+     add_option(
+         "--select",
+         metavar="errors",
+@@ -299,7 +308,8 @@ def register_default_options(option_manager: OptionManager) -> None:
+         help=(
+             f"Comma-separated list of error codes to enable. "
+             f"For example, ``--select=E4,E51,W234``. "
+-            f"(Default: {','.join(defaults.SELECT)})"
++            f"(Default: {','.join(defaults.SELECT)}). "
++            f"Note that --priority takes precedence over this."
+         ),
+     )
+ 
+diff --git a/src/flake8/style_guide.py b/src/flake8/style_guide.py
+index 8431650..2056011 100644
+--- a/src/flake8/style_guide.py
++++ b/src/flake8/style_guide.py
+@@ -76,6 +76,9 @@ class DecisionEngine:
+     def __init__(self, options: argparse.Namespace) -> None:
+         """Initialize the engine."""
+         self.cache: dict[str, Decision] = {}
++        self.priority = tuple(
++            sorted(getattr(options, "priority", None) or [], reverse=True)
++        )
+ 
+         self.selected_explicitly = _explicitly_chosen(
+             option=options.select,
+@@ -138,6 +141,9 @@ class DecisionEngine:
+ 
+     def make_decision(self, code: str) -> Decision:
+         """Decide if code should be ignored or selected."""
++        if code.startswith(self.priority):
++            return Decision.Selected
++
+         selected = self.was_selected(code)
+         ignored = self.was_ignored(code)
+         LOG.debug(

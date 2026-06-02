@@ -1,0 +1,207 @@
+{
+  "task": "oauthlib_task/task938",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 39,
+      "test_lines": 50,
+      "files_modified": [
+        "CHANGELOG.rst",
+        "oauthlib/oauth1/rfc5849/endpoints/access_token.py",
+        "oauthlib/oauth1/rfc5849/errors.py"
+      ],
+      "description": "**Title**: Fix typos in OAuth 1.0 rfc5849\n\nInternal documentation and comments in the OAuth 1.0 rfc5849 implementation should be corrected for typographical errors.\n\nIn `oauthlib/oauth1/rfc5849/endpoints/access_token.py`, the comment within `validate_access_token_request` regarding verifier enumerat\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 105,
+      "test_lines": 150,
+      "files_modified": [
+        "oauthlib/oauth1/rfc5849/endpoints/access_token.py",
+        "oauthlib/oauth1/rfc5849/errors.py",
+        "oauthlib/oauth1/rfc5849/request_validator.py"
+      ],
+      "description": "**Title**: AccessTokenEndpoint should validate signature methods\n\nCurrently, the OAuth 1.0 Access Token endpoint validates the request signature but does not provide a dedicated mechanism to reject specific signature methods (e.g., rejecting `PLAINTEXT` or `HMAC-SHA1` in favor of `RSA-SHA256`) befor\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 211,
+      "test_lines": 184,
+      "files_modified": [
+        "apply_changes.py",
+        "oauthlib/oauth1/rfc5849/endpoints/access_token.py",
+        "oauthlib/oauth1/rfc5849/errors.py",
+        "oauthlib/oauth1/rfc5849/request_validator.py"
+      ],
+      "description": "**Title**: Add custom validation hooks and extra response data to OAuth1 AccessTokenEndpoint\n\nThe OAuth1 `AccessTokenEndpoint` currently lacks hooks for performing custom request validation or appending additional metadata to success and error responses. This makes it difficult to implement site-spe\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 89,
+      "test_lines": 47,
+      "files_modified": [
+        "oauthlib/oauth1/rfc5849/endpoints/access_token.py",
+        "oauthlib/oauth1/rfc5849/errors.py",
+        "oauthlib/oauth1/rfc5849/request_validator.py"
+      ],
+      "description": "**Title**: Support request token expiry validation in OAuth1 AccessTokenEndpoint\n\nCurrently, OAuth1 request tokens do not have a built-in mechanism for expiry validation during the exchange for an access token. To support this, the `RequestValidator` should be extended with a new property `enforce_r\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-01T01:33:00",
+      "cost": 0.2265087999999999,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target oauthlib/oauth1/rfc5849/endpoints/access_token.py and oauthlib/oauth1/rfc5849/errors.py. Implement additional validation or logic changes in the AccessTokenEndpoint class, specifically around how request parameters are processed or how errors are raised.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-01T01:42:15",
+      "cost": 0.17350584999999996,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target oauthlib/oauth1/rfc5849/endpoints/access_token.py and oauthlib/oauth1/rfc5849/errors.py. Modify the create_access_token_response method in AccessTokenEndpoint to include additional metadata in the response or change how specific OAuth1 errors are instantiated and returned. This should overlap with the validation logic introduced in feature 2.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-01T01:52:16",
+      "cost": 0.007886500000000001,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"trivial\",\n      \"justification\": \"Both features fix the same typos in comments and docstrings, resulting in superficial line-based conflicts without functional overlap.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"trivial\",\n      \"justification\": \"The conflict is limited to documentation and comment typo fixes on the same lines, requiring no understanding of feature intent to resolve.\"\n    },\n    {\n      \"f1\": 2,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features extend the AccessTokenEndpoint validation logic by adding new checks that must be integrated into the same constant-time validation flow and shared log dictionary.\"\n    }\n  ],\n  \"overall\": \"The benchmark contains one high-quality rich coordination pair (f2-f3) and two trivial pairs involving simple typo fixes (f1).\",\n  \"suggestion\": \"Replace Feature 1 with a functional requirement that modifies the AccessTokenEndpoint or RequestValidator logic to ensure all pairs require semantic coordination.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-01T01:52:28",
+      "cost": 0.1250838,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 3,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target oauthlib/oauth1/rfc5849/endpoints/access_token.py and oauthlib/oauth1/rfc5849/request_validator.py. Implement a mandatory check for a new security parameter (e.g., oauth_session_handle or a custom timestamp window) in validate_access_token_request. This should require updating the validation logic in AccessTokenEndpoint to handle new error types and potentially modify the response structure, creating semantic overlap with the signature validation in f2 and the custom hooks in f3.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-01T02:02:14",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.5410573999999999,
+  "consecutive_failures": 0,
+  "final_feature_count": 4,
+  "conflict_pairs": 6,
+  "total_pairs": 6
+}

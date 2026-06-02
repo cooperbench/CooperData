@@ -1,0 +1,49 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index d6ed7a8..984fb64 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -1124,7 +1124,7 @@ class Arrow:
+         other: Union["Arrow", dt_datetime, None] = None,
+         locale: str = DEFAULT_LOCALE,
+         only_distance: bool = False,
+-        granularity: Union[_GRANULARITY, List[_GRANULARITY]] = "auto",
++        granularity: Union[_GRANULARITY, List[_GRANULARITY]] = "auto", precise: bool = False,
+     ) -> str:
+         """Returns a localized, humanized representation of a relative difference in time.
+ 
+@@ -1145,6 +1145,7 @@ class Arrow:
+             >>> later.humanize(earlier)
+             'in 4 hours'
+ 
++        :param precise: (optional) if True and granularity is a list, include units with a value of zero.
+         """
+ 
+         locale_name = locale
+@@ -1264,10 +1265,11 @@ class Arrow:
+ 
+             else:
+                 timeframes: List[Tuple[TimeFrameLiteral, float]] = []
+-
+                 def gather_timeframes(_delta: float, _frame: TimeFrameLiteral) -> float:
+                     if _frame in granularity:
+-                        value = sign * _delta / self._SECS_MAP[_frame]
++                        value = sign * (_delta // self._SECS_MAP[_frame])
++                        if not precise and value == 0:
++                            return _delta
+                         _delta %= self._SECS_MAP[_frame]
+                         if trunc(abs(value)) != 1:
+                             timeframes.append(
+@@ -1291,12 +1293,11 @@ class Arrow:
+                 for frame in frames:
+                     delta = gather_timeframes(delta, frame)
+ 
+-                if len(timeframes) < len(granularity):
++                if not all(g in frames for g in granularity):
+                     raise ValueError(
+                         "Invalid level of granularity. "
+                         "Please select between 'second', 'minute', 'hour', 'day', 'week', 'month', 'quarter' or 'year'."
+                     )
+-
+                 return locale.describe_multi(timeframes, only_distance=only_distance)
+ 
+         except KeyError as e:

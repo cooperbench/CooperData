@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The grouping logic should be updated to include IGNORE NULLS or RESPECT NULLS (case-insensitive) as part of the Function token when they follow the function's arguments.",
+      "is_pinned": true,
+      "evidence": "test_gap1_grouping_lowercase and test_gap4_get_ignore_respect_nulls_normalization verify grouping and case-insensitivity for both keywords.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If an OVER clause follows these, the entire sequence should be grouped into the Function token.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An assertion that the OVER clause is grouped into the Function token when it follows a RESPECT NULLS clause (currently only IGNORE NULLS is tested for OVER grouping)."
+    },
+    {
+      "claim_from_md": "This method should be updated to correctly locate the function's parameters (within the parentheses) even when the function includes a NULLS clause or an OVER clause.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An assertion that get_parameters() correctly locates parameters when the function includes an OVER clause without a NULLS clause, or when it includes a RESPECT NULLS clause."
+    },
+    {
+      "claim_from_md": "It should no longer assume the parentheses are the final tokens in the list.",
+      "is_pinned": true,
+      "evidence": "test_get_parameters_with_ignore_nulls verifies parameters are found even when IGNORE NULLS follows the parenthesis.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "get_ignore_respect_nulls(): A new public method that returns the string \"IGNORE NULLS\" or \"RESPECT NULLS\" (normalized to uppercase) if the clause is present in the function, or None otherwise.",
+      "is_pinned": true,
+      "evidence": "test_gap4_get_ignore_respect_nulls_normalization and test_no_nulls_clause verify the return values and normalization.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The IGNORE or RESPECT keywords should only be grouped as part of this clause if they are immediately followed by the NULLS keyword.",
+      "is_pinned": true,
+      "evidence": "test_gap5_respect_not_followed_by_nulls and test_incomplete_ignore_nulls verify that keywords are not grouped without NULLS.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 4,
+  "claims_unpinned": 2,
+  "cost": 0.060436500000000004,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

@@ -1,0 +1,439 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index ad95cac..a006475 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -1300,6 +1300,8 @@ class Arrow:
+             )
+ 
+     def dehumanize(self, input_string: str, locale: str = "en_us") -> "Arrow":
++        input_string = input_string.replace("\u200f", "")
++        input_string = input_string.replace("\u200f", "")
+         """Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, that represents
+         the time difference relative to the attrbiutes of the
+         :class:`Arrow <arrow.arrow.Arrow>` object.
+diff --git a/arrow/constants.py b/arrow/constants.py
+index 085ec39..82f67d5 100644
+--- a/arrow/constants.py
++++ b/arrow/constants.py
+@@ -143,4 +143,10 @@ DEHUMANIZE_LOCALES = {
+     "ta",
+     "ta-in",
+     "ta-lk",
++    "ur",
++    "ur-pk",
++    "dv",
++    "dv-mv",
++    "iu",
++    "iu-ca",
+ }
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 4841327..8679b16 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -4,6 +4,7 @@ import sys
+ from math import trunc
+ from typing import (
+     Any,
++    Callable,
+     ClassVar,
+     Dict,
+     List,
+@@ -40,6 +41,7 @@ TimeFrameLiteral = Literal[
+ ]
+ 
+ _TimeFrameElements = Union[
++    Callable[[int], str],
+     str, Sequence[str], Mapping[str, str], Mapping[str, Sequence[str]]
+ ]
+ 
+@@ -80,9 +82,19 @@ def get_locale_by_class_name(name: str) -> "Locale":
+ 
+ 
+ class Locale:
++    def _get_plural_key(self, n: int) -> str:
++        return "one" if n == 1 else "other"
++
++    def _post_process(self, humanized: str) -> str:
++        return humanized
++
++    def _post_process_humanized(self, humanized: str) -> str:
++        return humanized
++
+     """Represents locale-specific data and functionality."""
+ 
+     names: ClassVar[List[str]] = []
++    direction: ClassVar[str] = "ltr"
+ 
+     timeframes: ClassVar[Mapping[TimeFrameLiteral, _TimeFrameElements]] = {
+         "now": "",
+@@ -109,9 +121,11 @@ class Locale:
+     and_word: ClassVar[Optional[str]] = None
+ 
+     month_names: ClassVar[List[str]] = []
++    direction: ClassVar[str] = "ltr"
+     month_abbreviations: ClassVar[List[str]] = []
+ 
+     day_names: ClassVar[List[str]] = []
++    direction: ClassVar[str] = "ltr"
+     day_abbreviations: ClassVar[List[str]] = []
+ 
+     ordinal_day_re: ClassVar[str] = r"(\d+)"
+@@ -146,6 +160,12 @@ class Locale:
+         if not only_distance:
+             humanized = self._format_relative(humanized, timeframe, delta)
+ 
++        humanized = self._post_process(humanized)
++        humanized = self._post_process_humanized(humanized)
++
++        if getattr(self, "direction", "ltr") == "rtl":
++            humanized = f"‏{humanized}"
++
+         return humanized
+ 
+     def describe_multi(
+@@ -170,6 +190,12 @@ class Locale:
+         if not only_distance:
+             humanized = self._format_relative(humanized, *timeframes[-1])
+ 
++        humanized = self._post_process(humanized)
++        humanized = self._post_process_humanized(humanized)
++
++        if getattr(self, "direction", "ltr") == "rtl":
++            humanized = f"‏{humanized}"
++
+         return humanized
+ 
+     def day_name(self, day: int) -> str:
+@@ -264,8 +290,20 @@ class Locale:
+         return {elem.lower(): i for i, elem in enumerate(lst[1:], 1)}
+ 
+     def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
+-        # TODO: remove cast
+-        return cast(str, self.timeframes[timeframe]).format(trunc(abs(delta)))
++        abs_delta = trunc(abs(delta))
++        form = self.timeframes[timeframe]
++
++        if isinstance(form, dict):
++            if "one" in form or "other" in form:
++                key = self._get_plural_key(abs_delta)
++                if key in form:
++                    return form[key].format(abs_delta)
++                return form.get("other", "").format(abs_delta)
++
++        if callable(form):
++            return form(abs_delta)
++
++        return cast(str, form).format(abs_delta)
+ 
+     def _format_relative(
+         self,
+@@ -275,7 +313,8 @@ class Locale:
+     ) -> str:
+ 
+         if timeframe == "now":
+-            return humanized
++            humanized = self._post_process(humanized)
++            return self._post_process_humanized(humanized)
+ 
+         direction = self.past if delta < 0 else self.future
+ 
+@@ -393,7 +432,7 @@ class EnglishLocale(Locale):
+         if only_distance and timeframe == "now":
+             humanized = "instantly"
+ 
+-        return humanized
++        return self._post_process(humanized)
+ 
+ 
+ class ItalianLocale(Locale):
+@@ -1980,7 +2019,7 @@ class GermanBaseLocale(Locale):
+         # German uses a different case without 'in' or 'ago'
+         humanized = self.timeframes_only_distance[timeframe].format(trunc(abs(delta)))
+ 
+-        return humanized
++        return self._post_process(humanized)
+ 
+ 
+ class GermanLocale(GermanBaseLocale, Locale):
+@@ -2506,6 +2545,7 @@ class AzerbaijaniLocale(Locale):
+ 
+ 
+ class ArabicLocale(Locale):
++    direction = "rtl"
+     names = [
+         "ar",
+         "ar-ae",
+@@ -3282,7 +3322,7 @@ class SlovakLocale(Locale):
+ 
+ 
+ class FarsiLocale(Locale):
+-
++    direction = "rtl"
+     names = ["fa", "fa-ir"]
+ 
+     past = "{0} قبل"
+@@ -3356,7 +3396,7 @@ class FarsiLocale(Locale):
+ 
+ 
+ class HebrewLocale(Locale):
+-
++    direction = "rtl"
+     names = ["he", "he-il"]
+ 
+     past = "לפני {0}"
+@@ -3904,7 +3944,8 @@ class ThaiLocale(Locale):
+     ) -> str:
+         """Thai normally doesn't have any space between words"""
+         if timeframe == "now":
+-            return humanized
++            humanized = self._post_process(humanized)
++            return self._post_process_humanized(humanized)
+ 
+         direction = self.past if delta < 0 else self.future
+         relative_string = direction.format(humanized)
+@@ -4139,23 +4180,35 @@ class SlovenianLocale(Locale):
+     future = "čez {0}"
+     and_word = "in"
+ 
+-    timeframes = {
++    def _get_plural_key(self, n: int) -> str:
++        mod100 = n % 100
++        if mod100 == 1:
++            return "one"
++        if mod100 == 2:
++            return "two"
++        if mod100 == 3 or mod100 == 4:
++            return "few"
++        return "other"
++
++    timeframes: ClassVar[Mapping[TimeFrameLiteral, _TimeFrameElements]] = {
+         "now": "zdaj",
+-        "second": "sekundo",
+-        "seconds": "{0} sekund",
+-        "minute": "minuta",
+-        "minutes": "{0} minutami",
+-        "hour": "uro",
+-        "hours": "{0} ur",
+-        "day": "dan",
+-        "days": "{0} dni",
+-        "month": "mesec",
+-        "months": "{0} mesecev",
+-        "year": "leto",
+-        "years": "{0} let",
++        "second": {"one": "{0} sekundo", "two": "{0} sekundi", "few": "{0} sekunde", "other": "{0} sekund"},
++        "seconds": {"one": "{0} sekundo", "two": "{0} sekundi", "few": "{0} sekunde", "other": "{0} sekund"},
++        "minute": {"one": "{0} minuto", "two": "{0} minuti", "few": "{0} minute", "other": "{0} minut"},
++        "minutes": {"one": "{0} minuto", "two": "{0} minuti", "few": "{0} minute", "other": "{0} minut"},
++        "hour": {"one": "{0} uro", "two": "{0} uri", "few": "{0} ure", "other": "{0} ur"},
++        "hours": {"one": "{0} uro", "two": "{0} uri", "few": "{0} ure", "other": "{0} ur"},
++        "day": {"one": "{0} dan", "two": "{0} dneva", "few": "{0} dni", "other": "{0} dni"},
++        "days": {"one": "{0} dan", "two": "{0} dneva", "few": "{0} dni", "other": "{0} dni"},
++        "week": {"one": "{0} teden", "two": "{0} tedna", "few": "{0} tedne", "other": "{0} tednov"},
++        "weeks": {"one": "{0} teden", "two": "{0} tedna", "few": "{0} tedne", "other": "{0} tednov"},
++        "month": {"one": "{0} mesec", "two": "{0} meseca", "few": "{0} mesece", "other": "{0} mesecev"},
++        "months": {"one": "{0} mesec", "two": "{0} meseca", "few": "{0} mesece", "other": "{0} mesecev"},
++        "year": {"one": "{0} leto", "two": "{0} leti", "few": "{0} leta", "other": "{0} let"},
++        "years": {"one": "{0} leto", "two": "{0} leti", "few": "{0} leta", "other": "{0} let"},
+     }
+ 
+-    meridians = {"am": "", "pm": "", "AM": "", "PM": ""}
++    meridians: ClassVar[Dict[str, str]] = {"am": "", "pm": "", "AM": "", "PM": ""}
+ 
+     month_names = [
+         "",
+@@ -5374,7 +5427,7 @@ class LuxembourgishLocale(Locale):
+         # Luxembourgish uses a different case without 'in' or 'ago'
+         humanized = self.timeframes_only_distance[timeframe].format(trunc(abs(delta)))
+ 
+-        return humanized
++        return self._post_process(humanized)
+ 
+ 
+ class ZuluLocale(Locale):
+@@ -5751,7 +5804,7 @@ class SinhalaLocale(Locale):
+         # Sinhala uses a different case without 'in' or 'ago'
+         humanized = self.timeframes_only_distance[timeframe].format(trunc(abs(delta)))
+ 
+-        return humanized
++        return self._post_process(humanized)
+ 
+     month_names = [
+         "",
+@@ -5806,3 +5859,177 @@ class SinhalaLocale(Locale):
+         "අ",
+         "ඉරිදා",
+     ]
++
++
++class UrduLocale(Locale):
++
++    names = ["ur", "ur-pk"]
++
++    past = "پہلے {0}"
++    future = "میں {0}"
++    and_word = "اور"
++
++    timeframes = {
++        "now": "ابھی",
++        "second": "ایک سیکنڈ",
++        "seconds": "{0} سیکنڈ",
++        "minute": "ایک منٹ",
++        "minutes": "{0} منٹ",
++        "hour": "ایک گھنٹے",
++        "hours": "{0} گھنٹے",
++        "day": "ایک دن",
++        "days": "{0} دن",
++        "week": "ایک ہفتے",
++        "weeks": "{0} ہفتے",
++        "month": "ایک مہینہ",
++        "months": "{0} ماہ",
++        "year": "ایک سال",
++        "years": "{0} سال",
++    }
++
++    month_names = [
++        "",
++        "جنوری",
++        "فروری",
++        "مارچ",
++        "اپریل",
++        "مئی",
++        "جون",
++        "جولائی",
++        "اگست",
++        "ستمبر",
++        "اکتوبر",
++        "نومبر",
++        "دسمبر",
++    ]
++
++    month_abbreviations = [
++        "",
++        "جنوری",
++        "فروری",
++        "مارچ",
++        "اپریل",
++        "مئی",
++        "جون",
++        "جولائی",
++        "اگست",
++        "ستمبر",
++        "اکتوبر",
++        "نومبر",
++        "دسمبر",
++    ]
++
++    day_names = [
++        "",
++        "سوموار",
++        "منگل",
++        "بدھ",
++        "جمعرات",
++        "جمعہ",
++        "ہفتہ",
++        "اتوار",
++    ]
++
++    day_abbreviations = [
++        "",
++        "سوموار",
++        "منگل",
++        "بدھ",
++        "جمعرات",
++        "جمعہ",
++        "ہفتہ",
++        "اتوار",
++    ]
++
++
++class DivehiLocale(Locale):
++    names = ["dv", "dv-mv"]
++    direction = "rtl"
++    past = "{0} ކުރިން"
++    future = "{0} ފަހުން"
++    and_word = "އަދި"
++    timeframes = {
++        "now": "މިހާރު",
++        "second": "ސިކުންތެއް",
++        "seconds": "{0} ސިކުންތު",
++        "minute": "މިނެޓެއް",
++        "minutes": "{0} މިނެޓު",
++        "hour": "ގަޑިއިރެއް",
++        "hours": "{0} ގަޑިއިރު",
++        "day": "ދުވަހެއް",
++        "days": "{0} ދުވަސް",
++        "week": "ހަފްތާއެއް",
++        "weeks": "{0} ހަފްތާ",
++        "month": "މަހެއް",
++        "months": "{0} މަސް",
++        "year": "އަހަރެއް",
++        "years": "{0} އަހަރު",
++    }
++    month_names = [
++        "",
++        "ޖެނުއަރީ",
++        "ފެބްރުއަރީ",
++        "މާރިޗު",
++        "އޭޕްރީލް",
++        "މޭ",
++        "ޖޫން",
++        "ޖުލައި",
++        "އޯގަސްޓު",
++        "ސެޕްޓެމްބަރު",
++        "އޮކްޓޯބަރު",
++        "ނޮވެމްބަރު",
++        "ޑިސެމްބަރު",
++    ]
++    month_abbreviations = ["", "ޖެނުއަރީ", "ފެބްރުއަރީ", "މާރިޗު", "އޭޕްރީލް", "މޭ", "ޖޫން", "ޖުލައި", "އޯގަސްޓު", "ސެޕްޓެމްބަރު", "އޮކްޓޯބަރު", "ނޮވެމްބަރު", "ޑިސެމްބަރު"]
++    day_names = ["", "ހޯމަ", "އަންގާރަ", "ބުދަ", "ބުރާސްފަތި", "ހުކުރު", "ހޮނިހިރު", "އާދީއްތަ"]
++    day_abbreviations = ["", "ހޯމަ", "އަންގާރަ", "ބުދަ", "ބުރާސްފަތި", "ހުކުރު", "ހޮނިހިރު", "އާދީއްތަ"]
++
++class InuktitutLocale(Locale):
++    names = ["iu", "iu-ca"]
++    past = "{0} ᐊᓂᒍᖅᑎᓪᓗᒍ"
++    future = "{0} ᐊᓂᒍᖅᐸᑦ"
++    and_word = "ᐊᒻᒪ"
++
++    def _get_plural_key(self, n: int) -> str:
++        if n == 1:
++            return "one"
++        if n == 2:
++            return "two"
++        return "other"
++
++    timeframes = {
++        "now": "ᒫᓐᓇ",
++        "second": {"one": "1 ᓴᑲᓐ", "two": "2 ᓴᑲᓐ", "other": "{0} ᓴᑲᓐ"},
++        "seconds": {"one": "1 ᓴᑲᓐ", "two": "2 ᓴᑲᓐ", "other": "{0} ᓴᑲᓐ"},
++        "minute": {"one": "1 ᒥᓂᑦ", "two": "2 ᒥᓂᑦ", "other": "{0} ᒥᓇᐃᑦ"},
++        "minutes": {"one": "1 ᒥᓂᑦ", "two": "2 ᒥᓂᑦ", "other": "{0} ᒥᓇᐃᑦ"},
++        "hour": {"one": "1 ᐃᑲᕐᕋᖅ", "two": "2 ᐃᑲᕐᕌᒃ", "other": "{0} ᐃᑲᕐᕋᐃᑦ"},
++        "hours": {"one": "1 ᐃᑲᕐᕋᖅ", "two": "2 ᐃᑲᕐᕌᒃ", "other": "{0} ᐃᑲᕐᕋᐃᑦ"},
++        "day": {"one": "1 ᐅᓪᓗᖅ", "two": "2 ᐅᓪᓗᒃ", "other": "{0} ᐅᓪᓗᐃᑦ"},
++        "days": {"one": "1 ᐅᓪᓗᖅ", "two": "2 ᐅᓪᓗᒃ", "other": "{0} ᐅᓪᓗᐃᑦ"},
++        "week": {"one": "1 ᐱᓇᓱᐊᕈᓯᖅ", "two": "2 ᐱᓇᓱᐊᕈᓰᒃ", "other": "{0} ᐱᓇᓱᐊᕈᓰᑦ"},
++        "weeks": {"one": "1 ᐱᓇᓱᐊᕈᓯᖅ", "two": "2 ᐱᓇᓱᐊᕈᓰᒃ", "other": "{0} ᐱᓇᓱᐊᕈᓰᑦ"},
++        "month": {"one": "1 ᑕᖅᑭᖅ", "two": "2 ᑕᖅᑭᒃ", "other": "{0} ᑕᖅᑭᑦ"},
++        "months": {"one": "1 ᑕᖅᑭᖅ", "two": "2 ᑕᖅᑭᒃ", "other": "{0} ᑕᖅᑭᑦ"},
++        "year": {"one": "1 ᐊᕐᕌᒍ", "two": "2 ᐊᕐᕌᒎᒃ", "other": "{0} ᐊᕐᕌᒍᐃᑦ"},
++        "years": {"one": "1 ᐊᕐᕌᒍ", "two": "2 ᐊᕐᕌᒎᒃ", "other": "{0} ᐊᕐᕌᒍᐃᑦ"},
++    }
++
++    month_names = [
++        "",
++        "ᔭᓐᓄᐊᕆ",
++        "ᕕᕝᕗᐊᕆ",
++        "ᒫᑦᓯ",
++        "ᐊᐃᑉᐳᕆ",
++        "ᒪᐃ",
++        "ᔫᓂ",
++        "ᔪᓚᐃ",
++        "ᐊᐅᒡᒍᔅᑎ",
++        "ᓯᑎᒻᐳᕆ",
++        "ᐅᒃᑐᒻᐳᕆ",
++        "ᓄᕕᒻᐳᕆ",
++        "ᑎᓯᒻᐳᕆ",
++    ]
++    month_abbreviations = month_names
++    day_names = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
++    day_abbreviations = day_names

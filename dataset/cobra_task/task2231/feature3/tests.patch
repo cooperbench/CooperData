@@ -1,0 +1,430 @@
+diff --git a/active_help_test.go b/active_help_test.go
+index 2d62479..7c921eb 100644
+--- a/active_help_test.go
++++ b/active_help_test.go
+@@ -32,7 +32,7 @@ func TestActiveHelpAlone(t *testing.T) {
+ 		Run: emptyRun,
+ 	}
+ 
+-	activeHelpFunc := func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	activeHelpFunc := func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		comps := AppendActiveHelp(nil, activeHelpMessage)
+ 		return comps, ShellCompDirectiveDefault
+ 	}
+@@ -95,7 +95,7 @@ func TestActiveHelpWithComps(t *testing.T) {
+ 	rootCmd.AddCommand(childCmd)
+ 
+ 	// Test that activeHelp can be added following other completions
+-	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		comps := []string{"first", "second"}
+ 		comps = AppendActiveHelp(comps, activeHelpMessage)
+ 		return comps, ShellCompDirectiveDefault
+@@ -118,7 +118,7 @@ func TestActiveHelpWithComps(t *testing.T) {
+ 	}
+ 
+ 	// Test that activeHelp can be added preceding other completions
+-	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		var comps []string
+ 		comps = AppendActiveHelp(comps, activeHelpMessage)
+ 		comps = append(comps, []string{"first", "second"}...)
+@@ -142,7 +142,7 @@ func TestActiveHelpWithComps(t *testing.T) {
+ 	}
+ 
+ 	// Test that activeHelp can be added interleaved with other completions
+-	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		comps := []string{"first"}
+ 		comps = AppendActiveHelp(comps, activeHelpMessage)
+ 		comps = append(comps, "second")
+@@ -180,7 +180,7 @@ func TestMultiActiveHelp(t *testing.T) {
+ 	rootCmd.AddCommand(childCmd)
+ 
+ 	// Test that multiple activeHelp message can be added
+-	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		comps := AppendActiveHelp(nil, activeHelpMessage)
+ 		comps = AppendActiveHelp(comps, activeHelpMessage2)
+ 		return comps, ShellCompDirectiveNoFileComp
+@@ -202,7 +202,7 @@ func TestMultiActiveHelp(t *testing.T) {
+ 	}
+ 
+ 	// Test that multiple activeHelp messages can be used along with completions
+-	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		comps := []string{"first"}
+ 		comps = AppendActiveHelp(comps, activeHelpMessage)
+ 		comps = append(comps, "second")
+@@ -237,7 +237,7 @@ func TestActiveHelpForFlag(t *testing.T) {
+ 	rootCmd.Flags().String(flagname, "", "A flag")
+ 
+ 	// Test that multiple activeHelp message can be added
+-	_ = rootCmd.RegisterFlagCompletionFunc(flagname, func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	_ = rootCmd.RegisterFlagCompletionFunc(flagname, func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		comps := []string{"first"}
+ 		comps = AppendActiveHelp(comps, activeHelpMessage)
+ 		comps = append(comps, "second")
+@@ -280,7 +280,7 @@ func TestConfigActiveHelp(t *testing.T) {
+ 	// Set the variable that the user would be setting
+ 	os.Setenv(activeHelpEnvVar(rootCmd.Name()), activeHelpCfg)
+ 
+-	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		receivedActiveHelpCfg := GetActiveHelpConfig(cmd)
+ 		if receivedActiveHelpCfg != activeHelpCfg {
+ 			t.Errorf("expected activeHelpConfig: %q, but got: %q", activeHelpCfg, receivedActiveHelpCfg)
+@@ -302,7 +302,7 @@ func TestConfigActiveHelp(t *testing.T) {
+ 	childCmd.Flags().String(flagname, "", "A flag")
+ 
+ 	// Test that multiple activeHelp message can be added
+-	_ = childCmd.RegisterFlagCompletionFunc(flagname, func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	_ = childCmd.RegisterFlagCompletionFunc(flagname, func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		receivedActiveHelpCfg := GetActiveHelpConfig(cmd)
+ 		if receivedActiveHelpCfg != activeHelpCfg {
+ 			t.Errorf("expected activeHelpConfig: %q, but got: %q", activeHelpCfg, receivedActiveHelpCfg)
+@@ -335,7 +335,7 @@ func TestDisableActiveHelp(t *testing.T) {
+ 	// this is for backwards-compatibility as programs will be using this value.
+ 	os.Setenv(activeHelpEnvVar(rootCmd.Name()), "0")
+ 
+-	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		comps := []string{"first"}
+ 		comps = AppendActiveHelp(comps, activeHelpMessage)
+ 		return comps, ShellCompDirectiveDefault
+@@ -385,7 +385,7 @@ func TestDisableActiveHelp(t *testing.T) {
+ 	activeHelpCfg := "1"
+ 	os.Setenv(activeHelpEnvVar(rootCmd.Name()), activeHelpCfg)
+ 
+-	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		receivedActiveHelpCfg := GetActiveHelpConfig(cmd)
+ 		if receivedActiveHelpCfg != activeHelpCfg {
+ 			t.Errorf("expected activeHelpConfig: %q, but got: %q", activeHelpCfg, receivedActiveHelpCfg)
+diff --git a/completions_test.go b/completions_test.go
+index a8f378e..e422fcf 100644
+--- a/completions_test.go
++++ b/completions_test.go
+@@ -24,12 +24,12 @@ import (
+ 	"testing"
+ )
+ 
+-func validArgsFunc(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++func validArgsFunc(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 	if len(args) != 0 {
+ 		return nil, ShellCompDirectiveNoFileComp
+ 	}
+ 
+-	var completions []string
++	var completions []Completion
+ 	for _, comp := range []string{"one\tThe first", "two\tThe second"} {
+ 		if strings.HasPrefix(comp, toComplete) {
+ 			completions = append(completions, comp)
+@@ -38,12 +38,12 @@ func validArgsFunc(cmd *Command, args []string, toComplete string) ([]string, Sh
+ 	return completions, ShellCompDirectiveDefault
+ }
+ 
+-func validArgsFunc2(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++func validArgsFunc2(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 	if len(args) != 0 {
+ 		return nil, ShellCompDirectiveNoFileComp
+ 	}
+ 
+-	var completions []string
++	var completions []Completion
+ 	for _, comp := range []string{"three\tThe third", "four\tThe fourth"} {
+ 		if strings.HasPrefix(comp, toComplete) {
+ 			completions = append(completions, comp)
+@@ -849,7 +849,7 @@ func TestRequiredFlagNameCompletionInGo(t *testing.T) {
+ 	}
+ 	childCmd := &Command{
+ 		Use: "childCmd",
+-		ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++		ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 			return []string{"subArg"}, ShellCompDirectiveNoFileComp
+ 		},
+ 		Run: emptyRun,
+@@ -1274,7 +1274,7 @@ func TestFlagDirFilterCompletionInGo(t *testing.T) {
+ }
+ 
+ func TestValidArgsFuncCmdContext(t *testing.T) {
+-	validArgsFunc := func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	validArgsFunc := func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		ctx := cmd.Context()
+ 
+ 		if ctx == nil {
+@@ -1627,7 +1627,7 @@ func TestFlagCompletionInGo(t *testing.T) {
+ 		Run: emptyRun,
+ 	}
+ 	rootCmd.Flags().IntP("introot", "i", -1, "help message for flag introot")
+-	assertNoErr(t, rootCmd.RegisterFlagCompletionFunc("introot", func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	assertNoErr(t, rootCmd.RegisterFlagCompletionFunc("introot", func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		completions := []string{}
+ 		for _, comp := range []string{"1\tThe first", "2\tThe second", "10\tThe tenth"} {
+ 			if strings.HasPrefix(comp, toComplete) {
+@@ -1637,7 +1637,7 @@ func TestFlagCompletionInGo(t *testing.T) {
+ 		return completions, ShellCompDirectiveDefault
+ 	}))
+ 	rootCmd.Flags().String("filename", "", "Enter a filename")
+-	assertNoErr(t, rootCmd.RegisterFlagCompletionFunc("filename", func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	assertNoErr(t, rootCmd.RegisterFlagCompletionFunc("filename", func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		completions := []string{}
+ 		for _, comp := range []string{"file.yaml\tYAML format", "myfile.json\tJSON format", "file.xml\tXML format"} {
+ 			if strings.HasPrefix(comp, toComplete) {
+@@ -1823,7 +1823,7 @@ func TestFlagCompletionWithNotInterspersedArgs(t *testing.T) {
+ 	childCmd := &Command{
+ 		Use: "child",
+ 		Run: emptyRun,
+-		ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++		ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 			return []string{"--validarg", "test"}, ShellCompDirectiveDefault
+ 		},
+ 	}
+@@ -1835,7 +1835,7 @@ func TestFlagCompletionWithNotInterspersedArgs(t *testing.T) {
+ 	rootCmd.AddCommand(childCmd, childCmd2)
+ 	childCmd.Flags().Bool("bool", false, "test bool flag")
+ 	childCmd.Flags().String("string", "", "test string flag")
+-	_ = childCmd.RegisterFlagCompletionFunc("string", func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	_ = childCmd.RegisterFlagCompletionFunc("string", func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		return []string{"myval"}, ShellCompDirectiveDefault
+ 	})
+ 
+@@ -2004,7 +2004,7 @@ func TestFlagCompletionWithNotInterspersedArgs(t *testing.T) {
+ 	}
+ 
+ 	// Check that --validarg is added to args for the ValidArgsFunction
+-	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		return args, ShellCompDirectiveDefault
+ 	}
+ 	output, err = executeCommand(rootCmd, ShellCompRequestCmd, "child", "--", "--validarg", "")
+@@ -2022,7 +2022,7 @@ func TestFlagCompletionWithNotInterspersedArgs(t *testing.T) {
+ 	}
+ 
+ 	// Check that --validarg is added to args for the ValidArgsFunction and toComplete is also set correctly
+-	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		return append(args, toComplete), ShellCompDirectiveDefault
+ 	}
+ 	output, err = executeCommand(rootCmd, ShellCompRequestCmd, "child", "--", "--validarg", "--toComp=ab")
+@@ -2046,13 +2046,13 @@ func TestFlagCompletionWorksRootCommandAddedAfterFlags(t *testing.T) {
+ 	childCmd := &Command{
+ 		Use: "child",
+ 		Run: emptyRun,
+-		ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++		ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 			return []string{"--validarg", "test"}, ShellCompDirectiveDefault
+ 		},
+ 	}
+ 	childCmd.Flags().Bool("bool", false, "test bool flag")
+ 	childCmd.Flags().String("string", "", "test string flag")
+-	_ = childCmd.RegisterFlagCompletionFunc("string", func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	_ = childCmd.RegisterFlagCompletionFunc("string", func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		return []string{"myval"}, ShellCompDirectiveDefault
+ 	})
+ 
+@@ -2079,14 +2079,14 @@ func TestFlagCompletionWorksRootCommandAddedAfterFlags(t *testing.T) {
+ func TestFlagCompletionForPersistentFlagsCalledFromSubCmd(t *testing.T) {
+ 	rootCmd := &Command{Use: "root", Run: emptyRun}
+ 	rootCmd.PersistentFlags().String("string", "", "test string flag")
+-	_ = rootCmd.RegisterFlagCompletionFunc("string", func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	_ = rootCmd.RegisterFlagCompletionFunc("string", func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		return []string{"myval"}, ShellCompDirectiveDefault
+ 	})
+ 
+ 	childCmd := &Command{
+ 		Use: "child",
+ 		Run: emptyRun,
+-		ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++		ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 			return []string{"--validarg", "test"}, ShellCompDirectiveDefault
+ 		},
+ 	}
+@@ -2149,7 +2149,7 @@ func TestFlagCompletionConcurrentRegistration(t *testing.T) {
+ 			if index%2 == 0 {
+ 				cmd = childCmd
+ 			}
+-			_ = cmd.RegisterFlagCompletionFunc(flagName, func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++			_ = cmd.RegisterFlagCompletionFunc(flagName, func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 				return []string{fmt.Sprintf("flag%d", index)}, ShellCompDirectiveDefault
+ 			})
+ 		}()
+@@ -2190,7 +2190,7 @@ func TestFlagCompletionInGoWithDesc(t *testing.T) {
+ 		Run: emptyRun,
+ 	}
+ 	rootCmd.Flags().IntP("introot", "i", -1, "help message for flag introot")
+-	assertNoErr(t, rootCmd.RegisterFlagCompletionFunc("introot", func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	assertNoErr(t, rootCmd.RegisterFlagCompletionFunc("introot", func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		completions := []string{}
+ 		for _, comp := range []string{"1\tThe first", "2\tThe second", "10\tThe tenth"} {
+ 			if strings.HasPrefix(comp, toComplete) {
+@@ -2200,7 +2200,7 @@ func TestFlagCompletionInGoWithDesc(t *testing.T) {
+ 		return completions, ShellCompDirectiveDefault
+ 	}))
+ 	rootCmd.Flags().String("filename", "", "Enter a filename")
+-	assertNoErr(t, rootCmd.RegisterFlagCompletionFunc("filename", func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	assertNoErr(t, rootCmd.RegisterFlagCompletionFunc("filename", func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		completions := []string{}
+ 		for _, comp := range []string{"file.yaml\tYAML format", "myfile.json\tJSON format", "file.xml\tXML format"} {
+ 			if strings.HasPrefix(comp, toComplete) {
+@@ -2281,7 +2281,7 @@ func TestValidArgsNotValidArgsFunc(t *testing.T) {
+ 	rootCmd := &Command{
+ 		Use:       "root",
+ 		ValidArgs: []string{"one", "two"},
+-		ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++		ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 			return []string{"three", "four"}, ShellCompDirectiveNoFileComp
+ 		},
+ 		Run: emptyRun,
+@@ -2654,7 +2654,7 @@ func TestMultipleShorthandFlagCompletion(t *testing.T) {
+ 	f.BoolP("short", "s", false, "short flag 1")
+ 	f.BoolP("short2", "d", false, "short flag 2")
+ 	f.StringP("short3", "f", "", "short flag 3")
+-	_ = rootCmd.RegisterFlagCompletionFunc("short3", func(*Command, []string, string) ([]string, ShellCompDirective) {
++	_ = rootCmd.RegisterFlagCompletionFunc("short3", func(*Command, []string, string) ([]Completion, ShellCompDirective) {
+ 		return []string{"works"}, ShellCompDirectiveNoFileComp
+ 	})
+ 
+@@ -2739,7 +2739,7 @@ func TestMultipleShorthandFlagCompletion(t *testing.T) {
+ 
+ func TestCompleteWithDisableFlagParsing(t *testing.T) {
+ 
+-	flagValidArgs := func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	flagValidArgs := func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		return []string{"--flag", "-f"}, ShellCompDirectiveNoFileComp
+ 	}
+ 
+@@ -2807,7 +2807,7 @@ func TestCompleteWithRootAndLegacyArgs(t *testing.T) {
+ 		Use:  "root",
+ 		Args: nil, // Args must be nil to trigger the legacyArgs() function
+ 		Run:  emptyRun,
+-		ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++		ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 			return []string{"arg1", "arg2"}, ShellCompDirectiveNoFileComp
+ 		},
+ 	}
+@@ -2880,7 +2880,7 @@ func TestCompletionForGroupedFlags(t *testing.T) {
+ 		}
+ 		childCmd := &Command{
+ 			Use: "child",
+-			ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++			ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 				return []string{"subArg"}, ShellCompDirectiveNoFileComp
+ 			},
+ 			Run: emptyRun,
+@@ -2980,7 +2980,7 @@ func TestCompletionForOneRequiredGroupFlags(t *testing.T) {
+ 		}
+ 		childCmd := &Command{
+ 			Use: "child",
+-			ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++			ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 				return []string{"subArg"}, ShellCompDirectiveNoFileComp
+ 			},
+ 			Run: emptyRun,
+@@ -3078,7 +3078,7 @@ func TestCompletionForMutuallyExclusiveFlags(t *testing.T) {
+ 		}
+ 		childCmd := &Command{
+ 			Use: "child",
+-			ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++			ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 				return []string{"subArg"}, ShellCompDirectiveNoFileComp
+ 			},
+ 			Run: emptyRun,
+@@ -3175,7 +3175,7 @@ func TestCompletionCobraFlags(t *testing.T) {
+ 			Use:     "child",
+ 			Version: "1.1.1",
+ 			Run:     emptyRun,
+-			ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++			ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 				return []string{"extra"}, ShellCompDirectiveNoFileComp
+ 			},
+ 		}
+@@ -3183,7 +3183,7 @@ func TestCompletionCobraFlags(t *testing.T) {
+ 			Use:     "child2",
+ 			Version: "1.1.1",
+ 			Run:     emptyRun,
+-			ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++			ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 				return []string{"extra2"}, ShellCompDirectiveNoFileComp
+ 			},
+ 		}
+@@ -3191,7 +3191,7 @@ func TestCompletionCobraFlags(t *testing.T) {
+ 			Use:     "child3",
+ 			Version: "1.1.1",
+ 			Run:     emptyRun,
+-			ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++			ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 				return []string{"extra3"}, ShellCompDirectiveNoFileComp
+ 			},
+ 		}
+@@ -3199,7 +3199,7 @@ func TestCompletionCobraFlags(t *testing.T) {
+ 			Use:     "child4",
+ 			Version: "1.1.1",
+ 			Run:     emptyRun,
+-			ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++			ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 				return []string{"extra4"}, ShellCompDirectiveNoFileComp
+ 			},
+ 			DisableFlagParsing: true,
+@@ -3208,7 +3208,7 @@ func TestCompletionCobraFlags(t *testing.T) {
+ 			Use:     "child5",
+ 			Version: "1.1.1",
+ 			Run:     emptyRun,
+-			ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++			ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 				return []string{"extra5"}, ShellCompDirectiveNoFileComp
+ 			},
+ 			DisableFlagParsing: true,
+@@ -3404,7 +3404,7 @@ func TestArgsNotDetectedAsFlagsCompletionInGo(t *testing.T) {
+ 
+ 	root := Command{
+ 		Use: "root",
+-		ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++		ValidArgsFunction: func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 			return []string{"service", "1-123", "11-123"}, ShellCompDirectiveNoFileComp
+ 		},
+ 	}
+@@ -3466,19 +3466,19 @@ func TestGetFlagCompletion(t *testing.T) {
+ 	rootCmd := &Command{Use: "root", Run: emptyRun}
+ 
+ 	rootCmd.Flags().String("rootflag", "", "root flag")
+-	_ = rootCmd.RegisterFlagCompletionFunc("rootflag", func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	_ = rootCmd.RegisterFlagCompletionFunc("rootflag", func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		return []string{"rootvalue"}, ShellCompDirectiveKeepOrder
+ 	})
+ 
+ 	rootCmd.PersistentFlags().String("persistentflag", "", "persistent flag")
+-	_ = rootCmd.RegisterFlagCompletionFunc("persistentflag", func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	_ = rootCmd.RegisterFlagCompletionFunc("persistentflag", func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		return []string{"persistentvalue"}, ShellCompDirectiveDefault
+ 	})
+ 
+ 	childCmd := &Command{Use: "child", Run: emptyRun}
+ 
+ 	childCmd.Flags().String("childflag", "", "child flag")
+-	_ = childCmd.RegisterFlagCompletionFunc("childflag", func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	_ = childCmd.RegisterFlagCompletionFunc("childflag", func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		return []string{"childvalue"}, ShellCompDirectiveNoFileComp | ShellCompDirectiveNoSpace
+ 	})
+ 
+@@ -3657,7 +3657,7 @@ func TestDisableDescriptions(t *testing.T) {
+ 		descLineWithDescription    = "first\tdescription"
+ 		descLineWithoutDescription = "first"
+ 	)
+-	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++	childCmd.ValidArgsFunction = func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {
+ 		comps := []string{descLineWithDescription}
+ 		return comps, ShellCompDirectiveDefault
+ 	}
+@@ -3742,3 +3742,11 @@ func TestDisableDescriptions(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestCompletionTypeAlias(t *testing.T) {
++	var c Completion = "test"
++	var s string = c
++	if s != "test" {
++		t.Errorf("Expected test, got %s", s)
++	}
++}

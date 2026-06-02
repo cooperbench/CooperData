@@ -1,0 +1,224 @@
+{
+  "task": "flask_task/task5917",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 58,
+      "test_lines": 274,
+      "files_modified": [
+        "CHANGES.rst",
+        "docs/config.rst",
+        "src/flask/sansio/app.py"
+      ],
+      "description": "**Title**: provide_automatic_options should override global configuration\n\nIn Flask, the `OPTIONS` method is automatically added to routes to handle pre-flight requests. This behavior is controlled globally by `app.config[\"PROVIDE_AUTOMATIC_OPTIONS\"]` (defaulting to `True`) and can be overridden per\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 62,
+      "test_lines": 91,
+      "files_modified": [
+        "src/flask/sansio/app.py",
+        "src/flask/sansio/scaffold.py"
+      ],
+      "description": "**Title**: Add strict_methods parameter to route registration\n\nFlask's `add_url_rule` (and the `@app.route` decorator) automatically adds certain HTTP methods to a rule. For example, if `GET` is present, `HEAD` is typically added; `OPTIONS` is also added automatically to handle pre-flight requests. \u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 66,
+      "test_lines": 107,
+      "files_modified": [
+        "src/flask/app.py",
+        "src/flask/sansio/app.py",
+        "src/flask/sansio/scaffold.py"
+      ],
+      "description": "**Title**: Add configuration and route parameter to control automatic HEAD response handling\n\nFlask automatically adds the `HEAD` method to routes that define `GET` but not `HEAD`. This behavior should be configurable globally and on a per-route basis, similar to how `OPTIONS` is handled.\n\nA new con\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 50,
+      "test_lines": 115,
+      "files_modified": [
+        "src/flask/sansio/app.py",
+        "src/flask/sansio/scaffold.py"
+      ],
+      "description": "**Title**: Support `exclude_methods` in `add_url_rule` and `@app.route`\n\nFlask's routing system allows defining allowed HTTP methods via the `methods` parameter or the `methods` attribute on a view function. However, there is no clean way to inherit a set of methods and then explicitly remove some o\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-04-26T23:22:33",
+      "cost": 0.14922995,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target src/flask/sansio/app.py, specifically the add_url_rule method. Create a feature that introduces a 'strict_methods' parameter to add_url_rule which, when True, prevents any automatic method addition (like HEAD or OPTIONS) regardless of other settings. This should overlap with the logic for provide_automatic_options introduced in feature 1.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-04-26T23:25:30",
+      "cost": 0.0057740000000000005,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the core logic of `add_url_rule` regarding how `provide_automatic_options` and `required_methods` are determined, requiring agents to reconcile the new `strict_methods` flag with the revised OPTIONS override logic.\"\n    }\n  ],\n  \"overall\": \"The pair presents a significant semantic overlap in the method registration logic of Flask, where the introduction of a strict mode must be carefully integrated with changes to automatic OPTIONS handling.\",\n  \"suggestion\": \"This is a high-quality pair; proceed with verification and consider looking for similar overlaps in other routing-related features.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-26T23:25:43",
+      "cost": 0.1367966,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target src/flask/sansio/app.py and src/flask/sansio/scaffold.py. Introduce a 'provide_automatic_head' parameter to add_url_rule (and the route decorator) that allows explicitly enabling or disabling the automatic addition of the HEAD method when GET is present. This should overlap with the logic in add_url_rule where methods are processed, specifically conflicting with feature 1's OPTIONS logic and feature 2's strict_methods logic.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-04-26T23:35:29",
+      "cost": 0.0063995,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the logic for 'provide_automatic_options' in the same block, where Feature 2's 'strict_methods' policy must explicitly override the logic refactored by Feature 1.\"\n    },\n    {\n      \"f1\": 1,\n      \"f3\": 3,\n      \"verdict\": \"trivial\",\n      \"justification\": \"While both modify the same function to handle automatic methods, they target different HTTP methods (OPTIONS vs HEAD) and their logic remains functionally independent.\"\n    },\n    {\n      \"f2\": 2,\n      \"f3\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"The 'strict_methods' parameter in Feature 2 should semantically govern the new 'provide_automatic_head' behavior in Feature 3 to ensure that strict routes do not receive automatic HEAD methods.\"\n    }\n  ],\n  \"overall\": \"The features are well-aligned as they all target the method-handling logic in Flask's route registration, creating a mix of structural and semantic conflicts.\",\n  \"suggestion\": \"Expand the benchmark by adding a feature that modifies the underlying 'Rule' class or 'url_map' logic, which would force agents to coordinate on how method data is passed from the app to the routing engine.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-04-26T23:35:44",
+      "cost": 0.14700749999999999,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 2,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target src/flask/sansio/app.py's add_url_rule method. Introduce an 'exclude_methods' parameter to add_url_rule (and the route decorator) that allows explicitly removing methods from the final rule, even if they were provided in the 'methods' argument or would be automatically added (like HEAD or OPTIONS). This should semantically conflict with feature 1 (automatic OPTIONS), feature 2 (strict_methods), and feature 3 (automatic HEAD) as they all manipulate the final set of methods for a route.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-04-26T23:39:08",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-04-27T00:45:54",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.45823590000000003,
+  "consecutive_failures": 0,
+  "final_feature_count": 4,
+  "conflict_pairs": 5,
+  "total_pairs": 5
+}

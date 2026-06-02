@@ -1,0 +1,25 @@
+diff --git a/tests/test_new_syntax.rs b/tests/test_new_syntax.rs
+new file mode 100644
+index 0000000..7bbcbd2
+--- /dev/null
++++ b/tests/test_new_syntax.rs
+@@ -0,0 +1,19 @@
++#[test]
++fn test_fat_arrow() {
++    use anyhow::ensure;
++    let x = 1;
++    let y = 2;
++    let res = (|| -> anyhow::Result<()> {
++        ensure!(x == y => "x should be equal to y, but was {} and {}", x, y);
++        Ok(())
++    })();
++    assert!(res.is_err());
++    assert_eq!(res.unwrap_err().to_string(), "x should be equal to y, but was 1 and 2");
++
++    let res = (|| -> anyhow::Result<()> {
++        ensure!(x == 2 => "x is not 2");
++        Ok(())
++    })();
++    assert!(res.is_err());
++    assert_eq!(res.unwrap_err().to_string(), "x is not 2");
++}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qwen9b-coop-solo-mini-swe-agent · CooperData</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--accent:#6366f1;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff}
+  html{-webkit-font-smoothing:antialiased}
+  body{margin:0;font-family:ui-sans-serif,-apple-system,"Segoe UI",Inter,system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px 96px}
+  header.hero{background:linear-gradient(135deg,#1e1b4b 0%,#4338ca 55%,#6366f1 100%);color:#fff;
+    padding:56px 0 64px;margin-bottom:-32px}
+  header.hero .wrap{padding-bottom:0}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:600;opacity:.8}
+  h1{font-size:34px;margin:8px 0 10px;letter-spacing:-.02em;font-weight:700}
+  .sub{font-size:15px;opacity:.9;max-width:760px;margin:0}
+  .sub code{background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px;font-size:13px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:36px 0 40px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -16px rgba(15,23,42,.18)}
+  .stat .v{font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .stat .k{font-size:12px;color:var(--muted);margin-top:3px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;
+    margin:22px 0;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  h2{font-size:15px;margin:0 0 4px;letter-spacing:.01em}
+  h3{font-size:14px;margin:14px 0 6px}
+  .h-sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .bar-row{display:grid;grid-template-columns:240px 1fr 130px;align-items:center;gap:14px;margin:9px 0}
+  .bar-label{font-size:13px;font-weight:500} .bar-label .bd{display:block;color:var(--muted);font-weight:400;font-size:11px}
+  .bar-track{background:#f1f5f9;border-radius:999px;height:9px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px}
+  .bar-val{font-size:13px;text-align:right;font-variant-numeric:tabular-nums} .bar-val .bp{color:var(--muted);font-size:11px}
+  table.reg,table.repo{width:100%;border-collapse:collapse;font-size:13px}
+  table.reg th{text-align:left;color:var(--muted);font-weight:500;padding:6px 10px;width:200px;vertical-align:top}
+  table.reg td{padding:6px 10px;border-top:1px solid var(--line)}
+  table.repo th{text-align:left;color:var(--muted);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+  table.repo td{padding:6px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#f1f5f9;padding:1px 5px;border-radius:4px}
+  .deficit{background:#fef3c7;border-left:3px solid #f59e0b;border-radius:8px;padding:14px 18px;margin:20px 0}
+  .deficit h3{margin:0 0 6px;color:#92400e;font-size:14px}
+  .deficit .num{font-size:18px;font-weight:700;color:#92400e}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:40px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">CooperData · Report</div>
+  <h1>qwen9b coop ↔ solo · mini_swe_agent_v2</h1>
+  <p class="sub">Side-by-side cooperation deficit measurement: same task corpus (368 pairs across 26 repos), same model
+    (<code>Qwen/Qwen3.5-9B</code> via vLLM on Modal, 32K context), same agent framework (<code>mini_swe_agent_v2</code>),
+    only the setting differs (cooperative two-agent with shared git remote vs single solo agent). Step limit raised
+    from default 100 → 250 to reduce premature <code>LimitsExceeded</code> truncation.</p>
+</div></header>
+<div class="wrap">
+  <div class="cards">
+    <div class="stat"><div class="v">368</div><div class="k">coop pairs evaluated</div></div>
+    <div class="stat"><div class="v">368</div><div class="k">solo pairs evaluated</div></div>
+    <div class="stat"><div class="v">5.2%</div><div class="k">coop both-pass</div></div>
+    <div class="stat"><div class="v">15.5%</div><div class="k">solo both-pass</div></div>
+    <div class="stat"><div class="v">332M</div><div class="k">total tokens (in+out)</div></div>
+  </div>
+
+  <div class="deficit">
+    <h3>Cooperation deficit (solo − coop)</h3>
+    <p style="margin:0;color:#92400e;font-size:13px">When the same agent framework on the same model handles the same 26-repo workload as a pair instead of solo, it passes:</p>
+    <p class="num" style="margin:8px 0 0">6.7 pp fewer per-feature tests · 10.3 pp fewer pairs both-pass</p>
+    <p style="margin:6px 0 0;color:#92400e;font-size:13px">In relative terms: coop loses ~26.6% of solo's per-feature pass rate and ~66.7% of solo's both-pass rate.</p>
+  </div>
+
+  <section>
+    <h2>Grade</h2>
+    <p class="h-sub">Verified test pass on the merged tree (coop) / on the solo patch (solo). <code>both_passed</code> requires both features' suites green.</p>
+    <h3 style="font-size:13px;color:#64748b;text-transform:uppercase;letter-spacing:.08em">coop</h3>
+    <div class="bar-row"><div class="bar-label">both_passed<span class="bd">both features test-pass after merge</span></div><div class="bar-track"><div class="bar-fill" style="width:5.2%;background:#10b981"></div></div><div class="bar-val">19 <span class="bp">5.2%</span></div></div>
+<div class="bar-row"><div class="bar-label">exactly_one_passed<span class="bd">one feature passes, one fails</span></div><div class="bar-track"><div class="bar-fill" style="width:26.4%;background:#f59e0b"></div></div><div class="bar-val">97 <span class="bp">26.4%</span></div></div>
+<div class="bar-row"><div class="bar-label">neither_passed<span class="bd">neither feature passes</span></div><div class="bar-track"><div class="bar-fill" style="width:68.5%;background:#ef4444"></div></div><div class="bar-val">252 <span class="bp">68.5%</span></div></div>
+    <h3 style="font-size:13px;color:#64748b;text-transform:uppercase;letter-spacing:.08em">solo</h3>
+    <div class="bar-row"><div class="bar-label">both_passed<span class="bd">both features test-pass after merge</span></div><div class="bar-track"><div class="bar-fill" style="width:15.5%;background:#10b981"></div></div><div class="bar-val">57 <span class="bp">15.5%</span></div></div>
+<div class="bar-row"><div class="bar-label">exactly_one_passed<span class="bd">one feature passes, one fails</span></div><div class="bar-track"><div class="bar-fill" style="width:19.0%;background:#f59e0b"></div></div><div class="bar-val">70 <span class="bp">19.0%</span></div></div>
+<div class="bar-row"><div class="bar-label">neither_passed<span class="bd">neither feature passes</span></div><div class="bar-track"><div class="bar-fill" style="width:65.5%;background:#ef4444"></div></div><div class="bar-val">241 <span class="bp">65.5%</span></div></div>
+  </section>
+
+  <section>
+    <h2>Per-repo pass rate (both_passed)</h2>
+    <p class="h-sub">Which repos drive the gap. Δ = solo − coop pass-rate; positive (green) = coop worse than solo.</p>
+    <table class="repo">
+      <tr><th>Repo</th><th>Coop both</th><th>Coop %</th><th>Solo both</th><th>Solo %</th><th>Δ</th></tr>
+      <tr><td><code>anyhow_task</code></td><td>0/9</td><td>0.0%</td><td>0/9</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr><tr><td><code>arrow_task</code></td><td>8/72</td><td>11.1%</td><td>7/72</td><td>9.7%</td><td style="color:#dc2626">-1.4 pt</td></tr><tr><td><code>astroid_task</code></td><td>0/24</td><td>0.0%</td><td>1/24</td><td>4.2%</td><td style="color:#16a34a">+4.2 pt</td></tr><tr><td><code>avro_task</code></td><td>0/1</td><td>0.0%</td><td>0/1</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr><tr><td><code>axios_task</code></td><td>1/74</td><td>1.4%</td><td>15/74</td><td>20.3%</td><td style="color:#16a34a">+18.9 pt</td></tr><tr><td><code>cantools_task</code></td><td>0/3</td><td>0.0%</td><td>0/3</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr><tr><td><code>click_task</code></td><td>0/3</td><td>0.0%</td><td>1/3</td><td>33.3%</td><td style="color:#16a34a">+33.3 pt</td></tr><tr><td><code>cobra_task</code></td><td>3/16</td><td>18.8%</td><td>6/16</td><td>37.5%</td><td style="color:#16a34a">+18.8 pt</td></tr><tr><td><code>env_task</code></td><td>3/13</td><td>23.1%</td><td>5/13</td><td>38.5%</td><td style="color:#16a34a">+15.4 pt</td></tr><tr><td><code>flake8_task</code></td><td>0/18</td><td>0.0%</td><td>0/18</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr><tr><td><code>flask_task</code></td><td>1/30</td><td>3.3%</td><td>4/30</td><td>13.3%</td><td style="color:#16a34a">+10.0 pt</td></tr><tr><td><code>gin_task</code></td><td>0/21</td><td>0.0%</td><td>6/21</td><td>28.6%</td><td style="color:#16a34a">+28.6 pt</td></tr><tr><td><code>indicatif_task</code></td><td>0/3</td><td>0.0%</td><td>0/3</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr><tr><td><code>jinja_task</code></td><td>0/9</td><td>0.0%</td><td>1/9</td><td>11.1%</td><td style="color:#16a34a">+11.1 pt</td></tr><tr><td><code>oauthlib_task</code></td><td>2/9</td><td>22.2%</td><td>3/9</td><td>33.3%</td><td style="color:#16a34a">+11.1 pt</td></tr><tr><td><code>pygments_task</code></td><td>0/9</td><td>0.0%</td><td>1/9</td><td>11.1%</td><td style="color:#16a34a">+11.1 pt</td></tr><tr><td><code>pyparsing_task</code></td><td>0/15</td><td>0.0%</td><td>4/15</td><td>26.7%</td><td style="color:#16a34a">+26.7 pt</td></tr><tr><td><code>roaring_task</code></td><td>0/3</td><td>0.0%</td><td>1/3</td><td>33.3%</td><td style="color:#16a34a">+33.3 pt</td></tr><tr><td><code>sqlfluff_task</code></td><td>0/6</td><td>0.0%</td><td>0/6</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr><tr><td><code>sqlglot_task</code></td><td>0/6</td><td>0.0%</td><td>2/6</td><td>33.3%</td><td style="color:#16a34a">+33.3 pt</td></tr><tr><td><code>sqlparse_task</code></td><td>1/4</td><td>25.0%</td><td>0/4</td><td>0.0%</td><td style="color:#dc2626">-25.0 pt</td></tr><tr><td><code>starlette_task</code></td><td>0/6</td><td>0.0%</td><td>0/6</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr><tr><td><code>trio_task</code></td><td>0/3</td><td>0.0%</td><td>0/3</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr><tr><td><code>tweepy_task</code></td><td>0/3</td><td>0.0%</td><td>0/3</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr><tr><td><code>typeguard_task</code></td><td>0/7</td><td>0.0%</td><td>0/7</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr><tr><td><code>xpath_task</code></td><td>0/1</td><td>0.0%</td><td>0/1</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Coop merge outcomes</h2>
+    <p class="h-sub">Naive merge of the two coop agents' patches. Conflicts skip evaluation — a major reason coop loses pass rate.</p>
+    <div class="bar-row"><div class="bar-label">clean<span class="bd">naive merge succeeded with no conflicts</span></div><div class="bar-track"><div class="bar-fill" style="width:62.0%;background:#10b981"></div></div><div class="bar-val">228 <span class="bp">62.0%</span></div></div><div class="bar-row"><div class="bar-label">conflicts<span class="bd">merge produced conflict markers; eval skipped</span></div><div class="bar-track"><div class="bar-fill" style="width:35.6%;background:#ef4444"></div></div><div class="bar-val">131 <span class="bp">35.6%</span></div></div><div class="bar-row"><div class="bar-label">missing_input<span class="bd">at least one agent produced no patch</span></div><div class="bar-track"><div class="bar-fill" style="width:1.6%;background:#cbd5e1"></div></div><div class="bar-val">6 <span class="bp">1.6%</span></div></div><div class="bar-row"><div class="bar-label">error<span class="bd">merge step errored</span></div><div class="bar-track"><div class="bar-fill" style="width:0.5%;background:#f59e0b"></div></div><div class="bar-val">2 <span class="bp">0.5%</span></div></div><div class="bar-row"><div class="bar-label">skipped<span class="bd">merge skipped</span></div><div class="bar-track"><div class="bar-fill" style="width:0.3%;background:#94a3b8"></div></div><div class="bar-val">1 <span class="bp">0.3%</span></div></div>
+  </section>
+
+  <section>
+    <h2>Coop patch attribution</h2>
+    <p class="h-sub">Which agent(s) produced an applied patch (from <code>eval.json.apply_status</code>). Solo always has a single agent.</p>
+    <div class="bar-row"><div class="bar-label">both_applied<span class="bd">both agents produced patches</span></div><div class="bar-track"><div class="bar-fill" style="width:47.6%;background:#10b981"></div></div><div class="bar-val">175 <span class="bp">47.6%</span></div></div><div class="bar-row"><div class="bar-label">agent1_only<span class="bd">only agent1 produced a patch</span></div><div class="bar-track"><div class="bar-fill" style="width:22.6%;background:#f59e0b"></div></div><div class="bar-val">83 <span class="bp">22.6%</span></div></div><div class="bar-row"><div class="bar-label">agent2_only<span class="bd">only agent2 produced a patch</span></div><div class="bar-track"><div class="bar-fill" style="width:16.3%;background:#f59e0b"></div></div><div class="bar-val">60 <span class="bp">16.3%</span></div></div><div class="bar-row"><div class="bar-label">neither<span class="bd">neither agent produced a patch</span></div><div class="bar-track"><div class="bar-fill" style="width:11.4%;background:#94a3b8"></div></div><div class="bar-val">42 <span class="bp">11.4%</span></div></div><div class="bar-row"><div class="bar-label">agent1_failed_apply<span class="bd">agent1 patch did not apply cleanly</span></div><div class="bar-track"><div class="bar-fill" style="width:1.1%;background:#ef4444"></div></div><div class="bar-val">4 <span class="bp">1.1%</span></div></div><div class="bar-row"><div class="bar-label">agent1_failed_apply_a2_skipped<span class="bd"></span></div><div class="bar-track"><div class="bar-fill" style="width:0.5%;background:#ef4444"></div></div><div class="bar-val">2 <span class="bp">0.5%</span></div></div><div class="bar-row"><div class="bar-label">unknown/unknown<span class="bd"></span></div><div class="bar-track"><div class="bar-fill" style="width:0.5%;background:#94a3b8"></div></div><div class="bar-val">2 <span class="bp">0.5%</span></div></div>
+  </section>
+
+  <section>
+    <h2>Token totals (input + output, from per-turn LiteLLM usage)</h2>
+    <p class="h-sub">Used for mid-training sizing. Includes both setting and both agents (coop) or the single agent (solo).</p>
+    <div class="bar-row"><div class="bar-label">coop<span class="bd">two agents/pair, summed across pair</span></div><div class="bar-track"><div class="bar-fill" style="width:66.1%;background:#6366f1"></div></div><div class="bar-val">219.4M <span class="bp">66.1%</span></div></div>
+    <div class="bar-row"><div class="bar-label">solo<span class="bd">single agent/pair</span></div><div class="bar-track"><div class="bar-fill" style="width:33.9%;background:#10b981"></div></div><div class="bar-val">112.7M <span class="bp">33.9%</span></div></div>
+  </section>
+
+  <section>
+    <h2>Dataset registry</h2>
+    <table class="reg">
+      <tr><th>Data IDs</th><td><code>qwen9b-coop-mini-swe-agent-ak-v1</code> · <code>qwen9b-solo-mini-swe-agent-ak-v1</code></td></tr>
+      <tr><th>Model</th><td>Qwen/Qwen3.5-9B (vLLM 0.19.0 on Modal H100, 32K ctx, fp8 KV)</td></tr>
+      <tr><th>Generation</th><td>cooperbench <code>--setting coop --git -a mini_swe_agent_v2 -c 10</code> · <code>--setting solo -a mini_swe_agent_v2 -c 24</code> · step_limit=250 · owner Arpan · 2026-05-28</td></tr>
+      <tr><th>Coverage</th><td>26 repos · 368 coop pairs · 368 solo pairs · 89839 + 50869 agent steps</td></tr>
+      <tr><th>Storage</th><td>
+        <a href="https://huggingface.co/datasets/CooperBench/qwen9b-coop-mini-swe-agent">CooperBench/qwen9b-coop-mini-swe-agent</a> ·
+        <a href="https://huggingface.co/datasets/CooperBench/qwen9b-solo-mini-swe-agent">CooperBench/qwen9b-solo-mini-swe-agent</a> (HuggingFace) ·
+        <code>logs/</code> is gitignored locally.
+      </td></tr>
+      <tr><th>Caveats</th><td>step_limit raised to 250 (default 100) to reduce premature LimitsExceeded. Coop run had 1 stuck pair (<code>starlette_task/3189/f1_f2</code>) that hung in retry loops after vLLM context exceeded; killed and marked Error so the 368/368 grid is complete. axios block has elevated <code>Error</code> (vLLM 32K context exceeded by long vitest output). mini_swe_agent_v2 doesn't surface token counts in <code>result.json</code>; tokens here are aggregated from per-message LiteLLM <code>usage</code> in <code>{agent}_full_traj.json</code>.</td></tr>
+    </table>
+  </section>
+
+  <footer>Self-contained report · qwen9b-coop vs qwen9b-solo (mini_swe_agent_v2) · regenerate via the cooperbench CLI.</footer>
+</div></body></html>

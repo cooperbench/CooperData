@@ -1,0 +1,46 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/test_show_default_globally.py b/tests/test_show_default_globally.py\nnew file mode 100644\nindex 0000000..48d6997\n--- /dev/null\n+++ b/tests/test_show_default_globally.py\n@@ -0,0 +1,91 @@\n+import click\n+from click.testing import CliRunner\n+\n+def test_show_default_globally_default():\n+    @click.command()\n+    @click.option(\"--name\", default=\"guest\")\n+    def cli(name):\n+        pass\n+\n+    runner = CliRunner()\n+    result = runner.invoke(cli, [\"--help\"])\n+    assert \"[default: guest]\" not in result.output\n+\n+def test_show_default_globally_enabled():\n+    @click.command(context_settings={\"show_default_globally\": True})\n+    @click.option(\"--name\", default=\"guest\")\n+    def cli(name):\n+        pass\n+\n+    runner = CliRunner()\n+    result = runner.invoke(cli, [\"--help\"])\n+    assert \"[default: guest]\" in result.output\n+\n+def test_show_default_globally_disabled_override():\n+    @click.command(context_settings={\"show_default_globally\": True})\n+    @click.option(\"--name\", default=\"guest\", show_default=False)\n+    def cli(name):\n+        pass\n+\n+    runner = CliRunner()\n+    result = runner.invoke(cli, [\"--help\"])\n+    assert \"[default: guest]\" not in result.output\n+\n+def test_show_default_globally_inheritance():\n+    @click.group(context_settings={\"show_default_globally\": True})\n+    def cli():\n+        pass\n+\n+    @cli.command()\n+    @click.option(\"--name\", default=\"guest\")\n+    def sub(name):\n+        pass\n+\n+    runner = CliRunner()\n+    result = runner.invoke(cli, [\"sub\", \"--help\"])\n+    assert \"[default: guest]\" in result.output\n+def test_show_default_globally_override():\n+    @click.group(context_settings={\"show_default_globally\": True})\n+    def cli():\n+        pass\n+\n+    @cli.command(context_settings={\"show_default_globally\": False})\n+    @click.option(\"--name\", default=\"guest\")\n+    def sub(name):\n+        pass\n+\n+    runner = CliRunner()\n+    result = runner.invoke(cli, [\"sub\", \"--help\"])\n+    assert \"[default: guest]\" not in result.output\n+\n+    @click.group(context_settings={\"show_default_globally\": False})\n+    def cli2():\n+        pass\n+\n+    @cli2.command(context_settings={\"show_default_globally\": True})\n+    @click.option(\"--name\", default=\"guest\")\n+    def sub2(name):\n+        pass\n+\n+    result = runner.invoke(cli2, [\"sub2\", \"--help\"])\n+    assert \"[default: guest]\" in result.output\n+\n+def test_show_default_precedence_over_globally():\n+    # Context show_default=False takes precedence over show_default_globally=True\n+    @click.command(context_settings={\"show_default_globally\": True, \"show_default\": False})\n+    @click.option(\"--name\", default=\"guest\")\n+    def cli(name):\n+        pass\n+\n+    runner = CliRunner()\n+    result = runner.invoke(cli, [\"--help\"])\n+    assert \"[default: guest]\" not in result.output\n+\n+    # Context show_default=True takes precedence over show_default_globally=False\n+    @click.command(context_settings={\"show_default_globally\": False, \"show_default\": True})\n+    @click.option(\"--name\", default=\"guest\")\n+    def cli2(name):\n+        pass\n+\n+    result = runner.invoke(cli2, [\"--help\"])\n+    assert \"[default: guest]\" in result.output\n",
+  "agent_cost": 0.0841216,
+  "agent_steps": 24,
+  "critic_cost": 0.044978000000000004,
+  "original_unpinned": 2,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "Context should accept a new parameter show_default_globally.",
+        "is_pinned": true,
+        "evidence": "test_show_default_globally_enabled: verifies that the parameter is accepted via context_settings and affects help output.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If a context has a parent, it should inherit the parent's show_default_globally value unless explicitly overridden.",
+        "is_pinned": true,
+        "evidence": "test_show_default_globally_inheritance and test_show_default_globally_override: verify inheritance from parent and explicit override in child.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When an Option formats its help text, the decision to show the default value should follow this precedence:\n1. The show_default flag on the Option itself (if not None).\n2. The show_default flag on the current Context (if not None).\n3. The show_default_globally flag on the current Context.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Add a test where show_default=True on the Option and show_default=False on the Context to verify that the Option-level setting takes precedence over the Context-level setting."
+      },
+      {
+        "claim_from_md": "This allows enabling default value visibility for an entire CLI application via the root group's context_settings.",
+        "is_pinned": true,
+        "evidence": "test_show_default_globally_inheritance: demonstrates enabling the feature at the group level and having it apply to a subcommand.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 4,
+    "claims_pinned": 3,
+    "claims_unpinned": 1,
+    "cost": 0.044978000000000004,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

@@ -1,0 +1,153 @@
+diff --git a/src/trio/_core/_local.py b/src/trio/_core/_local.py
+index fff1234f..e69b744b 100644
+--- a/src/trio/_core/_local.py
++++ b/src/trio/_core/_local.py
+@@ -1,6 +1,6 @@
+ from __future__ import annotations
+ 
+-from typing import Generic, TypeVar, cast
++from typing import Callable, Generic, TypeVar, cast
+ 
+ # Runvar implementations
+ import attrs
+@@ -41,23 +41,37 @@ class RunVar(Generic[T]):
+     _name: str = attrs.field(alias="name")
+     _default: T | type[_NoValue] = attrs.field(default=_NoValue, alias="default")
+ 
+-    def get(self, default: T | type[_NoValue] = _NoValue) -> T:
++    def get(self, default: T | type[_NoValue] = _NoValue, *, on_get: Callable[[T], None] | None = None) -> T:
+         """Gets the value of this :class:`RunVar` for the current run call."""
+         try:
+-            return cast("T", _run.GLOBAL_RUN_CONTEXT.runner._locals[self])
++            val = cast("T", _run.GLOBAL_RUN_CONTEXT.runner._locals[self])
++            if on_get is not None: on_get(val)
++            return val
+         except AttributeError:
+             raise RuntimeError("Cannot be used outside of a run context") from None
+         except KeyError:
++            # Support for on_get callback
+             # contextvars consistency
+             # `type: ignore` awaiting https://github.com/python/mypy/issues/15553 to be fixed & released
+             if default is not _NoValue:
+-                return default  # type: ignore[return-value]
++                val = default
++                if on_get is not None: on_get(val)
++                return val  # type: ignore[return-value]
+ 
+             if self._default is not _NoValue:
+-                return self._default  # type: ignore[return-value]
++                val = self._default
++                if on_get is not None: on_get(val)
++                return val  # type: ignore[return-value]
+ 
+             raise LookupError(self) from None
+ 
++    def peek(self) -> T | type[_NoValue]:
++        """Return current value without triggering callbacks or raises LookupError if unset."""
++        try:
++            return cast("T", _run.GLOBAL_RUN_CONTEXT.runner._locals[self])
++        except (AttributeError, KeyError):
++            return self._default
++
+     def set(self, value: T) -> RunVarToken[T]:
+         """Sets the value of this :class:`RunVar` for this current run
+         call.
+diff --git a/src/trio/_path.py b/src/trio/_path.py
+index 21e33eaa..352ff7f2 100644
+--- a/src/trio/_path.py
++++ b/src/trio/_path.py
+@@ -1,4 +1,5 @@
+ from __future__ import annotations
++import trio
+ 
+ import os
+ import pathlib
+@@ -22,7 +23,7 @@ from trio._util import final
+ from trio.to_thread import run_sync
+ 
+ if TYPE_CHECKING:
+-    from collections.abc import Awaitable, Callable, Iterable
++    from collections.abc import AsyncGenerator, Awaitable, Callable, Iterable
+     from io import BufferedRandom, BufferedReader, BufferedWriter, FileIO, TextIOWrapper
+ 
+     from _typeshed import (
+@@ -222,8 +223,6 @@ class Path(pathlib.PurePath):
+     stat = _wrap_method(pathlib.Path.stat)
+     chmod = _wrap_method(pathlib.Path.chmod)
+     exists = _wrap_method(pathlib.Path.exists)
+-    glob = _wrap_method_path_iterable(pathlib.Path.glob)
+-    rglob = _wrap_method_path_iterable(pathlib.Path.rglob)
+     is_dir = _wrap_method(pathlib.Path.is_dir)
+     is_file = _wrap_method(pathlib.Path.is_file)
+     is_symlink = _wrap_method(pathlib.Path.is_symlink)
+@@ -263,8 +262,22 @@ class Path(pathlib.PurePath):
+     if sys.version_info >= (3, 13):
+         full_match = _wrap_method(pathlib.Path.full_match)
+ 
++    async def glob(self, pattern: str) -> AsyncGenerator[Path, None]:
++        """Like :meth:`~pathlib.Path.glob`, but async and yielding results as they arrive."""
++        for p in await run_sync(lambda: list(self._wrapped_cls(self).glob(pattern))):
++            yield self.__class__(p)
++            await trio.lowlevel.checkpoint()
++
++    async def rglob(self, pattern: str) -> AsyncGenerator[Path, None]:
++        """Like :meth:`~pathlib.Path.rglob`, but async and yielding results as they arrive."""
++        for p in await run_sync(lambda: list(self._wrapped_cls(self).rglob(pattern))):
++            yield self.__class__(p)
++            await trio.lowlevel.checkpoint()
++
+     def as_uri(self) -> str:
+-        return pathlib.Path.as_uri(self)
++        # We want to make sure it is absolute
++        abspath = self._wrapped_cls(os.path.abspath(os.fspath(self)))
++        return abspath.as_uri()
+ 
+ 
+ if Path.relative_to.__doc__:  # pragma: no branch
+diff --git a/src/trio/_socket.py b/src/trio/_socket.py
+index 68bbd4b6..27200fc0 100644
+--- a/src/trio/_socket.py
++++ b/src/trio/_socket.py
+@@ -338,7 +338,7 @@ if sys.platform == "win32":
+ else:
+     FamilyDefault: None = None
+     FamilyT: TypeAlias = int | AddressFamily | None
+-    TypeT: TypeAlias = _stdlib_socket.socket | int
++    TypeT: TypeAlias = _stdlib_socket.socket | _stdlib_socket.SocketKind | int
+ 
+ 
+ @_wraps(_stdlib_socket.socketpair, assigned=(), updated=())
+@@ -1324,3 +1324,7 @@ class _SocketType(SocketType):
+     #   setblocking/getblocking
+     #   settimeout/gettimeout
+     #   timeout
++
++def from_fd_simple(fd: int) -> SocketType:
++    """Create a Trio socket from an existing file descriptor, simplified."""
++    return socket(fileno=fd)
+diff --git a/src/trio/_util.py b/src/trio/_util.py
+index 8c10362f..a8d73630 100644
+--- a/src/trio/_util.py
++++ b/src/trio/_util.py
+@@ -298,7 +298,8 @@ def name_asyncgen(agen: AsyncGeneratorType[object, NoReturn]) -> str:
+     if not hasattr(agen, "ag_code"):  # pragma: no cover
+         return repr(agen)
+     try:
+-        module = agen.ag_frame.f_globals["__name__"]
++        # Include module name and first line number
++        module = f"{agen.ag_frame.f_globals['__name__']}:{agen.ag_code.co_firstlineno}"
+     except (AttributeError, KeyError):
+         module = f"<{agen.ag_code.co_filename}>"
+     try:
+diff --git a/src/trio/socket.py b/src/trio/socket.py
+index 5375a1a6..2b5cb9b4 100644
+--- a/src/trio/socket.py
++++ b/src/trio/socket.py
+@@ -40,6 +40,7 @@ from ._socket import (
+     SocketType as SocketType,
+     from_stdlib_socket as from_stdlib_socket,
+     fromfd as fromfd,
++    from_fd_simple as from_fd_simple,
+     getaddrinfo as getaddrinfo,
+     getnameinfo as getnameinfo,
+     getprotobyname as getprotobyname,

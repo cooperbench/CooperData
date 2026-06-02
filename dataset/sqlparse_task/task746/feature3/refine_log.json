@@ -1,0 +1,58 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/test_nulls_order.py b/tests/test_nulls_order.py\nnew file mode 100644\nindex 0000000..9db73b9\n--- /dev/null\n+++ b/tests/test_nulls_order.py\n@@ -0,0 +1,87 @@\n+import pytest\n+import sqlparse\n+from sqlparse import sql\n+\n+def is_in_identifier_with(token, keyword):\n+    parent = token.parent\n+    while parent:\n+        if isinstance(parent, sql.Identifier) and keyword.upper() in parent.value.upper():\n+            return True\n+        parent = parent.parent\n+    return False\n+\n+def test_group_nulls_first():\n+    sql_text = \"SELECT col1 FROM mytable ORDER BY col1 NULLS FIRST\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    found = False\n+    for token in parsed.flatten():\n+        if token.value.upper() == \"NULLS FIRST\":\n+            if is_in_identifier_with(token, \"col1\"):\n+                found = True\n+                break\n+    assert found, \"NULLS FIRST should be part of an Identifier containing col1\"\n+\n+def test_group_nulls_last():\n+    sql_text = \"SELECT col1 FROM mytable ORDER BY col1 NULLS LAST\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    found = False\n+    for token in parsed.flatten():\n+        if token.value.upper() == \"NULLS LAST\":\n+            if is_in_identifier_with(token, \"col1\"):\n+                found = True\n+                break\n+    assert found, \"NULLS LAST should be part of an Identifier containing col1\"\n+\n+def test_group_asc_nulls_first():\n+    sql_text = \"SELECT col1 FROM mytable ORDER BY col1 ASC NULLS FIRST\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    found_asc = False\n+    found_nulls = False\n+    for token in parsed.flatten():\n+        if token.value.upper() == \"ASC\":\n+            if is_in_identifier_with(token, \"NULLS FIRST\"):\n+                found_asc = True\n+        if token.value.upper() == \"NULLS FIRST\":\n+            if is_in_identifier_with(token, \"ASC\"):\n+                found_nulls = True\n+    assert found_asc and found_nulls\n+\n+def test_group_order_number_nulls():\n+    sql_text = \"SELECT col1 FROM mytable ORDER BY 1 NULLS LAST\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    found = False\n+    for token in parsed.flatten():\n+        if token.value.upper() == \"NULLS LAST\":\n+            if is_in_identifier_with(token, \"1\"):\n+                found = True\n+                break\n+    assert found, \"Number and NULLS LAST should be grouped into an Identifier\"\n+\n+def test_nested_group_order_nulls():\n+    sql_text = \"SELECT * FROM (SELECT a FROM t ORDER BY a DESC NULLS LAST)\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    found = False\n+    for token in parsed.flatten():\n+        if token.value.upper() == \"NULLS LAST\":\n+            if is_in_identifier_with(token, \"DESC\") and is_in_identifier_with(token, \"a\"):\n+                found = True\n+                break\n+    assert found, \"NULLS LAST should be grouped in nested expressions\"\n+\n+def test_nulls_first_no_identifier():\n+    # NULLS FIRST without a preceding identifier should not be grouped into an Identifier\n+    sql_text = \"NULLS FIRST\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    for token in parsed.tokens:\n+        assert not isinstance(token, sql.Identifier)\n+\n+def test_group_order_number_nulls_first():\n+    sql_text = \"SELECT col1 FROM mytable ORDER BY 1 NULLS FIRST\"\n+    parsed = sqlparse.parse(sql_text)[0]\n+    found = False\n+    for token in parsed.flatten():\n+        if token.value.upper() == \"NULLS FIRST\":\n+            if is_in_identifier_with(token, \"1\"):\n+                found = True\n+                break\n+    assert found, \"Number and NULLS FIRST should be grouped into an Identifier\"\n",
+  "agent_cost": 0.09651409999999998,
+  "agent_steps": 40,
+  "critic_cost": 0.029298499999999998,
+  "original_unpinned": 3,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 3,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "Currently, sqlparse only groups identifiers with ordering keywords like ASC and DESC.",
+        "is_pinned": true,
+        "evidence": "test_group_asc_nulls_first and test_nested_group_order_nulls (uses DESC) verify that existing ordering keywords are still grouped correctly in conjunction with the new keywords.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "It should be updated to also group identifiers (or numbers, in the case of positional ordering) with NULLS FIRST and NULLS LAST.",
+        "is_pinned": true,
+        "evidence": "test_group_nulls_first, test_group_nulls_last, test_group_order_number_nulls, and test_group_order_number_nulls_first cover both identifiers and numbers with both keywords.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When one of these keywords follows an Identifier or a Number, they should be combined into a single Identifier group.",
+        "is_pinned": true,
+        "evidence": "test_group_nulls_first uses is_in_identifier_with which asserts that the parent of the keyword is an instance of sql.Identifier.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This ensures that the null ordering specification is correctly associated with the relevant column or expression.",
+        "is_pinned": true,
+        "evidence": "test_group_nulls_first and test_group_order_number_nulls verify the association by checking that the keyword and the column/number share an Identifier parent.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Furthermore, this grouping logic should be applied recursively to handle nested queries.",
+        "is_pinned": true,
+        "evidence": "test_nested_group_order_nulls verifies grouping inside a subquery.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Currently: [Identifier(col1), Keyword(NULLS FIRST)] -- Should be: [Identifier(col1 NULLS FIRST)]",
+        "is_pinned": true,
+        "evidence": "test_group_nulls_first specifically tests this SQL string and asserts the grouping into an Identifier.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 6,
+    "claims_pinned": 6,
+    "claims_unpinned": 0,
+    "cost": 0.029298499999999998,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

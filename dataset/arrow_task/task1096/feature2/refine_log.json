@@ -1,0 +1,82 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/test_locales.py b/tests/test_locales.py\nindex 2927a49..168536b 100644\n--- a/tests/test_locales.py\n+++ b/tests/test_locales.py\n@@ -3131,3 +3131,65 @@ class TestUzbekLocale:\n         assert self.locale._format_timeframe(\"months\", 11) == \"11 oy\"\n         assert self.locale._format_timeframe(\"year\", 1) == \"bir yil\"\n         assert self.locale._format_timeframe(\"years\", 12) == \"12 yil\"\n+\n+@pytest.mark.usefixtures(\"lang_locale\")\n+class TestMongolianLocale:\n+    def test_singles_mn(self):\n+        assert self.locale._format_timeframe(\"second\", 1) == \"\u0441\u0435\u043a\u0443\u043d\u0434\"\n+        assert self.locale._format_timeframe(\"minute\", 1) == \"\u043c\u0438\u043d\u0443\u0442\"\n+        assert self.locale._format_timeframe(\"hour\", 1) == \"\u0446\u0430\u0433\"\n+        assert self.locale._format_timeframe(\"day\", 1) == \"\u04e9\u0434\u04e9\u0440\"\n+        assert self.locale._format_timeframe(\"week\", 1) == \"7 \u0445\u043e\u043d\u043e\u0433\"\n+        assert self.locale._format_timeframe(\"month\", 1) == \"\u0441\u0430\u0440\"\n+        assert self.locale._format_timeframe(\"year\", 1) == \"\u0436\u0438\u043b\"\n+\n+    def test_describe_mn(self):\n+        assert self.locale.describe(\"second\", only_distance=True) == \"\u0441\u0435\u043a\u0443\u043d\u0434\"\n+        assert (\n+            self.locale.describe(\"second\", only_distance=False) == \"\u0441\u0435\u043a\u0443\u043d\u0434 \u0434\u0430\u0440\u0430\u0430\"\n+        )\n+        assert self.locale.describe(\"minute\", only_distance=True) == \"\u043c\u0438\u043d\u0443\u0442\"\n+        assert (\n+            self.locale.describe(\"minute\", only_distance=False) == \"\u043c\u0438\u043d\u0443\u0442 \u0434\u0430\u0440\u0430\u0430\"\n+        )\n+        assert self.locale.describe(\"hour\", only_distance=True) == \"\u0446\u0430\u0433\"\n+        assert self.locale.describe(\"hour\", only_distance=False) == \"\u0446\u0430\u0433 \u0434\u0430\u0440\u0430\u0430\"\n+        assert self.locale.describe(\"day\", only_distance=True) == \"\u04e9\u0434\u04e9\u0440\"\n+        assert self.locale.describe(\"day\", only_distance=False) == \"\u04e9\u0434\u04e9\u0440 \u0434\u0430\u0440\u0430\u0430\"\n+        assert self.locale.describe(\"week\", only_distance=True) == \"7 \u0445\u043e\u043d\u043e\u0433\"\n+        assert self.locale.describe(\"week\", only_distance=False) == \"7 \u0445\u043e\u043d\u043e\u0433 \u0434\u0430\u0440\u0430\u0430\"\n+        assert self.locale.describe(\"month\", only_distance=True) == \"\u0441\u0430\u0440\"\n+        assert self.locale.describe(\"month\", only_distance=False) == \"\u0441\u0430\u0440 \u0434\u0430\u0440\u0430\u0430\"\n+        assert self.locale.describe(\"year\", only_distance=True) == \"\u0436\u0438\u043b\"\n+        assert self.locale.describe(\"year\", only_distance=False) == \"\u0436\u0438\u043b \u0434\u0430\u0440\u0430\u0430\"\n+\n+    def test_relative_mn(self):\n+        assert self.locale._format_relative(\"\u043e\u0434\u043e\u043e\", \"now\", 0) == \"\u043e\u0434\u043e\u043e\"\n+        assert (\n+            self.locale._format_relative(\"\u0441\u0435\u043a\u0443\u043d\u0434\", \"seconds\", 1)\n+            == \"\u0441\u0435\u043a\u0443\u043d\u0434 \u0434\u0430\u0440\u0430\u0430\"\n+        )\n+        assert (\n+            self.locale._format_relative(\"\u0441\u0435\u043a\u0443\u043d\u0434\", \"seconds\", -1)\n+            == \"\u0441\u0435\u043a\u0443\u043d\u0434 \u04e9\u043c\u043d\u04e9\"\n+        )\n+        assert (\n+            self.locale._format_relative(\"\u043c\u0438\u043d\u0443\u0442\", \"minutes\", 1)\n+            == \"\u043c\u0438\u043d\u0443\u0442 \u0434\u0430\u0440\u0430\u0430\"\n+        )\n+        assert (\n+            self.locale._format_relative(\"\u043c\u0438\u043d\u0443\u0442\", \"minutes\", -1)\n+            == \"\u043c\u0438\u043d\u0443\u0442 \u04e9\u043c\u043d\u04e9\"\n+        )\n+        assert self.locale._format_relative(\"\u0446\u0430\u0433\", \"hours\", 1) == \"\u0446\u0430\u0433 \u0434\u0430\u0440\u0430\u0430\"\n+        assert self.locale._format_relative(\"\u0446\u0430\u0433\", \"hours\", -1) == \"\u0446\u0430\u0433 \u04e9\u043c\u043d\u04e9\"\n+        assert self.locale._format_relative(\"\u04e9\u0434\u04e9\u0440\", \"days\", 1) == \"\u04e9\u0434\u04e9\u0440 \u0434\u0430\u0440\u0430\u0430\"\n+        assert self.locale._format_relative(\"\u04e9\u0434\u04e9\u0440\", \"days\", -1) == \"\u04e9\u0434\u04e9\u0440 \u04e9\u043c\u043d\u04e9\"\n+\n+    def test_months_mn(self):\n+        assert self.locale.month_name(1) == \"\u043d\u044d\u0433\u0434\u04af\u0433\u044d\u044d\u0440 \u0441\u0430\u0440\"\n+        assert self.locale.month_abbreviation(1) == \"1-\u0440 \u0441\u0430\u0440\"\n+\n+    def test_days_mn(self):\n+        assert self.locale.day_name(1) == \"\u0434\u0430\u0432\u0430\u0430\"\n+        assert self.locale.day_abbreviation(1) == \"\u0434\u0430\u0432\"\ndiff --git a/tests/test_mn_gaps.py b/tests/test_mn_gaps.py\nnew file mode 100644\nindex 0000000..e334858\n--- /dev/null\n+++ b/tests/test_mn_gaps.py\n@@ -0,0 +1,64 @@\n+import pytest\n+import arrow\n+from arrow import locales\n+\n+@pytest.mark.usefixtures(\"lang_locale\")\n+class TestMongolianLocale:\n+    def test_identifiers(self):\n+        # Gap 1: mn and mn-mn identifiers\n+        assert isinstance(locales.get_locale(\"mn\"), locales.MongolianLocale)\n+        assert isinstance(locales.get_locale(\"mn-mn\"), locales.MongolianLocale)\n+\n+    def test_plurals(self):\n+        # Gap 2 & 3: Plural forms and pattern {0} [unit]\n+        assert self.locale._format_timeframe(\"seconds\", 2) == \"2 \u0441\u0435\u043a\u0443\u043d\u0434\"\n+        assert self.locale._format_timeframe(\"minutes\", 5) == \"5 \u043c\u0438\u043d\u0443\u0442\"\n+        assert self.locale._format_timeframe(\"hours\", 3) == \"3 \u0446\u0430\u0433\"\n+        assert self.locale._format_timeframe(\"days\", 4) == \"4 \u04e9\u0434\u04e9\u0440\"\n+        assert self.locale._format_timeframe(\"weeks\", 2) == \"2 7 \u0445\u043e\u043d\u043e\u0433\"\n+        assert self.locale._format_timeframe(\"months\", 6) == \"6 \u0441\u0430\u0440\"\n+        assert self.locale._format_timeframe(\"years\", 10) == \"10 \u0436\u0438\u043b\"\n+\n+    def test_and_word(self):\n+        # Gap 4: conjunction '\u0431\u0430'\n+        assert self.locale.and_word == \"\u0431\u0430\"\n+\n+    def test_month_names(self):\n+        # Gap 5: Month names from February to December\n+        months = [\n+            \"\u043d\u044d\u0433\u0434\u04af\u0433\u044d\u044d\u0440 \u0441\u0430\u0440\", \"\u0445\u043e\u0451\u0440\u0434\u0443\u0433\u0430\u0430\u0440 \u0441\u0430\u0440\", \"\u0433\u0443\u0440\u0430\u0432\u0434\u0443\u0433\u0430\u0430\u0440 \u0441\u0430\u0440\", \"\u0434\u04e9\u0440\u04e9\u0432\u0434\u04af\u0433\u044d\u044d\u0440 \u0441\u0430\u0440\",\n+            \"\u0442\u0430\u0432\u0434\u0443\u0433\u0430\u0430\u0440 \u0441\u0430\u0440\", \"\u0437\u0443\u0440\u0433\u0430\u0434\u0443\u0433\u0430\u0430\u0440 \u0441\u0430\u0440\", \"\u0434\u043e\u043b\u0434\u0443\u0433\u0430\u0430\u0440 \u0441\u0430\u0440\", \"\u043d\u0430\u0439\u043c\u0434\u0443\u0433\u0430\u0430\u0440 \u0441\u0430\u0440\",\n+            \"\u0435\u0441\u0434\u04af\u0433\u044d\u044d\u0440 \u0441\u0430\u0440\", \"\u0430\u0440\u0430\u0432\u0434\u0443\u0433\u0430\u0430\u0440 \u0441\u0430\u0440\", \"\u0430\u0440\u0432\u0430\u043d \u043d\u044d\u0433\u0434\u04af\u0433\u044d\u044d\u0440 \u0441\u0430\u0440\", \"\u0430\u0440\u0432\u0430\u043d \u0445\u043e\u0451\u0440\u0434\u0443\u0433\u0430\u0430\u0440 \u0441\u0430\u0440\"\n+        ]\n+        for i, name in enumerate(months, 1):\n+            assert self.locale.month_name(i) == name\n+\n+    def test_month_abbreviations(self):\n+        # Gap 6: Month abbreviations from 1-\u0440 \u0441\u0430\u0440 to 12-\u0440 \u0441\u0430\u0440\n+        for i in range(1, 13):\n+            assert self.locale.month_abbreviation(i) == f\"{i}-\u0440 \u0441\u0430\u0440\"\n+\n+    def test_day_names(self):\n+        # Gap 7: Day names from Monday to Sunday\n+        days = [\"\u0434\u0430\u0432\u0430\u0430\", \"\u043c\u044f\u0433\u043c\u0430\u0440\", \"\u043b\u0445\u0430\u0433\u0432\u0430\", \"\u043f\u04af\u0440\u044d\u0432\", \"\u0431\u0430\u0430\u0441\u0430\u043d\", \"\u0431\u044f\u043c\u0431\u0430\", \"\u043d\u044f\u043c\"]\n+        for i, name in enumerate(days, 1):\n+            assert self.locale.day_name(i) == name\n+\n+    def test_day_abbreviations(self):\n+        # Gap 8: Day abbreviations\n+        abbs = [\"\u0434\u0430\u0432\", \"\u043c\u044f\u0433\", \"\u043b\u0445\u0430\", \"\u043f\u04af\u0440\", \"\u0431\u0430\u0430\", \"\u0431\u044f\u043c\", \"\u043d\u044f\u043c\"]\n+        for i, abb in enumerate(abbs, 1):\n+            assert self.locale.day_abbreviation(i) == abb\n+\n+    def test_dehumanize_registration(self):\n+        # Gap 9: Mongolian locale is registered for dehumanization\n+        arw = arrow.utcnow()\n+        # Verify that 'mn' and 'mn-mn' are in DEHUMANIZE_LOCALES\n+        from arrow.constants import DEHUMANIZE_LOCALES\n+        assert \"mn\" in DEHUMANIZE_LOCALES\n+        assert \"mn-mn\" in DEHUMANIZE_LOCALES\n+        \n+        # Verify dehumanize works\n+        past_arw = arw.shift(minutes=-2)\n+        humanized_past = past_arw.humanize(locale=\"mn\")\n+        assert arrow.utcnow().dehumanize(humanized_past, locale=\"mn\").minute == past_arw.minute\n",
+  "agent_cost": 0.2133525,
+  "agent_steps": 40,
+  "critic_cost": 0.051432500000000006,
+  "original_unpinned": 9,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 5,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "A new locale should be implemented to support humanizing and dehumanizing dates in Mongolian using the identifiers `mn` and `mn-mn`.",
+        "is_pinned": true,
+        "evidence": "test_identifiers and test_dehumanize_registration verify that both identifiers map to the MongolianLocale and that dehumanization is functional.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Singular and plural forms for 'now' (\u043e\u0434\u043e\u043e), 'second' (\u0441\u0435\u043a\u0443\u043d\u0434), 'minute' (\u043c\u0438\u043d\u0443\u0442), 'hour' (\u0446\u0430\u0433), 'day' (\u04e9\u0434\u04e9\u0440), 'week' (7 \u0445\u043e\u043d\u043e\u0433), 'month' (\u0441\u0430\u0440), and 'year' (\u0436\u0438\u043b).",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "The translation for 'now' (\u043e\u0434\u043e\u043e) is never asserted; test_relative_mn contains a tautology that passes regardless of the actual translation in the locale."
+      },
+      {
+        "claim_from_md": "Plural forms should follow the pattern `{0} [unit]`.",
+        "is_pinned": true,
+        "evidence": "test_plurals asserts the formatted output for all units (seconds, minutes, hours, days, weeks, months, years) follows this pattern.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Relative Time: Past expressions should use the suffix \"\u04e9\u043c\u043d\u04e9\" (e.g., \"5 \u043c\u0438\u043d\u0443\u0442 \u04e9\u043c\u043d\u04e9\") and future expressions should use the suffix \"\u0434\u0430\u0440\u0430\u0430\" (e.g., \"5 \u043c\u0438\u043d\u0443\u0442 \u0434\u0430\u0440\u0430\u0430\").",
+        "is_pinned": true,
+        "evidence": "test_relative_mn and test_describe_mn verify the use of '\u04e9\u043c\u043d\u04e9' for past and '\u0434\u0430\u0440\u0430\u0430' for future deltas.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Conjunction: The word for \"and\" should be \"\u0431\u0430\".",
+        "is_pinned": true,
+        "evidence": "test_and_word asserts that self.locale.and_word == \"\u0431\u0430\".",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Months: Full names from \"\u043d\u044d\u0433\u0434\u04af\u0433\u044d\u044d\u0440 \u0441\u0430\u0440\" (January) to \"\u0430\u0440\u0432\u0430\u043d \u0445\u043e\u0451\u0440\u0434\u0443\u0433\u0430\u0430\u0440 \u0441\u0430\u0440\" (December).",
+        "is_pinned": true,
+        "evidence": "test_month_names iterates through all 12 months and asserts their full names.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Abbreviations should follow the format \"1-\u0440 \u0441\u0430\u0440\" through \"12-\u0440 \u0441\u0430\u0440\".",
+        "is_pinned": true,
+        "evidence": "test_month_abbreviations iterates through all 12 months and asserts their abbreviations.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Days: Full names starting from \"\u0434\u0430\u0432\u0430\u0430\" (Monday) to \"\u043d\u044f\u043c\" (Sunday).",
+        "is_pinned": true,
+        "evidence": "test_day_names iterates through all 7 days and asserts their full names.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Abbreviations should be \"\u0434\u0430\u0432\", \"\u043c\u044f\u0433\", \"\u043b\u0445\u0430\", \"\u043f\u04af\u0440\", \"\u0431\u0430\u0430\", \"\u0431\u044f\u043c\", \"\u043d\u044f\u043c\".",
+        "is_pinned": true,
+        "evidence": "test_day_abbreviations iterates through all 7 days and asserts their abbreviations.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The `mn` and `mn-mn` locale codes should also be added to the registry of locales that support dehumanization (parsing relative strings back into datetime objects).",
+        "is_pinned": true,
+        "evidence": "test_dehumanize_registration verifies both codes are in DEHUMANIZE_LOCALES and that dehumanization works for the locale.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 10,
+    "claims_pinned": 9,
+    "claims_unpinned": 1,
+    "cost": 0.051432500000000006,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

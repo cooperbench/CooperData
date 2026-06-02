@@ -1,0 +1,88 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "It should be updated to support pyproject.toml as well",
+      "is_pinned": true,
+      "evidence": "test_find_config_file_pyproject_toml: verifies that pyproject.toml is recognized as a config file.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "specifically looking for configuration under the [tool.flake8] table.",
+      "is_pinned": true,
+      "evidence": "test_load_config_pyproject_toml: verifies that settings are correctly extracted from the [tool.flake8] table.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When searching for a configuration file automatically, pyproject.toml should be included in the search order.",
+      "is_pinned": true,
+      "evidence": "test_find_config_file_pyproject_toml: verifies that the automatic search finds pyproject.toml.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A pyproject.toml file should only be considered a valid Flake8 configuration if it contains a [tool.flake8] section.",
+      "is_pinned": true,
+      "evidence": "test_find_config_file_pyproject_toml_no_section: verifies that a file without the section is ignored.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the file exists but lacks this section, the search should continue to the next candidate or parent directory as usual.",
+      "is_pinned": true,
+      "evidence": "test_find_config_file_pyproject_no_section_continues_to_parent: verifies that search moves to parent directory if the section is missing.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "TOML parsing should be handled by the tomli library.",
+      "is_pinned": true,
+      "evidence": "test_load_config_pyproject_no_tomli: verifies that the system explicitly checks for tomli and fails with a specific message if it is missing.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The [tool.flake8] table should be mapped to a flake8 section in the config parser.",
+      "is_pinned": true,
+      "evidence": "test_load_config_pyproject_toml: verifies that settings are accessed via the 'flake8' section in the resulting config object.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "TOML lists should be converted to comma-separated strings (e.g., ignore = [\"E123\", \"W503\"] becomes ignore = E123,W503).",
+      "is_pinned": true,
+      "evidence": "test_load_config_pyproject_toml: verifies that the 'ignore' list is converted to a CSV string.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Other types (booleans, integers) should be converted to their string representations to maintain compatibility with existing option handling.",
+      "is_pinned": true,
+      "evidence": "test_load_config_pyproject_toml: verifies that integers are stored as strings (cfg.get returns '8').",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a .toml file is explicitly provided via the --config command line option but tomli is not installed, an ExecutionError should be raised.",
+      "is_pinned": true,
+      "evidence": "test_load_config_pyproject_no_tomli: verifies ExecutionError is raised when tomli is missing for an explicit config.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the [tool.flake8] entry in a TOML file is not a table (dictionary), an ExecutionError should be raised.",
+      "is_pinned": true,
+      "evidence": "test_load_config_pyproject_not_dict: verifies ExecutionError when tool.flake8 is an integer instead of a table.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Any syntax errors encountered while parsing a TOML file should result in an ExecutionError with a descriptive message.",
+      "is_pinned": true,
+      "evidence": "test_load_config_pyproject_toml_malformed: verifies ExecutionError and descriptive message for malformed TOML.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A new helper function is_pyproject_toml_supported() should be available to indicate whether the environment has the necessary dependencies (tomli) to process TOML configuration.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test that mocks tomli as None and asserts that is_pyproject_toml_supported() returns False."
+    }
+  ],
+  "claims_total": 13,
+  "claims_pinned": 12,
+  "claims_unpinned": 1,
+  "cost": 0.1932902,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

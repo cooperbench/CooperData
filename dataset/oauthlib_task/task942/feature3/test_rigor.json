@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The Request class should utilize a parameter mapping to define recognized parameters and their expected types (either \"single\" or \"list\").",
+      "is_pinned": true,
+      "evidence": "test_parameter_registry: checks for existence of 'tenant' and 'tags' in Request._PARAM_MAP.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the parameter is provided multiple times in the request (e.g., in both the query string and the body, or repeated in the query), the last value encountered should be used.",
+      "is_pinned": true,
+      "evidence": "test_parameter_registry: checks that ?tenant=t1&tenant=t2 results in 't2'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "These should default to `None`.",
+      "is_pinned": true,
+      "evidence": "test_parameter_registry: checks that r.tenant is None by default.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "All occurrences of the parameter should be collected into a list in the order they appear.",
+      "is_pinned": true,
+      "evidence": "test_parameter_registry: checks that ?tags=tag1&tags=tag2 results in ['tag1', 'tag2'].",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "These should default to an empty list `[]`.",
+      "is_pinned": true,
+      "evidence": "test_parameter_registry: checks that r.tags is [] by default.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "1. All existing OAuth/OIDC parameters (such as `client_id`, `scope`, `nonce`, `prompt`, etc.) should be treated as \"single\" types.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify that an existing parameter like 'client_id' or 'scope' is correctly initialized to None and behaves as a single type."
+    },
+    {
+      "claim_from_md": "2. A new `tenant` parameter should be treated as a \"single\" type.",
+      "is_pinned": true,
+      "evidence": "test_parameter_registry: checks 'tenant' behavior as a single type.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "3. A new `tags` parameter should be treated as a \"list\" type.",
+      "is_pinned": true,
+      "evidence": "test_parameter_registry: checks 'tags' behavior as a list type.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Parameters encountered in the request that are not explicitly defined in the mapping should continue to be handled as \"single\" types (where the last value wins) to maintain compatibility with arbitrary request data.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify that a parameter not present in _PARAM_MAP (e.g., 'custom_param') is handled as a single type where the last value wins."
+    }
+  ],
+  "claims_total": 9,
+  "claims_pinned": 7,
+  "claims_unpinned": 2,
+  "cost": 0.1923645,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

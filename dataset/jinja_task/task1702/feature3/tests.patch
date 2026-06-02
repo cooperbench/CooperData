@@ -1,0 +1,86 @@
+diff --git a/tests/test_feature_block_args.py b/tests/test_feature_block_args.py
+new file mode 100644
+index 00000000..65612d3a
+--- /dev/null
++++ b/tests/test_feature_block_args.py
+@@ -0,0 +1,80 @@
++import pytest
++import asyncio
++from jinja2 import Environment, DictLoader
++from jinja2.nativetypes import NativeEnvironment
++from jinja2.runtime import BlockReference
++
++def test_block_reference_properties():
++    env = Environment()
++    ctx = env.context_class(env, {}, "test.html", {})
++    stack = [lambda c: iter(["content"])]
++    br = BlockReference("test_block", ctx, stack, 0)
++    
++    assert br.name == "test_block"
++    assert br.context is ctx
++    assert br.env is env
++    
++    # name should be read-only
++    with pytest.raises(AttributeError):
++        br.name = "new_name"
++
++def test_block_reference_call_args():
++    env = Environment()
++    t = env.from_string(
++        "{% block my_block %}{{ caller if caller is defined }}|{{ other if other is defined }}{% endblock %}"
++        "{% set x = self.my_block('CALLER', other='KWARG') %}"
++        "{{ x }}"
++    )
++    assert t.render() == "|CALLER|KWARG"
++
++def test_block_reference_varargs():
++    env = Environment()
++    t = env.from_string(
++        "{% block my_block %}{{ block_args[0] if block_args is defined }}{% endblock %}"
++        "{% set x = self.my_block('CALLER', 'VARARG') %}"
++        "{{ x }}"
++    )
++    assert t.render() == "VARARG"
++
++def test_block_reference_native_concat():
++    env = NativeEnvironment()
++    env.loader = DictLoader({"base": "{% block b %}1{% endblock %}"})
++    t = env.from_string("{% extends 'base' %}{% block b %}{{ [super(), 2] }}{% endblock %}")
++    assert t.render() == [1, 2]
++
++def test_block_reference_async_call_args():
++    env = Environment(enable_async=True)
++    t = env.from_string(
++        "{% block my_block %}{{ caller if caller is defined }}|{{ other if other is defined }}{% endblock %}"
++        "{% set x = self.my_block('CALLER', other='KWARG') %}"
++        "{{ x }}"
++    )
++    async def run():
++        return await t.render_async()
++    
++    rv = asyncio.run(run())
++    assert rv == "|CALLER|KWARG"
++
++def test_block_reference_super_args():
++    env = Environment()
++    loader = DictLoader({"parent": "{% block my_block %}{{ caller }}{% endblock %}"})
++    env.loader = loader
++    t = env.from_string(
++        "{% extends 'parent' %}"
++        "{% block my_block %}{{ super('CALLER') }}{% endblock %}"
++    )
++    assert t.render() == "CALLER"
++
++def test_block_reference_call_errors():
++    env = Environment()
++    ctx = env.context_class(env, {}, "test.html", {})
++    stack = [lambda c: iter([""])]
++    br = BlockReference("test_block", ctx, stack, 0)
++    
++    with pytest.raises(TypeError) as excinfo:
++        br(1, caller=2)
++    assert "multiple values for argument 'caller'" in str(excinfo.value)
++    
++    with pytest.raises(TypeError) as excinfo:
++        br(1, 2, block_args=3)
++    assert "multiple values for argument 'block_args'" in str(excinfo.value)

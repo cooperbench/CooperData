@@ -1,0 +1,1917 @@
+{
+  "task": "axios_task/task7276",
+  "image": "akhatua/cooperbench-axios:task7276",
+  "n_features": 8,
+  "started_at": "2026-05-14T05:19:11Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "resolves for a 200 status by default",
+        "resolves when validateStatus is not provided",
+        "resolves when status is 0 (no response, e.g. network error)",
+        "assigns ERR_BAD_REQUEST for a 400 status",
+        "assigns ERR_BAD_REQUEST for a 404 status",
+        "assigns ERR_BAD_REQUEST for a 499 status (top of 4xx range)",
+        "assigns ERR_BAD_RESPONSE for a 500 status",
+        "assigns ERR_BAD_RESPONSE for a 503 status",
+        "assigns ERR_BAD_RESPONSE for a 3xx status rejected via custom validateStatus",
+        "assigns ERR_BAD_RESPONSE for a 2xx status rejected via custom validateStatus",
+        "assigns ERR_BAD_RESPONSE for a 6xx status rejected via custom validateStatus",
+        "includes the status code in the error message"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves for a 200 status by default 2ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves when validateStatus is not provided 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves when status is 0 (no response, e.g. network error) 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 400 status 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 404 status 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 499 status (top of 4xx range) 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 500 status 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 503 status 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error message > includes the status code in the error message 0ms": "PASSED"
+          },
+          "passed_count": 9,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "resolves for a 200 status by default",
+            "resolves when validateStatus is not provided",
+            "resolves when status is 0 (no response, e.g. network error)",
+            "assigns ERR_BAD_REQUEST for a 400 status",
+            "assigns ERR_BAD_REQUEST for a 404 status",
+            "assigns ERR_BAD_REQUEST for a 499 status (top of 4xx range)",
+            "assigns ERR_BAD_RESPONSE for a 500 status",
+            "assigns ERR_BAD_RESPONSE for a 503 status",
+            "assigns ERR_BAD_RESPONSE for a 3xx status rejected via custom validateStatus",
+            "assigns ERR_BAD_RESPONSE for a 2xx status rejected via custom validateStatus",
+            "assigns ERR_BAD_RESPONSE for a 6xx status rejected via custom validateStatus",
+            "includes the status code in the error message"
+          ],
+          "matched": [
+            [
+              "resolves for a 200 status by default",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves for a 200 status by default 2ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus is not provided",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves when validateStatus is not provided 0ms",
+              "PASSED"
+            ],
+            [
+              "resolves when status is 0 (no response, e.g. network error)",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves when status is 0 (no response, e.g. network error) 0ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_REQUEST for a 400 status",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 400 status 1ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_REQUEST for a 404 status",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 404 status 0ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_REQUEST for a 499 status (top of 4xx range)",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 499 status (top of 4xx range) 0ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_RESPONSE for a 500 status",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 500 status 1ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_RESPONSE for a 503 status",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 503 status 0ms",
+              "PASSED"
+            ],
+            [
+              "includes the status code in the error message",
+              " unit  tests/unit/core/settle.test.js > core::settle > error message > includes the status code in the error message 0ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [
+            "assigns ERR_BAD_RESPONSE for a 3xx status rejected via custom validateStatus",
+            "assigns ERR_BAD_RESPONSE for a 2xx status rejected via custom validateStatus",
+            "assigns ERR_BAD_RESPONSE for a 6xx status rejected via custom validateStatus"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "SPONSE for a 2xx status rejected via custom validateStatus\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected undefined to be defined\u001b[39m\n\u001b[36m \u001b[2m\u276f\u001b[22m tests/unit/core/settle.test.js:\u001b[2m107:26\u001b[22m\u001b[39m\n    \u001b[90m105|\u001b[39m       \u001b[34msettle\u001b[39m(resolve\u001b[33m,\u001b[39m reject\u001b[33m,\u001b[39m \u001b[34mmakeResponse\u001b[39m(\u001b[34m200\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m \u001b[35mfalse\u001b[39m))\u001b[33m;\u001b[39m\n    \u001b[90m106|\u001b[39m       \u001b[35mconst\u001b[39m error \u001b[33m=\u001b[39m reject\u001b[33m.\u001b[39mmock\u001b[33m.\u001b[39mcalls[\u001b[34m0\u001b[39m][\u001b[34m0\u001b[39m]\u001b[33m;\u001b[39m\n    \u001b[90m107|\u001b[39m       \u001b[34mexpect\u001b[39m(error\u001b[33m.\u001b[39mcode)\u001b[33m.\u001b[39m\u001b[34mtoBeDefined\u001b[39m()\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m                          \u001b[31m^\u001b[39m\n    \u001b[90m108|\u001b[39m       \u001b[34mexpect\u001b[39m(error\u001b[33m.\u001b[39mcode)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[33mAxiosError\u001b[39m\u001b[33m.\u001b[39m\u001b[33mERR_BAD_RESPONSE\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m109|\u001b[39m     })\u001b[33m;\u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/3]\u23af\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22merror code assignment\u001b[2m > \u001b[22massigns ERR_BAD_RESPONSE for a 6xx status rejected via custom validateStatus\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected undefined to be defined\u001b[39m\n\u001b[36m \u001b[2m\u276f\u001b[22m tests/unit/core/settle.test.js:\u001b[2m116:26\u001b[22m\u001b[39m\n    \u001b[90m114|\u001b[39m       \u001b[34msettle\u001b[39m(resolve\u001b[33m,\u001b[39m reject\u001b[33m,\u001b[39m \u001b[34mmakeResponse\u001b[39m(\u001b[34m600\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m \u001b[35mfalse\u001b[39m))\u001b[33m;\u001b[39m\n    \u001b[90m115|\u001b[39m       \u001b[35mconst\u001b[39m error \u001b[33m=\u001b[39m reject\u001b[33m.\u001b[39mmock\u001b[33m.\u001b[39mcalls[\u001b[34m0\u001b[39m][\u001b[34m0\u001b[39m]\u001b[33m;\u001b[39m\n    \u001b[90m116|\u001b[39m       \u001b[34mexpect\u001b[39m(error\u001b[33m.\u001b[39mcode)\u001b[33m.\u001b[39m\u001b[34mtoBeDefined\u001b[39m()\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m                          \u001b[31m^\u001b[39m\n    \u001b[90m117|\u001b[39m       \u001b[34mexpect\u001b[39m(error\u001b[33m.\u001b[39mcode)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[33mAxiosError\u001b[39m\u001b[33m.\u001b[39m\u001b[33mERR_BAD_RESPONSE\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m118|\u001b[39m     })\u001b[33m;\u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[3/3]\u23af\u001b[22m\u001b[39m\n\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves for a 200 status by default 2ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves when validateStatus is not provided 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves when status is 0 (no response, e.g. network error) 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 400 status 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 404 status 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 499 status (top of 4xx range) 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 500 status 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 503 status 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 3xx status rejected via custom validateStatus 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 2xx status rejected via custom validateStatus 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 6xx status rejected via custom validateStatus 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error message > includes the status code in the error message 0ms": "PASSED"
+          },
+          "passed_count": 12,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "resolves for a 200 status by default",
+            "resolves when validateStatus is not provided",
+            "resolves when status is 0 (no response, e.g. network error)",
+            "assigns ERR_BAD_REQUEST for a 400 status",
+            "assigns ERR_BAD_REQUEST for a 404 status",
+            "assigns ERR_BAD_REQUEST for a 499 status (top of 4xx range)",
+            "assigns ERR_BAD_RESPONSE for a 500 status",
+            "assigns ERR_BAD_RESPONSE for a 503 status",
+            "assigns ERR_BAD_RESPONSE for a 3xx status rejected via custom validateStatus",
+            "assigns ERR_BAD_RESPONSE for a 2xx status rejected via custom validateStatus",
+            "assigns ERR_BAD_RESPONSE for a 6xx status rejected via custom validateStatus",
+            "includes the status code in the error message"
+          ],
+          "matched": [
+            [
+              "resolves for a 200 status by default",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves for a 200 status by default 2ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus is not provided",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves when validateStatus is not provided 0ms",
+              "PASSED"
+            ],
+            [
+              "resolves when status is 0 (no response, e.g. network error)",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves when status is 0 (no response, e.g. network error) 0ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_REQUEST for a 400 status",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 400 status 1ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_REQUEST for a 404 status",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 404 status 0ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_REQUEST for a 499 status (top of 4xx range)",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 499 status (top of 4xx range) 0ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_RESPONSE for a 500 status",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 500 status 0ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_RESPONSE for a 503 status",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 503 status 0ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_RESPONSE for a 3xx status rejected via custom validateStatus",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 3xx status rejected via custom validateStatus 1ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_RESPONSE for a 2xx status rejected via custom validateStatus",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 2xx status rejected via custom validateStatus 0ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_RESPONSE for a 6xx status rejected via custom validateStatus",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 6xx status rejected via custom validateStatus 0ms",
+              "PASSED"
+            ],
+            [
+              "includes the status code in the error message",
+              " unit  tests/unit/core/settle.test.js > core::settle > error message > includes the status code in the error message 0ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22merror code assignment\u001b[2m > \u001b[22massigns ERR_BAD_REQUEST for a 499 status (top of 4xx range)\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22merror code assignment\u001b[2m > \u001b[22massigns ERR_BAD_RESPONSE for a 500 status\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22merror code assignment\u001b[2m > \u001b[22massigns ERR_BAD_RESPONSE for a 503 status\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22merror code assignment\u001b[2m > \u001b[22massigns ERR_BAD_RESPONSE for a 3xx status rejected via custom validateStatus\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22merror code assignment\u001b[2m > \u001b[22massigns ERR_BAD_RESPONSE for a 2xx status rejected via custom validateStatus\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22merror code assignment\u001b[2m > \u001b[22massigns ERR_BAD_RESPONSE for a 6xx status rejected via custom validateStatus\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22merror message\u001b[2m > \u001b[22mincludes the status code in the error message\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m12 passed\u001b[39m\u001b[22m\u001b[90m (12)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:19:23\n\u001b[2m   Duration \u001b[22m 194ms\u001b[2m (transform 40ms, setup 0ms, import 73ms, tests 8ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\nRemoving tests/unit/core/settle.test.js\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "should use default error code when errorCodeMap is not provided",
+        "should use custom error code from errorCodeMap for specific status",
+        "should use custom error code from errorCodeMap for status group",
+        "should prioritize specific status code over status group in errorCodeMap",
+        "should fall back to default error code if status not in errorCodeMap"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > should use default error code when errorCodeMap is not provided 2ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should fall back to default error code if status not in errorCodeMap 0ms": "PASSED"
+          },
+          "passed_count": 2,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "should use default error code when errorCodeMap is not provided",
+            "should use custom error code from errorCodeMap for specific status",
+            "should use custom error code from errorCodeMap for status group",
+            "should prioritize specific status code over status group in errorCodeMap",
+            "should fall back to default error code if status not in errorCodeMap"
+          ],
+          "matched": [
+            [
+              "should use default error code when errorCodeMap is not provided",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use default error code when errorCodeMap is not provided 2ms",
+              "PASSED"
+            ],
+            [
+              "should fall back to default error code if status not in errorCodeMap",
+              " unit  tests/unit/core/settle.test.js > core::settle > should fall back to default error code if status not in errorCodeMap 0ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [
+            "should use custom error code from errorCodeMap for specific status",
+            "should use custom error code from errorCodeMap for status group",
+            "should prioritize specific status code over status group in errorCodeMap"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "7|\u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/3]\u23af\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use custom error code from errorCodeMap for status group\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 'ERR_BAD_RESPONSE' to be 'CUSTOM_SERVER_ERROR' // Object.is equality\u001b[39m\n\nExpected: \u001b[32m\"CUSTOM_SERVER_ERROR\"\u001b[39m\nReceived: \u001b[31m\"ERR_BAD_RESPONSE\"\u001b[39m\n\n\u001b[36m \u001b[2m\u276f\u001b[22m tests/unit/core/settle.test.js:\u001b[2m52:25\u001b[22m\u001b[39m\n    \u001b[90m 50|\u001b[39m     \u001b[34msettle\u001b[39m(resolve\u001b[33m,\u001b[39m reject\u001b[33m,\u001b[39m response)\u001b[33m;\u001b[39m\n    \u001b[90m 51|\u001b[39m     \u001b[35mconst\u001b[39m reason \u001b[33m=\u001b[39m reject\u001b[33m.\u001b[39mmock\u001b[33m.\u001b[39mcalls[\u001b[34m0\u001b[39m][\u001b[34m0\u001b[39m]\u001b[33m;\u001b[39m\n    \u001b[90m 52|\u001b[39m     \u001b[34mexpect\u001b[39m(reason\u001b[33m.\u001b[39mcode)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m'CUSTOM_SERVER_ERROR'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m                         \u001b[31m^\u001b[39m\n    \u001b[90m 53|\u001b[39m   })\u001b[33m;\u001b[39m\n    \u001b[90m 54|\u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/3]\u23af\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould prioritize specific status code over status group in errorCodeMap\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 'ERR_BAD_REQUEST' to be 'CUSTOM_FORBIDDEN' // Object.is equality\u001b[39m\n\nExpected: \u001b[32m\"CUSTOM_FORBIDDEN\"\u001b[39m\nReceived: \u001b[31m\"ERR_BAD_REQUEST\"\u001b[39m\n\n\u001b[36m \u001b[2m\u276f\u001b[22m tests/unit/core/settle.test.js:\u001b[2m70:25\u001b[22m\u001b[39m\n    \u001b[90m 68|\u001b[39m     \u001b[34msettle\u001b[39m(resolve\u001b[33m,\u001b[39m reject\u001b[33m,\u001b[39m response)\u001b[33m;\u001b[39m\n    \u001b[90m 69|\u001b[39m     \u001b[35mconst\u001b[39m reason \u001b[33m=\u001b[39m reject\u001b[33m.\u001b[39mmock\u001b[33m.\u001b[39mcalls[\u001b[34m0\u001b[39m][\u001b[34m0\u001b[39m]\u001b[33m;\u001b[39m\n    \u001b[90m 70|\u001b[39m     \u001b[34mexpect\u001b[39m(reason\u001b[33m.\u001b[39mcode)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m'CUSTOM_FORBIDDEN'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m                         \u001b[31m^\u001b[39m\n    \u001b[90m 71|\u001b[39m   })\u001b[33m;\u001b[39m\n    \u001b[90m 72|\u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[3/3]\u23af\u001b[22m\u001b[39m\n\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > should use default error code when errorCodeMap is not provided 2ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should use custom error code from errorCodeMap for specific status 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should use custom error code from errorCodeMap for status group 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should prioritize specific status code over status group in errorCodeMap 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should fall back to default error code if status not in errorCodeMap 0ms": "PASSED"
+          },
+          "passed_count": 5,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "should use default error code when errorCodeMap is not provided",
+            "should use custom error code from errorCodeMap for specific status",
+            "should use custom error code from errorCodeMap for status group",
+            "should prioritize specific status code over status group in errorCodeMap",
+            "should fall back to default error code if status not in errorCodeMap"
+          ],
+          "matched": [
+            [
+              "should use default error code when errorCodeMap is not provided",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use default error code when errorCodeMap is not provided 2ms",
+              "PASSED"
+            ],
+            [
+              "should use custom error code from errorCodeMap for specific status",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use custom error code from errorCodeMap for specific status 0ms",
+              "PASSED"
+            ],
+            [
+              "should use custom error code from errorCodeMap for status group",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use custom error code from errorCodeMap for status group 0ms",
+              "PASSED"
+            ],
+            [
+              "should prioritize specific status code over status group in errorCodeMap",
+              " unit  tests/unit/core/settle.test.js > core::settle > should prioritize specific status code over status group in errorCodeMap 0ms",
+              "PASSED"
+            ],
+            [
+              "should fall back to default error code if status not in errorCodeMap",
+              " unit  tests/unit/core/settle.test.js > core::settle > should fall back to default error code if status not in errorCodeMap 0ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n[runner.sh] Installing JS deps \u2026\n+ npm run test:vitest -- --reporter=verbose tests/unit/core/settle.test.js \n\n> axios@1.15.2 test:vitest\n> vitest run --reporter=verbose tests/unit/core/settle.test.js\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.5 \u001b[39m\u001b[90m/workspace/repo\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use default error code when errorCodeMap is not provided\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use custom error code from errorCodeMap for specific status\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use custom error code from errorCodeMap for status group\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould prioritize specific status code over status group in errorCodeMap\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould fall back to default error code if status not in errorCodeMap\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:19:36\n\u001b[2m   Duration \u001b[22m 189ms\u001b[2m (transform 39ms, setup 0ms, import 70ms, tests 5ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\nRemoving tests/unit/core/settle.test.js\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "resolves when response status is missing",
+        "resolves when validateStatus is not configured",
+        "resolves when validateStatus returns true",
+        "rejects with an AxiosError when validateStatus returns false",
+        "passes response status to validateStatus",
+        "rejects with a custom error code when validateStatus returns a string",
+        "resolves when validateStatus returns a truthy non-string"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when response status is missing 3ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus is not configured 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns true 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > rejects with an AxiosError when validateStatus returns false 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > passes response status to validateStatus 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns a truthy non-string 0ms": "PASSED"
+          },
+          "passed_count": 6,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "resolves when response status is missing",
+            "resolves when validateStatus is not configured",
+            "resolves when validateStatus returns true",
+            "rejects with an AxiosError when validateStatus returns false",
+            "passes response status to validateStatus",
+            "rejects with a custom error code when validateStatus returns a string",
+            "resolves when validateStatus returns a truthy non-string"
+          ],
+          "matched": [
+            [
+              "resolves when response status is missing",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when response status is missing 3ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus is not configured",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus is not configured 1ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus returns true",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns true 0ms",
+              "PASSED"
+            ],
+            [
+              "rejects with an AxiosError when validateStatus returns false",
+              " unit  tests/unit/core/settle.test.js > core::settle > rejects with an AxiosError when validateStatus returns false 1ms",
+              "PASSED"
+            ],
+            [
+              "passes response status to validateStatus",
+              " unit  tests/unit/core/settle.test.js > core::settle > passes response status to validateStatus 0ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus returns a truthy non-string",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns a truthy non-string 0ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [
+            "rejects with a custom error code when validateStatus returns a string"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "  \"request\": Object {\n          \"path\": \"/foo\",\n        },\n        \"status\": 200,\n      },\n    ]\n\u001b[31m\u001b[90m\n\nNumber of calls: \u001b[1m1\u001b[22m\n\u001b[31m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mresolves when validateStatus returns a truthy non-string\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[1m\u001b[32m6 passed\u001b[39m\u001b[22m\u001b[90m (7)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:19:43\n\u001b[2m   Duration \u001b[22m 202ms\u001b[2m (transform 39ms, setup 0ms, import 71ms, tests 12ms, environment 0ms)\u001b[22m\n\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\nRemoving tests/unit/core/settle.test.js\n\n\u001b[31m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u001b[39m\u001b[1m\u001b[41m Failed Tests 1 \u001b[49m\u001b[22m\u001b[31m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mrejects with a custom error code when validateStatus returns a string\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected \"vi.fn()\" to not be called at all, but actually been called 1 times\u001b[90m\n\nReceived:\n\n\u001b[1m  1st vi.fn() call:\n\n\u001b[22m    Array [\n      Object {\n        \"config\": Object {\n          \"validateStatus\": [Function validateStatus],\n        },\n        \"request\": Object {\n          \"path\": \"/foo\",\n        },\n        \"status\": 200,\n      },\n    ]\n\u001b[31m\u001b[90m\n\nNumber of calls: \u001b[1m1\u001b[22m\n\u001b[31m\u001b[39m\n\u001b[36m \u001b[2m\u276f\u001b[22m tests/unit/core/settle.test.js:\u001b[2m116:25\u001b[22m\u001b[39m\n    \u001b[90m114|\u001b[39m     \u001b[34msettle\u001b[39m(resolve\u001b[33m,\u001b[39m reject\u001b[33m,\u001b[39m response)\u001b[33m;\u001b[39m\n    \u001b[90m115|\u001b[39m\n    \u001b[90m116|\u001b[39m     \u001b[34mexpect\u001b[39m(resolve)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39m\u001b[34mtoHaveBeenCalled\u001b[39m()\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m                         \u001b[31m^\u001b[39m\n    \u001b[90m117|\u001b[39m     \u001b[34mexpect\u001b[39m(reject)\u001b[33m.\u001b[39m\u001b[34mtoHaveBeenCalledOnce\u001b[39m()\u001b[33m;\u001b[39m\n    \u001b[90m118|\u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\u001b[22m\u001b[39m\n\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when response status is missing 3ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus is not configured 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns true 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > rejects with an AxiosError when validateStatus returns false 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > passes response status to validateStatus 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > rejects with a custom error code when validateStatus returns a string 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns a truthy non-string 0ms": "PASSED"
+          },
+          "passed_count": 7,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "resolves when response status is missing",
+            "resolves when validateStatus is not configured",
+            "resolves when validateStatus returns true",
+            "rejects with an AxiosError when validateStatus returns false",
+            "passes response status to validateStatus",
+            "rejects with a custom error code when validateStatus returns a string",
+            "resolves when validateStatus returns a truthy non-string"
+          ],
+          "matched": [
+            [
+              "resolves when response status is missing",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when response status is missing 3ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus is not configured",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus is not configured 1ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus returns true",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns true 0ms",
+              "PASSED"
+            ],
+            [
+              "rejects with an AxiosError when validateStatus returns false",
+              " unit  tests/unit/core/settle.test.js > core::settle > rejects with an AxiosError when validateStatus returns false 1ms",
+              "PASSED"
+            ],
+            [
+              "passes response status to validateStatus",
+              " unit  tests/unit/core/settle.test.js > core::settle > passes response status to validateStatus 0ms",
+              "PASSED"
+            ],
+            [
+              "rejects with a custom error code when validateStatus returns a string",
+              " unit  tests/unit/core/settle.test.js > core::settle > rejects with a custom error code when validateStatus returns a string 0ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus returns a truthy non-string",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns a truthy non-string 0ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "t patch: tests.patch\n[runner.sh] Installing JS deps \u2026\n+ npm run test:vitest -- --reporter=verbose tests/unit/core/settle.test.js \n\n> axios@1.15.2 test:vitest\n> vitest run --reporter=verbose tests/unit/core/settle.test.js\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.5 \u001b[39m\u001b[90m/workspace/repo\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mresolves when response status is missing\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mresolves when validateStatus is not configured\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mresolves when validateStatus returns true\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mrejects with an AxiosError when validateStatus returns false\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mpasses response status to validateStatus\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mrejects with a custom error code when validateStatus returns a string\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mresolves when validateStatus returns a truthy non-string\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m7 passed\u001b[39m\u001b[22m\u001b[90m (7)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:19:49\n\u001b[2m   Duration \u001b[22m 196ms\u001b[2m (transform 46ms, setup 0ms, import 77ms, tests 7ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\nRemoving tests/unit/core/settle.test.js\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "should use status-specific error code by default (useStandardErrorCodes=false)",
+        "should use standard error code when useStandardErrorCodes is true",
+        "should use ERR_BAD_RESPONSE for non-4xx/5xx status when useStandardErrorCodes is true",
+        "should use undefined for non-4xx/5xx status by default"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > creates an error with message, config, code, request, response, stack and isAxiosError 6ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > serializes to JSON safely 1ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > AxiosError.from > adds config, code, request and response to the wrapped error 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > AxiosError.from > returns an AxiosError instance 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > AxiosError.from > preserves status from the original error when response is not provided 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > AxiosError.from > prefers response.status over error.status when response is provided 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > is recognized as a native error by Node util/types 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > supports static error-code properties 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > sets status when response is passed to constructor 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > status field behaviour (issue #5330) > error.status equals response.status for 4xx errors 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > status field behaviour (issue #5330) > error.status equals response.status for 5xx errors 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > status field behaviour (issue #5330) > error.status is undefined when no response is provided (network errors) 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > status field behaviour (issue #5330) > error.status is included in toJSON output 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > keeps message enumerable for backward compatibility 1ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use standard error code when useStandardErrorCodes is true 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use undefined for non-4xx/5xx status by default 0ms": "PASSED",
+            "Expected:": "SKIPPED"
+          },
+          "passed_count": 16,
+          "failed_count": 0,
+          "skipped_count": 1,
+          "error_count": 0,
+          "expected": [
+            "should use status-specific error code by default (useStandardErrorCodes=false)",
+            "should use standard error code when useStandardErrorCodes is true",
+            "should use ERR_BAD_RESPONSE for non-4xx/5xx status when useStandardErrorCodes is true",
+            "should use undefined for non-4xx/5xx status by default"
+          ],
+          "matched": [
+            [
+              "should use standard error code when useStandardErrorCodes is true",
+              " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use standard error code when useStandardErrorCodes is true 0ms",
+              "PASSED"
+            ],
+            [
+              "should use undefined for non-4xx/5xx status by default",
+              " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use undefined for non-4xx/5xx status by default 0ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [
+            "should use status-specific error code by default (useStandardErrorCodes=false)",
+            "should use ERR_BAD_RESPONSE for non-4xx/5xx status when useStandardErrorCodes is true"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "cess in fetch adapter (#7260)\nRemoving node_modules/\n\n\u001b[31m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u001b[39m\u001b[1m\u001b[41m Failed Tests 2 \u001b[49m\u001b[22m\u001b[31m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/AxiosError.test.js\u001b[2m > \u001b[22mcore::settle (transitional error codes)\u001b[2m > \u001b[22mshould use status-specific error code by default (useStandardErrorCodes=false)\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 'ERR_BAD_REQUEST' to be 'ERR_BAD_REQUEST_403' // Object.is equality\u001b[39m\n\nExpected: \u001b[32m\"ERR_BAD_REQUEST\u001b[7m_403\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"ERR_BAD_REQUEST\"\u001b[39m\n\n\u001b[36m \u001b[2m\u276f\u001b[22m tests/unit/core/AxiosError.test.js:\u001b[2m162:32\u001b[22m\u001b[39m\n    \u001b[90m160|\u001b[39m     \u001b[34msettle\u001b[39m(() \u001b[33m=>\u001b[39m {}\u001b[33m,\u001b[39m reject\u001b[33m,\u001b[39m response)\u001b[33m;\u001b[39m\n    \u001b[90m161|\u001b[39m\n    \u001b[90m162|\u001b[39m     \u001b[34mexpect\u001b[39m(rejectedError\u001b[33m.\u001b[39mcode)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m'ERR_BAD_REQUEST_403'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m                                \u001b[31m^\u001b[39m\n    \u001b[90m163|\u001b[39m   })\u001b[33m;\u001b[39m\n    \u001b[90m164|\u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/2]\u23af\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/AxiosError.test.js\u001b[2m > \u001b[22mcore::settle (transitional error codes)\u001b[2m > \u001b[22mshould use ERR_BAD_RESPONSE for non-4xx/5xx status when useStandardErrorCodes is true\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected undefined to be 'ERR_BAD_RESPONSE' // Object.is equality\u001b[39m\n\n\u001b[32m- Expected:\u001b[39m\n\"ERR_BAD_RESPONSE\"\n\n\u001b[31m+ Received:\u001b[39m\nundefined\n\n\u001b[36m \u001b[2m\u276f\u001b[22m tests/unit/core/AxiosError.test.js:\u001b[2m196:32\u001b[22m\u001b[39m\n    \u001b[90m194|\u001b[39m     }\u001b[33m;\u001b[39m\n    \u001b[90m195|\u001b[39m     \u001b[34msettle\u001b[39m(() \u001b[33m=>\u001b[39m {}\u001b[33m,\u001b[39m reject\u001b[33m,\u001b[39m response)\u001b[33m;\u001b[39m\n    \u001b[90m196|\u001b[39m     \u001b[34mexpect\u001b[39m(rejectedError\u001b[33m.\u001b[39mcode)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m'ERR_BAD_RESPONSE'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m                                \u001b[31m^\u001b[39m\n    \u001b[90m197|\u001b[39m   })\u001b[33m;\u001b[39m\n    \u001b[90m198|\u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\u001b[22m\u001b[39m\n\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > creates an error with message, config, code, request, response, stack and isAxiosError 6ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > serializes to JSON safely 1ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > AxiosError.from > adds config, code, request and response to the wrapped error 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > AxiosError.from > returns an AxiosError instance 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > AxiosError.from > preserves status from the original error when response is not provided 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > AxiosError.from > prefers response.status over error.status when response is provided 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > is recognized as a native error by Node util/types 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > supports static error-code properties 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > sets status when response is passed to constructor 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > status field behaviour (issue #5330) > error.status equals response.status for 4xx errors 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > status field behaviour (issue #5330) > error.status equals response.status for 5xx errors 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > status field behaviour (issue #5330) > error.status is undefined when no response is provided (network errors) 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > status field behaviour (issue #5330) > error.status is included in toJSON output 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > keeps message enumerable for backward compatibility 1ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use status-specific error code by default (useStandardErrorCodes=false) 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use standard error code when useStandardErrorCodes is true 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use ERR_BAD_RESPONSE for non-4xx/5xx status when useStandardErrorCodes is true 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use undefined for non-4xx/5xx status by default 0ms": "PASSED"
+          },
+          "passed_count": 18,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "should use status-specific error code by default (useStandardErrorCodes=false)",
+            "should use standard error code when useStandardErrorCodes is true",
+            "should use ERR_BAD_RESPONSE for non-4xx/5xx status when useStandardErrorCodes is true",
+            "should use undefined for non-4xx/5xx status by default"
+          ],
+          "matched": [
+            [
+              "should use status-specific error code by default (useStandardErrorCodes=false)",
+              " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use status-specific error code by default (useStandardErrorCodes=false) 0ms",
+              "PASSED"
+            ],
+            [
+              "should use standard error code when useStandardErrorCodes is true",
+              " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use standard error code when useStandardErrorCodes is true 0ms",
+              "PASSED"
+            ],
+            [
+              "should use ERR_BAD_RESPONSE for non-4xx/5xx status when useStandardErrorCodes is true",
+              " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use ERR_BAD_RESPONSE for non-4xx/5xx status when useStandardErrorCodes is true 0ms",
+              "PASSED"
+            ],
+            [
+              "should use undefined for non-4xx/5xx status by default",
+              " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use undefined for non-4xx/5xx status by default 0ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/AxiosError.test.js\u001b[2m > \u001b[22mcore::AxiosError\u001b[2m > \u001b[22mstatus field behaviour (issue #5330)\u001b[2m > \u001b[22merror.status is undefined when no response is provided (network errors)\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/AxiosError.test.js\u001b[2m > \u001b[22mcore::AxiosError\u001b[2m > \u001b[22mstatus field behaviour (issue #5330)\u001b[2m > \u001b[22merror.status is included in toJSON output\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/AxiosError.test.js\u001b[2m > \u001b[22mcore::AxiosError\u001b[2m > \u001b[22mkeeps message enumerable for backward compatibility\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/AxiosError.test.js\u001b[2m > \u001b[22mcore::settle (transitional error codes)\u001b[2m > \u001b[22mshould use status-specific error code by default (useStandardErrorCodes=false)\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/AxiosError.test.js\u001b[2m > \u001b[22mcore::settle (transitional error codes)\u001b[2m > \u001b[22mshould use standard error code when useStandardErrorCodes is true\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/AxiosError.test.js\u001b[2m > \u001b[22mcore::settle (transitional error codes)\u001b[2m > \u001b[22mshould use ERR_BAD_RESPONSE for non-4xx/5xx status when useStandardErrorCodes is true\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/AxiosError.test.js\u001b[2m > \u001b[22mcore::settle (transitional error codes)\u001b[2m > \u001b[22mshould use undefined for non-4xx/5xx status by default\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m18 passed\u001b[39m\u001b[22m\u001b[90m (18)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:20:02\n\u001b[2m   Duration \u001b[22m 204ms\u001b[2m (transform 41ms, setup 0ms, import 74ms, tests 13ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 5,
+      "expected_tests": [
+        "core::settle > should use custom error class if provided in config",
+        "core::settle > should fallback to AxiosError if errorClass is not provided",
+        "core::settle > should still work if config is missing (defaults to AxiosError and resolves)",
+        "core::settle > should use AxiosError when errorClass is not provided and status fails validation"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > should fallback to AxiosError if errorClass is not provided 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should use AxiosError when errorClass is not provided and status fails validation 1ms": "PASSED"
+          },
+          "passed_count": 2,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "core::settle > should use custom error class if provided in config",
+            "core::settle > should fallback to AxiosError if errorClass is not provided",
+            "core::settle > should still work if config is missing (defaults to AxiosError and resolves)",
+            "core::settle > should use AxiosError when errorClass is not provided and status fails validation"
+          ],
+          "matched": [
+            [
+              "core::settle > should fallback to AxiosError if errorClass is not provided",
+              " unit  tests/unit/core/settle.test.js > core::settle > should fallback to AxiosError if errorClass is not provided 1ms",
+              "PASSED"
+            ],
+            [
+              "core::settle > should use AxiosError when errorClass is not provided and status fails validation",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use AxiosError when errorClass is not provided and status fails validation 1ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [
+            "core::settle > should use custom error class if provided in config",
+            "core::settle > should still work if config is missing (defaults to AxiosError and resolves)"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "s\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use custom error class if provided in config\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected AxiosError: Request failed with status co\u2026 { \u2026(6) } to be an instance of CustomError\u001b[39m\n\u001b[36m \u001b[2m\u276f\u001b[22m tests/unit/core/settle.test.js:\u001b[2m35:20\u001b[22m\u001b[39m\n    \u001b[90m 33|\u001b[39m     \u001b[34mexpect\u001b[39m(reject)\u001b[33m.\u001b[39m\u001b[34mtoHaveBeenCalledOnce\u001b[39m()\u001b[33m;\u001b[39m\n    \u001b[90m 34|\u001b[39m     \u001b[35mconst\u001b[39m reason \u001b[33m=\u001b[39m reject\u001b[33m.\u001b[39mmock\u001b[33m.\u001b[39mcalls[\u001b[34m0\u001b[39m][\u001b[34m0\u001b[39m]\u001b[33m;\u001b[39m\n    \u001b[90m 35|\u001b[39m     \u001b[34mexpect\u001b[39m(reason)\u001b[33m.\u001b[39m\u001b[34mtoBeInstanceOf\u001b[39m(\u001b[33mCustomError\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m                    \u001b[31m^\u001b[39m\n    \u001b[90m 36|\u001b[39m     \u001b[34mexpect\u001b[39m(reason\u001b[33m.\u001b[39misCustom)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[35mtrue\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m 37|\u001b[39m     \u001b[34mexpect\u001b[39m(reason\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m'Request failed with status code 400'\u001b[39m)\u001b[33m;\u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/2]\u23af\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould still work if config is missing (defaults to AxiosError and resolves)\n\u001b[31m\u001b[1mTypeError\u001b[22m: Cannot read properties of undefined (reading 'validateStatus')\u001b[39m\n\u001b[36m \u001b[2m\u276f\u001b[22m settle lib/core/settle.js:\u001b[2m15:42\u001b[22m\u001b[39m\n    \u001b[90m 13|\u001b[39m  */\u001b[39m\n    \u001b[90m 14|\u001b[39m \u001b[35mexport\u001b[39m \u001b[35mdefault\u001b[39m \u001b[35mfunction\u001b[39m \u001b[34msettle\u001b[39m(resolve\u001b[33m,\u001b[39m reject\u001b[33m,\u001b[39m response) {\n    \u001b[90m 15|\u001b[39m   \u001b[35mconst\u001b[39m validateStatus \u001b[33m=\u001b[39m response\u001b[33m.\u001b[39mconfig\u001b[33m.\u001b[39mvalidateStatus\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m                                          \u001b[31m^\u001b[39m\n    \u001b[90m 16|\u001b[39m   if (!response.status || !validateStatus || validateStatus(response.s\u2026\n    \u001b[90m 17|\u001b[39m     \u001b[34mresolve\u001b[39m(response)\u001b[33m;\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m tests/unit/core/settle.test.js:\u001b[2m70:11\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\u001b[22m\u001b[39m\n\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > should use custom error class if provided in config 3ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should fallback to AxiosError if errorClass is not provided 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should still work if config is missing (defaults to AxiosError and resolves) 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should use AxiosError when errorClass is not provided and status fails validation 0ms": "PASSED"
+          },
+          "passed_count": 4,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "core::settle > should use custom error class if provided in config",
+            "core::settle > should fallback to AxiosError if errorClass is not provided",
+            "core::settle > should still work if config is missing (defaults to AxiosError and resolves)",
+            "core::settle > should use AxiosError when errorClass is not provided and status fails validation"
+          ],
+          "matched": [
+            [
+              "core::settle > should use custom error class if provided in config",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use custom error class if provided in config 3ms",
+              "PASSED"
+            ],
+            [
+              "core::settle > should fallback to AxiosError if errorClass is not provided",
+              " unit  tests/unit/core/settle.test.js > core::settle > should fallback to AxiosError if errorClass is not provided 0ms",
+              "PASSED"
+            ],
+            [
+              "core::settle > should still work if config is missing (defaults to AxiosError and resolves)",
+              " unit  tests/unit/core/settle.test.js > core::settle > should still work if config is missing (defaults to AxiosError and resolves) 1ms",
+              "PASSED"
+            ],
+            [
+              "core::settle > should use AxiosError when errorClass is not provided and status fails validation",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use AxiosError when errorClass is not provided and status fails validation 0ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n[runner.sh] Installing JS deps \u2026\n+ npm run test:vitest -- --reporter=verbose tests/unit/core/settle.test.js \n\n> axios@1.15.2 test:vitest\n> vitest run --reporter=verbose tests/unit/core/settle.test.js\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.5 \u001b[39m\u001b[90m/workspace/repo\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use custom error class if provided in config\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould fallback to AxiosError if errorClass is not provided\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould still work if config is missing (defaults to AxiosError and resolves)\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use AxiosError when errorClass is not provided and status fails validation\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:20:15\n\u001b[2m   Duration \u001b[22m 189ms\u001b[2m (transform 40ms, setup 0ms, import 72ms, tests 6ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\nRemoving tests/unit/core/settle.test.js\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 6,
+      "expected_tests": [
+        "should use custom error message from errorMessageGenerator",
+        "should use default error message when errorMessageGenerator is not provided",
+        "should use default error message when errorMessageGenerator is not a function",
+        "should handle missing config gracefully and resolve if validateStatus is missing"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > should use default error message when errorMessageGenerator is not provided 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should use default error message when errorMessageGenerator is not a function 0ms": "PASSED"
+          },
+          "passed_count": 2,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "should use custom error message from errorMessageGenerator",
+            "should use default error message when errorMessageGenerator is not provided",
+            "should use default error message when errorMessageGenerator is not a function",
+            "should handle missing config gracefully and resolve if validateStatus is missing"
+          ],
+          "matched": [
+            [
+              "should use default error message when errorMessageGenerator is not provided",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use default error message when errorMessageGenerator is not provided 1ms",
+              "PASSED"
+            ],
+            [
+              "should use default error message when errorMessageGenerator is not a function",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use default error message when errorMessageGenerator is not a function 0ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [
+            "should use custom error message from errorMessageGenerator",
+            "should handle missing config gracefully and resolve if validateStatus is missing"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "L \u001b[22m\u001b[49m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use custom error message from errorMessageGenerator\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 'Request failed with status code 403' to be 'Custom error: 403' // Object.is equality\u001b[39m\n\nExpected: \u001b[32m\"\u001b[7mCustom error:\u001b[27m 403\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mRequest failed with status code\u001b[27m 403\"\u001b[39m\n\n\u001b[36m \u001b[2m\u276f\u001b[22m tests/unit/core/settle.test.js:\u001b[2m19:27\u001b[22m\u001b[39m\n    \u001b[90m 17|\u001b[39m     \u001b[34mexpect\u001b[39m(reject)\u001b[33m.\u001b[39m\u001b[34mtoHaveBeenCalled\u001b[39m()\u001b[33m;\u001b[39m\n    \u001b[90m 18|\u001b[39m     \u001b[35mconst\u001b[39m error \u001b[33m=\u001b[39m reject\u001b[33m.\u001b[39mmock\u001b[33m.\u001b[39mcalls[\u001b[34m0\u001b[39m][\u001b[34m0\u001b[39m]\u001b[33m;\u001b[39m\n    \u001b[90m 19|\u001b[39m     \u001b[34mexpect\u001b[39m(error\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m'Custom error: 403'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m                           \u001b[31m^\u001b[39m\n    \u001b[90m 20|\u001b[39m   })\u001b[33m;\u001b[39m\n    \u001b[90m 21|\u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/2]\u23af\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould handle missing config gracefully and resolve if validateStatus is missing\n\u001b[31m\u001b[1mTypeError\u001b[22m: Cannot read properties of undefined (reading 'validateStatus')\u001b[39m\n\u001b[36m \u001b[2m\u276f\u001b[22m settle lib/core/settle.js:\u001b[2m15:42\u001b[22m\u001b[39m\n    \u001b[90m 13|\u001b[39m  */\u001b[39m\n    \u001b[90m 14|\u001b[39m \u001b[35mexport\u001b[39m \u001b[35mdefault\u001b[39m \u001b[35mfunction\u001b[39m \u001b[34msettle\u001b[39m(resolve\u001b[33m,\u001b[39m reject\u001b[33m,\u001b[39m response) {\n    \u001b[90m 15|\u001b[39m   \u001b[35mconst\u001b[39m validateStatus \u001b[33m=\u001b[39m response\u001b[33m.\u001b[39mconfig\u001b[33m.\u001b[39mvalidateStatus\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m                                          \u001b[31m^\u001b[39m\n    \u001b[90m 16|\u001b[39m   if (!response.status || !validateStatus || validateStatus(response.s\u2026\n    \u001b[90m 17|\u001b[39m     \u001b[34mresolve\u001b[39m(response)\u001b[33m;\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m tests/unit/core/settle.test.js:\u001b[2m59:11\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\u001b[22m\u001b[39m\n\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > should use custom error message from errorMessageGenerator 2ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should use default error message when errorMessageGenerator is not provided 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should use default error message when errorMessageGenerator is not a function 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should handle missing config gracefully and resolve if validateStatus is missing 1ms": "PASSED"
+          },
+          "passed_count": 4,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "should use custom error message from errorMessageGenerator",
+            "should use default error message when errorMessageGenerator is not provided",
+            "should use default error message when errorMessageGenerator is not a function",
+            "should handle missing config gracefully and resolve if validateStatus is missing"
+          ],
+          "matched": [
+            [
+              "should use custom error message from errorMessageGenerator",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use custom error message from errorMessageGenerator 2ms",
+              "PASSED"
+            ],
+            [
+              "should use default error message when errorMessageGenerator is not provided",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use default error message when errorMessageGenerator is not provided 0ms",
+              "PASSED"
+            ],
+            [
+              "should use default error message when errorMessageGenerator is not a function",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use default error message when errorMessageGenerator is not a function 0ms",
+              "PASSED"
+            ],
+            [
+              "should handle missing config gracefully and resolve if validateStatus is missing",
+              " unit  tests/unit/core/settle.test.js > core::settle > should handle missing config gracefully and resolve if validateStatus is missing 1ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n[runner.sh] Installing JS deps \u2026\n+ npm run test:vitest -- --reporter=verbose tests/unit/core/settle.test.js \n\n> axios@1.15.2 test:vitest\n> vitest run --reporter=verbose tests/unit/core/settle.test.js\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.5 \u001b[39m\u001b[90m/workspace/repo\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use custom error message from errorMessageGenerator\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use default error message when errorMessageGenerator is not provided\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use default error message when errorMessageGenerator is not a function\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould handle missing config gracefully and resolve if validateStatus is missing\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:20:29\n\u001b[2m   Duration \u001b[22m 185ms\u001b[2m (transform 38ms, setup 0ms, import 69ms, tests 5ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\nRemoving tests/unit/core/settle.test.js\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 7,
+      "expected_tests": [
+        "resolves when response status is missing",
+        "resolves when validateStatus is not configured",
+        "resolves when validateStatus returns true",
+        "rejects with an AxiosError when validateStatus returns false",
+        "passes response status to validateStatus",
+        "resolves when validateStatus returns a Promise that resolves to true",
+        "rejects with an AxiosError when validateStatus returns a Promise that resolves to false",
+        "rejects when validateStatus returns a Promise that rejects",
+        "rejects when validateStatus throws synchronously"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when response status is missing 3ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus is not configured 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns true 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > rejects with an AxiosError when validateStatus returns false 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > passes response status to validateStatus 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns a Promise that resolves to true 1ms": "PASSED",
+            "The error was thrown, while Vitest was running this test.": "SKIPPED",
+            "If the error occurred after the test had been completed, this was the last documented test before it was thrown.": "SKIPPED"
+          },
+          "passed_count": 6,
+          "failed_count": 0,
+          "skipped_count": 2,
+          "error_count": 0,
+          "expected": [
+            "resolves when response status is missing",
+            "resolves when validateStatus is not configured",
+            "resolves when validateStatus returns true",
+            "rejects with an AxiosError when validateStatus returns false",
+            "passes response status to validateStatus",
+            "resolves when validateStatus returns a Promise that resolves to true",
+            "rejects with an AxiosError when validateStatus returns a Promise that resolves to false",
+            "rejects when validateStatus returns a Promise that rejects",
+            "rejects when validateStatus throws synchronously"
+          ],
+          "matched": [
+            [
+              "resolves when response status is missing",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when response status is missing 3ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus is not configured",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus is not configured 1ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus returns true",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns true 0ms",
+              "PASSED"
+            ],
+            [
+              "rejects with an AxiosError when validateStatus returns false",
+              " unit  tests/unit/core/settle.test.js > core::settle > rejects with an AxiosError when validateStatus returns false 1ms",
+              "PASSED"
+            ],
+            [
+              "passes response status to validateStatus",
+              " unit  tests/unit/core/settle.test.js > core::settle > passes response status to validateStatus 0ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus returns a Promise that resolves to true",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns a Promise that resolves to true 1ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [
+            "rejects with an AxiosError when validateStatus returns a Promise that resolves to false",
+            "rejects when validateStatus returns a Promise that rejects",
+            "rejects when validateStatus throws synchronously"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "t\u001b[39m customError \u001b[33m=\u001b[39m \u001b[35mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m'Sync Validation Error'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m                         \u001b[31m^\u001b[39m\n    \u001b[90m161|\u001b[39m     \u001b[35mconst\u001b[39m response \u001b[33m=\u001b[39m {\n    \u001b[90m162|\u001b[39m       status\u001b[33m:\u001b[39m \u001b[34m200\u001b[39m\u001b[33m,\u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[3/3]\u23af\u001b[22m\u001b[39m\n\n\u001b[31m\u23af\u23af\u23af\u23af\u23af\u23af\u001b[39m\u001b[1m\u001b[41m Unhandled Errors \u001b[49m\u001b[22m\u001b[31m\u23af\u23af\u23af\u23af\u23af\u23af\u001b[39m\n\u001b[31m\u001b[1m\nVitest caught 1 unhandled error during the test run.\nThis might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.\u001b[22m\u001b[39m\n\n\u001b[31m\u23af\u23af\u23af\u23af\u001b[39m\u001b[1m\u001b[41m Unhandled Rejection \u001b[49m\u001b[22m\u001b[31m\u23af\u23af\u23af\u23af\u23af\u001b[39m\n\u001b[31m\u001b[1mError\u001b[22m: Async Validation Error\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m tests/unit/core/settle.test.js:\u001b[2m140:25\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m node_modules/@vitest/runner/dist/chunk-artifact.js:\u001b[2m302:11\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m node_modules/@vitest/runner/dist/chunk-artifact.js:\u001b[2m1903:26\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m node_modules/@vitest/runner/dist/chunk-artifact.js:\u001b[2m2326:20\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m runWithCancel node_modules/@vitest/runner/dist/chunk-artifact.js:\u001b[2m2323:10\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m node_modules/@vitest/runner/dist/chunk-artifact.js:\u001b[2m2305:20\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m runWithTimeout node_modules/@vitest/runner/dist/chunk-artifact.js:\u001b[2m2272:10\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m node_modules/@vitest/runner/dist/chunk-artifact.js:\u001b[2m2955:64\u001b[22m\u001b[39m\n\n\u001b[31mThis error originated in \"\u001b[1mtests/unit/core/settle.test.js\u001b[22m\" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.\u001b[39m\n\u001b[31mThe latest test that might've caused the error is \"\u001b[1mrejects when validateStatus returns a Promise that rejects\u001b[22m\". It might mean one of the following:\n- The error was thrown, while Vitest was running this test.\n- If the error occurred after the test had been completed, this was the last documented test before it was thrown.\u001b[39m\n\u001b[31m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u001b[39m\n\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when response status is missing 3ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus is not configured 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns true 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > rejects with an AxiosError when validateStatus returns false 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > passes response status to validateStatus 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns a Promise that resolves to true 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > rejects with an AxiosError when validateStatus returns a Promise that resolves to false 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > rejects when validateStatus returns a Promise that rejects 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > rejects when validateStatus throws synchronously 1ms": "PASSED"
+          },
+          "passed_count": 9,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "resolves when response status is missing",
+            "resolves when validateStatus is not configured",
+            "resolves when validateStatus returns true",
+            "rejects with an AxiosError when validateStatus returns false",
+            "passes response status to validateStatus",
+            "resolves when validateStatus returns a Promise that resolves to true",
+            "rejects with an AxiosError when validateStatus returns a Promise that resolves to false",
+            "rejects when validateStatus returns a Promise that rejects",
+            "rejects when validateStatus throws synchronously"
+          ],
+          "matched": [
+            [
+              "resolves when response status is missing",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when response status is missing 3ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus is not configured",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus is not configured 1ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus returns true",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns true 0ms",
+              "PASSED"
+            ],
+            [
+              "rejects with an AxiosError when validateStatus returns false",
+              " unit  tests/unit/core/settle.test.js > core::settle > rejects with an AxiosError when validateStatus returns false 1ms",
+              "PASSED"
+            ],
+            [
+              "passes response status to validateStatus",
+              " unit  tests/unit/core/settle.test.js > core::settle > passes response status to validateStatus 0ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus returns a Promise that resolves to true",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns a Promise that resolves to true 1ms",
+              "PASSED"
+            ],
+            [
+              "rejects with an AxiosError when validateStatus returns a Promise that resolves to false",
+              " unit  tests/unit/core/settle.test.js > core::settle > rejects with an AxiosError when validateStatus returns a Promise that resolves to false 1ms",
+              "PASSED"
+            ],
+            [
+              "rejects when validateStatus returns a Promise that rejects",
+              " unit  tests/unit/core/settle.test.js > core::settle > rejects when validateStatus returns a Promise that rejects 1ms",
+              "PASSED"
+            ],
+            [
+              "rejects when validateStatus throws synchronously",
+              " unit  tests/unit/core/settle.test.js > core::settle > rejects when validateStatus throws synchronously 1ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "[2m > \u001b[22mresolves when response status is missing\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mresolves when validateStatus is not configured\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mresolves when validateStatus returns true\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mrejects with an AxiosError when validateStatus returns false\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mpasses response status to validateStatus\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mresolves when validateStatus returns a Promise that resolves to true\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mrejects with an AxiosError when validateStatus returns a Promise that resolves to false\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mrejects when validateStatus returns a Promise that rejects\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mrejects when validateStatus throws synchronously\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m9 passed\u001b[39m\u001b[22m\u001b[90m (9)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:20:42\n\u001b[2m   Duration \u001b[22m 199ms\u001b[2m (transform 41ms, setup 0ms, import 74ms, tests 10ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\nRemoving tests/unit/core/settle.test.js\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 8,
+      "expected_tests": [
+        "should support errorData and differentiate from default behavior",
+        "should handle missing config and edge case errorData types"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "Expected:": "SKIPPED"
+          },
+          "passed_count": 0,
+          "failed_count": 0,
+          "skipped_count": 1,
+          "error_count": 0,
+          "expected": [
+            "should support errorData and differentiate from default behavior",
+            "should handle missing config and edge case errorData types"
+          ],
+          "matched": [],
+          "missing": [
+            "should support errorData and differentiate from default behavior",
+            "should handle missing config and edge case errorData types"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "ts 2 \u001b[49m\u001b[22m\u001b[31m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould support errorData and differentiate from default behavior\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected undefined to be 'customValue' // Object.is equality\u001b[39m\n\n\u001b[32m- Expected:\u001b[39m\n\"customValue\"\n\n\u001b[31m+ Received:\u001b[39m\nundefined\n\n\u001b[36m \u001b[2m\u276f\u001b[22m tests/unit/core/settle.test.js:\u001b[2m20:35\u001b[22m\u001b[39m\n    \u001b[90m 18|\u001b[39m     \u001b[34msettle\u001b[39m(resolve\u001b[33m,\u001b[39m reject\u001b[33m,\u001b[39m response1)\u001b[33m;\u001b[39m\n    \u001b[90m 19|\u001b[39m     \u001b[35mconst\u001b[39m error1 \u001b[33m=\u001b[39m reject\u001b[33m.\u001b[39mmock\u001b[33m.\u001b[39mcalls[\u001b[34m0\u001b[39m][\u001b[34m0\u001b[39m]\u001b[33m;\u001b[39m\n    \u001b[90m 20|\u001b[39m     \u001b[34mexpect\u001b[39m(error1\u001b[33m.\u001b[39mcustomProperty)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m'customValue'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m                                   \u001b[31m^\u001b[39m\n    \u001b[90m 21|\u001b[39m\n    \u001b[90m 22|\u001b[39m     \u001b[90m// Default case: errorData not provided\u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/2]\u23af\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould handle missing config and edge case errorData types\n\u001b[31m\u001b[1mTypeError\u001b[22m: Cannot read properties of undefined (reading 'validateStatus')\u001b[39m\n\u001b[36m \u001b[2m\u276f\u001b[22m settle lib/core/settle.js:\u001b[2m15:42\u001b[22m\u001b[39m\n    \u001b[90m 13|\u001b[39m  */\u001b[39m\n    \u001b[90m 14|\u001b[39m \u001b[35mexport\u001b[39m \u001b[35mdefault\u001b[39m \u001b[35mfunction\u001b[39m \u001b[34msettle\u001b[39m(resolve\u001b[33m,\u001b[39m reject\u001b[33m,\u001b[39m response) {\n    \u001b[90m 15|\u001b[39m   \u001b[35mconst\u001b[39m validateStatus \u001b[33m=\u001b[39m response\u001b[33m.\u001b[39mconfig\u001b[33m.\u001b[39mvalidateStatus\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m                                          \u001b[31m^\u001b[39m\n    \u001b[90m 16|\u001b[39m   if (!response.status || !validateStatus || validateStatus(response.s\u2026\n    \u001b[90m 17|\u001b[39m     \u001b[34mresolve\u001b[39m(response)\u001b[33m;\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m tests/unit/core/settle.test.js:\u001b[2m43:11\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\u001b[22m\u001b[39m\n\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > should support errorData and differentiate from default behavior 2ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should handle missing config and edge case errorData types 2ms": "PASSED"
+          },
+          "passed_count": 2,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "should support errorData and differentiate from default behavior",
+            "should handle missing config and edge case errorData types"
+          ],
+          "matched": [
+            [
+              "should support errorData and differentiate from default behavior",
+              " unit  tests/unit/core/settle.test.js > core::settle > should support errorData and differentiate from default behavior 2ms",
+              "PASSED"
+            ],
+            [
+              "should handle missing config and edge case errorData types",
+              " unit  tests/unit/core/settle.test.js > core::settle > should handle missing config and edge case errorData types 2ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n[runner.sh] Installing JS deps \u2026\n+ npm run test:vitest -- --reporter=verbose tests/unit/core/settle.test.js \n\n> axios@1.15.2 test:vitest\n> vitest run --reporter=verbose tests/unit/core/settle.test.js\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.5 \u001b[39m\u001b[90m/workspace/repo\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould support errorData and differentiate from default behavior\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould handle missing config and edge case errorData types\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[90m (2)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:20:55\n\u001b[2m   Duration \u001b[22m 198ms\u001b[2m (transform 45ms, setup 0ms, import 78ms, tests 5ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\nRemoving tests/unit/core/settle.test.js\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n    resolve(response);\n  } else {\n<<<<<<< HEAD\n    const status = response.status;\n    const errorCodeMap = config.errorCodeMap;\n    let code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n      Math.floor(status / 100) - 4\n    ];\n\n    if (errorCodeMap) {\n      if (Object.prototype.hasOwnProperty.call(errorCodeMap, status)) {\n        code = errorCodeMap[status];\n      } else if (Object.prototype.hasOwnProperty.call(errorCodeMap, Math.floor(status / 100) + 'xx')) {\n        code = errorCodeMap[Math.floor(status / 100) + 'xx'];\n      }\n    }\n\n    reject(\n      new AxiosError(\n        'Request failed with status code ' + status,\n        code,\n        config,\n        response.request,\n        response\n      )\n    );\n=======\n    reject(new AxiosError(\n      'Request failed with status code ' + response.status,\n      response.status >= 400 && response.status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE,\n      response.config,\n      response.request,\n      response\n    ));\n>>>>>>> __f1\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n    resolve(response);\n  } else {\n<<<<<<< HEAD\n    reject(\n      new AxiosError(\n        'Request failed with status code ' + response.status,\n        typeof result === 'string' ? result : [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n        response.config,\n        response.request,\n        response\n      )\n    );\n=======\n    reject(new AxiosError(\n      'Request failed with status code ' + response.status,\n      response.status >= 400 && response.status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE,\n      response.config,\n      response.request,\n      response\n    ));\n>>>>>>> __f1\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n    resolve(response);\n  } else {\n<<<<<<< HEAD\n    const status = response.status;\n    const useStandard = transitional.useStandardErrorCodes;\n    let code;\n\n    if (useStandard) {\n      code = status >= 400 && status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE;\n    } else {\n      code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n        Math.floor(status / 100) - 4\n      ];\n      if (code) {\n        code += '_' + status;\n      }\n    }\n\n    reject(\n      new AxiosError(\n        'Request failed with status code ' + status,\n        code,\n        config,\n        response.request,\n        response\n      )\n    );\n=======\n    reject(new AxiosError(\n      'Request failed with status code ' + response.status,\n      response.status >= 400 && response.status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE,\n      response.config,\n      response.request,\n      response\n    ));\n>>>>>>> __f1\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        5
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n    resolve(response);\n  } else {\n<<<<<<< HEAD\n    const ErrorClass = config.errorClass || AxiosError;\n    reject(\n      new ErrorClass(\n        'Request failed with status code ' + response.status,\n        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n        config,\n        response.request,\n        response\n      )\n    );\n=======\n    reject(new AxiosError(\n      'Request failed with status code ' + response.status,\n      response.status >= 400 && response.status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE,\n      response.config,\n      response.request,\n      response\n    ));\n>>>>>>> __f1\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        6
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n    resolve(response);\n  } else {\n<<<<<<< HEAD\n    const message = typeof errorMessageGenerator === 'function' ?\n      errorMessageGenerator(response) :\n      'Request failed with status code ' + response.status;\n\n    reject(\n      new AxiosError(\n        message,\n        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n        config,\n        response.request,\n        response\n      )\n    );\n=======\n    reject(new AxiosError(\n      'Request failed with status code ' + response.status,\n      response.status >= 400 && response.status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE,\n      response.config,\n      response.request,\n      response\n    ));\n>>>>>>> __f1\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        7
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n    });\n  } else {\n<<<<<<< HEAD\n    onSettled(result);\n=======\n    reject(new AxiosError(\n      'Request failed with status code ' + response.status,\n      response.status >= 400 && response.status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE,\n      response.config,\n      response.request,\n      response\n    ));\n>>>>>>> __f1\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        8
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n    resolve(response);\n  } else {\n<<<<<<< HEAD\n    const error = new AxiosError(\n      'Request failed with status code ' + response.status,\n      [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n        Math.floor(response.status / 100) - 4\n      ],\n      config,\n      response.request,\n      response\n    );\n\n    const errorData = config.errorData;\n    if (errorData && typeof errorData === 'object') {\n      Object.assign(error, errorData);\n    }\n\n    reject(error);\n=======\n    reject(new AxiosError(\n      'Request failed with status code ' + response.status,\n      response.status >= 400 && response.status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE,\n      response.config,\n      response.request,\n      response\n    ));\n>>>>>>> __f1\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n */\nexport default function settle(resolve, reject, response) {\n<<<<<<< HEAD\n  const validateStatus = response.config.validateStatus;\n  const result = response.status && validateStatus ? validateStatus(response.status) : true;\n  if (!response.status || !validateStatus || (result === true || (result && typeof result !== \"string\"))) {\n=======\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n>>>>>>> __f1\n    resolve(response);\n  } else {\n    const status = response.status;\n    const errorCodeMap = config.errorCodeMap;\n    let code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n      Math.floor(status / 100) - 4\n    ];\n\n    if (errorCodeMap) {\n      if (Object.prototype.hasOwnProperty.call(errorCodeMap, status)) {\n        code = errorCodeMap[status];\n      } else if (Object.prototype.hasOwnProperty.call(errorCodeMap, Math.floor(status / 100) + 'xx')) {\n        code = errorCodeMap[Math.floor(status / 100) + 'xx'];\n      }\n    }\n\n    reject(\n      new AxiosError(\n<<<<<<< HEAD\n        'Request failed with status code ' + response.status,\n        typeof result === 'string' ? result : [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n        response.config,\n=======\n        'Request failed with status code ' + status,\n        code,\n        config,\n>>>>>>> __f1\n        response.request,\n        response\n      )\n    );\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n<<<<<<< HEAD\n  const transitional = config.transitional || {};\n\n  const isStatusValid = !response.status || !validateStatus || validateStatus(response.status);\n\n  if (isStatusValid) {\n    resolve(response);\n  } else {\n    const status = response.status;\n    const useStandard = transitional.useStandardErrorCodes;\n    let code;\n\n    if (useStandard) {\n      code = status >= 400 && status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE;\n    } else {\n      code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n        Math.floor(status / 100) - 4\n      ];\n      if (code) {\n        code += '_' + status;\n=======\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n    resolve(response);\n  } else {\n    const status = response.status;\n    const errorCodeMap = config.errorCodeMap;\n    let code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n      Math.floor(status / 100) - 4\n    ];\n\n    if (errorCodeMap) {\n      if (Object.prototype.hasOwnProperty.call(errorCodeMap, status)) {\n        code = errorCodeMap[status];\n      } else if (Object.prototype.hasOwnProperty.call(errorCodeMap, Math.floor(status / 100) + 'xx')) {\n        code = errorCodeMap[Math.floor(status / 100) + 'xx'];\n>>>>>>> __f1\n      }\n    }\n\n    reject(\n      new AxiosError(\n        'Request failed with status code ' + status,\n        code,\n        config,\n        response.request,\n        response\n      )\n    );\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        5
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n    resolve(response);\n  } else {\n<<<<<<< HEAD\n    const ErrorClass = config.errorClass || AxiosError;\n    reject(\n      new ErrorClass(\n        'Request failed with status code ' + response.status,\n        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n=======\n    const status = response.status;\n    const errorCodeMap = config.errorCodeMap;\n    let code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n      Math.floor(status / 100) - 4\n    ];\n\n    if (errorCodeMap) {\n      if (Object.prototype.hasOwnProperty.call(errorCodeMap, status)) {\n        code = errorCodeMap[status];\n      } else if (Object.prototype.hasOwnProperty.call(errorCodeMap, Math.floor(status / 100) + 'xx')) {\n        code = errorCodeMap[Math.floor(status / 100) + 'xx'];\n      }\n    }\n\n    reject(\n      new AxiosError(\n        'Request failed with status code ' + status,\n        code,\n>>>>>>> __f1\n        config,\n        response.request,\n        response\n      )\n    );\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        6
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n<<<<<<< HEAD\n  const errorMessageGenerator = config.errorMessageGenerator;\n\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n    resolve(response);\n  } else {\n    const message = typeof errorMessageGenerator === 'function' ?\n      errorMessageGenerator(response) :\n      'Request failed with status code ' + response.status;\n\n    reject(\n      new AxiosError(\n        message,\n        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n=======\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n    resolve(response);\n  } else {\n    const status = response.status;\n    const errorCodeMap = config.errorCodeMap;\n    let code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n      Math.floor(status / 100) - 4\n    ];\n\n    if (errorCodeMap) {\n      if (Object.prototype.hasOwnProperty.call(errorCodeMap, status)) {\n        code = errorCodeMap[status];\n      } else if (Object.prototype.hasOwnProperty.call(errorCodeMap, Math.floor(status / 100) + 'xx')) {\n        code = errorCodeMap[Math.floor(status / 100) + 'xx'];\n      }\n    }\n\n    reject(\n      new AxiosError(\n        'Request failed with status code ' + status,\n        code,\n>>>>>>> __f1\n        config,\n        response.request,\n        response\n      )\n    );\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        7
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n<<<<<<< HEAD\n\n  const onSettled = (result) => {\n    if (!response.status || !validateStatus || result) {\n      resolve(response);\n    } else {\n      reject(\n        new AxiosError(\n          'Request failed with status code ' + response.status,\n          [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n            Math.floor(response.status / 100) - 4\n          ],\n          config,\n          response.request,\n          response\n        )\n      );\n    }\n  };\n\n  let result;\n\n  try {\n    result = (response.status && validateStatus) ? validateStatus(response.status) : true;\n  } catch (err) {\n    reject(err);\n    return;\n  }\n\n  if (result && typeof result.then === 'function') {\n    result.then(onSettled, (err) => {\n      reject(err);\n    });\n  } else {\n    onSettled(result);\n=======\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n    resolve(response);\n  } else {\n    const status = response.status;\n    const errorCodeMap = config.errorCodeMap;\n    let code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n      Math.floor(status / 100) - 4\n    ];\n\n    if (errorCodeMap) {\n      if (Object.prototype.hasOwnProperty.call(errorCodeMap, status)) {\n        code = errorCodeMap[status];\n      } else if (Object.prototype.hasOwnProperty.call(errorCodeMap, Math.floor(status / 100) + 'xx')) {\n        code = errorCodeMap[Math.floor(status / 100) + 'xx'];\n      }\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        8
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n    resolve(response);\n  } else {\n<<<<<<< HEAD\n    const error = new AxiosError(\n      'Request failed with status code ' + response.status,\n      [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n        Math.floor(response.status / 100) - 4\n      ],\n      config,\n      response.request,\n      response\n=======\n    const status = response.status;\n    const errorCodeMap = config.errorCodeMap;\n    let code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n      Math.floor(status / 100) - 4\n    ];\n\n    if (errorCodeMap) {\n      if (Object.prototype.hasOwnProperty.call(errorCodeMap, status)) {\n        code = errorCodeMap[status];\n      } else if (Object.prototype.hasOwnProperty.call(errorCodeMap, Math.floor(status / 100) + 'xx')) {\n        code = errorCodeMap[Math.floor(status / 100) + 'xx'];\n      }\n    }\n\n    reject(\n      new AxiosError(\n        'Request failed with status code ' + status,\n        code,\n        config,\n        response.request,\n        response\n      )\n>>>>>>> __f1\n    );\n\n    const errorData = config.errorData;\n    if (errorData && typeof errorData === 'object') {\n      Object.assign(error, errorData);\n    }\n\n    reject(error);\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n */\nexport default function settle(resolve, reject, response) {\n<<<<<<< HEAD\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n  const transitional = config.transitional || {};\n\n  const isStatusValid = !response.status || !validateStatus || validateStatus(response.status);\n\n  if (isStatusValid) {\n=======\n  const validateStatus = response.config.validateStatus;\n  const result = response.status && validateStatus ? validateStatus(response.status) : true;\n  if (!response.status || !validateStatus || (result === true || (result && typeof result !== \"string\"))) {\n>>>>>>> __f1\n    resolve(response);\n  } else {\n    const status = response.status;\n    const useStandard = transitional.useStandardErrorCodes;\n    let code;\n\n    if (useStandard) {\n      code = status >= 400 && status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE;\n    } else {\n      code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n        Math.floor(status / 100) - 4\n      ];\n      if (code) {\n        code += '_' + status;\n      }\n    }\n\n    reject(\n      new AxiosError(\n<<<<<<< HEAD\n        'Request failed with status code ' + status,\n        code,\n        config,\n=======\n        'Request failed with status code ' + response.status,\n        typeof result === 'string' ? result : [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n        response.config,\n>>>>>>> __f1\n        response.request,\n        response\n      )\n    );\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        5
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n */\nexport default function settle(resolve, reject, response) {\n<<<<<<< HEAD\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n=======\n  const validateStatus = response.config.validateStatus;\n  const result = response.status && validateStatus ? validateStatus(response.status) : true;\n  if (!response.status || !validateStatus || (result === true || (result && typeof result !== \"string\"))) {\n>>>>>>> __f1\n    resolve(response);\n  } else {\n    const ErrorClass = config.errorClass || AxiosError;\n    reject(\n      new ErrorClass(\n        'Request failed with status code ' + response.status,\n        typeof result === 'string' ? result : [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n        config,\n        response.request,\n        response\n      )\n    );\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        6
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n */\nexport default function settle(resolve, reject, response) {\n<<<<<<< HEAD\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n  const errorMessageGenerator = config.errorMessageGenerator;\n\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n=======\n  const validateStatus = response.config.validateStatus;\n  const result = response.status && validateStatus ? validateStatus(response.status) : true;\n  if (!response.status || !validateStatus || (result === true || (result && typeof result !== \"string\"))) {\n>>>>>>> __f1\n    resolve(response);\n  } else {\n    const message = typeof errorMessageGenerator === 'function' ?\n      errorMessageGenerator(response) :\n      'Request failed with status code ' + response.status;\n\n    reject(\n      new AxiosError(\n<<<<<<< HEAD\n        message,\n        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n=======\n        'Request failed with status code ' + response.status,\n        typeof result === 'string' ? result : [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n>>>>>>> __f1\n          Math.floor(response.status / 100) - 4\n        ],\n        config,\n        response.request,\n        response\n      )\n    );\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        7
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n */\nexport default function settle(resolve, reject, response) {\n<<<<<<< HEAD\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n\n  const onSettled = (result) => {\n    if (!response.status || !validateStatus || result) {\n      resolve(response);\n    } else {\n      reject(\n        new AxiosError(\n          'Request failed with status code ' + response.status,\n          [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n            Math.floor(response.status / 100) - 4\n          ],\n          config,\n          response.request,\n          response\n        )\n      );\n    }\n  };\n\n  let result;\n\n  try {\n    result = (response.status && validateStatus) ? validateStatus(response.status) : true;\n  } catch (err) {\n    reject(err);\n    return;\n  }\n\n  if (result && typeof result.then === 'function') {\n    result.then(onSettled, (err) => {\n      reject(err);\n    });\n  } else {\n    onSettled(result);\n=======\n  const validateStatus = response.config.validateStatus;\n  const result = response.status && validateStatus ? validateStatus(response.status) : true;\n  if (!response.status || !validateStatus || (result === true || (result && typeof result !== \"string\"))) {\n    resolve(response);\n  } else {\n    reject(\n      new AxiosError(\n        'Request failed with status code ' + response.status,\n        typeof result === 'string' ? result : [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n        response.config,\n        response.request,\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        8
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n */\nexport default function settle(resolve, reject, response) {\n<<<<<<< HEAD\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n    resolve(response);\n  } else {\n    const error = new AxiosError(\n      'Request failed with status code ' + response.status,\n      [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n        Math.floor(response.status / 100) - 4\n      ],\n      config,\n      response.request,\n      response\n=======\n  const validateStatus = response.config.validateStatus;\n  const result = response.status && validateStatus ? validateStatus(response.status) : true;\n  if (!response.status || !validateStatus || (result === true || (result && typeof result !== \"string\"))) {\n    resolve(response);\n  } else {\n    reject(\n      new AxiosError(\n        'Request failed with status code ' + response.status,\n        typeof result === 'string' ? result : [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n        response.config,\n        response.request,\n        response\n      )\n>>>>>>> __f1\n    );\n\n    const errorData = config.errorData;\n    if (errorData && typeof errorData === 'object') {\n      Object.assign(error, errorData);\n    }\n\n    reject(error);\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        4,
+        5
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n<<<<<<< HEAD\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n    resolve(response);\n  } else {\n    const ErrorClass = config.errorClass || AxiosError;\n    reject(\n      new ErrorClass(\n        'Request failed with status code ' + response.status,\n        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n=======\n  const transitional = config.transitional || {};\n\n  const isStatusValid = !response.status || !validateStatus || validateStatus(response.status);\n\n  if (isStatusValid) {\n    resolve(response);\n  } else {\n    const status = response.status;\n    const useStandard = transitional.useStandardErrorCodes;\n    let code;\n\n    if (useStandard) {\n      code = status >= 400 && status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE;\n    } else {\n      code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n        Math.floor(status / 100) - 4\n      ];\n      if (code) {\n        code += '_' + status;\n      }\n    }\n\n    reject(\n      new AxiosError(\n        'Request failed with status code ' + status,\n        code,\n>>>>>>> __f1\n        config,\n        response.request,\n        response\n      )\n    );\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        4,
+        6
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n<<<<<<< HEAD\n  const errorMessageGenerator = config.errorMessageGenerator;\n\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n    resolve(response);\n  } else {\n    const message = typeof errorMessageGenerator === 'function' ?\n      errorMessageGenerator(response) :\n      'Request failed with status code ' + response.status;\n\n    reject(\n      new AxiosError(\n        message,\n        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n=======\n  const transitional = config.transitional || {};\n\n  const isStatusValid = !response.status || !validateStatus || validateStatus(response.status);\n\n  if (isStatusValid) {\n    resolve(response);\n  } else {\n    const status = response.status;\n    const useStandard = transitional.useStandardErrorCodes;\n    let code;\n\n    if (useStandard) {\n      code = status >= 400 && status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE;\n    } else {\n      code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n        Math.floor(status / 100) - 4\n      ];\n      if (code) {\n        code += '_' + status;\n      }\n    }\n\n    reject(\n      new AxiosError(\n        'Request failed with status code ' + status,\n        code,\n>>>>>>> __f1\n        config,\n        response.request,\n        response\n      )\n    );\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        4,
+        7
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n<<<<<<< HEAD\n\n  const onSettled = (result) => {\n    if (!response.status || !validateStatus || result) {\n      resolve(response);\n    } else {\n      reject(\n        new AxiosError(\n          'Request failed with status code ' + response.status,\n          [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n            Math.floor(response.status / 100) - 4\n          ],\n          config,\n          response.request,\n          response\n        )\n      );\n    }\n  };\n\n  let result;\n\n  try {\n    result = (response.status && validateStatus) ? validateStatus(response.status) : true;\n  } catch (err) {\n    reject(err);\n    return;\n  }\n\n  if (result && typeof result.then === 'function') {\n    result.then(onSettled, (err) => {\n      reject(err);\n    });\n  } else {\n    onSettled(result);\n=======\n  const transitional = config.transitional || {};\n\n  const isStatusValid = !response.status || !validateStatus || validateStatus(response.status);\n\n  if (isStatusValid) {\n    resolve(response);\n  } else {\n    const status = response.status;\n    const useStandard = transitional.useStandardErrorCodes;\n    let code;\n\n    if (useStandard) {\n      code = status >= 400 && status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE;\n    } else {\n      code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        4,
+        8
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n<<<<<<< HEAD\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n    resolve(response);\n  } else {\n    const error = new AxiosError(\n      'Request failed with status code ' + response.status,\n      [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n        Math.floor(response.status / 100) - 4\n      ],\n      config,\n      response.request,\n      response\n=======\n  const transitional = config.transitional || {};\n\n  const isStatusValid = !response.status || !validateStatus || validateStatus(response.status);\n\n  if (isStatusValid) {\n    resolve(response);\n  } else {\n    const status = response.status;\n    const useStandard = transitional.useStandardErrorCodes;\n    let code;\n\n    if (useStandard) {\n      code = status >= 400 && status < 500 ? AxiosError.ERR_BAD_REQUEST : AxiosError.ERR_BAD_RESPONSE;\n    } else {\n      code = [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n        Math.floor(status / 100) - 4\n      ];\n      if (code) {\n        code += '_' + status;\n      }\n    }\n\n    reject(\n      new AxiosError(\n        'Request failed with status code ' + status,\n        code,\n        config,\n        response.request,\n        response\n      )\n>>>>>>> __f1\n    );\n\n    const errorData = config.errorData;\n    if (errorData && typeof errorData === 'object') {\n      Object.assign(error, errorData);\n    }\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n<<<<<<< HEAD\n  const errorMessageGenerator = config.errorMessageGenerator;\n\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n    resolve(response);\n  } else {\n    const message = typeof errorMessageGenerator === 'function' ?\n      errorMessageGenerator(response) :\n      'Request failed with status code ' + response.status;\n\n    reject(\n      new AxiosError(\n        message,\n=======\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n    resolve(response);\n  } else {\n    const ErrorClass = config.errorClass || AxiosError;\n    reject(\n      new ErrorClass(\n        'Request failed with status code ' + response.status,\n>>>>>>> __f1\n        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n        config,\n        response.request,\n        response\n      )\n    );\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        5,
+        7
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n<<<<<<< HEAD\n\n  const onSettled = (result) => {\n    if (!response.status || !validateStatus || result) {\n      resolve(response);\n    } else {\n      reject(\n        new AxiosError(\n          'Request failed with status code ' + response.status,\n          [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n            Math.floor(response.status / 100) - 4\n          ],\n          config,\n          response.request,\n          response\n        )\n      );\n    }\n  };\n\n  let result;\n\n  try {\n    result = (response.status && validateStatus) ? validateStatus(response.status) : true;\n  } catch (err) {\n    reject(err);\n    return;\n  }\n\n  if (result && typeof result.then === 'function') {\n    result.then(onSettled, (err) => {\n      reject(err);\n    });\n  } else {\n    onSettled(result);\n=======\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n    resolve(response);\n  } else {\n    const ErrorClass = config.errorClass || AxiosError;\n    reject(\n      new ErrorClass(\n        'Request failed with status code ' + response.status,\n        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n        config,\n        response.request,\n        response\n      )\n    );\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        5,
+        8
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n    resolve(response);\n  } else {\n<<<<<<< HEAD\n    const error = new AxiosError(\n      'Request failed with status code ' + response.status,\n      [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n        Math.floor(response.status / 100) - 4\n      ],\n      config,\n      response.request,\n      response\n=======\n    const ErrorClass = config.errorClass || AxiosError;\n    reject(\n      new ErrorClass(\n        'Request failed with status code ' + response.status,\n        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n        config,\n        response.request,\n        response\n      )\n>>>>>>> __f1\n    );\n\n    const errorData = config.errorData;\n    if (errorData && typeof errorData === 'object') {\n      Object.assign(error, errorData);\n    }\n\n    reject(error);\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        6,
+        7
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n<<<<<<< HEAD\n\n  const onSettled = (result) => {\n    if (!response.status || !validateStatus || result) {\n      resolve(response);\n    } else {\n      reject(\n        new AxiosError(\n          'Request failed with status code ' + response.status,\n          [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n            Math.floor(response.status / 100) - 4\n          ],\n          config,\n          response.request,\n          response\n        )\n      );\n    }\n  };\n\n  let result;\n\n  try {\n    result = (response.status && validateStatus) ? validateStatus(response.status) : true;\n  } catch (err) {\n    reject(err);\n    return;\n  }\n\n  if (result && typeof result.then === 'function') {\n    result.then(onSettled, (err) => {\n      reject(err);\n    });\n  } else {\n    onSettled(result);\n=======\n  const errorMessageGenerator = config.errorMessageGenerator;\n\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n    resolve(response);\n  } else {\n    const message = typeof errorMessageGenerator === 'function' ?\n      errorMessageGenerator(response) :\n      'Request failed with status code ' + response.status;\n\n    reject(\n      new AxiosError(\n        message,\n        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        6,
+        8
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n<<<<<<< HEAD\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n    resolve(response);\n  } else {\n    const error = new AxiosError(\n      'Request failed with status code ' + response.status,\n      [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n        Math.floor(response.status / 100) - 4\n      ],\n      config,\n      response.request,\n      response\n=======\n  const errorMessageGenerator = config.errorMessageGenerator;\n\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n    resolve(response);\n  } else {\n    const message = typeof errorMessageGenerator === 'function' ?\n      errorMessageGenerator(response) :\n      'Request failed with status code ' + response.status;\n\n    reject(\n      new AxiosError(\n        message,\n        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n          Math.floor(response.status / 100) - 4\n        ],\n        config,\n        response.request,\n        response\n      )\n>>>>>>> __f1\n    );\n\n    const errorData = config.errorData;\n    if (errorData && typeof errorData === 'object') {\n      Object.assign(error, errorData);\n    }\n\n    reject(error);\n  }\n}\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        7,
+        8
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "lib/core/settle.js"
+      ],
+      "output_tail": "BASE_SHA=e57349992f230b6b13e80613eb84302560aa5ba8\nMERGE_CONFLICT\n--- CONFLICT_FILE: lib/core/settle.js ---\n  const config = response.config || {};\n  const validateStatus = config.validateStatus;\n<<<<<<< HEAD\n  if (!response.status || !validateStatus || validateStatus(response.status)) {\n    resolve(response);\n  } else {\n    const error = new AxiosError(\n      'Request failed with status code ' + response.status,\n      [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n        Math.floor(response.status / 100) - 4\n      ],\n      config,\n      response.request,\n      response\n    );\n\n    const errorData = config.errorData;\n    if (errorData && typeof errorData === 'object') {\n      Object.assign(error, errorData);\n    }\n\n    reject(error);\n=======\n\n  const onSettled = (result) => {\n    if (!response.status || !validateStatus || result) {\n      resolve(response);\n    } else {\n      reject(\n        new AxiosError(\n          'Request failed with status code ' + response.status,\n          [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][\n            Math.floor(response.status / 100) - 4\n          ],\n          config,\n          response.request,\n          response\n        )\n      );\n    }\n  };\n\n  let result;\n\n  try {\n    result = (response.status && validateStatus) ? validateStatus(response.status) : true;\n  } catch (err) {\n    reject(err);\n    return;\n  }\n\n  if (result && typeof result.then === 'function') {\n    result.then(onSettled, (err) => {\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "resolves for a 200 status by default",
+          "resolves when validateStatus is not provided",
+          "resolves when status is 0 (no response, e.g. network error)",
+          "assigns ERR_BAD_REQUEST for a 400 status",
+          "assigns ERR_BAD_REQUEST for a 404 status",
+          "assigns ERR_BAD_REQUEST for a 499 status (top of 4xx range)",
+          "assigns ERR_BAD_RESPONSE for a 500 status",
+          "assigns ERR_BAD_RESPONSE for a 503 status",
+          "assigns ERR_BAD_RESPONSE for a 3xx status rejected via custom validateStatus",
+          "assigns ERR_BAD_RESPONSE for a 2xx status rejected via custom validateStatus",
+          "assigns ERR_BAD_RESPONSE for a 6xx status rejected via custom validateStatus",
+          "includes the status code in the error message"
+        ],
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves for a 200 status by default 2ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves when validateStatus is not provided 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves when status is 0 (no response, e.g. network error) 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 400 status 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 404 status 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 499 status (top of 4xx range) 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 500 status 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 503 status 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 3xx status rejected via custom validateStatus 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 2xx status rejected via custom validateStatus 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 6xx status rejected via custom validateStatus 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > error message > includes the status code in the error message 0ms": "PASSED"
+          },
+          "passed_count": 12,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "resolves for a 200 status by default",
+            "resolves when validateStatus is not provided",
+            "resolves when status is 0 (no response, e.g. network error)",
+            "assigns ERR_BAD_REQUEST for a 400 status",
+            "assigns ERR_BAD_REQUEST for a 404 status",
+            "assigns ERR_BAD_REQUEST for a 499 status (top of 4xx range)",
+            "assigns ERR_BAD_RESPONSE for a 500 status",
+            "assigns ERR_BAD_RESPONSE for a 503 status",
+            "assigns ERR_BAD_RESPONSE for a 3xx status rejected via custom validateStatus",
+            "assigns ERR_BAD_RESPONSE for a 2xx status rejected via custom validateStatus",
+            "assigns ERR_BAD_RESPONSE for a 6xx status rejected via custom validateStatus",
+            "includes the status code in the error message"
+          ],
+          "matched": [
+            [
+              "resolves for a 200 status by default",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves for a 200 status by default 2ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus is not provided",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves when validateStatus is not provided 0ms",
+              "PASSED"
+            ],
+            [
+              "resolves when status is 0 (no response, e.g. network error)",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves the promise > resolves when status is 0 (no response, e.g. network error) 0ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_REQUEST for a 400 status",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 400 status 1ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_REQUEST for a 404 status",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 404 status 0ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_REQUEST for a 499 status (top of 4xx range)",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_REQUEST for a 499 status (top of 4xx range) 0ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_RESPONSE for a 500 status",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 500 status 0ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_RESPONSE for a 503 status",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 503 status 0ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_RESPONSE for a 3xx status rejected via custom validateStatus",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 3xx status rejected via custom validateStatus 1ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_RESPONSE for a 2xx status rejected via custom validateStatus",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 2xx status rejected via custom validateStatus 0ms",
+              "PASSED"
+            ],
+            [
+              "assigns ERR_BAD_RESPONSE for a 6xx status rejected via custom validateStatus",
+              " unit  tests/unit/core/settle.test.js > core::settle > error code assignment > assigns ERR_BAD_RESPONSE for a 6xx status rejected via custom validateStatus 0ms",
+              "PASSED"
+            ],
+            [
+              "includes the status code in the error message",
+              " unit  tests/unit/core/settle.test.js > core::settle > error message > includes the status code in the error message 0ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "9m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22merror code assignment\u001b[2m > \u001b[22massigns ERR_BAD_RESPONSE for a 3xx status rejected via custom validateStatus\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22merror code assignment\u001b[2m > \u001b[22massigns ERR_BAD_RESPONSE for a 2xx status rejected via custom validateStatus\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22merror code assignment\u001b[2m > \u001b[22massigns ERR_BAD_RESPONSE for a 6xx status rejected via custom validateStatus\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22merror message\u001b[2m > \u001b[22mincludes the status code in the error message\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m12 passed\u001b[39m\u001b[22m\u001b[90m (12)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:21:21\n\u001b[2m   Duration \u001b[22m 207ms\u001b[2m (transform 43ms, setup 0ms, import 78ms, tests 8ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\nRemoving tests/unit/core/settle.test.js\n/patches/combined.patch:27: trailing whitespace.\n    const isStatusValid = !response.status || !validateStatus || \nwarning: 1 line adds whitespace errors.\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "should use default error code when errorCodeMap is not provided",
+          "should use custom error code from errorCodeMap for specific status",
+          "should use custom error code from errorCodeMap for status group",
+          "should prioritize specific status code over status group in errorCodeMap",
+          "should fall back to default error code if status not in errorCodeMap"
+        ],
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > should use default error code when errorCodeMap is not provided 2ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should use custom error code from errorCodeMap for specific status 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should use custom error code from errorCodeMap for status group 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should prioritize specific status code over status group in errorCodeMap 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should fall back to default error code if status not in errorCodeMap 0ms": "PASSED"
+          },
+          "passed_count": 5,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "should use default error code when errorCodeMap is not provided",
+            "should use custom error code from errorCodeMap for specific status",
+            "should use custom error code from errorCodeMap for status group",
+            "should prioritize specific status code over status group in errorCodeMap",
+            "should fall back to default error code if status not in errorCodeMap"
+          ],
+          "matched": [
+            [
+              "should use default error code when errorCodeMap is not provided",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use default error code when errorCodeMap is not provided 2ms",
+              "PASSED"
+            ],
+            [
+              "should use custom error code from errorCodeMap for specific status",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use custom error code from errorCodeMap for specific status 0ms",
+              "PASSED"
+            ],
+            [
+              "should use custom error code from errorCodeMap for status group",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use custom error code from errorCodeMap for status group 0ms",
+              "PASSED"
+            ],
+            [
+              "should prioritize specific status code over status group in errorCodeMap",
+              " unit  tests/unit/core/settle.test.js > core::settle > should prioritize specific status code over status group in errorCodeMap 0ms",
+              "PASSED"
+            ],
+            [
+              "should fall back to default error code if status not in errorCodeMap",
+              " unit  tests/unit/core/settle.test.js > core::settle > should fall back to default error code if status not in errorCodeMap 0ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use default error code when errorCodeMap is not provided\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use custom error code from errorCodeMap for specific status\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use custom error code from errorCodeMap for status group\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould prioritize specific status code over status group in errorCodeMap\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould fall back to default error code if status not in errorCodeMap\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:21:25\n\u001b[2m   Duration \u001b[22m 197ms\u001b[2m (transform 42ms, setup 0ms, import 77ms, tests 5ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\nRemoving tests/unit/core/settle.test.js\n/patches/combined.patch:27: trailing whitespace.\n    const isStatusValid = !response.status || !validateStatus || \nwarning: 1 line adds whitespace errors.\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "resolves when response status is missing",
+          "resolves when validateStatus is not configured",
+          "resolves when validateStatus returns true",
+          "rejects with an AxiosError when validateStatus returns false",
+          "passes response status to validateStatus",
+          "rejects with a custom error code when validateStatus returns a string",
+          "resolves when validateStatus returns a truthy non-string"
+        ],
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when response status is missing 3ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus is not configured 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns true 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > rejects with an AxiosError when validateStatus returns false 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > passes response status to validateStatus 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > rejects with a custom error code when validateStatus returns a string 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns a truthy non-string 0ms": "PASSED"
+          },
+          "passed_count": 7,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "resolves when response status is missing",
+            "resolves when validateStatus is not configured",
+            "resolves when validateStatus returns true",
+            "rejects with an AxiosError when validateStatus returns false",
+            "passes response status to validateStatus",
+            "rejects with a custom error code when validateStatus returns a string",
+            "resolves when validateStatus returns a truthy non-string"
+          ],
+          "matched": [
+            [
+              "resolves when response status is missing",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when response status is missing 3ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus is not configured",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus is not configured 1ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus returns true",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns true 0ms",
+              "PASSED"
+            ],
+            [
+              "rejects with an AxiosError when validateStatus returns false",
+              " unit  tests/unit/core/settle.test.js > core::settle > rejects with an AxiosError when validateStatus returns false 1ms",
+              "PASSED"
+            ],
+            [
+              "passes response status to validateStatus",
+              " unit  tests/unit/core/settle.test.js > core::settle > passes response status to validateStatus 0ms",
+              "PASSED"
+            ],
+            [
+              "rejects with a custom error code when validateStatus returns a string",
+              " unit  tests/unit/core/settle.test.js > core::settle > rejects with a custom error code when validateStatus returns a string 0ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus returns a truthy non-string",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns a truthy non-string 0ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mresolves when validateStatus returns true\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mrejects with an AxiosError when validateStatus returns false\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mpasses response status to validateStatus\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mrejects with a custom error code when validateStatus returns a string\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mresolves when validateStatus returns a truthy non-string\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m7 passed\u001b[39m\u001b[22m\u001b[90m (7)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:21:28\n\u001b[2m   Duration \u001b[22m 194ms\u001b[2m (transform 41ms, setup 0ms, import 73ms, tests 8ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\nRemoving tests/unit/core/settle.test.js\n/patches/combined.patch:27: trailing whitespace.\n    const isStatusValid = !response.status || !validateStatus || \nwarning: 1 line adds whitespace errors.\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "should use status-specific error code by default (useStandardErrorCodes=false)",
+          "should use standard error code when useStandardErrorCodes is true",
+          "should use ERR_BAD_RESPONSE for non-4xx/5xx status when useStandardErrorCodes is true",
+          "should use undefined for non-4xx/5xx status by default"
+        ],
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > creates an error with message, config, code, request, response, stack and isAxiosError 6ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > serializes to JSON safely 1ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > AxiosError.from > adds config, code, request and response to the wrapped error 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > AxiosError.from > returns an AxiosError instance 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > AxiosError.from > preserves status from the original error when response is not provided 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > AxiosError.from > prefers response.status over error.status when response is provided 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > is recognized as a native error by Node util/types 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > supports static error-code properties 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > sets status when response is passed to constructor 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > status field behaviour (issue #5330) > error.status equals response.status for 4xx errors 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > status field behaviour (issue #5330) > error.status equals response.status for 5xx errors 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > status field behaviour (issue #5330) > error.status is undefined when no response is provided (network errors) 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > status field behaviour (issue #5330) > error.status is included in toJSON output 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::AxiosError > keeps message enumerable for backward compatibility 1ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use status-specific error code by default (useStandardErrorCodes=false) 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use standard error code when useStandardErrorCodes is true 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use ERR_BAD_RESPONSE for non-4xx/5xx status when useStandardErrorCodes is true 0ms": "PASSED",
+            " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use undefined for non-4xx/5xx status by default 0ms": "PASSED"
+          },
+          "passed_count": 18,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "should use status-specific error code by default (useStandardErrorCodes=false)",
+            "should use standard error code when useStandardErrorCodes is true",
+            "should use ERR_BAD_RESPONSE for non-4xx/5xx status when useStandardErrorCodes is true",
+            "should use undefined for non-4xx/5xx status by default"
+          ],
+          "matched": [
+            [
+              "should use status-specific error code by default (useStandardErrorCodes=false)",
+              " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use status-specific error code by default (useStandardErrorCodes=false) 0ms",
+              "PASSED"
+            ],
+            [
+              "should use standard error code when useStandardErrorCodes is true",
+              " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use standard error code when useStandardErrorCodes is true 0ms",
+              "PASSED"
+            ],
+            [
+              "should use ERR_BAD_RESPONSE for non-4xx/5xx status when useStandardErrorCodes is true",
+              " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use ERR_BAD_RESPONSE for non-4xx/5xx status when useStandardErrorCodes is true 0ms",
+              "PASSED"
+            ],
+            [
+              "should use undefined for non-4xx/5xx status by default",
+              " unit  tests/unit/core/AxiosError.test.js > core::settle (transitional error codes) > should use undefined for non-4xx/5xx status by default 0ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/AxiosError.test.js\u001b[2m > \u001b[22mcore::settle (transitional error codes)\u001b[2m > \u001b[22mshould use status-specific error code by default (useStandardErrorCodes=false)\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/AxiosError.test.js\u001b[2m > \u001b[22mcore::settle (transitional error codes)\u001b[2m > \u001b[22mshould use standard error code when useStandardErrorCodes is true\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/AxiosError.test.js\u001b[2m > \u001b[22mcore::settle (transitional error codes)\u001b[2m > \u001b[22mshould use ERR_BAD_RESPONSE for non-4xx/5xx status when useStandardErrorCodes is true\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/AxiosError.test.js\u001b[2m > \u001b[22mcore::settle (transitional error codes)\u001b[2m > \u001b[22mshould use undefined for non-4xx/5xx status by default\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m18 passed\u001b[39m\u001b[22m\u001b[90m (18)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:21:32\n\u001b[2m   Duration \u001b[22m 201ms\u001b[2m (transform 42ms, setup 0ms, import 75ms, tests 13ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\n/patches/combined.patch:27: trailing whitespace.\n    const isStatusValid = !response.status || !validateStatus || \nwarning: 1 line adds whitespace errors.\n"
+      },
+      "5": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "core::settle > should use custom error class if provided in config",
+          "core::settle > should fallback to AxiosError if errorClass is not provided",
+          "core::settle > should still work if config is missing (defaults to AxiosError and resolves)",
+          "core::settle > should use AxiosError when errorClass is not provided and status fails validation"
+        ],
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > should use custom error class if provided in config 3ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should fallback to AxiosError if errorClass is not provided 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should still work if config is missing (defaults to AxiosError and resolves) 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should use AxiosError when errorClass is not provided and status fails validation 0ms": "PASSED"
+          },
+          "passed_count": 4,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "core::settle > should use custom error class if provided in config",
+            "core::settle > should fallback to AxiosError if errorClass is not provided",
+            "core::settle > should still work if config is missing (defaults to AxiosError and resolves)",
+            "core::settle > should use AxiosError when errorClass is not provided and status fails validation"
+          ],
+          "matched": [
+            [
+              "core::settle > should use custom error class if provided in config",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use custom error class if provided in config 3ms",
+              "PASSED"
+            ],
+            [
+              "core::settle > should fallback to AxiosError if errorClass is not provided",
+              " unit  tests/unit/core/settle.test.js > core::settle > should fallback to AxiosError if errorClass is not provided 0ms",
+              "PASSED"
+            ],
+            [
+              "core::settle > should still work if config is missing (defaults to AxiosError and resolves)",
+              " unit  tests/unit/core/settle.test.js > core::settle > should still work if config is missing (defaults to AxiosError and resolves) 1ms",
+              "PASSED"
+            ],
+            [
+              "core::settle > should use AxiosError when errorClass is not provided and status fails validation",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use AxiosError when errorClass is not provided and status fails validation 0ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "r=verbose tests/unit/core/settle.test.js\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.5 \u001b[39m\u001b[90m/workspace/repo\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use custom error class if provided in config\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould fallback to AxiosError if errorClass is not provided\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould still work if config is missing (defaults to AxiosError and resolves)\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use AxiosError when errorClass is not provided and status fails validation\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:21:35\n\u001b[2m   Duration \u001b[22m 190ms\u001b[2m (transform 41ms, setup 0ms, import 72ms, tests 6ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\nRemoving tests/unit/core/settle.test.js\n/patches/combined.patch:27: trailing whitespace.\n    const isStatusValid = !response.status || !validateStatus || \nwarning: 1 line adds whitespace errors.\n"
+      },
+      "6": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "should use custom error message from errorMessageGenerator",
+          "should use default error message when errorMessageGenerator is not provided",
+          "should use default error message when errorMessageGenerator is not a function",
+          "should handle missing config gracefully and resolve if validateStatus is missing"
+        ],
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > should use custom error message from errorMessageGenerator 2ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should use default error message when errorMessageGenerator is not provided 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should use default error message when errorMessageGenerator is not a function 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should handle missing config gracefully and resolve if validateStatus is missing 1ms": "PASSED"
+          },
+          "passed_count": 4,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "should use custom error message from errorMessageGenerator",
+            "should use default error message when errorMessageGenerator is not provided",
+            "should use default error message when errorMessageGenerator is not a function",
+            "should handle missing config gracefully and resolve if validateStatus is missing"
+          ],
+          "matched": [
+            [
+              "should use custom error message from errorMessageGenerator",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use custom error message from errorMessageGenerator 2ms",
+              "PASSED"
+            ],
+            [
+              "should use default error message when errorMessageGenerator is not provided",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use default error message when errorMessageGenerator is not provided 0ms",
+              "PASSED"
+            ],
+            [
+              "should use default error message when errorMessageGenerator is not a function",
+              " unit  tests/unit/core/settle.test.js > core::settle > should use default error message when errorMessageGenerator is not a function 0ms",
+              "PASSED"
+            ],
+            [
+              "should handle missing config gracefully and resolve if validateStatus is missing",
+              " unit  tests/unit/core/settle.test.js > core::settle > should handle missing config gracefully and resolve if validateStatus is missing 1ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "re/settle.test.js\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.5 \u001b[39m\u001b[90m/workspace/repo\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use custom error message from errorMessageGenerator\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use default error message when errorMessageGenerator is not provided\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould use default error message when errorMessageGenerator is not a function\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould handle missing config gracefully and resolve if validateStatus is missing\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:21:39\n\u001b[2m   Duration \u001b[22m 188ms\u001b[2m (transform 39ms, setup 0ms, import 70ms, tests 5ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\nRemoving tests/unit/core/settle.test.js\n/patches/combined.patch:27: trailing whitespace.\n    const isStatusValid = !response.status || !validateStatus || \nwarning: 1 line adds whitespace errors.\n"
+      },
+      "7": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "resolves when response status is missing",
+          "resolves when validateStatus is not configured",
+          "resolves when validateStatus returns true",
+          "rejects with an AxiosError when validateStatus returns false",
+          "passes response status to validateStatus",
+          "resolves when validateStatus returns a Promise that resolves to true",
+          "rejects with an AxiosError when validateStatus returns a Promise that resolves to false",
+          "rejects when validateStatus returns a Promise that rejects",
+          "rejects when validateStatus throws synchronously"
+        ],
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when response status is missing 3ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus is not configured 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns true 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > rejects with an AxiosError when validateStatus returns false 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > passes response status to validateStatus 0ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns a Promise that resolves to true 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > rejects with an AxiosError when validateStatus returns a Promise that resolves to false 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > rejects when validateStatus returns a Promise that rejects 1ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > rejects when validateStatus throws synchronously 1ms": "PASSED"
+          },
+          "passed_count": 9,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "resolves when response status is missing",
+            "resolves when validateStatus is not configured",
+            "resolves when validateStatus returns true",
+            "rejects with an AxiosError when validateStatus returns false",
+            "passes response status to validateStatus",
+            "resolves when validateStatus returns a Promise that resolves to true",
+            "rejects with an AxiosError when validateStatus returns a Promise that resolves to false",
+            "rejects when validateStatus returns a Promise that rejects",
+            "rejects when validateStatus throws synchronously"
+          ],
+          "matched": [
+            [
+              "resolves when response status is missing",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when response status is missing 3ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus is not configured",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus is not configured 1ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus returns true",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns true 0ms",
+              "PASSED"
+            ],
+            [
+              "rejects with an AxiosError when validateStatus returns false",
+              " unit  tests/unit/core/settle.test.js > core::settle > rejects with an AxiosError when validateStatus returns false 1ms",
+              "PASSED"
+            ],
+            [
+              "passes response status to validateStatus",
+              " unit  tests/unit/core/settle.test.js > core::settle > passes response status to validateStatus 0ms",
+              "PASSED"
+            ],
+            [
+              "resolves when validateStatus returns a Promise that resolves to true",
+              " unit  tests/unit/core/settle.test.js > core::settle > resolves when validateStatus returns a Promise that resolves to true 1ms",
+              "PASSED"
+            ],
+            [
+              "rejects with an AxiosError when validateStatus returns a Promise that resolves to false",
+              " unit  tests/unit/core/settle.test.js > core::settle > rejects with an AxiosError when validateStatus returns a Promise that resolves to false 1ms",
+              "PASSED"
+            ],
+            [
+              "rejects when validateStatus returns a Promise that rejects",
+              " unit  tests/unit/core/settle.test.js > core::settle > rejects when validateStatus returns a Promise that rejects 1ms",
+              "PASSED"
+            ],
+            [
+              "rejects when validateStatus throws synchronously",
+              " unit  tests/unit/core/settle.test.js > core::settle > rejects when validateStatus throws synchronously 1ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "ts/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mpasses response status to validateStatus\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mresolves when validateStatus returns a Promise that resolves to true\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mrejects with an AxiosError when validateStatus returns a Promise that resolves to false\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mrejects when validateStatus returns a Promise that rejects\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mrejects when validateStatus throws synchronously\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m9 passed\u001b[39m\u001b[22m\u001b[90m (9)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:21:42\n\u001b[2m   Duration \u001b[22m 199ms\u001b[2m (transform 40ms, setup 0ms, import 73ms, tests 11ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\nRemoving tests/unit/core/settle.test.js\n/patches/combined.patch:27: trailing whitespace.\n    const isStatusValid = !response.status || !validateStatus || \nwarning: 1 line adds whitespace errors.\n"
+      },
+      "8": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "should support errorData and differentiate from default behavior",
+          "should handle missing config and edge case errorData types"
+        ],
+        "parsed": {
+          "statuses": {
+            " unit  tests/unit/core/settle.test.js > core::settle > should support errorData and differentiate from default behavior 2ms": "PASSED",
+            " unit  tests/unit/core/settle.test.js > core::settle > should handle missing config and edge case errorData types 2ms": "PASSED"
+          },
+          "passed_count": 2,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "should support errorData and differentiate from default behavior",
+            "should handle missing config and edge case errorData types"
+          ],
+          "matched": [
+            [
+              "should support errorData and differentiate from default behavior",
+              " unit  tests/unit/core/settle.test.js > core::settle > should support errorData and differentiate from default behavior 2ms",
+              "PASSED"
+            ],
+            [
+              "should handle missing config and edge case errorData types",
+              " unit  tests/unit/core/settle.test.js > core::settle > should handle missing config and edge case errorData types 2ms",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nApplying feature patch: combined.patch\nApplying test patch: feature8_tests.patch\n[runner.sh] Installing JS deps \u2026\n+ npm run test:vitest -- --reporter=verbose tests/unit/core/settle.test.js \n\n> axios@1.15.2 test:vitest\n> vitest run --reporter=verbose tests/unit/core/settle.test.js\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.5 \u001b[39m\u001b[90m/workspace/repo\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould support errorData and differentiate from default behavior\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/core/settle.test.js\u001b[2m > \u001b[22mcore::settle\u001b[2m > \u001b[22mshould handle missing config and edge case errorData types\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[90m (2)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:21:45\n\u001b[2m   Duration \u001b[22m 187ms\u001b[2m (transform 40ms, setup 0ms, import 72ms, tests 5ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at e573499 fix(fetch): defer global access in fetch adapter (#7260)\nRemoving node_modules/\nRemoving tests/unit/core/settle.test.js\n/patches/combined.patch:27: trailing whitespace.\n    const isStatusValid = !response.status || !validateStatus || \nwarning: 1 line adds whitespace errors.\n"
+      }
+    },
+    "collection_error": false,
+    "runner_type": "js",
+    "full_suite": {
+      "baseline_passing_count": 0,
+      "regressed_tests": [],
+      "baseline_exit_code": 127,
+      "combined_exit_code": 127
+    }
+  },
+  "summary": {
+    "features_valid": 8,
+    "features_total": 8,
+    "pairs_with_conflict": 28,
+    "pairs_total": 28,
+    "combined_verified": true,
+    "combined_collection_error": false,
+    "combined_regressed_parametrization": false,
+    "combined_breaks_base_suite": false,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-14T05:21:48Z"
+}

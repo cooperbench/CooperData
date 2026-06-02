@@ -1,0 +1,74 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index 1ede107..f36be04 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -1130,7 +1130,10 @@ class Arrow:
+ 
+         :param other: (optional) an :class:`Arrow <arrow.arrow.Arrow>` or ``datetime`` object.
+             Defaults to now in the current :class:`Arrow <arrow.arrow.Arrow>` object's timezone.
+-        :param locale: (optional) a ``str`` specifying a locale.  Defaults to 'en-us'.
++        :param locale: (optional) a ``str`` specifying a locale.  Defaults to 'en_us'.
++        :param direction: (optional) a ``str`` specifying the direction of the time
++            difference if not present in the input string. Can be "auto", "past" or "future".
++            Defaults to "auto".
+         :param only_distance: (optional) returns only time difference eg: "11 seconds" without "in" or "ago" part.
+         :param granularity: (optional) defines the precision of the output. Set it to strings 'second', 'minute',
+                            'hour', 'day', 'week', 'month' or 'year' or a list of any combination of these strings
+@@ -1312,13 +1315,16 @@ class Arrow:
+                 "Please consider making a contribution to this locale."
+             )
+ 
+-    def dehumanize(self, input_string: str, locale: str = "en_us") -> "Arrow":
++    def dehumanize(self, input_string: str, locale: str = "en_us", direction: str = "auto") -> "Arrow":
+         """Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, that represents
+-        the time difference relative to the attrbiutes of the
++        the time difference relative to the attributes of the
+         :class:`Arrow <arrow.arrow.Arrow>` object.
+ 
+-        :param timestring: a ``str`` representing a humanized relative time.
++        :param input_string: a ``str`` representing a humanized relative time.
+         :param locale: (optional) a ``str`` specifying a locale.  Defaults to 'en-us'.
++        :param direction: (optional) a ``str`` specifying the direction of the time
++            difference if not present in the input string. Can be "auto", "past" or "future".
++            Defaults to "auto".
+ 
+         Usage::
+ 
+@@ -1337,6 +1343,8 @@ class Arrow:
+                 <Arrow [2021-05-18T22:27:34.787885+00:00]>
+ 
+         """
++        if direction not in ("auto", "past", "future"):
++            raise ValueError("direction must be 'auto', 'past' or 'future'")
+ 
+         # Create a locale object based off given local
+         locale_obj = locales.get_locale(locale)
+@@ -1419,7 +1427,7 @@ class Arrow:
+         # Assert error if string does not modify any units
+         if not any([True for k, v in unit_visited.items() if v]):
+             raise ValueError(
+-                "Input string not valid. Note: Some locales do not support the week granulairty in Arrow. "
++                f"Input string '{input_string}' not valid. Note: Some locales do not support the week granularity in Arrow. "
+                 "If you are attempting to use the week granularity on an unsupported locale, this could be the cause of this error."
+             )
+ 
+@@ -1442,6 +1450,10 @@ class Arrow:
+             sign_val = 1
+         elif unit_visited["now"]:
+             sign_val = 0
++        elif direction == "past":
++            sign_val = -1
++        elif direction == "future":
++            sign_val = 1
+         else:
+             raise ValueError(
+                 "Invalid input String. String does not contain any relative time information. "
+@@ -1453,7 +1465,7 @@ class Arrow:
+ 
+         return current_time.shift(**time_changes)
+ 
+-    # query functions
++        # query functions
+ 
+     def is_between(
+         self,

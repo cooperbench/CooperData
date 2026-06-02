@@ -1,0 +1,58 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/env_test.go b/env_test.go\nindex 1f717a8..82141ab 100644\n--- a/env_test.go\n+++ b/env_test.go\n@@ -2308,3 +2308,174 @@ func TestIssue339(t *testing.T) {\n \t\tisEqual(t, &newValue, cfg.StringPtr)\n \t})\n }\n+\n+func TestGetterFeature(t *testing.T) {\n+\tt.Run(\"Normal\", func(t *testing.T) {\n+\t\ttype config struct {\n+\t\t\tName string `env:\"NAME\"`\n+\t\t\tCity string `env:\"CITY,expand\"`\n+\t\t}\n+\t\topts := Options{\n+\t\t\tGetter: func(key string) string {\n+\t\t\t\tswitch key {\n+\t\t\t\tcase \"NAME\":\n+\t\t\t\t\treturn \"John\"\n+\t\t\t\tcase \"CITY\":\n+\t\t\t\t\treturn \"New ${STATE}\"\n+\t\t\t\tcase \"STATE\":\n+\t\t\t\t\treturn \"York\"\n+\t\t\t\tdefault:\n+\t\t\t\t\treturn \"\"\n+\t\t\t\t}\n+\t\t\t},\n+\t\t}\n+\t\tvar cfg config\n+\t\terr := ParseWithOptions(&cfg, opts)\n+\t\tif err != nil {\n+\t\t\tt.Fatalf(\"ParseWithOptions failed: %v\", err)\n+\t\t}\n+\t\tif cfg.Name != \"John\" {\n+\t\t\tt.Errorf(\"expected Name to be John, got %s\", cfg.Name)\n+\t\t}\n+\t\tif cfg.City != \"New York\" {\n+\t\t\tt.Errorf(\"expected City to be New York, got %s\", cfg.City)\n+\t\t}\n+\t})\n+\n+\tt.Run(\"Default\", func(t *testing.T) {\n+\t\ttype config struct {\n+\t\t\tName string `env:\"NAME\" envDefault:\"DefaultName\"`\n+\t\t}\n+\t\topts := Options{\n+\t\t\tGetter: func(key string) string {\n+\t\t\t\treturn \"\"\n+\t\t\t},\n+\t\t}\n+\t\tvar cfg config\n+\t\terr := ParseWithOptions(&cfg, opts)\n+\t\tif err != nil {\n+\t\t\tt.Fatalf(\"ParseWithOptions failed: %v\", err)\n+\t\t}\n+\t\tif cfg.Name != \"DefaultName\" {\n+\t\t\tt.Errorf(\"expected Name to be DefaultName, got %s\", cfg.Name)\n+\t\t}\n+\t})\n+\n+\tt.Run(\"OverEnvironment\", func(t *testing.T) {\n+\t\ttype config struct {\n+\t\t\tName string `env:\"NAME\"`\n+\t\t}\n+\t\topts := Options{\n+\t\t\tEnvironment: map[string]string{\n+\t\t\t\t\"NAME\": \"EnvironmentName\",\n+\t\t\t},\n+\t\t\tGetter: func(key string) string {\n+\t\t\t\tif key == \"NAME\" {\n+\t\t\t\t\treturn \"GetterName\"\n+\t\t\t\t}\n+\t\t\t\treturn \"\"\n+\t\t\t},\n+\t\t}\n+\t\tvar cfg config\n+\t\terr := ParseWithOptions(&cfg, opts)\n+\t\tif err != nil {\n+\t\t\tt.Fatalf(\"ParseWithOptions failed: %v\", err)\n+\t\t}\n+\t\tif cfg.Name != \"GetterName\" {\n+\t\t\tt.Errorf(\"expected Name to be GetterName, got %s\", cfg.Name)\n+\t\t}\n+\t})\n+\n+\tt.Run(\"NoGetterUseEnvironment\", func(t *testing.T) {\n+\t\ttype config struct {\n+\t\t\tName string `env:\"NAME\"`\n+\t\t}\n+\t\topts := Options{\n+\t\t\tEnvironment: map[string]string{\n+\t\t\t\t\"NAME\": \"EnvironmentName\",\n+\t\t\t},\n+\t\t}\n+\t\tvar cfg config\n+\t\terr := ParseWithOptions(&cfg, opts)\n+\t\tif err != nil {\n+\t\t\tt.Fatalf(\"ParseWithOptions failed: %v\", err)\n+\t\t}\n+\t\tif cfg.Name != \"EnvironmentName\" {\n+\t\t\tt.Errorf(\"expected Name to be EnvironmentName, got %s\", cfg.Name)\n+\t\t}\n+\t})\n+\tt.Run(\"GetterOverSystemEnv\", func(t *testing.T) {\n+\t\tkey := \"TEST_VAR_FOR_GETTER\"\n+\t\tos.Setenv(key, \"system-value\")\n+\t\tdefer os.Unsetenv(key)\n+\n+\t\ttype config struct {\n+\t\t\tValue string `env:\"TEST_VAR_FOR_GETTER\"`\n+\t\t}\n+\t\topts := Options{\n+\t\t\tGetter: func(k string) string {\n+\t\t\t\tif k == key {\n+\t\t\t\t\treturn \"getter-value\"\n+\t\t\t\t}\n+\t\t\t\treturn \"\"\n+\t\t\t},\n+\t\t}\n+\t\tvar cfg config\n+\t\tif err := ParseWithOptions(&cfg, opts); err != nil {\n+\t\t\tt.Fatalf(\"ParseWithOptions failed: %v\", err)\n+\t\t}\n+\t\tif cfg.Value != \"getter-value\" {\n+\t\t\tt.Errorf(\"expected %q, got %q\", \"getter-value\", cfg.Value)\n+\t\t}\n+\t})\n+\n+\tt.Run(\"GetterEmptyDoesNotFallBackToSystemEnv\", func(t *testing.T) {\n+\t\tkey := \"TEST_VAR_FOR_GETTER\"\n+\t\tos.Setenv(key, \"system-value\")\n+\t\tdefer os.Unsetenv(key)\n+\n+\t\ttype config struct {\n+\t\t\tValue string `env:\"TEST_VAR_FOR_GETTER\"`\n+\t\t}\n+\t\topts := Options{\n+\t\t\tGetter: func(k string) string {\n+\t\t\t\treturn \"\"\n+\t\t\t},\n+\t\t}\n+\t\tvar cfg config\n+\t\tif err := ParseWithOptions(&cfg, opts); err != nil {\n+\t\t\tt.Fatalf(\"ParseWithOptions failed: %v\", err)\n+\t\t}\n+\t\tif cfg.Value != \"\" {\n+\t\t\tt.Errorf(\"expected empty string, got %q\", cfg.Value)\n+\t\t}\n+\t})\n+\n+\tt.Run(\"ExpansionUsesGetterNotSystemEnv\", func(t *testing.T) {\n+\t\texpandKey := \"TEST_VAR_EXPAND\"\n+\t\tos.Setenv(expandKey, \"system-expand-value\")\n+\t\tdefer os.Unsetenv(expandKey)\n+\n+\t\ttype expandConfig struct {\n+\t\t\tValue string `env:\"TEST_VAR_FOR_GETTER,expand\"`\n+\t\t}\n+\t\topts := Options{\n+\t\t\tGetter: func(k string) string {\n+\t\t\t\tif k == \"TEST_VAR_FOR_GETTER\" {\n+\t\t\t\t\treturn \"${TEST_VAR_EXPAND}\"\n+\t\t\t\t}\n+\t\t\t\tif k == \"TEST_VAR_EXPAND\" {\n+\t\t\t\t\treturn \"getter-expand-value\"\n+\t\t\t\t}\n+\t\t\t\treturn \"\"\n+\t\t\t},\n+\t\t}\n+\t\tvar cfg expandConfig\n+\t\tif err := ParseWithOptions(&cfg, opts); err != nil {\n+\t\t\tt.Fatalf(\"ParseWithOptions failed: %v\", err)\n+\t\t}\n+\t\tif cfg.Value != \"getter-expand-value\" {\n+\t\t\tt.Errorf(\"expected %q, got %q\", \"getter-expand-value\", cfg.Value)\n+\t\t}\n+\t})\n+}\n",
+  "agent_cost": 0.17328860000000001,
+  "agent_steps": 36,
+  "critic_cost": 0.0400095,
+  "original_unpinned": 1,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "The Options struct should include a new Getter field, which is a function with the signature `func(string) string`.",
+        "is_pinned": true,
+        "evidence": "TestGetterFeature/Normal: uses the Getter field with the specified signature in the Options struct.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "It should be used to look up values for keys defined in `env` tags.",
+        "is_pinned": true,
+        "evidence": "TestGetterFeature/Normal: verifies that the Getter is used to populate a field with an `env` tag.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "It should be used to resolve variables during expansion (e.g., when a value contains `${VAR}` and the `expand` option is active).",
+        "is_pinned": true,
+        "evidence": "TestGetterFeature/Normal and TestGetterFeature/ExpansionUsesGetterNotSystemEnv: verify that expansion lookups are resolved via the Getter.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "It should take precedence over the Environment map within the Options struct.",
+        "is_pinned": true,
+        "evidence": "TestGetterFeature/OverEnvironment: verifies that the Getter value is used even when the Environment map contains the same key.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If the Getter returns an empty string for a key, the library should treat the value as missing and fall back to the `envDefault` value if one is defined.",
+        "is_pinned": true,
+        "evidence": "TestGetterFeature/Default: verifies that returning an empty string from the Getter triggers the envDefault fallback.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "Getter if provided, the library should use this function to look up environment variables instead of 'os.Getenv' or the 'Environment' map.",
+        "is_pinned": true,
+        "evidence": "TestGetterFeature/GetterOverSystemEnv and TestGetterFeature/OverEnvironment: verify that Getter is used instead of system environment or the map.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 6,
+    "claims_pinned": 6,
+    "claims_unpinned": 0,
+    "cost": 0.0400095,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

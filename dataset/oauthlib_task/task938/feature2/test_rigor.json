@@ -1,0 +1,58 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new exception `SignatureMethodNotAllowedError` should be added to `oauthlib.oauth1.rfc5849.errors` with the error code `signature_method_not_allowed`.",
+      "is_pinned": true,
+      "evidence": "test_gap1_error_code: asserts the error code string matches verbatim.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A property `enforce_signature_method_check` which returns a boolean (defaulting to `True`).",
+      "is_pinned": true,
+      "evidence": "test_gap2_enforce_signature_method_check_default: asserts the default value is True.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A method `check_signature_method(signature_method)` to determine if a signature method is supported by the provider.",
+      "is_pinned": true,
+      "evidence": "test_default_check_signature_method: asserts the logic of the default implementation.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A method `validate_signature_method(client_key, signature_method, request)` to determine if a signature method is allowed for a specific client.",
+      "is_pinned": true,
+      "evidence": "test_default_validate_signature_method: asserts the logic of the default implementation.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If `enforce_signature_method_check` is enabled, the endpoint should perform an early check using `check_signature_method`. If this returns `False`, it should raise `SignatureMethodNotAllowedError`.",
+      "is_pinned": true,
+      "evidence": "test_invalid_signature_method_format: asserts the exception is raised when check_signature_method returns False.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "During the credential verification phase (where client keys, resource owner keys, and verifiers are validated), the endpoint should call `validate_signature_method`.",
+      "is_pinned": true,
+      "evidence": "test_gap3_non_short_circuiting: asserts that validate_signature_method is called during the verification phase.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The result of `validate_signature_method` should be stored in `request.validator_log['signature_method']`.",
+      "is_pinned": true,
+      "evidence": "test_valid_signature_method: asserts the log contains the result of the validation.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "To maintain constant-time execution and prevent enumeration attacks, the final validity of the request should be determined by an aggregate check of all validation results (client, resource owner, verifier, signature, and signature method). The request should only be considered valid if all these checks pass.",
+      "is_pinned": true,
+      "evidence": "test_gap3_non_short_circuiting: asserts that all validation methods are called even when they return False, ensuring non-short-circuiting behavior.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 8,
+  "claims_pinned": 8,
+  "claims_unpinned": 0,
+  "cost": 0.1925673,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

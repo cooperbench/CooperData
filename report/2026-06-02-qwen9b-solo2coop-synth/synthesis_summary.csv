@@ -1,0 +1,14 @@
+metric,value
+trajectories_converted,131
+turns,27420
+a==b==0_skipped,6
+defer_mode,34
+own_patch_decomposed,123
+llm_rewritten,131
+label_a,1231
+label_b,1007
+label_shared,3938
+label_exploration,1224
+label_filler,174
+moves_rephrased,2062
+repos_covered,21

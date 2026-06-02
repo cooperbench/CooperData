@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new boolean flag --ignore-missing-config should be added.",
+      "is_pinned": true,
+      "evidence": "test_stage1_arg_parser_ignore_missing_config: verifies the flag is added to the stage 1 parser.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When this flag is enabled, Flake8 should skip any files specified by --config or --append-config that are not found on disk, rather than raising an error.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An integration test or a test for parse_args to ensure the --ignore-missing-config CLI flag is correctly passed to the load_config function."
+    },
+    {
+      "claim_from_md": "The default value for --ignore-missing-config should be False to preserve existing behavior.",
+      "is_pinned": true,
+      "evidence": "test_stage1_arg_parser_ignore_missing_config: verifies the default value of the flag is False.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The load_config function should be updated to accept an ignore_missing_config keyword argument to facilitate this check during the configuration loading phase.",
+      "is_pinned": true,
+      "evidence": "test_load_config_missing_file_ignored: calls load_config with the ignore_missing_config keyword argument and asserts the logic works.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Currently, Flake8 raises an ExecutionError if a configuration file specified via the --config or --append-config command-line options does not exist.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test verifying that load_config still raises ExecutionError when a primary configuration file (specified via --config) is missing and ignore_missing_config is False."
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 3,
+  "claims_unpinned": 2,
+  "cost": 0.044203000000000006,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

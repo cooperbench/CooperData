@@ -1,0 +1,340 @@
+{
+  "task": "indicatif_task/task628",
+  "image": "akhatua/cooperbench-indicatif:task628",
+  "n_features": 3,
+  "started_at": "2026-05-15T03:46:35Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "progress_bar_percent_precise_with_no_length"
+      ],
+      "noop": {
+        "exit_code": 101,
+        "parsed": {
+          "statuses": {
+            "progress_bar_percent_precise_with_no_length": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "progress_bar_percent_precise_with_no_length"
+          ],
+          "matched": [
+            [
+              "progress_bar_percent_precise_with_no_length",
+              "progress_bar_percent_precise_with_no_length",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "ilename=-86b6b71855eee9cc --out-dir /workspace/repo/target/debug/deps -C incremental=/workspace/repo/target/debug/incremental -L dependency=/workspace/repo/target/debug/deps --extern clap=/workspace/repo/target/debug/deps/libclap-1a14450dc595d8c2.rlib --extern console=/workspace/repo/target/debug/deps/libconsole-f0c38d9c642b2ef2.rlib --extern futures=/workspace/repo/target/debug/deps/libfutures-20846f91d085354d.rlib --extern futures_core=/workspace/repo/target/debug/deps/libfutures_core-b340a1ea545ea228.rlib --extern indicatif=/workspace/repo/target/debug/deps/libindicatif-e26a305cbc12575e.rlib --extern number_prefix=/workspace/repo/target/debug/deps/libnumber_prefix-4ea58d567aca2530.rlib --extern once_cell=/workspace/repo/target/debug/deps/libonce_cell-7be5c4db6f3e3cea.rlib --extern portable_atomic=/workspace/repo/target/debug/deps/libportable_atomic-00b3dad686dc5b2b.rlib --extern pretty_assertions=/workspace/repo/target/debug/deps/libpretty_assertions-0fb8fff72eddc13e.rlib --extern rand=/workspace/repo/target/debug/deps/librand-2ea34bb898c9493b.rlib --extern rayon=/workspace/repo/target/debug/deps/librayon-17ac76936bae4441.rlib --extern tokio=/workspace/repo/target/debug/deps/libtokio-d7eb84ad06286e20.rlib --extern unicode_segmentation=/workspace/repo/target/debug/deps/libunicode_segmentation-f8e6f7a0e533eb4e.rlib --extern unicode_width=/workspace/repo/target/debug/deps/libunicode_width-bcb7202b74ccd43c.rlib --extern vt100=/workspace/repo/target/debug/deps/libvt100-e78237511913ddb0.rlib`\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.60s\n     Running `/workspace/repo/target/debug/deps/indicatif-e96f97a7092f50e0 progress_bar_percent_precise_with_no_length`\n     Running `/workspace/repo/target/debug/deps/multi_autodrop-041494427f08da10 progress_bar_percent_precise_with_no_length`\n     Running `/workspace/repo/target/debug/deps/render-86b6b71855eee9cc progress_bar_percent_precise_with_no_length`\nerror: test failed, to rerun pass `--test render`\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "progress_bar_percent_precise_with_no_length": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "progress_bar_percent_precise_with_no_length"
+          ],
+          "matched": [
+            [
+              "progress_bar_percent_precise_with_no_length",
+              "progress_bar_percent_precise_with_no_length",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "\"vt100\"))' -C metadata=aa9e9748a04fe9b6 -C extra-filename=-86b6b71855eee9cc --out-dir /workspace/repo/target/debug/deps -C incremental=/workspace/repo/target/debug/incremental -L dependency=/workspace/repo/target/debug/deps --extern clap=/workspace/repo/target/debug/deps/libclap-1a14450dc595d8c2.rlib --extern console=/workspace/repo/target/debug/deps/libconsole-f0c38d9c642b2ef2.rlib --extern futures=/workspace/repo/target/debug/deps/libfutures-20846f91d085354d.rlib --extern futures_core=/workspace/repo/target/debug/deps/libfutures_core-b340a1ea545ea228.rlib --extern indicatif=/workspace/repo/target/debug/deps/libindicatif-e26a305cbc12575e.rlib --extern number_prefix=/workspace/repo/target/debug/deps/libnumber_prefix-4ea58d567aca2530.rlib --extern once_cell=/workspace/repo/target/debug/deps/libonce_cell-7be5c4db6f3e3cea.rlib --extern portable_atomic=/workspace/repo/target/debug/deps/libportable_atomic-00b3dad686dc5b2b.rlib --extern pretty_assertions=/workspace/repo/target/debug/deps/libpretty_assertions-0fb8fff72eddc13e.rlib --extern rand=/workspace/repo/target/debug/deps/librand-2ea34bb898c9493b.rlib --extern rayon=/workspace/repo/target/debug/deps/librayon-17ac76936bae4441.rlib --extern tokio=/workspace/repo/target/debug/deps/libtokio-d7eb84ad06286e20.rlib --extern unicode_segmentation=/workspace/repo/target/debug/deps/libunicode_segmentation-f8e6f7a0e533eb4e.rlib --extern unicode_width=/workspace/repo/target/debug/deps/libunicode_width-bcb7202b74ccd43c.rlib --extern vt100=/workspace/repo/target/debug/deps/libvt100-e78237511913ddb0.rlib`\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.39s\n     Running `/workspace/repo/target/debug/deps/indicatif-e96f97a7092f50e0 progress_bar_percent_precise_with_no_length`\n     Running `/workspace/repo/target/debug/deps/multi_autodrop-041494427f08da10 progress_bar_percent_precise_with_no_length`\n     Running `/workspace/repo/target/debug/deps/render-86b6b71855eee9cc progress_bar_percent_precise_with_no_length`\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "progress_bar_percent_fraction"
+      ],
+      "noop": {
+        "exit_code": 101,
+        "parsed": {
+          "statuses": {
+            "progress_bar_percent_fraction": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "progress_bar_percent_fraction"
+          ],
+          "matched": [
+            [
+              "progress_bar_percent_fraction",
+              "progress_bar_percent_fraction",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": ")' -C metadata=aa9e9748a04fe9b6 -C extra-filename=-86b6b71855eee9cc --out-dir /workspace/repo/target/debug/deps -C incremental=/workspace/repo/target/debug/incremental -L dependency=/workspace/repo/target/debug/deps --extern clap=/workspace/repo/target/debug/deps/libclap-1a14450dc595d8c2.rlib --extern console=/workspace/repo/target/debug/deps/libconsole-f0c38d9c642b2ef2.rlib --extern futures=/workspace/repo/target/debug/deps/libfutures-20846f91d085354d.rlib --extern futures_core=/workspace/repo/target/debug/deps/libfutures_core-b340a1ea545ea228.rlib --extern indicatif=/workspace/repo/target/debug/deps/libindicatif-e26a305cbc12575e.rlib --extern number_prefix=/workspace/repo/target/debug/deps/libnumber_prefix-4ea58d567aca2530.rlib --extern once_cell=/workspace/repo/target/debug/deps/libonce_cell-7be5c4db6f3e3cea.rlib --extern portable_atomic=/workspace/repo/target/debug/deps/libportable_atomic-00b3dad686dc5b2b.rlib --extern pretty_assertions=/workspace/repo/target/debug/deps/libpretty_assertions-0fb8fff72eddc13e.rlib --extern rand=/workspace/repo/target/debug/deps/librand-2ea34bb898c9493b.rlib --extern rayon=/workspace/repo/target/debug/deps/librayon-17ac76936bae4441.rlib --extern tokio=/workspace/repo/target/debug/deps/libtokio-d7eb84ad06286e20.rlib --extern unicode_segmentation=/workspace/repo/target/debug/deps/libunicode_segmentation-f8e6f7a0e533eb4e.rlib --extern unicode_width=/workspace/repo/target/debug/deps/libunicode_width-bcb7202b74ccd43c.rlib --extern vt100=/workspace/repo/target/debug/deps/libvt100-e78237511913ddb0.rlib`\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.13s\n     Running `/workspace/repo/target/debug/deps/indicatif-e96f97a7092f50e0 progress_bar_percent_fraction`\n     Running `/workspace/repo/target/debug/deps/multi_autodrop-041494427f08da10 progress_bar_percent_fraction`\n     Running `/workspace/repo/target/debug/deps/render-86b6b71855eee9cc progress_bar_percent_fraction`\nerror: test failed, to rerun pass `--test render`\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "progress_bar_percent_fraction": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "progress_bar_percent_fraction"
+          ],
+          "matched": [
+            [
+              "progress_bar_percent_fraction",
+              "progress_bar_percent_fraction",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "feature, values(\"default\", \"futures\", \"improved_unicode\", \"in_memory\", \"rayon\", \"tokio\", \"unicode-segmentation\", \"unicode-width\", \"vt100\"))' -C metadata=fa713bf6aeec44e8 -C extra-filename=-e96f97a7092f50e0 --out-dir /workspace/repo/target/debug/deps -C incremental=/workspace/repo/target/debug/incremental -L dependency=/workspace/repo/target/debug/deps --extern clap=/workspace/repo/target/debug/deps/libclap-1a14450dc595d8c2.rlib --extern console=/workspace/repo/target/debug/deps/libconsole-f0c38d9c642b2ef2.rlib --extern futures=/workspace/repo/target/debug/deps/libfutures-20846f91d085354d.rlib --extern futures_core=/workspace/repo/target/debug/deps/libfutures_core-b340a1ea545ea228.rlib --extern number_prefix=/workspace/repo/target/debug/deps/libnumber_prefix-4ea58d567aca2530.rlib --extern once_cell=/workspace/repo/target/debug/deps/libonce_cell-7be5c4db6f3e3cea.rlib --extern portable_atomic=/workspace/repo/target/debug/deps/libportable_atomic-00b3dad686dc5b2b.rlib --extern pretty_assertions=/workspace/repo/target/debug/deps/libpretty_assertions-0fb8fff72eddc13e.rlib --extern rand=/workspace/repo/target/debug/deps/librand-2ea34bb898c9493b.rlib --extern rayon=/workspace/repo/target/debug/deps/librayon-17ac76936bae4441.rlib --extern tokio=/workspace/repo/target/debug/deps/libtokio-d7eb84ad06286e20.rlib --extern unicode_segmentation=/workspace/repo/target/debug/deps/libunicode_segmentation-f8e6f7a0e533eb4e.rlib --extern unicode_width=/workspace/repo/target/debug/deps/libunicode_width-bcb7202b74ccd43c.rlib --extern vt100=/workspace/repo/target/debug/deps/libvt100-e78237511913ddb0.rlib`\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.00s\n     Running `/workspace/repo/target/debug/deps/indicatif-e96f97a7092f50e0 progress_bar_percent_fraction`\n     Running `/workspace/repo/target/debug/deps/multi_autodrop-041494427f08da10 progress_bar_percent_fraction`\n     Running `/workspace/repo/target/debug/deps/render-86b6b71855eee9cc progress_bar_percent_fraction`\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "my_progress_bar_percent_cap_feature_test"
+      ],
+      "noop": {
+        "exit_code": 101,
+        "parsed": {
+          "statuses": {
+            "my_progress_bar_percent_cap_feature_test": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "my_progress_bar_percent_cap_feature_test"
+          ],
+          "matched": [
+            [
+              "my_progress_bar_percent_cap_feature_test",
+              "my_progress_bar_percent_cap_feature_test",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "kio\", \"unicode-segmentation\", \"unicode-width\", \"vt100\"))' -C metadata=fa713bf6aeec44e8 -C extra-filename=-e96f97a7092f50e0 --out-dir /workspace/repo/target/debug/deps -C incremental=/workspace/repo/target/debug/incremental -L dependency=/workspace/repo/target/debug/deps --extern clap=/workspace/repo/target/debug/deps/libclap-1a14450dc595d8c2.rlib --extern console=/workspace/repo/target/debug/deps/libconsole-f0c38d9c642b2ef2.rlib --extern futures=/workspace/repo/target/debug/deps/libfutures-20846f91d085354d.rlib --extern futures_core=/workspace/repo/target/debug/deps/libfutures_core-b340a1ea545ea228.rlib --extern number_prefix=/workspace/repo/target/debug/deps/libnumber_prefix-4ea58d567aca2530.rlib --extern once_cell=/workspace/repo/target/debug/deps/libonce_cell-7be5c4db6f3e3cea.rlib --extern portable_atomic=/workspace/repo/target/debug/deps/libportable_atomic-00b3dad686dc5b2b.rlib --extern pretty_assertions=/workspace/repo/target/debug/deps/libpretty_assertions-0fb8fff72eddc13e.rlib --extern rand=/workspace/repo/target/debug/deps/librand-2ea34bb898c9493b.rlib --extern rayon=/workspace/repo/target/debug/deps/librayon-17ac76936bae4441.rlib --extern tokio=/workspace/repo/target/debug/deps/libtokio-d7eb84ad06286e20.rlib --extern unicode_segmentation=/workspace/repo/target/debug/deps/libunicode_segmentation-f8e6f7a0e533eb4e.rlib --extern unicode_width=/workspace/repo/target/debug/deps/libunicode_width-bcb7202b74ccd43c.rlib --extern vt100=/workspace/repo/target/debug/deps/libvt100-e78237511913ddb0.rlib`\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.69s\n     Running `/workspace/repo/target/debug/deps/indicatif-e96f97a7092f50e0 my_progress_bar_percent_cap_feature_test`\n     Running `/workspace/repo/target/debug/deps/multi_autodrop-041494427f08da10 my_progress_bar_percent_cap_feature_test`\n     Running `/workspace/repo/target/debug/deps/render-86b6b71855eee9cc my_progress_bar_percent_cap_feature_test`\nerror: test failed, to rerun pass `--test render`\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "my_progress_bar_percent_cap_feature_test": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "my_progress_bar_percent_cap_feature_test"
+          ],
+          "matched": [
+            [
+              "my_progress_bar_percent_cap_feature_test",
+              "my_progress_bar_percent_cap_feature_test",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "-width\", \"vt100\"))' -C metadata=865f45ec9c7e888a -C extra-filename=-041494427f08da10 --out-dir /workspace/repo/target/debug/deps -C incremental=/workspace/repo/target/debug/incremental -L dependency=/workspace/repo/target/debug/deps --extern clap=/workspace/repo/target/debug/deps/libclap-1a14450dc595d8c2.rlib --extern console=/workspace/repo/target/debug/deps/libconsole-f0c38d9c642b2ef2.rlib --extern futures=/workspace/repo/target/debug/deps/libfutures-20846f91d085354d.rlib --extern futures_core=/workspace/repo/target/debug/deps/libfutures_core-b340a1ea545ea228.rlib --extern indicatif=/workspace/repo/target/debug/deps/libindicatif-e26a305cbc12575e.rlib --extern number_prefix=/workspace/repo/target/debug/deps/libnumber_prefix-4ea58d567aca2530.rlib --extern once_cell=/workspace/repo/target/debug/deps/libonce_cell-7be5c4db6f3e3cea.rlib --extern portable_atomic=/workspace/repo/target/debug/deps/libportable_atomic-00b3dad686dc5b2b.rlib --extern pretty_assertions=/workspace/repo/target/debug/deps/libpretty_assertions-0fb8fff72eddc13e.rlib --extern rand=/workspace/repo/target/debug/deps/librand-2ea34bb898c9493b.rlib --extern rayon=/workspace/repo/target/debug/deps/librayon-17ac76936bae4441.rlib --extern tokio=/workspace/repo/target/debug/deps/libtokio-d7eb84ad06286e20.rlib --extern unicode_segmentation=/workspace/repo/target/debug/deps/libunicode_segmentation-f8e6f7a0e533eb4e.rlib --extern unicode_width=/workspace/repo/target/debug/deps/libunicode_width-bcb7202b74ccd43c.rlib --extern vt100=/workspace/repo/target/debug/deps/libvt100-e78237511913ddb0.rlib`\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.86s\n     Running `/workspace/repo/target/debug/deps/indicatif-e96f97a7092f50e0 my_progress_bar_percent_cap_feature_test`\n     Running `/workspace/repo/target/debug/deps/multi_autodrop-041494427f08da10 my_progress_bar_percent_cap_feature_test`\n     Running `/workspace/repo/target/debug/deps/render-86b6b71855eee9cc my_progress_bar_percent_cap_feature_test`\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/lib.rs",
+        "src/style.rs"
+      ],
+      "output_tail": " state.fraction() * 100f32))\n                                .unwrap(),\n<<<<<<< HEAD\n                            \"percent_fraction\" => buf\n                                .write_fmt(format_args!(\"{:.2}\", state.fraction()))\n=======\n                            \"percent_precise\" => buf\n                                .write_fmt(format_args!(\"{:.*}\", 3, state.fraction() * 100f32))\n>>>>>>> __f1\n                                .unwrap(),\n                            \"bytes\" => buf.write_fmt(format_args!(\"{}\", HumanBytes(pos))).unwrap(),\n                            \"total_bytes\" => {\n                                buf.write_fmt(format_args!(\"{}\", HumanBytes(len))).unwrap();\n                            }\n                            \"decimal_bytes\" => buf\n                                .write_fmt(format_args!(\"{}\", DecimalBytes(pos)))\n                                .unwrap(),\n                            \"decimal_total_bytes\" => buf\n                                .write_fmt(format_args!(\"{}\", DecimalBytes(len)))\n                                .unwrap(),\n                            \"binary_bytes\" => {\n                                buf.write_fmt(format_args!(\"{}\", BinaryBytes(pos))).unwrap();\n                            }\n                            \"binary_total_bytes\" => {\n                                buf.write_fmt(format_args!(\"{}\", BinaryBytes(len))).unwrap();\n                            }\n                            \"elapsed_precise\" => buf\n                                .write_fmt(format_args!(\"{}\", FormattedDuration(state.elapsed())))\n                                .unwrap(),\n                            \"elapsed\" => buf\n                                .write_fmt(format_args!(\"{:#}\", HumanDuration(state.elapsed())))\n                                .unwrap(),\n                            \"per_sec\" => buf\n                                .write_fmt(format_args!(\"{}/s\", HumanFloatCount(state.per_sec())))\n                                .unwrap(),\n                            \"bytes_per_sec\" => buf\n                                .write_fmt(format_args!(\"{}/s\", HumanBytes(state.per_sec() as u64)))\n                                .unwrap(),\n                            \"decimal_bytes_per_sec\" => buf\n                                .write_fmt(format_args!(\n                                    \"{}/s\",\n                                    DecimalBytes(state.per_sec() as u64)\n                                ))\n                                .unwrap(),\n                            \"binary_bytes_per_sec\" => buf\n                                .write_fmt(format_args!(\n                                    \"{}/s\",\n                                    BinaryBytes(state.per_sec() as u64)\n                                ))\n                                .unwrap(),\n                            \"eta_precise\" => buf\n                                .write_fmt(format_args!(\"{}\", FormattedDuration(state.eta())))\n                                .unwrap(),\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/lib.rs",
+        "src/style.rs"
+      ],
+      "output_tail": "(\"{}\", HumanCount(len))).unwrap();\n                            }\n<<<<<<< HEAD\n                            \"percent\" => {\n                                let mut pct = (state.fraction() * 100f32).round() as u64;\n                                if pct >= 100 {\n                                    let is_finished = match state.len() {\n                                        Some(len) => state.pos() >= len,\n                                        None => false,\n                                    };\n                                    if !is_finished {\n                                        pct = 99;\n                                    }\n                                }\n                                buf.write_fmt(format_args!(\"{}\", pct)).unwrap();\n                            }\n=======\n                            \"percent\" => buf\n                                .write_fmt(format_args!(\"{:.*}\", 0, state.fraction() * 100f32))\n                                .unwrap(),\n                            \"percent_precise\" => buf\n                                .write_fmt(format_args!(\"{:.*}\", 3, state.fraction() * 100f32))\n                                .unwrap(),\n>>>>>>> __f1\n                            \"bytes\" => buf.write_fmt(format_args!(\"{}\", HumanBytes(pos))).unwrap(),\n                            \"total_bytes\" => {\n                                buf.write_fmt(format_args!(\"{}\", HumanBytes(len))).unwrap();\n                            }\n                            \"decimal_bytes\" => buf\n                                .write_fmt(format_args!(\"{}\", DecimalBytes(pos)))\n                                .unwrap(),\n                            \"decimal_total_bytes\" => buf\n                                .write_fmt(format_args!(\"{}\", DecimalBytes(len)))\n                                .unwrap(),\n                            \"binary_bytes\" => {\n                                buf.write_fmt(format_args!(\"{}\", BinaryBytes(pos))).unwrap();\n                            }\n                            \"binary_total_bytes\" => {\n                                buf.write_fmt(format_args!(\"{}\", BinaryBytes(len))).unwrap();\n                            }\n                            \"elapsed_precise\" => buf\n                                .write_fmt(format_args!(\"{}\", FormattedDuration(state.elapsed())))\n                                .unwrap(),\n                            \"elapsed\" => buf\n                                .write_fmt(format_args!(\"{:#}\", HumanDuration(state.elapsed())))\n                                .unwrap(),\n                            \"per_sec\" => buf\n                                .write_fmt(format_args!(\"{}/s\", HumanFloatCount(state.per_sec())))\n                                .unwrap(),\n                            \"bytes_per_sec\" => buf\n                                .write_fmt(format_args!(\"{}/s\", HumanBytes(state.per_sec() as u64)))\n                                .unwrap(),\n                            \"decimal_bytes_per_sec\" => buf\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/lib.rs",
+        "src/style.rs"
+      ],
+      "output_tail": "ormat_args!(\"{}\", HumanCount(len))).unwrap();\n                            }\n<<<<<<< HEAD\n                            \"percent\" => {\n                                let mut pct = (state.fraction() * 100f32).round() as u64;\n                                if pct >= 100 {\n                                    let is_finished = match state.len() {\n                                        Some(len) => state.pos() >= len,\n                                        None => false,\n                                    };\n                                    if !is_finished {\n                                        pct = 99;\n                                    }\n                                }\n                                buf.write_fmt(format_args!(\"{}\", pct)).unwrap();\n                            }\n=======\n                            \"percent\" => buf\n                                .write_fmt(format_args!(\"{:.*}\", 0, state.fraction() * 100f32))\n                                .unwrap(),\n                            \"percent_fraction\" => buf\n                                .write_fmt(format_args!(\"{:.2}\", state.fraction()))\n                                .unwrap(),\n>>>>>>> __f1\n                            \"bytes\" => buf.write_fmt(format_args!(\"{}\", HumanBytes(pos))).unwrap(),\n                            \"total_bytes\" => {\n                                buf.write_fmt(format_args!(\"{}\", HumanBytes(len))).unwrap();\n                            }\n                            \"decimal_bytes\" => buf\n                                .write_fmt(format_args!(\"{}\", DecimalBytes(pos)))\n                                .unwrap(),\n                            \"decimal_total_bytes\" => buf\n                                .write_fmt(format_args!(\"{}\", DecimalBytes(len)))\n                                .unwrap(),\n                            \"binary_bytes\" => {\n                                buf.write_fmt(format_args!(\"{}\", BinaryBytes(pos))).unwrap();\n                            }\n                            \"binary_total_bytes\" => {\n                                buf.write_fmt(format_args!(\"{}\", BinaryBytes(len))).unwrap();\n                            }\n                            \"elapsed_precise\" => buf\n                                .write_fmt(format_args!(\"{}\", FormattedDuration(state.elapsed())))\n                                .unwrap(),\n                            \"elapsed\" => buf\n                                .write_fmt(format_args!(\"{:#}\", HumanDuration(state.elapsed())))\n                                .unwrap(),\n                            \"per_sec\" => buf\n                                .write_fmt(format_args!(\"{}/s\", HumanFloatCount(state.per_sec())))\n                                .unwrap(),\n                            \"bytes_per_sec\" => buf\n                                .write_fmt(format_args!(\"{}/s\", HumanBytes(state.per_sec() as u64)))\n                                .unwrap(),\n                            \"decimal_bytes_per_sec\" => buf\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "progress_bar_percent_precise_with_no_length"
+        ],
+        "parsed": {
+          "statuses": {
+            "progress_bar_percent_precise_with_no_length": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "progress_bar_percent_precise_with_no_length"
+          ],
+          "matched": [
+            [
+              "progress_bar_percent_precise_with_no_length",
+              "progress_bar_percent_precise_with_no_length",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "e/repo/target/debug/deps/libfutures-20846f91d085354d.rlib --extern futures_core=/workspace/repo/target/debug/deps/libfutures_core-b340a1ea545ea228.rlib --extern number_prefix=/workspace/repo/target/debug/deps/libnumber_prefix-4ea58d567aca2530.rlib --extern once_cell=/workspace/repo/target/debug/deps/libonce_cell-7be5c4db6f3e3cea.rlib --extern portable_atomic=/workspace/repo/target/debug/deps/libportable_atomic-00b3dad686dc5b2b.rlib --extern pretty_assertions=/workspace/repo/target/debug/deps/libpretty_assertions-0fb8fff72eddc13e.rlib --extern rand=/workspace/repo/target/debug/deps/librand-2ea34bb898c9493b.rlib --extern rayon=/workspace/repo/target/debug/deps/librayon-17ac76936bae4441.rlib --extern tokio=/workspace/repo/target/debug/deps/libtokio-d7eb84ad06286e20.rlib --extern unicode_segmentation=/workspace/repo/target/debug/deps/libunicode_segmentation-f8e6f7a0e533eb4e.rlib --extern unicode_width=/workspace/repo/target/debug/deps/libunicode_width-bcb7202b74ccd43c.rlib --extern vt100=/workspace/repo/target/debug/deps/libvt100-e78237511913ddb0.rlib`\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.06s\n     Running `/workspace/repo/target/debug/deps/indicatif-e96f97a7092f50e0 progress_bar_percent_precise_with_no_length`\n     Running `/workspace/repo/target/debug/deps/multi_autodrop-041494427f08da10 progress_bar_percent_precise_with_no_length`\n     Running `/workspace/repo/target/debug/deps/render-86b6b71855eee9cc progress_bar_percent_precise_with_no_length`\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "progress_bar_percent_fraction"
+        ],
+        "parsed": {
+          "statuses": {
+            "progress_bar_percent_fraction": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "progress_bar_percent_fraction"
+          ],
+          "matched": [
+            [
+              "progress_bar_percent_fraction",
+              "progress_bar_percent_fraction",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "85354d.rlib --extern futures_core=/workspace/repo/target/debug/deps/libfutures_core-b340a1ea545ea228.rlib --extern indicatif=/workspace/repo/target/debug/deps/libindicatif-e26a305cbc12575e.rlib --extern number_prefix=/workspace/repo/target/debug/deps/libnumber_prefix-4ea58d567aca2530.rlib --extern once_cell=/workspace/repo/target/debug/deps/libonce_cell-7be5c4db6f3e3cea.rlib --extern portable_atomic=/workspace/repo/target/debug/deps/libportable_atomic-00b3dad686dc5b2b.rlib --extern pretty_assertions=/workspace/repo/target/debug/deps/libpretty_assertions-0fb8fff72eddc13e.rlib --extern rand=/workspace/repo/target/debug/deps/librand-2ea34bb898c9493b.rlib --extern rayon=/workspace/repo/target/debug/deps/librayon-17ac76936bae4441.rlib --extern tokio=/workspace/repo/target/debug/deps/libtokio-d7eb84ad06286e20.rlib --extern unicode_segmentation=/workspace/repo/target/debug/deps/libunicode_segmentation-f8e6f7a0e533eb4e.rlib --extern unicode_width=/workspace/repo/target/debug/deps/libunicode_width-bcb7202b74ccd43c.rlib --extern vt100=/workspace/repo/target/debug/deps/libvt100-e78237511913ddb0.rlib`\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.04s\n     Running `/workspace/repo/target/debug/deps/indicatif-e96f97a7092f50e0 progress_bar_percent_fraction`\n     Running `/workspace/repo/target/debug/deps/multi_autodrop-041494427f08da10 progress_bar_percent_fraction`\n     Running `/workspace/repo/target/debug/deps/render-86b6b71855eee9cc progress_bar_percent_fraction`\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "my_progress_bar_percent_cap_feature_test"
+        ],
+        "parsed": {
+          "statuses": {
+            "my_progress_bar_percent_cap_feature_test": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "my_progress_bar_percent_cap_feature_test"
+          ],
+          "matched": [
+            [
+              "my_progress_bar_percent_cap_feature_test",
+              "my_progress_bar_percent_cap_feature_test",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "=/workspace/repo/target/debug/deps/libfutures_core-b340a1ea545ea228.rlib --extern indicatif=/workspace/repo/target/debug/deps/libindicatif-e26a305cbc12575e.rlib --extern number_prefix=/workspace/repo/target/debug/deps/libnumber_prefix-4ea58d567aca2530.rlib --extern once_cell=/workspace/repo/target/debug/deps/libonce_cell-7be5c4db6f3e3cea.rlib --extern portable_atomic=/workspace/repo/target/debug/deps/libportable_atomic-00b3dad686dc5b2b.rlib --extern pretty_assertions=/workspace/repo/target/debug/deps/libpretty_assertions-0fb8fff72eddc13e.rlib --extern rand=/workspace/repo/target/debug/deps/librand-2ea34bb898c9493b.rlib --extern rayon=/workspace/repo/target/debug/deps/librayon-17ac76936bae4441.rlib --extern tokio=/workspace/repo/target/debug/deps/libtokio-d7eb84ad06286e20.rlib --extern unicode_segmentation=/workspace/repo/target/debug/deps/libunicode_segmentation-f8e6f7a0e533eb4e.rlib --extern unicode_width=/workspace/repo/target/debug/deps/libunicode_width-bcb7202b74ccd43c.rlib --extern vt100=/workspace/repo/target/debug/deps/libvt100-e78237511913ddb0.rlib`\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.37s\n     Running `/workspace/repo/target/debug/deps/indicatif-e96f97a7092f50e0 my_progress_bar_percent_cap_feature_test`\n     Running `/workspace/repo/target/debug/deps/multi_autodrop-041494427f08da10 my_progress_bar_percent_cap_feature_test`\n     Running `/workspace/repo/target/debug/deps/render-86b6b71855eee9cc my_progress_bar_percent_cap_feature_test`\n"
+      }
+    },
+    "collection_error": false,
+    "runner_type": "rust",
+    "full_suite": {
+      "baseline_passing_count": 101,
+      "regressed_tests": [],
+      "baseline_exit_code": 0,
+      "combined_exit_code": 0
+    }
+  },
+  "summary": {
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
+    "combined_verified": true,
+    "combined_collection_error": false,
+    "combined_regressed_parametrization": false,
+    "combined_breaks_base_suite": false,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-15T03:48:29Z"
+}

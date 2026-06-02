@@ -1,0 +1,303 @@
+diff --git a/arrow/factory.py b/arrow/factory.py
+index 5787dcf..4b7ce58 100644
+--- a/arrow/factory.py
++++ b/arrow/factory.py
+@@ -7,8 +7,9 @@ construction scenarios.
+ 
+ 
+ import calendar
+-from datetime import date, datetime
++from datetime import date, datetime, time
+ from datetime import tzinfo as dt_tzinfo
++from decimal import Decimal
+ from time import struct_time
+ from typing import Any, List, Optional, Tuple, Type, Union, overload
+ 
+@@ -40,7 +41,9 @@ class ArrowFactory:
+         locale: str = DEFAULT_LOCALE,
+         tzinfo: Optional[TZ_EXPR] = None,
+         normalize_whitespace: bool = False,
+-    ) -> Arrow:
++        return_original: bool = False,
++        source_tz: Optional[TZ_EXPR] = None,
++    ) -> Union[Arrow, Tuple[Arrow, Any]]:
+         ...  # pragma: no cover
+ 
+     @overload
+@@ -56,24 +59,33 @@ class ArrowFactory:
+             float,
+             str,
+             Tuple[int, int, int],
++            Decimal,
++            bytes,
++            bytearray,
++            time,
++            dict,
+         ],
+         *,
+         locale: str = DEFAULT_LOCALE,
+         tzinfo: Optional[TZ_EXPR] = None,
+         normalize_whitespace: bool = False,
+-    ) -> Arrow:
++        return_original: bool = False,
++        source_tz: Optional[TZ_EXPR] = None,
++    ) -> Union[Arrow, Tuple[Arrow, Any]]:
+         ...  # pragma: no cover
+ 
+     @overload
+     def get(
+         self,
+         __arg1: Union[datetime, date],
+-        __arg2: TZ_EXPR,
++        __arg2: Union[TZ_EXPR, time],
+         *,
+         locale: str = DEFAULT_LOCALE,
+         tzinfo: Optional[TZ_EXPR] = None,
+         normalize_whitespace: bool = False,
+-    ) -> Arrow:
++        return_original: bool = False,
++        source_tz: Optional[TZ_EXPR] = None,
++    ) -> Union[Arrow, Tuple[Arrow, Any]]:
+         ...  # pragma: no cover
+ 
+     @overload
+@@ -85,10 +97,12 @@ class ArrowFactory:
+         locale: str = DEFAULT_LOCALE,
+         tzinfo: Optional[TZ_EXPR] = None,
+         normalize_whitespace: bool = False,
+-    ) -> Arrow:
++        return_original: bool = False,
++        source_tz: Optional[TZ_EXPR] = None,
++    ) -> Union[Arrow, Tuple[Arrow, Any]]:
+         ...  # pragma: no cover
+ 
+-    def get(self, *args: Any, **kwargs: Any) -> Arrow:
++    def get(self, *args: Any, **kwargs: Any) -> Union[Arrow, Tuple[Arrow, Any]]:
+         """Returns an :class:`Arrow <arrow.arrow.Arrow>` object based on flexible inputs.
+ 
+         :param locale: (optional) a ``str`` specifying a locale for the parser. Defaults to 'en-us'.
+@@ -98,6 +112,10 @@ class ArrowFactory:
+         :param normalize_whitespace: (optional) a ``bool`` specifying whether or not to normalize
+             redundant whitespace (spaces, tabs, and newlines) in a datetime string before parsing.
+             Defaults to false.
++        :param return_original: (optional) a ``bool`` specifying whether or not to return the
++            original input(s) along with the Arrow object. Defaults to false.
++        :param source_tz: (optional) a :ref:`timezone expression <tz-expr>` or tzinfo object.
++            Specifies the timezone of the input if it is naive.
+ 
+         Usage::
+ 
+@@ -192,6 +210,11 @@ class ArrowFactory:
+ 
+         """
+ 
++        return_original = kwargs.pop("return_original", False)
++        source_tz = kwargs.pop("source_tz", None)
++        if source_tz is not None and not isinstance(source_tz, dt_tzinfo):
++            source_tz = parser.TzinfoParser.parse(source_tz)
++
+         arg_count = len(args)
+         locale = kwargs.pop("locale", DEFAULT_LOCALE)
+         tz = kwargs.get("tzinfo", None)
+@@ -209,15 +232,24 @@ class ArrowFactory:
+         if arg_count == 0:
+             if isinstance(tz, str):
+                 tz = parser.TzinfoParser.parse(tz)
+-                return self.type.now(tzinfo=tz)
++                return self._make_ret(self.type.now(tzinfo=tz), return_original, None)
+ 
+             if isinstance(tz, dt_tzinfo):
+-                return self.type.now(tzinfo=tz)
++                return self._make_ret(self.type.now(tzinfo=tz), return_original, None)
+ 
+-            return self.type.utcnow()
++            return self._make_ret(self.type.utcnow(), return_original, None)
+ 
+         if arg_count == 1:
+-            arg = args[0]
++            arg = original = args[0]
++
++            if isinstance(arg, Decimal):
++                arg = float(arg)
++
++            if isinstance(arg, (bytes, bytearray)):
++                arg = arg.decode("utf-8")
++
++            if isinstance(arg, dict):
++                return self._make_ret(self.type(**arg), return_original, original)
+ 
+             # (None) -> raises an exception
+             if arg is None:
+@@ -228,60 +260,130 @@ class ArrowFactory:
+                 if tz is None:
+                     # set to UTC by default
+                     tz = dateutil_tz.tzutc()
+-                return self.type.fromtimestamp(arg, tzinfo=tz)
++                return self._make_ret(
++                    self.type.fromtimestamp(arg, tzinfo=tz), return_original, original
++                )
+ 
+             # (Arrow) -> from the object's datetime @ tzinfo
+             elif isinstance(arg, Arrow):
+-                return self.type.fromdatetime(arg.datetime, tzinfo=tz)
++                return self._make_ret(
++                    self.type.fromdatetime(arg.datetime, tzinfo=tz),
++                    return_original,
++                    original,
++                )
+ 
+             # (datetime) -> from datetime @ tzinfo
+             elif isinstance(arg, datetime):
+-                return self.type.fromdatetime(arg, tzinfo=tz)
++                if arg.tzinfo is None and source_tz is not None:
++                    res = self.type.fromdatetime(arg.replace(tzinfo=source_tz))
++                    if tz is not None:
++                        res = res.to(tz)
++                else:
++                    res = self.type.fromdatetime(arg, tzinfo=tz)
++                return self._make_ret(res, return_original, original)
+ 
+             # (date) -> from date @ tzinfo
+             elif isinstance(arg, date):
+-                return self.type.fromdate(arg, tzinfo=tz)
++                if source_tz is not None:
++                    res = self.type.fromdate(arg, tzinfo=source_tz)
++                    if tz is not None:
++                        res = res.to(tz)
++                else:
++                    res = self.type.fromdate(arg, tzinfo=tz)
++                return self._make_ret(res, return_original, original)
+ 
+             # (tzinfo) -> now @ tzinfo
+             elif isinstance(arg, dt_tzinfo):
+-                return self.type.now(tzinfo=arg)
++                return self._make_ret(
++                    self.type.now(tzinfo=arg), return_original, original
++                )
+ 
+             # (str) -> parse @ tzinfo
+             elif isinstance(arg, str):
+                 dt = parser.DateTimeParser(locale).parse_iso(arg, normalize_whitespace)
+-                return self.type.fromdatetime(dt, tzinfo=tz)
++                if source_tz is not None and dt.tzinfo is None:
++                    res = self.type.fromdatetime(dt.replace(tzinfo=source_tz))
++                    if tz is not None:
++                        res = res.to(tz)
++                else:
++                    res = self.type.fromdatetime(dt, tzinfo=tz)
++                return self._make_ret(res, return_original, original)
+ 
+             # (struct_time) -> from struct_time
+             elif isinstance(arg, struct_time):
+-                return self.type.utcfromtimestamp(calendar.timegm(arg))
++                return self._make_ret(
++                    self.type.utcfromtimestamp(calendar.timegm(arg)),
++                    return_original,
++                    original,
++                )
+ 
+             # (iso calendar) -> convert then from date @ tzinfo
+             elif isinstance(arg, tuple) and len(arg) == 3:
+                 d = iso_to_gregorian(*arg)
+-                return self.type.fromdate(d, tzinfo=tz)
++                return self._make_ret(
++                    self.type.fromdate(d, tzinfo=tz), return_original, original
++                )
++
++            # (time) -> now @ source_tz or tz replace time
++            elif isinstance(arg, time):
++                base = self.now(source_tz or tz)
++                res = base.replace(
++                    hour=arg.hour,
++                    minute=arg.minute,
++                    second=arg.second,
++                    microsecond=arg.microsecond,
++                )
++                return self._make_ret(res, return_original, original)
+ 
+             else:
+                 raise TypeError(f"Cannot parse single argument of type {type(arg)!r}.")
+ 
+         elif arg_count == 2:
+ 
+-            arg_1, arg_2 = args[0], args[1]
++            arg_1, arg_2 = original = args[0], args[1]
+ 
+             if isinstance(arg_1, datetime):
++                # source_tz handling
++                if arg_1.tzinfo is None and source_tz is not None:
++                    if isinstance(arg_2, (dt_tzinfo, str)):
++                        res = self.type.fromdatetime(arg_1.replace(tzinfo=source_tz)).to(
++                            arg_2
++                        )
++                        return self._make_ret(res, return_original, original)
+ 
+                 # (datetime, tzinfo/str) -> fromdatetime @ tzinfo
+                 if isinstance(arg_2, (dt_tzinfo, str)):
+-                    return self.type.fromdatetime(arg_1, tzinfo=arg_2)
++                    return self._make_ret(
++                        self.type.fromdatetime(arg_1, tzinfo=arg_2),
++                        return_original,
++                        original,
++                    )
+                 else:
+                     raise TypeError(
+                         f"Cannot parse two arguments of types 'datetime', {type(arg_2)!r}."
+                     )
+ 
+             elif isinstance(arg_1, date):
++                # (date, time) -> combine
++                if isinstance(arg_2, time):
++                    res = self.type.fromdatetime(
++                        datetime.combine(arg_1, arg_2), tzinfo=tz
++                    )
++                    return self._make_ret(res, return_original, original)
++
++                # source_tz handling
++                if source_tz is not None:
++                    if isinstance(arg_2, (dt_tzinfo, str)):
++                        res = self.type.fromdate(arg_1, tzinfo=source_tz).to(arg_2)
++                        return self._make_ret(res, return_original, original)
+ 
+                 # (date, tzinfo/str) -> fromdate @ tzinfo
+                 if isinstance(arg_2, (dt_tzinfo, str)):
+-                    return self.type.fromdate(arg_1, tzinfo=arg_2)
++                    return self._make_ret(
++                        self.type.fromdate(arg_1, tzinfo=arg_2),
++                        return_original,
++                        original,
++                    )
+                 else:
+                     raise TypeError(
+                         f"Cannot parse two arguments of types 'date', {type(arg_2)!r}."
+@@ -292,7 +394,13 @@ class ArrowFactory:
+                 dt = parser.DateTimeParser(locale).parse(
+                     args[0], args[1], normalize_whitespace
+                 )
+-                return self.type.fromdatetime(dt, tzinfo=tz)
++                if source_tz is not None and dt.tzinfo is None:
++                    res = self.type.fromdatetime(dt.replace(tzinfo=source_tz))
++                    if tz is not None:
++                        res = res.to(tz)
++                else:
++                    res = self.type.fromdatetime(dt, tzinfo=tz)
++                return self._make_ret(res, return_original, original)
+ 
+             else:
+                 raise TypeError(
+@@ -301,7 +409,14 @@ class ArrowFactory:
+ 
+         # 3+ args -> datetime-like via constructor
+         else:
+-            return self.type(*args, **kwargs)
++            return self._make_ret(self.type(*args, **kwargs), return_original, args)
++
++    def _make_ret(
++        self, result: Arrow, return_original: bool, original: Any
++    ) -> Union[Arrow, Tuple[Arrow, Any]]:
++        if return_original:
++            return result, original
++        return result
+ 
+     def utcnow(self) -> Arrow:
+         """Returns an :class:`Arrow <arrow.arrow.Arrow>` object, representing "now" in UTC time.

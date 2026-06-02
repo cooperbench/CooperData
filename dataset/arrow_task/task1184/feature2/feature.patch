@@ -1,0 +1,78 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index cd00b03..d16048a 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -102,8 +102,8 @@ class Locale:
+ 
+     meridians: ClassVar[Dict[str, str]] = {"am": "", "pm": "", "AM": "", "PM": ""}
+ 
+-    past: ClassVar[str]
+-    future: ClassVar[str]
++    past: ClassVar[Union[str, Mapping[TimeFrameLiteral, str]]]
++    future: ClassVar[Union[str, Mapping[TimeFrameLiteral, str]]]
+     and_word: ClassVar[Optional[str]] = None
+ 
+     month_names: ClassVar[List[str]] = []
+@@ -282,9 +282,18 @@ class Locale:
+         if timeframe == "now":
+             return humanized
+ 
+-        direction = self.past if delta < 0 else self.future
++        relative_format = self.past if delta < 0 else self.future
++
++        if isinstance(relative_format, Mapping):
++            relative_format = relative_format.get(
++                timeframe, relative_format.get("default")
++            )
++            if relative_format is None:
++                raise ValueError(
++                    f"Relative format for {timeframe} or 'default' not found in {type(self).__name__}"
++                )
+ 
+-        return direction.format(humanized)
++        return relative_format.format(humanized)
+ 
+ 
+ class EnglishLocale(Locale):
+@@ -654,8 +663,8 @@ class FrenchCanadianLocale(FrenchBaseLocale, Locale):
+ class GreekLocale(Locale):
+     names = ["el", "el-gr"]
+ 
+-    past = "{0} πριν"
+-    future = "σε {0}"
++    past = {"default": "πριν από {0}"}
++    future = {"default": "σε {0}"}
+     and_word = "και"
+ 
+     timeframes = {
+@@ -693,18 +702,18 @@ class GreekLocale(Locale):
+     ]
+     month_abbreviations = [
+         "",
+-        "Ιαν",
+-        "Φεβ",
+-        "Μαρ",
+-        "Απρ",
+-        "Μαϊ",
+-        "Ιον",
+-        "Ιολ",
+-        "Αυγ",
+-        "Σεπ",
+-        "Οκτ",
+-        "Νοε",
+-        "Δεκ",
++        "Ιαν.",
++        "Φεβ.",
++        "Μαρ.",
++        "Απρ.",
++        "Μαϊ.",
++        "Ιον.",
++        "Ιολ.",
++        "Αυγ.",
++        "Σεπ.",
++        "Οκτ.",
++        "Νοε.",
++        "Δεκ.",
+     ]
+ 
+     day_names = [

@@ -1,0 +1,41 @@
+diff --git a/completions.go b/completions.go
+index db62808..dba49a1 100644
+--- a/completions.go
++++ b/completions.go
+@@ -115,6 +115,13 @@ type CompletionOptions struct {
+ 	DisableDescriptions bool
+ 	// HiddenDefaultCmd makes the default 'completion' command hidden
+ 	HiddenDefaultCmd bool
++	// CompletionPostProcessor is a function that can be used to modify
++	// the completion results before they are returned to the shell.
++	CompletionPostProcessor func(completions []string, directive ShellCompDirective) ([]string, ShellCompDirective)
++}
++
++func (receiver *CompletionOptions) SetCompletionPostProcessor(f func([]string, ShellCompDirective) ([]string, ShellCompDirective)) {
++	receiver.CompletionPostProcessor = f
+ }
+ 
+ // Completion is a string that can be used for completions
+@@ -307,6 +314,22 @@ type SliceValue interface {
+ }
+ 
+ func (c *Command) getCompletions(args []string) (*Command, []Completion, ShellCompDirective, error) {
++	finalCmd, completions, directive, err := c.getCompletionsInternal(args)
++	if err != nil || finalCmd == nil {
++		return finalCmd, completions, directive, err
++	}
++
++	for cmd := finalCmd; cmd != nil; cmd = cmd.parent {
++		if cmd.CompletionOptions.CompletionPostProcessor != nil {
++			completions, directive = cmd.CompletionOptions.CompletionPostProcessor(completions, directive)
++			break
++		}
++	}
++
++	return finalCmd, completions, directive, nil
++}
++
++func (c *Command) getCompletionsInternal(args []string) (*Command, []Completion, ShellCompDirective, error) {
+ 	// The last argument, which is not completely typed by the user,
+ 	// should not be part of the list of arguments
+ 	toComplete := args[len(args)-1]

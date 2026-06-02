@@ -1,0 +1,53 @@
+diff --git a/binding/binding.go b/binding/binding.go
+index 702d0e8..7ee496f 100644
+--- a/binding/binding.go
++++ b/binding/binding.go
+@@ -8,6 +8,8 @@ package binding
+ 
+ import "net/http"
+ 
++var EnableBindingTagSkip = false
++
+ // Content-Type MIME of the most common data formats.
+ const (
+ 	MIMEJSON              = "application/json"
+diff --git a/binding/default_validator.go b/binding/default_validator.go
+index 44b7a2a..1c318c4 100644
+--- a/binding/default_validator.go
++++ b/binding/default_validator.go
+@@ -47,6 +47,10 @@ func (v *defaultValidator) ValidateStruct(obj any) error {
+ 	}
+ 
+ 	value := reflect.ValueOf(obj)
++	if value.Kind() == reflect.Ptr && value.IsNil() {
++		return nil
++	}
++
+ 	switch value.Kind() {
+ 	case reflect.Ptr:
+ 		if value.Elem().Kind() != reflect.Struct {
+@@ -59,6 +63,10 @@ func (v *defaultValidator) ValidateStruct(obj any) error {
+ 		count := value.Len()
+ 		validateRet := make(SliceValidationError, 0)
+ 		for i := 0; i < count; i++ {
++			elem := value.Index(i)
++			if EnableBindingTagSkip && elem.Kind() == reflect.Ptr && elem.IsNil() {
++				continue
++			}
+ 			if err := v.ValidateStruct(value.Index(i).Interface()); err != nil {
+ 				validateRet = append(validateRet, err)
+ 			}
+diff --git a/binding/form_mapping.go b/binding/form_mapping.go
+index db6aa0d..cb284c4 100644
+--- a/binding/form_mapping.go
++++ b/binding/form_mapping.go
+@@ -121,6 +121,9 @@ func mapping(value reflect.Value, field reflect.StructField, setter setter, tag
+ 		var isSet bool
+ 		for i := 0; i < value.NumField(); i++ {
+ 			sf := tValue.Field(i)
++			if EnableBindingTagSkip && sf.Tag.Get("binding") == "-" {
++				continue
++			}
+ 			if sf.PkgPath != "" && !sf.Anonymous { // unexported
+ 				continue
+ 			}

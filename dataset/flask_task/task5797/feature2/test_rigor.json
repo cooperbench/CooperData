@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "FlaskClient gains a keep_preserved_contexts attribute, which defaults to False.",
+      "is_pinned": true,
+      "evidence": "test_keep_preserved_contexts_default (implicitly relies on the default value being False to trigger context clearing)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When set to True, the client will not automatically clear the context stack before initiating a new request.",
+      "is_pinned": true,
+      "evidence": "test_keep_preserved_contexts_enabled (asserts that a context manager in the stack is not exited after a request)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A new public method clear_preserved_contexts() is added to FlaskClient to allow manual clearing of the internal context stack.",
+      "is_pinned": true,
+      "evidence": "test_clear_preserved_contexts (manually calls the method and verifies the request context is cleared)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This method is called automatically when entering ... the client's context manager",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify that entering a 'with client:' block clears any pre-existing contexts in the client's context stack."
+    },
+    {
+      "claim_from_md": "This method is called automatically when ... exiting the client's context manager",
+      "is_pinned": true,
+      "evidence": "test_keep_preserved_contexts_enabled (asserts that the context manager is exited after the 'with client:' block ends)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "is called before each request only if keep_preserved_contexts is False.",
+      "is_pinned": true,
+      "evidence": "test_keep_preserved_contexts_default and test_keep_preserved_contexts_enabled (verify clearing happens when False and does not happen when True)",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 5,
+  "claims_unpinned": 1,
+  "cost": 0.025341000000000002,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

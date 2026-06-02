@@ -1,0 +1,193 @@
+{
+  "task": "oauthlib_task/task942",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 12,
+      "test_lines": 27,
+      "files_modified": [
+        "oauthlib/common.py"
+      ],
+      "description": "**Title**: Request object should support the resource parameter (RFC 8707)\n\nThe `oauthlib.common.Request` class currently tracks a specific set of standard OAuth parameters (such as `scope`, `redirect_uri`, and `response_type`) in its internal parameter mapping. However, it does not yet include the \u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 12,
+      "test_lines": 28,
+      "files_modified": [
+        "oauthlib/common.py"
+      ],
+      "description": "**Title**: Add audience parameter support to Request class\n\nThe `oauthlib.common.Request` class currently parses various OAuth2 parameters from the URI query string and request body (such as `scope`, `state`, and `redirect_uri`), but it does not explicitly handle the `audience` parameter. This param\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 103,
+      "test_lines": 39,
+      "files_modified": [
+        "oauthlib/common.py"
+      ],
+      "description": "**Title**: Request parameter parsing should support list-type parameters and a registry for defaults\n\nThe `Request` class currently handles OAuth and OpenID Connect parameters by parsing the URI query and request body into a flat dictionary. This approach has two limitations: it doesn't support para\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 30,
+      "test_lines": 37,
+      "files_modified": [
+        "oauthlib/common.py"
+      ],
+      "description": "**Title**: Request should parse ui_locales as a list of strings\n\nThe `ui_locales` parameter in the `Request` class currently defaults to `None` and is treated as a raw string if provided. Per OpenID Connect specifications, `ui_locales` is a space-separated list of BCP47 language tags.\n\nThe `Request`\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-01T01:32:59",
+      "cost": 0.05317675000000001,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target the `Request` class in `oauthlib/common.py`. Add support for the `audience` parameter (RFC 8693), similar to how feature 1 adds the `resource` parameter. This should involve modifying the `__init__` method or the way parameters are extracted/stored in the `Request` object.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-01T01:37:45",
+      "cost": 0.002359,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": \"f1\",\n      \"f2\": \"f2\",\n      \"verdict\": \"trivial\",\n      \"justification\": \"Both features simply add a single key to the same dictionary in the Request class, which is a superficial conflict that a union merge would resolve without semantic coordination.\"\n    }\n  ],\n  \"overall\": \"The current pair involves adding independent parameters to a shared mapping, resulting in a trivial line-based conflict.\",\n  \"suggestion\": \"Target features that interact with the logic of how these parameters are used (e.g., validation or processing) to encourage rich coordination.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-01T01:37:54",
+      "cost": 0.0805939,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Introduce a structured parameter registry in the `Request` class in `oauthlib/common.py`. Define a class-level attribute (e.g., `_PARAM_MAP`) that specifies which parameters should be extracted and whether they should be treated as lists or single values. Refactor the `__init__` method to iterate over this registry instead of hardcoding parameter assignments. This should conflict with `f1` and `f2` because they both add manual assignments for `resource` and `audience`. Resolution will require moving `resource` and `audience` into the new registry.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-01T01:49:39",
+      "cost": 0.003413,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"trivial\",\n      \"justification\": \"Both features simply add a single key-value pair to the same dictionary, which is a standard additive conflict easily resolved by a union merge.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Feature 3 refactors the entire parameter initialization logic into a registry-based system, requiring Feature 1 to adapt its new parameter to the new architectural pattern rather than just adding a line.\"\n    },\n    {\n      \"f1\": 2,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Feature 2's addition of the 'audience' parameter must be integrated into Feature 3's new _PARAM_MAP registry and list-handling logic to function correctly after the merge.\"\n    }\n  ],\n  \"overall\": \"The set is well-constructed because Feature 3 introduces a structural refactor that transforms simple additive changes (f1, f2) into architectural coordination challenges.\",\n  \"suggestion\": \"Expand by adding a Feature 4 that introduces a parameter requiring the 'list' type logic from Feature 3, further testing if agents can coordinate on the new capabilities introduced by the refactor.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-01T01:49:49",
+      "cost": 0.13094435000000001,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 3,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Add support for the `ui_locales` parameter (OpenID Connect) to the `Request` class in `oauthlib/common.py`. The parameter should be extracted from the request and stored as a list of strings (the input is a space-separated string). This should be implemented manually in `__init__` (to pass independent tests), which will create a rich conflict with Feature 3's registry-based list handling. Resolution should involve adding `ui_locales` to Feature 3's `_PARAM_MAP` with a list-processing flag.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-01T01:52:43",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.2825006,
+  "consecutive_failures": 0,
+  "final_feature_count": 4,
+  "conflict_pairs": 4,
+  "total_pairs": 4
+}

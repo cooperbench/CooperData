@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "`RunVar.get()` (in `trio.lowlevel`) currently only accepts an optional `default` value. It should be updated to support a `default_factory` keyword-only argument.",
+      "is_pinned": true,
+      "evidence": "test_runvar_get_default_factory: calls get(default_factory=list) as a keyword argument.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the `RunVar` has no value and a `default_factory` is provided, the factory should be called, the resulting value should be stored in the `RunVar` via `set()`, and then returned.",
+      "is_pinned": true,
+      "evidence": "test_runvar_get_default_factory: asserts the returned value is [] and that a subsequent get() returns the modified list [1], proving storage.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Providing both `default` and `default_factory` to `get()` should raise a `ValueError`.",
+      "is_pinned": true,
+      "evidence": "test_runvar_get_conflict: asserts ValueError is raised when both arguments are provided.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "A new method `get_or_set(default_factory)` should be added as a convenience wrapper for `get(default_factory=default_factory)`.",
+      "is_pinned": true,
+      "evidence": "test_runvar_get_or_set: calls the method and verifies it returns and sets the value correctly.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`trio.Path` ... should implement `is_relative_to(*other)`, returning a boolean indicating if the path is a subpath of the provided argument.",
+      "is_pinned": true,
+      "evidence": "test_path_is_relative_to: asserts True for a valid subpath and False for an unrelated path.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should also implement `walk(topdown=True, on_error=None, follow_symlinks=False)` as an async iterator.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test test_path_walk does not verify the method signature or the behavior of the topdown, on_error, and follow_symlinks parameters."
+    },
+    {
+      "claim_from_md": "This method should yield tuples of `(dirpath, dirnames, filenames)` where `dirpath` is a `trio.Path` instance.",
+      "is_pinned": true,
+      "evidence": "test_path_walk: unpacks the 3-tuple and asserts that the yielded root is equal to trio.Path objects.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The `as_uri()` method should also be updated to ensure it correctly handles the path representation by using the underlying path's URI conversion logic.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "test_path_as_uri_enhanced only performs a generic type and prefix check that would pass even without the updated logic."
+    },
+    {
+      "claim_from_md": "Previously it only included the module name; it should now include the filename of the code object, formatted as `module_name (at filename)`.",
+      "is_pinned": true,
+      "evidence": "test_name_asyncgen_enhanced: asserts the presence of the module name, the ' (at ' string, and the filename in the output.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the module name cannot be determined, it should fall back to `<filename>`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "There is no test case that triggers the fallback logic when the module name is missing from f_globals."
+    }
+  ],
+  "claims_total": 10,
+  "claims_pinned": 7,
+  "claims_unpinned": 3,
+  "cost": 0.053521,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

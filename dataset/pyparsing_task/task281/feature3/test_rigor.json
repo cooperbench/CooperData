@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "CloseMatch should accept a new boolean keyword argument include_score, defaulting to False.",
+      "is_pinned": true,
+      "evidence": "testCloseMatchScore: instantiates CloseMatch without the argument and verifies the default behavior (absence of score key).",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When this is set to True, the resulting ParseResults should include a score key.",
+      "is_pinned": true,
+      "evidence": "testCloseMatchScore: asserts 'score' in res2, res3, and res4 when include_score=True.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The score should be calculated as the ratio of matching characters to the total length of the expected match_string.",
+      "is_pinned": true,
+      "evidence": "testCloseMatchScore: verifies the score value for 1 and 2 mismatches against the expected ratio (12/13 and 11/13).",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Specifically: score = (len(match_string) - len(mismatches)) / len(match_string)",
+      "is_pinned": true,
+      "evidence": "testCloseMatchScore: asserts res3['score'] is almost equal to (13 - 1) / 13.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If match_string is an empty string, the score should be 1.0.",
+      "is_pinned": true,
+      "evidence": "testCloseMatchScore: asserts score is 1.0 when match_string is empty.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When include_score is False (the default), the score key should not be present in the results.",
+      "is_pinned": true,
+      "evidence": "testCloseMatchScore: asserts 'score' not in res1 when include_score is False.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 6,
+  "claims_unpinned": 0,
+  "cost": 0.013622500000000001,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

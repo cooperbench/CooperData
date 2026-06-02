@@ -1,0 +1,28 @@
+diff --git a/starlette/responses.py b/starlette/responses.py
+index 03d82ac..015c7e8 100644
+--- a/starlette/responses.py
++++ b/starlette/responses.py
+@@ -257,6 +257,11 @@ class StreamingResponse(Response):
+         await send({"type": "http.response.body", "body": b"", "more_body": False})
+ 
+     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
++        if scope.get("type") == "http" and "headers" in scope:
++            headers = Headers(scope=scope)
++            if headers.get("expect") == "100-continue":
++                await send({"type": "http.response.start", "status": 100, "headers": []})
++
+         spec_version = tuple(map(int, scope.get("asgi", {}).get("spec_version", "2.0").split(".")))
+ 
+         if spec_version >= (2, 4):
+@@ -334,6 +339,11 @@ class FileResponse(Response):
+         self.headers.setdefault("etag", etag)
+ 
+     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
++        if scope.get("type") == "http" and "headers" in scope:
++            headers = Headers(scope=scope)
++            if headers.get("expect") == "100-continue":
++                await send({"type": "http.response.start", "status": 100, "headers": []})
++
+         send_header_only: bool = scope["method"].upper() == "HEAD"
+         send_pathsend: bool = "http.response.pathsend" in scope.get("extensions", {})
+ 

@@ -1,0 +1,68 @@
+diff --git a/tests/test_gaps.py b/tests/test_gaps.py
+new file mode 100644
+index 0000000..6809f42
+--- /dev/null
++++ b/tests/test_gaps.py
+@@ -0,0 +1,23 @@
++import unittest
++import pyparsing as pp
++
++class TestLiteralGaps(unittest.TestCase):
++    def test_strip_whitespace_keyword_only(self):
++        # Gap 1: strip_whitespace must be keyword-only
++        with self.assertRaises(TypeError):
++            pp.Literal("ABC", True)
++
++    def test_single_char_literal_strip_whitespace(self):
++        # Gap 2: single-character literal with strip_whitespace=True
++        lit_space = pp.Literal(" ", strip_whitespace=True).leave_whitespace()
++        results = lit_space.parse_string(" ")
++        self.assertEqual(results[0], "")
++        
++        lit_a = pp.Literal("A", strip_whitespace=True)
++        results = lit_a.parse_string("A")
++        self.assertEqual(results[0], "A")
++
++        self.assertIs(type(lit_a), pp.Literal)
++        
++        lit_no_strip = pp.Literal("B")
++        self.assertIsNot(type(lit_no_strip), pp.Literal)
+diff --git a/tests/test_unit.py b/tests/test_unit.py
+index 4733029..6d0cb34 100644
+--- a/tests/test_unit.py
++++ b/tests/test_unit.py
+@@ -9614,3 +9614,34 @@ default_suite_context = ppt.reset_pyparsing_context().save()
+ pp.ParserElement.enable_left_recursion()
+ recursion_suite_context = ppt.reset_pyparsing_context().save()
+ default_suite_context.restore()
++
++class TestLiteralStripWhitespace(unittest.TestCase):
++    def test_strip_whitespace(self):
++        # Default behavior: no stripping
++        lit_default = pp.Literal("  ABC  ").leave_whitespace()
++        self.assertEqual(lit_default.parse_string("  ABC  ")[0], "  ABC  ")
++
++        # Explicitly disabled stripping
++        lit_no_strip = pp.Literal("  ABC  ", strip_whitespace=False).leave_whitespace()
++        self.assertEqual(lit_no_strip.parse_string("  ABC  ")[0], "  ABC  ")
++
++        # Enabled stripping
++        lit_strip = pp.Literal("  ABC  ", strip_whitespace=True).leave_whitespace()
++        self.assertEqual(lit_strip.parse_string("  ABC  ")[0], "ABC")
++
++        # Stripping with only leading whitespace
++        lit_leading = pp.Literal("  ABC", strip_whitespace=True).leave_whitespace()
++        self.assertEqual(lit_leading.parse_string("  ABC")[0], "ABC")
++
++        # Stripping with only trailing whitespace
++        lit_trailing = pp.Literal("ABC  ", strip_whitespace=True).leave_whitespace()
++        self.assertEqual(lit_trailing.parse_string("ABC  ")[0], "ABC")
++
++        # Stripping with no whitespace
++        lit_none = pp.Literal("ABC", strip_whitespace=True)
++        self.assertEqual(lit_none.parse_string("ABC")[0], "ABC")
++
++        # Verify it still matches exactly
++        lit_exact = pp.Literal("  ABC  ", strip_whitespace=True).leave_whitespace()
++        with self.assertRaises(pp.ParseException):
++            lit_exact.parse_string("ABC")

@@ -1,0 +1,46 @@
+diff --git a/.pre-commit-config.yaml b/.pre-commit-config.yaml
+index b352b70..fbcf5b8 100644
+--- a/.pre-commit-config.yaml
++++ b/.pre-commit-config.yaml
+@@ -48,7 +48,7 @@ repos:
+       - id: flake8
+         additional_dependencies: [flake8-bugbear,flake8-annotations]
+   - repo: https://github.com/pre-commit/mirrors-mypy
+-    rev: 'v0.950'
++    rev: 'v0.982'
+     hooks:
+       - id: mypy
+         additional_dependencies: [types-python-dateutil]
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index 9802a91..50a1a61 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -495,7 +495,7 @@ class Arrow:
+             yield current
+ 
+             values = [getattr(current, f) for f in cls._ATTRS]
+-            current = cls(*values, tzinfo=tzinfo).shift(  # type: ignore
++            current = cls(*values, tzinfo=tzinfo).shift(  # type: ignore[misc]
+                 **{frame_relative: relative_steps}
+             )
+ 
+@@ -578,7 +578,7 @@ class Arrow:
+             for _ in range(3 - len(values)):
+                 values.append(1)
+ 
+-            floor = self.__class__(*values, tzinfo=self.tzinfo)  # type: ignore
++            floor = self.__class__(*values, tzinfo=self.tzinfo)  # type: ignore[misc]
+ 
+             if frame_absolute == "week":
+                 # if week_start is greater than self.isoweekday() go back one week by setting delta = 7
+diff --git a/setup.cfg b/setup.cfg
+index 3add241..7a343a6 100644
+--- a/setup.cfg
++++ b/setup.cfg
+@@ -1,4 +1,6 @@
+ [mypy]
++pretty = True
++show_error_codes = True
+ python_version = 3.6
+ 
+ allow_any_expr = True

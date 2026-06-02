@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new `Approximate` expression should be added to represent the generic `APPROXIMATE` prefix.",
+      "is_pinned": true,
+      "evidence": "test_approximate_enhanced: uses exp.Approximate in manual construction and verifies SQL generation.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The existing `ApproxDistinct` expression should be updated to accept an optional `expressions` list to support multiple arguments in the `DISTINCT` clause.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test case for ApproxDistinct with only one argument (the 'this' argument) to verify that the 'expressions' list is indeed optional and not mandatory."
+    },
+    {
+      "claim_from_md": "`APPROXIMATE COUNT(DISTINCT ...)` should parse into `ApproxDistinct`.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An assertion verifying that the object returned by the parser for 'APPROXIMATE COUNT(DISTINCT...)' is an instance of ApproxDistinct, rather than a generic Approximate wrapper."
+    },
+    {
+      "claim_from_md": "If multiple columns are provided (e.g., `APPROXIMATE COUNT(DISTINCT a, b)`), they should all be captured.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test case parsing more than two columns (e.g., 'APPROXIMATE COUNT(DISTINCT a, b, c)') to ensure the parser captures an arbitrary number of columns into the expressions list."
+    },
+    {
+      "claim_from_md": "`APPROXIMATE` followed by other functions (like `SUM`, `MEDIAN`) or `WITHIN GROUP` expressions (like `PERCENTILE_CONT(...) WITHIN GROUP (...)`) should be parsed into the new `Approximate` expression wrapping the underlying function call.",
+      "is_pinned": true,
+      "evidence": "test_approximate_enhanced: validate_identity for SUM, MEDIAN, and WITHIN GROUP, plus manual construction check for SUM.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The generator should correctly output the `APPROXIMATE` keyword for both `ApproxDistinct` (including multiple arguments) and the generic `Approximate` wrapper.",
+      "is_pinned": true,
+      "evidence": "test_approximate_enhanced: manual construction tests for both ApproxDistinct (with 3 args) and Approximate (with Sum).",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 6,
+  "claims_pinned": 3,
+  "claims_unpinned": 3,
+  "cost": 0.063515,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

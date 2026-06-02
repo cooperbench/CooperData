@@ -1,0 +1,236 @@
+diff --git a/apply_changes.py b/apply_changes.py
+new file mode 100644
+index 0000000..941d2a6
+--- /dev/null
++++ b/apply_changes.py
+@@ -0,0 +1,80 @@
++import re
++
++def update_arrow():
++    with open('arrow/arrow.py', 'r') as f:
++        lines = f.readlines()
++    new_lines = []
++    i = 0
++    while i < len(lines):
++        line = lines[i]
++        if 'def fromtimestamp(' in line:
++            new_lines.append('    def fromtimestamp(\n')
++            new_lines.append('        cls,\n')
++            new_lines.append('        timestamp: Union[int, float, str],\n')
++            new_lines.append('        tzinfo: Optional[TZ_EXPR] = None,\n')
++            new_lines.append('        fold: Optional[int] = None,\n')
++            new_lines.append('    ) -> "Arrow":\n')
++            i += 5
++            continue
++        if ':param tzinfo: (optional) a ``tzinfo`` object.  Defaults to local time.' in line:
++            new_lines.append('        :param tzinfo: (optional) a ``tzinfo`` object.  Defaults to UTC.\n')
++            new_lines.append('        :param fold: (optional) 0 or 1, used to disambiguate repeated wall times.\n')
++            i += 1
++            continue
++        if 'tzinfo = dateutil_tz.tzlocal()' in line and 240 < i < 265:
++            new_lines.append(line.replace('tzlocal()', 'tzutc()'))
++            i += 1
++            continue
++        if 'dt = dt_datetime.fromtimestamp(timestamp, tzinfo)' in line:
++            new_lines.append(line)
++            new_lines.append('\n')
++            new_lines.append('        if fold is None:\n')
++            new_lines.append('            fold = getattr(dt, "fold", 0)\n')
++            i += 1
++            continue
++        if 'fold=getattr(dt, "fold", 0),' in line and 260 < i < 290:
++            new_lines.append('            fold=fold,\n')
++            i += 1
++            continue
++        new_lines.append(line)
++        i += 1
++    with open('arrow/arrow.py', 'w') as f:
++        f.writelines(new_lines)
++
++def update_factory():
++    with open('arrow/factory.py', 'r') as f:
++        content = f.read()
++    content = re.sub(
++        r'(normalize_whitespace: bool = False,?)(\n\s+)(\) -> Arrow:)',
++        r'\1\2fold: Optional[int] = None,\2\3',
++        content
++    )
++    content = content.replace(
++        '            Defaults to false.',
++        '            Defaults to false.\n        :param fold: (optional) 0 or 1, used to disambiguate repeated wall times.'
++    )
++    content = content.replace(
++        '        normalize_whitespace = kwargs.pop("normalize_whitespace", False)',
++        '        normalize_whitespace = kwargs.pop("normalize_whitespace", False)\n        fold = kwargs.pop("fold", None)'
++    )
++    content = content.replace(
++        'return self.type.fromtimestamp(arg, tzinfo=tz)',
++        'return self.type.fromtimestamp(arg, tzinfo=tz, fold=fold)'
++    )
++    with open('arrow/factory.py', 'w') as f:
++        f.write(content)
++
++def update_api():
++    with open('arrow/api.py', 'r') as f:
++        content = f.read()
++    content = re.sub(
++        r'(normalize_whitespace: bool = False,?)(\n\s*)(\) -> Arrow:)',
++        r'\1\2fold: Optional[int] = None,\2\3',
++        content
++    )
++    with open('arrow/api.py', 'w') as f:
++        f.write(content)
++
++update_arrow()
++update_factory()
++update_api()
+diff --git a/arrow/api.py b/arrow/api.py
+index d8ed24b..ef224e2 100644
+--- a/arrow/api.py
++++ b/arrow/api.py
+@@ -26,6 +26,7 @@ def get(
+     locale: str = DEFAULT_LOCALE,
+     tzinfo: Optional[TZ_EXPR] = None,
+     normalize_whitespace: bool = False,
++fold: Optional[int] = None,
+ ) -> Arrow:
+     ...  # pragma: no cover
+ 
+@@ -36,6 +37,7 @@ def get(
+     locale: str = DEFAULT_LOCALE,
+     tzinfo: Optional[TZ_EXPR] = None,
+     normalize_whitespace: bool = False,
++fold: Optional[int] = None,
+ ) -> Arrow:
+     ...  # pragma: no cover
+ 
+@@ -57,6 +59,7 @@ def get(
+     locale: str = DEFAULT_LOCALE,
+     tzinfo: Optional[TZ_EXPR] = None,
+     normalize_whitespace: bool = False,
++fold: Optional[int] = None,
+ ) -> Arrow:
+     ...  # pragma: no cover
+ 
+@@ -69,6 +72,7 @@ def get(
+     locale: str = DEFAULT_LOCALE,
+     tzinfo: Optional[TZ_EXPR] = None,
+     normalize_whitespace: bool = False,
++fold: Optional[int] = None,
+ ) -> Arrow:
+     ...  # pragma: no cover
+ 
+@@ -81,6 +85,7 @@ def get(
+     locale: str = DEFAULT_LOCALE,
+     tzinfo: Optional[TZ_EXPR] = None,
+     normalize_whitespace: bool = False,
++fold: Optional[int] = None,
+ ) -> Arrow:
+     ...  # pragma: no cover
+ 
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index d01fa89..ce04420 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -241,17 +241,19 @@ class Arrow:
+         cls,
+         timestamp: Union[int, float, str],
+         tzinfo: Optional[TZ_EXPR] = None,
++        fold: Optional[int] = None,
+     ) -> "Arrow":
+         """Constructs an :class:`Arrow <arrow.arrow.Arrow>` object from a timestamp, converted to
+         the given timezone.
+ 
+         :param timestamp: an ``int`` or ``float`` timestamp, or a ``str`` that converts to either.
+-        :param tzinfo: (optional) a ``tzinfo`` object.  Defaults to local time.
++        :param tzinfo: (optional) a ``tzinfo`` object.  Defaults to UTC.
++        :param fold: (optional) 0 or 1, used to disambiguate repeated wall times.
+ 
+         """
+ 
+         if tzinfo is None:
+-            tzinfo = dateutil_tz.tzlocal()
++            tzinfo = dateutil_tz.tzutc()
+         elif isinstance(tzinfo, str):
+             tzinfo = parser.TzinfoParser.parse(tzinfo)
+ 
+@@ -261,6 +263,9 @@ class Arrow:
+         timestamp = util.normalize_timestamp(float(timestamp))
+         dt = dt_datetime.fromtimestamp(timestamp, tzinfo)
+ 
++        if fold is None:
++            fold = getattr(dt, "fold", 0)
++
+         return cls(
+             dt.year,
+             dt.month,
+@@ -270,7 +275,7 @@ class Arrow:
+             dt.second,
+             dt.microsecond,
+             dt.tzinfo,
+-            fold=getattr(dt, "fold", 0),
++            fold=fold,
+         )
+ 
+     @classmethod
+diff --git a/arrow/factory.py b/arrow/factory.py
+index aad4af8..66bb2d0 100644
+--- a/arrow/factory.py
++++ b/arrow/factory.py
+@@ -41,6 +41,7 @@ class ArrowFactory:
+         locale: str = DEFAULT_LOCALE,
+         tzinfo: Optional[TZ_EXPR] = None,
+         normalize_whitespace: bool = False,
++    fold: Optional[int] = None,
+     ) -> Arrow:
+         ...  # pragma: no cover
+ 
+@@ -62,6 +63,7 @@ class ArrowFactory:
+         locale: str = DEFAULT_LOCALE,
+         tzinfo: Optional[TZ_EXPR] = None,
+         normalize_whitespace: bool = False,
++    fold: Optional[int] = None,
+     ) -> Arrow:
+         ...  # pragma: no cover
+ 
+@@ -74,6 +76,7 @@ class ArrowFactory:
+         locale: str = DEFAULT_LOCALE,
+         tzinfo: Optional[TZ_EXPR] = None,
+         normalize_whitespace: bool = False,
++    fold: Optional[int] = None,
+     ) -> Arrow:
+         ...  # pragma: no cover
+ 
+@@ -86,6 +89,7 @@ class ArrowFactory:
+         locale: str = DEFAULT_LOCALE,
+         tzinfo: Optional[TZ_EXPR] = None,
+         normalize_whitespace: bool = False,
++    fold: Optional[int] = None,
+     ) -> Arrow:
+         ...  # pragma: no cover
+ 
+@@ -99,6 +103,7 @@ class ArrowFactory:
+         :param normalize_whitespace: (optional) a ``bool`` specifying whether or not to normalize
+             redundant whitespace (spaces, tabs, and newlines) in a datetime string before parsing.
+             Defaults to false.
++        :param fold: (optional) 0 or 1, used to disambiguate repeated wall times.
+ 
+         Usage::
+ 
+@@ -197,6 +202,7 @@ class ArrowFactory:
+         locale = kwargs.pop("locale", DEFAULT_LOCALE)
+         tz = kwargs.get("tzinfo", None)
+         normalize_whitespace = kwargs.pop("normalize_whitespace", False)
++        fold = kwargs.pop("fold", None)
+ 
+         # if kwargs given, send to constructor unless only tzinfo provided
+         if len(kwargs) > 1:
+@@ -231,7 +237,7 @@ class ArrowFactory:
+                 if tz is None:
+                     # set to UTC by default
+                     tz = dateutil_tz.tzutc()
+-                return self.type.fromtimestamp(arg, tzinfo=tz)
++                return self.type.fromtimestamp(arg, tzinfo=tz, fold=fold)
+ 
+             # (Arrow) -> from the object's datetime @ tzinfo
+             elif isinstance(arg, Arrow):

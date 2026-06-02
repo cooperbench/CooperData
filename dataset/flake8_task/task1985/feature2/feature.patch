@@ -1,0 +1,72 @@
+diff --git a/setup.cfg b/setup.cfg
+index 6f63f5a..d45e2c4 100644
+--- a/setup.cfg
++++ b/setup.cfg
+@@ -31,6 +31,7 @@ install_requires =
+     mccabe>=0.7.0,<0.8.0
+     pycodestyle>=2.13.0,<2.14.0
+     pyflakes>=3.3.0,<3.4.0
++    typing-extensions>=4.0.0
+ python_requires = >=3.9
+ package_dir =
+     =src
+diff --git a/src/flake8/plugins/pyflakes.py b/src/flake8/plugins/pyflakes.py
+index 3620a27..6f0c14a 100644
+--- a/src/flake8/plugins/pyflakes.py
++++ b/src/flake8/plugins/pyflakes.py
+@@ -36,6 +36,7 @@ FLAKE8_PYFLAKES_CODES = {
+     "StringDotFormatMissingArgument": "F524",
+     "StringDotFormatMixingAutomatic": "F525",
+     "FStringMissingPlaceholders": "F541",
++    "TStringMissingPlaceholders": "F543",
+     "MultiValueRepeatedKeyLiteral": "F601",
+     "MultiValueRepeatedKeyVariable": "F602",
+     "TooManyExpressionsInStarredAssignment": "F621",
+@@ -67,6 +68,7 @@ class FlakesChecker(pyflakes.checker.Checker):
+     """Subclass the Pyflakes checker to conform with the flake8 API."""
+ 
+     with_doctest = False
++    show_names = False
+ 
+     def __init__(self, tree: ast.AST, filename: str) -> None:
+         """Initialize the PyFlakes plugin with an AST tree and filename."""
+@@ -90,6 +92,13 @@ class FlakesChecker(pyflakes.checker.Checker):
+             parse_from_config=True,
+             help="also check syntax of the doctests",
+         )
++        parser.add_option(
++            "--pyflakes-show-names",
++            default=False,
++            action="store_true",
++            parse_from_config=True,
++            help="Include Pyflakes message names in the error message.",
++        )
+ 
+     @classmethod
+     def parse_options(cls, options: argparse.Namespace) -> None:
+@@ -97,17 +106,21 @@ class FlakesChecker(pyflakes.checker.Checker):
+         if options.builtins:
+             cls.builtIns = cls.builtIns.union(options.builtins)
+         cls.with_doctest = options.doctests
++        cls.show_names = options.pyflakes_show_names
+ 
+     def run(self) -> Generator[tuple[int, int, str, type[Any]]]:
+         """Run the plugin."""
+         for message in self.messages:
+             col = getattr(message, "col", 0)
++            msg_name = type(message).__name__
++            code = FLAKE8_PYFLAKES_CODES.get(msg_name, "F999")
++            if self.show_names:
++                text = f"{code} ({msg_name}) {message.message % message.message_args}"
++            else:
++                text = f"{code} {message.message % message.message_args}"
+             yield (
+                 message.lineno,
+                 col,
+-                "{} {}".format(
+-                    FLAKE8_PYFLAKES_CODES.get(type(message).__name__, "F999"),
+-                    message.message % message.message_args,
+-                ),
++                text,
+                 message.__class__,
+             )

@@ -1,0 +1,50 @@
+diff --git a/src/ensure.rs b/src/ensure.rs
+index 9d0a676..83a3b60 100644
+--- a/src/ensure.rs
++++ b/src/ensure.rs
+@@ -103,6 +103,10 @@ fn render(msg: &'static str, lhs: &dyn Debug, rhs: &dyn Debug) -> Error {
+ #[doc(hidden)]
+ #[macro_export]
+ macro_rules! __parse_ensure {
++    (atom () $bail:tt $fuel:tt {($($rhs:tt)+) ($($lhs:tt)+) $op:tt} $dup:tt , error: $err:expr $(,)?) => {
++        $crate::__fancy_ensure!($($lhs)+, $op, $($rhs)+, error: $err)
++    };
++
+     (atom () $bail:tt $fuel:tt {($($rhs:tt)+) ($($lhs:tt)+) $op:tt} $dup:tt $(,)?) => {
+         $crate::__fancy_ensure!($($lhs)+, $op, $($rhs)+)
+     };
+@@ -151,6 +155,10 @@ macro_rules! __parse_ensure {
+         $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $lifetime $colon) $($parse)*} ($($rest)*) $($rest)*)
+     };
+ 
++    (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($comma:tt $error:tt $colon:tt $($dup:tt)*) , error : $($rest:tt)*) => {
++        $crate::__fallback_ensure!($($bail)*)
++    };
++
+     (0 $stack:tt $bail:tt (~$($fuel:tt)*) {($($buf:tt)*) $($parse:tt)*} ($and:tt $mut:tt $($dup:tt)*) &mut $($rest:tt)*) => {
+         $crate::__parse_ensure!(0 $stack $bail ($($fuel)*) {($($buf)* $and $mut) $($parse)*} ($($rest)*) $($rest)*)
+     };
+@@ -868,6 +876,11 @@ macro_rules! __parse_ensure {
+ #[doc(hidden)]
+ #[macro_export]
+ macro_rules! __fancy_ensure {
++    ($lhs:expr, $op:tt, $rhs:expr, error: $err:expr) => {
++        if !($lhs $op $rhs) {
++            return $crate::__private::Err($crate::__anyhow!($err));
++        }
++    };
+     ($lhs:expr, $op:tt, $rhs:expr) => {
+         match (&$lhs, &$rhs) {
+             (lhs, rhs) => {
+@@ -894,6 +907,11 @@ macro_rules! __fancy_ensure {
+ #[doc(hidden)]
+ #[macro_export]
+ macro_rules! __fallback_ensure {
++    ($cond:expr, error: $err:expr $(,)?) => {
++        if $crate::__private::not($cond) {
++            return $crate::__private::Err($crate::__anyhow!($err));
++        }
++    };
+     ($cond:expr $(,)?) => {
+         if $crate::__private::not($cond) {
+             return $crate::__private::Err($crate::Error::msg(

@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/dialects/test_redshift.py b/tests/dialects/test_redshift.py\nindex cd78d36b..10bc10df 100644\n--- a/tests/dialects/test_redshift.py\n+++ b/tests/dialects/test_redshift.py\n@@ -816,3 +816,18 @@ FROM (\n \n         expr = exp.ApproxDistinct(this=exp.column(\"a\"), expressions=[exp.column(\"b\"), exp.column(\"c\")])\n         self.assertEqual(expr.sql(\"redshift\"), \"APPROXIMATE COUNT(DISTINCT a, b, c)\")\n+\n+    def test_approximate_gaps(self):\n+        # Gap 1: Test ApproxDistinct with only one argument\n+        expr = exp.ApproxDistinct(this=exp.column(\"a\"))\n+        self.assertEqual(expr.sql(\"redshift\"), \"APPROXIMATE COUNT(DISTINCT a)\")\n+\n+        # Gap 2: Verify APPROXIMATE COUNT(DISTINCT...) parses to ApproxDistinct\n+        parsed = parse_one(\"APPROXIMATE COUNT(DISTINCT a)\", read=\"redshift\")\n+        self.assertIsInstance(parsed, exp.ApproxDistinct)\n+\n+        # Gap 3: Parse more than two columns\n+        parsed = parse_one(\"APPROXIMATE COUNT(DISTINCT a, b, c)\", read=\"redshift\")\n+        self.assertIsInstance(parsed, exp.ApproxDistinct)\n+        self.assertEqual(parsed.this, exp.column(\"a\"))\n+        self.assertEqual(parsed.args.get(\"expressions\"), [exp.column(\"b\"), exp.column(\"c\")])\n",
+  "agent_cost": 0.1838659,
+  "agent_steps": 40,
+  "critic_cost": 0.0,
+  "original_unpinned": 3,
+  "refined_unpinned": -1,
+  "originally_flagged_closed": 0,
+  "final_report": null,
+  "failure_reason": "external_verify_failed",
+  "error": null
+}

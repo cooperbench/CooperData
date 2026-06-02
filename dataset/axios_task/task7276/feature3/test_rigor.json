@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "settle should be updated to allow validateStatus to return a string.",
+      "is_pinned": true,
+      "evidence": "rejects with a custom error code when validateStatus returns a string",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a string is returned, the request should be rejected, and that string should be used as the code for the resulting AxiosError.",
+      "is_pinned": true,
+      "evidence": "rejects with a custom error code when validateStatus returns a string",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This allows developers to provide more granular error categorization directly from the status validation logic.",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If `validateStatus` returns `true` (or a truthy non-string value), the promise should resolve with the response.",
+      "is_pinned": true,
+      "evidence": "resolves when validateStatus returns true and resolves when validateStatus returns a truthy non-string",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If `validateStatus` returns a string, the promise should reject with an `AxiosError` using that string as the error `code`.",
+      "is_pinned": true,
+      "evidence": "rejects with a custom error code when validateStatus returns a string",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If `validateStatus` returns `false` (or a falsy non-string value), the promise should reject using the default `ERR_BAD_REQUEST` / `ERR_BAD_RESPONSE` logic.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Test that falsy non-string values (like null or 0) trigger rejection and that 4xx status codes result in the ERR_BAD_REQUEST code."
+    },
+    {
+      "claim_from_md": "If it returns `false`, the request is rejected with a generic `AxiosError` code: `ERR_BAD_REQUEST` for 4xx status codes or `ERR_BAD_RESPONSE` for 5xx status codes.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Verify that a 4xx status code results in an AxiosError with code ERR_BAD_REQUEST when validateStatus returns false."
+    }
+  ],
+  "claims_total": 7,
+  "claims_pinned": 5,
+  "claims_unpinned": 2,
+  "cost": 0.045795,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

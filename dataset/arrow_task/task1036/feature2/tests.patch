@@ -1,0 +1,33 @@
+diff --git a/tests/test_arrow.py b/tests/test_arrow.py
+index 096b970..b677cfc 100644
+--- a/tests/test_arrow.py
++++ b/tests/test_arrow.py
+@@ -124,6 +124,28 @@ class TestTestArrowFactory:
+         with pytest.raises(ValueError):
+             arrow.Arrow.fromtimestamp("invalid timestamp")
+ 
++    def test_fromtimestamp_fold(self):
++        tz_us = tz.gettz("US/Eastern")
++
++        # Case 1: Default behavior (no fold provided)
++        # 1:30am EST (fold 1) -> 06:30 UTC (timestamp 1699165800)
++        t_fold1 = 1699165800
++        result = arrow.Arrow.fromtimestamp(t_fold1, tzinfo=tz_us)
++        assert result.fold == 1
++
++        # Case 2: Explicitly provide fold (different from what it would be)
++        # t_fold1 naturally has fold=1. We force fold=0.
++        result = arrow.Arrow.fromtimestamp(t_fold1, tzinfo=tz_us, fold=0)
++        assert result.fold == 0
++
++        # Case 3: Explicitly provide fold (same as what it would be)
++        result = arrow.Arrow.fromtimestamp(t_fold1, tzinfo=tz_us, fold=1)
++        assert result.fold == 1
++
++        # Case 4: Invalid fold value
++        with pytest.raises(ValueError, match="fold must be either 0 or 1"):
++            arrow.Arrow.fromtimestamp(t_fold1, fold=2)
++
+     def test_utcfromtimestamp(self):
+ 
+         timestamp = time.time()

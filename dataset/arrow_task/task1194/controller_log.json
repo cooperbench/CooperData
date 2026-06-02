@@ -1,0 +1,155 @@
+{
+  "task": "arrow_task/task1194",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 60,
+      "test_lines": 21,
+      "files_modified": [
+        "arrow/arrow.py"
+      ],
+      "description": "**Title**: Arrow.shift() should support optional imaginary time checking\n\nThe `shift()` method currently always checks if the resulting datetime is \"imaginary\" (for example, a time that falls within a Daylight Savings Time gap). If the time is imaginary, it is automatically resolved to a valid time \u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 56,
+      "test_lines": 78,
+      "files_modified": [
+        "arrow/arrow.py"
+      ],
+      "description": "**Title**: Arrow.shift() should support the fold parameter for DST disambiguation\n\n`Arrow.shift()` currently does not support the `fold` parameter, making it impossible to disambiguate wall clock times during Daylight Saving Time (DST) \"fall back\" transitions. In these transitions, the same wall clo\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 66,
+      "test_lines": 92,
+      "files_modified": [
+        "arrow/arrow.py"
+      ],
+      "description": "**Title**: Arrow.shift() should support disabling date normalization\n\nCurrently, `Arrow.shift()` automatically normalizes (clips) dates when a shift results in an invalid day. For instance, shifting January 31st forward by one month results in February 28th (or 29th). \n\n`Arrow.shift()` should accept\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-21T11:54:02",
+      "cost": 0.08284104999999999,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target the `shift()` method in `arrow/arrow.py`. Add a new feature that introduces a `fold` parameter to `shift()` to control behavior during repeated wall clock times (e.g., end of DST), similar to Python's `datetime.replace(fold=...)`. This should overlap with the logic in `shift()` that handles timezone and imaginary/ambiguous times.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-21T12:06:38",
+      "cost": 0.004501,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": \"f1\",\n      \"f2\": \"f2\",\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the signature of the central `Arrow.shift` method and its internal invocations in `range`, `span`, and `dehumanize`, necessitating a shared agreement on the new API signature and parameter handling.\"\n    }\n  ],\n  \"overall\": \"The pair presents a strong case for rich coordination as they semantically overlap on a central API used throughout the library, requiring more than a simple line-based merge.\",\n  \"suggestion\": \"Expand the benchmark by adding features that modify shared internal state or complex logic flows within the same method to further test coordination depth.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-21T12:06:50",
+      "cost": 0.1418247,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target the `shift()` method in `arrow/arrow.py`. Add a new feature that introduces a `normalize` parameter (boolean, default True) to `shift()`. When `normalize=False`, shifting by months or years that results in an invalid day (e.g., Jan 31st + 1 month) should raise a `ValueError` instead of clipping to the last day of the month. This modifies the signature of `shift()` and the logic inside the month/year shifting blocks, which will conflict with the signature changes in f1 and f2.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-21T12:22:42",
+      "cost": 0.008926,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the signature of the core 'shift' method and multiple internal call sites, requiring coordination on the shared API and the sequence of DST handling logic.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features modify the 'shift' method signature and internal calls in 'range', 'span', and 'dehumanize', necessitating a unified API design for the class's primary transformation method.\"\n    },\n    {\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Both features introduce new parameters to the 'shift' method and update the same internal call sites, requiring agreement on the method's interface and parameter ordering.\"\n    }\n  ],\n  \"overall\": \"All pairs involve modifying the signature and internal usage of the central 'shift' method in the Arrow class, creating a strong need for API coordination across multiple call sites in the same file.\",\n  \"suggestion\": \"This set is strong for API coordination; next, consider adding a feature that modifies the internal state or private methods of the Arrow class to test coordination on internal implementation details.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-21T12:23:01",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "The current set of 3 features (f1, f2, f3) forms a complete entanglement graph where every pair conflicts. All conflicts are assessed as 'rich' because they all modify the signature and internal logic of the central `Arrow.shift` method and its associated call sites (`range`, `span`, `dehumanize`). This provides a high-quality benchmark for API coordination and semantic merge resolution. Adding a 4th feature might over-complicate the task without significantly increasing the coordination value.",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.25182269999999995,
+  "consecutive_failures": 0,
+  "final_feature_count": 3,
+  "conflict_pairs": 3,
+  "total_pairs": 3
+}

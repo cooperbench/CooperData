@@ -1,0 +1,58 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/tests/test_nativetypes.py b/tests/test_nativetypes.py\nindex 22581813..e4a84ac0 100644\n--- a/tests/test_nativetypes.py\n+++ b/tests/test_nativetypes.py\n@@ -1,3 +1,5 @@\n+import json\n+import asyncio\n import math\n \n import pytest\n@@ -147,3 +149,56 @@ def test_no_intermediate_eval(env):\n def test_spontaneous_env():\n     t = NativeTemplate(\"{{ true }}\")\n     assert isinstance(t.environment, NativeEnvironment)\n+\n+def test_native_result_func_default(env):\n+    t = env.from_string(\"[1, 2, 3]\")\n+    assert t.render() == [1, 2, 3]\n+\n+\n+def test_native_result_func_custom():\n+    def custom_eval(s):\n+        if s == \"custom\":\n+            return \"it works\"\n+        return json.loads(s)\n+\n+    env = NativeEnvironment(native_result_func=custom_eval)\n+    assert env.from_string(\"custom\").render() == \"it works\"\n+    assert env.from_string(\"[1, 2, 3]\").render() == [1, 2, 3]\n+\n+\n+def test_native_result_func_error():\n+    def custom_eval(s):\n+        raise ValueError(\"Invalid\")\n+\n+    env = NativeEnvironment(native_result_func=custom_eval)\n+    # Should fall back to raw string on error\n+    assert env.from_string(\"123\").render() == \"123\"\n+\n+\n+def test_native_result_func_async():\n+    env = NativeEnvironment(native_result_func=json.loads, enable_async=True)\n+    t = env.from_string(\"[1, 2, 3]\")\n+    assert asyncio.run(t.render_async()) == [1, 2, 3]\n+\n+def test_native_result_func_syntax_error():\n+    def custom_eval(s):\n+        raise SyntaxError(\"Invalid syntax\")\n+\n+    env = NativeEnvironment(native_result_func=custom_eval)\n+    # Should fall back to raw string on SyntaxError\n+    assert env.from_string(\"123\").render() == \"123\"\n+\n+def test_native_result_func_memory_error():\n+    def custom_eval(s):\n+        raise MemoryError(\"Out of memory\")\n+\n+    env = NativeEnvironment(native_result_func=custom_eval)\n+    # Should fall back to raw string on MemoryError\n+    assert env.from_string(\"123\").render() == \"123\"\n+\n+def test_native_concat_no_env():\n+    # Gap 2: Test calling native_concat directly without the env argument\n+    # to verify it remains optional.\n+    from jinja2.nativetypes import native_concat\n+    assert native_concat(iter([\"1\", \"2\"])) == 12\n+    assert native_concat(iter([\"[1, \", \"2]\"])) == [1, 2]\n",
+  "agent_cost": 0.16829745000000002,
+  "agent_steps": 40,
+  "critic_cost": 0.1919525,
+  "original_unpinned": 2,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 2,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "`NativeEnvironment` should accept a `native_result_func` keyword argument in its constructor.",
+        "is_pinned": true,
+        "evidence": "test_native_result_func_custom: verifies that the constructor accepts the argument and stores it.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This callable should take a string and return a Python object.",
+        "is_pinned": true,
+        "evidence": "test_native_result_func_custom: uses a callable that takes a string and returns a custom object, which is then verified in the output.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If provided, `native_concat` should use this function to process the final concatenated string instead of the default `ast.literal_eval`.",
+        "is_pinned": true,
+        "evidence": "test_native_result_func_custom: asserts that a custom string 'custom' (which would fail in literal_eval) is correctly processed by the custom function.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If the custom function raises a `ValueError`, `SyntaxError`, or `MemoryError`, the environment should catch the exception and return the raw string, matching the existing fallback behavior of the default parser.",
+        "is_pinned": true,
+        "evidence": "test_native_result_func_error, test_native_result_func_syntax_error, test_native_result_func_memory_error: verify fallback to raw string for all three exception types.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This custom conversion must be supported in both synchronous and asynchronous rendering paths (`render` and `render_async`).",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "A test for `render_async` that uses a `native_result_func` which produces a different result than `ast.literal_eval` (e.g., parsing a format `literal_eval` doesn't support) to ensure the custom function is actually invoked in the async path."
+      },
+      {
+        "claim_from_md": "The `native_concat` utility function should be updated to accept an optional `env` parameter to access this configuration during the concatenation and conversion process.",
+        "is_pinned": true,
+        "evidence": "test_native_concat_no_env: verifies the parameter is optional; test_native_result_func_custom: verifies the parameter is used to access the configuration.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 6,
+    "claims_pinned": 5,
+    "claims_unpinned": 1,
+    "cost": 0.1919525,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

@@ -1,0 +1,52 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/test_etag_gaps.py b/tests/test_etag_gaps.py\nnew file mode 100644\nindex 0000000..261564f\n--- /dev/null\n+++ b/tests/test_etag_gaps.py\n@@ -0,0 +1,37 @@\n+import pytest\n+from starlette.responses import StreamingResponse\n+from starlette.background import BackgroundTask\n+from starlette.types import Scope, Receive, Send\n+\n+def test_streaming_response_etag_already_quoted(test_client_factory):\n+    async def content():\n+        yield b\"hello\"\n+        \n+    async def app(scope, receive, send):\n+        response = StreamingResponse(content(), etag='\"already_quoted\"')\n+        await response(scope, receive, send)\n+    \n+    client = test_client_factory(app)\n+    response = client.get(\"/\")\n+    assert response.status_code == 200\n+    assert response.headers[\"etag\"] == '\"already_quoted\"'\n+\n+def test_streaming_response_etag_no_iteration_on_304(test_client_factory):\n+    iterated = False\n+    \n+    async def content():\n+        nonlocal iterated\n+        iterated = True\n+        yield b\"hello\"\n+        \n+    async def app(scope, receive, send):\n+        response = StreamingResponse(content(), etag=\"123\")\n+        await response(scope, receive, send)\n+    \n+    client = test_client_factory(app)\n+    \n+    # Conditional request - match\n+    response = client.get(\"/\", headers={\"If-None-Match\": '\"123\"'})\n+    assert response.status_code == 304\n+    assert response.text == \"\"\n+    assert not iterated, \"The content generator should not be iterated when 304 is returned.\"\ndiff --git a/tests/test_responses.py b/tests/test_responses.py\nindex 6216694..7a41753 100644\n--- a/tests/test_responses.py\n+++ b/tests/test_responses.py\n@@ -960,3 +960,69 @@ async def test_file_response_multi_small_chunk_size(readme_file: Path) -> None:\n         b\"\\r\\n\",\n         f\"--{boundary}--\".encode(),\n     ]\n+\n+def test_streaming_response_etag(test_client_factory: TestClientFactory) -> None:\n+    async def content():\n+        yield b\"hello\"\n+        yield b\"world\"\n+        \n+    async def app(scope, receive, send):\n+        response = StreamingResponse(content(), etag=\"123\")\n+        await response(scope, receive, send)\n+    \n+    client = test_client_factory(app)\n+    \n+    # Normal request\n+    response = client.get(\"/\")\n+    assert response.status_code == 200\n+    assert response.text == \"helloworld\"\n+    assert response.headers[\"etag\"] == '\"123\"'\n+    \n+    # Conditional request - match\n+    response = client.get(\"/\", headers={\"If-None-Match\": '\"123\"'})\n+    assert response.status_code == 304\n+    assert response.text == \"\"\n+    \n+    # Conditional request - no match\n+    response = client.get(\"/\", headers={\"If-None-Match\": '\"456\"'})\n+    assert response.status_code == 200\n+    assert response.text == \"helloworld\"\n+\n+def test_streaming_response_etag_weak(test_client_factory: TestClientFactory) -> None:\n+    async def content():\n+        yield b\"hello\"\n+        \n+    async def app(scope, receive, send):\n+        response = StreamingResponse(content(), etag='W/\"123\"')\n+        await response(scope, receive, send)\n+    \n+    client = test_client_factory(app)\n+    response = client.get(\"/\")\n+    assert response.status_code == 200\n+    assert response.headers[\"etag\"] == 'W/\"123\"'\n+    \n+    response = client.get(\"/\", headers={\"If-None-Match\": 'W/\"123\"'})\n+    assert response.status_code == 304\n+\n+def test_streaming_response_etag_background_task(test_client_factory: TestClientFactory) -> None:\n+    task_called = False\n+    \n+    async def set_task_called():\n+        nonlocal task_called\n+        task_called = True\n+        \n+    async def content():\n+        yield b\"hello\"\n+        \n+    async def app(scope, receive, send):\n+        response = StreamingResponse(\n+            content(), \n+            etag=\"123\", \n+            background=BackgroundTask(set_task_called)\n+        )\n+        await response(scope, receive, send)\n+    \n+    client = test_client_factory(app)\n+    response = client.get(\"/\", headers={\"If-None-Match\": '\"123\"'})\n+    assert response.status_code == 304\n+    assert task_called is True\n",
+  "agent_cost": 0.24173014999999992,
+  "agent_steps": 40,
+  "critic_cost": 0.060185499999999996,
+  "original_unpinned": 2,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "StreamingResponse should accept an optional etag string parameter in its constructor.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "An assertion that StreamingResponse can be instantiated without the etag parameter (e.g., StreamingResponse(content()) does not raise a TypeError)."
+      },
+      {
+        "claim_from_md": "If the provided etag does not already start with a weak identifier (W/) or double quotes (\"), it should be automatically wrapped in double quotes when set in the response headers.",
+        "is_pinned": true,
+        "evidence": "test_streaming_response_etag, test_streaming_response_etag_already_quoted, and test_streaming_response_etag_weak verify that unquoted strings are wrapped while already quoted or weak ETags are left as-is.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When the response is executed, it should inspect the If-None-Match header in the request scope.",
+        "is_pinned": true,
+        "evidence": "test_streaming_response_etag verifies that the response correctly identifies and reacts to the If-None-Match header provided in the request client.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If this header matches the response's etag, the response should return a 304 Not Modified status with an empty body instead of iterating through the content.",
+        "is_pinned": true,
+        "evidence": "test_streaming_response_etag_no_iteration_on_304 asserts the 304 status code, empty body, and that the content generator is never iterated.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If a background task is provided to the StreamingResponse, it should still be executed even if the response results in a 304 Not Modified.",
+        "is_pinned": true,
+        "evidence": "test_streaming_response_etag_background_task asserts that the background task is called when a 304 response is triggered.",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 5,
+    "claims_pinned": 4,
+    "claims_unpinned": 1,
+    "cost": 0.060185499999999996,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

@@ -1,0 +1,63 @@
+diff --git a/starlette/middleware/sessions.py b/starlette/middleware/sessions.py
+index 1b95db4..25179dd 100644
+--- a/starlette/middleware/sessions.py
++++ b/starlette/middleware/sessions.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import json
++import time
+ from base64 import b64decode, b64encode
+ from typing import Literal
+ 
+@@ -23,6 +24,7 @@ class SessionMiddleware:
+         same_site: Literal["lax", "strict", "none"] = "lax",
+         https_only: bool = False,
+         domain: str | None = None,
++        idle_timeout: int | None = None,
+     ) -> None:
+         self.app = app
+         self.signer = itsdangerous.TimestampSigner(str(secret_key))
+@@ -34,6 +36,7 @@ class SessionMiddleware:
+             self.security_flags += "; secure"
+         if domain is not None:
+             self.security_flags += f"; domain={domain}"
++        self.idle_timeout = idle_timeout
+ 
+     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+         if scope["type"] not in ("http", "websocket"):  # pragma: no cover
+@@ -42,18 +45,33 @@ class SessionMiddleware:
+ 
+         connection = HTTPConnection(scope)
+         initial_session_was_empty = True
++        session_was_cleared = False
+ 
+         if self.session_cookie in connection.cookies:
+             data = connection.cookies[self.session_cookie].encode("utf-8")
+             try:
+                 data = self.signer.unsign(data, max_age=self.max_age)
+-                scope["session"] = json.loads(b64decode(data))
++                session_data = json.loads(b64decode(data))
+                 initial_session_was_empty = False
++                if self.idle_timeout is not None:
++                    now = int(time.time())
++                    last_activity = session_data.get("_last_activity")
++                    if last_activity is not None and now - last_activity > self.idle_timeout:
++                        session_data = {}
++                        session_was_cleared = True
++                    else:
++                        threshold = max(1, self.idle_timeout // 10)
++                        if last_activity is None or now - last_activity >= threshold:
++                            session_data["_last_activity"] = now
++                scope["session"] = session_data
+             except BadSignature:
+                 scope["session"] = {}
+         else:
+             scope["session"] = {}
+ 
++        if self.idle_timeout is not None and not scope["session"] and not session_was_cleared:
++            scope["session"]["_last_activity"] = int(time.time())
++
+         async def send_wrapper(message: Message) -> None:
+             if message["type"] == "http.response.start":
+                 if scope["session"]:

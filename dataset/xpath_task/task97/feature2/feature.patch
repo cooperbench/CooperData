@@ -1,0 +1,75 @@
+diff --git a/func.go b/func.go
+index 65386f0..b6224b2 100644
+--- a/func.go
++++ b/func.go
+@@ -86,45 +86,54 @@ func countFunc(q query, t iterator) interface{} {
+ 	return float64(count)
+ }
+ 
++
++func convertStringToNumber(s string) float64 {
++	s = strings.TrimSpace(s)
++	if v, err := strconv.ParseFloat(s, 64); err == nil {
++		return v
++	}
++	return math.NaN()
++}
++
+ // sumFunc is a XPath Node Set functions sum(node-set).
+ func sumFunc(q query, t iterator) interface{} {
+ 	var sum float64
+ 	switch typ := functionArgs(q).Evaluate(t).(type) {
+ 	case query:
+ 		for node := typ.Select(t); node != nil; node = typ.Select(t) {
+-			if v, err := strconv.ParseFloat(node.Value(), 64); err == nil {
+-				sum += v
++			v := convertStringToNumber(node.Value())
++			if math.IsNaN(v) {
++				return math.NaN()
+ 			}
++			sum += v
+ 		}
+ 	case float64:
+ 		sum = typ
+ 	case string:
+-		v, err := strconv.ParseFloat(typ, 64)
+-		if err != nil {
++		v := convertStringToNumber(typ)
++		if math.IsNaN(v) {
+ 			panic(errors.New("sum() function argument type must be a node-set or number"))
+ 		}
+ 		sum = v
++	default:
++		return math.NaN()
+ 	}
+ 	return sum
+ }
+ 
+ func asNumber(t iterator, o interface{}) float64 {
+ 	switch typ := o.(type) {
+-	case query:
+-		node := typ.Select(t)
+-		if node == nil {
+-			return float64(0)
+-		}
+-		if v, err := strconv.ParseFloat(node.Value(), 64); err == nil {
+-			return v
+-		}
+ 	case float64:
+ 		return typ
+-	case string:
+-		v, err := strconv.ParseFloat(typ, 64)
+-		if err == nil {
+-			return v
++	case bool:
++		if typ {
++			return 1
+ 		}
++		return 0
++	case string:
++		return convertStringToNumber(typ)
++	case query:
++		return convertStringToNumber(asString(t, typ))
+ 	}
+ 	return math.NaN()
+ }

@@ -1,0 +1,54 @@
+diff --git a/utils.go b/utils.go
+index 971e943..7e69cc3 100644
+--- a/utils.go
++++ b/utils.go
+@@ -7,6 +7,7 @@ package gin
+ import (
+ 	"encoding/xml"
+ 	"math"
++	"net"
+ 	"net/http"
+ 	"os"
+ 	"path"
+@@ -19,6 +20,41 @@ import (
+ // BindKey indicates a default bind key.
+ const BindKey = "_gin-gonic/gin/bindkey"
+ 
++var interfaceAddrs = net.InterfaceAddrs
++
++// LocalIPsIPv4Only when set to true, GetLocalIPs will only return IPv4 addresses.
++var LocalIPsIPv4Only = false
++
++// GetLocalIPs returns a list of all non-loopback IP addresses for the machine.
++func GetLocalIPs() ([]string, error) {
++	var ips []string
++	addrs, err := interfaceAddrs()
++	if err != nil {
++		return nil, err
++	}
++	for _, addr := range addrs {
++		var ip net.IP
++		switch v := addr.(type) {
++		case *net.IPNet:
++			ip = v.IP
++		case *net.IPAddr:
++			ip = v.IP
++		}
++		if ip == nil {
++			continue
++		}
++		ipStr := ip.String()
++		if ipStr == "127.0.0.1" || ipStr == "::1" {
++			continue
++		}
++		if LocalIPsIPv4Only && ip.To4() == nil {
++			continue
++		}
++		ips = append(ips, ipStr)
++	}
++	return ips, nil
++}
++
+ // Bind is a helper function for given interface object and returns a Gin middleware.
+ func Bind(val any) HandlerFunc {
+ 	value := reflect.ValueOf(val)

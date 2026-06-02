@@ -1,0 +1,31 @@
+diff --git a/tests/test_arrow.py b/tests/test_arrow.py
+index 38d5000a..5cd12c82 100644
+--- a/tests/test_arrow.py
++++ b/tests/test_arrow.py
+@@ -2295,8 +2295,8 @@ def test_empty_granularity_list(self):
+             arw.humanize(later, granularity=[])
+ 
+     # Bulgarian is an example of a language that overrides _format_timeframe
+-    # Applicabale to all locales. Note: Contributors need to make sure
+-    # that if they override describe or describe_mutli, that delta
++    # Applicable to all locales. Note: Contributors need to make sure
++    # that if they override describe or describe_multi, that delta
+     # is truncated on call
+ 
+     def test_no_floats(self):
+diff --git a/tests/test_parser.py b/tests/test_parser.py
+index e92d30c1..bdcc1026 100644
+--- a/tests/test_parser.py
++++ b/tests/test_parser.py
+@@ -917,9 +917,9 @@ def test_timestamp_milli(self):
+ 
+     def test_time(self):
+         time_re = parser.DateTimeParser._TIME_RE
+-        time_seperators = [":", ""]
++        time_separators = [":", ""]
+ 
+-        for sep in time_seperators:
++        for sep in time_separators:
+             assert time_re.findall("12") == [("12", "", "", "", "")]
+             assert time_re.findall(f"12{sep}35") == [("12", "35", "", "", "")]
+             assert time_re.findall("12{sep}35{sep}46".format(sep=sep)) == [

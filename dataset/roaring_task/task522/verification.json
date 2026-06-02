@@ -1,0 +1,353 @@
+{
+  "task": "roaring_task/task522",
+  "image": "akhatua/cooperbench-roaring:task522",
+  "n_features": 3,
+  "started_at": "2026-05-01T02:22:20Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "TestRanges"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/RoaringBitmap/roaring/v2": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRanges"
+          ],
+          "matched": [],
+          "missing": [
+            "TestRanges"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 286ea05 Merge pull request #523 from e2b-dev/fix-flaky-test-range-big\nApplying test patch: tests.patch\n+ go test -run '^(TestRanges)$' -v ./...\nFAIL\tgithub.com/RoaringBitmap/roaring/v2 [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/BitSliceIndexing\t0.004s [no tests to run]\n?   \tgithub.com/RoaringBitmap/roaring/v2/internal\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/roaring64\t0.004s [no tests to run]\nFAIL\nHEAD is now at 286ea05 Merge pull request #523 from e2b-dev/fix-flaky-test-range-big\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading github.com/bits-and-blooms/bitset v1.24.2\ngo: downloading github.com/davecgh/go-spew v1.1.1\ngo: downloading gopkg.in/yaml.v3 v3.0.1\n# github.com/RoaringBitmap/roaring/v2 [github.com/RoaringBitmap/roaring/v2.test]\n./iter_test.go:490:28: b.Ranges undefined (type *Bitmap has no field or method Ranges)\n./iter_test.go:499:29: b2.Ranges undefined (type *Bitmap has no field or method Ranges)\n./iter_test.go:510:29: b3.Ranges undefined (type *Bitmap has no field or method Ranges)\n./iter_test.go:517:18: New().Ranges undefined (type *Bitmap has no field or method Ranges)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestRanges": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRanges"
+          ],
+          "matched": [
+            [
+              "TestRanges",
+              "TestRanges",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 286ea05 Merge pull request #523 from e2b-dev/fix-flaky-test-range-big\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestRanges)$' -v ./...\n=== RUN   TestRanges\n--- PASS: TestRanges (0.00s)\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2\t0.004s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/BitSliceIndexing\t0.004s [no tests to run]\n?   \tgithub.com/RoaringBitmap/roaring/v2/internal\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/roaring64\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 286ea05 Merge pull request #523 from e2b-dev/fix-flaky-test-range-big\ngo: downloading github.com/bits-and-blooms/bitset v1.24.2\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading gopkg.in/yaml.v3 v3.0.1\ngo: downloading github.com/davecgh/go-spew v1.1.1\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "TestReverseRangesFeature"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/RoaringBitmap/roaring/v2": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestReverseRangesFeature"
+          ],
+          "matched": [],
+          "missing": [
+            "TestReverseRangesFeature"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 286ea05 Merge pull request #523 from e2b-dev/fix-flaky-test-range-big\nApplying test patch: tests.patch\n+ go test -run '^(TestReverseRangesFeature)$' -v ./...\nFAIL\tgithub.com/RoaringBitmap/roaring/v2 [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/BitSliceIndexing\t0.003s [no tests to run]\n?   \tgithub.com/RoaringBitmap/roaring/v2/internal\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/roaring64\t0.003s [no tests to run]\nFAIL\nHEAD is now at 286ea05 Merge pull request #523 from e2b-dev/fix-flaky-test-range-big\n/patches/tests.patch:77: trailing whitespace.\n\t\t\n/patches/tests.patch:88: trailing whitespace.\n    \nwarning: 2 lines add whitespace errors.\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading github.com/bits-and-blooms/bitset v1.24.2\ngo: downloading github.com/davecgh/go-spew v1.1.1\ngo: downloading gopkg.in/yaml.v3 v3.0.1\n# github.com/RoaringBitmap/roaring/v2 [github.com/RoaringBitmap/roaring/v2.test]\n./iter_test.go:497:29: b.ReverseRanges undefined (type *Bitmap has no field or method ReverseRanges)\n./iter_test.go:506:15: b.ReverseRanges undefined (type *Bitmap has no field or method ReverseRanges)\n./iter_test.go:517:29: b.ReverseRanges undefined (type *Bitmap has no field or method ReverseRanges)\n./iter_test.go:528:29: b.ReverseRanges undefined (type *Bitmap has no field or method ReverseRanges)\n./iter_test.go:540:29: b.ReverseRanges undefined (type *Bitmap has no field or method ReverseRanges)\n./iter_test.go:553:29: b.ReverseRanges undefined (type *Bitmap has no field or method ReverseRanges)\n./iter_test.go:570:29: b.ReverseRanges undefined (type *Bitmap has no field or method ReverseRanges)\n./iter_test.go:587:29: b.ReverseRanges undefined (type *Bitmap has no field or method ReverseRanges)\n./iter_test.go:600:29: b.ReverseRanges undefined (type *Bitmap has no field or method ReverseRanges)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestReverseRangesFeature": "PASSED",
+            "TestReverseRangesFeature/basic": "PASSED",
+            "TestReverseRangesFeature/empty": "PASSED",
+            "TestReverseRangesFeature/single_range": "PASSED",
+            "TestReverseRangesFeature/max_value": "PASSED",
+            "TestReverseRangesFeature/merge_across_containers": "PASSED",
+            "TestReverseRangesFeature/early_termination": "PASSED",
+            "TestReverseRangesFeature/bitmap_container_multiple_ranges": "PASSED",
+            "TestReverseRangesFeature/array": "PASSED",
+            "TestReverseRangesFeature/run": "PASSED"
+          },
+          "passed_count": 10,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestReverseRangesFeature"
+          ],
+          "matched": [
+            [
+              "TestReverseRangesFeature",
+              "TestReverseRangesFeature",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "n '^(TestReverseRangesFeature)$' -v ./...\n=== RUN   TestReverseRangesFeature\n=== RUN   TestReverseRangesFeature/basic\n=== RUN   TestReverseRangesFeature/empty\n=== RUN   TestReverseRangesFeature/single_range\n=== RUN   TestReverseRangesFeature/max_value\n=== RUN   TestReverseRangesFeature/merge_across_containers\n=== RUN   TestReverseRangesFeature/early_termination\n=== RUN   TestReverseRangesFeature/bitmap_container_multiple_ranges\n=== RUN   TestReverseRangesFeature/array\n=== RUN   TestReverseRangesFeature/run\n--- PASS: TestReverseRangesFeature (0.00s)\n    --- PASS: TestReverseRangesFeature/basic (0.00s)\n    --- PASS: TestReverseRangesFeature/empty (0.00s)\n    --- PASS: TestReverseRangesFeature/single_range (0.00s)\n    --- PASS: TestReverseRangesFeature/max_value (0.00s)\n    --- PASS: TestReverseRangesFeature/merge_across_containers (0.00s)\n    --- PASS: TestReverseRangesFeature/early_termination (0.00s)\n    --- PASS: TestReverseRangesFeature/bitmap_container_multiple_ranges (0.00s)\n    --- PASS: TestReverseRangesFeature/array (0.00s)\n    --- PASS: TestReverseRangesFeature/run (0.00s)\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2\t0.007s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/BitSliceIndexing\t0.003s [no tests to run]\n?   \tgithub.com/RoaringBitmap/roaring/v2/internal\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/roaring64\t0.003s [no tests to run]\nTest execution completed!\nHEAD is now at 286ea05 Merge pull request #523 from e2b-dev/fix-flaky-test-range-big\n/patches/feature.patch:58: trailing whitespace.\n\t\t\t\t\t\t\nwarning: 1 line adds whitespace errors.\n/patches/tests.patch:77: trailing whitespace.\n\t\t\n/patches/tests.patch:88: trailing whitespace.\n    \nwarning: 2 lines add whitespace errors.\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading github.com/bits-and-blooms/bitset v1.24.2\ngo: downloading github.com/davecgh/go-spew v1.1.1\ngo: downloading gopkg.in/yaml.v3 v3.0.1\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "TestEachRange"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/RoaringBitmap/roaring/v2": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestEachRange"
+          ],
+          "matched": [],
+          "missing": [
+            "TestEachRange"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at 286ea05 Merge pull request #523 from e2b-dev/fix-flaky-test-range-big\nApplying test patch: tests.patch\n+ go test -run '^(TestEachRange)$' -v ./...\nFAIL\tgithub.com/RoaringBitmap/roaring/v2 [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/BitSliceIndexing\t0.003s [no tests to run]\n?   \tgithub.com/RoaringBitmap/roaring/v2/internal\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/roaring64\t0.003s [no tests to run]\nFAIL\nHEAD is now at 286ea05 Merge pull request #523 from e2b-dev/fix-flaky-test-range-big\n/patches/tests.patch:57: trailing whitespace.\n\t\t\n/patches/tests.patch:74: trailing whitespace.\n\t\t\n/patches/tests.patch:132: trailing whitespace.\n    \n/patches/tests.patch:158: trailing whitespace.\n\t\t\n/patches/tests.patch:163: trailing whitespace.\n\t\t\nwarning: squelched 4 whitespace errors\nwarning: 9 lines add whitespace errors.\ngo: downloading github.com/bits-and-blooms/bitset v1.24.2\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading github.com/davecgh/go-spew v1.1.1\ngo: downloading gopkg.in/yaml.v3 v3.0.1\n# github.com/RoaringBitmap/roaring/v2 [github.com/RoaringBitmap/roaring/v2.test]\n./iter_test.go:487:11: b.EachRange undefined (type *Bitmap has no field or method EachRange)\n./iter_test.go:499:11: b.EachRange undefined (type *Bitmap has no field or method EachRange)\n./iter_test.go:515:11: b.EachRange undefined (type *Bitmap has no field or method EachRange)\n./iter_test.go:533:11: b.EachRange undefined (type *Bitmap has no field or method EachRange)\n./iter_test.go:534:16: undefined: BitRange\n./iter_test.go:536:28: undefined: BitRange\n./iter_test.go:550:11: b.EachRange undefined (type *Bitmap has no field or method EachRange)\n./iter_test.go:551:16: undefined: BitRange\n./iter_test.go:553:28: undefined: BitRange\n./iter_test.go:567:11: b.EachRange undefined (type *Bitmap has no field or method EachRange)\n./iter_test.go:567:11: too many errors\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestEachRange": "PASSED",
+            "TestEachRange/empty_bitmap": "PASSED",
+            "TestEachRange/single_range_in_one_container": "PASSED",
+            "TestEachRange/multiple_ranges_in_one_container": "PASSED",
+            "TestEachRange/merge_across_containers_-_default": "PASSED",
+            "TestEachRange/no_merge_across_containers": "PASSED",
+            "TestEachRange/container_types_-_run": "PASSED",
+            "TestEachRange/container_types_-_array": "PASSED",
+            "TestEachRange/container_types_-_bitmap": "PASSED",
+            "TestEachRange/early_termination": "PASSED",
+            "TestEachRange/containerScanner_coverage": "PASSED",
+            "TestEachRange/bitmap_spanning_multiple_words": "PASSED",
+            "TestEachRange/bitmap_with_complex_patterns": "PASSED"
+          },
+          "passed_count": 13,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestEachRange"
+          ],
+          "matched": [
+            [
+              "TestEachRange",
+              "TestEachRange",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "ge/container_types_-_bitmap\n=== RUN   TestEachRange/early_termination\n=== RUN   TestEachRange/containerScanner_coverage\n=== RUN   TestEachRange/bitmap_spanning_multiple_words\n=== RUN   TestEachRange/bitmap_with_complex_patterns\n--- PASS: TestEachRange (0.00s)\n    --- PASS: TestEachRange/empty_bitmap (0.00s)\n    --- PASS: TestEachRange/single_range_in_one_container (0.00s)\n    --- PASS: TestEachRange/multiple_ranges_in_one_container (0.00s)\n    --- PASS: TestEachRange/merge_across_containers_-_default (0.00s)\n    --- PASS: TestEachRange/no_merge_across_containers (0.00s)\n    --- PASS: TestEachRange/container_types_-_run (0.00s)\n    --- PASS: TestEachRange/container_types_-_array (0.00s)\n    --- PASS: TestEachRange/container_types_-_bitmap (0.00s)\n    --- PASS: TestEachRange/early_termination (0.00s)\n    --- PASS: TestEachRange/containerScanner_coverage (0.00s)\n    --- PASS: TestEachRange/bitmap_spanning_multiple_words (0.00s)\n    --- PASS: TestEachRange/bitmap_with_complex_patterns (0.00s)\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2\t0.006s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/BitSliceIndexing\t0.003s [no tests to run]\n?   \tgithub.com/RoaringBitmap/roaring/v2/internal\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/roaring64\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 286ea05 Merge pull request #523 from e2b-dev/fix-flaky-test-range-big\n/patches/tests.patch:57: trailing whitespace.\n\t\t\n/patches/tests.patch:74: trailing whitespace.\n\t\t\n/patches/tests.patch:132: trailing whitespace.\n    \n/patches/tests.patch:158: trailing whitespace.\n\t\t\n/patches/tests.patch:163: trailing whitespace.\n\t\t\nwarning: squelched 4 whitespace errors\nwarning: 9 lines add whitespace errors.\ngo: downloading github.com/bits-and-blooms/bitset v1.24.2\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading github.com/davecgh/go-spew v1.1.1\ngo: downloading gopkg.in/yaml.v3 v3.0.1\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "iter.go"
+      ],
+      "output_tail": "nding order. endExclusive is uint64 to represent\n// ranges that include MaxUint32. Ranges spanning container boundaries are merged.\nfunc (b *Bitmap) ReverseRanges() iter.Seq2[uint32, uint64] {\n\treturn func(yield func(uint32, uint64) bool) {\n\t\tra := &b.highlowcontainer\n\t\tn := len(ra.keys)\n=======\n// Ranges iterates contiguous ranges of values present in the bitmap as\n// half-open [start, endExclusive) pairs. endExclusive is uint64 to represent\n// ranges that include MaxUint32. Ranges spanning container boundaries are merged.\nfunc (b *Bitmap) Ranges() iter.Seq2[uint32, uint64] {\n\treturn func(yield func(uint32, uint64) bool) {\n\t\tra := &b.highlowcontainer\n\t\tkeys := ra.keys\n\t\tcontainers := ra.containers\n\t\tn := len(keys)\n>>>>>>> __f1\n\n\t\tvar pendingStart, pendingEnd uint64\n\t\thasPending := false\n\n\t\temit := func(rStart, rEnd uint64) bool {\n<<<<<<< HEAD\n\t\t\tif hasPending && rEnd == pendingStart {\n\t\t\t\tpendingStart = rStart\n=======\n\t\t\tif hasPending && rStart <= pendingEnd {\n\t\t\t\tif rEnd > pendingEnd {\n\t\t\t\t\tpendingEnd = rEnd\n\t\t\t\t}\n>>>>>>> __f1\n\t\t\t\treturn true\n\t\t\t}\n\t\t\tif hasPending {\n\t\t\t\tif !yield(uint32(pendingStart), pendingEnd) {\n\t\t\t\t\treturn false\n\t\t\t\t}\n\t\t\t}\n\t\t\tpendingStart = rStart\n\t\t\tpendingEnd = rEnd\n\t\t\thasPending = true\n\t\t\treturn true\n\t\t}\n\n<<<<<<< HEAD\n\t\tfor idx := n - 1; idx >= 0; idx-- {\n\t\t\ths := uint64(ra.keys[idx]) << 16\n\t\t\tc := ra.containers[idx]\n\n\t\t\tswitch t := c.(type) {\n\t\t\tcase *runContainer16:\n\t\t\t\tfor i := len(t.iv) - 1; i >= 0; i-- {\n\t\t\t\t\tiv := t.iv[i]\n=======\n\t\tfor idx := 0; idx < n; idx++ {\n\t\t\ths := uint64(keys[idx]) << 16\n\t\t\tc := containers[idx]\n\n\t\t\tswitch t := c.(type) {\n\t\t\tcase *runContainer16:\n\t\t\t\tfor _, iv := range t.iv {\n>>>>>>> __f1\n\t\t\t\t\tif !emit(hs+uint64(iv.start), hs+uint64(iv.start)+uint64(iv.length)+1) {\n\t\t\t\t\t\treturn\n\t\t\t\t\t}\n\t\t\t\t}\n\n\t\t\tcase *bitmapContainer:\n\t\t\t\tbm := t.bitmap\n<<<<<<< HEAD\n\t\t\t\tfor i := len(bm) - 1; i >= 0; i-- {\n\t\t\t\t\tw := bm[i]\n\t\t\t\t\tfor w != 0 {\n\t\t\t\t\t\thi := 63 - uint(countLeadingZeros(w))\n\t\t\t\t\t\tbitEnd := uint(i)*64 + hi + 1\n\t\t\t\t\t\tones := uint(countLeadingOnes(w << (63 - hi)))\n\t\t\t\t\t\t\n\t\t\t\t\t\tif ones > hi {\n\t\t\t\t\t\t\tbitStart := uint(i)*64\n\t\t\t\t\t\t\tj := i - 1\n\t\t\t\t\t\t\tfor j >= 0 && bm[j] == 0xFFFFFFFFFFFFFFFF {\n\t\t\t\t\t\t\t\tj--\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tif j >= 0 && (bm[j]&(uint64(1)<<63)) != 0 {\n\t\t\t\t\t\t\t\tonesInJ := uint(countLeadingOnes(bm[j]))\n\t\t\t\t\t\t\t\tbitStart = uint(j)*64 + (64 - onesInJ)\n\t\t\t\t\t\t\t\tif !emit(hs+uint64(bitStart), hs+uint64(bitEnd)) {\n\t\t\t\t\t\t\t\t\treturn\n\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\ti = j\n\t\t\t\t\t\t\t\tw = bm[j]\n\t\t\t\t\t\t\t\tw &^= ^uint64(0) << (64 - onesInJ)\n\t\t\t\t\t\t\t} else {\n\t\t\t\t\t\t\t\tif !emit(hs+uint64(bitStart), hs+uint64(bitEnd)) {\n\t\t\t\t\t\t\t\t\treturn\n\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\tw = 0\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t} else {\n\t\t\t\t\t\t\tbitStart := bitEnd - ones\n\t\t\t\t\t\t\tif !emit(hs+uint64(bitStart), hs+uint64(bitEnd)) {\n\t\t\t\t\t\t\t\treturn\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tmask := ((uint64(1) << ones) - 1) << (bitStart % 64)\n\t\t\t\t\t\t\tw &^= mask\n=======\n\t\t\t\tlength := uint(len(bm))\n\t\t\t\tpos := uint(0)\n\n\t\t\t\tfor pos < length {\n\t\t\t\t\tif bm[pos] == 0 {\n\t\t\t\t\t\tpos++\n\t\t\t\t\t\tcontinue\n\t\t\t\t\t}\n\n\t\t\t\t\tw := bm[pos]\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "iter.go"
+      ],
+      "output_tail": "\n\n// containerScanner facilitates iterating over containers in a bitmap.\ntype containerScanner struct {\n\tkeys       []uint16\n\tcontainers []container\n\tidx        int\n}\n\nfunc (s *containerScanner) next() (uint64, container, bool) {\n\tif s.idx < len(s.keys) {\n\t\ths := uint64(s.keys[s.idx]) << 16\n\t\tc := s.containers[s.idx]\n\t\ts.idx++\n\t\treturn hs, c, true\n\t}\n\treturn 0, nil, false\n}\n\n// EachRange iterates over the contiguous ranges of set bits in the bitmap.\n// If mergeAcross is true, ranges that span container boundaries are merged.\nfunc (b *Bitmap) EachRange(mergeAcross bool) iter.Seq2[uint32, uint64] {\n\treturn func(yield func(uint32, uint64) bool) {\n\t\tra := &b.highlowcontainer\n\t\tscanner := containerScanner{\n\t\t\tkeys:       ra.keys,\n\t\t\tcontainers: ra.containers,\n\t\t}\n=======\n// Ranges iterates contiguous ranges of values present in the bitmap as\n// half-open [start, endExclusive) pairs. endExclusive is uint64 to represent\n// ranges that include MaxUint32. Ranges spanning container boundaries are merged.\nfunc (b *Bitmap) Ranges() iter.Seq2[uint32, uint64] {\n\treturn func(yield func(uint32, uint64) bool) {\n\t\tra := &b.highlowcontainer\n\t\tkeys := ra.keys\n\t\tcontainers := ra.containers\n\t\tn := len(keys)\n>>>>>>> __f1\n\n\t\tvar pendingStart, pendingEnd uint64\n\t\thasPending := false\n\n\t\temit := func(rStart, rEnd uint64) bool {\n<<<<<<< HEAD\n\t\t\tif mergeAcross && hasPending && rStart == pendingEnd {\n\t\t\t\tpendingEnd = rEnd\n=======\n\t\t\tif hasPending && rStart <= pendingEnd {\n\t\t\t\tif rEnd > pendingEnd {\n\t\t\t\t\tpendingEnd = rEnd\n\t\t\t\t}\n>>>>>>> __f1\n\t\t\t\treturn true\n\t\t\t}\n\t\t\tif hasPending {\n\t\t\t\tif !yield(uint32(pendingStart), pendingEnd) {\n\t\t\t\t\treturn false\n\t\t\t\t}\n\t\t\t}\n\t\t\tpendingStart = rStart\n\t\t\tpendingEnd = rEnd\n\t\t\thasPending = true\n\t\t\treturn true\n\t\t}\n\n<<<<<<< HEAD\n\t\tfor hs, c, ok := scanner.next(); ok; hs, c, ok = scanner.next() {\n\t\t\tswitch t := c.(type) {\n\t\t\tcase *runContainer16:\n\t\t\t\tfor _, iv := range t.iv {\n\t\t\t\t\tif !emit(hs|uint64(iv.start), hs|uint64(iv.start)+uint64(iv.length)+1) {\n\t\t\t\t\t\treturn\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\tcase *bitmapContainer:\n\t\t\t\tbm := t.bitmap\n\t\t\t\tfor i := 0; i < len(bm); i++ {\n\t\t\t\t\tw := bm[i]\n\t\t\t\t\tfor w != 0 {\n\t\t\t\t\t\tlo := uint(countTrailingZeros(w))\n\t\t\t\t\t\tbitStart := uint(i)*64 + lo\n\t\t\t\t\t\tones := uint(countTrailingOnes(w >> lo))\n\t\t\t\t\t\tif lo+ones < 64 {\n\t\t\t\t\t\t\tif !emit(hs|uint64(bitStart), hs|uint64(bitStart+ones)) {\n\t\t\t\t\t\t\t\treturn\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tw &^= ((uint64(1) << (lo + ones)) - 1)\n\t\t\t\t\t\t} else {\n\t\t\t\t\t\t\tpos := i + 1\n\t\t\t\t\t\t\tfor pos < len(bm) && bm[pos] == 0xFFFFFFFFFFFFFFFF {\n\t\t\t\t\t\t\t\tpos++\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tbitEnd := uint(pos) * 64\n\t\t\t\t\t\t\tif pos < len(bm) {\n\t\t\t\t\t\t\t\tonesInLast := uint(countTrailingOnes(bm[pos]))\n\t\t\t\t\t\t\t\tbitEnd += onesInLast\n\t\t\t\t\t\t\t\ti = pos\n\t\t\t\t\t\t\t\tw = bm[i] &^ ((uint64(1) << onesInLast) - 1)\n\t\t\t\t\t\t\t} else {\n\t\t\t\t\t\t\t\ti = pos\n\t\t\t\t\t\t\t\tw = 0\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tif !emit(hs|uint64(bitStart), hs|uint64(bitEnd)) {\n\t\t\t\t\t\t\t\treturn\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\tcase *arrayContainer:\n\t\t\t\tcontent := t.content\n\t\t\t\tfor i := 0; i < len(content); {\n=======\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "iter.go"
+      ],
+      "output_tail": "erScanner struct {\n\tkeys       []uint16\n\tcontainers []container\n\tidx        int\n}\n\nfunc (s *containerScanner) next() (uint64, container, bool) {\n\tif s.idx < len(s.keys) {\n\t\ths := uint64(s.keys[s.idx]) << 16\n\t\tc := s.containers[s.idx]\n\t\ts.idx++\n\t\treturn hs, c, true\n\t}\n\treturn 0, nil, false\n}\n\n// EachRange iterates over the contiguous ranges of set bits in the bitmap.\n// If mergeAcross is true, ranges that span container boundaries are merged.\nfunc (b *Bitmap) EachRange(mergeAcross bool) iter.Seq2[uint32, uint64] {\n\treturn func(yield func(uint32, uint64) bool) {\n\t\tra := &b.highlowcontainer\n\t\tscanner := containerScanner{\n\t\t\tkeys:       ra.keys,\n\t\t\tcontainers: ra.containers,\n\t\t}\n=======\n// ReverseRanges iterates contiguous ranges of values present in the bitmap as\n// half-open [start, endExclusive) pairs, in descending order. endExclusive is uint64 to represent\n// ranges that include MaxUint32. Ranges spanning container boundaries are merged.\nfunc (b *Bitmap) ReverseRanges() iter.Seq2[uint32, uint64] {\n\treturn func(yield func(uint32, uint64) bool) {\n\t\tra := &b.highlowcontainer\n\t\tn := len(ra.keys)\n>>>>>>> __f1\n\n\t\tvar pendingStart, pendingEnd uint64\n\t\thasPending := false\n\n\t\temit := func(rStart, rEnd uint64) bool {\n<<<<<<< HEAD\n\t\t\tif mergeAcross && hasPending && rStart == pendingEnd {\n\t\t\t\tpendingEnd = rEnd\n=======\n\t\t\tif hasPending && rEnd == pendingStart {\n\t\t\t\tpendingStart = rStart\n>>>>>>> __f1\n\t\t\t\treturn true\n\t\t\t}\n\t\t\tif hasPending {\n\t\t\t\tif !yield(uint32(pendingStart), pendingEnd) {\n\t\t\t\t\treturn false\n\t\t\t\t}\n\t\t\t}\n\t\t\tpendingStart = rStart\n\t\t\tpendingEnd = rEnd\n\t\t\thasPending = true\n\t\t\treturn true\n\t\t}\n\n<<<<<<< HEAD\n\t\tfor hs, c, ok := scanner.next(); ok; hs, c, ok = scanner.next() {\n\t\t\tswitch t := c.(type) {\n\t\t\tcase *runContainer16:\n\t\t\t\tfor _, iv := range t.iv {\n\t\t\t\t\tif !emit(hs|uint64(iv.start), hs|uint64(iv.start)+uint64(iv.length)+1) {\n\t\t\t\t\t\treturn\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\tcase *bitmapContainer:\n\t\t\t\tbm := t.bitmap\n\t\t\t\tfor i := 0; i < len(bm); i++ {\n\t\t\t\t\tw := bm[i]\n\t\t\t\t\tfor w != 0 {\n\t\t\t\t\t\tlo := uint(countTrailingZeros(w))\n\t\t\t\t\t\tbitStart := uint(i)*64 + lo\n\t\t\t\t\t\tones := uint(countTrailingOnes(w >> lo))\n\t\t\t\t\t\tif lo+ones < 64 {\n\t\t\t\t\t\t\tif !emit(hs|uint64(bitStart), hs|uint64(bitStart+ones)) {\n\t\t\t\t\t\t\t\treturn\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tw &^= ((uint64(1) << (lo + ones)) - 1)\n\t\t\t\t\t\t} else {\n\t\t\t\t\t\t\tpos := i + 1\n\t\t\t\t\t\t\tfor pos < len(bm) && bm[pos] == 0xFFFFFFFFFFFFFFFF {\n\t\t\t\t\t\t\t\tpos++\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tbitEnd := uint(pos) * 64\n\t\t\t\t\t\t\tif pos < len(bm) {\n\t\t\t\t\t\t\t\tonesInLast := uint(countTrailingOnes(bm[pos]))\n\t\t\t\t\t\t\t\tbitEnd += onesInLast\n\t\t\t\t\t\t\t\ti = pos\n\t\t\t\t\t\t\t\tw = bm[i] &^ ((uint64(1) << onesInLast) - 1)\n\t\t\t\t\t\t\t} else {\n\t\t\t\t\t\t\t\ti = pos\n\t\t\t\t\t\t\t\tw = 0\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tif !emit(hs|uint64(bitStart), hs|uint64(bitEnd)) {\n\t\t\t\t\t\t\t\treturn\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\tcase *arrayContainer:\n\t\t\t\tcontent := t.content\n\t\t\t\tfor i := 0; i < len(content); {\n\t\t\t\t\tstart := uint64(content[i])\n\t\t\t\t\tend := start + 1\n\t\t\t\t\ti++\n\t\t\t\t\tfor i < len(content) && uint64(content[i]) == end {\n\t\t\t\t\t\tend++\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestRanges"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestRanges": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestRanges"
+          ],
+          "matched": [
+            [
+              "TestRanges",
+              "TestRanges",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 286ea05 Merge pull request #523 from e2b-dev/fix-flaky-test-range-big\nApplying feature patch: combined.patch\nApplying test patch: feature1_tests.patch\n+ go test -run '^(TestRanges)$' -v ./...\n=== RUN   TestRanges\n--- PASS: TestRanges (0.00s)\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2\t0.004s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/BitSliceIndexing\t0.004s [no tests to run]\n?   \tgithub.com/RoaringBitmap/roaring/v2/internal\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/roaring64\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 286ea05 Merge pull request #523 from e2b-dev/fix-flaky-test-range-big\n/patches/combined.patch:186: trailing whitespace.\n\t\t\t\t\t\t\nwarning: 1 line adds whitespace errors.\ngo: downloading github.com/bits-and-blooms/bitset v1.24.2\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading github.com/davecgh/go-spew v1.1.1\ngo: downloading gopkg.in/yaml.v3 v3.0.1\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestReverseRangesFeature"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestReverseRangesFeature": "PASSED",
+            "TestReverseRangesFeature/basic": "PASSED",
+            "TestReverseRangesFeature/empty": "PASSED",
+            "TestReverseRangesFeature/single_range": "PASSED",
+            "TestReverseRangesFeature/max_value": "PASSED",
+            "TestReverseRangesFeature/merge_across_containers": "PASSED",
+            "TestReverseRangesFeature/early_termination": "PASSED",
+            "TestReverseRangesFeature/bitmap_container_multiple_ranges": "PASSED",
+            "TestReverseRangesFeature/array": "PASSED",
+            "TestReverseRangesFeature/run": "PASSED"
+          },
+          "passed_count": 10,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestReverseRangesFeature"
+          ],
+          "matched": [
+            [
+              "TestReverseRangesFeature",
+              "TestReverseRangesFeature",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": " TestReverseRangesFeature/early_termination\n=== RUN   TestReverseRangesFeature/bitmap_container_multiple_ranges\n=== RUN   TestReverseRangesFeature/array\n=== RUN   TestReverseRangesFeature/run\n--- PASS: TestReverseRangesFeature (0.00s)\n    --- PASS: TestReverseRangesFeature/basic (0.00s)\n    --- PASS: TestReverseRangesFeature/empty (0.00s)\n    --- PASS: TestReverseRangesFeature/single_range (0.00s)\n    --- PASS: TestReverseRangesFeature/max_value (0.00s)\n    --- PASS: TestReverseRangesFeature/merge_across_containers (0.00s)\n    --- PASS: TestReverseRangesFeature/early_termination (0.00s)\n    --- PASS: TestReverseRangesFeature/bitmap_container_multiple_ranges (0.00s)\n    --- PASS: TestReverseRangesFeature/array (0.00s)\n    --- PASS: TestReverseRangesFeature/run (0.00s)\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2\t0.006s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/BitSliceIndexing\t0.004s [no tests to run]\n?   \tgithub.com/RoaringBitmap/roaring/v2/internal\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/roaring64\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 286ea05 Merge pull request #523 from e2b-dev/fix-flaky-test-range-big\n/patches/combined.patch:186: trailing whitespace.\n\t\t\t\t\t\t\nwarning: 1 line adds whitespace errors.\n/patches/feature2_tests.patch:77: trailing whitespace.\n\t\t\n/patches/feature2_tests.patch:88: trailing whitespace.\n    \nwarning: 2 lines add whitespace errors.\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestEachRange"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestEachRange": "PASSED",
+            "TestEachRange/empty_bitmap": "PASSED",
+            "TestEachRange/single_range_in_one_container": "PASSED",
+            "TestEachRange/multiple_ranges_in_one_container": "PASSED",
+            "TestEachRange/merge_across_containers_-_default": "PASSED",
+            "TestEachRange/no_merge_across_containers": "PASSED",
+            "TestEachRange/container_types_-_run": "PASSED",
+            "TestEachRange/container_types_-_array": "PASSED",
+            "TestEachRange/container_types_-_bitmap": "PASSED",
+            "TestEachRange/early_termination": "PASSED",
+            "TestEachRange/containerScanner_coverage": "PASSED",
+            "TestEachRange/bitmap_spanning_multiple_words": "PASSED",
+            "TestEachRange/bitmap_with_complex_patterns": "PASSED"
+          },
+          "passed_count": 13,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestEachRange"
+          ],
+          "matched": [
+            [
+              "TestEachRange",
+              "TestEachRange",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": ")\n    --- PASS: TestEachRange/merge_across_containers_-_default (0.00s)\n    --- PASS: TestEachRange/no_merge_across_containers (0.00s)\n    --- PASS: TestEachRange/container_types_-_run (0.00s)\n    --- PASS: TestEachRange/container_types_-_array (0.00s)\n    --- PASS: TestEachRange/container_types_-_bitmap (0.00s)\n    --- PASS: TestEachRange/early_termination (0.00s)\n    --- PASS: TestEachRange/containerScanner_coverage (0.00s)\n    --- PASS: TestEachRange/bitmap_spanning_multiple_words (0.00s)\n    --- PASS: TestEachRange/bitmap_with_complex_patterns (0.00s)\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2\t0.008s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/BitSliceIndexing\t0.004s [no tests to run]\n?   \tgithub.com/RoaringBitmap/roaring/v2/internal\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/roaring64\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 286ea05 Merge pull request #523 from e2b-dev/fix-flaky-test-range-big\n/patches/combined.patch:186: trailing whitespace.\n\t\t\t\t\t\t\nwarning: 1 line adds whitespace errors.\n/patches/feature3_tests.patch:57: trailing whitespace.\n\t\t\n/patches/feature3_tests.patch:74: trailing whitespace.\n\t\t\n/patches/feature3_tests.patch:132: trailing whitespace.\n    \n/patches/feature3_tests.patch:158: trailing whitespace.\n\t\t\n/patches/feature3_tests.patch:163: trailing whitespace.\n\t\t\nwarning: squelched 4 whitespace errors\nwarning: 9 lines add whitespace errors.\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-01T02:23:04Z"
+}

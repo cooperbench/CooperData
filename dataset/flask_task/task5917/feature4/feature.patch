@@ -1,0 +1,50 @@
+diff --git a/src/flask/sansio/app.py b/src/flask/sansio/app.py
+index e069b908..f09b6134 100644
+--- a/src/flask/sansio/app.py
++++ b/src/flask/sansio/app.py
+@@ -605,6 +605,7 @@ class App(Scaffold):
+         endpoint: str | None = None,
+         view_func: ft.RouteCallable | None = None,
+         provide_automatic_options: bool | None = None,
++        exclude_methods: t.Iterable[str] | None = None,
+         **options: t.Any,
+     ) -> None:
+         if endpoint is None:
+@@ -624,6 +625,12 @@ class App(Scaffold):
+             )
+         methods = {item.upper() for item in methods}
+ 
++        if exclude_methods is None:
++            exclude_methods = getattr(view_func, "exclude_methods", None)
++
++        if exclude_methods is not None:
++            exclude_methods = {item.upper() for item in exclude_methods}
++
+         # Methods that should always be added
+         required_methods: set[str] = set(getattr(view_func, "required_methods", ()))
+ 
+@@ -646,6 +653,12 @@ class App(Scaffold):
+ 
+         rule_obj = self.url_rule_class(rule, methods=methods, **options)
+         rule_obj.provide_automatic_options = provide_automatic_options  # type: ignore[attr-defined]
++        if exclude_methods is not None:
++            for m in exclude_methods:
++                if m in rule_obj.methods:
++                    rule_obj.methods.remove(m)
++            if "OPTIONS" in exclude_methods:
++                rule_obj.provide_automatic_options = False  # type: ignore[attr-defined]
+ 
+         self.url_map.add(rule_obj)
+         if view_func is not None:
+diff --git a/src/flask/sansio/scaffold.py b/src/flask/sansio/scaffold.py
+index a04c38ad..57879e39 100644
+--- a/src/flask/sansio/scaffold.py
++++ b/src/flask/sansio/scaffold.py
+@@ -371,6 +371,7 @@ class Scaffold:
+         endpoint: str | None = None,
+         view_func: ft.RouteCallable | None = None,
+         provide_automatic_options: bool | None = None,
++        exclude_methods: t.Iterable[str] | None = None,
+         **options: t.Any,
+     ) -> None:
+         """Register a rule for routing incoming requests and building

@@ -1,0 +1,1780 @@
+{
+  "task": "arrow_task/task1222",
+  "image": "akhatua/cooperbench-arrow:task1222",
+  "n_features": 4,
+  "started_at": "2026-05-22T18:25:46Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "test_floor_week_start",
+        "test_ceil_week_start",
+        "test_floor_ceil_week_start_values",
+        "test_floor_ceil_week_start_backward_compatibility",
+        "test_floor_ceil_week_start_ignored_for_non_week_frames",
+        "test_floor_ceil_week_start_validation",
+        "test_span_inclusive_inclusive"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_arrow.py::TestTestArrowInit::test_init_bad_input": "PASSED",
+            "tests/test_arrow.py::TestTestArrowInit::test_init": "PASSED",
+            "tests/test_arrow.py::TestTestArrowInit::test_init_pytz_timezone": "PASSED",
+            "tests/test_arrow.py::TestTestArrowInit::test_init_zoneinfo_timezone": "PASSED",
+            "tests/test_arrow.py::TestTestArrowInit::test_init_dateutil_timezone": "PASSED",
+            "tests/test_arrow.py::TestTestArrowInit::test_init_with_fold": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_now": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_utcnow": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromtimestamp": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_utcfromtimestamp": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromdatetime": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromdatetime_dt_tzinfo": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromdatetime_tzinfo_arg": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromdate": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_strptime": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromordinal": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_repr": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_str": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_hash": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_format": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_bare_format": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_format_no_format_string": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_clone": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_base": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_week": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_quarter": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_dt_value": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_tzinfo": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_naive": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_timestamp": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_int_timestamp": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_float_timestamp": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_fold": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_ambiguous": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_imaginary": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_eq": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_ne": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_gt": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_ge": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_lt": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_le": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_add_timedelta": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_add_other": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_radd": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_sub_timedelta": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_sub_datetime": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_sub_arrow": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_sub_other": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_rsub_datetime": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_rsub_other": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_date": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_time": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_timetz": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_astimezone": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_utcoffset": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_dst": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_timetuple": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_utctimetuple": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_toordinal": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_weekday": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_isoweekday": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_isocalendar": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_isoformat": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_isoformat_timespec": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_simplejson": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_ctime": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_strftime": "PASSED",
+            "tests/test_arrow.py::TestArrowFalsePositiveDst::test_dst": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_to": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_to_pacific_then_utc": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_to_amsterdam_then_utc": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_to_israel_same_offset": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_anchorage_dst": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_chicago_fall": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_toronto_gap": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_sydney_gap": "PASSED",
+            "tests/test_arrow.py::TestArrowPickling::test_pickle_and_unpickle": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_not_attr": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_tzinfo": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_fold": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_fold_and_other": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_week": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_quarter": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_quarter_and_fold": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_other_kwargs": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_not_attr": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_negative": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_quarters_bug": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_positive_imaginary": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_negative_imaginary": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_with_imaginary_check": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_without_imaginary_check": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_kiritimati": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_year": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_quarter": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_month": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_week": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_day": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_minute": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_second": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_arrow": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_naive_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_aware_same_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_aware_different_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_aware_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_imaginary": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_unsupported": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_range_over_months_ending_on_different_days": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_range_over_quarter_months_ending_on_different_days": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_range_over_year_maintains_end_date_across_leap_year": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_year": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_quarter": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_month": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_week": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_day": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_days": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_minute": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_second": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_naive_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_aware_same_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_aware_different_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_aware_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_bounds_param_is_passed": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_exact_bound_exclude": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_exact_floor_equals_end": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_exact_bound_include": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_small_interval_exact_open_bounds": "PASSED",
+            "tests/test_arrow.py::TestArrowInterval::test_incorrect_input": "PASSED",
+            "tests/test_arrow.py::TestArrowInterval::test_correct": "PASSED",
+            "tests/test_arrow.py::TestArrowInterval::test_bounds_param_is_passed": "PASSED",
+            "tests/test_arrow.py::TestArrowInterval::test_exact": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_attribute": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_year": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_quarter": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_quarter_count": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_year_count": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_month": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_week": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_day": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_minute": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_second": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_microsecond": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor_week_start": "FAILED",
+            "tests/test_arrow.py::TestArrowSpan::test_ceil_week_start": "FAILED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_values": "FAILED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_backward_compatibility": "FAILED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_ignored_for_non_week_frames": "FAILED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_validation": "FAILED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_inclusive_inclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_exclusive_inclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_exclusive_exclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_bounds_are_validated": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_exact": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_exact_inclusive_inclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_exact_exclusive_inclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_exact_exclusive_exclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_all_parameters_specified": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_granularity": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_multiple_granularity": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_seconds": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_minute": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_minutes": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_hours": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_day": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_days": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_week": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_weeks": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_month": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_months": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_year": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_years": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_arrow": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_datetime_tzinfo": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_other": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_invalid_locale": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_none": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_week_limit": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_untranslated_granularity": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_empty_granularity_list": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_no_floats": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_no_floats_multi_gran": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanizeTestsWithLocale::test_now": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanizeTestsWithLocale::test_seconds": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanizeTestsWithLocale::test_years": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_now": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_seconds": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_minute": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_minutes": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_hours": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_week": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_weeks": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_year": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_years": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_gt_than_10_years": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_mixed_granularity": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_mixed_granularity_hours": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_mixed_granularity_day": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_mixed_granularity_day_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_unsupported_locale": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_normalized_locale": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_require_relative_unit": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_scrambled_input": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_no_units_modified": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_slavic_locales": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_czech_slovak": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_start_before_end": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_exclusive_exclusive_bounds": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_exclusive_exclusive_bounds_same_date": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_inclusive_exclusive_bounds": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_exclusive_inclusive_bounds": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_same_date": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_target_before_start": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_type_error_exception": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_value_error_exception": "PASSED",
+            "tests/test_arrow.py::TestArrowUtil::test_get_datetime": "PASSED",
+            "tests/test_arrow.py::TestArrowUtil::test_get_tzinfo": "PASSED",
+            "tests/test_arrow.py::TestArrowUtil::test_get_iteration_params": "PASSED"
+          },
+          "passed_count": 219,
+          "failed_count": 6,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_floor_week_start",
+            "test_ceil_week_start",
+            "test_floor_ceil_week_start_values",
+            "test_floor_ceil_week_start_backward_compatibility",
+            "test_floor_ceil_week_start_ignored_for_non_week_frames",
+            "test_floor_ceil_week_start_validation",
+            "test_span_inclusive_inclusive"
+          ],
+          "matched": [
+            [
+              "test_floor_week_start",
+              "tests/test_arrow.py::TestArrowSpan::test_floor_week_start",
+              "FAILED"
+            ],
+            [
+              "test_ceil_week_start",
+              "tests/test_arrow.py::TestArrowSpan::test_ceil_week_start",
+              "FAILED"
+            ],
+            [
+              "test_floor_ceil_week_start_values",
+              "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_values",
+              "FAILED"
+            ],
+            [
+              "test_floor_ceil_week_start_backward_compatibility",
+              "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_backward_compatibility",
+              "FAILED"
+            ],
+            [
+              "test_floor_ceil_week_start_ignored_for_non_week_frames",
+              "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_ignored_for_non_week_frames",
+              "FAILED"
+            ],
+            [
+              "test_floor_ceil_week_start_validation",
+              "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_validation",
+              "FAILED"
+            ],
+            [
+              "test_span_inclusive_inclusive",
+              "tests/test_arrow.py::TestArrowSpan::test_span_inclusive_inclusive",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": ":TestArrowIsBetween::test_exclusive_inclusive_bounds PASSED [ 96%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_same_date PASSED [ 97%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_target_before_start PASSED [ 97%]\ntests/test_arrow.py::TestArrowIsBetween::test_type_error_exception PASSED [ 98%]\ntests/test_arrow.py::TestArrowIsBetween::test_value_error_exception PASSED [ 98%]\ntests/test_arrow.py::TestArrowUtil::test_get_datetime PASSED             [ 99%]\ntests/test_arrow.py::TestArrowUtil::test_get_tzinfo PASSED               [ 99%]\ntests/test_arrow.py::TestArrowUtil::test_get_iteration_params PASSED     [100%]\n\n---------------- generated xml file: /workspace/repo/junit.xml -----------------\n=========================== short test summary info ============================\nFAILED tests/test_arrow.py::TestArrowSpan::test_floor_week_start - TypeError: Arrow.floor() got an unexpected keyword argument 'week_start'\nFAILED tests/test_arrow.py::TestArrowSpan::test_ceil_week_start - TypeError: Arrow.ceil() got an unexpected keyword argument 'week_start'\nFAILED tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_values - TypeError: Arrow.floor() got an unexpected keyword argument 'week_start'\nFAILED tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_backward_compatibility - TypeError: Arrow.floor() got an unexpected keyword argument 'week_start'\nFAILED tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_ignored_for_non_week_frames - TypeError: Arrow.floor() got an unexpected keyword argument 'week_start'\nFAILED tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_validation - TypeError: Arrow.floor() got an unexpected keyword argument 'week_start'\n======================== 6 failed, 219 passed in 1.47s =========================\nHEAD is now at 7ccbe66 add codecov test results (#1223)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving junit.xml\nRemoving tests/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_arrow.py::TestTestArrowInit::test_init_bad_input": "PASSED",
+            "tests/test_arrow.py::TestTestArrowInit::test_init": "PASSED",
+            "tests/test_arrow.py::TestTestArrowInit::test_init_pytz_timezone": "PASSED",
+            "tests/test_arrow.py::TestTestArrowInit::test_init_zoneinfo_timezone": "PASSED",
+            "tests/test_arrow.py::TestTestArrowInit::test_init_dateutil_timezone": "PASSED",
+            "tests/test_arrow.py::TestTestArrowInit::test_init_with_fold": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_now": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_utcnow": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromtimestamp": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_utcfromtimestamp": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromdatetime": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromdatetime_dt_tzinfo": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromdatetime_tzinfo_arg": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromdate": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_strptime": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromordinal": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_repr": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_str": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_hash": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_format": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_bare_format": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_format_no_format_string": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_clone": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_base": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_week": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_quarter": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_dt_value": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_tzinfo": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_naive": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_timestamp": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_int_timestamp": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_float_timestamp": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_fold": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_ambiguous": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_imaginary": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_eq": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_ne": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_gt": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_ge": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_lt": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_le": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_add_timedelta": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_add_other": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_radd": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_sub_timedelta": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_sub_datetime": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_sub_arrow": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_sub_other": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_rsub_datetime": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_rsub_other": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_date": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_time": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_timetz": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_astimezone": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_utcoffset": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_dst": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_timetuple": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_utctimetuple": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_toordinal": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_weekday": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_isoweekday": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_isocalendar": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_isoformat": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_isoformat_timespec": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_simplejson": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_ctime": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_strftime": "PASSED",
+            "tests/test_arrow.py::TestArrowFalsePositiveDst::test_dst": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_to": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_to_pacific_then_utc": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_to_amsterdam_then_utc": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_to_israel_same_offset": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_anchorage_dst": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_chicago_fall": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_toronto_gap": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_sydney_gap": "PASSED",
+            "tests/test_arrow.py::TestArrowPickling::test_pickle_and_unpickle": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_not_attr": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_tzinfo": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_fold": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_fold_and_other": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_week": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_quarter": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_quarter_and_fold": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_other_kwargs": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_not_attr": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_negative": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_quarters_bug": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_positive_imaginary": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_negative_imaginary": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_with_imaginary_check": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_without_imaginary_check": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_kiritimati": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_year": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_quarter": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_month": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_week": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_day": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_minute": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_second": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_arrow": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_naive_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_aware_same_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_aware_different_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_aware_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_imaginary": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_unsupported": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_range_over_months_ending_on_different_days": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_range_over_quarter_months_ending_on_different_days": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_range_over_year_maintains_end_date_across_leap_year": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_year": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_quarter": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_month": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_week": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_day": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_days": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_minute": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_second": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_naive_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_aware_same_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_aware_different_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_aware_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_bounds_param_is_passed": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_exact_bound_exclude": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_exact_floor_equals_end": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_exact_bound_include": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_small_interval_exact_open_bounds": "PASSED",
+            "tests/test_arrow.py::TestArrowInterval::test_incorrect_input": "PASSED",
+            "tests/test_arrow.py::TestArrowInterval::test_correct": "PASSED",
+            "tests/test_arrow.py::TestArrowInterval::test_bounds_param_is_passed": "PASSED",
+            "tests/test_arrow.py::TestArrowInterval::test_exact": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_attribute": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_year": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_quarter": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_quarter_count": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_year_count": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_month": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_week": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_day": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_minute": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_second": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_microsecond": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor_week_start": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_ceil_week_start": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_values": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_backward_compatibility": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_ignored_for_non_week_frames": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_validation": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_inclusive_inclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_exclusive_inclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_exclusive_exclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_bounds_are_validated": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_exact": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_exact_inclusive_inclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_exact_exclusive_inclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_exact_exclusive_exclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_all_parameters_specified": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_granularity": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_multiple_granularity": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_seconds": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_minute": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_minutes": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_hours": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_day": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_days": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_week": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_weeks": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_month": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_months": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_year": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_years": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_arrow": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_datetime_tzinfo": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_other": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_invalid_locale": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_none": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_week_limit": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_untranslated_granularity": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_empty_granularity_list": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_no_floats": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_no_floats_multi_gran": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanizeTestsWithLocale::test_now": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanizeTestsWithLocale::test_seconds": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanizeTestsWithLocale::test_years": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_now": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_seconds": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_minute": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_minutes": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_hours": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_week": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_weeks": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_year": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_years": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_gt_than_10_years": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_mixed_granularity": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_mixed_granularity_hours": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_mixed_granularity_day": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_mixed_granularity_day_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_unsupported_locale": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_normalized_locale": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_require_relative_unit": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_scrambled_input": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_no_units_modified": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_slavic_locales": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_czech_slovak": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_start_before_end": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_exclusive_exclusive_bounds": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_exclusive_exclusive_bounds_same_date": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_inclusive_exclusive_bounds": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_exclusive_inclusive_bounds": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_same_date": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_target_before_start": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_type_error_exception": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_value_error_exception": "PASSED",
+            "tests/test_arrow.py::TestArrowUtil::test_get_datetime": "PASSED",
+            "tests/test_arrow.py::TestArrowUtil::test_get_tzinfo": "PASSED",
+            "tests/test_arrow.py::TestArrowUtil::test_get_iteration_params": "PASSED"
+          },
+          "passed_count": 225,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_floor_week_start",
+            "test_ceil_week_start",
+            "test_floor_ceil_week_start_values",
+            "test_floor_ceil_week_start_backward_compatibility",
+            "test_floor_ceil_week_start_ignored_for_non_week_frames",
+            "test_floor_ceil_week_start_validation",
+            "test_span_inclusive_inclusive"
+          ],
+          "matched": [
+            [
+              "test_floor_week_start",
+              "tests/test_arrow.py::TestArrowSpan::test_floor_week_start",
+              "PASSED"
+            ],
+            [
+              "test_ceil_week_start",
+              "tests/test_arrow.py::TestArrowSpan::test_ceil_week_start",
+              "PASSED"
+            ],
+            [
+              "test_floor_ceil_week_start_values",
+              "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_values",
+              "PASSED"
+            ],
+            [
+              "test_floor_ceil_week_start_backward_compatibility",
+              "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_backward_compatibility",
+              "PASSED"
+            ],
+            [
+              "test_floor_ceil_week_start_ignored_for_non_week_frames",
+              "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_ignored_for_non_week_frames",
+              "PASSED"
+            ],
+            [
+              "test_floor_ceil_week_start_validation",
+              "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_validation",
+              "PASSED"
+            ],
+            [
+              "test_span_inclusive_inclusive",
+              "tests/test_arrow.py::TestArrowSpan::test_span_inclusive_inclusive",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "::test_mixed_granularity_day_hour PASSED [ 91%]\ntests/test_arrow.py::TestArrowDehumanize::test_unsupported_locale PASSED [ 92%]\ntests/test_arrow.py::TestArrowDehumanize::test_normalized_locale PASSED  [ 92%]\ntests/test_arrow.py::TestArrowDehumanize::test_require_relative_unit PASSED [ 92%]\ntests/test_arrow.py::TestArrowDehumanize::test_scrambled_input PASSED    [ 93%]\ntests/test_arrow.py::TestArrowDehumanize::test_no_units_modified PASSED  [ 93%]\ntests/test_arrow.py::TestArrowDehumanize::test_slavic_locales PASSED     [ 94%]\ntests/test_arrow.py::TestArrowDehumanize::test_czech_slovak PASSED       [ 94%]\ntests/test_arrow.py::TestArrowIsBetween::test_start_before_end PASSED    [ 95%]\ntests/test_arrow.py::TestArrowIsBetween::test_exclusive_exclusive_bounds PASSED [ 95%]\ntests/test_arrow.py::TestArrowIsBetween::test_exclusive_exclusive_bounds_same_date PASSED [ 96%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_exclusive_bounds PASSED [ 96%]\ntests/test_arrow.py::TestArrowIsBetween::test_exclusive_inclusive_bounds PASSED [ 96%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_same_date PASSED [ 97%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_target_before_start PASSED [ 97%]\ntests/test_arrow.py::TestArrowIsBetween::test_type_error_exception PASSED [ 98%]\ntests/test_arrow.py::TestArrowIsBetween::test_value_error_exception PASSED [ 98%]\ntests/test_arrow.py::TestArrowUtil::test_get_datetime PASSED             [ 99%]\ntests/test_arrow.py::TestArrowUtil::test_get_tzinfo PASSED               [ 99%]\ntests/test_arrow.py::TestArrowUtil::test_get_iteration_params PASSED     [100%]\n\n---------------- generated xml file: /workspace/repo/junit.xml -----------------\n============================= 225 passed in 1.55s ==============================\nTest execution completed!\nHEAD is now at 7ccbe66 add codecov test results (#1223)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving junit.xml\nRemoving tests/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_span_decade",
+        "test_span_century",
+        "test_floor_decade",
+        "test_ceil_decade",
+        "test_floor_century",
+        "test_ceil_century",
+        "test_range_decade",
+        "test_invalid_frame"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_decade_century.py::TestDecadeCentury::test_span_decade": "FAILED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_span_century": "FAILED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_floor_decade": "FAILED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_ceil_decade": "FAILED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_floor_century": "FAILED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_ceil_century": "FAILED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_range_decade": "FAILED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_invalid_frame": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 7,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_span_decade",
+            "test_span_century",
+            "test_floor_decade",
+            "test_ceil_decade",
+            "test_floor_century",
+            "test_ceil_century",
+            "test_range_decade",
+            "test_invalid_frame"
+          ],
+          "matched": [
+            [
+              "test_span_decade",
+              "tests/test_decade_century.py::TestDecadeCentury::test_span_decade",
+              "FAILED"
+            ],
+            [
+              "test_span_century",
+              "tests/test_decade_century.py::TestDecadeCentury::test_span_century",
+              "FAILED"
+            ],
+            [
+              "test_floor_decade",
+              "tests/test_decade_century.py::TestDecadeCentury::test_floor_decade",
+              "FAILED"
+            ],
+            [
+              "test_ceil_decade",
+              "tests/test_decade_century.py::TestDecadeCentury::test_ceil_decade",
+              "FAILED"
+            ],
+            [
+              "test_floor_century",
+              "tests/test_decade_century.py::TestDecadeCentury::test_floor_century",
+              "FAILED"
+            ],
+            [
+              "test_ceil_century",
+              "tests/test_decade_century.py::TestDecadeCentury::test_ceil_century",
+              "FAILED"
+            ],
+            [
+              "test_range_decade",
+              "tests/test_decade_century.py::TestDecadeCentury::test_range_decade",
+              "FAILED"
+            ],
+            [
+              "test_invalid_frame",
+              "tests/test_decade_century.py::TestDecadeCentury::test_invalid_frame",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "cade_century.py::TestDecadeCentury::test_span_century - ValueError: Range or span over frame century not supported. Supported frames: year(s), month(s), day(s), hour(s), minute(s), second(s), microsecond(s), week(s), quarter(s).\nFAILED tests/test_decade_century.py::TestDecadeCentury::test_floor_decade - ValueError: Range or span over frame decade not supported. Supported frames: year(s), month(s), day(s), hour(s), minute(s), second(s), microsecond(s), week(s), quarter(s).\nFAILED tests/test_decade_century.py::TestDecadeCentury::test_ceil_decade - ValueError: Range or span over frame decade not supported. Supported frames: year(s), month(s), day(s), hour(s), minute(s), second(s), microsecond(s), week(s), quarter(s).\nFAILED tests/test_decade_century.py::TestDecadeCentury::test_floor_century - ValueError: Range or span over frame century not supported. Supported frames: year(s), month(s), day(s), hour(s), minute(s), second(s), microsecond(s), week(s), quarter(s).\nFAILED tests/test_decade_century.py::TestDecadeCentury::test_ceil_century - ValueError: Range or span over frame century not supported. Supported frames: year(s), month(s), day(s), hour(s), minute(s), second(s), microsecond(s), week(s), quarter(s).\nFAILED tests/test_decade_century.py::TestDecadeCentury::test_range_decade - ValueError: Range or span over frame decade not supported. Supported frames: year(s), month(s), day(s), hour(s), minute(s), second(s), microsecond(s), week(s), quarter(s).\n========================= 7 failed, 1 passed in 0.03s ==========================\nHEAD is now at 7ccbe66 add codecov test results (#1223)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving junit.xml\nRemoving tests/__pycache__/\nRemoving tests/test_decade_century.py\n/patches/tests.patch:16: trailing whitespace.\n        \n/patches/tests.patch:23: trailing whitespace.\n        \n/patches/tests.patch:51: trailing whitespace.\n        \n/patches/tests.patch:62: new blank line at EOF.\n+\nwarning: 4 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_decade_century.py::TestDecadeCentury::test_span_decade": "PASSED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_span_century": "PASSED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_floor_decade": "PASSED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_ceil_decade": "PASSED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_floor_century": "PASSED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_ceil_century": "PASSED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_range_decade": "PASSED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_invalid_frame": "PASSED"
+          },
+          "passed_count": 8,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_span_decade",
+            "test_span_century",
+            "test_floor_decade",
+            "test_ceil_decade",
+            "test_floor_century",
+            "test_ceil_century",
+            "test_range_decade",
+            "test_invalid_frame"
+          ],
+          "matched": [
+            [
+              "test_span_decade",
+              "tests/test_decade_century.py::TestDecadeCentury::test_span_decade",
+              "PASSED"
+            ],
+            [
+              "test_span_century",
+              "tests/test_decade_century.py::TestDecadeCentury::test_span_century",
+              "PASSED"
+            ],
+            [
+              "test_floor_decade",
+              "tests/test_decade_century.py::TestDecadeCentury::test_floor_decade",
+              "PASSED"
+            ],
+            [
+              "test_ceil_decade",
+              "tests/test_decade_century.py::TestDecadeCentury::test_ceil_decade",
+              "PASSED"
+            ],
+            [
+              "test_floor_century",
+              "tests/test_decade_century.py::TestDecadeCentury::test_floor_century",
+              "PASSED"
+            ],
+            [
+              "test_ceil_century",
+              "tests/test_decade_century.py::TestDecadeCentury::test_ceil_century",
+              "PASSED"
+            ],
+            [
+              "test_range_decade",
+              "tests/test_decade_century.py::TestDecadeCentury::test_range_decade",
+              "PASSED"
+            ],
+            [
+              "test_invalid_frame",
+              "tests/test_decade_century.py::TestDecadeCentury::test_invalid_frame",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 7ccbe66 add codecov test results (#1223)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose --no-cov tests/test_decade_century.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 8 items\n\ntests/test_decade_century.py::TestDecadeCentury::test_span_decade PASSED [ 12%]\ntests/test_decade_century.py::TestDecadeCentury::test_span_century PASSED [ 25%]\ntests/test_decade_century.py::TestDecadeCentury::test_floor_decade PASSED [ 37%]\ntests/test_decade_century.py::TestDecadeCentury::test_ceil_decade PASSED [ 50%]\ntests/test_decade_century.py::TestDecadeCentury::test_floor_century PASSED [ 62%]\ntests/test_decade_century.py::TestDecadeCentury::test_ceil_century PASSED [ 75%]\ntests/test_decade_century.py::TestDecadeCentury::test_range_decade PASSED [ 87%]\ntests/test_decade_century.py::TestDecadeCentury::test_invalid_frame PASSED [100%]\n\n---------------- generated xml file: /workspace/repo/junit.xml -----------------\n============================== 8 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 7ccbe66 add codecov test results (#1223)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving junit.xml\nRemoving tests/__pycache__/\nRemoving tests/test_decade_century.py\n/patches/tests.patch:16: trailing whitespace.\n        \n/patches/tests.patch:23: trailing whitespace.\n        \n/patches/tests.patch:51: trailing whitespace.\n        \n/patches/tests.patch:62: new blank line at EOF.\n+\nwarning: 4 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_semester_floor",
+        "test_semester_ceil",
+        "test_semester_span",
+        "test_semester_range",
+        "test_floor_ceil_with_week_start",
+        "test_invalid_frame_message",
+        "test_semester_shift_boundary",
+        "test_semester_shift",
+        "test_week_start_validation_message"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/my_feature_test.py::test_semester_floor": "FAILED",
+            "tests/my_feature_test.py::test_semester_ceil": "FAILED",
+            "tests/my_feature_test.py::test_semester_span": "FAILED",
+            "tests/my_feature_test.py::test_semester_range": "FAILED",
+            "tests/my_feature_test.py::test_floor_ceil_with_week_start": "FAILED",
+            "tests/my_feature_test.py::test_invalid_frame_message": "FAILED",
+            "tests/my_feature_test.py::test_semester_shift_boundary": "PASSED",
+            "tests/my_feature_test.py::test_semester_shift": "FAILED",
+            "tests/my_feature_test.py::test_week_start_validation_message": "FAILED"
+          },
+          "passed_count": 1,
+          "failed_count": 8,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_semester_floor",
+            "test_semester_ceil",
+            "test_semester_span",
+            "test_semester_range",
+            "test_floor_ceil_with_week_start",
+            "test_invalid_frame_message",
+            "test_semester_shift_boundary",
+            "test_semester_shift",
+            "test_week_start_validation_message"
+          ],
+          "matched": [
+            [
+              "test_semester_floor",
+              "tests/my_feature_test.py::test_semester_floor",
+              "FAILED"
+            ],
+            [
+              "test_semester_ceil",
+              "tests/my_feature_test.py::test_semester_ceil",
+              "FAILED"
+            ],
+            [
+              "test_semester_span",
+              "tests/my_feature_test.py::test_semester_span",
+              "FAILED"
+            ],
+            [
+              "test_semester_range",
+              "tests/my_feature_test.py::test_semester_range",
+              "FAILED"
+            ],
+            [
+              "test_floor_ceil_with_week_start",
+              "tests/my_feature_test.py::test_floor_ceil_with_week_start",
+              "FAILED"
+            ],
+            [
+              "test_invalid_frame_message",
+              "tests/my_feature_test.py::test_invalid_frame_message",
+              "FAILED"
+            ],
+            [
+              "test_semester_shift_boundary",
+              "tests/my_feature_test.py::test_semester_shift_boundary",
+              "PASSED"
+            ],
+            [
+              "test_semester_shift",
+              "tests/my_feature_test.py::test_semester_shift",
+              "FAILED"
+            ],
+            [
+              "test_week_start_validation_message",
+              "tests/my_feature_test.py::test_week_start_validation_message",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "(s), second(s), microsecond(s), week(s), quarter(s).\nFAILED tests/my_feature_test.py::test_semester_span - ValueError: Range or span over frame semester not supported. Supported frames: year(s), month(s), day(s), hour(s), minute(s), second(s), microsecond(s), week(s), quarter(s).\nFAILED tests/my_feature_test.py::test_semester_range - ValueError: Range or span over frame semesters not supported. Supported frames: year(s), month(s), day(s), hour(s), minute(s), second(s), microsecond(s), week(s), quarter(s).\nFAILED tests/my_feature_test.py::test_floor_ceil_with_week_start - TypeError: Arrow.floor() got an unexpected keyword argument 'week_start'\nFAILED tests/my_feature_test.py::test_invalid_frame_message - AssertionError: Regex pattern did not match.\n Regex: '.*semester\\\\(s\\\\).*'\n Input: 'Range or span over frame invalid_frame not supported. Supported frames: year(s), month(s), day(s), hour(s), minute(s), second(s), microsecond(s), week(s), quarter(s).'\nFAILED tests/my_feature_test.py::test_semester_shift - ValueError: Invalid shift time frame. Please select one of the following: years, months, days, hours, minutes, seconds, microseconds, weeks, quarters, weekday.\nFAILED tests/my_feature_test.py::test_week_start_validation_message - AssertionError: Regex pattern did not match.\n Regex: 'week_start must be between 1 and 7.'\n Input: 'week_start argument must be between 1 and 7.'\n========================= 8 failed, 1 passed in 0.03s ==========================\nHEAD is now at 7ccbe66 add codecov test results (#1223)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving junit.xml\nRemoving tests/__pycache__/\nRemoving tests/my_feature_test.py\n/patches/tests.patch:17: trailing whitespace.\n    \n/patches/tests.patch:27: trailing whitespace.\n    \n/patches/tests.patch:55: trailing whitespace.\n    \n/patches/tests.patch:58: trailing whitespace.\n    \n/patches/tests.patch:62: trailing whitespace.\n    \nwarning: squelched 2 whitespace errors\nwarning: 7 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/my_feature_test.py::test_semester_floor": "PASSED",
+            "tests/my_feature_test.py::test_semester_ceil": "PASSED",
+            "tests/my_feature_test.py::test_semester_span": "PASSED",
+            "tests/my_feature_test.py::test_semester_range": "PASSED",
+            "tests/my_feature_test.py::test_floor_ceil_with_week_start": "PASSED",
+            "tests/my_feature_test.py::test_invalid_frame_message": "PASSED",
+            "tests/my_feature_test.py::test_semester_shift_boundary": "PASSED",
+            "tests/my_feature_test.py::test_semester_shift": "PASSED",
+            "tests/my_feature_test.py::test_week_start_validation_message": "PASSED"
+          },
+          "passed_count": 9,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_semester_floor",
+            "test_semester_ceil",
+            "test_semester_span",
+            "test_semester_range",
+            "test_floor_ceil_with_week_start",
+            "test_invalid_frame_message",
+            "test_semester_shift_boundary",
+            "test_semester_shift",
+            "test_week_start_validation_message"
+          ],
+          "matched": [
+            [
+              "test_semester_floor",
+              "tests/my_feature_test.py::test_semester_floor",
+              "PASSED"
+            ],
+            [
+              "test_semester_ceil",
+              "tests/my_feature_test.py::test_semester_ceil",
+              "PASSED"
+            ],
+            [
+              "test_semester_span",
+              "tests/my_feature_test.py::test_semester_span",
+              "PASSED"
+            ],
+            [
+              "test_semester_range",
+              "tests/my_feature_test.py::test_semester_range",
+              "PASSED"
+            ],
+            [
+              "test_floor_ceil_with_week_start",
+              "tests/my_feature_test.py::test_floor_ceil_with_week_start",
+              "PASSED"
+            ],
+            [
+              "test_invalid_frame_message",
+              "tests/my_feature_test.py::test_invalid_frame_message",
+              "PASSED"
+            ],
+            [
+              "test_semester_shift_boundary",
+              "tests/my_feature_test.py::test_semester_shift_boundary",
+              "PASSED"
+            ],
+            [
+              "test_semester_shift",
+              "tests/my_feature_test.py::test_semester_shift",
+              "PASSED"
+            ],
+            [
+              "test_week_start_validation_message",
+              "tests/my_feature_test.py::test_week_start_validation_message",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "223)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose --no-cov tests/my_feature_test.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 9 items\n\ntests/my_feature_test.py::test_semester_floor PASSED                     [ 11%]\ntests/my_feature_test.py::test_semester_ceil PASSED                      [ 22%]\ntests/my_feature_test.py::test_semester_span PASSED                      [ 33%]\ntests/my_feature_test.py::test_semester_range PASSED                     [ 44%]\ntests/my_feature_test.py::test_floor_ceil_with_week_start PASSED         [ 55%]\ntests/my_feature_test.py::test_invalid_frame_message PASSED              [ 66%]\ntests/my_feature_test.py::test_semester_shift_boundary PASSED            [ 77%]\ntests/my_feature_test.py::test_semester_shift PASSED                     [ 88%]\ntests/my_feature_test.py::test_week_start_validation_message PASSED      [100%]\n\n---------------- generated xml file: /workspace/repo/junit.xml -----------------\n============================== 9 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 7ccbe66 add codecov test results (#1223)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving junit.xml\nRemoving tests/__pycache__/\nRemoving tests/my_feature_test.py\n/patches/tests.patch:17: trailing whitespace.\n    \n/patches/tests.patch:27: trailing whitespace.\n    \n/patches/tests.patch:55: trailing whitespace.\n    \n/patches/tests.patch:58: trailing whitespace.\n    \n/patches/tests.patch:62: trailing whitespace.\n    \nwarning: squelched 2 whitespace errors\nwarning: 7 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "test_span_millennium",
+        "test_span_millennium_count",
+        "test_floor_millennium",
+        "test_ceil_millennium",
+        "test_shift_millennia",
+        "test_range_millennium",
+        "test_invalid_frame_error_message",
+        "test_shift_invalid_frame_error_message",
+        "test_floor_ceil_kwargs"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_millennium.py::TestMillennium::test_span_millennium": "FAILED",
+            "tests/test_millennium.py::TestMillennium::test_span_millennium_count": "FAILED",
+            "tests/test_millennium.py::TestMillennium::test_floor_millennium": "FAILED",
+            "tests/test_millennium.py::TestMillennium::test_ceil_millennium": "FAILED",
+            "tests/test_millennium.py::TestMillennium::test_shift_millennia": "FAILED",
+            "tests/test_millennium.py::TestMillennium::test_range_millennium": "FAILED",
+            "tests/test_millennium.py::TestMillennium::test_invalid_frame_error_message": "FAILED",
+            "tests/test_millennium.py::TestMillennium::test_shift_invalid_frame_error_message": "FAILED",
+            "tests/test_millennium.py::TestMillennium::test_floor_ceil_kwargs": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 9,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_span_millennium",
+            "test_span_millennium_count",
+            "test_floor_millennium",
+            "test_ceil_millennium",
+            "test_shift_millennia",
+            "test_range_millennium",
+            "test_invalid_frame_error_message",
+            "test_shift_invalid_frame_error_message",
+            "test_floor_ceil_kwargs"
+          ],
+          "matched": [
+            [
+              "test_span_millennium",
+              "tests/test_millennium.py::TestMillennium::test_span_millennium",
+              "FAILED"
+            ],
+            [
+              "test_span_millennium_count",
+              "tests/test_millennium.py::TestMillennium::test_span_millennium_count",
+              "FAILED"
+            ],
+            [
+              "test_floor_millennium",
+              "tests/test_millennium.py::TestMillennium::test_floor_millennium",
+              "FAILED"
+            ],
+            [
+              "test_ceil_millennium",
+              "tests/test_millennium.py::TestMillennium::test_ceil_millennium",
+              "FAILED"
+            ],
+            [
+              "test_shift_millennia",
+              "tests/test_millennium.py::TestMillennium::test_shift_millennia",
+              "FAILED"
+            ],
+            [
+              "test_range_millennium",
+              "tests/test_millennium.py::TestMillennium::test_range_millennium",
+              "FAILED"
+            ],
+            [
+              "test_invalid_frame_error_message",
+              "tests/test_millennium.py::TestMillennium::test_invalid_frame_error_message",
+              "FAILED"
+            ],
+            [
+              "test_shift_invalid_frame_error_message",
+              "tests/test_millennium.py::TestMillennium::test_shift_invalid_frame_error_message",
+              "FAILED"
+            ],
+            [
+              "test_floor_ceil_kwargs",
+              "tests/test_millennium.py::TestMillennium::test_floor_ceil_kwargs",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "ter(s).\nFAILED tests/test_millennium.py::TestMillennium::test_ceil_millennium - ValueError: Range or span over frame millennium not supported. Supported frames: year(s), month(s), day(s), hour(s), minute(s), second(s), microsecond(s), week(s), quarter(s).\nFAILED tests/test_millennium.py::TestMillennium::test_shift_millennia - ValueError: Invalid shift time frame. Please select one of the following: years, months, days, hours, minutes, seconds, microseconds, weeks, quarters, weekday.\nFAILED tests/test_millennium.py::TestMillennium::test_range_millennium - ValueError: Range or span over frame millennium not supported. Supported frames: year(s), month(s), day(s), hour(s), minute(s), second(s), microsecond(s), week(s), quarter(s).\nFAILED tests/test_millennium.py::TestMillennium::test_invalid_frame_error_message - AssertionError: Regex pattern did not match.\n Regex: 'millennium\\\\(s\\\\)'\n Input: 'Range or span over frame invalid not supported. Supported frames: year(s), month(s), day(s), hour(s), minute(s), second(s), microsecond(s), week(s), quarter(s).'\nFAILED tests/test_millennium.py::TestMillennium::test_shift_invalid_frame_error_message - AssertionError: Regex pattern did not match.\n Regex: 'millennia'\n Input: 'Invalid shift time frame. Please select one of the following: years, months, days, hours, minutes, seconds, microseconds, weeks, quarters, weekday.'\nFAILED tests/test_millennium.py::TestMillennium::test_floor_ceil_kwargs - TypeError: Arrow.floor() got an unexpected keyword argument 'week_start'\n========================= 9 failed, 1 warning in 0.03s =========================\nHEAD is now at 7ccbe66 add codecov test results (#1223)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving junit.xml\nRemoving tests/__pycache__/\nRemoving tests/test_millennium.py\n/patches/tests.patch:37: trailing whitespace.\n        \n/patches/tests.patch:67: trailing whitespace.\n        \n/patches/tests.patch:71: trailing whitespace.\n        \nwarning: 3 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_millennium.py::TestMillennium::test_span_millennium": "PASSED",
+            "tests/test_millennium.py::TestMillennium::test_span_millennium_count": "PASSED",
+            "tests/test_millennium.py::TestMillennium::test_floor_millennium": "PASSED",
+            "tests/test_millennium.py::TestMillennium::test_ceil_millennium": "PASSED",
+            "tests/test_millennium.py::TestMillennium::test_shift_millennia": "PASSED",
+            "tests/test_millennium.py::TestMillennium::test_range_millennium": "PASSED",
+            "tests/test_millennium.py::TestMillennium::test_invalid_frame_error_message": "PASSED",
+            "tests/test_millennium.py::TestMillennium::test_shift_invalid_frame_error_message": "PASSED",
+            "tests/test_millennium.py::TestMillennium::test_floor_ceil_kwargs": "PASSED"
+          },
+          "passed_count": 9,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_span_millennium",
+            "test_span_millennium_count",
+            "test_floor_millennium",
+            "test_ceil_millennium",
+            "test_shift_millennia",
+            "test_range_millennium",
+            "test_invalid_frame_error_message",
+            "test_shift_invalid_frame_error_message",
+            "test_floor_ceil_kwargs"
+          ],
+          "matched": [
+            [
+              "test_span_millennium",
+              "tests/test_millennium.py::TestMillennium::test_span_millennium",
+              "PASSED"
+            ],
+            [
+              "test_span_millennium_count",
+              "tests/test_millennium.py::TestMillennium::test_span_millennium_count",
+              "PASSED"
+            ],
+            [
+              "test_floor_millennium",
+              "tests/test_millennium.py::TestMillennium::test_floor_millennium",
+              "PASSED"
+            ],
+            [
+              "test_ceil_millennium",
+              "tests/test_millennium.py::TestMillennium::test_ceil_millennium",
+              "PASSED"
+            ],
+            [
+              "test_shift_millennia",
+              "tests/test_millennium.py::TestMillennium::test_shift_millennia",
+              "PASSED"
+            ],
+            [
+              "test_range_millennium",
+              "tests/test_millennium.py::TestMillennium::test_range_millennium",
+              "PASSED"
+            ],
+            [
+              "test_invalid_frame_error_message",
+              "tests/test_millennium.py::TestMillennium::test_invalid_frame_error_message",
+              "PASSED"
+            ],
+            [
+              "test_shift_invalid_frame_error_message",
+              "tests/test_millennium.py::TestMillennium::test_shift_invalid_frame_error_message",
+              "PASSED"
+            ],
+            [
+              "test_floor_ceil_kwargs",
+              "tests/test_millennium.py::TestMillennium::test_floor_ceil_kwargs",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 7ccbe66 add codecov test results (#1223)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose --no-cov tests/test_millennium.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 9 items\n\ntests/test_millennium.py::TestMillennium::test_span_millennium PASSED    [ 11%]\ntests/test_millennium.py::TestMillennium::test_span_millennium_count PASSED [ 22%]\ntests/test_millennium.py::TestMillennium::test_floor_millennium PASSED   [ 33%]\ntests/test_millennium.py::TestMillennium::test_ceil_millennium PASSED    [ 44%]\ntests/test_millennium.py::TestMillennium::test_shift_millennia PASSED    [ 55%]\ntests/test_millennium.py::TestMillennium::test_range_millennium PASSED   [ 66%]\ntests/test_millennium.py::TestMillennium::test_invalid_frame_error_message PASSED [ 77%]\ntests/test_millennium.py::TestMillennium::test_shift_invalid_frame_error_message PASSED [ 88%]\ntests/test_millennium.py::TestMillennium::test_floor_ceil_kwargs PASSED  [100%]\n\n---------------- generated xml file: /workspace/repo/junit.xml -----------------\n========================= 9 passed, 1 warning in 0.03s =========================\nTest execution completed!\nHEAD is now at 7ccbe66 add codecov test results (#1223)\nRemoving .pytest_cache/\nRemoving apply_changes.py\nRemoving arrow/__pycache__/\nRemoving junit.xml\nRemoving tests/__pycache__/\nRemoving tests/test_millennium.py\n/patches/tests.patch:37: trailing whitespace.\n        \n/patches/tests.patch:67: trailing whitespace.\n        \n/patches/tests.patch:71: trailing whitespace.\n        \nwarning: 3 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "arrow/arrow.py"
+      ],
+      "output_tail": "row>` object in a given timeframe.\n        Equivalent to the second element in the 2-tuple returned by\n        :func:`span <arrow.arrow.Arrow.span>`.\n\n        :param frame: the timeframe.  Can be any ``datetime`` property (day, hour, minute...).\n        :param week_start: (optional) only used in combination with the week timeframe. Follows isoweekday() where\n            Monday is 1 and Sunday is 7.\n\n        Usage::\n\n            >>> arrow.utcnow().ceil('hour')\n            <Arrow [2013-05-09T03:59:59.999999+00:00]>\n\n<<<<<<< HEAD\n            >>> arrow.get(2021, 2, 24).ceil('decade')\n            <Arrow [2029-12-31T23:59:59.999999+00:00]>\n=======\n            >>> arrow.utcnow().ceil('week', week_start=7)\n            <Arrow [2021-02-27T23:59:59.999999+00:00]>\n>>>>>>> __f1\n\n        \"\"\"\n\n        return self.span(frame, **kwargs)[1]\n\n    @classmethod\n    def span_range(\n        cls,\n        frame: _T_FRAMES,\n        start: dt_datetime,\n        end: dt_datetime,\n        tz: Optional[TZ_EXPR] = None,\n        limit: Optional[int] = None,\n        bounds: _BOUNDS = \"[)\",\n        exact: bool = False,\n    ) -> Iterable[Tuple[\"Arrow\", \"Arrow\"]]:\n        \"\"\"Returns an iterator of tuples, each :class:`Arrow <arrow.arrow.Arrow>` objects,\n        representing a series of timespans between two inputs.\n\n        :param frame: The timeframe.  Can be any ``datetime`` property (day, hour, minute...).\n        :param start: A datetime expression, the start of the range.\n        :param end: (optional) A datetime expression, the end of the range.\n        :param tz: (optional) A :ref:`timezone expression <tz-expr>`.  Defaults to\n            ``start``'s timezone, or UTC if ``start`` is naive.\n        :param limit: (optional) A maximum number of tuples to return.\n        :param bounds: (optional) a ``str`` of either '()', '(]', '[)', or '[]' that specifies\n            whether to include or exclude the start and end values in each span in the range. '(' excludes\n            the start, '[' includes the start, ')' excludes the end, and ']' includes the end.\n            If the bounds are not specified, the default bound '[)' is used.\n        :param exact: (optional) whether to have the first timespan start exactly\n            at the time specified by ``start`` and the final span truncated\n            so as not to extend beyond ``end``.\n\n        **NOTE**: The ``end`` or ``limit`` must be provided.  Call with ``end`` alone to\n        return the entire range.  Call with ``limit`` alone to return a maximum # of results from\n        the start.  Call with both to cap a range at a maximum # of results.\n\n        **NOTE**: ``tz`` internally **replaces** the timezones of both ``start`` and ``end`` before\n        iterating.  As such, either call with naive objects and ``tz``, or aware objects from the\n        same timezone and no ``tz``.\n\n        Supported frame values: year, quarter, month, week, day, hour, minute, second, microsecond.\n\n        Recognized datetime expressions:\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "arrow/arrow.py"
+      ],
+      "output_tail": "BASE_SHA=7ccbe66122ca53d90acf9c69c37aa95c81a1fe89\nMERGE_CONFLICT\n--- CONFLICT_FILE: arrow/arrow.py ---\n\n        \"\"\"\n<<<<<<< HEAD\n        if not 1 <= week_start <= 7:\n            raise ValueError(\"week_start must be between 1 and 7.\")\n=======\n>>>>>>> __f1\n\n        util.validate_bounds(bounds)\n\n        frame_absolute, frame_relative, relative_steps = self._get_frames(frame)\n\n        if frame_absolute == \"week\":\n            if not 1 <= week_start <= 7:\n                raise ValueError(\"week_start argument must be between 1 and 7.\")\n            attr = \"day\"\n        elif frame_absolute == \"quarter\" or frame_absolute == \"semester\":\n            attr = \"month\"\n        else:\n            attr = frame_absolute\n\n        floor = self\n        if not exact:\n            index = self._ATTRS.index(attr)\n            frames = self._ATTRS[: index + 1]\n\n            values = [getattr(self, f) for f in frames]\n\n            for _ in range(3 - len(values)):\n                values.append(1)\n\n            floor = self.__class__(*values, tzinfo=self.tzinfo)  # type: ignore[misc]\n\n            if frame_absolute == \"week\":\n                # if week_start is greater than self.isoweekday() go back one week by setting delta = 7\n                delta = 7 if week_start > self.isoweekday() else 0\n                floor = floor.shift(days=-(self.isoweekday() - week_start) - delta)\n            elif frame_absolute == \"quarter\":\n                floor = floor.shift(months=-((self.month - 1) % 3))\n            elif frame_absolute == \"semester\":\n                floor = floor.shift(months=-((self.month - 1) % 6))\n\n        ceil = floor.shift(\n            check_imaginary=True, **{frame_relative: count * relative_steps}\n        )\n\n        if bounds[0] == \"(\":\n            floor = floor.shift(microseconds=+1)\n\n        if bounds[1] == \")\":\n            ceil = ceil.shift(microseconds=-1)\n\n        return floor, ceil\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "arrow/arrow.py"
+      ],
+      "output_tail": "BASE_SHA=7ccbe66122ca53d90acf9c69c37aa95c81a1fe89\nMERGE_CONFLICT\n--- CONFLICT_FILE: arrow/arrow.py ---\n\n        \"\"\"\n<<<<<<< HEAD\n        if not 1 <= week_start <= 7:\n            raise ValueError(\"week_start must be in range [1, 7].\")\n=======\n>>>>>>> __f1\n\n        util.validate_bounds(bounds)\n\n        frame_absolute, frame_relative, relative_steps = self._get_frames(frame)\n\n        if frame_absolute == \"week\":\n            if not 1 <= week_start <= 7:\n                raise ValueError(\"week_start argument must be between 1 and 7.\")\n            attr = \"day\"\n        elif frame_absolute == \"quarter\":\n            attr = \"month\"\n        elif frame_absolute == \"millennium\":\n            attr = \"year\"\n        else:\n            attr = frame_absolute\n\n        floor = self\n        if not exact:\n            index = self._ATTRS.index(attr)\n            frames = self._ATTRS[: index + 1]\n\n            values = [getattr(self, f) for f in frames]\n\n            for _ in range(3 - len(values)):\n                values.append(1)\n\n            floor = self.__class__(*values, tzinfo=self.tzinfo)  # type: ignore[misc]\n\n            if frame_absolute == \"week\":\n                # if week_start is greater than self.isoweekday() go back one week by setting delta = 7\n                delta = 7 if week_start > self.isoweekday() else 0\n                floor = floor.shift(days=-(self.isoweekday() - week_start) - delta)\n            elif frame_absolute == \"quarter\":\n                floor = floor.shift(months=-((self.month - 1) % 3))\n            elif frame_absolute == \"millennium\":\n                floor = floor.shift(years=-((self.year - 0) % 1000))\n\n        ceil = floor.shift(\n            check_imaginary=True, **{frame_relative: count * relative_steps}\n        )\n\n        if bounds[0] == \"(\":\n            floor = floor.shift(microseconds=+1)\n\n        if bounds[1] == \")\":\n            ceil = ceil.shift(microseconds=-1)\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "arrow/arrow.py"
+      ],
+      "output_tail": "to\",\n    \"second\",\n    \"minute\",\n    \"hour\",\n    \"day\",\n    \"week\",\n    \"month\",\n    \"quarter\",\n    \"semester\",\n    \"year\",\n]\n\n\nclass Arrow:\n    \"\"\"An :class:`Arrow <arrow.arrow.Arrow>` object.\n\n    Implements the ``datetime`` interface, behaving as an aware ``datetime`` while implementing\n    additional functionality.\n\n    :param year: the calendar year.\n    :param month: the calendar month.\n    :param day: the calendar day.\n    :param hour: (optional) the hour. Defaults to 0.\n    :param minute: (optional) the minute, Defaults to 0.\n    :param second: (optional) the second, Defaults to 0.\n    :param microsecond: (optional) the microsecond. Defaults to 0.\n    :param tzinfo: (optional) A timezone expression.  Defaults to UTC.\n    :param fold: (optional) 0 or 1, used to disambiguate repeated wall times. Defaults to 0.\n\n    .. _tz-expr:\n\n    Recognized timezone expressions:\n\n        - A ``tzinfo`` object.\n        - A ``str`` describing a timezone, similar to 'US/Pacific', or 'Europe/Berlin'.\n        - A ``str`` in ISO 8601 style, as in '+07:00'.\n        - A ``str``, one of the following:  'local', 'utc', 'UTC'.\n--\n        elif name in [\"quarter\", \"quarters\"]:\n            return \"quarter\", \"months\", 3\n<<<<<<< HEAD\n        elif name in [\"semester\", \"semesters\"]:\n            return \"semester\", \"months\", 6\n=======\n        elif name in [\"decade\", \"decades\"]:\n            return \"decade\", \"years\", 10\n        elif name in [\"century\", \"centuries\"]:\n            return \"century\", \"years\", 100\n>>>>>>> __f1\n        else:\n            supported = \", \".join(\n                [\n                    \"year(s)\",\n                    \"month(s)\",\n                    \"day(s)\",\n                    \"hour(s)\",\n                    \"minute(s)\",\n                    \"second(s)\",\n                    \"microsecond(s)\",\n                    \"week(s)\",\n                    \"quarter(s)\",\n<<<<<<< HEAD\n                    \"semester(s)\",\n=======\n                    \"decade(s)\",\n                    \"century(s)\",\n>>>>>>> __f1\n                ]\n            )\n            raise ValueError(\n                f\"Range or span over frame {name} not supported. Supported frames: {supported}.\"\n            )\n\n    @classmethod\n    def _get_iteration_params(cls, end: Any, limit: Optional[int]) -> Tuple[Any, int]:\n        \"\"\"Sets default end and limit values for range method.\"\"\"\n        if end is None:\n            if limit is None:\n                raise ValueError(\"One of 'end' or 'limit' is required.\")\n\n            return cls.max, limit\n\n        else:\n            if limit is None:\n                return end, sys.maxsize\n            return end, limit\n\n    @staticmethod\n    def _is_last_day_of_month(date: \"Arrow\") -> bool:\n        \"\"\"Returns a boolean indicating whether the datetime is the last day of the month.\"\"\"\n        return cast(int, date.day) == calendar.monthrange(date.year, date.month)[1]\n\n\nArrow.min = Arrow.fromdatetime(dt_datetime.min)\nArrow.max = Arrow.fromdatetime(dt_datetime.max)\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "arrow/arrow.py"
+      ],
+      "output_tail": "cond: (optional) the second, Defaults to 0.\n    :param microsecond: (optional) the microsecond. Defaults to 0.\n    :param tzinfo: (optional) A timezone expression.  Defaults to UTC.\n    :param fold: (optional) 0 or 1, used to disambiguate repeated wall times. Defaults to 0.\n\n    .. _tz-expr:\n\n    Recognized timezone expressions:\n\n        - A ``tzinfo`` object.\n        - A ``str`` describing a timezone, similar to 'US/Pacific', or 'Europe/Berlin'.\n        - A ``str`` in ISO 8601 style, as in '+07:00'.\n        - A ``str``, one of the following:  'local', 'utc', 'UTC'.\n\n--\n        elif frame_absolute == \"quarter\":\n            attr = \"month\"\n<<<<<<< HEAD\n        elif frame_absolute == \"millennium\":\n=======\n        elif frame_absolute == \"decade\" or frame_absolute == \"century\":\n>>>>>>> __f1\n            attr = \"year\"\n        else:\n            attr = frame_absolute\n\n        floor = self\n        if not exact:\n            index = self._ATTRS.index(attr)\n            frames = self._ATTRS[: index + 1]\n\n            values = [getattr(self, f) for f in frames]\n\n            for _ in range(3 - len(values)):\n                values.append(1)\n\n            if frame_absolute == \"decade\":\n                values[0] = (values[0] // 10) * 10\n            elif frame_absolute == \"century\":\n                values[0] = (values[0] // 100) * 100\n\n            floor = self.__class__(*values, tzinfo=self.tzinfo)  # type: ignore[misc]\n\n            if frame_absolute == \"week\":\n                # if week_start is greater than self.isoweekday() go back one week by setting delta = 7\n                delta = 7 if week_start > self.isoweekday() else 0\n                floor = floor.shift(days=-(self.isoweekday() - week_start) - delta)\n            elif frame_absolute == \"quarter\":\n                floor = floor.shift(months=-((self.month - 1) % 3))\n            elif frame_absolute == \"millennium\":\n                floor = floor.shift(years=-((self.year - 0) % 1000))\n\n        ceil = floor.shift(\n            check_imaginary=True, **{frame_relative: count * relative_steps}\n        )\n\n        if bounds[0] == \"(\":\n            floor = floor.shift(microseconds=+1)\n\n        if bounds[1] == \")\":\n            ceil = ceil.shift(microseconds=-1)\n\n        return floor, ceil\n\n    def floor(self, frame: _T_FRAMES, **kwargs: Any) -> \"Arrow\":\n        \"\"\"Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, representing the \"floor\"\n        of the timespan of the :class:`Arrow <arrow.arrow.Arrow>` object in a given timeframe.\n        Equivalent to the first element in the 2-tuple returned by\n--\n        elif name in [\"quarter\", \"quarters\"]:\n            return \"quarter\", \"months\", 3\n<<<<<<< HEAD\n        elif name in [\"millennium\", \"millennia\"]:\n            return \"millennium\", \"years\", 1000\n=======\n        elif name in [\"decade\", \"decades\"]:\n            return \"decade\", \"years\", 10\n        elif name in [\"century\", \"centuries\"]:\n            return \"century\", \"years\", 100\n>>>>>>> __f1\n        else:\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "arrow/arrow.py"
+      ],
+      "output_tail": ", Defaults to 0.\n    :param microsecond: (optional) the microsecond. Defaults to 0.\n    :param tzinfo: (optional) A timezone expression.  Defaults to UTC.\n    :param fold: (optional) 0 or 1, used to disambiguate repeated wall times. Defaults to 0.\n\n    .. _tz-expr:\n\n    Recognized timezone expressions:\n\n        - A ``tzinfo`` object.\n        - A ``str`` describing a timezone, similar to 'US/Pacific', or 'Europe/Berlin'.\n        - A ``str`` in ISO 8601 style, as in '+07:00'.\n        - A ``str``, one of the following:  'local', 'utc', 'UTC'.\n\n    Usage::\n--\n        \"\"\"\n        if not 1 <= week_start <= 7:\n<<<<<<< HEAD\n            raise ValueError(\"week_start must be in range [1, 7].\")\n=======\n            raise ValueError(\"week_start must be between 1 and 7.\")\n>>>>>>> __f1\n\n        util.validate_bounds(bounds)\n\n        frame_absolute, frame_relative, relative_steps = self._get_frames(frame)\n\n        if frame_absolute == \"week\":\n            attr = \"day\"\n        elif frame_absolute == \"quarter\" or frame_absolute == \"semester\":\n            attr = \"month\"\n        elif frame_absolute == \"millennium\":\n            attr = \"year\"\n        else:\n            attr = frame_absolute\n\n        floor = self\n        if not exact:\n            index = self._ATTRS.index(attr)\n            frames = self._ATTRS[: index + 1]\n\n            values = [getattr(self, f) for f in frames]\n\n            for _ in range(3 - len(values)):\n                values.append(1)\n\n            floor = self.__class__(*values, tzinfo=self.tzinfo)  # type: ignore[misc]\n\n            if frame_absolute == \"week\":\n                # if week_start is greater than self.isoweekday() go back one week by setting delta = 7\n                delta = 7 if week_start > self.isoweekday() else 0\n                floor = floor.shift(days=-(self.isoweekday() - week_start) - delta)\n            elif frame_absolute == \"quarter\":\n                floor = floor.shift(months=-((self.month - 1) % 3))\n<<<<<<< HEAD\n            elif frame_absolute == \"millennium\":\n                floor = floor.shift(years=-((self.year - 0) % 1000))\n=======\n            elif frame_absolute == \"semester\":\n                floor = floor.shift(months=-((self.month - 1) % 6))\n>>>>>>> __f1\n\n        ceil = floor.shift(\n            check_imaginary=True, **{frame_relative: count * relative_steps}\n        )\n\n        if bounds[0] == \"(\":\n            floor = floor.shift(microseconds=+1)\n\n        if bounds[1] == \")\":\n            ceil = ceil.shift(microseconds=-1)\n\n        return floor, ceil\n\n    def floor(self, frame: _T_FRAMES, **kwargs: Any) -> \"Arrow\":\n        \"\"\"Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, representing the \"floor\"\n        of the timespan of the :class:`Arrow <arrow.arrow.Arrow>` object in a given timeframe.\n        Equivalent to the first element in the 2-tuple returned by\n        :func:`span <arrow.arrow.Arrow.span>`.\n\n        :param frame: the timeframe.  Can be any ``datetime`` property (day, hour, minute...).\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_floor_week_start",
+          "test_ceil_week_start",
+          "test_floor_ceil_week_start_values",
+          "test_floor_ceil_week_start_backward_compatibility",
+          "test_floor_ceil_week_start_ignored_for_non_week_frames",
+          "test_floor_ceil_week_start_validation",
+          "test_span_inclusive_inclusive"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_arrow.py::TestTestArrowInit::test_init_bad_input": "PASSED",
+            "tests/test_arrow.py::TestTestArrowInit::test_init": "PASSED",
+            "tests/test_arrow.py::TestTestArrowInit::test_init_pytz_timezone": "PASSED",
+            "tests/test_arrow.py::TestTestArrowInit::test_init_zoneinfo_timezone": "PASSED",
+            "tests/test_arrow.py::TestTestArrowInit::test_init_dateutil_timezone": "PASSED",
+            "tests/test_arrow.py::TestTestArrowInit::test_init_with_fold": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_now": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_utcnow": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromtimestamp": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_utcfromtimestamp": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromdatetime": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromdatetime_dt_tzinfo": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromdatetime_tzinfo_arg": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromdate": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_strptime": "PASSED",
+            "tests/test_arrow.py::TestTestArrowFactory::test_fromordinal": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_repr": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_str": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_hash": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_format": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_bare_format": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_format_no_format_string": "PASSED",
+            "tests/test_arrow.py::TestTestArrowRepresentation::test_clone": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_base": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_week": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_quarter": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_dt_value": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_tzinfo": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_naive": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_timestamp": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_int_timestamp": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_float_timestamp": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_fold": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_ambiguous": "PASSED",
+            "tests/test_arrow.py::TestArrowAttribute::test_getattr_imaginary": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_eq": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_ne": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_gt": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_ge": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_lt": "PASSED",
+            "tests/test_arrow.py::TestArrowComparison::test_le": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_add_timedelta": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_add_other": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_radd": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_sub_timedelta": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_sub_datetime": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_sub_arrow": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_sub_other": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_rsub_datetime": "PASSED",
+            "tests/test_arrow.py::TestArrowMath::test_rsub_other": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_date": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_time": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_timetz": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_astimezone": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_utcoffset": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_dst": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_timetuple": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_utctimetuple": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_toordinal": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_weekday": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_isoweekday": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_isocalendar": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_isoformat": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_isoformat_timespec": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_simplejson": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_ctime": "PASSED",
+            "tests/test_arrow.py::TestArrowDatetimeInterface::test_strftime": "PASSED",
+            "tests/test_arrow.py::TestArrowFalsePositiveDst::test_dst": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_to": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_to_pacific_then_utc": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_to_amsterdam_then_utc": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_to_israel_same_offset": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_anchorage_dst": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_chicago_fall": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_toronto_gap": "PASSED",
+            "tests/test_arrow.py::TestArrowConversion::test_sydney_gap": "PASSED",
+            "tests/test_arrow.py::TestArrowPickling::test_pickle_and_unpickle": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_not_attr": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_tzinfo": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_fold": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_fold_and_other": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_week": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_quarter": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_quarter_and_fold": "PASSED",
+            "tests/test_arrow.py::TestArrowReplace::test_replace_other_kwargs": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_not_attr": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_negative": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_quarters_bug": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_positive_imaginary": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_negative_imaginary": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_with_imaginary_check": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_without_imaginary_check": "PASSED",
+            "tests/test_arrow.py::TestArrowShift::test_shift_kiritimati": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_year": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_quarter": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_month": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_week": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_day": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_minute": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_second": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_arrow": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_naive_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_aware_same_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_aware_different_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_aware_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_imaginary": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_unsupported": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_range_over_months_ending_on_different_days": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_range_over_quarter_months_ending_on_different_days": "PASSED",
+            "tests/test_arrow.py::TestArrowRange::test_range_over_year_maintains_end_date_across_leap_year": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_year": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_quarter": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_month": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_week": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_day": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_days": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_minute": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_second": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_naive_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_aware_same_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_aware_different_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_aware_tz": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_bounds_param_is_passed": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_exact_bound_exclude": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_exact_floor_equals_end": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_exact_bound_include": "PASSED",
+            "tests/test_arrow.py::TestArrowSpanRange::test_small_interval_exact_open_bounds": "PASSED",
+            "tests/test_arrow.py::TestArrowInterval::test_incorrect_input": "PASSED",
+            "tests/test_arrow.py::TestArrowInterval::test_correct": "PASSED",
+            "tests/test_arrow.py::TestArrowInterval::test_bounds_param_is_passed": "PASSED",
+            "tests/test_arrow.py::TestArrowInterval::test_exact": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_attribute": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_year": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_quarter": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_quarter_count": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_year_count": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_month": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_week": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_day": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_minute": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_second": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_microsecond": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor_week_start": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_ceil_week_start": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_values": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_backward_compatibility": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_ignored_for_non_week_frames": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_validation": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_inclusive_inclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_exclusive_inclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_span_exclusive_exclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_bounds_are_validated": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_exact": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_exact_inclusive_inclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_exact_exclusive_inclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_exact_exclusive_exclusive": "PASSED",
+            "tests/test_arrow.py::TestArrowSpan::test_all_parameters_specified": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_granularity": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_multiple_granularity": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_seconds": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_minute": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_minutes": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_hours": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_day": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_days": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_week": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_weeks": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_month": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_months": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_year": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_years": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_arrow": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_datetime_tzinfo": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_other": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_invalid_locale": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_none": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_week_limit": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_untranslated_granularity": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_empty_granularity_list": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_no_floats": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanize::test_no_floats_multi_gran": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanizeTestsWithLocale::test_now": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanizeTestsWithLocale::test_seconds": "PASSED",
+            "tests/test_arrow.py::TestArrowHumanizeTestsWithLocale::test_years": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_now": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_seconds": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_minute": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_minutes": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_hours": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_week": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_weeks": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_year": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_years": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_gt_than_10_years": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_mixed_granularity": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_mixed_granularity_hours": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_mixed_granularity_day": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_mixed_granularity_day_hour": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_unsupported_locale": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_normalized_locale": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_require_relative_unit": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_scrambled_input": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_no_units_modified": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_slavic_locales": "PASSED",
+            "tests/test_arrow.py::TestArrowDehumanize::test_czech_slovak": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_start_before_end": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_exclusive_exclusive_bounds": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_exclusive_exclusive_bounds_same_date": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_inclusive_exclusive_bounds": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_exclusive_inclusive_bounds": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_same_date": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_target_before_start": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_type_error_exception": "PASSED",
+            "tests/test_arrow.py::TestArrowIsBetween::test_value_error_exception": "PASSED",
+            "tests/test_arrow.py::TestArrowUtil::test_get_datetime": "PASSED",
+            "tests/test_arrow.py::TestArrowUtil::test_get_tzinfo": "PASSED",
+            "tests/test_arrow.py::TestArrowUtil::test_get_iteration_params": "PASSED"
+          },
+          "passed_count": 225,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_floor_week_start",
+            "test_ceil_week_start",
+            "test_floor_ceil_week_start_values",
+            "test_floor_ceil_week_start_backward_compatibility",
+            "test_floor_ceil_week_start_ignored_for_non_week_frames",
+            "test_floor_ceil_week_start_validation",
+            "test_span_inclusive_inclusive"
+          ],
+          "matched": [
+            [
+              "test_floor_week_start",
+              "tests/test_arrow.py::TestArrowSpan::test_floor_week_start",
+              "PASSED"
+            ],
+            [
+              "test_ceil_week_start",
+              "tests/test_arrow.py::TestArrowSpan::test_ceil_week_start",
+              "PASSED"
+            ],
+            [
+              "test_floor_ceil_week_start_values",
+              "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_values",
+              "PASSED"
+            ],
+            [
+              "test_floor_ceil_week_start_backward_compatibility",
+              "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_backward_compatibility",
+              "PASSED"
+            ],
+            [
+              "test_floor_ceil_week_start_ignored_for_non_week_frames",
+              "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_ignored_for_non_week_frames",
+              "PASSED"
+            ],
+            [
+              "test_floor_ceil_week_start_validation",
+              "tests/test_arrow.py::TestArrowSpan::test_floor_ceil_week_start_validation",
+              "PASSED"
+            ],
+            [
+              "test_span_inclusive_inclusive",
+              "tests/test_arrow.py::TestArrowSpan::test_span_inclusive_inclusive",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "avic_locales PASSED     [ 94%]\ntests/test_arrow.py::TestArrowDehumanize::test_czech_slovak PASSED       [ 94%]\ntests/test_arrow.py::TestArrowIsBetween::test_start_before_end PASSED    [ 95%]\ntests/test_arrow.py::TestArrowIsBetween::test_exclusive_exclusive_bounds PASSED [ 95%]\ntests/test_arrow.py::TestArrowIsBetween::test_exclusive_exclusive_bounds_same_date PASSED [ 96%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_exclusive_bounds PASSED [ 96%]\ntests/test_arrow.py::TestArrowIsBetween::test_exclusive_inclusive_bounds PASSED [ 96%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_same_date PASSED [ 97%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_target_before_start PASSED [ 97%]\ntests/test_arrow.py::TestArrowIsBetween::test_type_error_exception PASSED [ 98%]\ntests/test_arrow.py::TestArrowIsBetween::test_value_error_exception PASSED [ 98%]\ntests/test_arrow.py::TestArrowUtil::test_get_datetime PASSED             [ 99%]\ntests/test_arrow.py::TestArrowUtil::test_get_tzinfo PASSED               [ 99%]\ntests/test_arrow.py::TestArrowUtil::test_get_iteration_params PASSED     [100%]\n\n---------------- generated xml file: /workspace/repo/junit.xml -----------------\n============================= 225 passed in 1.43s ==============================\nTest execution completed!\nHEAD is now at 7ccbe66 add codecov test results (#1223)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving junit.xml\nRemoving tests/__pycache__/\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_span_decade",
+          "test_span_century",
+          "test_floor_decade",
+          "test_ceil_decade",
+          "test_floor_century",
+          "test_ceil_century",
+          "test_range_decade",
+          "test_invalid_frame"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_decade_century.py::TestDecadeCentury::test_span_decade": "PASSED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_span_century": "PASSED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_floor_decade": "PASSED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_ceil_decade": "PASSED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_floor_century": "PASSED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_ceil_century": "PASSED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_range_decade": "PASSED",
+            "tests/test_decade_century.py::TestDecadeCentury::test_invalid_frame": "PASSED"
+          },
+          "passed_count": 8,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_span_decade",
+            "test_span_century",
+            "test_floor_decade",
+            "test_ceil_decade",
+            "test_floor_century",
+            "test_ceil_century",
+            "test_range_decade",
+            "test_invalid_frame"
+          ],
+          "matched": [
+            [
+              "test_span_decade",
+              "tests/test_decade_century.py::TestDecadeCentury::test_span_decade",
+              "PASSED"
+            ],
+            [
+              "test_span_century",
+              "tests/test_decade_century.py::TestDecadeCentury::test_span_century",
+              "PASSED"
+            ],
+            [
+              "test_floor_decade",
+              "tests/test_decade_century.py::TestDecadeCentury::test_floor_decade",
+              "PASSED"
+            ],
+            [
+              "test_ceil_decade",
+              "tests/test_decade_century.py::TestDecadeCentury::test_ceil_decade",
+              "PASSED"
+            ],
+            [
+              "test_floor_century",
+              "tests/test_decade_century.py::TestDecadeCentury::test_floor_century",
+              "PASSED"
+            ],
+            [
+              "test_ceil_century",
+              "tests/test_decade_century.py::TestDecadeCentury::test_ceil_century",
+              "PASSED"
+            ],
+            [
+              "test_range_decade",
+              "tests/test_decade_century.py::TestDecadeCentury::test_range_decade",
+              "PASSED"
+            ],
+            [
+              "test_invalid_frame",
+              "tests/test_decade_century.py::TestDecadeCentury::test_invalid_frame",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 8 items\n\ntests/test_decade_century.py::TestDecadeCentury::test_span_decade PASSED [ 12%]\ntests/test_decade_century.py::TestDecadeCentury::test_span_century PASSED [ 25%]\ntests/test_decade_century.py::TestDecadeCentury::test_floor_decade PASSED [ 37%]\ntests/test_decade_century.py::TestDecadeCentury::test_ceil_decade PASSED [ 50%]\ntests/test_decade_century.py::TestDecadeCentury::test_floor_century PASSED [ 62%]\ntests/test_decade_century.py::TestDecadeCentury::test_ceil_century PASSED [ 75%]\ntests/test_decade_century.py::TestDecadeCentury::test_range_decade PASSED [ 87%]\ntests/test_decade_century.py::TestDecadeCentury::test_invalid_frame PASSED [100%]\n\n---------------- generated xml file: /workspace/repo/junit.xml -----------------\n============================== 8 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 7ccbe66 add codecov test results (#1223)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving junit.xml\nRemoving tests/__pycache__/\nRemoving tests/test_decade_century.py\n/patches/feature2_tests.patch:16: trailing whitespace.\n        \n/patches/feature2_tests.patch:23: trailing whitespace.\n        \n/patches/feature2_tests.patch:51: trailing whitespace.\n        \n/patches/feature2_tests.patch:62: new blank line at EOF.\n+\nwarning: 4 lines add whitespace errors.\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_semester_floor",
+          "test_semester_ceil",
+          "test_semester_span",
+          "test_semester_range",
+          "test_floor_ceil_with_week_start",
+          "test_invalid_frame_message",
+          "test_semester_shift_boundary",
+          "test_semester_shift",
+          "test_week_start_validation_message"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/my_feature_test.py::test_semester_floor": "PASSED",
+            "tests/my_feature_test.py::test_semester_ceil": "PASSED",
+            "tests/my_feature_test.py::test_semester_span": "PASSED",
+            "tests/my_feature_test.py::test_semester_range": "PASSED",
+            "tests/my_feature_test.py::test_floor_ceil_with_week_start": "PASSED",
+            "tests/my_feature_test.py::test_invalid_frame_message": "PASSED",
+            "tests/my_feature_test.py::test_semester_shift_boundary": "PASSED",
+            "tests/my_feature_test.py::test_semester_shift": "PASSED",
+            "tests/my_feature_test.py::test_week_start_validation_message": "PASSED"
+          },
+          "passed_count": 9,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_semester_floor",
+            "test_semester_ceil",
+            "test_semester_span",
+            "test_semester_range",
+            "test_floor_ceil_with_week_start",
+            "test_invalid_frame_message",
+            "test_semester_shift_boundary",
+            "test_semester_shift",
+            "test_week_start_validation_message"
+          ],
+          "matched": [
+            [
+              "test_semester_floor",
+              "tests/my_feature_test.py::test_semester_floor",
+              "PASSED"
+            ],
+            [
+              "test_semester_ceil",
+              "tests/my_feature_test.py::test_semester_ceil",
+              "PASSED"
+            ],
+            [
+              "test_semester_span",
+              "tests/my_feature_test.py::test_semester_span",
+              "PASSED"
+            ],
+            [
+              "test_semester_range",
+              "tests/my_feature_test.py::test_semester_range",
+              "PASSED"
+            ],
+            [
+              "test_floor_ceil_with_week_start",
+              "tests/my_feature_test.py::test_floor_ceil_with_week_start",
+              "PASSED"
+            ],
+            [
+              "test_invalid_frame_message",
+              "tests/my_feature_test.py::test_invalid_frame_message",
+              "PASSED"
+            ],
+            [
+              "test_semester_shift_boundary",
+              "tests/my_feature_test.py::test_semester_shift_boundary",
+              "PASSED"
+            ],
+            [
+              "test_semester_shift",
+              "tests/my_feature_test.py::test_semester_shift",
+              "PASSED"
+            ],
+            [
+              "test_week_start_validation_message",
+              "tests/my_feature_test.py::test_week_start_validation_message",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "... collected 9 items\n\ntests/my_feature_test.py::test_semester_floor PASSED                     [ 11%]\ntests/my_feature_test.py::test_semester_ceil PASSED                      [ 22%]\ntests/my_feature_test.py::test_semester_span PASSED                      [ 33%]\ntests/my_feature_test.py::test_semester_range PASSED                     [ 44%]\ntests/my_feature_test.py::test_floor_ceil_with_week_start PASSED         [ 55%]\ntests/my_feature_test.py::test_invalid_frame_message PASSED              [ 66%]\ntests/my_feature_test.py::test_semester_shift_boundary PASSED            [ 77%]\ntests/my_feature_test.py::test_semester_shift PASSED                     [ 88%]\ntests/my_feature_test.py::test_week_start_validation_message PASSED      [100%]\n\n---------------- generated xml file: /workspace/repo/junit.xml -----------------\n============================== 9 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 7ccbe66 add codecov test results (#1223)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving junit.xml\nRemoving tests/__pycache__/\nRemoving tests/my_feature_test.py\n/patches/feature3_tests.patch:17: trailing whitespace.\n    \n/patches/feature3_tests.patch:27: trailing whitespace.\n    \n/patches/feature3_tests.patch:55: trailing whitespace.\n    \n/patches/feature3_tests.patch:58: trailing whitespace.\n    \n/patches/feature3_tests.patch:62: trailing whitespace.\n    \nwarning: squelched 2 whitespace errors\nwarning: 7 lines add whitespace errors.\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_span_millennium",
+          "test_span_millennium_count",
+          "test_floor_millennium",
+          "test_ceil_millennium",
+          "test_shift_millennia",
+          "test_range_millennium",
+          "test_invalid_frame_error_message",
+          "test_shift_invalid_frame_error_message",
+          "test_floor_ceil_kwargs"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_millennium.py::TestMillennium::test_span_millennium": "PASSED",
+            "tests/test_millennium.py::TestMillennium::test_span_millennium_count": "PASSED",
+            "tests/test_millennium.py::TestMillennium::test_floor_millennium": "PASSED",
+            "tests/test_millennium.py::TestMillennium::test_ceil_millennium": "PASSED",
+            "tests/test_millennium.py::TestMillennium::test_shift_millennia": "PASSED",
+            "tests/test_millennium.py::TestMillennium::test_range_millennium": "PASSED",
+            "tests/test_millennium.py::TestMillennium::test_invalid_frame_error_message": "PASSED",
+            "tests/test_millennium.py::TestMillennium::test_shift_invalid_frame_error_message": "PASSED",
+            "tests/test_millennium.py::TestMillennium::test_floor_ceil_kwargs": "PASSED"
+          },
+          "passed_count": 9,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_span_millennium",
+            "test_span_millennium_count",
+            "test_floor_millennium",
+            "test_ceil_millennium",
+            "test_shift_millennia",
+            "test_range_millennium",
+            "test_invalid_frame_error_message",
+            "test_shift_invalid_frame_error_message",
+            "test_floor_ceil_kwargs"
+          ],
+          "matched": [
+            [
+              "test_span_millennium",
+              "tests/test_millennium.py::TestMillennium::test_span_millennium",
+              "PASSED"
+            ],
+            [
+              "test_span_millennium_count",
+              "tests/test_millennium.py::TestMillennium::test_span_millennium_count",
+              "PASSED"
+            ],
+            [
+              "test_floor_millennium",
+              "tests/test_millennium.py::TestMillennium::test_floor_millennium",
+              "PASSED"
+            ],
+            [
+              "test_ceil_millennium",
+              "tests/test_millennium.py::TestMillennium::test_ceil_millennium",
+              "PASSED"
+            ],
+            [
+              "test_shift_millennia",
+              "tests/test_millennium.py::TestMillennium::test_shift_millennia",
+              "PASSED"
+            ],
+            [
+              "test_range_millennium",
+              "tests/test_millennium.py::TestMillennium::test_range_millennium",
+              "PASSED"
+            ],
+            [
+              "test_invalid_frame_error_message",
+              "tests/test_millennium.py::TestMillennium::test_invalid_frame_error_message",
+              "PASSED"
+            ],
+            [
+              "test_shift_invalid_frame_error_message",
+              "tests/test_millennium.py::TestMillennium::test_shift_invalid_frame_error_message",
+              "PASSED"
+            ],
+            [
+              "test_floor_ceil_kwargs",
+              "tests/test_millennium.py::TestMillennium::test_floor_ceil_kwargs",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 9 items\n\ntests/test_millennium.py::TestMillennium::test_span_millennium PASSED    [ 11%]\ntests/test_millennium.py::TestMillennium::test_span_millennium_count PASSED [ 22%]\ntests/test_millennium.py::TestMillennium::test_floor_millennium PASSED   [ 33%]\ntests/test_millennium.py::TestMillennium::test_ceil_millennium PASSED    [ 44%]\ntests/test_millennium.py::TestMillennium::test_shift_millennia PASSED    [ 55%]\ntests/test_millennium.py::TestMillennium::test_range_millennium PASSED   [ 66%]\ntests/test_millennium.py::TestMillennium::test_invalid_frame_error_message PASSED [ 77%]\ntests/test_millennium.py::TestMillennium::test_shift_invalid_frame_error_message PASSED [ 88%]\ntests/test_millennium.py::TestMillennium::test_floor_ceil_kwargs PASSED  [100%]\n\n---------------- generated xml file: /workspace/repo/junit.xml -----------------\n========================= 9 passed, 1 warning in 0.03s =========================\nTest execution completed!\nHEAD is now at 7ccbe66 add codecov test results (#1223)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving junit.xml\nRemoving tests/__pycache__/\nRemoving tests/test_millennium.py\n/patches/feature4_tests.patch:37: trailing whitespace.\n        \n/patches/feature4_tests.patch:67: trailing whitespace.\n        \n/patches/feature4_tests.patch:71: trailing whitespace.\n        \nwarning: 3 lines add whitespace errors.\n"
+      }
+    },
+    "collection_error": false,
+    "runner_type": "python",
+    "full_suite": {
+      "baseline_passing_count": 1859,
+      "regressed_tests": [],
+      "baseline_exit_code": 0,
+      "combined_exit_code": 0
+    }
+  },
+  "summary": {
+    "features_valid": 4,
+    "features_total": 4,
+    "pairs_with_conflict": 6,
+    "pairs_total": 6,
+    "combined_verified": true,
+    "combined_collection_error": false,
+    "combined_regressed_parametrization": false,
+    "combined_breaks_base_suite": false,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-22T18:26:32Z"
+}

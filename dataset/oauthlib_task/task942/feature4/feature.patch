@@ -1,0 +1,30 @@
+diff --git a/oauthlib/common.py b/oauthlib/common.py
+index dfa8517..1d5486d 100644
+--- a/oauthlib/common.py
++++ b/oauthlib/common.py
+@@ -386,13 +386,24 @@ class Request:
+             "prompt": None,
+             "claims": None,
+             "max_age": None,
+-            "ui_locales": None,
++            "ui_locales": [],
+             "id_token_hint": None,
+             "login_hint": None,
+             "acr_values": None
+         }
+         self._params.update(dict(urldecode(self.uri_query)))
+         self._params.update(dict(self.decoded_body or []))
++        # ui_locales is a space-separated list of BCP47 language tags
++        if self._params.get("ui_locales"):
++            if isinstance(self._params["ui_locales"], str):
++                self._params["ui_locales"] = self._params["ui_locales"].split()
++        else:
++            self._params["ui_locales"] = []
++
++
++    def is_ui_locale_supported(self, locale):
++        """Check if a specific locale is requested in ui_locales."""
++        return locale in (self.ui_locales or [])
+ 
+     def __getattr__(self, name):
+         if name in self._params:

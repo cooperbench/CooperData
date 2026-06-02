@@ -1,0 +1,86 @@
+diff --git a/tests/test_resource_limits_warning.py b/tests/test_resource_limits_warning.py
+new file mode 100644
+index 00000000..06bca743
+--- /dev/null
++++ b/tests/test_resource_limits_warning.py
+@@ -0,0 +1,80 @@
++import logging
++from flask import Flask, request
++
++def test_max_content_length_warning(caplog):
++    app = Flask(__name__)
++    app.config["MAX_CONTENT_LENGTH"] = 1000
++    app.config["RESOURCE_LIMIT_WARNING_THRESHOLD"] = 0.8
++
++    @app.route("/", methods=["POST"])
++    def index():
++        # Accessing max_content_length should trigger the warning if over threshold
++        _ = request.max_content_length
++        return "ok"
++
++    client = app.test_client()
++    
++    # 1. Below threshold: 700 < 1000 * 0.8
++    with caplog.at_level(logging.WARNING):
++        client.post("/", data="a" * 700)
++    assert "exceeds warning threshold" not in caplog.text
++
++    caplog.clear()
++
++    # 2. Above threshold: 900 > 1000 * 0.8
++    with caplog.at_level(logging.WARNING):
++        client.post("/", data="a" * 900)
++    assert "exceeds warning threshold" in caplog.text
++    assert "900" in caplog.text
++    assert "800" in caplog.text
++
++    caplog.clear()
++    
++    # 3. Exactly at limit (should still warn as it's > threshold)
++    with caplog.at_level(logging.WARNING):
++        client.post("/", data="a" * 1000)
++    assert "exceeds warning threshold" in caplog.text
++
++def test_max_content_length_per_request_warning(caplog):
++    app = Flask(__name__)
++    app.config["RESOURCE_LIMIT_WARNING_THRESHOLD"] = 0.5
++
++    @app.route("/", methods=["POST"])
++    def index():
++        request.max_content_length = 2000
++        _ = request.max_content_length
++        return "ok"
++
++    client = app.test_client()
++
++    # Above per-request threshold: 1500 > 2000 * 0.5
++    with caplog.at_level(logging.WARNING):
++        client.post("/", data="a" * 1500)
++    assert "exceeds warning threshold" in caplog.text
++    assert "1500" in caplog.text
++    assert "1000" in caplog.text
++
++
++def test_max_form_parts_warning(caplog):
++    app = Flask(__name__)
++    app.config["MAX_FORM_PARTS"] = 10
++    app.config["RESOURCE_LIMIT_WARNING_THRESHOLD"] = 0.5
++
++    @app.route("/", methods=["POST"])
++    def index():
++        _ = request.form
++        return "ok"
++
++    client = app.test_client()
++
++    # 6 parts > 10 * 0.5
++    with caplog.at_level(logging.WARNING):
++        client.post("/", data={f"key{i}": "val" for i in range(6)})
++    assert "form parts 6 exceeds warning threshold" in caplog.text
++
++    caplog.clear()
++
++    # 4 parts < 10 * 0.5
++    with caplog.at_level(logging.WARNING):
++        client.post("/", data={f"key{i}": "val" for i in range(4)})
++    assert "form parts" not in caplog.text

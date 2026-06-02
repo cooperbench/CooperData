@@ -1,0 +1,128 @@
+diff --git a/command.go b/command.go
+index 2fbe6c1..f5b5ee8 100644
+--- a/command.go
++++ b/command.go
+@@ -86,6 +86,10 @@ type Command struct {
+ 	// Only one of ValidArgs and ValidArgsFunction can be used for a command.
+ 	ValidArgsFunction func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective)
+ 
++	// DefaultFlagCompletionFunc is an optional function that provides default flag completion
++	// for any flag that does not have a specific completion function registered.
++	DefaultFlagCompletionFunc func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective)
++
+ 	// Expected arguments
+ 	Args PositionalArgs
+ 
+@@ -252,6 +256,9 @@ type Command struct {
+ 	// SuggestionsMinimumDistance defines minimum levenshtein distance to display suggestions.
+ 	// Must be > 0.
+ 	SuggestionsMinimumDistance int
++
++	// flagCompletionPatterns is a list of patterns and their completion functions.
++	flagCompletionPatterns []flagPatternCompletion
+ }
+ 
+ // Context returns underlying command context. If command was executed
+@@ -1883,3 +1890,8 @@ func commandNameMatches(s string, t string) bool {
+ 
+ 	return s == t
+ }
++
++type flagPatternCompletion struct {
++	pattern string
++	f       func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective)
++}
+diff --git a/completions.go b/completions.go
+index 368b92a..b4708cd 100644
+--- a/completions.go
++++ b/completions.go
+@@ -19,6 +19,7 @@ import (
+ 	"os"
+ 	"strings"
+ 	"sync"
++	"path/filepath"
+ 
+ 	"github.com/spf13/pflag"
+ )
+@@ -145,25 +146,51 @@ func (c *Command) RegisterFlagCompletionFunc(flagName string, f func(cmd *Comman
+ 	return nil
+ }
+ 
+-// GetFlagCompletion returns the completion function for the given flag, if available.
+-func GetFlagCompletion(flag *pflag.Flag) (func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective), bool) {
+-	flagCompletionMutex.RLock()
+-	defer flagCompletionMutex.RUnlock()
++// RegisterFlagCompletionPattern should be called to register a function to provide completion for flags matching a pattern.
++func (c *Command) RegisterFlagCompletionPattern(pattern string, f func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective)) error {
++	if _, err := filepath.Match(pattern, ""); err != nil {
++		return err
++	}
+ 
+-	completionFunc, exists := flagCompletionFunctions[flag]
+-	return completionFunc, exists
++	c.flagCompletionPatterns = append(c.flagCompletionPatterns, flagPatternCompletion{pattern: pattern, f: f})
++	return nil
+ }
+ 
+-// GetFlagCompletionByName returns the completion function for the given flag in the command by name, if available.
+-func (c *Command) GetFlagCompletionByName(flagName string) (func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective), bool) {
+-	flag := c.Flags().Lookup(flagName)
++
++// GetFlagCompletionFunc returns the completion function for the given flag of the command, if available.
++func (c *Command) GetFlagCompletionFunc(flagName string) (func(*Command, []string, string) ([]string, ShellCompDirective), bool) {
++	flag := c.Flag(flagName)
+ 	if flag == nil {
+ 		return nil, false
+ 	}
+ 
+-	return GetFlagCompletion(flag)
++	flagCompletionMutex.RLock()
++	completionFunc, exists := flagCompletionFunctions[flag]
++	flagCompletionMutex.RUnlock()
++
++	if exists {
++		return completionFunc, true
++	}
++
++	for _, cp := range c.flagCompletionPatterns {
++		if match, _ := filepath.Match(cp.pattern, flagName); match {
++			return cp.f, true
++		}
++	}
++
++	if c.DefaultFlagCompletionFunc != nil {
++		return c.DefaultFlagCompletionFunc, true
++	}
++
++	return nil, false
++}
++
++// GetFlagCompletionByName returns the completion function for the given flag in the command by name, if available.
++func (c *Command) GetFlagCompletionByName(flagName string) (func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective), bool) {
++	return c.GetFlagCompletionFunc(flagName)
+ }
+ 
++
+ // Returns a string listing the different directive enabled in the specified parameter
+ func (d ShellCompDirective) string() string {
+ 	var directives []string
+@@ -510,6 +537,19 @@ func (c *Command) getCompletions(args []string) (*Command, []string, ShellCompDi
+ 		flagCompletionMutex.RLock()
+ 		completionFn = flagCompletionFunctions[flag]
+ 		flagCompletionMutex.RUnlock()
++
++		if completionFn == nil {
++			for _, cp := range finalCmd.flagCompletionPatterns {
++				if match, _ := filepath.Match(cp.pattern, flag.Name); match {
++					completionFn = cp.f
++					break
++				}
++			}
++		}
++
++		if completionFn == nil {
++			completionFn = finalCmd.DefaultFlagCompletionFunc
++		}
+ 	} else {
+ 		completionFn = finalCmd.ValidArgsFunction
+ 	}

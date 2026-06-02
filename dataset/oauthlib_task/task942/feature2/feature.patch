@@ -1,0 +1,12 @@
+diff --git a/oauthlib/common.py b/oauthlib/common.py
+index dfa8517..412f99c 100644
+--- a/oauthlib/common.py
++++ b/oauthlib/common.py
+@@ -371,6 +371,7 @@ class Request:
+             "redirect_uri": None,
+             "refresh_token": None,
+             "request_token": None,
++            "audience": None,
+             "response_type": None,
+             "scope": None,
+             "scopes": None,

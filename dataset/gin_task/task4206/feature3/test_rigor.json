@@ -1,0 +1,34 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The Data struct should include a new LastModified field of type time.Time.",
+      "is_pinned": true,
+      "evidence": "TestRenderDataFeature/WithLastModified: verifies the existence and type of the LastModified field by using it in the Data struct initialization.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When the Render method is called, if LastModified is not the zero value, the Last-Modified header should be set on the response.",
+      "is_pinned": true,
+      "evidence": "TestRenderDataFeature/WithLastModified: asserts that the Last-Modified header is present and matches the expected value when a non-zero LastModified is provided.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The header value should be formatted according to the standard HTTP time format (RFC1123).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An assertion that the Last-Modified header is correctly converted to GMT even when the input LastModified field is in a non-UTC timezone (the current test uses a UTC input, so it passes even if the .UTC() conversion is omitted)."
+    },
+    {
+      "claim_from_md": "If LastModified is not provided or is the zero value, the header should not be added to the response.",
+      "is_pinned": true,
+      "evidence": "TestRenderDataFeature/WithoutLastModified: asserts that the Last-Modified header is empty when the LastModified field is not provided (zero value).",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 4,
+  "claims_pinned": 3,
+  "claims_unpinned": 1,
+  "cost": 0.0427785,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

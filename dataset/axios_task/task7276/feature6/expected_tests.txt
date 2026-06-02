@@ -1,0 +1,4 @@
+should use custom error message from errorMessageGenerator
+should use default error message when errorMessageGenerator is not provided
+should use default error message when errorMessageGenerator is not a function
+should handle missing config gracefully and resolve if validateStatus is missing

@@ -1,0 +1,47 @@
+diff --git a/tests/test_close_match_feature.py b/tests/test_close_match_feature.py
+new file mode 100644
+index 0000000..b59fb5f
+--- /dev/null
++++ b/tests/test_close_match_feature.py
+@@ -0,0 +1,41 @@
++import unittest
++from pyparsing import CloseMatch, ParseException
++
++class TestCloseMatchFeature(unittest.TestCase):
++    def test_close_match_show_best_default(self):
++        cm = CloseMatch("APPLE", max_mismatches=1)
++        # Default should not show best match
++        with self.assertRaises(ParseException) as cm_exc:
++            cm.parse_string("APXXX")
++        self.assertNotIn("best match", str(cm_exc.exception))
++
++    def test_close_match_show_best_true(self):
++        cm = CloseMatch("APPLE", max_mismatches=0, show_best=True)
++        # Should show best match in error message
++        with self.assertRaises(ParseException) as cm_exc:
++            cm.parse_string("APPLY")
++        self.assertIn("best match 'APPLY' has score 0.80", str(cm_exc.exception))
++        self.assertIn("Expected 'APPLE' (with up to 0 mismatches)", str(cm_exc.exception))
++
++    def test_close_match_show_best_multiple_mismatches(self):
++        cm = CloseMatch("APPLE", max_mismatches=1, show_best=True)
++        with self.assertRaises(ParseException) as cm_exc:
++            cm.parse_string("APXXX")
++        # A, P match; L, E, X, X, X don't match. Wait, zip will stop at 5 chars.
++        # APPLE vs APXXX
++        # A vs A (match)
++        # P vs P (match)
++        # P vs X (mismatch)
++        # L vs X (mismatch)
++        # E vs X (mismatch)
++        # Total mismatches = 3. 3 > 1, so it fails.
++        # Score = (5 - 3) / 5 = 2 / 5 = 0.40
++        self.assertIn("best match 'APXXX' has score 0.40", str(cm_exc.exception))
++
++    def test_close_match_show_best_short_input(self):
++        cm = CloseMatch("APPLE", max_mismatches=1, show_best=True)
++        # If input is too short, we can't find a candidate of the right length
++        # Current implementation just raises the default error
++        with self.assertRaises(ParseException) as cm_exc:
++            cm.parse_string("APP")
++        self.assertNotIn("best match", str(cm_exc.exception))

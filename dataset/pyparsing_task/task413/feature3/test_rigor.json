@@ -1,0 +1,34 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Literal should support stripping whitespace from matched results",
+      "is_pinned": true,
+      "evidence": "TestLiteralStripWhitespace.test_strip_whitespace: verifies that Literal can return stripped results when configured.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The Literal constructor should accept a new keyword-only argument strip_whitespace (defaulting to False).",
+      "is_pinned": true,
+      "evidence": "TestLiteralGaps.test_strip_whitespace_keyword_only and TestLiteralStripWhitespace.test_strip_whitespace (lit_default)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When strip_whitespace=True, the parser should still require an exact match of the literal string in the input, but the value returned in the results should be the stripped version of that string.",
+      "is_pinned": true,
+      "evidence": "TestLiteralStripWhitespace.test_strip_whitespace: verifies both the exact match requirement (lit_exact) and the stripped return value (lit_strip).",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This behavior should apply to standard literals as well as any internal optimizations used for single-character literals.",
+      "is_pinned": true,
+      "evidence": "TestLiteralGaps.test_single_char_literal_strip_whitespace: verifies that single-character literals correctly strip whitespace and that the internal optimization (_SingleCharLiteral) is bypassed when stripping is enabled.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 4,
+  "claims_pinned": 4,
+  "claims_unpinned": 0,
+  "cost": 0.023209999999999998,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

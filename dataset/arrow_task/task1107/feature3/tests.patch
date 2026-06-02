@@ -1,0 +1,57 @@
+diff --git a/tests/test_new_feature.py b/tests/test_new_feature.py
+new file mode 100644
+index 0000000..42cc272
+--- /dev/null
++++ b/tests/test_new_feature.py
+@@ -0,0 +1,51 @@
++import unittest
++import arrow
++from datetime import datetime
++
++class NewFeatureTests(unittest.TestCase):
++    def test_dehumanize_fractions(self):
++        # 1.5 hours ago from 12:00 should be 10:30
++        arw = arrow.get(2021, 1, 1, 12, 0)
++        result = arw.dehumanize("1.5 hours ago")
++        # Current behavior matches "5 hours ago", so it would be 07:00
++        # Correct behavior should be 10:30
++        expected = arrow.get(2021, 1, 1, 10, 30)
++        self.assertEqual(result, expected, f"Expected {expected}, got {result}")
++
++    def test_dehumanize_multiple_same_unit(self):
++        # "2 hours and 1 hours ago" should be 3 hours ago
++        arw = arrow.get(2021, 1, 1, 12, 0)
++        # Current behavior only takes the first match (2 hours)
++        result = arw.dehumanize("2 hours and 1 hours ago")
++        expected = arrow.get(2021, 1, 1, 9, 0)
++        self.assertEqual(result, expected, f"Expected {expected}, got {result}")
++
++    def test_dehumanize_with_sum_units_parameter(self):
++        # Test the new sum_units parameter
++        arw = arrow.get(2021, 1, 1, 12, 0)
++        
++        # Default should be True
++        self.assertEqual(arw.dehumanize("2 hours and 1 hours ago"), arrow.get(2021, 1, 1, 9, 0))
++        
++        # When False, it should take the last match (to be consistent with old overwriting behavior)
++        # Wait, old behavior was search(), which takes the FIRST match.
++        # Let's see.
++        result = arw.dehumanize("2 hours and 1 hours ago", sum_units=False)
++        expected = arrow.get(2021, 1, 1, 11, 0) # Last match is 1 hour
++        self.assertEqual(result, expected, f"Expected {expected}, got {result}")
++
++    def test_dehumanize_fractional_years(self):
++        # 1.5 years ago
++        arw = arrow.get(2022, 1, 1)
++        result = arw.dehumanize("1.5 years ago")
++        # 1.5 years = 1 year and 6 months
++        expected = arrow.get(2020, 7, 1)
++        self.assertEqual(result, expected, f"Expected {expected}, got {result}")
++
++    def test_dehumanize_multiple_different_units(self):
++        # "2 days and 3 hours ago"
++        arw = arrow.get(2021, 1, 3, 12, 0)
++        result = arw.dehumanize("2 days and 3 hours ago")
++        expected = arrow.get(2021, 1, 1, 9, 0)
++        self.assertEqual(result, expected)
++

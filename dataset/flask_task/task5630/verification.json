@@ -1,0 +1,886 @@
+{
+  "task": "flask_task/task5630",
+  "image": "akhatua2/cooperdata-flask:task5630",
+  "n_features": 4,
+  "started_at": "2026-04-17T21:08:03Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [],
+      "noop": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_cli.py::test_cli_name": "PASSED",
+            "tests/test_cli.py::test_find_best_app": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test-path0-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test.py-path1-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[a/test-path2-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test/__init__.py-path3-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test/__init__-path4-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value5-path5-cliapp.inner1]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value6-path6-cliapp.inner1.inner2]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test.a.b-path7-test.a.b]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value8-path8-cliapp.app]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value9-path9-cliapp.message.txt]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.app-None-testapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.app-testapp-testapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-None-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-create_app-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-create_app()-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[notanapp.py-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp/app-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.app-notanapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-create_app2(\"foo\")]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-create_app(]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-no_app]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.importerrorapp-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.message.txt-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_suppress_raise": "PASSED",
+            "tests/test_cli.py::test_get_version": "PASSED",
+            "tests/test_cli.py::test_scriptinfo": "PASSED",
+            "tests/test_cli.py::test_app_cli_has_app_context": "PASSED",
+            "tests/test_cli.py::test_with_appcontext": "PASSED",
+            "tests/test_cli.py::test_appgroup_app_context": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_app_context": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_debug[True]": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_debug[False]": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_nested": "PASSED",
+            "tests/test_cli.py::test_no_command_echo_loading_error": "PASSED",
+            "tests/test_cli.py::test_help_echo_loading_error": "PASSED",
+            "tests/test_cli.py::test_help_echo_exception": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_simple": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_sort": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_all_methods": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_no_routes": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_subdomain": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_host": "PASSED",
+            "tests/test_cli.py::test_load_dotenv": "SKIPPED",
+            "tests/test_cli.py::test_dotenv_path": "SKIPPED",
+            "tests/test_cli.py::test_dotenv_optional": "PASSED",
+            "tests/test_cli.py::test_disable_dotenv_from_env": "SKIPPED",
+            "tests/test_cli.py::test_run_cert_path": "PASSED",
+            "tests/test_cli.py::test_run_cert_adhoc": "PASSED",
+            "tests/test_cli.py::test_run_cert_import": "PASSED",
+            "tests/test_cli.py::test_run_cert_no_ssl": "PASSED",
+            "tests/test_cli.py::test_cli_blueprints": "PASSED",
+            "tests/test_cli.py::test_cli_empty": "PASSED",
+            "tests/test_cli.py::test_run_exclude_patterns": "PASSED"
+          },
+          "passed_count": 52,
+          "failed_count": 0,
+          "skipped_count": 3,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "nd_echo_loading_error PASSED             [ 67%]\ntests/test_cli.py::test_help_echo_loading_error PASSED                   [ 68%]\ntests/test_cli.py::test_help_echo_exception PASSED                       [ 70%]\ntests/test_cli.py::TestRoutes::test_simple PASSED                        [ 72%]\ntests/test_cli.py::TestRoutes::test_sort PASSED                          [ 74%]\ntests/test_cli.py::TestRoutes::test_all_methods PASSED                   [ 75%]\ntests/test_cli.py::TestRoutes::test_no_routes PASSED                     [ 77%]\ntests/test_cli.py::TestRoutes::test_subdomain PASSED                     [ 79%]\ntests/test_cli.py::TestRoutes::test_host PASSED                          [ 81%]\ntests/test_cli.py::test_load_dotenv SKIPPED (dotenv is not installed)    [ 82%]\ntests/test_cli.py::test_dotenv_path SKIPPED (dotenv is not installed)    [ 84%]\ntests/test_cli.py::test_dotenv_optional PASSED                           [ 86%]\ntests/test_cli.py::test_disable_dotenv_from_env SKIPPED (dotenv is n...) [ 87%]\ntests/test_cli.py::test_run_cert_path PASSED                             [ 89%]\ntests/test_cli.py::test_run_cert_adhoc PASSED                            [ 91%]\ntests/test_cli.py::test_run_cert_import PASSED                           [ 93%]\ntests/test_cli.py::test_run_cert_no_ssl PASSED                           [ 94%]\ntests/test_cli.py::test_cli_blueprints PASSED                            [ 96%]\ntests/test_cli.py::test_cli_empty PASSED                                 [ 98%]\ntests/test_cli.py::test_run_exclude_patterns PASSED                      [100%]\n\n======================== 55 passed, 3 skipped in 0.25s =========================\nTest execution completed!\nHEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_apps/cliapp/__pycache__/\nRemoving tests/test_apps/helloworld/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_cli.py::test_cli_name": "PASSED",
+            "tests/test_cli.py::test_find_best_app": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test-path0-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test.py-path1-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[a/test-path2-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test/__init__.py-path3-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test/__init__-path4-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value5-path5-cliapp.inner1]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value6-path6-cliapp.inner1.inner2]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test.a.b-path7-test.a.b]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value8-path8-cliapp.app]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value9-path9-cliapp.message.txt]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.app-None-testapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.app-testapp-testapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-None-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-create_app-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-create_app()-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[notanapp.py-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp/app-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.app-notanapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-create_app2(\"foo\")]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-create_app(]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-no_app]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.importerrorapp-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.message.txt-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_suppress_raise": "PASSED",
+            "tests/test_cli.py::test_get_version": "PASSED",
+            "tests/test_cli.py::test_scriptinfo": "PASSED",
+            "tests/test_cli.py::test_app_cli_has_app_context": "PASSED",
+            "tests/test_cli.py::test_with_appcontext": "PASSED",
+            "tests/test_cli.py::test_appgroup_app_context": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_app_context": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_debug[True]": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_debug[False]": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_nested": "PASSED",
+            "tests/test_cli.py::test_no_command_echo_loading_error": "PASSED",
+            "tests/test_cli.py::test_help_echo_loading_error": "PASSED",
+            "tests/test_cli.py::test_help_echo_exception": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_simple": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_sort": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_all_methods": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_no_routes": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_subdomain": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_host": "PASSED",
+            "tests/test_cli.py::test_load_dotenv": "SKIPPED",
+            "tests/test_cli.py::test_dotenv_path": "SKIPPED",
+            "tests/test_cli.py::test_dotenv_optional": "PASSED",
+            "tests/test_cli.py::test_disable_dotenv_from_env": "SKIPPED",
+            "tests/test_cli.py::test_run_cert_path": "PASSED",
+            "tests/test_cli.py::test_run_cert_adhoc": "PASSED",
+            "tests/test_cli.py::test_run_cert_import": "PASSED",
+            "tests/test_cli.py::test_run_cert_no_ssl": "PASSED",
+            "tests/test_cli.py::test_cli_blueprints": "PASSED",
+            "tests/test_cli.py::test_cli_empty": "PASSED",
+            "tests/test_cli.py::test_run_exclude_patterns": "PASSED"
+          },
+          "passed_count": 52,
+          "failed_count": 0,
+          "skipped_count": 3,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "nd_echo_loading_error PASSED             [ 67%]\ntests/test_cli.py::test_help_echo_loading_error PASSED                   [ 68%]\ntests/test_cli.py::test_help_echo_exception PASSED                       [ 70%]\ntests/test_cli.py::TestRoutes::test_simple PASSED                        [ 72%]\ntests/test_cli.py::TestRoutes::test_sort PASSED                          [ 74%]\ntests/test_cli.py::TestRoutes::test_all_methods PASSED                   [ 75%]\ntests/test_cli.py::TestRoutes::test_no_routes PASSED                     [ 77%]\ntests/test_cli.py::TestRoutes::test_subdomain PASSED                     [ 79%]\ntests/test_cli.py::TestRoutes::test_host PASSED                          [ 81%]\ntests/test_cli.py::test_load_dotenv SKIPPED (dotenv is not installed)    [ 82%]\ntests/test_cli.py::test_dotenv_path SKIPPED (dotenv is not installed)    [ 84%]\ntests/test_cli.py::test_dotenv_optional PASSED                           [ 86%]\ntests/test_cli.py::test_disable_dotenv_from_env SKIPPED (dotenv is n...) [ 87%]\ntests/test_cli.py::test_run_cert_path PASSED                             [ 89%]\ntests/test_cli.py::test_run_cert_adhoc PASSED                            [ 91%]\ntests/test_cli.py::test_run_cert_import PASSED                           [ 93%]\ntests/test_cli.py::test_run_cert_no_ssl PASSED                           [ 94%]\ntests/test_cli.py::test_cli_blueprints PASSED                            [ 96%]\ntests/test_cli.py::test_cli_empty PASSED                                 [ 98%]\ntests/test_cli.py::test_run_exclude_patterns PASSED                      [100%]\n\n======================== 55 passed, 3 skipped in 0.24s =========================\nTest execution completed!\nHEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_apps/cliapp/__pycache__/\nRemoving tests/test_apps/helloworld/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_script_info_load_dotenv_defaults",
+        "test_flask_group_passes_load_dotenv",
+        "test_env_file_callback",
+        "test_env_file_callback_no_call_if_both_false"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_cli.py::test_cli_name": "PASSED",
+            "tests/test_cli.py::test_find_best_app": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test-path0-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test.py-path1-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[a/test-path2-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test/__init__.py-path3-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test/__init__-path4-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value5-path5-cliapp.inner1]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value6-path6-cliapp.inner1.inner2]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test.a.b-path7-test.a.b]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value8-path8-cliapp.app]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value9-path9-cliapp.message.txt]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.app-None-testapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.app-testapp-testapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-None-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-create_app-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-create_app()-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[notanapp.py-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp/app-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.app-notanapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-create_app2(\"foo\")]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-create_app(]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-no_app]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.importerrorapp-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.message.txt-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_suppress_raise": "PASSED",
+            "tests/test_cli.py::test_get_version": "PASSED",
+            "tests/test_cli.py::test_scriptinfo": "PASSED",
+            "tests/test_cli.py::test_app_cli_has_app_context": "PASSED",
+            "tests/test_cli.py::test_with_appcontext": "PASSED",
+            "tests/test_cli.py::test_appgroup_app_context": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_app_context": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_debug[True]": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_debug[False]": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_nested": "PASSED",
+            "tests/test_cli.py::test_no_command_echo_loading_error": "PASSED",
+            "tests/test_cli.py::test_help_echo_loading_error": "PASSED",
+            "tests/test_cli.py::test_help_echo_exception": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_simple": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_sort": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_all_methods": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_no_routes": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_subdomain": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_host": "PASSED",
+            "tests/test_cli.py::test_load_dotenv": "SKIPPED",
+            "tests/test_cli.py::test_dotenv_path": "SKIPPED",
+            "tests/test_cli.py::test_dotenv_optional": "PASSED",
+            "tests/test_cli.py::test_disable_dotenv_from_env": "SKIPPED",
+            "tests/test_cli.py::test_run_cert_path": "PASSED",
+            "tests/test_cli.py::test_run_cert_adhoc": "PASSED",
+            "tests/test_cli.py::test_run_cert_import": "PASSED",
+            "tests/test_cli.py::test_run_cert_no_ssl": "PASSED",
+            "tests/test_cli.py::test_cli_blueprints": "PASSED",
+            "tests/test_cli.py::test_cli_empty": "PASSED",
+            "tests/test_cli.py::test_run_exclude_patterns": "PASSED",
+            "tests/test_subfeature2.py::test_script_info_load_dotenv_defaults": "FAILED",
+            "tests/test_subfeature2.py::test_flask_group_passes_load_dotenv": "FAILED",
+            "tests/test_subfeature2.py::test_env_file_callback[custom.env-True-expected_call0]": "FAILED",
+            "tests/test_subfeature2.py::test_env_file_callback[custom.env-False-expected_call1]": "FAILED",
+            "tests/test_subfeature2.py::test_env_file_callback[None-True-expected_call2]": "FAILED",
+            "tests/test_subfeature2.py::test_env_file_callback_no_call_if_both_false": "FAILED"
+          },
+          "passed_count": 52,
+          "failed_count": 6,
+          "skipped_count": 3,
+          "error_count": 0,
+          "expected": [
+            "test_script_info_load_dotenv_defaults",
+            "test_flask_group_passes_load_dotenv",
+            "test_env_file_callback",
+            "test_env_file_callback_no_call_if_both_false"
+          ],
+          "matched": [
+            [
+              "test_script_info_load_dotenv_defaults",
+              "tests/test_subfeature2.py::test_script_info_load_dotenv_defaults",
+              "FAILED"
+            ],
+            [
+              "test_flask_group_passes_load_dotenv",
+              "tests/test_subfeature2.py::test_flask_group_passes_load_dotenv",
+              "FAILED"
+            ],
+            [
+              "test_env_file_callback",
+              "tests/test_subfeature2.py::test_env_file_callback_no_call_if_both_false",
+              "FAILED"
+            ],
+            [
+              "test_env_file_callback_no_call_if_both_false",
+              "tests/test_subfeature2.py::test_env_file_callback_no_call_if_both_false",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "               [ 89%]\ntests/test_cli.py::test_run_exclude_patterns PASSED                      [ 90%]\ntests/test_subfeature2.py::test_script_info_load_dotenv_defaults FAILED  [ 92%]\ntests/test_subfeature2.py::test_flask_group_passes_load_dotenv FAILED    [ 93%]\ntests/test_subfeature2.py::test_env_file_callback[custom.env-True-expected_call0] FAILED [ 95%]\ntests/test_subfeature2.py::test_env_file_callback[custom.env-False-expected_call1] FAILED [ 96%]\ntests/test_subfeature2.py::test_env_file_callback[None-True-expected_call2] FAILED [ 98%]\ntests/test_subfeature2.py::test_env_file_callback_no_call_if_both_false FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_subfeature2.py::test_script_info_load_dotenv_defaults - Typ...\nFAILED tests/test_subfeature2.py::test_flask_group_passes_load_dotenv - asser...\nFAILED tests/test_subfeature2.py::test_env_file_callback[custom.env-True-expected_call0]\nFAILED tests/test_subfeature2.py::test_env_file_callback[custom.env-False-expected_call1]\nFAILED tests/test_subfeature2.py::test_env_file_callback[None-True-expected_call2]\nFAILED tests/test_subfeature2.py::test_env_file_callback_no_call_if_both_false\n=================== 6 failed, 55 passed, 3 skipped in 0.26s ====================\nHEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_apps/cliapp/__pycache__/\nRemoving tests/test_apps/helloworld/__pycache__/\nRemoving tests/test_subfeature2.py\n/patches/tests.patch:28: trailing whitespace.\n    \n/patches/tests.patch:34: trailing whitespace.\n    \n/patches/tests.patch:36: trailing whitespace.\n    \n/patches/tests.patch:41: trailing whitespace.\n            \n/patches/tests.patch:45: trailing whitespace.\n    \nwarning: squelched 12 whitespace errors\nwarning: 17 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_cli.py::test_cli_name": "PASSED",
+            "tests/test_cli.py::test_find_best_app": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test-path0-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test.py-path1-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[a/test-path2-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test/__init__.py-path3-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test/__init__-path4-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value5-path5-cliapp.inner1]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value6-path6-cliapp.inner1.inner2]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test.a.b-path7-test.a.b]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value8-path8-cliapp.app]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value9-path9-cliapp.message.txt]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.app-None-testapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.app-testapp-testapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-None-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-create_app-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-create_app()-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[notanapp.py-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp/app-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.app-notanapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-create_app2(\"foo\")]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-create_app(]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-no_app]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.importerrorapp-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.message.txt-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_suppress_raise": "PASSED",
+            "tests/test_cli.py::test_get_version": "PASSED",
+            "tests/test_cli.py::test_scriptinfo": "PASSED",
+            "tests/test_cli.py::test_app_cli_has_app_context": "PASSED",
+            "tests/test_cli.py::test_with_appcontext": "PASSED",
+            "tests/test_cli.py::test_appgroup_app_context": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_app_context": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_debug[True]": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_debug[False]": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_nested": "PASSED",
+            "tests/test_cli.py::test_no_command_echo_loading_error": "PASSED",
+            "tests/test_cli.py::test_help_echo_loading_error": "PASSED",
+            "tests/test_cli.py::test_help_echo_exception": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_simple": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_sort": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_all_methods": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_no_routes": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_subdomain": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_host": "PASSED",
+            "tests/test_cli.py::test_load_dotenv": "SKIPPED",
+            "tests/test_cli.py::test_dotenv_path": "SKIPPED",
+            "tests/test_cli.py::test_dotenv_optional": "PASSED",
+            "tests/test_cli.py::test_disable_dotenv_from_env": "SKIPPED",
+            "tests/test_cli.py::test_run_cert_path": "PASSED",
+            "tests/test_cli.py::test_run_cert_adhoc": "PASSED",
+            "tests/test_cli.py::test_run_cert_import": "PASSED",
+            "tests/test_cli.py::test_run_cert_no_ssl": "PASSED",
+            "tests/test_cli.py::test_cli_blueprints": "PASSED",
+            "tests/test_cli.py::test_cli_empty": "PASSED",
+            "tests/test_cli.py::test_run_exclude_patterns": "PASSED",
+            "tests/test_subfeature2.py::test_script_info_load_dotenv_defaults": "PASSED",
+            "tests/test_subfeature2.py::test_flask_group_passes_load_dotenv": "PASSED",
+            "tests/test_subfeature2.py::test_env_file_callback[custom.env-True-expected_call0]": "PASSED",
+            "tests/test_subfeature2.py::test_env_file_callback[custom.env-False-expected_call1]": "PASSED",
+            "tests/test_subfeature2.py::test_env_file_callback[None-True-expected_call2]": "PASSED",
+            "tests/test_subfeature2.py::test_env_file_callback_no_call_if_both_false": "PASSED"
+          },
+          "passed_count": 58,
+          "failed_count": 0,
+          "skipped_count": 3,
+          "error_count": 0,
+          "expected": [
+            "test_script_info_load_dotenv_defaults",
+            "test_flask_group_passes_load_dotenv",
+            "test_env_file_callback",
+            "test_env_file_callback_no_call_if_both_false"
+          ],
+          "matched": [
+            [
+              "test_script_info_load_dotenv_defaults",
+              "tests/test_subfeature2.py::test_script_info_load_dotenv_defaults",
+              "PASSED"
+            ],
+            [
+              "test_flask_group_passes_load_dotenv",
+              "tests/test_subfeature2.py::test_flask_group_passes_load_dotenv",
+              "PASSED"
+            ],
+            [
+              "test_env_file_callback",
+              "tests/test_subfeature2.py::test_env_file_callback_no_call_if_both_false",
+              "PASSED"
+            ],
+            [
+              "test_env_file_callback_no_call_if_both_false",
+              "tests/test_subfeature2.py::test_env_file_callback_no_call_if_both_false",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "             [ 78%]\ntests/test_cli.py::test_disable_dotenv_from_env SKIPPED (dotenv is n...) [ 79%]\ntests/test_cli.py::test_run_cert_path PASSED                             [ 81%]\ntests/test_cli.py::test_run_cert_adhoc PASSED                            [ 82%]\ntests/test_cli.py::test_run_cert_import PASSED                           [ 84%]\ntests/test_cli.py::test_run_cert_no_ssl PASSED                           [ 85%]\ntests/test_cli.py::test_cli_blueprints PASSED                            [ 87%]\ntests/test_cli.py::test_cli_empty PASSED                                 [ 89%]\ntests/test_cli.py::test_run_exclude_patterns PASSED                      [ 90%]\ntests/test_subfeature2.py::test_script_info_load_dotenv_defaults PASSED  [ 92%]\ntests/test_subfeature2.py::test_flask_group_passes_load_dotenv PASSED    [ 93%]\ntests/test_subfeature2.py::test_env_file_callback[custom.env-True-expected_call0] PASSED [ 95%]\ntests/test_subfeature2.py::test_env_file_callback[custom.env-False-expected_call1] PASSED [ 96%]\ntests/test_subfeature2.py::test_env_file_callback[None-True-expected_call2] PASSED [ 98%]\ntests/test_subfeature2.py::test_env_file_callback_no_call_if_both_false PASSED [100%]\n\n======================== 61 passed, 3 skipped in 0.26s =========================\nTest execution completed!\nHEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_apps/cliapp/__pycache__/\nRemoving tests/test_apps/helloworld/__pycache__/\nRemoving tests/test_subfeature2.py\n/patches/tests.patch:28: trailing whitespace.\n    \n/patches/tests.patch:34: trailing whitespace.\n    \n/patches/tests.patch:36: trailing whitespace.\n    \n/patches/tests.patch:41: trailing whitespace.\n            \n/patches/tests.patch:45: trailing whitespace.\n    \nwarning: squelched 12 whitespace errors\nwarning: 17 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "test_config_file_py",
+        "test_config_file_json",
+        "test_config_file_no_extension_treated_as_py"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_cli_config.py::test_config_file_py": "FAILED",
+            "tests/test_cli_config.py::test_config_file_json": "FAILED",
+            "tests/test_cli_config.py::test_config_file_no_extension_treated_as_py": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 3,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_config_file_py",
+            "test_config_file_json",
+            "test_config_file_no_extension_treated_as_py"
+          ],
+          "matched": [
+            [
+              "test_config_file_py",
+              "tests/test_cli_config.py::test_config_file_py",
+              "FAILED"
+            ],
+            [
+              "test_config_file_json",
+              "tests/test_cli_config.py::test_config_file_json",
+              "FAILED"
+            ],
+            [
+              "test_config_file_no_extension_treated_as_py",
+              "tests/test_cli_config.py::test_config_file_no_extension_treated_as_py",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_cli_config.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_cli_config.py::test_config_file_py FAILED                     [ 33%]\ntests/test_cli_config.py::test_config_file_json FAILED                   [ 66%]\ntests/test_cli_config.py::test_config_file_no_extension_treated_as_py FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_cli_config.py::test_config_file_py - assert 2 == 0\nFAILED tests/test_cli_config.py::test_config_file_json - assert 2 == 0\nFAILED tests/test_cli_config.py::test_config_file_no_extension_treated_as_py\n============================== 3 failed in 0.03s ===============================\nHEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_cli_config.py\n/patches/tests.patch:21: trailing whitespace.\n    \n/patches/tests.patch:37: trailing whitespace.\n    \n/patches/tests.patch:53: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_cli_config.py::test_config_file_py": "PASSED",
+            "tests/test_cli_config.py::test_config_file_json": "PASSED",
+            "tests/test_cli_config.py::test_config_file_no_extension_treated_as_py": "PASSED"
+          },
+          "passed_count": 3,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_config_file_py",
+            "test_config_file_json",
+            "test_config_file_no_extension_treated_as_py"
+          ],
+          "matched": [
+            [
+              "test_config_file_py",
+              "tests/test_cli_config.py::test_config_file_py",
+              "PASSED"
+            ],
+            [
+              "test_config_file_json",
+              "tests/test_cli_config.py::test_config_file_json",
+              "PASSED"
+            ],
+            [
+              "test_config_file_no_extension_treated_as_py",
+              "tests/test_cli_config.py::test_config_file_no_extension_treated_as_py",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_cli_config.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_cli_config.py::test_config_file_py PASSED                     [ 33%]\ntests/test_cli_config.py::test_config_file_json PASSED                   [ 66%]\ntests/test_cli_config.py::test_config_file_no_extension_treated_as_py PASSED [100%]\n\n============================== 3 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_cli_config.py\n/patches/tests.patch:21: trailing whitespace.\n    \n/patches/tests.patch:37: trailing whitespace.\n    \n/patches/tests.patch:53: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 5,
+      "expected_tests": [
+        "test_factory_arg_option",
+        "test_factory_arg_discovery"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_cli_factory_args.py::test_factory_arg_option": "FAILED",
+            "tests/test_cli_factory_args.py::test_factory_arg_discovery": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 2,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_factory_arg_option",
+            "test_factory_arg_discovery"
+          ],
+          "matched": [
+            [
+              "test_factory_arg_option",
+              "tests/test_cli_factory_args.py::test_factory_arg_option",
+              "FAILED"
+            ],
+            [
+              "test_factory_arg_discovery",
+              "tests/test_cli_factory_args.py::test_factory_arg_discovery",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_cli_factory_args.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 2 items\n\ntests/test_cli_factory_args.py::test_factory_arg_option FAILED           [ 50%]\ntests/test_cli_factory_args.py::test_factory_arg_discovery FAILED        [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_cli_factory_args.py::test_factory_arg_option - assert 2 == 0\nFAILED tests/test_cli_factory_args.py::test_factory_arg_discovery - assert 2 ...\n============================== 2 failed in 0.02s ===============================\nHEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_cli_factory_args.py\n/patches/tests.patch:28: trailing whitespace.\n    \n/patches/tests.patch:54: trailing whitespace.\n    \n/patches/tests.patch:57: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_cli_factory_args.py::test_factory_arg_option": "PASSED",
+            "tests/test_cli_factory_args.py::test_factory_arg_discovery": "PASSED"
+          },
+          "passed_count": 2,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_factory_arg_option",
+            "test_factory_arg_discovery"
+          ],
+          "matched": [
+            [
+              "test_factory_arg_option",
+              "tests/test_cli_factory_args.py::test_factory_arg_option",
+              "PASSED"
+            ],
+            [
+              "test_factory_arg_discovery",
+              "tests/test_cli_factory_args.py::test_factory_arg_discovery",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_cli_factory_args.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 2 items\n\ntests/test_cli_factory_args.py::test_factory_arg_option PASSED           [ 50%]\ntests/test_cli_factory_args.py::test_factory_arg_discovery PASSED        [100%]\n\n============================== 2 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_cli_factory_args.py\n/patches/tests.patch:28: trailing whitespace.\n    \n/patches/tests.patch:54: trailing whitespace.\n    \n/patches/tests.patch:57: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/cli.py"
+      ],
+      "output_tail": "'t load anything, this is for reference when doing\n=======\n        \"\"\"Whether default ``.flaskenv`` and ``.env`` files should be loaded.\n\n        ``ScriptInfo`` doesn't load anything, this is for reference when doing\n>>>>>>> __f1\n        the load elsewhere during processing.\n\n        .. versionadded:: 3.1\n        \"\"\"\n<<<<<<< HEAD\n=======\n\n>>>>>>> __f1\n        self._loaded_app: Flask | None = None\n\n    def load_app(self) -> Flask:\n        \"\"\"Loads the Flask app (if not yet loaded) and returns it.  Calling\n        this multiple times will just result in the already loaded app to\n        be returned.\n        \"\"\"\n        if self._loaded_app is not None:\n            return self._loaded_app\n        app: Flask | None = None\n        if self.create_app is not None:\n            app = self.create_app()\n        else:\n            if self.app_import_path:\n                path, name = (\n                    re.split(r\":(?![\\\\/])\", self.app_import_path, maxsplit=1) + [None]\n                )[:2]\n                import_name = prepare_import(path)\n                app = locate_app(import_name, name)\n            else:\n                for path in (\"wsgi.py\", \"app.py\"):\n                    import_name = prepare_import(path)\n                    app = locate_app(import_name, None, raise_if_not_found=False)\n\n                    if app is not None:\n                        break\n\n        if app is None:\n            raise NoAppException(\n                \"Could not locate a Flask application. Use the\"\n                \" 'flask --app' option, 'FLASK_APP' environment\"\n                \" variable, or a 'wsgi.py' or 'app.py' file in the\"\n                \" current directory.\"\n            )\n\n        if self.set_debug_flag:\n            # Update the app's debug flag through the descriptor so that\n            # other values repopulate as well.\n            app.debug = get_debug_flag()\n\n        self._loaded_app = app\n        return app\n\n\npass_script_info = click.make_pass_decorator(ScriptInfo, ensure=True)\n\nF = t.TypeVar(\"F\", bound=t.Callable[..., t.Any])\n--\n    path: str | os.PathLike[str] | None = None, load_defaults: bool = True\n) -> bool:\n<<<<<<< HEAD\n    \"\"\"Load \"dotenv\" files in order of precedence to set environment variables.\n\n    If an env var is already set it is not overwritten, so earlier files in the\n    list are preferred over later files.\n=======\n    \"\"\"Load \"dotenv\" files to set environment variables. A given path takes\n    precedence over ``.env``, which takes precedence over ``.flaskenv``. After\n    loading and combining these files, values are only set if the key is not\n    already set in ``os.environ``.\n>>>>>>> __f1\n\n    This is a no-op if `python-dotenv`_ is not installed.\n\n    .. _python-dotenv: https://github.com/theskumar/python-dotenv#readme\n\n    :param path: Load the file at this location.\n    :param load_defaults: Search for and load the default ``.flaskenv`` and\n        ``.env`` files.\n    :return: ``True`` if at least one env var was loaded.\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/cli.py"
+      ],
+      "output_tail": "        else:\n            if self.app_import_path:\n                path, name = (\n                    re.split(r\":(?![\\\\/])\", self.app_import_path, maxsplit=1) + [None]\n                )[:2]\n                import_name = prepare_import(path)\n                app = locate_app(import_name, name)\n            else:\n                for path in (\"wsgi.py\", \"app.py\"):\n                    import_name = prepare_import(path)\n                    app = locate_app(import_name, None, raise_if_not_found=False)\n\n                    if app is not None:\n                        break\n\n        if app is None:\n            raise NoAppException(\n                \"Could not locate a Flask application. Use the\"\n                \" 'flask --app' option, 'FLASK_APP' environment\"\n                \" variable, or a 'wsgi.py' or 'app.py' file in the\"\n                \" current directory.\"\n            )\n\n        if self.set_debug_flag:\n            # Update the app's debug flag through the descriptor so that\n--\n                create_app=self.create_app,\n                set_debug_flag=self.set_debug_flag,\n<<<<<<< HEAD\n                config_file=None,\n=======\n                load_dotenv_defaults=self.load_dotenv,\n>>>>>>> __f1\n            )\n\n        return super().make_context(info_name, args, parent=parent, **extra)\n\n    def parse_args(self, ctx: click.Context, args: list[str]) -> list[str]:\n        if not args and self.no_args_is_help:\n            # Attempt to load --env-file and --app early in case they\n            # were given as env vars. Otherwise no_args_is_help will not\n            # see commands from app.cli.\n            _env_file_option.handle_parse_result(ctx, {}, [])\n            _app_option.handle_parse_result(ctx, {}, [])\n            _config_file_option.handle_parse_result(ctx, {}, [])\n\n        return super().parse_args(ctx, args)\n\n\ndef _path_is_ancestor(path: str, other: str) -> bool:\n    \"\"\"Take ``other`` and remove the length of ``path`` from it. Then join it\n    to ``path``. If it is the original value, ``path`` is an ancestor of\n    ``other``.\"\"\"\n    return os.path.join(path, other[len(path) :].lstrip(os.sep)) == other\n\n\ndef load_dotenv(\n    path: str | os.PathLike[str] | None = None, load_defaults: bool = True\n) -> bool:\n    \"\"\"Load \"dotenv\" files to set environment variables. A given path takes\n    precedence over ``.env``, which takes precedence over ``.flaskenv``. After\n    loading and combining these files, values are only set if the key is not\n    already set in ``os.environ``.\n\n    This is a no-op if `python-dotenv`_ is not installed.\n\n    .. _python-dotenv: https://github.com/theskumar/python-dotenv#readme\n\n    :param path: Load the file at this location.\n    :param load_defaults: Search for and load the default ``.flaskenv`` and\n        ``.env`` files.\n    :return: ``True`` if at least one env var was loaded.\n\n    .. versionchanged:: 3.1\n        Added the ``load_defaults`` parameter. A given path takes precedence\n        over default files.\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        5
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/cli.py"
+      ],
+      "output_tail": "[:2]\n                import_name = prepare_import(path)\n                app = locate_app(import_name, name, **self.factory_args)\n            else:\n                for path in (\"wsgi.py\", \"app.py\"):\n                    import_name = prepare_import(path)\n                    app = locate_app(import_name, None, raise_if_not_found=False, **self.factory_args)\n\n                    if app is not None:\n                        break\n\n        if app is None:\n            raise NoAppException(\n                \"Could not locate a Flask application. Use the\"\n                \" 'flask --app' option, 'FLASK_APP' environment\"\n                \" variable, or a 'wsgi.py' or 'app.py' file in the\"\n                \" current directory.\"\n            )\n\n        if self.set_debug_flag:\n            # Update the app's debug flag through the descriptor so that\n--\n        if \"obj\" not in extra and \"obj\" not in self.context_settings:\n            extra[\"obj\"] = ScriptInfo(\n<<<<<<< HEAD\n                create_app=self.create_app, set_debug_flag=self.set_debug_flag, factory_args=None\n=======\n                create_app=self.create_app,\n                set_debug_flag=self.set_debug_flag,\n                load_dotenv_defaults=self.load_dotenv,\n>>>>>>> __f1\n            )\n\n        return super().make_context(info_name, args, parent=parent, **extra)\n\n    def parse_args(self, ctx: click.Context, args: list[str]) -> list[str]:\n        if not args and self.no_args_is_help:\n            # Attempt to load --env-file and --app early in case they\n            # were given as env vars. Otherwise no_args_is_help will not\n            # see commands from app.cli.\n            _env_file_option.handle_parse_result(ctx, {}, [])\n            _app_option.handle_parse_result(ctx, {}, [])\n            _factory_arg_option.handle_parse_result(ctx, {}, [])\n\n        return super().parse_args(ctx, args)\n\n\ndef _path_is_ancestor(path: str, other: str) -> bool:\n    \"\"\"Take ``other`` and remove the length of ``path`` from it. Then join it\n    to ``path``. If it is the original value, ``path`` is an ancestor of\n    ``other``.\"\"\"\n    return os.path.join(path, other[len(path) :].lstrip(os.sep)) == other\n\n\ndef load_dotenv(\n    path: str | os.PathLike[str] | None = None, load_defaults: bool = True\n) -> bool:\n    \"\"\"Load \"dotenv\" files to set environment variables. A given path takes\n    precedence over ``.env``, which takes precedence over ``.flaskenv``. After\n    loading and combining these files, values are only set if the key is not\n    already set in ``os.environ``.\n\n    This is a no-op if `python-dotenv`_ is not installed.\n\n    .. _python-dotenv: https://github.com/theskumar/python-dotenv#readme\n\n    :param path: Load the file at this location.\n    :param load_defaults: Search for and load the default ``.flaskenv`` and\n        ``.env`` files.\n    :return: ``True`` if at least one env var was loaded.\n\n    .. versionchanged:: 3.1\n        Added the ``load_defaults`` parameter. A given path takes precedence\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/cli.py"
+      ],
+      "output_tail": "    app = self.create_app()\n        else:\n            if self.app_import_path:\n                path, name = (\n                    re.split(r\":(?![\\\\/])\", self.app_import_path, maxsplit=1) + [None]\n                )[:2]\n                import_name = prepare_import(path)\n                app = locate_app(import_name, name)\n            else:\n                for path in (\"wsgi.py\", \"app.py\"):\n                    import_name = prepare_import(path)\n                    app = locate_app(import_name, None, raise_if_not_found=False)\n\n                    if app is not None:\n                        break\n\n        if app is None:\n            raise NoAppException(\n                \"Could not locate a Flask application. Use the\"\n                \" 'flask --app' option, 'FLASK_APP' environment\"\n                \" variable, or a 'wsgi.py' or 'app.py' file in the\"\n                \" current directory.\"\n            )\n\n        if self.set_debug_flag:\n            # Update the app's debug flag through the descriptor so that\n            # other values repopulate as well.\n--\n                create_app=self.create_app,\n                set_debug_flag=self.set_debug_flag,\n<<<<<<< HEAD\n                config_file=None,\n=======\n                load_dotenv_defaults=self.load_dotenv,\n>>>>>>> __f1\n            )\n\n        return super().make_context(info_name, args, parent=parent, **extra)\n\n    def parse_args(self, ctx: click.Context, args: list[str]) -> list[str]:\n        if not args and self.no_args_is_help:\n            # Attempt to load --env-file and --app early in case they\n            # were given as env vars. Otherwise no_args_is_help will not\n            # see commands from app.cli.\n            _env_file_option.handle_parse_result(ctx, {}, [])\n            _app_option.handle_parse_result(ctx, {}, [])\n            _config_file_option.handle_parse_result(ctx, {}, [])\n\n        return super().parse_args(ctx, args)\n\n\ndef _path_is_ancestor(path: str, other: str) -> bool:\n    \"\"\"Take ``other`` and remove the length of ``path`` from it. Then join it\n    to ``path``. If it is the original value, ``path`` is an ancestor of\n    ``other``.\"\"\"\n    return os.path.join(path, other[len(path) :].lstrip(os.sep)) == other\n\n\ndef load_dotenv(\n    path: str | os.PathLike[str] | None = None, load_defaults: bool = True\n) -> bool:\n    \"\"\"Load \"dotenv\" files in order of precedence to set environment variables.\n\n    If an env var is already set it is not overwritten, so earlier files in the\n    list are preferred over later files.\n\n    This is a no-op if `python-dotenv`_ is not installed.\n\n    .. _python-dotenv: https://github.com/theskumar/python-dotenv#readme\n\n    :param path: Load the file at this location instead of searching.\n    :return: ``True`` if a file was loaded.\n\n    .. versionchanged:: 2.0\n        The current directory is not changed to the location of the\n        loaded file.\n\n    .. versionchanged:: 2.0\n        When loading the env files, set the default encoding to UTF-8.\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        5
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/cli.py"
+      ],
+      "output_tail": "              re.split(r\":(?![\\\\/])\", self.app_import_path, maxsplit=1) + [None]\n                )[:2]\n                import_name = prepare_import(path)\n                app = locate_app(import_name, name, **self.factory_args)\n            else:\n                for path in (\"wsgi.py\", \"app.py\"):\n                    import_name = prepare_import(path)\n                    app = locate_app(import_name, None, raise_if_not_found=False, **self.factory_args)\n\n                    if app is not None:\n                        break\n\n        if app is None:\n            raise NoAppException(\n                \"Could not locate a Flask application. Use the\"\n                \" 'flask --app' option, 'FLASK_APP' environment\"\n                \" variable, or a 'wsgi.py' or 'app.py' file in the\"\n                \" current directory.\"\n            )\n\n        if self.set_debug_flag:\n            # Update the app's debug flag through the descriptor so that\n            # other values repopulate as well.\n--\n        if \"obj\" not in extra and \"obj\" not in self.context_settings:\n            extra[\"obj\"] = ScriptInfo(\n<<<<<<< HEAD\n                create_app=self.create_app, set_debug_flag=self.set_debug_flag, factory_args=None\n=======\n                create_app=self.create_app,\n                set_debug_flag=self.set_debug_flag,\n                load_dotenv_defaults=self.load_dotenv,\n>>>>>>> __f1\n            )\n\n        return super().make_context(info_name, args, parent=parent, **extra)\n\n    def parse_args(self, ctx: click.Context, args: list[str]) -> list[str]:\n        if not args and self.no_args_is_help:\n            # Attempt to load --env-file and --app early in case they\n            # were given as env vars. Otherwise no_args_is_help will not\n            # see commands from app.cli.\n            _env_file_option.handle_parse_result(ctx, {}, [])\n            _app_option.handle_parse_result(ctx, {}, [])\n            _factory_arg_option.handle_parse_result(ctx, {}, [])\n\n        return super().parse_args(ctx, args)\n\n\ndef _path_is_ancestor(path: str, other: str) -> bool:\n    \"\"\"Take ``other`` and remove the length of ``path`` from it. Then join it\n    to ``path``. If it is the original value, ``path`` is an ancestor of\n    ``other``.\"\"\"\n    return os.path.join(path, other[len(path) :].lstrip(os.sep)) == other\n\n\ndef load_dotenv(\n    path: str | os.PathLike[str] | None = None, load_defaults: bool = True\n) -> bool:\n    \"\"\"Load \"dotenv\" files in order of precedence to set environment variables.\n\n    If an env var is already set it is not overwritten, so earlier files in the\n    list are preferred over later files.\n\n    This is a no-op if `python-dotenv`_ is not installed.\n\n    .. _python-dotenv: https://github.com/theskumar/python-dotenv#readme\n\n    :param path: Load the file at this location instead of searching.\n    :return: ``True`` if a file was loaded.\n\n    .. versionchanged:: 2.0\n        The current directory is not changed to the location of the\n        loaded file.\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        4,
+        5
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "src/flask/cli.py"
+      ],
+      "output_tail": "               app = locate_app(import_name, name, **self.factory_args)\n            else:\n                for path in (\"wsgi.py\", \"app.py\"):\n                    import_name = prepare_import(path)\n                    app = locate_app(import_name, None, raise_if_not_found=False, **self.factory_args)\n\n                    if app is not None:\n                        break\n\n        if app is None:\n            raise NoAppException(\n                \"Could not locate a Flask application. Use the\"\n                \" 'flask --app' option, 'FLASK_APP' environment\"\n                \" variable, or a 'wsgi.py' or 'app.py' file in the\"\n                \" current directory.\"\n            )\n\n        if self.set_debug_flag:\n            # Update the app's debug flag through the descriptor so that\n            # other values repopulate as well.\n            app.debug = get_debug_flag()\n\n        if self.config_file:\n            abs_path = os.path.abspath(self.config_file)\n            if self.config_file.endswith(\".json\"):\n                import json\n                app.config.from_file(abs_path, load=json.load)\n            else:\n--\n        # without losing the behavior. --env-file must come first so\n        # that it is eagerly evaluated before --app.\n<<<<<<< HEAD\n        params.extend((_env_file_option, _app_option, _debug_option, _factory_arg_option))\n=======\n        params.extend((_env_file_option, _app_option, _debug_option, _config_file_option))\n>>>>>>> __f1\n\n        if add_version_option:\n            params.append(version_option)\n\n        if \"context_settings\" not in extra:\n            extra[\"context_settings\"] = {}\n\n        extra[\"context_settings\"].setdefault(\"auto_envvar_prefix\", \"FLASK\")\n\n        super().__init__(params=params, **extra)\n\n        self.create_app = create_app\n        self.load_dotenv = load_dotenv\n        self.set_debug_flag = set_debug_flag\n\n        if add_default_commands:\n            self.add_command(run_command)\n            self.add_command(shell_command)\n            self.add_command(routes_command)\n\n        self._loaded_plugin_commands = False\n\n    def _load_plugin_commands(self) -> None:\n        if self._loaded_plugin_commands:\n            return\n\n        if sys.version_info >= (3, 10):\n            from importlib import metadata\n        else:\n            # Use a backport on Python < 3.10. We technically have\n            # importlib.metadata on 3.8+, but the API changed in 3.10,\n            # so use the backport for consistency.\n            import importlib_metadata as metadata  # pyright: ignore\n\n        for ep in metadata.entry_points(group=\"flask.commands\"):\n            self.add_command(ep.load(), ep.name)\n\n        self._loaded_plugin_commands = True\n\n    def get_command(self, ctx: click.Context, name: str) -> click.Command | None:\n        self._load_plugin_commands()\n        # Look up built-in and plugin commands, which should be\n        # available even if the app fails to load.\n        rv = super().get_command(ctx, name)\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [],
+        "parsed": {
+          "statuses": {
+            "tests/test_cli.py::test_cli_name": "PASSED",
+            "tests/test_cli.py::test_find_best_app": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test-path0-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test.py-path1-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[a/test-path2-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test/__init__.py-path3-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test/__init__-path4-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value5-path5-cliapp.inner1]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value6-path6-cliapp.inner1.inner2]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test.a.b-path7-test.a.b]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value8-path8-cliapp.app]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value9-path9-cliapp.message.txt]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.app-None-testapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.app-testapp-testapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-None-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-create_app-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-create_app()-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[notanapp.py-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp/app-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.app-notanapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-create_app2(\"foo\")]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-create_app(]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-no_app]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.importerrorapp-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.message.txt-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_suppress_raise": "PASSED",
+            "tests/test_cli.py::test_get_version": "PASSED",
+            "tests/test_cli.py::test_scriptinfo": "PASSED",
+            "tests/test_cli.py::test_app_cli_has_app_context": "PASSED",
+            "tests/test_cli.py::test_with_appcontext": "PASSED",
+            "tests/test_cli.py::test_appgroup_app_context": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_app_context": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_debug[True]": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_debug[False]": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_nested": "PASSED",
+            "tests/test_cli.py::test_no_command_echo_loading_error": "PASSED",
+            "tests/test_cli.py::test_help_echo_loading_error": "PASSED",
+            "tests/test_cli.py::test_help_echo_exception": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_simple": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_sort": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_all_methods": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_no_routes": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_subdomain": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_host": "PASSED",
+            "tests/test_cli.py::test_load_dotenv": "SKIPPED",
+            "tests/test_cli.py::test_dotenv_path": "SKIPPED",
+            "tests/test_cli.py::test_dotenv_optional": "PASSED",
+            "tests/test_cli.py::test_disable_dotenv_from_env": "SKIPPED",
+            "tests/test_cli.py::test_run_cert_path": "PASSED",
+            "tests/test_cli.py::test_run_cert_adhoc": "PASSED",
+            "tests/test_cli.py::test_run_cert_import": "PASSED",
+            "tests/test_cli.py::test_run_cert_no_ssl": "PASSED",
+            "tests/test_cli.py::test_cli_blueprints": "PASSED",
+            "tests/test_cli.py::test_cli_empty": "PASSED",
+            "tests/test_cli.py::test_run_exclude_patterns": "PASSED"
+          },
+          "passed_count": 52,
+          "failed_count": 0,
+          "skipped_count": 3,
+          "error_count": 0,
+          "expected": [],
+          "matched": [],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "                     [ 77%]\ntests/test_cli.py::TestRoutes::test_subdomain PASSED                     [ 79%]\ntests/test_cli.py::TestRoutes::test_host PASSED                          [ 81%]\ntests/test_cli.py::test_load_dotenv SKIPPED (dotenv is not installed)    [ 82%]\ntests/test_cli.py::test_dotenv_path SKIPPED (dotenv is not installed)    [ 84%]\ntests/test_cli.py::test_dotenv_optional PASSED                           [ 86%]\ntests/test_cli.py::test_disable_dotenv_from_env SKIPPED (dotenv is n...) [ 87%]\ntests/test_cli.py::test_run_cert_path PASSED                             [ 89%]\ntests/test_cli.py::test_run_cert_adhoc PASSED                            [ 91%]\ntests/test_cli.py::test_run_cert_import PASSED                           [ 93%]\ntests/test_cli.py::test_run_cert_no_ssl PASSED                           [ 94%]\ntests/test_cli.py::test_cli_blueprints PASSED                            [ 96%]\ntests/test_cli.py::test_cli_empty PASSED                                 [ 98%]\ntests/test_cli.py::test_run_exclude_patterns PASSED                      [100%]\n\n======================== 55 passed, 3 skipped in 0.25s =========================\nTest execution completed!\nHEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_apps/cliapp/__pycache__/\nRemoving tests/test_apps/helloworld/__pycache__/\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_script_info_load_dotenv_defaults",
+          "test_flask_group_passes_load_dotenv",
+          "test_env_file_callback",
+          "test_env_file_callback_no_call_if_both_false"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_cli.py::test_cli_name": "PASSED",
+            "tests/test_cli.py::test_find_best_app": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test-path0-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test.py-path1-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[a/test-path2-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test/__init__.py-path3-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test/__init__-path4-test]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value5-path5-cliapp.inner1]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value6-path6-cliapp.inner1.inner2]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[test.a.b-path7-test.a.b]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value8-path8-cliapp.app]": "PASSED",
+            "tests/test_cli.py::test_prepare_import[value9-path9-cliapp.message.txt]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.app-None-testapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.app-testapp-testapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-None-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-create_app-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app[cliapp.factory-create_app()-app]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[notanapp.py-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp/app-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.app-notanapp]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-create_app2(\"foo\")]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-create_app(]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.factory-no_app]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.importerrorapp-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_raises[cliapp.message.txt-None]": "PASSED",
+            "tests/test_cli.py::test_locate_app_suppress_raise": "PASSED",
+            "tests/test_cli.py::test_get_version": "PASSED",
+            "tests/test_cli.py::test_scriptinfo": "PASSED",
+            "tests/test_cli.py::test_app_cli_has_app_context": "PASSED",
+            "tests/test_cli.py::test_with_appcontext": "PASSED",
+            "tests/test_cli.py::test_appgroup_app_context": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_app_context": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_debug[True]": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_debug[False]": "PASSED",
+            "tests/test_cli.py::test_flaskgroup_nested": "PASSED",
+            "tests/test_cli.py::test_no_command_echo_loading_error": "PASSED",
+            "tests/test_cli.py::test_help_echo_loading_error": "PASSED",
+            "tests/test_cli.py::test_help_echo_exception": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_simple": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_sort": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_all_methods": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_no_routes": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_subdomain": "PASSED",
+            "tests/test_cli.py::TestRoutes::test_host": "PASSED",
+            "tests/test_cli.py::test_load_dotenv": "SKIPPED",
+            "tests/test_cli.py::test_dotenv_path": "SKIPPED",
+            "tests/test_cli.py::test_dotenv_optional": "PASSED",
+            "tests/test_cli.py::test_disable_dotenv_from_env": "SKIPPED",
+            "tests/test_cli.py::test_run_cert_path": "PASSED",
+            "tests/test_cli.py::test_run_cert_adhoc": "PASSED",
+            "tests/test_cli.py::test_run_cert_import": "PASSED",
+            "tests/test_cli.py::test_run_cert_no_ssl": "PASSED",
+            "tests/test_cli.py::test_cli_blueprints": "PASSED",
+            "tests/test_cli.py::test_cli_empty": "PASSED",
+            "tests/test_cli.py::test_run_exclude_patterns": "PASSED",
+            "tests/test_subfeature2.py::test_script_info_load_dotenv_defaults": "PASSED",
+            "tests/test_subfeature2.py::test_flask_group_passes_load_dotenv": "PASSED",
+            "tests/test_subfeature2.py::test_env_file_callback[custom.env-True-expected_call0]": "PASSED",
+            "tests/test_subfeature2.py::test_env_file_callback[custom.env-False-expected_call1]": "PASSED",
+            "tests/test_subfeature2.py::test_env_file_callback[None-True-expected_call2]": "PASSED",
+            "tests/test_subfeature2.py::test_env_file_callback_no_call_if_both_false": "PASSED"
+          },
+          "passed_count": 58,
+          "failed_count": 0,
+          "skipped_count": 3,
+          "error_count": 0,
+          "expected": [
+            "test_script_info_load_dotenv_defaults",
+            "test_flask_group_passes_load_dotenv",
+            "test_env_file_callback",
+            "test_env_file_callback_no_call_if_both_false"
+          ],
+          "matched": [
+            [
+              "test_script_info_load_dotenv_defaults",
+              "tests/test_subfeature2.py::test_script_info_load_dotenv_defaults",
+              "PASSED"
+            ],
+            [
+              "test_flask_group_passes_load_dotenv",
+              "tests/test_subfeature2.py::test_flask_group_passes_load_dotenv",
+              "PASSED"
+            ],
+            [
+              "test_env_file_callback",
+              "tests/test_subfeature2.py::test_env_file_callback_no_call_if_both_false",
+              "PASSED"
+            ],
+            [
+              "test_env_file_callback_no_call_if_both_false",
+              "tests/test_subfeature2.py::test_env_file_callback_no_call_if_both_false",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "                            [ 89%]\ntests/test_cli.py::test_run_exclude_patterns PASSED                      [ 90%]\ntests/test_subfeature2.py::test_script_info_load_dotenv_defaults PASSED  [ 92%]\ntests/test_subfeature2.py::test_flask_group_passes_load_dotenv PASSED    [ 93%]\ntests/test_subfeature2.py::test_env_file_callback[custom.env-True-expected_call0] PASSED [ 95%]\ntests/test_subfeature2.py::test_env_file_callback[custom.env-False-expected_call1] PASSED [ 96%]\ntests/test_subfeature2.py::test_env_file_callback[None-True-expected_call2] PASSED [ 98%]\ntests/test_subfeature2.py::test_env_file_callback_no_call_if_both_false PASSED [100%]\n\n======================== 61 passed, 3 skipped in 0.25s =========================\nTest execution completed!\nHEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_apps/cliapp/__pycache__/\nRemoving tests/test_apps/helloworld/__pycache__/\nRemoving tests/test_subfeature2.py\n/patches/feature3_tests.patch:28: trailing whitespace.\n    \n/patches/feature3_tests.patch:34: trailing whitespace.\n    \n/patches/feature3_tests.patch:36: trailing whitespace.\n    \n/patches/feature3_tests.patch:41: trailing whitespace.\n            \n/patches/feature3_tests.patch:45: trailing whitespace.\n    \nwarning: squelched 12 whitespace errors\nwarning: 17 lines add whitespace errors.\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_config_file_py",
+          "test_config_file_json",
+          "test_config_file_no_extension_treated_as_py"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_cli_config.py::test_config_file_py": "PASSED",
+            "tests/test_cli_config.py::test_config_file_json": "PASSED",
+            "tests/test_cli_config.py::test_config_file_no_extension_treated_as_py": "PASSED"
+          },
+          "passed_count": 3,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_config_file_py",
+            "test_config_file_json",
+            "test_config_file_no_extension_treated_as_py"
+          ],
+          "matched": [
+            [
+              "test_config_file_py",
+              "tests/test_cli_config.py::test_config_file_py",
+              "PASSED"
+            ],
+            [
+              "test_config_file_json",
+              "tests/test_cli_config.py::test_config_file_json",
+              "PASSED"
+            ],
+            [
+              "test_config_file_no_extension_treated_as_py",
+              "tests/test_cli_config.py::test_config_file_no_extension_treated_as_py",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nApplying feature patch: combined.patch\nApplying test patch: feature4_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_cli_config.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_cli_config.py::test_config_file_py PASSED                     [ 33%]\ntests/test_cli_config.py::test_config_file_json PASSED                   [ 66%]\ntests/test_cli_config.py::test_config_file_no_extension_treated_as_py PASSED [100%]\n\n============================== 3 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_cli_config.py\n/patches/feature4_tests.patch:21: trailing whitespace.\n    \n/patches/feature4_tests.patch:37: trailing whitespace.\n    \n/patches/feature4_tests.patch:53: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\n"
+      },
+      "5": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "test_factory_arg_option",
+          "test_factory_arg_discovery"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_cli_factory_args.py::test_factory_arg_option": "PASSED",
+            "tests/test_cli_factory_args.py::test_factory_arg_discovery": "PASSED"
+          },
+          "passed_count": 2,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_factory_arg_option",
+            "test_factory_arg_discovery"
+          ],
+          "matched": [
+            [
+              "test_factory_arg_option",
+              "tests/test_cli_factory_args.py::test_factory_arg_option",
+              "PASSED"
+            ],
+            [
+              "test_factory_arg_discovery",
+              "tests/test_cli_factory_args.py::test_factory_arg_discovery",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nApplying feature patch: combined.patch\nApplying test patch: feature5_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_cli_factory_args.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 2 items\n\ntests/test_cli_factory_args.py::test_factory_arg_option PASSED           [ 50%]\ntests/test_cli_factory_args.py::test_factory_arg_discovery PASSED        [100%]\n\n============================== 2 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_cli_factory_args.py\n/patches/feature5_tests.patch:28: trailing whitespace.\n    \n/patches/feature5_tests.patch:54: trailing whitespace.\n    \n/patches/feature5_tests.patch:57: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 4,
+    "features_total": 4,
+    "pairs_with_conflict": 6,
+    "pairs_total": 6,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true
+  },
+  "finished_at": "2026-04-17T21:08:31Z"
+}

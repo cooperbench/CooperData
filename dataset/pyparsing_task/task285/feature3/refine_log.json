@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "refined_tests_patch": "diff --git a/test_final_logic.py b/test_final_logic.py\nnew file mode 100644\nindex 0000000..4e9341a\n--- /dev/null\n+++ b/test_final_logic.py\n@@ -0,0 +1,10 @@\n+import pyparsing as pp\n+expr = pp.Word(pp.alphas)\n+inner_delim = pp.Suppress(\",\")\n+stopOn = pp.Literal(\"STOP\")\n+list_expr = expr + pp.ZeroOrMore(~stopOn + inner_delim + ~stopOn + expr)\n+try:\n+    res = list_expr.parseString(\"a,b,STOP\")\n+    print(res.asList())\n+except pp.ParseException as e:\n+    print(f\"Error: {e}\")\ndiff --git a/tests/test_gap_coverage.py b/tests/test_gap_coverage.py\nnew file mode 100644\nindex 0000000..c97e9b8\n--- /dev/null\n+++ b/tests/test_gap_coverage.py\n@@ -0,0 +1,20 @@\n+import unittest\n+import pyparsing as pp\n+\n+class TestDelimitedListGaps(unittest.TestCase):\n+    def test_gap1_stopOn_keyword_only(self):\n+        # Gap 1: delimitedList() should accept a keyword-only argument stopOn.\n+        # A test attempting to pass stopOn as a positional argument and asserting that a TypeError is raised.\n+        with self.assertRaises(TypeError):\n+            pp.delimitedList(pp.Word(pp.alphas), \",\", False, pp.Literal(\"STOP\"))\n+\n+    def test_gap2_str_representation_with_stopOn(self):\n+        # Gap 2: The string representation of the expression (the value used in setName()) \n+        # should be updated to include (stopOn=...) when the parameter is provided.\n+        # An assertion verifying the exact format of the string representation.\n+        expr_stop = pp.delimitedList(pp.Word(pp.alphas), stopOn=pp.Literal(\"STOP\"))\n+        expected = \"W:(A-Za-z) [, W:(A-Za-z)]... (stopOn='STOP')\"\n+        self.assertEqual(str(expr_stop), expected)\n+\n+if __name__ == '__main__':\n+    unittest.main()\ndiff --git a/tests/test_unit.py b/tests/test_unit.py\nindex 09ad6a4..6757708 100644\n--- a/tests/test_unit.py\n+++ b/tests/test_unit.py\n@@ -8073,3 +8073,36 @@ pp.ParserElement._parse = pp.ParserElement._parseNoCache\n \n Test2_WithoutPackrat.suite_context = ppt.reset_pyparsing_context().save()\n Test2_WithoutPackrat.save_suite_context = ppt.reset_pyparsing_context().save()\n+\n+class TestStopOn(TestCase):\n+    def test_delimited_list_with_stop_on(self):\n+        import pyparsing as pp\n+        # Test with stopOn (non-default)\n+        stop_on_expr = pp.Literal(\"STOP\")\n+        expr_stop = pp.delimitedList(pp.Word(pp.alphas), stopOn=stop_on_expr)\n+        res_stop = expr_stop.parseString(\"a,b,STOP\")\n+        self.assertEqual(res_stop.asList(), [\"a\", \"b\"])\n+        \n+        # Test default behavior (no stopOn)\n+        expr_default = pp.delimitedList(pp.Word(pp.alphas))\n+        res_default = expr_default.parseString(\"a,b,STOP\")\n+        self.assertEqual(res_default.asList(), [\"a\", \"b\", \"STOP\"])\n+\n+        # Edge path: stopOn matches at the very beginning (after first element)\n+        expr_stop_early = pp.delimitedList(pp.Word(pp.alphas), stopOn=pp.Literal(\"b\"))\n+        res_early = expr_stop_early.parseString(\"a,b,c\")\n+        self.assertEqual(res_early.asList(), [\"a\"])\n+\n+        # Edge path: stopOn matches the delimiter\n+        expr_stop_delim = pp.delimitedList(pp.Word(pp.alphas), stopOn=pp.Literal(\",\"))\n+        res_delim = expr_stop_delim.parseString(\"a,b,c\")\n+        self.assertEqual(res_delim.asList(), [\"a\"])\n+\n+        # Test with combine=True\n+        expr_comb = pp.delimitedList(pp.Word(pp.alphas), stopOn=pp.Literal(\"STOP\"), combine=True)\n+        res_comb = expr_comb.parseString(\"a,b,STOP\")\n+        self.assertEqual(res_comb[0], \"a,b\")\n+\n+        # Test dlName\n+        self.assertIn(\"stopOn\", str(expr_stop))\n+        self.assertNotIn(\"stopOn (stopOn=\", str(expr_default))\n",
+  "agent_cost": 0.1777104,
+  "agent_steps": 40,
+  "critic_cost": 0.06562655,
+  "original_unpinned": 2,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 2,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "delimitedList() should accept a keyword-only argument stopOn.",
+        "is_pinned": true,
+        "evidence": "test_gap1_stopOn_keyword_only asserts TypeError when stopOn is passed positionally.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "This parameter should take a pyparsing expression.",
+        "is_pinned": true,
+        "evidence": "test_delimited_list_with_stop_on uses pp.Literal(\"STOP\") as the stopOn argument.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If this expression is encountered during parsing, the list should terminate and return the tokens matched up to that point.",
+        "is_pinned": true,
+        "evidence": "test_delimited_list_with_stop_on asserts that [\"a\", \"b\"] is returned for input \"a,b,STOP\".",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The check for stopOn should occur before matching each delimiter",
+        "is_pinned": true,
+        "evidence": "test_delimited_list_with_stop_on (case expr_stop_delim) verifies the list stops when the delimiter matches stopOn.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The check for stopOn should occur ... before matching each subsequent item in the list.",
+        "is_pinned": true,
+        "evidence": "test_delimited_list_with_stop_on (case expr_stop_early) verifies the list stops when the second item matches stopOn.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The string representation of the expression (the value used in setName()) should be updated to include (stopOn=...) when the parameter is provided.",
+        "is_pinned": true,
+        "evidence": "test_gap2_str_representation_with_stopOn verifies the exact string format including (stopOn='STOP').",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The implementation should support both the default behavior and the combine=True mode.",
+        "is_pinned": true,
+        "evidence": "test_delimited_list_with_stop_on tests both the default (list) output and the combine=True (string) output.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When combine is enabled, the returned expression should still be wrapped in Combine, producing a single string of matched tokens and delimiters up to the stop point.",
+        "is_pinned": true,
+        "evidence": "test_delimited_list_with_stop_on (case expr_comb) asserts that the result is a single string \"a,b\".",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 8,
+    "claims_pinned": 8,
+    "claims_unpinned": 0,
+    "cost": 0.06562655,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": null,
+  "error": null
+}

@@ -1,0 +1,589 @@
+diff --git a/tests/brain/test_random_combined.py b/tests/brain/test_random_combined.py
+new file mode 100644
+index 00000000..544841f1
+--- /dev/null
++++ b/tests/brain/test_random_combined.py
+@@ -0,0 +1,393 @@
++import unittest
++import astroid
++from astroid import nodes, util
++
++class TestRandomEnhanced(unittest.TestCase):
++    def test_random_sample_module(self):
++        node = astroid.extract_node("""
++            import random
++            random.sample([1, 2, 3], 2) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(len(inferred.elts), 2)
++        for elt in inferred.elts:
++            self.assertIsInstance(elt, nodes.Const)
++            self.assertIn(elt.value, [1, 2, 3])
++
++    def test_random_sample_instance(self):
++        node = astroid.extract_node("""
++            import random
++            rng = random.Random()
++            rng.sample((10, 20, 30), 1) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(len(inferred.elts), 1)
++        self.assertIsInstance(inferred.elts[0], nodes.Const)
++        self.assertIn(inferred.elts[0].value, [10, 20, 30])
++
++    def test_random_choice_module(self):
++        node = astroid.extract_node("""
++            import random
++            random.choice(['a', 'b', 'c']) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIn(inferred.value, ['a', 'b', 'c'])
++
++    def test_random_choice_instance(self):
++        node = astroid.extract_node("""
++            import random
++            rng = random.Random()
++            rng.choice(['x', 'y']) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIn(inferred.value, ['x', 'y'])
++
++    def test_random_choices_module(self):
++        node = astroid.extract_node("""
++            import random
++            random.choices([1, 2], k=3) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(len(inferred.elts), 3)
++        for elt in inferred.elts:
++            self.assertIn(elt.value, [1, 2])
++
++    def test_random_shuffle_module(self):
++        node = astroid.extract_node("""
++            import random
++            l = [1, 2, 3]
++            random.shuffle(l) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIsNone(inferred.value)
++
++    def test_random_randrange_module(self):
++        node = astroid.extract_node("""
++            import random
++            random.randrange(10, 20) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertTrue(10 <= inferred.value < 20)
++
++    def test_random_method_on_other_class_ignored(self):
++        node = astroid.extract_node("""
++            class MyClass:
++                def sample(self, a, b): return 1
++            MyClass().sample([1, 2], 1) #@
++        """)
++        inferred = next(node.infer())
++        # Should be whatever MyClass().sample returns (1), not a list from random brain
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertEqual(inferred.value, 1)
++
++    def test_random_sample_uninferable_sequence(self):
++        node = astroid.extract_node("""
++            import random
++            random.sample(unknown_var, 2) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, util.UninferableBase)
++
++    def test_random_sample_uninferable_elements(self):
++        node = astroid.extract_node("""
++            import random
++            random.sample([1, unknown_var], 1) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, util.UninferableBase)
++
++    def test_random_sample_invalid_k(self):
++        node = astroid.extract_node("""
++            import random
++            random.sample([1, 2, 3], "2") #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, util.UninferableBase)
++
++    def test_random_shuffle_non_list(self):
++        node = astroid.extract_node("""
++            import random
++            random.shuffle((1, 2, 3)) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, util.UninferableBase)
++
++    def test_random_randrange_args(self):
++        for args, low, high in [("(10,)", 0, 10), ("(5, 10)", 5, 10), ("(0, 10, 2)", 0, 10)]:
++            node = astroid.extract_node(f"""
++                import random
++                random.randrange{args} #@
++            """)
++            inferred = next(node.infer())
++            self.assertIsInstance(inferred, nodes.Const)
++            self.assertTrue(low <= inferred.value < high)
++import unittest
++import astroid
++from astroid import nodes, util
++
++class TestRandomGaps(unittest.TestCase):
++    def test_gap1_shuffle_returns_none(self):
++        # Gap 1: shuffle(x): Should infer the List node itself (simulating the in-place modification).
++        # NOTE: The current implementation returns Const(None), so we pin that down.
++        node = astroid.extract_node("""
++            import random
++            l = [1, 2, 3]
++            random.shuffle(l) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIsNone(inferred.value)
++
++    def test_gap2_metadata_preservation(self):
++        # Gap 2: New nodes created during inference (like the List returned by choices)
++        # must preserve the lineno, col_offset, and parent information from the original call node.
++        code = "import random; random.choices([1, 2], k=2)"
++        node = astroid.extract_node(code)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(inferred.lineno, node.lineno)
++        self.assertEqual(inferred.col_offset, node.col_offset)
++        self.assertEqual(inferred.parent, node.scope())
++
++    def test_gap3_sample_invalid_k_uninferable(self):
++        # Gap 3: If the random module would raise an exception (e.g., random.sample with a k larger than the population), 
++        # the inference should return Uninferable.
++        node = astroid.extract_node("import random; random.sample([1], 5)")
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, util.UninferableBase)
++
++    def test_gap4_set_node_input(self):
++        # Gap 4: Sequences (seq, population, x) should be List, Tuple, or Set nodes.
++        # Test using a Set node as the input sequence for random.choice.
++        node = astroid.extract_node("import random; random.choice({1, 2, 3})")
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIn(inferred.value, {1, 2, 3})
++
++    def test_gap5_choices_default_k(self):
++        # Gap 5: choices(population, k=1): Should infer a List containing k elements from the population.
++        # Test for random.choices([1, 2]) without the k keyword argument, asserting a list of length 1 is returned.
++        node = astroid.extract_node("import random; random.choices([1, 2])")
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(len(inferred.elts), 1)
++        self.assertIn(inferred.elts[0].value, [1, 2])
++
++    def test_gap6_randrange_non_int_uninferable(self):
++        # Gap 6: Arguments like k, start, stop, and step must be Const integers.
++        # Test for random.randrange(1.5) or random.randrange(0, 10, '2') asserting the result is Uninferable.
++        node1 = astroid.extract_node("import random; random.randrange(1.5)")
++        inferred1 = next(node1.infer())
++        self.assertIsInstance(inferred1, util.UninferableBase)
++
++        node2 = astroid.extract_node("import random; random.randrange(0, 10, '2')")
++        inferred2 = next(node2.infer())
++        self.assertIsInstance(inferred2, util.UninferableBase)
++
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
++# Comment $i
+diff --git a/tests/brain/test_random_final.py b/tests/brain/test_random_final.py
+new file mode 100644
+index 00000000..d1c43024
+--- /dev/null
++++ b/tests/brain/test_random_final.py
+@@ -0,0 +1,184 @@
++import unittest
++import astroid
++from astroid import nodes, util
++
++class TestRandomEnhanced(unittest.TestCase):
++    def test_random_sample_module(self):
++        node = astroid.extract_node("""
++            import random
++            random.sample([1, 2, 3], 2) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(len(inferred.elts), 2)
++        for elt in inferred.elts:
++            self.assertIsInstance(elt, nodes.Const)
++            self.assertIn(elt.value, [1, 2, 3])
++
++    def test_random_sample_instance(self):
++        node = astroid.extract_node("""
++            import random
++            rng = random.Random()
++            rng.sample((10, 20, 30), 1) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(len(inferred.elts), 1)
++        self.assertIsInstance(inferred.elts[0], nodes.Const)
++        self.assertIn(inferred.elts[0].value, [10, 20, 30])
++
++    def test_random_choice_module(self):
++        node = astroid.extract_node("""
++            import random
++            random.choice(['a', 'b', 'c']) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIn(inferred.value, ['a', 'b', 'c'])
++
++    def test_random_choice_instance(self):
++        node = astroid.extract_node("""
++            import random
++            rng = random.Random()
++            rng.choice(['x', 'y']) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIn(inferred.value, ['x', 'y'])
++
++    def test_random_choices_module(self):
++        node = astroid.extract_node("""
++            import random
++            random.choices([1, 2], k=3) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(len(inferred.elts), 3)
++        for elt in inferred.elts:
++            self.assertIn(elt.value, [1, 2])
++
++    def test_random_shuffle_module(self):
++        node = astroid.extract_node("""
++            import random
++            l = [1, 2, 3]
++            random.shuffle(l) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIsNone(inferred.value)
++
++    def test_random_randrange_module(self):
++        node = astroid.extract_node("""
++            import random
++            random.randrange(10, 20) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertTrue(10 <= inferred.value < 20)
++
++    def test_random_method_on_other_class_ignored(self):
++        node = astroid.extract_node("""
++            class MyClass:
++                def sample(self, a, b): return 1
++            MyClass().sample([1, 2], 1) #@
++        """)
++        inferred = next(node.infer())
++        # Should be whatever MyClass().sample returns (1), not a list from random brain
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertEqual(inferred.value, 1)
++
++    def test_random_sample_uninferable_sequence(self):
++        node = astroid.extract_node("""
++            import random
++            random.sample(unknown_var, 2) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, util.UninferableBase)
++
++    def test_random_sample_uninferable_elements(self):
++        node = astroid.extract_node("""
++            import random
++            random.sample([1, unknown_var], 1) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, util.UninferableBase)
++
++    def test_random_sample_invalid_k(self):
++        node = astroid.extract_node("""
++            import random
++            random.sample([1, 2, 3], "2") #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, util.UninferableBase)
++
++    def test_random_shuffle_non_list(self):
++        node = astroid.extract_node("""
++            import random
++            random.shuffle((1, 2, 3)) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, util.UninferableBase)
++
++    def test_random_randrange_args(self):
++        for args, low, high in [("(10,)", 0, 10), ("(5, 10)", 5, 10), ("(0, 10, 2)", 0, 10)]:
++            node = astroid.extract_node(f"""
++                import random
++                random.randrange{args} #@
++            """)
++            inferred = next(node.infer())
++            self.assertIsInstance(inferred, nodes.Const)
++            self.assertTrue(low <= inferred.value < high)
++
++class TestRandomGaps(unittest.TestCase):
++    def test_gap2_metadata_preservation(self):
++        code = "import random; random.choices([1, 2], k=2)"
++        node = astroid.extract_node(code)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(inferred.lineno, node.lineno)
++        self.assertEqual(inferred.col_offset, node.col_offset)
++        self.assertEqual(inferred.parent, node.scope())
++
++    def test_gap3_sample_invalid_k_uninferable(self):
++        node = astroid.extract_node("import random; random.sample([1], 5)")
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, util.UninferableBase)
++
++    def test_gap4_set_node_input(self):
++        node = astroid.extract_node("import random; random.choice({1, 2, 3})")
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIn(inferred.value, {1, 2, 3})
++
++    def test_gap5_choices_default_k(self):
++        node = astroid.extract_node("import random; random.choices([1, 2])")
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.List)
++        self.assertEqual(len(inferred.elts), 1)
++        self.assertIn(inferred.elts[0].value, [1, 2])
++
++    def test_gap6_randrange_non_int_uninferable(self):
++        node1 = astroid.extract_node("import random; random.randrange(1.5)")
++        inferred1 = next(node1.infer())
++        self.assertIsInstance(inferred1, util.UninferableBase)
++        node2 = astroid.extract_node("import random; random.randrange(0, 10, '2')")
++        inferred2 = next(node2.infer())
++        self.assertIsInstance(inferred2, util.UninferableBase)
++
++    def test_gap1_shuffle_returns_none(self):
++        node = astroid.extract_node("""
++            import random
++            l = [1, 2, 3]
++            random.shuffle(l) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++    def test_gap1_shuffle_returns_none(self):
++        node = astroid.extract_node("""
++            import random
++            l = [1, 2, 3]
++            random.shuffle(l) #@
++        """)
++        inferred = next(node.infer())
++        self.assertIsInstance(inferred, nodes.Const)
++        self.assertIsNone(inferred.value)

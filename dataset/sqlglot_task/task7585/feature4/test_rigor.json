@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new `ApproxMedian` expression should be added, inheriting from `Median`.",
+      "is_pinned": true,
+      "evidence": "test_approx_median_gaps: issubclass(exp.ApproxMedian, exp.Median)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The `ApproxQuantile` expression should be updated to support a `continuous` boolean argument.",
+      "is_pinned": true,
+      "evidence": "test_approximate_median: validate_all for PERCENTILE_CONT(0.6) and PERCENTILE_DISC(0.5) rely on this argument",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The Redshift parser should handle the `APPROXIMATE` keyword when it precedes `MEDIAN(...)` or `PERCENTILE_CONT/DISC(...) WITHIN GROUP (ORDER BY ...)`.",
+      "is_pinned": true,
+      "evidence": "test_approximate_median: validate_all calls for MEDIAN, PERCENTILE_CONT, and PERCENTILE_DISC",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`APPROXIMATE MEDIAN(x)` should parse to `ApproxMedian`.",
+      "is_pinned": true,
+      "evidence": "test_approx_median_gaps: assertIsInstance(parse_one(...), exp.ApproxMedian)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`APPROXIMATE PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY x)` should be treated as an alias for `ApproxMedian`.",
+      "is_pinned": true,
+      "evidence": "test_approx_median_gaps: assertIsInstance(parse_one(...), exp.ApproxMedian)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Other `APPROXIMATE PERCENTILE_CONT/DISC` calls should parse to `ApproxQuantile`, capturing the quantile value and whether it is continuous (`PERCENTILE_CONT`) or discrete (`PERCENTILE_DISC`).",
+      "is_pinned": true,
+      "evidence": "test_approximate_median: validate_all for 0.6 (CONT) and 0.5 (DISC) verify round-trip through ApproxQuantile",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`ApproxMedian` should generate `APPROXIMATE MEDIAN(...)`.",
+      "is_pinned": true,
+      "evidence": "test_approximate_median: assertEqual(expr_median.sql(\"redshift\"), \"APPROXIMATE MEDIAN(x)\")",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`ApproxQuantile` should generate `APPROXIMATE PERCENTILE_CONT(...) WITHIN GROUP (ORDER BY ...)` if continuous, or `APPROXIMATE PERCENTILE_DISC(...) WITHIN GROUP (ORDER BY ...)` if discrete.",
+      "is_pinned": true,
+      "evidence": "test_approximate_median: validate_all for 0.6 (CONT) and 0.5 (DISC)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "By default, the generator should prefer `APPROXIMATE MEDIAN(x)` over the `PERCENTILE_CONT(0.5)` syntax when generating SQL for a continuous 0.5 quantile.",
+      "is_pinned": true,
+      "evidence": "test_approximate_median: validate_all(\"APPROXIMATE PERCENTILE_CONT(0.5)...\", write={\"redshift\": \"APPROXIMATE MEDIAN(x)\"})",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This preference should be toggleable via a class-level configuration on the generator.",
+      "is_pinned": true,
+      "evidence": "test_approximate_median: RedshiftGenerator.PREFER_APPROXIMATE_MEDIAN = False check",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 10,
+  "claims_pinned": 10,
+  "claims_unpinned": 0,
+  "cost": 0.19252450000000002,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

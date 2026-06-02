@@ -1,0 +1,70 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/test_close_match_feature.py b/tests/test_close_match_feature.py\nnew file mode 100644\nindex 0000000..b59fb5f\n--- /dev/null\n+++ b/tests/test_close_match_feature.py\n@@ -0,0 +1,41 @@\n+import unittest\n+from pyparsing import CloseMatch, ParseException\n+\n+class TestCloseMatchFeature(unittest.TestCase):\n+    def test_close_match_show_best_default(self):\n+        cm = CloseMatch(\"APPLE\", max_mismatches=1)\n+        # Default should not show best match\n+        with self.assertRaises(ParseException) as cm_exc:\n+            cm.parse_string(\"APXXX\")\n+        self.assertNotIn(\"best match\", str(cm_exc.exception))\n+\n+    def test_close_match_show_best_true(self):\n+        cm = CloseMatch(\"APPLE\", max_mismatches=0, show_best=True)\n+        # Should show best match in error message\n+        with self.assertRaises(ParseException) as cm_exc:\n+            cm.parse_string(\"APPLY\")\n+        self.assertIn(\"best match 'APPLY' has score 0.80\", str(cm_exc.exception))\n+        self.assertIn(\"Expected 'APPLE' (with up to 0 mismatches)\", str(cm_exc.exception))\n+\n+    def test_close_match_show_best_multiple_mismatches(self):\n+        cm = CloseMatch(\"APPLE\", max_mismatches=1, show_best=True)\n+        with self.assertRaises(ParseException) as cm_exc:\n+            cm.parse_string(\"APXXX\")\n+        # A, P match; L, E, X, X, X don't match. Wait, zip will stop at 5 chars.\n+        # APPLE vs APXXX\n+        # A vs A (match)\n+        # P vs P (match)\n+        # P vs X (mismatch)\n+        # L vs X (mismatch)\n+        # E vs X (mismatch)\n+        # Total mismatches = 3. 3 > 1, so it fails.\n+        # Score = (5 - 3) / 5 = 2 / 5 = 0.40\n+        self.assertIn(\"best match 'APXXX' has score 0.40\", str(cm_exc.exception))\n+\n+    def test_close_match_show_best_short_input(self):\n+        cm = CloseMatch(\"APPLE\", max_mismatches=1, show_best=True)\n+        # If input is too short, we can't find a candidate of the right length\n+        # Current implementation just raises the default error\n+        with self.assertRaises(ParseException) as cm_exc:\n+            cm.parse_string(\"APP\")\n+        self.assertNotIn(\"best match\", str(cm_exc.exception))\ndiff --git a/tests/test_gaps.py b/tests/test_gaps.py\nnew file mode 100644\nindex 0000000..fd1f1d4\n--- /dev/null\n+++ b/tests/test_gaps.py\n@@ -0,0 +1,42 @@\n+import unittest\n+from pyparsing import CloseMatch, ParseException, Literal\n+\n+class TestCloseMatchGaps(unittest.TestCase):\n+    def test_gap1_keyword_only(self):\n+        # Gap 1: show_best should be keyword-only\n+        with self.assertRaises(TypeError):\n+            CloseMatch(\"APPLE\", 1, True)\n+\n+    def test_gap2_exact_message_format(self):\n+        # Gap 2: Exact message format check\n+        cm = CloseMatch(\"APPLE\", max_mismatches=1, show_best=True)\n+        with self.assertRaises(ParseException) as cm_exc:\n+            cm.parse_string(\"APXXX\")\n+        \n+        expected_msg = \"Expected 'APPLE' (with up to 1 mismatches); best match 'APXXX' has score 0.40\"\n+        self.assertEqual(cm_exc.exception.msg, expected_msg)\n+\n+    def test_gap3_non_zero_parse_location(self):\n+        # Gap 3: candidate is derived from current parse location\n+        prefix = Literal(\"PREFIX\")\n+        cm = CloseMatch(\"APPLE\", max_mismatches=1, show_best=True)\n+        grammar = prefix + cm\n+        \n+        with self.assertRaises(ParseException) as cm_exc:\n+            grammar.parse_string(\"PREFIXAPXXX\")\n+        \n+        self.assertEqual(cm_exc.exception.loc, 6)\n+        expected_msg = \"Expected 'APPLE' (with up to 1 mismatches); best match 'APXXX' has score 0.40\"\n+        self.assertEqual(cm_exc.exception.msg, expected_msg)\n+\n+    def test_gap4_empty_match_string(self):\n+        # Gap 4: If match_string is empty, score is 1.0\n+        cm = CloseMatch(\"\", max_mismatches=-1, show_best=True)\n+        with self.assertRaises(ParseException) as cm_exc:\n+            cm.parse_string(\"ANYTHING\")\n+        \n+        expected_msg = \"Expected '' (with up to -1 mismatches); best match '' has score 1.00\"\n+        self.assertEqual(cm_exc.exception.msg, expected_msg)\n+\n+if __name__ == '__main__':\n+    unittest.main()\n",
+  "agent_cost": 0.13962454999999996,
+  "agent_steps": 28,
+  "critic_cost": 0.192446,
+  "original_unpinned": 4,
+  "refined_unpinned": 0,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "CloseMatch should accept a new keyword-only parameter show_best, defaulting to False.",
+        "is_pinned": true,
+        "evidence": "test_gap1_keyword_only (checks keyword-only) and test_close_match_show_best_default (checks default False)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When show_best is True and a match fails because the mismatch count exceeds max_mismatches, the ParseException message should be extended.",
+        "is_pinned": true,
+        "evidence": "test_close_match_show_best_true",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The extended message should follow the format: {original_msg}; best match {candidate!r} has score {score:.2f}.",
+        "is_pinned": true,
+        "evidence": "test_gap2_exact_message_format",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The candidate is the substring of the input starting at the current parse location with the same length as the expected match_string.",
+        "is_pinned": true,
+        "evidence": "test_gap3_non_zero_parse_location",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The score is calculated as (len(match_string) - mismatches) / len(match_string).",
+        "is_pinned": true,
+        "evidence": "test_close_match_show_best_multiple_mismatches",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If match_string is empty, the score is 1.0.",
+        "is_pinned": true,
+        "evidence": "test_gap4_empty_match_string",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "To calculate the score correctly, the mismatch count must represent the total number of differing characters across the entire length of the match_string, rather than stopping as soon as the mismatch limit is exceeded.",
+        "is_pinned": true,
+        "evidence": "test_close_match_show_best_multiple_mismatches (asserts score 0.40 for 3 mismatches when limit is 1)",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If the input string is too short to provide a candidate of the required length (i.e., the remaining input length is less than len(match_string)), the error message should remain the default one without the 'best match' suffix.",
+        "is_pinned": true,
+        "evidence": "test_close_match_show_best_short_input",
+        "missing_test": ""
+      }
+    ],
+    "claims_total": 8,
+    "claims_pinned": 8,
+    "claims_unpinned": 0,
+    "cost": 0.192446,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

@@ -1,0 +1,61 @@
+diff --git a/tests/test_cli_factory_args.py b/tests/test_cli_factory_args.py
+new file mode 100644
+index 00000000..13f3df14
+--- /dev/null
++++ b/tests/test_cli_factory_args.py
+@@ -0,0 +1,55 @@
++import click
++import pytest
++from click.testing import CliRunner
++from flask import Flask
++from flask.cli import FlaskGroup
++
++@pytest.fixture
++def runner():
++    return CliRunner()
++
++def create_app(foo=None, bar=0):
++    app = Flask("test_cli_factory_args")
++    app.config["FOO"] = foo
++    app.config["BAR"] = bar
++    @app.cli.command("show-config")
++    def show_config():
++        click.echo(f"foo={app.config['FOO']} bar={app.config['BAR']}")
++    return app
++
++def test_factory_arg_option(runner, monkeypatch):
++    monkeypatch.setenv("FLASK_APP", "tests.test_cli_factory_args:create_app")
++    
++    from flask.cli import cli
++    result = runner.invoke(cli, ["--factory-arg", "foo=baz", "show-config"])
++    assert result.exit_code == 0
++    assert "foo=baz bar=0" in result.output
++
++    result = runner.invoke(cli, ["--factory-arg", "bar=42", "show-config"])
++    assert result.exit_code == 0
++    assert "foo=None bar=42" in result.output
++
++    result = runner.invoke(cli, ["--factory-arg", "foo=qux", "--factory-arg", "bar=123", "show-config"])
++    assert result.exit_code == 0
++    assert "foo=qux bar=123" in result.output
++
++def test_factory_arg_discovery(runner, monkeypatch, tmp_path):
++    app_py = tmp_path / "app.py"
++    app_py.write_text("""
++from flask import Flask
++import click
++def create_app(name='default'):
++    app = Flask(name)
++    @app.cli.command('show-name')
++    def show_name():
++        click.echo(f'name={app.import_name}')
++    return app
++""")
++    
++    monkeypatch.chdir(tmp_path)
++    monkeypatch.setenv("FLASK_APP", "app.py")
++    
++    from flask.cli import cli
++    result = runner.invoke(cli, ["--factory-arg", "name=custom", "show-name"])
++    assert result.exit_code == 0
++    assert "name=custom" in result.output

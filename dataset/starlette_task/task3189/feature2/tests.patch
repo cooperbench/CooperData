@@ -1,0 +1,208 @@
+diff --git a/tests/test_responses.py b/tests/test_responses.py
+index 6216694..83decfa 100644
+--- a/tests/test_responses.py
++++ b/tests/test_responses.py
+@@ -960,3 +960,203 @@ async def test_file_response_multi_small_chunk_size(readme_file: Path) -> None:
+         b"\r\n",
+         f"--{boundary}--".encode(),
+     ]
++
++@pytest.mark.anyio
++async def test_streaming_response_expect_100_continue():
++    async def content():
++        yield b"hello"
++
++    response = StreamingResponse(content())
++    scope = {
++        "type": "http",
++        "method": "POST",
++        "headers": [(b"expect", b"100-continue")],
++    }
++    messages = []
++
++    async def send(message: Message) -> None:
++        messages.append(message)
++
++    async def receive() -> Message:
++        return {"type": "http.disconnect"}
++
++    await response(scope, receive, send)
++
++    assert messages[0] == {"type": "http.response.start", "status": 100, "headers": []}
++    assert messages[1]["type"] == "http.response.start"
++    assert messages[1]["status"] == 200
++
++
++@pytest.mark.anyio
++async def test_streaming_response_no_expect_100_continue():
++    async def content():
++        yield b"hello"
++
++    response = StreamingResponse(content())
++    scope = {
++        "type": "http",
++        "method": "POST",
++        "headers": [],
++    }
++    messages = []
++
++    async def send(message: Message) -> None:
++        messages.append(message)
++
++    async def receive() -> Message:
++        return {"type": "http.disconnect"}
++
++    await response(scope, receive, send)
++
++    assert messages[0]["type"] == "http.response.start"
++    assert messages[0]["status"] == 200
++
++
++@pytest.mark.anyio
++async def test_file_response_expect_100_continue(tmp_path: Path):
++    path = tmp_path / "test.txt"
++    path.write_text("hello")
++
++    response = FileResponse(path)
++    scope = {
++        "type": "http",
++        "method": "POST",
++        "headers": [(b"expect", b"100-continue")],
++    }
++    messages = []
++
++    async def send(message: Message) -> None:
++        messages.append(message)
++
++    async def receive() -> Message:
++        return {"type": "http.disconnect"}
++
++    await response(scope, receive, send)
++
++    assert messages[0] == {"type": "http.response.start", "status": 100, "headers": []}
++    assert messages[1]["type"] == "http.response.start"
++    assert messages[1]["status"] == 200
++
++@pytest.mark.anyio
++async def test_streaming_response_expect_other_than_100_continue():
++    async def content():
++        yield b"hello"
++
++    response = StreamingResponse(content())
++    scope = {
++        "type": "http",
++        "method": "POST",
++        "headers": [(b"expect", b"other")],
++    }
++    messages = []
++
++    async def send(message: Message) -> None:
++        messages.append(message)
++
++    async def receive() -> Message:
++        return {"type": "http.disconnect"}
++
++    await response(scope, receive, send)
++
++    assert messages[0]["type"] == "http.response.start"
++    assert messages[0]["status"] == 200
++
++@pytest.mark.anyio
++async def test_file_response_no_expect_100_continue(tmp_path: Path) -> None:
++    path = tmp_path / "test.txt"
++    path.write_text("hello")
++    response = FileResponse(path)
++    scope = {"type": "http", "method": "GET", "headers": []}
++    messages = []
++    async def send(message: Any) -> None:
++        messages.append(message)
++    async def receive() -> Any:
++        return {"type": "http.disconnect"}
++    await response(scope, receive, send)
++    assert messages[0]["type"] == "http.response.start"
++    assert messages[0]["status"] == 200
++
++@pytest.mark.anyio
++async def test_file_response_expect_other_than_100_continue(tmp_path: Path) -> None:
++    path = tmp_path / "test.txt"
++    path.write_text("hello")
++    response = FileResponse(path)
++    scope = {"type": "http", "method": "GET", "headers": [(b"expect", b"other")]}
++    messages = []
++    async def send(message: Any) -> None:
++        messages.append(message)
++    async def receive() -> Any:
++        return {"type": "http.disconnect"}
++    await response(scope, receive, send)
++    assert messages[0]["type"] == "http.response.start"
++    assert messages[0]["status"] == 200
++
++@pytest.mark.anyio
++async def test_streaming_response_non_http_scope() -> None:
++    async def content(): yield b"hello"
++    response = StreamingResponse(content())
++    scope = {"type": "websocket", "method": "GET", "headers": [(b"expect", b"100-continue")]}
++    messages = []
++    async def send(message: Any) -> None:
++        messages.append(message)
++    async def receive() -> Any:
++        return {"type": "http.disconnect"}
++    try:
++        await response(scope, receive, send)
++    except Exception:
++        pass
++    for message in messages:
++        if message.get("type") == "http.response.start":
++            assert message.get("status") != 100
++
++@pytest.mark.anyio
++async def test_file_response_non_http_scope(tmp_path: Path) -> None:
++    path = tmp_path / "test.txt"
++    path.write_text("hello")
++    response = FileResponse(path)
++    scope = {"type": "websocket", "method": "GET", "headers": [(b"expect", b"100-continue")]}
++    messages = []
++    async def send(message: Any) -> None:
++        messages.append(message)
++    async def receive() -> Any:
++        return {"type": "http.disconnect"}
++    try:
++        await response(scope, receive, send)
++    except Exception:
++        pass
++    for message in messages:
++        if message.get("type") == "http.response.start":
++            assert message.get("status") != 100
++
++@pytest.mark.anyio
++async def test_streaming_response_no_headers_in_scope() -> None:
++    async def content(): yield b"hello"
++    response = StreamingResponse(content())
++    scope = {"type": "http", "method": "GET"}
++    messages = []
++    async def send(message: Any) -> None:
++        messages.append(message)
++    async def receive() -> Any:
++        return {"type": "http.disconnect"}
++    await response(scope, receive, send)
++    assert messages[0]["type"] == "http.response.start"
++    assert messages[0]["status"] == 200
++
++@pytest.mark.anyio
++async def test_file_response_no_headers_in_scope(tmp_path: Path) -> None:
++    path = tmp_path / "test.txt"
++    path.write_text("hello")
++    response = FileResponse(path)
++    scope = {"type": "http", "method": "GET"}
++    messages = []
++    async def send(message: Any) -> None:
++        messages.append(message)
++    async def receive() -> Any:
++        return {"type": "http.disconnect"}
++    try:
++        await response(scope, receive, send)
++    except Exception:
++        pass
++    for message in messages:
++        if message.get("type") == "http.response.start":
++            assert message.get("status") != 100

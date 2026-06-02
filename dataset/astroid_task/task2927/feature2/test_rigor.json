@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "`IdentityConstraint`: Should represent `is` and `is not` expressions.",
+      "is_pinned": true,
+      "evidence": "test_identity_constraint_basic and test_identity_constraint_is_not_gap1 verify both operators.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should match when a node is compared against an operand using these operators.",
+      "is_pinned": true,
+      "evidence": "test_identity_constraint_basic (LHS) and test_identity_constraint_rhs_gap2 (RHS) verify matching.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the operand is `None`, it should typically defer to the existing `NoneConstraint` to avoid redundancy.",
+      "is_pinned": true,
+      "evidence": "test_logical_and_constraint asserts len(constraints) == 2; if IdentityConstraint didn't defer, the count would be 3.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`IssubclassConstraint`: Should represent `issubclass(node, classinfo)` calls.",
+      "is_pinned": true,
+      "evidence": "test_issubclass_constraint_basic and test_issubclass_constraint_inference.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "It should correctly handle cases where `classinfo` is a single class or a tuple of classes.",
+      "is_pinned": true,
+      "evidence": "test_issubclass_constraint_basic (single) and test_issubclass_constraint_tuple_gap3 (tuple).",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The constraint discovery mechanism should be updated to traverse logical expressions recursively",
+      "is_pinned": true,
+      "evidence": "test_logical_not_constraint, test_logical_and_constraint, and test_logical_or_invert_constraint verify recursion.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`not` expressions should invert the constraints of their operands.",
+      "is_pinned": true,
+      "evidence": "test_logical_not_constraint and test_not_isinstance_inference.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`and` expressions should yield constraints from all sub-expressions when the condition is evaluated in a positive context (e.g., the `if` branch).",
+      "is_pinned": true,
+      "evidence": "test_logical_and_constraint verifies multiple constraints are yielded in a positive context.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`or` expressions should yield constraints from all sub-expressions when the condition is evaluated in a negative context (e.g., the `else` branch or when the `or` is inside a `not`).",
+      "is_pinned": true,
+      "evidence": "test_logical_or_invert_constraint verifies multiple constraints are yielded when invert=True.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The logic for determining if two nodes match should be updated to recognize when two nodes are identical, facilitating more accurate identity constraints.",
+      "is_pinned": true,
+      "evidence": "test_matches_identical_nodes_gap4 verifies that _matches returns True for identical node objects.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 10,
+  "claims_pinned": 10,
+  "claims_unpinned": 0,
+  "cost": 0.0659486,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

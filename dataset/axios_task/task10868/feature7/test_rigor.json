@@ -1,0 +1,88 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "It should be updated to accept a fourth `config` argument",
+      "is_pinned": true,
+      "evidence": "should use total from config if provided (passes 4 arguments to the reducer)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The `config` parameter should accept either a number (serving as a shorthand for the total number of bytes) or an object with the following optional properties:",
+      "is_pinned": true,
+      "evidence": "should use total as a shorthand number for config",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`total`: Overrides the `total` value provided by the progress event.",
+      "is_pinned": true,
+      "evidence": "should use total from config if provided",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`samplesCount`: The number of samples used for calculating the progress rate (previously hardcoded to 50).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test verifying that the rate calculation window changes when samplesCount is modified in the config."
+    },
+    {
+      "claim_from_md": "`minSampleInterval`: The minimum time interval in milliseconds between samples (previously hardcoded to 250).",
+      "is_pinned": true,
+      "evidence": "should calculate estimatedTimestamp when rate is available (sets interval to 10ms to ensure rate is calculated within the test's 100ms steps)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`minUpdateBytes`: A threshold for throttling. If the bytes loaded since the last notification are less than this value, the update should be skipped.",
+      "is_pinned": true,
+      "evidence": "should throttle based on minUpdateBytes",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This check should be ignored for the very first notification",
+      "is_pinned": true,
+      "evidence": "should throttle based on minUpdateBytes (first event with 50 bytes is emitted despite 100 byte threshold)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "and the final notification (when `loaded` reaches `total`).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test where the final progress update has an increment smaller than minUpdateBytes but is still emitted because loaded equals total."
+    },
+    {
+      "claim_from_md": "The progress data object passed to the `listener` should be enhanced with the following properties:",
+      "is_pinned": true,
+      "evidence": "should use total from config if provided (verifies bytesRemaining property)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`bytesRemaining`: The remaining bytes to be processed (`total - loaded`), provided a total is known.",
+      "is_pinned": true,
+      "evidence": "should use total from config if provided",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`estimatedTimestamp`: If an `estimated` time (seconds remaining) is calculated, this should be the absolute completion timestamp in milliseconds (`Date.now() + estimated * 1000`).",
+      "is_pinned": true,
+      "evidence": "should calculate estimatedTimestamp when rate is available",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The reducer should also handle cases where the progress event itself is null or undefined by returning early.",
+      "is_pinned": true,
+      "evidence": "should handle missing event object gracefully",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "to allow more control over progress tracking and to provide more detailed metadata to the listener.",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 13,
+  "claims_pinned": 11,
+  "claims_unpinned": 2,
+  "cost": 0.19327650000000002,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

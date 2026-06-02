@@ -1,0 +1,7 @@
+test_shift_fold_default
+test_shift_fold_non_default
+test_shift_fold_no_shift_kwarg
+test_shift_fold_invalid_value
+test_range_uses_fold
+test_span_uses_fold
+test_dehumanize_uses_fold

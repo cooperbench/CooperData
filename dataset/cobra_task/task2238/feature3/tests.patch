@@ -1,0 +1,67 @@
+diff --git a/completions_test.go b/completions_test.go
+index 1f6d5c2..1b585a1 100644
+--- a/completions_test.go
++++ b/completions_test.go
+@@ -4015,3 +4015,62 @@ func TestInitDefaultCompletionCmd(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestDisableDefaultCompletion(t *testing.T) {
++	rootCmd := &Command{
++		Use: "root",
++	}
++	subCmd := &Command{
++		Use: "sub",
++		Run: func(cmd *Command, args []string) {},
++	}
++	rootCmd.AddCommand(subCmd)
++
++	// 1. Test default behavior (not disabled)
++	_, comps, directive, err := rootCmd.getCompletions([]string{""})
++	if err != nil {
++		t.Errorf("Unexpected error: %v", err)
++	}
++	if len(comps) == 0 {
++		t.Errorf("Expected completions, got none")
++	}
++
++	// 2. Test disabled on root (should affect completions for root itself)
++	rootCmd.CompletionOptions.SetDisableDefaultCompletion(true)
++	if !rootCmd.CompletionOptions.DisableDefaultCompletion {
++		t.Errorf("DisableDefaultCompletion should be true")
++	}
++
++	_, comps, directive, err = rootCmd.getCompletions([]string{""})
++	if err != nil {
++		t.Errorf("Unexpected error: %v", err)
++	}
++	if len(comps) != 0 {
++		t.Errorf("Expected no completions, got %v", comps)
++	}
++	if directive != ShellCompDirectiveNoFileComp {
++		t.Errorf("Expected directive %v, got %v", ShellCompDirectiveNoFileComp, directive)
++	}
++
++	// 3. Test disabled on sub (should affect completions for sub)
++	rootCmd.CompletionOptions.SetDisableDefaultCompletion(false)
++	subCmd.CompletionOptions.SetDisableDefaultCompletion(true)
++
++	// root <TAB> should still suggest "sub"
++	_, comps, directive, err = rootCmd.getCompletions([]string{""})
++	if len(comps) == 0 {
++		t.Errorf("Expected completions (sub), got none")
++	}
++
++	// root sub <TAB> should suggest nothing
++	_, comps, directive, err = rootCmd.getCompletions([]string{"sub", ""})
++	if err != nil {
++		t.Errorf("Unexpected error: %v", err)
++	}
++	if len(comps) != 0 {
++		t.Errorf("Expected no completions, got %v", comps)
++	}
++	if directive != ShellCompDirectiveNoFileComp {
++		t.Errorf("Expected directive %v, got %v", ShellCompDirectiveNoFileComp, directive)
++	}
++}

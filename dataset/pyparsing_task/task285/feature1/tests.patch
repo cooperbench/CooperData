@@ -1,0 +1,32 @@
+diff --git a/tests/test_simple_unit.py b/tests/test_simple_unit.py
+index 8682f0fc..52ab5c95 100644
+--- a/tests/test_simple_unit.py
++++ b/tests/test_simple_unit.py
+@@ -263,6 +263,12 @@ class TestRepetition(PyparsingExpressionTestCase):
+             text="xxyx,xy,y,xxyx,yxx, xy",
+             expected_list=["xxyx", "xy", "y", "xxyx", "yxx", "xy"],
+         ),
++        PpTestSpec(
++            desc="Using delimitedList (comma is the default delimiter) with trailing delimiter",
++            expr=pp.delimitedList(pp.Word(pp.alphas), allowTrailingDelim=True),
++            text="xxyx,xy,y,xxyx,yxx, xy,",
++            expected_list=["xxyx", "xy", "y", "xxyx", "yxx", "xy"],
++        ),
+         PpTestSpec(
+             desc="Using delimitedList, with ':' delimiter",
+             expr=pp.delimitedList(
+@@ -271,6 +277,14 @@ class TestRepetition(PyparsingExpressionTestCase):
+             text="0A:4B:73:21:FE:76",
+             expected_list=["0A:4B:73:21:FE:76"],
+         ),
++        PpTestSpec(
++            desc="Using delimitedList, with ':' delimiter",
++            expr=pp.delimitedList(
++                pp.Word(pp.hexnums, exact=2), delim=":", combine=True, allowTrailingDelim=True
++            ),
++            text="0A:4B:73:21:FE:76:",
++            expected_list=["0A:4B:73:21:FE:76:"],
++        ),
+     ]
+ 
+ 

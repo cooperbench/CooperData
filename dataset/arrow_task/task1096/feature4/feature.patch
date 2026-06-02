@@ -1,0 +1,709 @@
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 282ed0d..90adbe2 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -62,7 +62,12 @@ def get_locale(name: str) -> "Locale":
+     if locale_cls is None:
+         raise ValueError(f"Unsupported locale {normalized_locale_name!r}.")
+ 
+-    return locale_cls()
++    locale_instance = locale_cls()
++
++    if not hasattr(locale_instance, "native_name"):
++        raise ValueError(f"Locale {normalized_locale_name!r} is missing native_name.")
++
++    return locale_instance
+ 
+ 
+ def get_locale_by_class_name(name: str) -> "Locale":
+@@ -81,6 +86,7 @@ def get_locale_by_class_name(name: str) -> "Locale":
+ 
+ 
+ class Locale:
++    native_name: ClassVar[str]
+     """Represents locale-specific data and functionality."""
+ 
+     names: ClassVar[List[str]] = []
+@@ -130,6 +136,8 @@ class Locale:
+ 
+     def __init__(self) -> None:
+ 
++        if not hasattr(self, "native_name"):
++            raise ValueError(f"Locale class {self.__class__.__name__} must define 'native_name'")
+         self._month_name_to_ordinal = None
+ 
+     def describe(
+@@ -295,6 +303,7 @@ class Locale:
+ 
+ 
+ class EnglishLocale(Locale):
++    native_name = "English"
+     names = [
+         "en",
+         "en-us",
+@@ -410,6 +419,7 @@ class EnglishLocale(Locale):
+ 
+ 
+ class ItalianLocale(Locale):
++    native_name = "Italiano"
+     names = ["it", "it-it"]
+     past = "{0} fa"
+     future = "tra {0}"
+@@ -483,6 +493,7 @@ class ItalianLocale(Locale):
+ 
+ 
+ class SpanishLocale(Locale):
++    native_name = "Español"
+     names = ["es", "es-es"]
+     past = "hace {0}"
+     future = "en {0}"
+@@ -619,6 +630,7 @@ class FrenchBaseLocale(Locale):
+ 
+ 
+ class FrenchLocale(FrenchBaseLocale, Locale):
++    native_name = "Français"
+     names = ["fr", "fr-fr"]
+ 
+     month_abbreviations = [
+@@ -639,6 +651,7 @@ class FrenchLocale(FrenchBaseLocale, Locale):
+ 
+ 
+ class FrenchCanadianLocale(FrenchBaseLocale, Locale):
++    native_name = "French Canadian"
+     names = ["fr-ca"]
+ 
+     month_abbreviations = [
+@@ -659,6 +672,7 @@ class FrenchCanadianLocale(FrenchBaseLocale, Locale):
+ 
+ 
+ class GreekLocale(Locale):
++    native_name = "Greek"
+     names = ["el", "el-gr"]
+ 
+     past = "{0} πριν"
+@@ -728,6 +742,7 @@ class GreekLocale(Locale):
+ 
+ 
+ class JapaneseLocale(Locale):
++    native_name = "日本語"
+     names = ["ja", "ja-jp"]
+ 
+     past = "{0}前"
+@@ -788,6 +803,7 @@ class JapaneseLocale(Locale):
+ 
+ 
+ class SwedishLocale(Locale):
++    native_name = "Swedish"
+     names = ["sv", "sv-se"]
+ 
+     past = "för {0} sen"
+@@ -857,6 +873,7 @@ class SwedishLocale(Locale):
+ 
+ 
+ class FinnishLocale(Locale):
++    native_name = "Finnish"
+     names = ["fi", "fi-fi"]
+ 
+     # The finnish grammar is very complex, and its hard to convert
+@@ -943,6 +960,7 @@ class FinnishLocale(Locale):
+ 
+ 
+ class ChineseCNLocale(Locale):
++    native_name = "中文 (简体)"
+     names = ["zh", "zh-cn"]
+ 
+     past = "{0}前"
+@@ -1002,6 +1020,7 @@ class ChineseCNLocale(Locale):
+ 
+ 
+ class ChineseTWLocale(Locale):
++    native_name = "中文 (繁體)"
+     names = ["zh-tw"]
+ 
+     past = "{0}前"
+@@ -1062,6 +1081,7 @@ class ChineseTWLocale(Locale):
+ 
+ 
+ class HongKongLocale(Locale):
++    native_name = "Hong Kong"
+     names = ["zh-hk"]
+ 
+     past = "{0}前"
+@@ -1121,6 +1141,7 @@ class HongKongLocale(Locale):
+ 
+ 
+ class KoreanLocale(Locale):
++    native_name = "한국어"
+     names = ["ko", "ko-kr"]
+ 
+     past = "{0} 전"
+@@ -1216,6 +1237,7 @@ class KoreanLocale(Locale):
+ 
+ # derived locale types & implementations.
+ class DutchLocale(Locale):
++    native_name = "Dutch"
+     names = ["nl", "nl-nl"]
+ 
+     past = "{0} geleden"
+@@ -1304,6 +1326,7 @@ class SlavicBaseLocale(Locale):
+ 
+ 
+ class BelarusianLocale(SlavicBaseLocale):
++    native_name = "Belarusian"
+     names = ["be", "be-by"]
+ 
+     past = "{0} таму"
+@@ -1382,6 +1405,7 @@ class BelarusianLocale(SlavicBaseLocale):
+ 
+ 
+ class PolishLocale(SlavicBaseLocale):
++    native_name = "Polish"
+     names = ["pl", "pl-pl"]
+ 
+     past = "{0} temu"
+@@ -1472,6 +1496,7 @@ class PolishLocale(SlavicBaseLocale):
+ 
+ 
+ class RussianLocale(SlavicBaseLocale):
++    native_name = "Русский"
+     names = ["ru", "ru-ru"]
+ 
+     past = "{0} назад"
+@@ -1562,6 +1587,7 @@ class RussianLocale(SlavicBaseLocale):
+ 
+ 
+ class AfrikaansLocale(Locale):
++    native_name = "Afrikaans"
+     names = ["af", "af-nl"]
+ 
+     past = "{0} gelede"
+@@ -1628,6 +1654,7 @@ class AfrikaansLocale(Locale):
+ 
+ 
+ class BulgarianLocale(SlavicBaseLocale):
++    native_name = "Bulgarian"
+     names = ["bg", "bg-bg"]
+ 
+     past = "{0} назад"
+@@ -1706,6 +1733,7 @@ class BulgarianLocale(SlavicBaseLocale):
+ 
+ 
+ class UkrainianLocale(SlavicBaseLocale):
++    native_name = "Ukrainian"
+     names = ["ua", "uk", "uk-ua"]
+ 
+     past = "{0} тому"
+@@ -1784,6 +1812,7 @@ class UkrainianLocale(SlavicBaseLocale):
+ 
+ 
+ class MacedonianLocale(SlavicBaseLocale):
++    native_name = "Macedonian"
+     names = ["mk", "mk-mk"]
+ 
+     past = "пред {0}"
+@@ -1883,6 +1912,7 @@ class MacedonianLocale(SlavicBaseLocale):
+ 
+ 
+ class GermanBaseLocale(Locale):
++    native_name = "German Base"
+     past = "vor {0}"
+     future = "in {0}"
+     and_word = "und"
+@@ -1988,14 +2018,17 @@ class GermanBaseLocale(Locale):
+ 
+ 
+ class GermanLocale(GermanBaseLocale, Locale):
++    native_name = "Deutsch"
+     names = ["de", "de-de"]
+ 
+ 
+ class SwissLocale(GermanBaseLocale, Locale):
++    native_name = "Swiss"
+     names = ["de-ch"]
+ 
+ 
+ class AustrianLocale(GermanBaseLocale, Locale):
++    native_name = "Austrian"
+     names = ["de-at"]
+ 
+     month_names = [
+@@ -2016,6 +2049,7 @@ class AustrianLocale(GermanBaseLocale, Locale):
+ 
+ 
+ class NorwegianLocale(Locale):
++    native_name = "Norwegian"
+     names = ["nb", "nb-no"]
+ 
+     past = "for {0} siden"
+@@ -2087,6 +2121,7 @@ class NorwegianLocale(Locale):
+ 
+ 
+ class NewNorwegianLocale(Locale):
++    native_name = "New Norwegian"
+     names = ["nn", "nn-no"]
+ 
+     past = "for {0} sidan"
+@@ -2158,6 +2193,7 @@ class NewNorwegianLocale(Locale):
+ 
+ 
+ class PortugueseLocale(Locale):
++    native_name = "Portuguese"
+     names = ["pt", "pt-pt"]
+ 
+     past = "há {0}"
+@@ -2227,12 +2263,14 @@ class PortugueseLocale(Locale):
+ 
+ 
+ class BrazilianPortugueseLocale(PortugueseLocale):
++    native_name = "Brazilian Portuguese"
+     names = ["pt-br"]
+ 
+     past = "faz {0}"
+ 
+ 
+ class TagalogLocale(Locale):
++    native_name = "Tagalog"
+     names = ["tl", "tl-ph"]
+ 
+     past = "nakaraang {0}"
+@@ -2306,6 +2344,7 @@ class TagalogLocale(Locale):
+ 
+ 
+ class VietnameseLocale(Locale):
++    native_name = "Vietnamese"
+     names = ["vi", "vi-vn"]
+ 
+     past = "{0} trước"
+@@ -2374,6 +2413,7 @@ class VietnameseLocale(Locale):
+ 
+ 
+ class TurkishLocale(Locale):
++    native_name = "Turkish"
+     names = ["tr", "tr-tr"]
+ 
+     past = "{0} önce"
+@@ -2445,6 +2485,7 @@ class TurkishLocale(Locale):
+ 
+ 
+ class AzerbaijaniLocale(Locale):
++    native_name = "Azerbaijani"
+     names = ["az", "az-az"]
+ 
+     past = "{0} əvvəl"
+@@ -2513,6 +2554,7 @@ class AzerbaijaniLocale(Locale):
+ 
+ 
+ class ArabicLocale(Locale):
++    native_name = "Arabic"
+     names = [
+         "ar",
+         "ar-ae",
+@@ -2611,6 +2653,7 @@ class ArabicLocale(Locale):
+ 
+ 
+ class LevantArabicLocale(ArabicLocale):
++    native_name = "Levant Arabic"
+     names = ["ar-iq", "ar-jo", "ar-lb", "ar-ps", "ar-sy"]
+     month_names = [
+         "",
+@@ -2645,6 +2688,7 @@ class LevantArabicLocale(ArabicLocale):
+ 
+ 
+ class AlgeriaTunisiaArabicLocale(ArabicLocale):
++    native_name = "Algeria Tunisia Arabic"
+     names = ["ar-tn", "ar-dz"]
+     month_names = [
+         "",
+@@ -2679,6 +2723,7 @@ class AlgeriaTunisiaArabicLocale(ArabicLocale):
+ 
+ 
+ class MauritaniaArabicLocale(ArabicLocale):
++    native_name = "Mauritania Arabic"
+     names = ["ar-mr"]
+     month_names = [
+         "",
+@@ -2713,6 +2758,7 @@ class MauritaniaArabicLocale(ArabicLocale):
+ 
+ 
+ class MoroccoArabicLocale(ArabicLocale):
++    native_name = "Morocco Arabic"
+     names = ["ar-ma"]
+     month_names = [
+         "",
+@@ -2747,6 +2793,7 @@ class MoroccoArabicLocale(ArabicLocale):
+ 
+ 
+ class IcelandicLocale(Locale):
++    native_name = "Icelandic"
+     def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:
+         form = self.timeframes[timeframe]
+ 
+@@ -2832,6 +2879,7 @@ class IcelandicLocale(Locale):
+ 
+ 
+ class DanishLocale(Locale):
++    native_name = "Danish"
+     names = ["da", "da-dk"]
+ 
+     past = "for {0} siden"
+@@ -2904,6 +2952,7 @@ class DanishLocale(Locale):
+ 
+ 
+ class MalayalamLocale(Locale):
++    native_name = "Malayalam"
+     names = ["ml"]
+ 
+     past = "{0} മുമ്പ്"
+@@ -2977,6 +3026,7 @@ class MalayalamLocale(Locale):
+ 
+ 
+ class HindiLocale(Locale):
++    native_name = "Hindi"
+     names = ["hi", "hi-in"]
+ 
+     past = "{0} पहले"
+@@ -3045,6 +3095,7 @@ class HindiLocale(Locale):
+ 
+ 
+ class CzechLocale(Locale):
++    native_name = "Czech"
+     names = ["cs", "cs-cz"]
+ 
+     timeframes: ClassVar[Mapping[TimeFrameLiteral, Union[str, Mapping[str, str]]]] = {
+@@ -3175,6 +3226,7 @@ class CzechLocale(Locale):
+ 
+ 
+ class SlovakLocale(Locale):
++    native_name = "Slovak"
+     names = ["sk", "sk-sk"]
+ 
+     timeframes: ClassVar[Mapping[TimeFrameLiteral, Union[str, Mapping[str, str]]]] = {
+@@ -3305,6 +3357,7 @@ class SlovakLocale(Locale):
+ 
+ 
+ class FarsiLocale(Locale):
++    native_name = "Farsi"
+     names = ["fa", "fa-ir"]
+ 
+     past = "{0} قبل"
+@@ -3378,6 +3431,7 @@ class FarsiLocale(Locale):
+ 
+ 
+ class HebrewLocale(Locale):
++    native_name = "Hebrew"
+     names = ["he", "he-il"]
+ 
+     past = "לפני {0}"
+@@ -3488,6 +3542,7 @@ class HebrewLocale(Locale):
+ 
+ 
+ class MarathiLocale(Locale):
++    native_name = "Marathi"
+     names = ["mr"]
+ 
+     past = "{0} आधी"
+@@ -3556,6 +3611,7 @@ class MarathiLocale(Locale):
+ 
+ 
+ class CatalanLocale(Locale):
++    native_name = "Catalan"
+     names = ["ca", "ca-es", "ca-ad", "ca-fr", "ca-it"]
+     past = "Fa {0}"
+     future = "En {0}"
+@@ -3630,6 +3686,7 @@ class CatalanLocale(Locale):
+ 
+ 
+ class BasqueLocale(Locale):
++    native_name = "Basque"
+     names = ["eu", "eu-eu"]
+     past = "duela {0}"
+     future = "{0}"  # I don't know what's the right phrase in Basque for the future.
+@@ -3694,6 +3751,7 @@ class BasqueLocale(Locale):
+ 
+ 
+ class HungarianLocale(Locale):
++    native_name = "Hungarian"
+     names = ["hu", "hu-hu"]
+ 
+     past = "{0} ezelőtt"
+@@ -3773,6 +3831,7 @@ class HungarianLocale(Locale):
+ 
+ 
+ class EsperantoLocale(Locale):
++    native_name = "Esperanto"
+     names = ["eo", "eo-xx"]
+     past = "antaŭ {0}"
+     future = "post {0}"
+@@ -3845,6 +3904,7 @@ class EsperantoLocale(Locale):
+ 
+ 
+ class ThaiLocale(Locale):
++    native_name = "Thai"
+     names = ["th", "th-th"]
+ 
+     past = "{0} ที่ผ่านมา"
+@@ -3934,6 +3994,7 @@ class ThaiLocale(Locale):
+ 
+ 
+ class LaotianLocale(Locale):
++    native_name = "Laotian"
+ 
+     names = ["lo", "lo-la"]
+ 
+@@ -4042,6 +4103,7 @@ class LaotianLocale(Locale):
+ 
+ 
+ class BengaliLocale(Locale):
++    native_name = "Bengali"
+     names = ["bn", "bn-bd", "bn-in"]
+ 
+     past = "{0} আগে"
+@@ -4122,6 +4184,7 @@ class BengaliLocale(Locale):
+ 
+ 
+ class RomanshLocale(Locale):
++    native_name = "Romansh"
+     names = ["rm", "rm-ch"]
+ 
+     past = "avant {0}"
+@@ -4190,6 +4253,7 @@ class RomanshLocale(Locale):
+ 
+ 
+ class RomanianLocale(Locale):
++    native_name = "Romanian"
+     names = ["ro", "ro-ro"]
+ 
+     past = "{0} în urmă"
+@@ -4257,6 +4321,7 @@ class RomanianLocale(Locale):
+ 
+ 
+ class SlovenianLocale(Locale):
++    native_name = "Slovenian"
+     names = ["sl", "sl-si"]
+ 
+     past = "pred {0}"
+@@ -4328,6 +4393,7 @@ class SlovenianLocale(Locale):
+ 
+ 
+ class IndonesianLocale(Locale):
++    native_name = "Indonesian"
+     names = ["id", "id-id"]
+ 
+     past = "{0} yang lalu"
+@@ -4403,6 +4469,7 @@ class IndonesianLocale(Locale):
+ 
+ 
+ class NepaliLocale(Locale):
++    native_name = "Nepali"
+     names = ["ne", "ne-np"]
+ 
+     past = "{0} पहिले"
+@@ -4472,6 +4539,7 @@ class NepaliLocale(Locale):
+ 
+ 
+ class EstonianLocale(Locale):
++    native_name = "Estonian"
+     names = ["ee", "et"]
+ 
+     past = "{0} tagasi"
+@@ -4547,6 +4615,7 @@ class EstonianLocale(Locale):
+ 
+ 
+ class LatvianLocale(Locale):
++    native_name = "Latvian"
+     names = ["lv", "lv-lv"]
+ 
+     past = "pirms {0}"
+@@ -4627,6 +4696,7 @@ class LatvianLocale(Locale):
+ 
+ 
+ class SwahiliLocale(Locale):
++    native_name = "Swahili"
+     names = [
+         "sw",
+         "sw-ke",
+@@ -4711,6 +4781,7 @@ class SwahiliLocale(Locale):
+ 
+ 
+ class CroatianLocale(Locale):
++    native_name = "Croatian"
+     names = ["hr", "hr-hr"]
+ 
+     past = "prije {0}"
+@@ -4802,6 +4873,7 @@ class CroatianLocale(Locale):
+ 
+ 
+ class LatinLocale(Locale):
++    native_name = "Latin"
+     names = ["la", "la-va"]
+ 
+     past = "ante {0}"
+@@ -4882,6 +4954,7 @@ class LatinLocale(Locale):
+ 
+ 
+ class LithuanianLocale(Locale):
++    native_name = "Lithuanian"
+     names = ["lt", "lt-lt"]
+ 
+     past = "prieš {0}"
+@@ -4962,6 +5035,7 @@ class LithuanianLocale(Locale):
+ 
+ 
+ class MalayLocale(Locale):
++    native_name = "Malay"
+     names = ["ms", "ms-my", "ms-bn"]
+ 
+     past = "{0} yang lalu"
+@@ -5042,6 +5116,7 @@ class MalayLocale(Locale):
+ 
+ 
+ class MalteseLocale(Locale):
++    native_name = "Maltese"
+     names = ["mt", "mt-mt"]
+ 
+     past = "{0} ilu"
+@@ -5133,6 +5208,7 @@ class MalteseLocale(Locale):
+ 
+ 
+ class SamiLocale(Locale):
++    native_name = "Sami"
+     names = ["se", "se-fi", "se-no", "se-se"]
+ 
+     past = "{0} dassái"
+@@ -5212,6 +5288,7 @@ class SamiLocale(Locale):
+ 
+ 
+ class OdiaLocale(Locale):
++    native_name = "Odia"
+     names = ["or", "or-in"]
+ 
+     past = "{0} ପୂର୍ବେ"
+@@ -5302,6 +5379,7 @@ class OdiaLocale(Locale):
+ 
+ 
+ class SerbianLocale(Locale):
++    native_name = "Serbian"
+     names = ["sr", "sr-rs", "sr-sp"]
+ 
+     past = "pre {0}"
+@@ -5393,6 +5471,7 @@ class SerbianLocale(Locale):
+ 
+ 
+ class LuxembourgishLocale(Locale):
++    native_name = "Luxembourgish"
+     names = ["lb", "lb-lu"]
+ 
+     past = "virun {0}"
+@@ -5493,6 +5572,7 @@ class LuxembourgishLocale(Locale):
+ 
+ 
+ class ZuluLocale(Locale):
++    native_name = "Zulu"
+     names = ["zu", "zu-za"]
+ 
+     past = "{0} edlule"
+@@ -5590,6 +5670,7 @@ class ZuluLocale(Locale):
+ 
+ 
+ class TamilLocale(Locale):
++    native_name = "Tamil"
+     names = ["ta", "ta-in", "ta-lk"]
+ 
+     past = "{0} நேரத்திற்கு முன்பு"
+@@ -5677,6 +5758,7 @@ class TamilLocale(Locale):
+ 
+ 
+ class AlbanianLocale(Locale):
++    native_name = "Albanian"
+     names = ["sq", "sq-al"]
+ 
+     past = "{0} më parë"
+@@ -5757,6 +5839,7 @@ class AlbanianLocale(Locale):
+ 
+ 
+ class GeorgianLocale(Locale):
++    native_name = "Georgian"
+     names = ["ka", "ka-ge"]
+ 
+     past = "{0} წინ"  # ts’in
+@@ -5841,6 +5924,7 @@ class GeorgianLocale(Locale):
+ 
+ 
+ class SinhalaLocale(Locale):
++    native_name = "Sinhala"
+     names = ["si", "si-lk"]
+ 
+     past = "{0}ට පෙර"
+@@ -6004,6 +6088,7 @@ class SinhalaLocale(Locale):
+ 
+ 
+ class UrduLocale(Locale):
++    native_name = "Urdu"
+     names = ["ur", "ur-pk"]
+ 
+     past = "پہلے {0}"
+@@ -6084,6 +6169,7 @@ class UrduLocale(Locale):
+ 
+ 
+ class KazakhLocale(Locale):
++    native_name = "Kazakh"
+     names = ["kk", "kk-kz"]
+ 
+     past = "{0} бұрын"
+@@ -6151,6 +6237,7 @@ class KazakhLocale(Locale):
+ 
+ 
+ class AmharicLocale(Locale):
++    native_name = "Amharic"
+     names = ["am", "am-et"]
+ 
+     past = "{0} በፊት"
+@@ -6322,6 +6409,7 @@ class AmharicLocale(Locale):
+ 
+ 
+ class UzbekLocale(Locale):
++    native_name = "Uzbek"
+     names = ["uz", "uz-uz"]
+     past = "{0}dan avval"
+     future = "{0}dan keyin"
+@@ -6385,4 +6473,4 @@ class UzbekLocale(Locale):
+         "Shanba",
+         "Yakshanba",
+     ]
+-    day_abbreviations = ["", "Dush", "Sesh", "Chor", "Pay", "Jum", "Shan", "Yak"]
++    day_abbreviations = ["", "Dush", "Sesh", "Chor", "Pay", "Jum", "Shan", "Yak"]
+\ No newline at end of file
+diff --git a/fix_get_locale.py b/fix_get_locale.py
+new file mode 100644
+index 0000000..06c3068
+--- /dev/null
++++ b/fix_get_locale.py
+@@ -0,0 +1,28 @@
++with open('arrow/locales.py', 'r') as f:
++    content = f.read()
++
++old_code = """    normalized_locale_name = name.lower().replace("_", "-")
++    locale_cls = _locale_map.get(normalized_locale_name)
++
++    if locale_cls is None:
++        raise ValueError(f"Unsupported locale {normalized_locale_name!r}.")
++
++    return locale_cls()"""
++
++new_code = """    normalized_locale_name = name.lower().replace("_", "-")
++    locale_cls = _locale_map.get(normalized_locale_name)
++
++    if locale_cls is None:
++        raise ValueError(f"Unsupported locale {normalized_locale_name!r}.")
++
++    locale_instance = locale_cls()
++
++    if not hasattr(locale_instance, "native_name"):
++        raise ValueError(f"Locale {normalized_locale_name!r} is missing native_name.")
++
++    return locale_instance"""
++
++content = content.replace(old_code, new_code)
++
++with open('arrow/locales.py', 'w') as f:
++    f.write(content)

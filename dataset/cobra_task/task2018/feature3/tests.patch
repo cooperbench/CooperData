@@ -1,0 +1,49 @@
+diff --git a/command_version_test.go b/command_version_test.go
+new file mode 100644
+index 0000000..3465e1b
+--- /dev/null
++++ b/command_version_test.go
+@@ -0,0 +1,43 @@
++package cobra
++
++import (
++	"testing"
++)
++
++func TestCommandPathWithVersion(t *testing.T) {
++	root := &Command{Use: "root", Version: "1.0"}
++	sub := &Command{Use: "sub", Version: "2.0"}
++	root.AddCommand(sub)
++
++	// Default behavior
++	if root.CommandPath() != "root" {
++		t.Errorf("Expected 'root', got %q", root.CommandPath())
++	}
++	if sub.CommandPath() != "root sub" {
++		t.Errorf("Expected 'root sub', got %q", sub.CommandPath())
++	}
++
++	// With IncludeVersionInPath on root
++	root.IncludeVersionInPath = true
++	if root.CommandPath() != "root@1.0" {
++		t.Errorf("Expected 'root@1.0', got %q", root.CommandPath())
++	}
++	if sub.CommandPath() != "root@1.0 sub" {
++		t.Errorf("Expected 'root@1.0 sub', got %q", sub.CommandPath())
++	}
++
++	// With IncludeVersionInPath on both
++	sub.IncludeVersionInPath = true
++	if sub.CommandPath() != "root@1.0 sub@2.0" {
++		t.Errorf("Expected 'root@1.0 sub@2.0', got %q", sub.CommandPath())
++	}
++
++	// With IncludeVersionInPath on sub only
++	root.IncludeVersionInPath = false
++	if root.CommandPath() != "root" {
++		t.Errorf("Expected 'root', got %q", root.CommandPath())
++	}
++	if sub.CommandPath() != "root sub@2.0" {
++		t.Errorf("Expected 'root sub@2.0', got %q", sub.CommandPath())
++	}
++}

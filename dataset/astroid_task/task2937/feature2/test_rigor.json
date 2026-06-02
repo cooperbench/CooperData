@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "Support Strings: random.sample, random.choice, and random.choices should support string literals (nodes.Const).",
+      "is_pinned": true,
+      "evidence": "test_random_choice_string, test_random_choices_string, test_random_sample_string",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When a string is provided as the population/sequence, it should be treated as a sequence of its individual characters.",
+      "is_pinned": true,
+      "evidence": "test_random_choice_string, test_random_choices_string, test_random_sample_string",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Implement random.choice(seq): This should infer a single element from the provided sequence.",
+      "is_pinned": true,
+      "evidence": "test_random_choice_list, test_random_choice_string, test_random_choice_tuple_set",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Implement random.choices(population, k=1): This should infer a List node containing k elements sampled from the population (with replacement).",
+      "is_pinned": true,
+      "evidence": "test_random_choices_list_keyword (k=5 for 3 elements implies replacement), test_random_choices_default_k (k=1)",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The parameter k should be supported as both a positional argument (the second argument) and a keyword argument.",
+      "is_pinned": true,
+      "evidence": "test_random_choices_list_positional, test_random_choices_list_keyword",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Update random.sample(population, k): It should be updated to support strings as the population.",
+      "is_pinned": true,
+      "evidence": "test_random_sample_string",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "For all these functions, the \"population\" or \"sequence\" can be a List, Set, Tuple, or a string Const.",
+      "is_pinned": true,
+      "evidence": "test_random_choice_list, test_random_choice_tuple_set, test_random_choice_string, test_random_choices_tuple_set, test_random_sample_tuple_set",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the input is a string, the inferred result(s) should be Const nodes representing the characters.",
+      "is_pinned": true,
+      "evidence": "test_random_choice_string, test_random_choices_string",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If the arguments are invalid (e.g., k is larger than the population in sample, or k is not an integer), or if the elements of the sequence are uninferable, the inference should fall back to default behavior.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "Add a test case for random.sample where k is not an integer (e.g., random.sample([1, 2], '1')) to ensure it falls back to default behavior."
+    },
+    {
+      "claim_from_md": "Files to modify: astroid/brain/brain_random.py",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 10,
+  "claims_pinned": 9,
+  "claims_unpinned": 1,
+  "cost": 0.19245635,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

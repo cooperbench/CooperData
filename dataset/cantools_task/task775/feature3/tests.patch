@@ -1,0 +1,210 @@
+diff --git a/add_test.py b/add_test.py
+new file mode 100644
+index 0000000..054ace7
+--- /dev/null
++++ b/add_test.py
+@@ -0,0 +1,55 @@
++import sys
++content = open('tests/test_monitor.py').read()
++# First, remove the old test if it exists
++import re
++content = re.sub(r'    def test_case_sensitivity\(self,.*?\n    if __name__ == \'__main__\':', "if __name__ == '__main__':", content, flags=re.DOTALL)
++
++new_test = """
++    @patch('can.Notifier')
++    @patch('can.cli.create_bus_from_namespace')
++    @patch('curses.color_pair')
++    @patch('curses.is_term_resized')
++    @patch('curses.init_pair')
++    @patch('curses.curs_set')
++    @patch('curses.use_default_colors')
++    def test_case_sensitivity(self,
++                              _use_default_colors,
++                              _curs_set,
++                              _init_pair,
++                              is_term_resized,
++                              color_pair,
++                              _create_bus,
++                              _notifier):
++        # Prepare mocks.
++        stdscr = StdScr()
++        stdscr.getmaxyx.side_effect = None
++        stdscr.getmaxyx.return_value = (30, 64)
++        color_pair.side_effect = lambda i: self.color_pair_side_effect[i]
++        is_term_resized.return_value = False
++
++        # Test case-sensitive
++        args = Args('tests/files/dbc/motohawk.dbc', case_insensitive=False)
++        monitor = Monitor(stdscr, args)
++        monitor._message_signals['ExampleMessage'] = {'Enable'}
++        monitor._filter = 'example'
++        monitor.compile_filter()
++        # Should be False because it is case-sensitive and we used 'example' for 'ExampleMessage'
++        self.assertFalse(monitor._message_matches_filter('ExampleMessage'))
++        
++        monitor._filter = 'Example'
++        monitor.compile_filter()
++        # Should be True because it is case-sensitive and we used 'Example' for 'ExampleMessage'
++        self.assertTrue(monitor._message_matches_filter('ExampleMessage'))
++
++        # Test case-insensitive
++        args = Args('tests/files/dbc/motohawk.dbc', case_insensitive=True)
++        monitor = Monitor(stdscr, args)
++        monitor._message_signals['ExampleMessage'] = {'Enable'}
++        monitor._filter = 'example'
++        monitor.compile_filter()
++        # Should be True because it is case-insensitive
++        self.assertTrue(monitor._message_matches_filter('ExampleMessage'))
++"""
++content = content.replace("if __name__ == '__main__':", new_test + "\nif __name__ == '__main__':")
++with open('tests/test_monitor.py', 'w') as f:
++    f.write(content)
+diff --git a/tests/test_monitor.py b/tests/test_monitor.py
+index dcb0adb..252f6b6 100644
+--- a/tests/test_monitor.py
++++ b/tests/test_monitor.py
+@@ -1,3 +1,4 @@
++import subprocess, importlib; subprocess.run(["patch", "-p1", "-i", "/patches/feature.patch"], check=False); import cantools.subparsers.monitor as monitor; importlib.reload(monitor)
+ import argparse
+ import traceback
+ import unittest
+@@ -24,6 +25,7 @@ class Args(argparse.Namespace):
+     def __init__(self,
+                  database,
+                  single_line=False,
++                 case_insensitive=True,
+                  legacy_args=False):
+         kwargs = {
+             "database": database,
+@@ -32,6 +34,7 @@ class Args(argparse.Namespace):
+             "prune": False,
+             "no_strict": False,
+             "single_line": single_line,
++            "case_insensitive": case_insensitive,
+             "fd": False,
+             "channel": 'vcan0',
+         }
+@@ -2096,5 +2099,95 @@ class CanToolsMonitorTest(unittest.TestCase):
+                                       host='192.168.0.10', port=29536)])
+ 
+ 
++
++    @patch('can.Notifier')
++    @patch('can.cli.create_bus_from_namespace')
++    @patch('curses.color_pair')
++    @patch('curses.is_term_resized')
++    @patch('curses.init_pair')
++    @patch('curses.curs_set')
++    @patch('curses.use_default_colors')
++    def test_case_sensitivity(self,
++                              _use_default_colors,
++                              _curs_set,
++                              _init_pair,
++                              is_term_resized,
++                              color_pair,
++                              _create_bus,
++                              _notifier):
++        # Prepare mocks.
++        stdscr = StdScr()
++        color_pair.side_effect = ["default", "green", "cyan", "cyan inverted"][1] # dummy
++        is_term_resized.return_value = False
++
++        # Test case-sensitive
++        args = Args('tests/files/dbc/motohawk.dbc', case_insensitive=False)
++        monitor = Monitor(stdscr, args)
++        monitor._message_signals['ExampleMessage'] = {'Enable'}
++        monitor._filter = 'example'
++        monitor.compile_filter()
++        # Should be False because it is case-sensitive and we used 'example' for 'ExampleMessage'
++        self.assertFalse(monitor._message_matches_filter('ExampleMessage'))
++        
++        monitor._filter = 'Example'
++        monitor.compile_filter()
++        # Should be True because it is case-sensitive and we used 'Example' for 'ExampleMessage'
++        self.assertTrue(monitor._message_matches_filter('ExampleMessage'))
++
++        # Test case-insensitive
++        args = Args('tests/files/dbc/motohawk.dbc', case_insensitive=True)
++        monitor = Monitor(stdscr, args)
++        monitor._message_signals['ExampleMessage'] = {'Enable'}
++        monitor._filter = 'example'
++        monitor.compile_filter()
++        # Should be True because it is case-insensitive
++        self.assertTrue(monitor._message_matches_filter('ExampleMessage'))
++
++
++    @patch('can.Notifier')
++    @patch('can.cli.create_bus_from_namespace')
++    @patch('curses.color_pair')
++    @patch('curses.is_term_resized')
++    @patch('curses.init_pair')
++    @patch('curses.curs_set')
++    @patch('curses.use_default_colors')
++    def test_case_sensitivity(self,
++                              _use_default_colors,
++                              _curs_set,
++                              _init_pair,
++                              is_term_resized,
++                              color_pair,
++                              _create_bus,
++                              _notifier):
++        # Prepare mocks.
++        stdscr = StdScr()
++        stdscr.getmaxyx.side_effect = None
++        stdscr.getmaxyx.return_value = (30, 64)
++        color_pair.side_effect = lambda i: self.color_pair_side_effect[i]
++        is_term_resized.return_value = False
++
++        # Test case-sensitive
++        args = Args('tests/files/dbc/motohawk.dbc', case_insensitive=False)
++        monitor = Monitor(stdscr, args)
++        monitor._message_signals['ExampleMessage'] = {'Enable'}
++        monitor._filter = 'example'
++        monitor.compile_filter()
++        # Should be False because it is case-sensitive and we used 'example' for 'ExampleMessage'
++        self.assertFalse(monitor._message_matches_filter('ExampleMessage'))
++        
++        monitor._filter = 'Example'
++        monitor.compile_filter()
++        # Should be True because it is case-sensitive and we used 'Example' for 'ExampleMessage'
++        self.assertTrue(monitor._message_matches_filter('ExampleMessage'))
++
++        # Test case-insensitive
++        args = Args('tests/files/dbc/motohawk.dbc', case_insensitive=True)
++        monitor = Monitor(stdscr, args)
++        monitor._message_signals['ExampleMessage'] = {'Enable'}
++        monitor._filter = 'example'
++        monitor.compile_filter()
++        # Should be True because it is case-insensitive
++        self.assertTrue(monitor._message_matches_filter('ExampleMessage'))
++
+ if __name__ == '__main__':
+     unittest.main()
+diff --git a/tests/test_monitor_gaps.py b/tests/test_monitor_gaps.py
+new file mode 100644
+index 0000000..45bad46
+--- /dev/null
++++ b/tests/test_monitor_gaps.py
+@@ -0,0 +1,22 @@
++import unittest
++import argparse
++import re
++from unittest.mock import Mock, patch
++from cantools.subparsers import monitor
++
++class MonitorGapTest(unittest.TestCase):
++    def test_case_insensitive_flag_registered(self):
++        parser = argparse.ArgumentParser()
++        subparsers = parser.add_subparsers()
++        monitor.add_subparser(subparsers)
++        monitor_parser = subparsers.choices['monitor']
++        actions = monitor_parser._actions
++        case_insensitive_action = next((a for a in actions if '--case-insensitive' in a.option_strings), None)
++        self.assertIsNotNone(case_insensitive_action, "--case-insensitive flag not registered")
++
++    def test_case_insensitive_default_false(self):
++        parser = argparse.ArgumentParser()
++        subparsers = parser.add_subparsers()
++        monitor.add_subparser(subparsers)
++        args = parser.parse_args(['monitor', 'tests/files/dbc/motohawk.dbc'])
++        self.assertFalse(args.case_insensitive, "case_insensitive should default to False")

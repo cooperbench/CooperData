@@ -1,0 +1,5 @@
+test_iso8601_basic
+test_case_modifiers
+test_case_modifiers_escaped
+test_case_modifiers_non_alpha
+test_case_modifiers_with_locale

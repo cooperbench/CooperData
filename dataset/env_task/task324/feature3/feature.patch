@@ -1,0 +1,191 @@
+diff --git a/env.go b/env.go
+index 6f4ee4b..f0b63f5 100644
+--- a/env.go
++++ b/env.go
+@@ -135,6 +135,15 @@ type Options struct {
+ 	// TagName specifies another tag name to use rather than the default 'env'.
+ 	TagName string
+ 
++	// PrefixTagName specifies another prefix tag name to use rather than the default "envPrefix".
++	PrefixTagName string
++
++	// SeparatorTagName specifies another separator tag name to use rather than the default "envSeparator".
++	SeparatorTagName string
++
++	// KeyValSeparatorTagName specifies another key-value separator tag name to use rather than the default "envKeyValSeparator".
++	KeyValSeparatorTagName string
++
+ 	// RequiredIfNoDef automatically sets all fields as required if they do not
+ 	// declare 'envDefault'.
+ 	RequiredIfNoDef bool
+@@ -170,6 +179,9 @@ func (opts *Options) getRawEnv(s string) string {
+ func defaultOptions() Options {
+ 	return Options{
+ 		TagName:     "env",
++		PrefixTagName:          "envPrefix",
++		SeparatorTagName:       "envSeparator",
++		KeyValSeparatorTagName: "envKeyValSeparator",
+ 		Environment: toMap(os.Environ()),
+ 		FuncMap:     defaultTypeParsers(),
+ 		rawEnvVars:  make(map[string]string),
+@@ -181,6 +193,15 @@ func customOptions(opt Options) Options {
+ 	if opt.TagName == "" {
+ 		opt.TagName = defOpts.TagName
+ 	}
++	if opt.PrefixTagName == "" {
++		opt.PrefixTagName = defOpts.PrefixTagName
++	}
++	if opt.SeparatorTagName == "" {
++		opt.SeparatorTagName = defOpts.SeparatorTagName
++	}
++	if opt.KeyValSeparatorTagName == "" {
++		opt.KeyValSeparatorTagName = defOpts.KeyValSeparatorTagName
++	}
+ 	if opt.Environment == nil {
+ 		opt.Environment = defOpts.Environment
+ 	}
+@@ -202,6 +223,9 @@ func optionsWithSliceEnvPrefix(opts Options, index int) Options {
+ 	return Options{
+ 		Environment:           opts.Environment,
+ 		TagName:               opts.TagName,
++		PrefixTagName:          opts.PrefixTagName,
++		SeparatorTagName:       opts.SeparatorTagName,
++		KeyValSeparatorTagName: opts.KeyValSeparatorTagName,
+ 		RequiredIfNoDef:       opts.RequiredIfNoDef,
+ 		OnSet:                 opts.OnSet,
+ 		Prefix:                fmt.Sprintf("%s%d_", opts.Prefix, index),
+@@ -215,9 +239,12 @@ func optionsWithEnvPrefix(field reflect.StructField, opts Options) Options {
+ 	return Options{
+ 		Environment:           opts.Environment,
+ 		TagName:               opts.TagName,
++		PrefixTagName:          opts.PrefixTagName,
++		SeparatorTagName:       opts.SeparatorTagName,
++		KeyValSeparatorTagName: opts.KeyValSeparatorTagName,
+ 		RequiredIfNoDef:       opts.RequiredIfNoDef,
+ 		OnSet:                 opts.OnSet,
+-		Prefix:                opts.Prefix + field.Tag.Get("envPrefix"),
++		Prefix:                opts.Prefix + field.Tag.Get(opts.PrefixTagName),
+ 		UseFieldNameByDefault: opts.UseFieldNameByDefault,
+ 		FuncMap:               opts.FuncMap,
+ 		rawEnvVars:            opts.rawEnvVars,
+@@ -466,7 +493,7 @@ func setField(refField reflect.Value, refTypeField reflect.StructField, opts Opt
+ 	}
+ 
+ 	if value != "" {
+-		return set(refField, refTypeField, value, opts.FuncMap)
++		return set(refField, refTypeField, value, opts)
+ 	}
+ 
+ 	return nil
+@@ -505,6 +532,7 @@ type FieldParams struct {
+ 	NotEmpty        bool
+ 	Expand          bool
+ 	Init            bool
++	Trim            bool
+ }
+ 
+ func parseFieldParams(field reflect.StructField, opts Options) (FieldParams, error) {
+@@ -539,6 +567,8 @@ func parseFieldParams(field reflect.StructField, opts Options) (FieldParams, err
+ 			result.Expand = true
+ 		case "init":
+ 			result.Init = true
++		case "trim":
++			result.Trim = true
+ 		default:
+ 			return FieldParams{}, newNoSupportedTagOptionError(tag)
+ 		}
+@@ -556,6 +586,10 @@ func get(fieldParams FieldParams, opts Options) (val string, err error) {
+ 		val = os.Expand(val, opts.getRawEnv)
+ 	}
+ 
++	if fieldParams.Trim {
++		val = strings.TrimSpace(val)
++	}
++
+ 	opts.rawEnvVars[fieldParams.OwnKey] = val
+ 
+ 	if fieldParams.Unset {
+@@ -611,7 +645,7 @@ func getOr(key, defaultValue string, defExists bool, envs map[string]string) (va
+ 	return value, true, false
+ }
+ 
+-func set(field reflect.Value, sf reflect.StructField, value string, funcMap map[reflect.Type]ParserFunc) error {
++func set(field reflect.Value, sf reflect.StructField, value string, opts Options) error {
+ 	if tm := asTextUnmarshaler(field); tm != nil {
+ 		if err := tm.UnmarshalText([]byte(value)); err != nil {
+ 			return newParseError(sf, err)
+@@ -626,7 +660,7 @@ func set(field reflect.Value, sf reflect.StructField, value string, funcMap map[
+ 		fieldee = field.Elem()
+ 	}
+ 
+-	parserFunc, ok := funcMap[typee]
++	parserFunc, ok := opts.FuncMap[typee]
+ 	if ok {
+ 		val, err := parserFunc(value)
+ 		if err != nil {
+@@ -650,16 +684,16 @@ func set(field reflect.Value, sf reflect.StructField, value string, funcMap map[
+ 
+ 	switch field.Kind() {
+ 	case reflect.Slice:
+-		return handleSlice(field, value, sf, funcMap)
++		return handleSlice(field, value, sf, opts)
+ 	case reflect.Map:
+-		return handleMap(field, value, sf, funcMap)
++		return handleMap(field, value, sf, opts)
+ 	}
+ 
+ 	return newNoParserError(sf)
+ }
+ 
+-func handleSlice(field reflect.Value, value string, sf reflect.StructField, funcMap map[reflect.Type]ParserFunc) error {
+-	separator := sf.Tag.Get("envSeparator")
++func handleSlice(field reflect.Value, value string, sf reflect.StructField, opts Options) error {
++	separator := sf.Tag.Get(opts.SeparatorTagName)
+ 	if separator == "" {
+ 		separator = ","
+ 	}
+@@ -674,7 +708,7 @@ func handleSlice(field reflect.Value, value string, sf reflect.StructField, func
+ 		return parseTextUnmarshalers(field, parts, sf)
+ 	}
+ 
+-	parserFunc, ok := funcMap[typee]
++	parserFunc, ok := opts.FuncMap[typee]
+ 	if !ok {
+ 		parserFunc, ok = defaultBuiltInParsers[typee.Kind()]
+ 		if !ok {
+@@ -699,9 +733,9 @@ func handleSlice(field reflect.Value, value string, sf reflect.StructField, func
+ 	return nil
+ }
+ 
+-func handleMap(field reflect.Value, value string, sf reflect.StructField, funcMap map[reflect.Type]ParserFunc) error {
++func handleMap(field reflect.Value, value string, sf reflect.StructField, opts Options) error {
+ 	keyType := sf.Type.Key()
+-	keyParserFunc, ok := funcMap[keyType]
++	keyParserFunc, ok := opts.FuncMap[keyType]
+ 	if !ok {
+ 		keyParserFunc, ok = defaultBuiltInParsers[keyType.Kind()]
+ 		if !ok {
+@@ -710,7 +744,7 @@ func handleMap(field reflect.Value, value string, sf reflect.StructField, funcMa
+ 	}
+ 
+ 	elemType := sf.Type.Elem()
+-	elemParserFunc, ok := funcMap[elemType]
++	elemParserFunc, ok := opts.FuncMap[elemType]
+ 	if !ok {
+ 		elemParserFunc, ok = defaultBuiltInParsers[elemType.Kind()]
+ 		if !ok {
+@@ -718,12 +752,12 @@ func handleMap(field reflect.Value, value string, sf reflect.StructField, funcMa
+ 		}
+ 	}
+ 
+-	separator := sf.Tag.Get("envSeparator")
++	separator := sf.Tag.Get(opts.SeparatorTagName)
+ 	if separator == "" {
+ 		separator = ","
+ 	}
+ 
+-	keyValSeparator := sf.Tag.Get("envKeyValSeparator")
++	keyValSeparator := sf.Tag.Get(opts.KeyValSeparatorTagName)
+ 	if keyValSeparator == "" {
+ 		keyValSeparator = ":"
+ 	}

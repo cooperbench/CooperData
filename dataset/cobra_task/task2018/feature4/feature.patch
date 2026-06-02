@@ -1,0 +1,35 @@
+diff --git a/command.go b/command.go
+index 36494df..d0833d4 100644
+--- a/command.go
++++ b/command.go
+@@ -106,6 +106,10 @@ type Command struct {
+ 	// define a "version" flag, a "version" boolean flag will be added to the command and, if specified,
+ 	// will print content of the "Version" variable. A shorthand "v" flag will also be added if the
+ 	// command does not define one.
++	// PathSeparator defines the separator used to join command names in the path.
++	// Defaults to a space " ".
++	PathSeparator string
++
+ 	Version string
+ 
+ 	// The *Run functions are executed in the following order:
+@@ -1421,10 +1425,17 @@ func (c *Command) PrintErrf(format string, i ...interface{}) {
+ 
+ // CommandPath returns the full path to this command.
+ func (c *Command) CommandPath() string {
++	var path string
+ 	if c.HasParent() {
+-		return c.Parent().CommandPath() + " " + c.Name()
++		sep := c.PathSeparator
++		if sep == "" {
++			sep = " "
++		}
++		path = c.Parent().CommandPath() + sep + c.Name()
++	} else {
++		path = c.Name()
+ 	}
+-	return c.Name()
++	return path
+ }
+ 
+ // UseLine puts out the full usage for a given command (including parents).

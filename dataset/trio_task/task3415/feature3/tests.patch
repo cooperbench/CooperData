@@ -1,0 +1,80 @@
+diff --git a/src/trio/_tests/test_feature_conflicts.py b/src/trio/_tests/test_feature_conflicts.py
+new file mode 100644
+index 00000000..cf00a912
+--- /dev/null
++++ b/src/trio/_tests/test_feature_conflicts.py
+@@ -0,0 +1,74 @@
++import pytest
++import trio
++import trio.testing
++import os
++import pathlib
++from contextlib import aclosing
++
++async def test_path_glob_async_gen():
++    p = trio.Path(".")
++    gen = p.glob("*")
++    assert hasattr(gen, "__aiter__")
++    results = []
++    async for res in gen:
++        results.append(res)
++    assert len(results) > 0
++    assert all(isinstance(res, trio.Path) for res in results)
++
++async def test_path_rglob_async_gen():
++    p = trio.Path(".")
++    async with aclosing(p.rglob("*")) as gen:
++        async for res in gen:
++            assert isinstance(res, trio.Path)
++            break 
++
++async def test_path_as_uri_absolute():
++    p = trio.Path("some_relative_file")
++    uri = p.as_uri()
++    assert uri.startswith("file://")
++    expected_uri = pathlib.Path(os.path.abspath("some_relative_file")).as_uri()
++    assert uri == expected_uri
++
++async def test_runvar_peek_and_on_get():
++    rv = trio.lowlevel.RunVar("rv_test", default=10)
++    assert rv.peek() == 10
++    rv.set(20)
++    assert rv.peek() == 20
++    
++    got_val = None
++    def callback(val):
++        nonlocal got_val
++        got_val = val
++    
++    val = rv.get(on_get=callback)
++    assert val == 20
++    assert got_val == 20
++
++    rv2 = trio.lowlevel.RunVar("rv2_test", default=30)
++    got_val2 = None
++    def callback2(val):
++        nonlocal got_val2
++        got_val2 = val
++    assert rv2.get(on_get=callback2) == 30
++    assert got_val2 == 30
++
++async def test_name_asyncgen_lineno():
++    async def my_agen():
++        yield 1
++    
++    agen = my_agen()
++    name = trio._util.name_asyncgen(agen)
++    assert ":" in name
++    assert "my_agen" in name
++    await agen.aclose()
++
++async def test_socket_from_fd_simple():
++    import socket as stdlib_socket
++    s = stdlib_socket.socket()
++    fd = s.detach() # Takes ownership of FD away from stdlib socket
++    
++    trio_s = trio.socket.from_fd_simple(fd)
++    assert isinstance(trio_s, trio.socket.SocketType)
++    assert trio_s.fileno() == fd
++    
++    trio_s.close()

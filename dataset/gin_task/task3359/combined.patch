@@ -1,0 +1,169 @@
+diff --git a/context.go b/context.go
+index c42459f..1aad68a 100644
+--- a/context.go
++++ b/context.go
+@@ -962,40 +962,54 @@ func (c *Context) ShouldBindBodyWithPlain(obj any) error {
+ // If the headers are not syntactically valid OR the remote IP does not correspond to a trusted proxy,
+ // the remote IP (coming from Request.RemoteAddr) is returned.
+ func (c *Context) ClientIP() string {
+-	// Check if we're running on a trusted platform, continue running backwards if error
+ 	if c.engine.TrustedPlatform != "" {
+-		// Developers can define their own header of Trusted Platform or use predefined constants
+ 		if addr := c.requestHeader(c.engine.TrustedPlatform); addr != "" {
+ 			return addr
+ 		}
+ 	}
+-
+-	// Legacy "AppEngine" flag
+ 	if c.engine.AppEngine {
+ 		log.Println(`The AppEngine flag is going to be deprecated. Please check issues #2723 and #2739 and use 'TrustedPlatform: gin.PlatformGoogleAppEngine' instead.`)
+ 		if addr := c.requestHeader("X-Appengine-Remote-Addr"); addr != "" {
+ 			return addr
+ 		}
+ 	}
+-
+-	// It also checks if the remoteIP is a trusted proxy or not.
+-	// In order to perform this validation, it will see if the IP is contained within at least one of the CIDR blocks
+-	// defined by Engine.SetTrustedProxies()
+-	remoteIP := net.ParseIP(c.RemoteIP())
+-	if remoteIP == nil {
+-		return ""
++	var (
++		trusted  bool
++		remoteIP net.IP
++	)
++	localAddr, ok := c.Request.Context().Value(http.LocalAddrContextKey).(net.Addr)
++	if ok && strings.HasPrefix(localAddr.Network(), "unix") {
++		trusted = true
++	}
++	if !trusted {
++		remoteIP = net.ParseIP(c.RemoteIP())
++		if remoteIP == nil {
++			return ""
++		}
++		if c.engine.TrustedProxyHeader != "" && c.requestHeader(c.engine.TrustedProxyHeader) == c.engine.TrustedProxyValue {
++			trusted = true
++		}
++		if !trusted {
++			trusted = c.engine.isTrustedProxy(remoteIP) || (c.engine.TrustedProxyCheck != nil && c.engine.TrustedProxyCheck(remoteIP.String()))
++		}
++	} else {
++		remoteIP = net.ParseIP(c.RemoteIP())
+ 	}
+-	trusted := c.engine.isTrustedProxy(remoteIP)
+-
+ 	if trusted && c.engine.ForwardedByClientIP && c.engine.RemoteIPHeaders != nil {
+ 		for _, headerName := range c.engine.RemoteIPHeaders {
+ 			headerValue := strings.Join(c.Request.Header.Values(headerName), ",")
+-			ip, valid := c.engine.validateHeader(headerValue)
+-			if valid {
+-				return ip
++			if headerValue == "" { continue }
++			var ip string
++			var valid bool
++			if strings.EqualFold(headerName, "Forwarded") {
++				ip, valid = c.engine.validateForwardedHeader(headerValue)
++			} else {
++				ip, valid = c.engine.validateHeader(headerValue)
+ 			}
++			if valid { return ip }
+ 		}
+ 	}
++	if remoteIP == nil { return "" }
+ 	return remoteIP.String()
+ }
+ 
+diff --git a/gin.go b/gin.go
+index 2e033bf..e716a87 100644
+--- a/gin.go
++++ b/gin.go
+@@ -157,6 +157,13 @@ type Engine struct {
+ 	// `(*gin.Context).Request.RemoteAddr` is matched by at least one of the
+ 	// network origins of list defined by `(*gin.Engine).SetTrustedProxies()`.
+ 	RemoteIPHeaders []string
++	// TrustedProxyHeader if set, Gin will trust headers like "X-Forwarded-For"
++	// if the request contains this header with the value defined in `TrustedProxyValue`.
++	TrustedProxyHeader string
++
++	// TrustedProxyValue value for `TrustedProxyHeader`.
++	TrustedProxyValue string
++	TrustedProxyCheck func(ip string) bool
+ 
+ 	// TrustedPlatform if set to a constant of value gin.Platform*, trusts the headers set by
+ 	// that platform, for example to determine the client IP
+@@ -212,7 +219,7 @@ func New(opts ...OptionFunc) *Engine {
+ 		RedirectFixedPath:      false,
+ 		HandleMethodNotAllowed: false,
+ 		ForwardedByClientIP:    true,
+-		RemoteIPHeaders:        []string{"X-Forwarded-For", "X-Real-IP"},
++		RemoteIPHeaders:        []string{"Forwarded", "X-Forwarded-For", "X-Real-IP"},
+ 		TrustedPlatform:        defaultPlatform,
+ 		UseRawPath:             false,
+ 		UseEscapedPath:         false,
+@@ -467,6 +474,9 @@ func (engine *Engine) parseTrustedProxies() error {
+ 
+ // isTrustedProxy will check whether the IP address is included in the trusted list according to Engine.trustedCIDRs
+ func (engine *Engine) isTrustedProxy(ip net.IP) bool {
++	if engine.TrustedProxyCheck != nil && engine.TrustedProxyCheck(ip.String()) {
++		return true
++	}
+ 	if engine.trustedCIDRs == nil {
+ 		return false
+ 	}
+@@ -500,6 +510,56 @@ func (engine *Engine) validateHeader(header string) (clientIP string, valid bool
+ 	return "", false
+ }
+ 
++
++// validateForwardedHeader will parse Forwarded header (RFC 7239) and return the trusted client IP address
++func (engine *Engine) validateForwardedHeader(header string) (clientIP string, valid bool) {
++	if header == "" {
++		return "", false
++	}
++	items := strings.Split(header, ",")
++	for i := len(items) - 1; i >= 0; i-- {
++		item := strings.TrimSpace(items[i])
++		params := strings.Split(item, ";")
++		var ipStr string
++		for _, param := range params {
++			param = strings.TrimSpace(param)
++			if strings.HasPrefix(strings.ToLower(param), "for=") {
++				ipStr = param[4:]
++				ipStr = strings.Trim(ipStr, "\"")
++				if ipStr == "unknown" || ipStr == "obfuscated" {
++					ipStr = ""
++					continue
++				}
++				if strings.HasPrefix(ipStr, "[") {
++					end := strings.Index(ipStr, "]")
++					if end != -1 {
++						ipStr = ipStr[1:end]
++					}
++				} else {
++					if host, _, err := net.SplitHostPort(ipStr); err == nil {
++						ipStr = host
++					}
++				}
++				break
++			}
++		}
++
++		if ipStr == "" {
++			continue
++		}
++
++		ip := net.ParseIP(ipStr)
++		if ip == nil {
++			break
++		}
++
++		if (i == 0) || (!engine.isTrustedProxy(ip)) {
++			return ipStr, true
++		}
++	}
++	return "", false
++}
++
+ // updateRouteTree do update to the route tree recursively
+ func updateRouteTree(n *node) {
+ 	n.path = strings.ReplaceAll(n.path, escapedColon, colon)

@@ -1,0 +1,40 @@
+diff --git a/tests/test_nativetypes.py b/tests/test_nativetypes.py
+index 22581813..34ea2cde 100644
+--- a/tests/test_nativetypes.py
++++ b/tests/test_nativetypes.py
+@@ -147,3 +147,35 @@ def test_no_intermediate_eval(env):
+ def test_spontaneous_env():
+     t = NativeTemplate("{{ true }}")
+     assert isinstance(t.environment, NativeEnvironment)
++
++
++def test_eval_native_types_config():
++    # Default behavior (True)
++    env_default = NativeEnvironment()
++    t_default = env_default.from_string("{{ 1 + 1 }}")
++    assert t_default.render() == 2
++    assert isinstance(t_default.render(), int)
++
++    # Disabled behavior (False)
++    env_disabled = NativeEnvironment(eval_native_types=False)
++    t_disabled = env_disabled.from_string("{{ 1 + 1 }}")
++    assert t_disabled.render() == "2"
++    assert isinstance(t_disabled.render(), str)
++
++    # Disabled behavior with item that looks like a list but is a string
++    t_list_str = env_disabled.from_string("{{ '[1, 2]' }}")
++    result = t_list_str.render()
++    assert result == "[1, 2]"
++    assert isinstance(result, str)
++
++    # Disabled behavior with real list item (should still be a list)
++    t_list_real = env_disabled.from_string("{{ value }}")
++    result = t_list_real.render(value=[1, 2])
++    assert result == [1, 2]
++    assert isinstance(result, list)
++
++    # Concat remains a string
++    t_concat = env_disabled.from_string("{{ 1 }}{{ 1 }}")
++    result = t_concat.render()
++    assert result == "11"
++    assert isinstance(result, str)

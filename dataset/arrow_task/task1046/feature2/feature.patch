@@ -1,0 +1,128 @@
+diff --git a/arrow/constants.py b/arrow/constants.py
+index 085ec39..6bae8d7 100644
+--- a/arrow/constants.py
++++ b/arrow/constants.py
+@@ -143,4 +143,6 @@ DEHUMANIZE_LOCALES = {
+     "ta",
+     "ta-in",
+     "ta-lk",
++    "dv",
++    "dv-mv",
+ }
+diff --git a/arrow/locales.py b/arrow/locales.py
+index 4841327..b1e9b22 100644
+--- a/arrow/locales.py
++++ b/arrow/locales.py
+@@ -83,6 +83,7 @@ class Locale:
+     """Represents locale-specific data and functionality."""
+ 
+     names: ClassVar[List[str]] = []
++    direction: ClassVar[str] = "ltr"
+ 
+     timeframes: ClassVar[Mapping[TimeFrameLiteral, _TimeFrameElements]] = {
+         "now": "",
+@@ -109,9 +110,11 @@ class Locale:
+     and_word: ClassVar[Optional[str]] = None
+ 
+     month_names: ClassVar[List[str]] = []
++    direction: ClassVar[str] = "ltr"
+     month_abbreviations: ClassVar[List[str]] = []
+ 
+     day_names: ClassVar[List[str]] = []
++    direction: ClassVar[str] = "ltr"
+     day_abbreviations: ClassVar[List[str]] = []
+ 
+     ordinal_day_re: ClassVar[str] = r"(\d+)"
+@@ -146,6 +149,9 @@ class Locale:
+         if not only_distance:
+             humanized = self._format_relative(humanized, timeframe, delta)
+ 
++        if self.direction == "rtl":
++            humanized = f"‏{humanized}"
++
+         return humanized
+ 
+     def describe_multi(
+@@ -170,6 +176,9 @@ class Locale:
+         if not only_distance:
+             humanized = self._format_relative(humanized, *timeframes[-1])
+ 
++        if self.direction == "rtl":
++            humanized = f"‏{humanized}"
++
+         return humanized
+ 
+     def day_name(self, day: int) -> str:
+@@ -2506,6 +2515,7 @@ class AzerbaijaniLocale(Locale):
+ 
+ 
+ class ArabicLocale(Locale):
++    direction = "rtl"
+     names = [
+         "ar",
+         "ar-ae",
+@@ -3282,7 +3292,7 @@ class SlovakLocale(Locale):
+ 
+ 
+ class FarsiLocale(Locale):
+-
++    direction = "rtl"
+     names = ["fa", "fa-ir"]
+ 
+     past = "{0} قبل"
+@@ -3356,7 +3366,7 @@ class FarsiLocale(Locale):
+ 
+ 
+ class HebrewLocale(Locale):
+-
++    direction = "rtl"
+     names = ["he", "he-il"]
+ 
+     past = "לפני {0}"
+@@ -5806,3 +5816,46 @@ class SinhalaLocale(Locale):
+         "අ",
+         "ඉරිදා",
+     ]
++
++
++class DivehiLocale(Locale):
++    names = ["dv", "dv-mv"]
++    direction = "rtl"
++    past = "{0} ކުރިން"
++    future = "{0} ފަހުން"
++    and_word = "އަދި"
++    timeframes = {
++        "now": "މިހާރު",
++        "second": "ސިކުންތެއް",
++        "seconds": "{0} ސިކުންތު",
++        "minute": "މިނެޓެއް",
++        "minutes": "{0} މިނެޓު",
++        "hour": "ގަޑިއިރެއް",
++        "hours": "{0} ގަޑިއިރު",
++        "day": "ދުވަހެއް",
++        "days": "{0} ދުވަސް",
++        "week": "ހަފްތާއެއް",
++        "weeks": "{0} ހަފްތާ",
++        "month": "މަހެއް",
++        "months": "{0} މަސް",
++        "year": "އަހަރެއް",
++        "years": "{0} އަހަރު",
++    }
++    month_names = [
++        "",
++        "ޖެނުއަރީ",
++        "ފެބްރުއަރީ",
++        "މާރިޗު",
++        "އޭޕްރީލް",
++        "މޭ",
++        "ޖޫން",
++        "ޖުލައި",
++        "އޯގަސްޓު",
++        "ސެޕްޓެމްބަރު",
++        "އޮކްޓޯބަރު",
++        "ނޮވެމްބަރު",
++        "ޑިސެމްބަރު",
++    ]
++    month_abbreviations = ["", "ޖެނުއަރީ", "ފެބްރުއަރީ", "މާރިޗު", "އޭޕްރީލް", "މޭ", "ޖޫން", "ޖުލައި", "އޯގަސްޓު", "ސެޕްޓެމްބަރު", "އޮކްޓޯބަރު", "ނޮވެމްބަރު", "ޑިސެމްބަރު"]
++    day_names = ["", "ހޯމަ", "އަންގާރަ", "ބުދަ", "ބުރާސްފަތި", "ހުކުރު", "ހޮނިހިރު", "އާދީއްތަ"]
++    day_abbreviations = ["", "ހޯމަ", "އަންގާރަ", "ބުދަ", "ބުރާސްފަތި", "ހުކުރު", "ހޮނިހިރު", "އާދީއްތަ"]

@@ -1,0 +1,111 @@
+diff --git a/pyparsing/helpers.py b/pyparsing/helpers.py
+index a5bc2cc..f62ca6d 100644
+--- a/pyparsing/helpers.py
++++ b/pyparsing/helpers.py
+@@ -6,7 +6,17 @@ from .util import _bslash, _flatten, _escapeRegexRangeChars
+ #
+ # global helpers
+ #
+-def delimitedList(expr, delim=",", combine=False):
++def delimitedList(
++    expr,
++    delim=",",
++    combine=False,
++    *,
++    allowTrailingDelim=False,
++    min=None,
++    max=None,
++    stopOn=None,
++    ignore=None
++):
+     """Helper to define a delimited list of expressions - the delimiter
+     defaults to ','. By default, the list elements and delimiters can
+     have intervening whitespace, and comments, but this can be
+@@ -16,16 +26,84 @@ def delimitedList(expr, delim=",", combine=False):
+     otherwise, the matching tokens are returned as a list of tokens,
+     with the delimiters suppressed.
+ 
++    If ``allowTrailingDelim`` is set to ``True``, a trailing delimiter
++    is allowed at the end of the list.
++
++    If ``min`` and/or ``max`` are specified, the list will be limited
++    to that many elements.
++
++    If ``stopOn`` is specified, it should be a pyparsing expression.
++    If this expression is encountered during parsing, the list
++    will stop and return the tokens matched up to that point.
++
++    If ``ignore`` is specified, it should be a pyparsing expression.
++    Any matched tokens will be skipped between the list elements
++    and delimiters.
++
+     Example::
+ 
+         delimitedList(Word(alphas)).parseString("aa,bb,cc") # -> ['aa', 'bb', 'cc']
+         delimitedList(Word(hexnums), delim=':', combine=True).parseString("AA:BB:CC:DD:EE") # -> ['AA:BB:CC:DD:EE']
+     """
+-    dlName = str(expr) + " [" + str(delim) + " " + str(expr) + "]..."
++    if min is not None and min < 0:
++        raise ValueError("min must be >= 0")
++    if max is not None and min is not None and max < min:
++        raise ValueError("max must be >= min")
++    if min is None:
++        min = 1
++
++    dlName = "{expr} [{delim} {expr}]...{end}{stop}{ignore}".format(
++        expr=str(expr),
++        delim=str(delim),
++        end=" [{}]".format(str(delim)) if allowTrailingDelim else "",
++        stop=" (stopOn={})".format(str(stopOn)) if stopOn is not None else "",
++        ignore=" (ignore={})".format(str(ignore)) if ignore is not None else "",
++    )
++
++    if not combine:
++        inner_delim = Suppress(delim)
++    else:
++        inner_delim = delim
++
++    if stopOn is not None:
++        repetition_expr = ~stopOn + inner_delim + ~stopOn + expr
++    else:
++        repetition_expr = inner_delim + expr
++
++    if min > 0:
++        res = expr + repetition_expr * (
++            min - 1,
++            (max - 1) if max is not None else None,
++        )
++        if allowTrailingDelim:
++            if stopOn is not None:
++                res += Optional(~stopOn + inner_delim)
++            else:
++                res += Optional(inner_delim)
++    else:
++        if max is not None and max == 0:
++            res = Empty()
++        else:
++            res = expr + repetition_expr * (
++                0,
++                (max - 1) if max is not None else None,
++            )
++            if allowTrailingDelim:
++                if stopOn is not None:
++                    res += Optional(~stopOn + inner_delim)
++                else:
++                    res += Optional(inner_delim)
++            res = Optional(res)
++
++    if ignore is not None:
++        res.ignore(ignore)
++
+     if combine:
+-        return Combine(expr + ZeroOrMore(delim + expr)).setName(dlName)
++        return Combine(res, adjacent=False if ignore is not None else True).setName(
++            dlName
++        )
+     else:
+-        return (expr + ZeroOrMore(Suppress(delim) + expr)).setName(dlName)
++        return res.setName(dlName)
+ 
+ 
+ def countedArray(expr, intExpr=None):

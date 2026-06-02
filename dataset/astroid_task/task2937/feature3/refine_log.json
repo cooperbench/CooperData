@@ -1,0 +1,70 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/brain/test_random.py b/tests/brain/test_random.py\nnew file mode 100644\nindex 00000000..131667bd\n--- /dev/null\n+++ b/tests/brain/test_random.py\n@@ -0,0 +1,70 @@\n+# Licensed under the LGPL: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.en.html\n+# For details: https://github.com/pylint-dev/astroid/blob/main/LICENSE\n+# Copyright (c) https://github.com/pylint-dev/astroid/blob/main/CONTRIBUTORS.txt\n+\n+import unittest\n+import random\n+from astroid import builder, nodes, exceptions, util\n+\n+class RandomBrainTest(unittest.TestCase):\n+    def test_randint_inference(self):\n+        node = builder.extract_node(\"\"\"\n+            import random\n+            random.randint(1, 1) #@\n+        \"\"\")\n+        inferred = next(node.infer())\n+        self.assertIsInstance(inferred, nodes.Const)\n+        self.assertEqual(inferred.value, 1)\n+\n+    def test_randint_range_inference(self):\n+        node = builder.extract_node(\"\"\"\n+            import random\n+            random.randint(1, 10) #@\n+        \"\"\")\n+        inferred = next(node.infer())\n+        self.assertIsInstance(inferred, nodes.Const)\n+        self.assertTrue(1 <= inferred.value <= 10)\n+\n+    def test_randrange_inference(self):\n+        node = builder.extract_node(\"\"\"\n+            import random\n+            random.randrange(1, 2) #@\n+        \"\"\")\n+        inferred = next(node.infer())\n+        self.assertIsInstance(inferred, nodes.Const)\n+        self.assertEqual(inferred.value, 1)\n+\n+    def test_randrange_single_arg(self):\n+        node = builder.extract_node(\"\"\"\n+            import random\n+            random.randrange(2, 3) #@\n+        \"\"\")\n+        inferred = next(node.infer())\n+        self.assertIsInstance(inferred, nodes.Const)\n+        self.assertEqual(inferred.value, 2)\n+        \n+    def test_randrange_step(self):\n+        node = builder.extract_node(\"\"\"\n+            import random\n+            random.randrange(1, 10, 2) #@\n+        \"\"\")\n+        inferred = next(node.infer())\n+        self.assertIsInstance(inferred, nodes.Const)\n+        self.assertIn(inferred.value, [1, 3, 5, 7, 9])\n+\n+    def test_random_errors(self):\n+        # Invalid arguments for randint (a > b)\n+        node = builder.extract_node(\"\"\"\n+            import random\n+            random.randint(10, 1) #@\n+        \"\"\")\n+        inferred = next(node.infer())\n+        self.assertEqual(inferred, util.Uninferable)\n+             \n+    def test_random_invalid_types(self):\n+        node = builder.extract_node(\"\"\"\n+            import random\n+            random.randint(\"a\", \"b\") #@\n+        \"\"\")\n+        inferred = next(node.infer())\n+        self.assertEqual(inferred, util.Uninferable)\ndiff --git a/tests/brain/test_random_extra.py b/tests/brain/test_random_extra.py\nnew file mode 100644\nindex 00000000..74f2c870\n--- /dev/null\n+++ b/tests/brain/test_random_extra.py\n@@ -0,0 +1,58 @@\n+import unittest\n+from astroid import builder, nodes, util\n+\n+class RandomBrainExtraTest(unittest.TestCase):\n+    def test_randrange_single_arg_actual(self):\n+        # Gap 1: A test for random.randrange with a single argument (stop)\n+        node = builder.extract_node(\"\"\"\n+            import random\n+            random.randrange(5) #@\n+        \"\"\")\n+        inferred = next(node.infer())\n+        self.assertIsInstance(inferred, nodes.Const)\n+        self.assertTrue(0 <= inferred.value < 5)\n+\n+    def test_randrange_errors_extra(self):\n+        # Gap 2: randrange with invalid arguments (e.g., start > stop)\n+        node1 = builder.extract_node(\"\"\"\n+            import random\n+            random.randrange(5, 2) #@\n+        \"\"\")\n+        inferred1 = next(node1.infer())\n+        self.assertEqual(inferred1, util.Uninferable)\n+\n+        node2 = builder.extract_node(\"\"\"\n+            import random\n+            random.randrange(5, 5) #@\n+        \"\"\")\n+        inferred2 = next(node2.infer())\n+        self.assertEqual(inferred2, util.Uninferable)\n+\n+    def test_randrange_invalid_types_extra(self):\n+        # Gap 2: randrange with non-integer arguments\n+        node = builder.extract_node(\"\"\"\n+            import random\n+            random.randrange(\"a\", \"b\") #@\n+        \"\"\")\n+        inferred = next(node.infer())\n+        self.assertEqual(inferred, util.Uninferable)\n+\n+    def test_direct_import_inference_randint(self):\n+        # Gap 3: direct name access for randint\n+        node = builder.extract_node(\"\"\"\n+            from random import randint\n+            randint(1, 1) #@\n+        \"\"\")\n+        inferred = next(node.infer())\n+        self.assertIsInstance(inferred, nodes.Const)\n+        self.assertEqual(inferred.value, 1)\n+\n+    def test_direct_import_inference_randrange(self):\n+        # Gap 3: direct name access for randrange\n+        node = builder.extract_node(\"\"\"\n+            from random import randrange\n+            randrange(1, 2) #@\n+        \"\"\")\n+        inferred = next(node.infer())\n+        self.assertIsInstance(inferred, nodes.Const)\n+        self.assertEqual(inferred.value, 1)\n",
+  "agent_cost": 0.11285745000000001,
+  "agent_steps": 25,
+  "critic_cost": 0.061119400000000004,
+  "original_unpinned": 3,
+  "refined_unpinned": 1,
+  "originally_flagged_closed": 0,
+  "final_report": {
+    "claims": [
+      {
+        "claim_from_md": "The `random` module brain in `astroid` currently only provides inference for `random.sample`.",
+        "is_pinned": true,
+        "evidence": "non-testable",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "It should be extended to support `random.randint` and `random.randrange`.",
+        "is_pinned": true,
+        "evidence": "test_randint_inference and test_randrange_inference: verify both functions are now supported for inference.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "When these functions are called with constant integer arguments, `astroid` should be able to infer a `nodes.Const` integer result that falls within the expected range.",
+        "is_pinned": true,
+        "evidence": "test_randint_range_inference: asserts that the inferred result is a nodes.Const integer within the specified range.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "For `random.randint(a, b)`, it should infer an integer $N$ where $a \\le N \\le b$.",
+        "is_pinned": true,
+        "evidence": "test_randint_range_inference: verifies the inclusive range [1, 10] for randint.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "For `random.randrange([start,] stop[, step])`, it should infer an integer from the corresponding range.",
+        "is_pinned": true,
+        "evidence": "test_randrange_step: verifies that randrange with a step argument returns values from the correct sequence.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "If the arguments are not constant integers, or if the arguments are invalid for the function (e.g., `randint(10, 1)` or `randrange(5, 2)`), the inference should result in `util.Uninferable`.",
+        "is_pinned": true,
+        "evidence": "test_random_errors and test_random_invalid_types: verify Uninferable is returned for invalid ranges and non-integer types.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The inference should work whether the functions are called via attribute access (e.g., `random.randint(1, 5)`) or direct name access (e.g., `from random import randint; randint(1, 5)`).",
+        "is_pinned": true,
+        "evidence": "test_direct_import_inference_randint: verifies that 'from random import randint' works as expected.",
+        "missing_test": ""
+      },
+      {
+        "claim_from_md": "The internal helper used to identify `random.sample` calls should be generalized to support these additional functions.",
+        "is_pinned": false,
+        "evidence": "none",
+        "missing_test": "Add a test case to verify that inference for `random.sample` still works correctly after the internal helper was refactored into `_looks_like_random_func`."
+      }
+    ],
+    "claims_total": 8,
+    "claims_pinned": 7,
+    "claims_unpinned": 1,
+    "cost": 0.061119400000000004,
+    "model": "gemini/gemini-3-flash-preview",
+    "error": null
+  },
+  "failure_reason": "no_improvement",
+  "error": null
+}

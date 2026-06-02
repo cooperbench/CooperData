@@ -1,0 +1,98 @@
+diff --git a/tests/unit/core/settle.test.js b/tests/unit/core/settle.test.js
+new file mode 100644
+index 0000000..b5c1964
+--- /dev/null
++++ b/tests/unit/core/settle.test.js
+@@ -0,0 +1,92 @@
++import { describe, expect, it, vi } from 'vitest';
++import settle from '../../../lib/core/settle.js';
++import AxiosError from '../../../lib/core/AxiosError.js';
++
++describe('core::settle', () => {
++  it('should use custom error class if provided in config', () => {
++    class CustomError extends Error {
++      constructor(message, code, config, request, response) {
++        super(message);
++        this.code = code;
++        this.config = config;
++        this.request = request;
++        this.response = response;
++        this.isCustom = true;
++      }
++    }
++
++    const resolve = vi.fn();
++    const reject = vi.fn();
++    const config = {
++      validateStatus: () => false,
++      errorClass: CustomError
++    };
++    const response = {
++      status: 400,
++      config,
++      request: { path: '/foo' }
++    };
++
++    settle(resolve, reject, response);
++
++    expect(resolve).not.toHaveBeenCalled();
++    expect(reject).toHaveBeenCalledOnce();
++    const reason = reject.mock.calls[0][0];
++    expect(reason).toBeInstanceOf(CustomError);
++    expect(reason.isCustom).toBe(true);
++    expect(reason.message).toBe('Request failed with status code 400');
++    expect(reason.code).toBe(AxiosError.ERR_BAD_REQUEST);
++    expect(reason.config).toBe(config);
++    expect(reason.request).toBe(response.request);
++    expect(reason.response).toBe(response);
++  });
++
++  it('should fallback to AxiosError if errorClass is not provided', () => {
++    const resolve = vi.fn();
++    const reject = vi.fn();
++    const config = {
++      validateStatus: () => false
++    };
++    const response = {
++      status: 500,
++      config
++    };
++
++    settle(resolve, reject, response);
++
++    expect(reject).toHaveBeenCalledOnce();
++    const reason = reject.mock.calls[0][0];
++    expect(reason).toBeInstanceOf(AxiosError);
++    expect(reason.code).toBe(AxiosError.ERR_BAD_RESPONSE);
++  });
++
++  it('should still work if config is missing (defaults to AxiosError and resolves)', () => {
++    const resolve = vi.fn();
++    const reject = vi.fn();
++    const response = {
++      status: 200
++    };
++
++    settle(resolve, reject, response);
++
++    expect(resolve).toHaveBeenCalledWith(response);
++  });
++
++  it('should use AxiosError when errorClass is not provided and status fails validation', () => {
++    const resolve = vi.fn();
++    const reject = vi.fn();
++    const config = {
++      validateStatus: () => false
++    };
++    const response = {
++      status: 404,
++      config
++    };
++
++    settle(resolve, reject, response);
++    expect(reject).toHaveBeenCalledOnce();
++    const reason = reject.mock.calls[0][0];
++    expect(reason).toBeInstanceOf(AxiosError);
++    expect(reason.code).toBe(AxiosError.ERR_BAD_REQUEST);
++  });
++});

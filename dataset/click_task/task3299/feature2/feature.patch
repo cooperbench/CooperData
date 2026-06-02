@@ -1,0 +1,39 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index f0a624b..c6d9109 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2714,7 +2714,7 @@ class Option(Parameter):
+     def __init__(
+         self,
+         param_decls: cabc.Sequence[str] | None = None,
+-        show_default: bool | str | None = None,
++        show_default: bool | str | t.Callable[[t.Any], str | None] | None = None,
+         prompt: bool | str = False,
+         confirmation_prompt: bool | str = False,
+         prompt_required: bool = True,
+@@ -3096,8 +3096,13 @@ class Option(Parameter):
+         ):
+             if show_default_is_str:
+                 default_string = f"({self.show_default})"
++            elif callable(show_default) and not isinstance(show_default, type):
++                default_string = show_default(default_value)
+             elif isinstance(default_value, (list, tuple)):
+-                default_string = ", ".join(str(d) for d in default_value)
++                if not default_value:
++                    default_string = "[]" if isinstance(default_value, list) else "()"
++                else:
++                    default_string = ", ".join(str(d) for d in default_value)
+             elif isinstance(default_value, enum.Enum):
+                 default_string = default_value.name
+             elif inspect.isfunction(default_value):
+@@ -3110,8 +3115,8 @@ class Option(Parameter):
+                 )[1]
+             elif self.is_bool_flag and not self.secondary_opts and not default_value:
+                 default_string = ""
+-            elif default_value == "":
+-                default_string = '""'
++            elif isinstance(default_value, str):
++                default_string = '""' if default_value == "" else str(default_value)
+             else:
+                 default_string = str(default_value)
+ 

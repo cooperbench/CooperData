@@ -1,0 +1,107 @@
+diff --git a/tests/test_automatic_head.py b/tests/test_automatic_head.py
+new file mode 100644
+index 00000000..535e43b6
+--- /dev/null
++++ b/tests/test_automatic_head.py
+@@ -0,0 +1,101 @@
++import flask
++
++def test_automatic_head_default(app, client):
++    @app.route("/get1")
++    def get():
++        return "OK"
++    
++    rv = client.get("/get1")
++    assert rv.status_code == 200
++    rv = client.head("/get1")
++    assert rv.status_code == 200
++
++def test_automatic_head_disabled(app, client):
++    @app.route("/get2", provide_automatic_head=False)
++    def get():
++        return "OK"
++    
++    rv = client.get("/get2")
++    assert rv.status_code == 200
++    rv = client.head("/get2")
++    assert rv.status_code == 405
++
++def test_automatic_head_enabled_override_config(app, client):
++    app.config["PROVIDE_AUTOMATIC_HEAD"] = False
++    
++    @app.route("/get3", provide_automatic_head=True)
++    def get():
++        return "OK"
++    
++    rv = client.get("/get3")
++    assert rv.status_code == 200
++    rv = client.head("/get3")
++    assert rv.status_code == 200
++
++def test_automatic_head_attribute(app, client):
++    def get():
++        return "OK"
++    get.provide_automatic_head = False
++    app.add_url_rule("/get4", view_func=get)
++    
++    rv = client.get("/get4")
++    assert rv.status_code == 200
++    rv = client.head("/get4")
++    assert rv.status_code == 405
++
++def test_automatic_head_global_config(app, client):
++    app.config["PROVIDE_AUTOMATIC_HEAD"] = False
++    
++    @app.route("/get5")
++    def get():
++        return "OK"
++    
++    rv = client.get("/get5")
++    assert rv.status_code == 200
++    rv = client.head("/get5")
++    assert rv.status_code == 405
++
++def test_manual_head_not_removed(app, client):
++    @app.route("/get6", methods=["GET", "HEAD"], provide_automatic_head=False)
++    def get():
++        return "OK"
++    
++    rv = client.get("/get6")
++    assert rv.status_code == 200
++    rv = client.head("/get6")
++    assert rv.status_code == 200
++
++def test_automatic_head_no_get(app, client):
++    # If GET is not present, HEAD should not be added even if provide_automatic_head is True
++    @app.route("/post7", methods=["POST"], provide_automatic_head=True)
++    def post():
++        return "OK"
++    
++    rv = client.post("/post7")
++    assert rv.status_code == 200
++    rv = client.head("/post7")
++    assert rv.status_code == 405
++
++def test_automatic_head_blueprint(app, client):
++    bp = flask.Blueprint("bp", __name__)
++    @bp.route("/get8", provide_automatic_head=False)
++    def get():
++        return "OK"
++    app.register_blueprint(bp)
++    
++    rv = client.get("/get8")
++    assert rv.status_code == 200
++    rv = client.head("/get8")
++    assert rv.status_code == 405
++
++def test_automatic_head_priority_arg_over_attr(app, client):
++    def get_arg_over_attr():
++        return "OK"
++    get_arg_over_attr.provide_automatic_head = False
++    # arg (True) should take precedence over attr (False)
++    app.add_url_rule("/get_arg_over_attr", view_func=get_arg_over_attr, provide_automatic_head=True)
++    
++    rv = client.get("/get_arg_over_attr")
++    assert rv.status_code == 200
++    rv = client.head("/get_arg_over_attr")
++    assert rv.status_code == 200

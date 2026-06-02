@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/tests/test_tag.rs b/tests/test_tag.rs\nnew file mode 100644\nindex 0000000..bab7372\n--- /dev/null\n+++ b/tests/test_tag.rs\n@@ -0,0 +1,63 @@\n+use anyhow::anyhow;\n+\n+#[test]\n+fn test_anyhow_tag() {\n+    // simple\n+    let mut err = anyhow!(\"test error\");\n+    assert_eq!(err.tag(), 0);\n+    assert!(!err.has_tag());\n+    err.set_tag(123);\n+    assert_eq!(err.tag(), 123);\n+    assert!(err.has_tag());\n+    err.set_tag(0);\n+    assert_eq!(err.tag(), 0);\n+    assert!(!err.has_tag());\n+\n+    // multiple\n+    let mut err1 = anyhow!(\"error 1\");\n+    let mut err2 = anyhow!(\"error 2\");\n+    err1.set_tag(1);\n+    err2.set_tag(2);\n+    assert_eq!(err1.tag(), 1);\n+    assert_eq!(err2.tag(), 2);\n+}\n+\n+#[test]\n+fn test_default_tag() {\n+    use std::io;\n+    let io_error = io::Error::new(io::ErrorKind::Other, \"io error\");\n+\n+    // Error::new\n+    let err = anyhow::Error::new(io_error);\n+    assert_eq!(err.tag(), 0);\n+\n+    // Into conversion\n+    let io_error2 = io::Error::new(io::ErrorKind::Other, \"io error 2\");\n+    let err2: anyhow::Error = io_error2.into();\n+    assert_eq!(err2.tag(), 0);\n+}\n+\n+#[test]\n+fn test_vtable_after_tag() {\n+    use std::fmt::{self, Display, Debug};\n+    #[derive(Debug)]\n+    struct MyError;\n+    impl Display for MyError {\n+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n+            write!(f, \"MyError message\")\n+        }\n+    }\n+    impl std::error::Error for MyError {}\n+\n+    let mut err = anyhow::Error::new(MyError);\n+    err.set_tag(0x1234567890ABCDEF);\n+\n+    // Test Display\n+    assert_eq!(format!(\"{}\", err), \"MyError message\");\n+\n+    // Test Debug\n+    assert!(format!(\"{:?}\", err).contains(\"MyError message\"));\n+\n+    // Test downcast\n+    assert!(err.downcast_ref::<MyError>().is_some());\n+}\n",
+  "agent_cost": 0.17756924999999996,
+  "agent_steps": 40,
+  "critic_cost": 0.0,
+  "original_unpinned": 2,
+  "refined_unpinned": -1,
+  "originally_flagged_closed": 0,
+  "final_report": null,
+  "failure_reason": "external_verify_failed",
+  "error": null
+}

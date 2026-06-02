@@ -1,0 +1,27 @@
+diff --git a/arrow/parser.py b/arrow/parser.py
+index e95d78b..4600972 100644
+--- a/arrow/parser.py
++++ b/arrow/parser.py
+@@ -740,7 +740,7 @@ class DateTimeParser:
+ 
+ class TzinfoParser:
+     _TZINFO_RE: ClassVar[Pattern[str]] = re.compile(
+-        r"^([\+\-])?(\d{2})(?:\:?(\d{2}))?$"
++        r"^([\+\-])?(\d{2})(?:\:?(\d{2}))?(?:\:?(\d{2}))?$"
+     )
+ 
+     @classmethod
+@@ -762,8 +762,11 @@ class TzinfoParser:
+                 sign: Optional[str]
+                 hours: str
+                 minutes: Union[str, int, None]
+-                sign, hours, minutes = iso_match.groups()
+-                seconds = int(hours) * 3600 + int(minutes or 0) * 60
++                seconds_offset: Union[str, int, None]
++                sign, hours, minutes, seconds_offset = iso_match.groups()
++                seconds = (
++                    int(hours) * 3600 + int(minutes or 0) * 60 + int(seconds_offset or 0)
++                )
+ 
+                 if sign == "-":
+                     seconds *= -1

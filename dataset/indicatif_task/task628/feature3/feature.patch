@@ -1,0 +1,40 @@
+diff --git a/src/lib.rs b/src/lib.rs
+index 85fb314..2e25f3b 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -190,7 +190,7 @@
+ //! * `len`: renders the amount of work to be done as an integer
+ //! * `human_len`: renders the total length of the bar as an integer, with commas as the thousands
+ //! separator.
+-//! * `percent`: renders the current position of the bar as a percentage of the total length.
++//! * `percent`: renders the current position of the bar as a percentage of the total length (capped at 99% until exactly finished).
+ //! * `bytes`: renders the current position of the bar as bytes (alias of `binary_bytes`).
+ //! * `total_bytes`: renders the total length of the bar as bytes (alias of `binary_total_bytes`).
+ //! * `decimal_bytes`: renders the current position of the bar as bytes using
+diff --git a/src/style.rs b/src/style.rs
+index e3f3970..142cc84 100644
+--- a/src/style.rs
++++ b/src/style.rs
+@@ -279,9 +279,19 @@ impl ProgressStyle {
+                             "human_len" => {
+                                 buf.write_fmt(format_args!("{}", HumanCount(len))).unwrap();
+                             }
+-                            "percent" => buf
+-                                .write_fmt(format_args!("{:.*}", 0, state.fraction() * 100f32))
+-                                .unwrap(),
++                            "percent" => {
++                                let mut pct = (state.fraction() * 100f32).round() as u64;
++                                if pct >= 100 {
++                                    let is_finished = match state.len() {
++                                        Some(len) => state.pos() >= len,
++                                        None => false,
++                                    };
++                                    if !is_finished {
++                                        pct = 99;
++                                    }
++                                }
++                                buf.write_fmt(format_args!("{}", pct)).unwrap();
++                            }
+                             "bytes" => buf.write_fmt(format_args!("{}", HumanBytes(pos))).unwrap(),
+                             "total_bytes" => {
+                                 buf.write_fmt(format_args!("{}", HumanBytes(len))).unwrap();

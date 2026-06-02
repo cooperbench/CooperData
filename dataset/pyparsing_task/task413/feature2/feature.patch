@@ -1,0 +1,54 @@
+diff --git a/pyparsing/core.py b/pyparsing/core.py
+index d35923f..3f418d9 100644
+--- a/pyparsing/core.py
++++ b/pyparsing/core.py
+@@ -2315,13 +2315,18 @@ class Literal(Token):
+     use :class:`Keyword` or :class:`CaselessKeyword`.
+     """
+ 
+-    def __init__(self, match_string: str = "", *, matchString: str = ""):
++    def __init__(self, match_string: str = "", *, matchString: str = "", caseless: bool = False):
+         super().__init__()
+         match_string = matchString or match_string
+         self.match = match_string
+         self.matchLen = len(match_string)
++        self.caseless = caseless
++        if caseless:
++            self.match_compare = match_string.upper()
++        else:
++            self.match_compare = match_string
+         try:
+-            self.firstMatchChar = match_string[0]
++            self.firstMatchChar = self.match_compare[0]
+         except IndexError:
+             raise ValueError("null string passed to Literal; use Empty() instead")
+         self.errmsg = "Expected " + self.name
+@@ -2330,17 +2335,23 @@ class Literal(Token):
+ 
+         # Performance tuning: modify __class__ to select
+         # a parseImpl optimized for single-character check
+-        if self.matchLen == 1 and type(self) is Literal:
++        if self.matchLen == 1 and type(self) is Literal and not caseless:
+             self.__class__ = _SingleCharLiteral
+ 
+     def _generateDefaultName(self) -> str:
+         return repr(self.match)
+ 
+     def parseImpl(self, instring, loc, doActions=True):
+-        if instring[loc] == self.firstMatchChar and instring.startswith(
+-            self.match, loc
+-        ):
+-            return loc + self.matchLen, self.match
++        if self.caseless:
++            if (
++                instring[loc : loc + self.matchLen].upper() == self.match_compare
++            ):
++                return loc + self.matchLen, self.match
++        else:
++            if (
++                instring.startswith(self.match, loc)
++            ):
++                return loc + self.matchLen, self.match
+         raise ParseException(instring, loc, self.errmsg, self)
+ 
+ 

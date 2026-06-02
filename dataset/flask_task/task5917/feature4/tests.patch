@@ -1,0 +1,115 @@
+diff --git a/tests/test_exclude_methods.py b/tests/test_exclude_methods.py
+new file mode 100644
+index 00000000..42b1e17f
+--- /dev/null
++++ b/tests/test_exclude_methods.py
+@@ -0,0 +1,109 @@
++import pytest
++from flask import Flask
++
++def test_exclude_methods_route():
++    app = Flask(__name__)
++    @app.route("/", methods=["GET", "POST"], exclude_methods=["POST"])
++    def index():
++        return "OK"
++    
++    client = app.test_client()
++    assert client.get("/").data == b"OK"
++    assert client.post("/").status_code == 405
++
++def test_exclude_methods_add_url_rule():
++    app = Flask(__name__)
++    def index():
++        return "OK"
++    app.add_url_rule("/", view_func=index, methods=["GET", "POST"], exclude_methods=["GET"])
++    
++    client = app.test_client()
++    assert client.get("/").status_code == 405
++    assert client.post("/").data == b"OK"
++
++def test_exclude_methods_attribute():
++    app = Flask(__name__)
++    def index():
++        return "OK"
++    index.methods = ["GET", "POST"]
++    index.exclude_methods = ["POST"]
++    app.add_url_rule("/", view_func=index)
++    
++    client = app.test_client()
++    assert client.get("/").data == b"OK"
++    assert client.post("/").status_code == 405
++
++def test_exclude_methods_precedence():
++    app = Flask(__name__)
++    def index():
++        return "OK"
++    index.methods = ["GET", "POST"]
++    index.exclude_methods = ["GET"]
++    # Argument should override attribute
++    app.add_url_rule("/", view_func=index, exclude_methods=["POST"])
++    
++    client = app.test_client()
++    assert client.get("/").data == b"OK"
++    assert client.post("/").status_code == 405
++
++def test_exclude_methods_case_insensitivity():
++    app = Flask(__name__)
++    @app.route("/", methods=["GET", "POST"], exclude_methods=["post"])
++    def index():
++        return "OK"
++    
++    client = app.test_client()
++    assert client.post("/").status_code == 405
++
++def test_exclude_automatic_head():
++    app = Flask(__name__)
++    # Flask normally adds HEAD to GET routes
++    @app.route("/", methods=["GET"], exclude_methods=["HEAD"])
++    def index():
++        return "OK"
++    
++    client = app.test_client()
++    assert client.get("/").data == b"OK"
++    assert client.head("/").status_code == 405
++
++def test_exclude_automatic_options():
++    app = Flask(__name__)
++    app.config["PROVIDE_AUTOMATIC_OPTIONS"] = True
++    @app.route("/", methods=["GET"], exclude_methods=["OPTIONS"])
++    def index():
++        return "OK"
++    
++    client = app.test_client()
++    assert client.options("/").status_code == 405
++
++
++def test_exclude_methods_none():
++    app = Flask(__name__)
++    @app.route("/", methods=["GET", "POST"])
++    def index():
++        return "OK"
++    
++    client = app.test_client()
++    assert client.get("/").status_code == 200
++    assert client.post("/").status_code == 200
++
++def test_exclude_methods_empty():
++    app = Flask(__name__)
++    @app.route("/", methods=["GET", "POST"], exclude_methods=[])
++    def index():
++        return "OK"
++    
++    client = app.test_client()
++    assert client.get("/").status_code == 200
++    assert client.post("/").status_code == 200
++
++def test_exclude_methods_not_in_rule():
++    app = Flask(__name__)
++    @app.route("/", methods=["GET"], exclude_methods=["POST"])
++    def index():
++        return "OK"
++    
++    client = app.test_client()
++    assert client.get("/").status_code == 200
++    assert client.post("/").status_code == 405
++

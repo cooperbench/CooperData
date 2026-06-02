@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "CompletionOptions should support a CompletionPostProcessor function.",
+      "is_pinned": true,
+      "evidence": "TestCompletionPostProcessor (Test 2 and 3) verify that a processor function can be defined and used.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "func(completions []string, directive ShellCompDirective) ([]string, ShellCompDirective)",
+      "is_pinned": true,
+      "evidence": "TestCompletionPostProcessor (Test 2 and 3) define and use functions with this exact signature, asserting on both return values.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The CompletionOptions struct should expose this processor",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "An assertion that directly accesses or assigns to the CompletionPostProcessor field on the CompletionOptions struct, rather than using the SetCompletionPostProcessor method."
+    },
+    {
+      "claim_from_md": "provide a SetCompletionPostProcessor method.",
+      "is_pinned": true,
+      "evidence": "TestCompletionPostProcessor (Test 2 and 3) use this method to configure the commands.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When completions are generated for a command, the library should look for a defined CompletionPostProcessor.",
+      "is_pinned": true,
+      "evidence": "TestCompletionPostProcessor (Test 2 and 3) verify that the processor is invoked during the getCompletions call.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "1. Check the current command's CompletionOptions.",
+      "is_pinned": true,
+      "evidence": "TestCompletionPostProcessor (Test 3) verifies that the processor on the subcommand is used when present.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "2. If not found, traverse up the parent command chain.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test with a three-level command hierarchy (root -> mid -> leaf) where the processor is defined only on the root, ensuring it is correctly found by traversing multiple levels."
+    },
+    {
+      "claim_from_md": "3. Apply only the first processor found in this search.",
+      "is_pinned": true,
+      "evidence": "TestCompletionPostProcessor (Test 3) verifies that only the subcommand's processor is applied even when the root also has one.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "This allows a root command to define a global filter (e.g., to always strip certain prefixes or force a specific directive like ShellCompDirectiveNoSpace) while allowing subcommands to override that behavior with their own specific logic.",
+      "is_pinned": true,
+      "evidence": "TestCompletionPostProcessor (Test 2 and 3) demonstrate both the global filter application and the subcommand override capability.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 9,
+  "claims_pinned": 7,
+  "claims_unpinned": 2,
+  "cost": 0.1921635,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

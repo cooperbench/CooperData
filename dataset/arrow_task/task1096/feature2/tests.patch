@@ -1,0 +1,140 @@
+diff --git a/tests/test_locales.py b/tests/test_locales.py
+index 2927a49..168536b 100644
+--- a/tests/test_locales.py
++++ b/tests/test_locales.py
+@@ -3131,3 +3131,65 @@ class TestUzbekLocale:
+         assert self.locale._format_timeframe("months", 11) == "11 oy"
+         assert self.locale._format_timeframe("year", 1) == "bir yil"
+         assert self.locale._format_timeframe("years", 12) == "12 yil"
++
++@pytest.mark.usefixtures("lang_locale")
++class TestMongolianLocale:
++    def test_singles_mn(self):
++        assert self.locale._format_timeframe("second", 1) == "секунд"
++        assert self.locale._format_timeframe("minute", 1) == "минут"
++        assert self.locale._format_timeframe("hour", 1) == "цаг"
++        assert self.locale._format_timeframe("day", 1) == "өдөр"
++        assert self.locale._format_timeframe("week", 1) == "7 хоног"
++        assert self.locale._format_timeframe("month", 1) == "сар"
++        assert self.locale._format_timeframe("year", 1) == "жил"
++
++    def test_describe_mn(self):
++        assert self.locale.describe("second", only_distance=True) == "секунд"
++        assert (
++            self.locale.describe("second", only_distance=False) == "секунд дараа"
++        )
++        assert self.locale.describe("minute", only_distance=True) == "минут"
++        assert (
++            self.locale.describe("minute", only_distance=False) == "минут дараа"
++        )
++        assert self.locale.describe("hour", only_distance=True) == "цаг"
++        assert self.locale.describe("hour", only_distance=False) == "цаг дараа"
++        assert self.locale.describe("day", only_distance=True) == "өдөр"
++        assert self.locale.describe("day", only_distance=False) == "өдөр дараа"
++        assert self.locale.describe("week", only_distance=True) == "7 хоног"
++        assert self.locale.describe("week", only_distance=False) == "7 хоног дараа"
++        assert self.locale.describe("month", only_distance=True) == "сар"
++        assert self.locale.describe("month", only_distance=False) == "сар дараа"
++        assert self.locale.describe("year", only_distance=True) == "жил"
++        assert self.locale.describe("year", only_distance=False) == "жил дараа"
++
++    def test_relative_mn(self):
++        assert self.locale._format_relative("одоо", "now", 0) == "одоо"
++        assert (
++            self.locale._format_relative("секунд", "seconds", 1)
++            == "секунд дараа"
++        )
++        assert (
++            self.locale._format_relative("секунд", "seconds", -1)
++            == "секунд өмнө"
++        )
++        assert (
++            self.locale._format_relative("минут", "minutes", 1)
++            == "минут дараа"
++        )
++        assert (
++            self.locale._format_relative("минут", "minutes", -1)
++            == "минут өмнө"
++        )
++        assert self.locale._format_relative("цаг", "hours", 1) == "цаг дараа"
++        assert self.locale._format_relative("цаг", "hours", -1) == "цаг өмнө"
++        assert self.locale._format_relative("өдөр", "days", 1) == "өдөр дараа"
++        assert self.locale._format_relative("өдөр", "days", -1) == "өдөр өмнө"
++
++    def test_months_mn(self):
++        assert self.locale.month_name(1) == "нэгдүгээр сар"
++        assert self.locale.month_abbreviation(1) == "1-р сар"
++
++    def test_days_mn(self):
++        assert self.locale.day_name(1) == "даваа"
++        assert self.locale.day_abbreviation(1) == "дав"
+diff --git a/tests/test_mn_gaps.py b/tests/test_mn_gaps.py
+new file mode 100644
+index 0000000..e334858
+--- /dev/null
++++ b/tests/test_mn_gaps.py
+@@ -0,0 +1,64 @@
++import pytest
++import arrow
++from arrow import locales
++
++@pytest.mark.usefixtures("lang_locale")
++class TestMongolianLocale:
++    def test_identifiers(self):
++        # Gap 1: mn and mn-mn identifiers
++        assert isinstance(locales.get_locale("mn"), locales.MongolianLocale)
++        assert isinstance(locales.get_locale("mn-mn"), locales.MongolianLocale)
++
++    def test_plurals(self):
++        # Gap 2 & 3: Plural forms and pattern {0} [unit]
++        assert self.locale._format_timeframe("seconds", 2) == "2 секунд"
++        assert self.locale._format_timeframe("minutes", 5) == "5 минут"
++        assert self.locale._format_timeframe("hours", 3) == "3 цаг"
++        assert self.locale._format_timeframe("days", 4) == "4 өдөр"
++        assert self.locale._format_timeframe("weeks", 2) == "2 7 хоног"
++        assert self.locale._format_timeframe("months", 6) == "6 сар"
++        assert self.locale._format_timeframe("years", 10) == "10 жил"
++
++    def test_and_word(self):
++        # Gap 4: conjunction 'ба'
++        assert self.locale.and_word == "ба"
++
++    def test_month_names(self):
++        # Gap 5: Month names from February to December
++        months = [
++            "нэгдүгээр сар", "хоёрдугаар сар", "гуравдугаар сар", "дөрөвдүгээр сар",
++            "тавдугаар сар", "зургадугаар сар", "долдугаар сар", "наймдугаар сар",
++            "есдүгээр сар", "аравдугаар сар", "арван нэгдүгээр сар", "арван хоёрдугаар сар"
++        ]
++        for i, name in enumerate(months, 1):
++            assert self.locale.month_name(i) == name
++
++    def test_month_abbreviations(self):
++        # Gap 6: Month abbreviations from 1-р сар to 12-р сар
++        for i in range(1, 13):
++            assert self.locale.month_abbreviation(i) == f"{i}-р сар"
++
++    def test_day_names(self):
++        # Gap 7: Day names from Monday to Sunday
++        days = ["даваа", "мягмар", "лхагва", "пүрэв", "баасан", "бямба", "ням"]
++        for i, name in enumerate(days, 1):
++            assert self.locale.day_name(i) == name
++
++    def test_day_abbreviations(self):
++        # Gap 8: Day abbreviations
++        abbs = ["дав", "мяг", "лха", "пүр", "баа", "бям", "ням"]
++        for i, abb in enumerate(abbs, 1):
++            assert self.locale.day_abbreviation(i) == abb
++
++    def test_dehumanize_registration(self):
++        # Gap 9: Mongolian locale is registered for dehumanization
++        arw = arrow.utcnow()
++        # Verify that 'mn' and 'mn-mn' are in DEHUMANIZE_LOCALES
++        from arrow.constants import DEHUMANIZE_LOCALES
++        assert "mn" in DEHUMANIZE_LOCALES
++        assert "mn-mn" in DEHUMANIZE_LOCALES
++        
++        # Verify dehumanize works
++        past_arw = arw.shift(minutes=-2)
++        humanized_past = past_arw.humanize(locale="mn")
++        assert arrow.utcnow().dehumanize(humanized_past, locale="mn").minute == past_arw.minute

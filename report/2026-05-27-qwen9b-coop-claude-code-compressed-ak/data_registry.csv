@@ -1,0 +1,2 @@
+data_id,transform,source_run,synthesizer_model,raw_agent_model,owner,n_pairs,n_trajectories,total_raw_steps,total_synth_steps,dropped_pct,total_input_tokens,total_output_tokens,total_cost_usd,storage_path,date,notes
+qwen9b-coop-claude-code-compressed-ak,compress,qwen-coop-claude-code,gemini/gemini-3.5-flash,Qwen/Qwen3.5-9B,Arpan,347,694,48942,18032,63.2,6989070,2352632,31.61,https://huggingface.co/datasets/CooperBench/qwen9b-coop-claude-code-compressed · regen: `python -m cooperdata.synth_traj.batch --workers 15 --skip-existing`,2026-05-27,Format B (OpenAI tool-calls) output

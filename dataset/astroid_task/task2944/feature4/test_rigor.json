@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "`JoinedStr` should have a class-level attribute `max_inferred_combinations` defaulting to `100`.",
+      "is_pinned": true,
+      "evidence": "test_joinedstr_max_combinations: asserts nodes.JoinedStr.max_inferred_combinations == 100",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`JoinedStr` should provide a class method `is_too_many_combinations(count)` to check if a given count exceeds this limit.",
+      "is_pinned": true,
+      "evidence": "test_joinedstr_max_combinations: calls is_too_many_combinations with 100 and 101",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "During inference of a `JoinedStr`, the number of generated combinations should be tracked. If the number of combinations exceeds the limit, the inference should yield `util.Uninferable` and stop further processing for that node.",
+      "is_pinned": true,
+      "evidence": "test_joinedstr_max_combinations: sets limit to 3, asserts length is 4 and last element is Uninferable",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`FormattedValue` inference should similarly respect this limit.",
+      "is_pinned": true,
+      "evidence": "test_formattedvalue_max_combinations: verifies FormattedValue yields Uninferable when limit is hit",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Since a `FormattedValue` can have multiple inferred values for both its content and its format spec, the total number of resulting combinations should be capped using the `JoinedStr` limit.",
+      "is_pinned": true,
+      "evidence": "test_formattedvalue_max_combinations: tests product of 2 values and 2 format specs with limit 2",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a `FormattedValue` encounters an `Uninferable` value, an invalid format spec (resulting in `ValueError` or `TypeError` during formatting), or exceeds the combination limit, it should yield `util.Uninferable`.",
+      "is_pinned": true,
+      "evidence": "test_formattedvalue_uninferable_propagation, test_formattedvalue_invalid_format_spec, and test_formattedvalue_max_combinations",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Inference for these nodes should ensure that `util.Uninferable` is yielded at most once, even if multiple combinations fail or the limit is reached.",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "A test case with multiple failure points (e.g., two uninferable variables or an uninferable variable and an invalid format spec) to verify that only a single Uninferable object is yielded."
+    }
+  ],
+  "claims_total": 7,
+  "claims_pinned": 6,
+  "claims_unpinned": 1,
+  "cost": 0.0535425,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

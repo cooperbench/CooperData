@@ -1,0 +1,39 @@
+diff --git a/tests/test_common.py b/tests/test_common.py
+index 7f0e35b..4a554ef 100644
+--- a/tests/test_common.py
++++ b/tests/test_common.py
+@@ -212,6 +212,34 @@ class RequestTest(TestCase):
+         self.assertEqual(r.headers['token'], 'foobar')
+         self.assertEqual(r.token, 'banana')
+ 
++
++    def test_parameter_registry(self):
++        # Test default value (None for single)
++        r = Request(URI)
++        self.assertIsNone(r.tenant)
++
++        # Test provided value (single)
++        r = Request(URI + "?tenant=my-tenant")
++        self.assertEqual(r.tenant, "my-tenant")
++
++        # Test default value ([] for list)
++        self.assertEqual(r.tags, [])
++
++        # Test provided value (list, single occurrence)
++        r = Request(URI + "?tags=tag1")
++        self.assertEqual(r.tags, ["tag1"])
++
++        # Test provided value (list, multiple occurrences)
++        r = Request(URI + "?tags=tag1&tags=tag2")
++        self.assertEqual(r.tags, ["tag1", "tag2"])
++
++        # Test multi-value on single parameter (should keep last)
++        r = Request(URI + "?tenant=t1&tenant=t2")
++        self.assertEqual(r.tenant, "t2")
++
++        # Test parameter registry attribute access
++        self.assertIn("tenant", Request._PARAM_MAP)
++        self.assertIn("tags", Request._PARAM_MAP)
+     def test_sanitized_request_non_debug_mode(self):
+         """make sure requests are sanitized when in non debug mode.
+         For the debug mode, the other tests checking sanitization should prove

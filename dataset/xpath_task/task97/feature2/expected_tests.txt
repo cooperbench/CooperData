@@ -1,0 +1,2 @@
+Test_func_number
+Test_func_sum

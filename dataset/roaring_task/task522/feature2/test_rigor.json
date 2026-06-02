@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new method ReverseRanges() should be implemented to provide a descending iterator for these ranges.",
+      "is_pinned": true,
+      "evidence": "TestReverseRangesFeature/basic: verifies the method exists and iterates in descending order.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The method should return an iter.Seq2[uint32, uint64].",
+      "is_pinned": true,
+      "evidence": "TestReverseRangesFeature/max value: functional use of the iterator with values exceeding uint32 range pins the uint64 return type.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Each yielded pair (start, endExclusive) represents a contiguous range of set bits [start, endExclusive).",
+      "is_pinned": true,
+      "evidence": "TestReverseRangesFeature/basic: verifies that yielded pairs correctly represent the set bit ranges.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The endExclusive value must be a uint64 to accommodate ranges that include MaxUint32 (where the exclusive end is 2^32).",
+      "is_pinned": true,
+      "evidence": "TestReverseRangesFeature/max value: explicitly asserts that the end value for MaxUint32 is 4294967296.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "Ranges must be yielded in descending order.",
+      "is_pinned": true,
+      "evidence": "TestReverseRangesFeature/basic: asserts the order of yielded ranges matches the expected descending sequence.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If a contiguous range of bits spans across multiple internal containers (e.g., crossing a 64K boundary), the iterator should merge these into a single yielded range rather than yielding them as separate fragments.",
+      "is_pinned": true,
+      "evidence": "TestReverseRangesFeature/merge across containers: verifies that bits at 0xFFFF and 0x10000 are merged into one range.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "The implementation should efficiently handle all underlying container types (array, bitmap, and run containers) while traversing the high-level container structure in reverse.",
+      "is_pinned": true,
+      "evidence": "TestReverseRangesFeature/array, TestReverseRangesFeature/bitmap container multiple ranges, and TestReverseRangesFeature/run: verify each container type is handled correctly.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 7,
+  "claims_pinned": 7,
+  "claims_unpinned": 0,
+  "cost": 0.192527,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

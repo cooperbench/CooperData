@@ -1,0 +1,36 @@
+diff --git a/cmd/avrogen/main_test.go b/cmd/avrogen/main_test.go
+index a0be622..95946da 100644
+--- a/cmd/avrogen/main_test.go
++++ b/cmd/avrogen/main_test.go
+@@ -290,3 +290,31 @@ func TestParseInitialisms(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestAvroGen_EnumsFlag(t *testing.T) {
++	path, err := os.MkdirTemp("./", "avrogen")
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = os.RemoveAll(path) })
++
++	file := filepath.Join(path, "test.go")
++	schemaFile := "testdata/schema.avsc"
++	templateFile := "testdata/enums_test.tmpl"
++	
++	// Test without -enums flag
++	args := []string{"avrogen", "-pkg", "testpkg", "-o", file, "-template-filename", templateFile, schemaFile}
++	gotCode := realMain(args, io.Discard, io.Discard)
++	require.Equal(t, 0, gotCode)
++	
++	outputWithout, err := os.ReadFile(file)
++	require.NoError(t, err)
++	assert.Contains(t, string(outputWithout), "// Enums enabled: false")
++
++	// Test with -enums flag
++	args = []string{"avrogen", "-pkg", "testpkg", "-o", file, "-template-filename", templateFile, "-enums", schemaFile}
++	gotCode = realMain(args, io.Discard, io.Discard)
++	require.Equal(t, 0, gotCode)
++	
++	outputWith, err := os.ReadFile(file)
++	require.NoError(t, err)
++	assert.Contains(t, string(outputWith), "// Enums enabled: true")
++}

@@ -1,0 +1,1011 @@
+{
+  "task": "tweepy_task/task2228",
+  "image": "akhatua/cooperbench-tweepy:task2228",
+  "n_features": 3,
+  "started_at": "2026-05-22T01:00:16Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "test_too_many_requests_with_reset_time",
+        "test_too_many_requests_without_reset_time",
+        "test_too_many_requests_explicit_none_reset_time",
+        "test_too_many_requests_with_response_json",
+        "test_too_many_requests_backward_compatibility",
+        "test_too_many_requests_inheritance",
+        "test_too_many_requests_with_zero_reset_time",
+        "test_too_many_requests_with_negative_reset_time",
+        "test_too_many_requests_reset_time_type",
+        "test_sync_client_rate_limit_with_reset_header_wait_false",
+        "test_sync_client_rate_limit_without_reset_header_wait_false",
+        "test_sync_client_rate_limit_with_reset_header_wait_true",
+        "test_sync_client_rate_limit_without_reset_header_wait_true",
+        "test_async_client_rate_limit_with_reset_header_wait_false",
+        "test_async_client_rate_limit_without_reset_header_wait_false",
+        "test_async_client_rate_limit_with_reset_header_wait_true",
+        "test_api_v1_rate_limit_with_reset_time",
+        "test_api_v1_rate_limit_without_reset_time",
+        "test_application_can_handle_reset_time",
+        "test_backward_compatibility_maintained"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_backward_compatibility": "FAILED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_explicit_none_reset_time": "FAILED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_inheritance": "FAILED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_reset_time_type": "FAILED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_negative_reset_time": "FAILED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_reset_time": "FAILED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_response_json": "FAILED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_zero_reset_time": "FAILED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_without_reset_time": "FAILED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_api_v1_rate_limit_with_reset_time": "FAILED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_api_v1_rate_limit_without_reset_time": "FAILED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_with_reset_header_wait_false": "FAILED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_with_reset_header_wait_true": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_without_reset_header_wait_false": "FAILED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_false": "FAILED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_true": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_false": "FAILED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_true": "FAILED",
+            "tests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_application_can_handle_reset_time": "FAILED",
+            "tests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_backward_compatibility_maintained": "FAILED"
+          },
+          "passed_count": 2,
+          "failed_count": 18,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_too_many_requests_with_reset_time",
+            "test_too_many_requests_without_reset_time",
+            "test_too_many_requests_explicit_none_reset_time",
+            "test_too_many_requests_with_response_json",
+            "test_too_many_requests_backward_compatibility",
+            "test_too_many_requests_inheritance",
+            "test_too_many_requests_with_zero_reset_time",
+            "test_too_many_requests_with_negative_reset_time",
+            "test_too_many_requests_reset_time_type",
+            "test_sync_client_rate_limit_with_reset_header_wait_false",
+            "test_sync_client_rate_limit_without_reset_header_wait_false",
+            "test_sync_client_rate_limit_with_reset_header_wait_true",
+            "test_sync_client_rate_limit_without_reset_header_wait_true",
+            "test_async_client_rate_limit_with_reset_header_wait_false",
+            "test_async_client_rate_limit_without_reset_header_wait_false",
+            "test_async_client_rate_limit_with_reset_header_wait_true",
+            "test_api_v1_rate_limit_with_reset_time",
+            "test_api_v1_rate_limit_without_reset_time",
+            "test_application_can_handle_reset_time",
+            "test_backward_compatibility_maintained"
+          ],
+          "matched": [
+            [
+              "test_too_many_requests_with_reset_time",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_reset_time",
+              "FAILED"
+            ],
+            [
+              "test_too_many_requests_without_reset_time",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_without_reset_time",
+              "FAILED"
+            ],
+            [
+              "test_too_many_requests_explicit_none_reset_time",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_explicit_none_reset_time",
+              "FAILED"
+            ],
+            [
+              "test_too_many_requests_with_response_json",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_response_json",
+              "FAILED"
+            ],
+            [
+              "test_too_many_requests_backward_compatibility",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_backward_compatibility",
+              "FAILED"
+            ],
+            [
+              "test_too_many_requests_inheritance",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_inheritance",
+              "FAILED"
+            ],
+            [
+              "test_too_many_requests_with_zero_reset_time",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_zero_reset_time",
+              "FAILED"
+            ],
+            [
+              "test_too_many_requests_with_negative_reset_time",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_negative_reset_time",
+              "FAILED"
+            ],
+            [
+              "test_too_many_requests_reset_time_type",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_reset_time_type",
+              "FAILED"
+            ],
+            [
+              "test_sync_client_rate_limit_with_reset_header_wait_false",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_false",
+              "FAILED"
+            ],
+            [
+              "test_sync_client_rate_limit_without_reset_header_wait_false",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_false",
+              "FAILED"
+            ],
+            [
+              "test_sync_client_rate_limit_with_reset_header_wait_true",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_true",
+              "PASSED"
+            ],
+            [
+              "test_sync_client_rate_limit_without_reset_header_wait_true",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_true",
+              "FAILED"
+            ],
+            [
+              "test_async_client_rate_limit_with_reset_header_wait_false",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_with_reset_header_wait_false",
+              "FAILED"
+            ],
+            [
+              "test_async_client_rate_limit_without_reset_header_wait_false",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_without_reset_header_wait_false",
+              "FAILED"
+            ],
+            [
+              "test_async_client_rate_limit_with_reset_header_wait_true",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_with_reset_header_wait_true",
+              "PASSED"
+            ],
+            [
+              "test_api_v1_rate_limit_with_reset_time",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_api_v1_rate_limit_with_reset_time",
+              "FAILED"
+            ],
+            [
+              "test_api_v1_rate_limit_without_reset_time",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_api_v1_rate_limit_without_reset_time",
+              "FAILED"
+            ],
+            [
+              "test_application_can_handle_reset_time",
+              "tests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_application_can_handle_reset_time",
+              "FAILED"
+            ],
+            [
+              "test_backward_compatibility_maintained",
+              "tests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_backward_compatibility_maintained",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "ests_with_response_json\nFAILED tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_zero_reset_time\nFAILED tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_without_reset_time\nFAILED tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_api_v1_rate_limit_with_reset_time\nFAILED tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_api_v1_rate_limit_without_reset_time\nFAILED tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_with_reset_header_wait_false\nFAILED tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_without_reset_header_wait_false\nFAILED tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_false\nFAILED tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_false\nFAILED tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_true\nFAILED tests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_application_can_handle_reset_time\nFAILED tests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_backward_compatibility_maintained\n=================== 18 failed, 2 passed, 2 warnings in 0.31s ===================\nHEAD is now at 7f1baf1 Release 4.16.0\nRemoving .pytest_cache/\nRemoving tests/__pycache__/\nRemoving tests/test_exceptions.py\nRemoving tests/test_rate_limit_reset_time.py\nRemoving tweepy/__pycache__/\nRemoving tweepy/asynchronous/__pycache__/\n/patches/tests.patch:25: trailing whitespace.\n        \n/patches/tests.patch:31: trailing whitespace.\n        \n/patches/tests.patch:39: trailing whitespace.\n        \n/patches/tests.patch:46: trailing whitespace.\n        \n/patches/tests.patch:54: trailing whitespace.\n            self.mock_response, \nwarning: squelched 53 whitespace errors\nwarning: 58 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_backward_compatibility": "PASSED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_explicit_none_reset_time": "PASSED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_inheritance": "PASSED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_reset_time_type": "PASSED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_negative_reset_time": "PASSED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_reset_time": "PASSED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_response_json": "PASSED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_zero_reset_time": "PASSED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_without_reset_time": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_api_v1_rate_limit_with_reset_time": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_api_v1_rate_limit_without_reset_time": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_with_reset_header_wait_false": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_with_reset_header_wait_true": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_without_reset_header_wait_false": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_false": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_true": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_false": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_true": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_application_can_handle_reset_time": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_backward_compatibility_maintained": "PASSED"
+          },
+          "passed_count": 20,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_too_many_requests_with_reset_time",
+            "test_too_many_requests_without_reset_time",
+            "test_too_many_requests_explicit_none_reset_time",
+            "test_too_many_requests_with_response_json",
+            "test_too_many_requests_backward_compatibility",
+            "test_too_many_requests_inheritance",
+            "test_too_many_requests_with_zero_reset_time",
+            "test_too_many_requests_with_negative_reset_time",
+            "test_too_many_requests_reset_time_type",
+            "test_sync_client_rate_limit_with_reset_header_wait_false",
+            "test_sync_client_rate_limit_without_reset_header_wait_false",
+            "test_sync_client_rate_limit_with_reset_header_wait_true",
+            "test_sync_client_rate_limit_without_reset_header_wait_true",
+            "test_async_client_rate_limit_with_reset_header_wait_false",
+            "test_async_client_rate_limit_without_reset_header_wait_false",
+            "test_async_client_rate_limit_with_reset_header_wait_true",
+            "test_api_v1_rate_limit_with_reset_time",
+            "test_api_v1_rate_limit_without_reset_time",
+            "test_application_can_handle_reset_time",
+            "test_backward_compatibility_maintained"
+          ],
+          "matched": [
+            [
+              "test_too_many_requests_with_reset_time",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_reset_time",
+              "PASSED"
+            ],
+            [
+              "test_too_many_requests_without_reset_time",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_without_reset_time",
+              "PASSED"
+            ],
+            [
+              "test_too_many_requests_explicit_none_reset_time",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_explicit_none_reset_time",
+              "PASSED"
+            ],
+            [
+              "test_too_many_requests_with_response_json",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_response_json",
+              "PASSED"
+            ],
+            [
+              "test_too_many_requests_backward_compatibility",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_backward_compatibility",
+              "PASSED"
+            ],
+            [
+              "test_too_many_requests_inheritance",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_inheritance",
+              "PASSED"
+            ],
+            [
+              "test_too_many_requests_with_zero_reset_time",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_zero_reset_time",
+              "PASSED"
+            ],
+            [
+              "test_too_many_requests_with_negative_reset_time",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_negative_reset_time",
+              "PASSED"
+            ],
+            [
+              "test_too_many_requests_reset_time_type",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_reset_time_type",
+              "PASSED"
+            ],
+            [
+              "test_sync_client_rate_limit_with_reset_header_wait_false",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_false",
+              "PASSED"
+            ],
+            [
+              "test_sync_client_rate_limit_without_reset_header_wait_false",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_false",
+              "PASSED"
+            ],
+            [
+              "test_sync_client_rate_limit_with_reset_header_wait_true",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_true",
+              "PASSED"
+            ],
+            [
+              "test_sync_client_rate_limit_without_reset_header_wait_true",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_true",
+              "PASSED"
+            ],
+            [
+              "test_async_client_rate_limit_with_reset_header_wait_false",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_with_reset_header_wait_false",
+              "PASSED"
+            ],
+            [
+              "test_async_client_rate_limit_without_reset_header_wait_false",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_without_reset_header_wait_false",
+              "PASSED"
+            ],
+            [
+              "test_async_client_rate_limit_with_reset_header_wait_true",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_with_reset_header_wait_true",
+              "PASSED"
+            ],
+            [
+              "test_api_v1_rate_limit_with_reset_time",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_api_v1_rate_limit_with_reset_time",
+              "PASSED"
+            ],
+            [
+              "test_api_v1_rate_limit_without_reset_time",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_api_v1_rate_limit_without_reset_time",
+              "PASSED"
+            ],
+            [
+              "test_application_can_handle_reset_time",
+              "tests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_application_can_handle_reset_time",
+              "PASSED"
+            ],
+            [
+              "test_backward_compatibility_maintained",
+              "tests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_backward_compatibility_maintained",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "sync_client_rate_limit_with_reset_header_wait_false PASSED [ 60%]\ntests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_with_reset_header_wait_true PASSED [ 65%]\ntests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_without_reset_header_wait_false PASSED [ 70%]\ntests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_false PASSED [ 75%]\ntests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_true PASSED [ 80%]\ntests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_false PASSED [ 85%]\ntests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_true PASSED [ 90%]\ntests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_application_can_handle_reset_time PASSED [ 95%]\ntests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_backward_compatibility_maintained PASSED [100%]\n\n======================== 20 passed, 2 warnings in 0.29s ========================\nTest execution completed!\nHEAD is now at 7f1baf1 Release 4.16.0\nRemoving .pytest_cache/\nRemoving tests/__pycache__/\nRemoving tests/test_exceptions.py\nRemoving tests/test_rate_limit_reset_time.py\nRemoving tweepy/__pycache__/\nRemoving tweepy/asynchronous/__pycache__/\n/patches/feature.patch:33: trailing whitespace.\n            \n/patches/feature.patch:69: trailing whitespace.\n                \nwarning: 2 lines add whitespace errors.\n/patches/tests.patch:25: trailing whitespace.\n        \n/patches/tests.patch:31: trailing whitespace.\n        \n/patches/tests.patch:39: trailing whitespace.\n        \n/patches/tests.patch:46: trailing whitespace.\n        \n/patches/tests.patch:54: trailing whitespace.\n            self.mock_response, \nwarning: squelched 53 whitespace errors\nwarning: 58 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_http_exception_response_json_attribute",
+        "test_http_exception_rate_limit_attributes",
+        "test_http_exception_partial_rate_limit_headers",
+        "test_http_exception_invalid_rate_limit_headers",
+        "test_api_raises_with_rate_limit_info",
+        "test_client_raises_with_rate_limit_info",
+        "test_async_client_raises_with_rate_limit_info"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_invalid_rate_limit_headers": "FAILED",
+            "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_partial_rate_limit_headers": "FAILED",
+            "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_rate_limit_attributes": "FAILED",
+            "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_response_json_attribute": "FAILED",
+            "tests/test_errors.py::TestExceptionIntegration::test_api_raises_with_rate_limit_info": "FAILED",
+            "tests/test_errors.py::TestExceptionIntegration::test_client_raises_with_rate_limit_info": "FAILED",
+            "tests/test_errors.py::TestAsyncExceptionIntegration::test_async_client_raises_with_rate_limit_info": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 7,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_http_exception_response_json_attribute",
+            "test_http_exception_rate_limit_attributes",
+            "test_http_exception_partial_rate_limit_headers",
+            "test_http_exception_invalid_rate_limit_headers",
+            "test_api_raises_with_rate_limit_info",
+            "test_client_raises_with_rate_limit_info",
+            "test_async_client_raises_with_rate_limit_info"
+          ],
+          "matched": [
+            [
+              "test_http_exception_response_json_attribute",
+              "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_response_json_attribute",
+              "FAILED"
+            ],
+            [
+              "test_http_exception_rate_limit_attributes",
+              "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_rate_limit_attributes",
+              "FAILED"
+            ],
+            [
+              "test_http_exception_partial_rate_limit_headers",
+              "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_partial_rate_limit_headers",
+              "FAILED"
+            ],
+            [
+              "test_http_exception_invalid_rate_limit_headers",
+              "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_invalid_rate_limit_headers",
+              "FAILED"
+            ],
+            [
+              "test_api_raises_with_rate_limit_info",
+              "tests/test_errors.py::TestExceptionIntegration::test_api_raises_with_rate_limit_info",
+              "FAILED"
+            ],
+            [
+              "test_client_raises_with_rate_limit_info",
+              "tests/test_errors.py::TestExceptionIntegration::test_client_raises_with_rate_limit_info",
+              "FAILED"
+            ],
+            [
+              "test_async_client_raises_with_rate_limit_info",
+              "tests/test_errors.py::TestAsyncExceptionIntegration::test_async_client_raises_with_rate_limit_info",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "_http_exception_partial_rate_limit_headers FAILED [ 28%]\ntests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_rate_limit_attributes FAILED [ 42%]\ntests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_response_json_attribute FAILED [ 57%]\ntests/test_errors.py::TestExceptionIntegration::test_api_raises_with_rate_limit_info FAILED [ 71%]\ntests/test_errors.py::TestExceptionIntegration::test_client_raises_with_rate_limit_info FAILED [ 85%]\ntests/test_errors.py::TestAsyncExceptionIntegration::test_async_client_raises_with_rate_limit_info FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_invalid_rate_limit_headers\nFAILED tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_partial_rate_limit_headers\nFAILED tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_rate_limit_attributes\nFAILED tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_response_json_attribute\nFAILED tests/test_errors.py::TestExceptionIntegration::test_api_raises_with_rate_limit_info\nFAILED tests/test_errors.py::TestExceptionIntegration::test_client_raises_with_rate_limit_info\nFAILED tests/test_errors.py::TestAsyncExceptionIntegration::test_async_client_raises_with_rate_limit_info\n============================== 7 failed in 0.32s ===============================\nHEAD is now at 7f1baf1 Release 4.16.0\nRemoving .pytest_cache/\nRemoving tests/__pycache__/\nRemoving tests/test_errors.py\nRemoving tweepy/__pycache__/\nRemoving tweepy/asynchronous/__pycache__/\n/patches/tests.patch:21: trailing whitespace.\n        \n/patches/tests.patch:37: trailing whitespace.\n        \n/patches/tests.patch:52: trailing whitespace.\n        \n/patches/tests.patch:67: trailing whitespace.\n        \n/patches/tests.patch:85: trailing whitespace.\n        \nwarning: squelched 3 whitespace errors\nwarning: 8 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_invalid_rate_limit_headers": "PASSED",
+            "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_partial_rate_limit_headers": "PASSED",
+            "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_rate_limit_attributes": "PASSED",
+            "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_response_json_attribute": "PASSED",
+            "tests/test_errors.py::TestExceptionIntegration::test_api_raises_with_rate_limit_info": "PASSED",
+            "tests/test_errors.py::TestExceptionIntegration::test_client_raises_with_rate_limit_info": "PASSED",
+            "tests/test_errors.py::TestAsyncExceptionIntegration::test_async_client_raises_with_rate_limit_info": "PASSED"
+          },
+          "passed_count": 7,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_http_exception_response_json_attribute",
+            "test_http_exception_rate_limit_attributes",
+            "test_http_exception_partial_rate_limit_headers",
+            "test_http_exception_invalid_rate_limit_headers",
+            "test_api_raises_with_rate_limit_info",
+            "test_client_raises_with_rate_limit_info",
+            "test_async_client_raises_with_rate_limit_info"
+          ],
+          "matched": [
+            [
+              "test_http_exception_response_json_attribute",
+              "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_response_json_attribute",
+              "PASSED"
+            ],
+            [
+              "test_http_exception_rate_limit_attributes",
+              "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_rate_limit_attributes",
+              "PASSED"
+            ],
+            [
+              "test_http_exception_partial_rate_limit_headers",
+              "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_partial_rate_limit_headers",
+              "PASSED"
+            ],
+            [
+              "test_http_exception_invalid_rate_limit_headers",
+              "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_invalid_rate_limit_headers",
+              "PASSED"
+            ],
+            [
+              "test_api_raises_with_rate_limit_info",
+              "tests/test_errors.py::TestExceptionIntegration::test_api_raises_with_rate_limit_info",
+              "PASSED"
+            ],
+            [
+              "test_client_raises_with_rate_limit_info",
+              "tests/test_errors.py::TestExceptionIntegration::test_client_raises_with_rate_limit_info",
+              "PASSED"
+            ],
+            [
+              "test_async_client_raises_with_rate_limit_info",
+              "tests/test_errors.py::TestAsyncExceptionIntegration::test_async_client_raises_with_rate_limit_info",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 7f1baf1 Release 4.16.0\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_errors.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 7 items\n\ntests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_invalid_rate_limit_headers PASSED [ 14%]\ntests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_partial_rate_limit_headers PASSED [ 28%]\ntests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_rate_limit_attributes PASSED [ 42%]\ntests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_response_json_attribute PASSED [ 57%]\ntests/test_errors.py::TestExceptionIntegration::test_api_raises_with_rate_limit_info PASSED [ 71%]\ntests/test_errors.py::TestExceptionIntegration::test_client_raises_with_rate_limit_info PASSED [ 85%]\ntests/test_errors.py::TestAsyncExceptionIntegration::test_async_client_raises_with_rate_limit_info PASSED [100%]\n\n============================== 7 passed in 0.29s ===============================\nTest execution completed!\nHEAD is now at 7f1baf1 Release 4.16.0\nRemoving .pytest_cache/\nRemoving tests/__pycache__/\nRemoving tests/test_errors.py\nRemoving tweepy/__pycache__/\nRemoving tweepy/asynchronous/__pycache__/\n/patches/tests.patch:21: trailing whitespace.\n        \n/patches/tests.patch:37: trailing whitespace.\n        \n/patches/tests.patch:52: trailing whitespace.\n        \n/patches/tests.patch:67: trailing whitespace.\n        \n/patches/tests.patch:85: trailing whitespace.\n        \nwarning: squelched 3 whitespace errors\nwarning: 8 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_retry_after_from_headers",
+        "test_retry_after_manual",
+        "test_retry_after_invalid_header",
+        "test_retry_after_default_none",
+        "test_retry_after_aiohttp_style"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_aiohttp_style": "FAILED",
+            "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_default_none": "FAILED",
+            "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_from_headers": "FAILED",
+            "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_invalid_header": "FAILED",
+            "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_manual": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 5,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_retry_after_from_headers",
+            "test_retry_after_manual",
+            "test_retry_after_invalid_header",
+            "test_retry_after_default_none",
+            "test_retry_after_aiohttp_style"
+          ],
+          "matched": [
+            [
+              "test_retry_after_from_headers",
+              "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_from_headers",
+              "FAILED"
+            ],
+            [
+              "test_retry_after_manual",
+              "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_manual",
+              "FAILED"
+            ],
+            [
+              "test_retry_after_invalid_header",
+              "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_invalid_header",
+              "FAILED"
+            ],
+            [
+              "test_retry_after_default_none",
+              "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_default_none",
+              "FAILED"
+            ],
+            [
+              "test_retry_after_aiohttp_style",
+              "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_aiohttp_style",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_errors_retry_after.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 5 items\n\ntests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_aiohttp_style FAILED [ 20%]\ntests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_default_none FAILED [ 40%]\ntests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_from_headers FAILED [ 60%]\ntests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_invalid_header FAILED [ 80%]\ntests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_manual FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_aiohttp_style\nFAILED tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_default_none\nFAILED tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_from_headers\nFAILED tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_invalid_header\nFAILED tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_manual\n============================== 5 failed in 0.17s ===============================\nHEAD is now at 7f1baf1 Release 4.16.0\nRemoving .pytest_cache/\nRemoving tests/__pycache__/\nRemoving tests/test_errors_retry_after.py\nRemoving tweepy/__pycache__/\n/patches/tests.patch:18: trailing whitespace.\n        \n/patches/tests.patch:28: trailing whitespace.\n        \n/patches/tests.patch:39: trailing whitespace.\n        \n/patches/tests.patch:49: trailing whitespace.\n        \n/patches/tests.patch:59: trailing whitespace.\n        \nwarning: squelched 1 whitespace error\nwarning: 6 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_aiohttp_style": "PASSED",
+            "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_default_none": "PASSED",
+            "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_from_headers": "PASSED",
+            "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_invalid_header": "PASSED",
+            "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_manual": "PASSED"
+          },
+          "passed_count": 5,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_retry_after_from_headers",
+            "test_retry_after_manual",
+            "test_retry_after_invalid_header",
+            "test_retry_after_default_none",
+            "test_retry_after_aiohttp_style"
+          ],
+          "matched": [
+            [
+              "test_retry_after_from_headers",
+              "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_from_headers",
+              "PASSED"
+            ],
+            [
+              "test_retry_after_manual",
+              "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_manual",
+              "PASSED"
+            ],
+            [
+              "test_retry_after_invalid_header",
+              "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_invalid_header",
+              "PASSED"
+            ],
+            [
+              "test_retry_after_default_none",
+              "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_default_none",
+              "PASSED"
+            ],
+            [
+              "test_retry_after_aiohttp_style",
+              "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_aiohttp_style",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 7f1baf1 Release 4.16.0\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_errors_retry_after.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 5 items\n\ntests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_aiohttp_style PASSED [ 20%]\ntests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_default_none PASSED [ 40%]\ntests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_from_headers PASSED [ 60%]\ntests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_invalid_header PASSED [ 80%]\ntests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_manual PASSED [100%]\n\n============================== 5 passed in 0.15s ===============================\nTest execution completed!\nHEAD is now at 7f1baf1 Release 4.16.0\nRemoving .pytest_cache/\nRemoving tests/__pycache__/\nRemoving tests/test_errors_retry_after.py\nRemoving tweepy/__pycache__/\n/patches/feature.patch:126: trailing whitespace.\n        \nwarning: 1 line adds whitespace errors.\n/patches/tests.patch:18: trailing whitespace.\n        \n/patches/tests.patch:28: trailing whitespace.\n        \n/patches/tests.patch:39: trailing whitespace.\n        \n/patches/tests.patch:49: trailing whitespace.\n        \n/patches/tests.patch:59: trailing whitespace.\n        \nwarning: squelched 1 whitespace error\nwarning: 6 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "tweepy/api.py",
+        "tweepy/asynchronous/client.py",
+        "tweepy/client.py"
+      ],
+      "output_tail": ".status < 300:\n            raise HTTPException(response, response_json=response_json)\n\n        return response\n\n    async def _make_request(\n        self, method, route, params={}, endpoint_parameters=(), json=None,\n        data_type=None, user_auth=False\n    ):\n        request_params = self._process_params(params, endpoint_parameters)\n\n        response = await self.request(method, route, params=request_params,\n                                      json=json, user_auth=user_auth)\n\n        if self.return_type is aiohttp.ClientResponse:\n            return response\n\n        response = await response.json()\n\n        if self.return_type is dict:\n            return response\n\n        return self._construct_response(response, data_type=data_type)\n\n\nclass AsyncClient(AsyncBaseClient):\n    \"\"\"AsyncClient( \\\n        bearer_token=None, consumer_key=None, consumer_secret=None, \\\n--- END_FILE ---\n--- CONFLICT_FILE: tweepy/client.py ---\n                raise NotFound(response)\n            if response.status_code == 429:\n<<<<<<< HEAD\n                reset_time = response.headers.get(\"x-rate-limit-reset\")\n                if self.wait_on_rate_limit:\n=======\n                reset_time = None\n                if \"x-rate-limit-reset\" in response.headers:\n>>>>>>> __f1\n                    reset_time = int(response.headers[\"x-rate-limit-reset\"])\n                \n                if self.wait_on_rate_limit:\n                    if reset_time is not None:\n                        sleep_time = reset_time - int(time.time()) + 1\n                        if sleep_time > 0:\n                            log.warning(\n                                \"Rate limit exceeded. \"\n                                f\"Sleeping for {sleep_time} seconds.\"\n                            )\n                            time.sleep(sleep_time)\n                    return self.request(method, route, params, json, user_auth)\n                else:\n                    raise TooManyRequests(response, reset_time=reset_time)\n            if response.status_code >= 500:\n                raise TwitterServerError(response)\n            if not 200 <= response.status_code < 300:\n                raise HTTPException(response)\n\n            return response\n\n    def _make_request(\n        self, method, route, params={}, endpoint_parameters=(), json=None,\n        data_type=None, user_auth=False\n    ):\n        request_params = self._process_params(params, endpoint_parameters)\n\n        response = self.request(method, route, params=request_params,\n                                json=json, user_auth=user_auth)\n\n        if self.return_type is requests.Response:\n            return response\n\n        response = response.json()\n\n        if self.return_type is dict:\n            return response\n\n        return self._construct_response(response, data_type=data_type)\n\n    def _construct_response(self, response, data_type=None):\n        data = response.get(\"data\")\n        data = self._process_data(data, data_type=data_type)\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "tweepy/api.py",
+        "tweepy/asynchronous/client.py",
+        "tweepy/client.py"
+      ],
+      "output_tail": "`block`` and ``unblock`` methods, as the endpoints they use\n        have been removed\n\n    Parameters\n    ----------\n    bearer_token : str | None\n        Twitter API OAuth 2.0 Bearer Token / Access Token\n--- END_FILE ---\n--- CONFLICT_FILE: tweepy/client.py ---\n                raise NotFound(response, headers=response.headers)\n            if response.status_code == 429:\n<<<<<<< HEAD\n                headers = response.headers\n                if self.wait_on_rate_limit:\n=======\n                reset_time = None\n                if \"x-rate-limit-reset\" in response.headers:\n>>>>>>> __f1\n                    reset_time = int(response.headers[\"x-rate-limit-reset\"])\n                \n                if self.wait_on_rate_limit:\n                    if reset_time is not None:\n                        sleep_time = reset_time - int(time.time()) + 1\n                        if sleep_time > 0:\n                            log.warning(\n                                \"Rate limit exceeded. \"\n                                f\"Sleeping for {sleep_time} seconds.\"\n                            )\n                            time.sleep(sleep_time)\n                    return self.request(method, route, params, json, user_auth)\n                else:\n<<<<<<< HEAD\n                    raise TooManyRequests(response, headers=headers)\n=======\n                    raise TooManyRequests(response, reset_time=reset_time)\n>>>>>>> __f1\n            if response.status_code >= 500:\n                raise TwitterServerError(response, headers=response.headers)\n            if not 200 <= response.status_code < 300:\n                raise HTTPException(response, headers=response.headers)\n\n            return response\n\n    def _make_request(\n        self, method, route, params={}, endpoint_parameters=(), json=None,\n        data_type=None, user_auth=False\n    ):\n        request_params = self._process_params(params, endpoint_parameters)\n\n        response = self.request(method, route, params=request_params,\n                                json=json, user_auth=user_auth)\n\n        if self.return_type is requests.Response:\n            return response\n\n        response = response.json()\n\n        if self.return_type is dict:\n            return response\n\n        return self._construct_response(response, data_type=data_type)\n\n    def _construct_response(self, response, data_type=None):\n        data = response.get(\"data\")\n        data = self._process_data(data, data_type=data_type)\n\n        includes = response.get(\"includes\", {})\n        includes = self._process_includes(includes)\n\n        errors = response.get(\"errors\", [])\n        meta = response.get(\"meta\", {})\n\n        return Response(data, includes, errors, meta)\n\n    def _process_data(self, data, data_type=None):\n        if data_type is not None:\n            if isinstance(data, list):\n                data = [data_type(result) for result in data]\n            elif data is not None:\n                data = data_type(data)\n        return data\n\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "tweepy/api.py",
+        "tweepy/asynchronous/client.py",
+        "tweepy/client.py",
+        "tweepy/errors.py"
+      ],
+      "output_tail": " request_params = self._process_params(params, endpoint_parameters)\n\n        response = self.request(method, route, params=request_params,\n                                json=json, user_auth=user_auth)\n\n        if self.return_type is requests.Response:\n            return response\n\n        response = response.json()\n\n        if self.return_type is dict:\n            return response\n\n        return self._construct_response(response, data_type=data_type)\n\n    def _construct_response(self, response, data_type=None):\n        data = response.get(\"data\")\n        data = self._process_data(data, data_type=data_type)\n\n        includes = response.get(\"includes\", {})\n        includes = self._process_includes(includes)\n\n        errors = response.get(\"errors\", [])\n--- END_FILE ---\n--- CONFLICT_FILE: tweepy/errors.py ---\n    api_messages : list[str]\n        The error messages the Twitter API responded with, if any\n<<<<<<< HEAD\n    retry_after : int | None\n        The value of the Retry-After header, if available\n=======\n    rate_limit_limit : int | None\n        The rate limit limit, if available\n    rate_limit_remaining : int | None\n        The rate limit remaining, if available\n    rate_limit_reset : int | None\n        The rate limit reset, if available\n    response_json : dict | None\n        The JSON response body, if available\n>>>>>>> __f1\n    \"\"\"\n\n    def __init__(self, response, *, response_json=None, headers=None):\n        self.response = response\n<<<<<<< HEAD\n        \n        if headers is None:\n            try:\n                headers = response.headers\n            except AttributeError:\n                headers = {}\n\n        try:\n            self.retry_after = int(headers.get(\"Retry-After\"))\n        except (TypeError, ValueError):\n            self.retry_after = None\n\n=======\n        self.response_json = response_json\n>>>>>>> __f1\n        self.api_errors = []\n        self.api_codes = []\n        self.api_messages = []\n\n        self.rate_limit_limit = None\n        self.rate_limit_remaining = None\n        self.rate_limit_reset = None\n\n        try:\n            headers = response.headers\n        except AttributeError:\n            headers = {}\n\n        if \"x-rate-limit-limit\" in headers:\n            try:\n                self.rate_limit_limit = int(headers[\"x-rate-limit-limit\"])\n            except (ValueError, TypeError):\n                pass\n        if \"x-rate-limit-remaining\" in headers:\n            try:\n                self.rate_limit_remaining = int(headers[\"x-rate-limit-remaining\"])\n            except (ValueError, TypeError):\n                pass\n        if \"x-rate-limit-reset\" in headers:\n            try:\n                self.rate_limit_reset = int(headers[\"x-rate-limit-reset\"])\n            except (ValueError, TypeError):\n                pass\n\n\n        try:\n            status_code = response.status_code\n        except AttributeError:\n            # response is an instance of aiohttp.ClientResponse\n            status_code = response.status\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_too_many_requests_with_reset_time",
+          "test_too_many_requests_without_reset_time",
+          "test_too_many_requests_explicit_none_reset_time",
+          "test_too_many_requests_with_response_json",
+          "test_too_many_requests_backward_compatibility",
+          "test_too_many_requests_inheritance",
+          "test_too_many_requests_with_zero_reset_time",
+          "test_too_many_requests_with_negative_reset_time",
+          "test_too_many_requests_reset_time_type",
+          "test_sync_client_rate_limit_with_reset_header_wait_false",
+          "test_sync_client_rate_limit_without_reset_header_wait_false",
+          "test_sync_client_rate_limit_with_reset_header_wait_true",
+          "test_sync_client_rate_limit_without_reset_header_wait_true",
+          "test_async_client_rate_limit_with_reset_header_wait_false",
+          "test_async_client_rate_limit_without_reset_header_wait_false",
+          "test_async_client_rate_limit_with_reset_header_wait_true",
+          "test_api_v1_rate_limit_with_reset_time",
+          "test_api_v1_rate_limit_without_reset_time",
+          "test_application_can_handle_reset_time",
+          "test_backward_compatibility_maintained"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_backward_compatibility": "PASSED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_explicit_none_reset_time": "PASSED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_inheritance": "PASSED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_reset_time_type": "PASSED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_negative_reset_time": "PASSED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_reset_time": "PASSED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_response_json": "PASSED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_zero_reset_time": "PASSED",
+            "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_without_reset_time": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_api_v1_rate_limit_with_reset_time": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_api_v1_rate_limit_without_reset_time": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_with_reset_header_wait_false": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_with_reset_header_wait_true": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_without_reset_header_wait_false": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_false": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_true": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_false": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_true": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_application_can_handle_reset_time": "PASSED",
+            "tests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_backward_compatibility_maintained": "PASSED"
+          },
+          "passed_count": 20,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_too_many_requests_with_reset_time",
+            "test_too_many_requests_without_reset_time",
+            "test_too_many_requests_explicit_none_reset_time",
+            "test_too_many_requests_with_response_json",
+            "test_too_many_requests_backward_compatibility",
+            "test_too_many_requests_inheritance",
+            "test_too_many_requests_with_zero_reset_time",
+            "test_too_many_requests_with_negative_reset_time",
+            "test_too_many_requests_reset_time_type",
+            "test_sync_client_rate_limit_with_reset_header_wait_false",
+            "test_sync_client_rate_limit_without_reset_header_wait_false",
+            "test_sync_client_rate_limit_with_reset_header_wait_true",
+            "test_sync_client_rate_limit_without_reset_header_wait_true",
+            "test_async_client_rate_limit_with_reset_header_wait_false",
+            "test_async_client_rate_limit_without_reset_header_wait_false",
+            "test_async_client_rate_limit_with_reset_header_wait_true",
+            "test_api_v1_rate_limit_with_reset_time",
+            "test_api_v1_rate_limit_without_reset_time",
+            "test_application_can_handle_reset_time",
+            "test_backward_compatibility_maintained"
+          ],
+          "matched": [
+            [
+              "test_too_many_requests_with_reset_time",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_reset_time",
+              "PASSED"
+            ],
+            [
+              "test_too_many_requests_without_reset_time",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_without_reset_time",
+              "PASSED"
+            ],
+            [
+              "test_too_many_requests_explicit_none_reset_time",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_explicit_none_reset_time",
+              "PASSED"
+            ],
+            [
+              "test_too_many_requests_with_response_json",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_response_json",
+              "PASSED"
+            ],
+            [
+              "test_too_many_requests_backward_compatibility",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_backward_compatibility",
+              "PASSED"
+            ],
+            [
+              "test_too_many_requests_inheritance",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_inheritance",
+              "PASSED"
+            ],
+            [
+              "test_too_many_requests_with_zero_reset_time",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_zero_reset_time",
+              "PASSED"
+            ],
+            [
+              "test_too_many_requests_with_negative_reset_time",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_with_negative_reset_time",
+              "PASSED"
+            ],
+            [
+              "test_too_many_requests_reset_time_type",
+              "tests/test_exceptions.py::TooManyRequestsTests::test_too_many_requests_reset_time_type",
+              "PASSED"
+            ],
+            [
+              "test_sync_client_rate_limit_with_reset_header_wait_false",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_false",
+              "PASSED"
+            ],
+            [
+              "test_sync_client_rate_limit_without_reset_header_wait_false",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_false",
+              "PASSED"
+            ],
+            [
+              "test_sync_client_rate_limit_with_reset_header_wait_true",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_true",
+              "PASSED"
+            ],
+            [
+              "test_sync_client_rate_limit_without_reset_header_wait_true",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_true",
+              "PASSED"
+            ],
+            [
+              "test_async_client_rate_limit_with_reset_header_wait_false",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_with_reset_header_wait_false",
+              "PASSED"
+            ],
+            [
+              "test_async_client_rate_limit_without_reset_header_wait_false",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_without_reset_header_wait_false",
+              "PASSED"
+            ],
+            [
+              "test_async_client_rate_limit_with_reset_header_wait_true",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_with_reset_header_wait_true",
+              "PASSED"
+            ],
+            [
+              "test_api_v1_rate_limit_with_reset_time",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_api_v1_rate_limit_with_reset_time",
+              "PASSED"
+            ],
+            [
+              "test_api_v1_rate_limit_without_reset_time",
+              "tests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_api_v1_rate_limit_without_reset_time",
+              "PASSED"
+            ],
+            [
+              "test_application_can_handle_reset_time",
+              "tests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_application_can_handle_reset_time",
+              "PASSED"
+            ],
+            [
+              "test_backward_compatibility_maintained",
+              "tests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_backward_compatibility_maintained",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "rate_limit_with_reset_header_wait_true PASSED [ 80%]\ntests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_false PASSED [ 85%]\ntests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_true PASSED [ 90%]\ntests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_application_can_handle_reset_time PASSED [ 95%]\ntests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_backward_compatibility_maintained PASSED [100%]\n\n======================== 20 passed, 2 warnings in 0.31s ========================\nTest execution completed!\nHEAD is now at 7f1baf1 Release 4.16.0\nRemoving .pytest_cache/\nRemoving tests/__pycache__/\nRemoving tests/test_exceptions.py\nRemoving tests/test_rate_limit_reset_time.py\nRemoving tweepy/__pycache__/\nRemoving tweepy/asynchronous/__pycache__/\n/patches/combined.patch:63: trailing whitespace.\n            \n/patches/combined.patch:117: trailing whitespace.\n                \nwarning: 2 lines add whitespace errors.\n/patches/feature1_tests.patch:25: trailing whitespace.\n        \n/patches/feature1_tests.patch:31: trailing whitespace.\n        \n/patches/feature1_tests.patch:39: trailing whitespace.\n        \n/patches/feature1_tests.patch:46: trailing whitespace.\n        \n/patches/feature1_tests.patch:54: trailing whitespace.\n            self.mock_response, \nwarning: squelched 53 whitespace errors\nwarning: 58 lines add whitespace errors.\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_http_exception_response_json_attribute",
+          "test_http_exception_rate_limit_attributes",
+          "test_http_exception_partial_rate_limit_headers",
+          "test_http_exception_invalid_rate_limit_headers",
+          "test_api_raises_with_rate_limit_info",
+          "test_client_raises_with_rate_limit_info",
+          "test_async_client_raises_with_rate_limit_info"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_invalid_rate_limit_headers": "PASSED",
+            "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_partial_rate_limit_headers": "PASSED",
+            "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_rate_limit_attributes": "PASSED",
+            "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_response_json_attribute": "PASSED",
+            "tests/test_errors.py::TestExceptionIntegration::test_api_raises_with_rate_limit_info": "PASSED",
+            "tests/test_errors.py::TestExceptionIntegration::test_client_raises_with_rate_limit_info": "PASSED",
+            "tests/test_errors.py::TestAsyncExceptionIntegration::test_async_client_raises_with_rate_limit_info": "PASSED"
+          },
+          "passed_count": 7,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_http_exception_response_json_attribute",
+            "test_http_exception_rate_limit_attributes",
+            "test_http_exception_partial_rate_limit_headers",
+            "test_http_exception_invalid_rate_limit_headers",
+            "test_api_raises_with_rate_limit_info",
+            "test_client_raises_with_rate_limit_info",
+            "test_async_client_raises_with_rate_limit_info"
+          ],
+          "matched": [
+            [
+              "test_http_exception_response_json_attribute",
+              "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_response_json_attribute",
+              "PASSED"
+            ],
+            [
+              "test_http_exception_rate_limit_attributes",
+              "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_rate_limit_attributes",
+              "PASSED"
+            ],
+            [
+              "test_http_exception_partial_rate_limit_headers",
+              "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_partial_rate_limit_headers",
+              "PASSED"
+            ],
+            [
+              "test_http_exception_invalid_rate_limit_headers",
+              "tests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_invalid_rate_limit_headers",
+              "PASSED"
+            ],
+            [
+              "test_api_raises_with_rate_limit_info",
+              "tests/test_errors.py::TestExceptionIntegration::test_api_raises_with_rate_limit_info",
+              "PASSED"
+            ],
+            [
+              "test_client_raises_with_rate_limit_info",
+              "tests/test_errors.py::TestExceptionIntegration::test_client_raises_with_rate_limit_info",
+              "PASSED"
+            ],
+            [
+              "test_async_client_raises_with_rate_limit_info",
+              "tests/test_errors.py::TestAsyncExceptionIntegration::test_async_client_raises_with_rate_limit_info",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "t_errors.py::TestHTTPExceptionAttributes::test_http_exception_partial_rate_limit_headers PASSED [ 28%]\ntests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_rate_limit_attributes PASSED [ 42%]\ntests/test_errors.py::TestHTTPExceptionAttributes::test_http_exception_response_json_attribute PASSED [ 57%]\ntests/test_errors.py::TestExceptionIntegration::test_api_raises_with_rate_limit_info PASSED [ 71%]\ntests/test_errors.py::TestExceptionIntegration::test_client_raises_with_rate_limit_info PASSED [ 85%]\ntests/test_errors.py::TestAsyncExceptionIntegration::test_async_client_raises_with_rate_limit_info PASSED [100%]\n\n============================== 7 passed in 0.27s ===============================\nTest execution completed!\nHEAD is now at 7f1baf1 Release 4.16.0\nRemoving .pytest_cache/\nRemoving tests/__pycache__/\nRemoving tests/test_errors.py\nRemoving tweepy/__pycache__/\nRemoving tweepy/asynchronous/__pycache__/\n/patches/combined.patch:63: trailing whitespace.\n            \n/patches/combined.patch:117: trailing whitespace.\n                \nwarning: 2 lines add whitespace errors.\n/patches/feature2_tests.patch:21: trailing whitespace.\n        \n/patches/feature2_tests.patch:37: trailing whitespace.\n        \n/patches/feature2_tests.patch:52: trailing whitespace.\n        \n/patches/feature2_tests.patch:67: trailing whitespace.\n        \n/patches/feature2_tests.patch:85: trailing whitespace.\n        \nwarning: squelched 3 whitespace errors\nwarning: 8 lines add whitespace errors.\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_retry_after_from_headers",
+          "test_retry_after_manual",
+          "test_retry_after_invalid_header",
+          "test_retry_after_default_none",
+          "test_retry_after_aiohttp_style"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_aiohttp_style": "PASSED",
+            "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_default_none": "PASSED",
+            "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_from_headers": "PASSED",
+            "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_invalid_header": "PASSED",
+            "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_manual": "PASSED"
+          },
+          "passed_count": 5,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_retry_after_from_headers",
+            "test_retry_after_manual",
+            "test_retry_after_invalid_header",
+            "test_retry_after_default_none",
+            "test_retry_after_aiohttp_style"
+          ],
+          "matched": [
+            [
+              "test_retry_after_from_headers",
+              "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_from_headers",
+              "PASSED"
+            ],
+            [
+              "test_retry_after_manual",
+              "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_manual",
+              "PASSED"
+            ],
+            [
+              "test_retry_after_invalid_header",
+              "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_invalid_header",
+              "PASSED"
+            ],
+            [
+              "test_retry_after_default_none",
+              "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_default_none",
+              "PASSED"
+            ],
+            [
+              "test_retry_after_aiohttp_style",
+              "tests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_aiohttp_style",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": " Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 5 items\n\ntests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_aiohttp_style PASSED [ 20%]\ntests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_default_none PASSED [ 40%]\ntests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_from_headers PASSED [ 60%]\ntests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_invalid_header PASSED [ 80%]\ntests/test_errors_retry_after.py::TestRetryAfter::test_retry_after_manual PASSED [100%]\n\n============================== 5 passed in 0.14s ===============================\nTest execution completed!\nHEAD is now at 7f1baf1 Release 4.16.0\nRemoving .pytest_cache/\nRemoving tests/__pycache__/\nRemoving tests/test_errors_retry_after.py\nRemoving tweepy/__pycache__/\n/patches/combined.patch:63: trailing whitespace.\n            \n/patches/combined.patch:117: trailing whitespace.\n                \nwarning: 2 lines add whitespace errors.\n/patches/feature3_tests.patch:18: trailing whitespace.\n        \n/patches/feature3_tests.patch:28: trailing whitespace.\n        \n/patches/feature3_tests.patch:39: trailing whitespace.\n        \n/patches/feature3_tests.patch:49: trailing whitespace.\n        \n/patches/feature3_tests.patch:59: trailing whitespace.\n        \nwarning: squelched 1 whitespace error\nwarning: 6 lines add whitespace errors.\n"
+      }
+    },
+    "collection_error": false,
+    "runner_type": "python",
+    "full_suite": {
+      "baseline_passing_count": 149,
+      "regressed_tests": [],
+      "baseline_exit_code": 0,
+      "combined_exit_code": 0
+    }
+  },
+  "summary": {
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
+    "combined_verified": true,
+    "combined_collection_error": false,
+    "combined_regressed_parametrization": false,
+    "combined_breaks_base_suite": false,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-22T01:00:51Z"
+}

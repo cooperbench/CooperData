@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "A new command-line and configuration option --pyflakes-show-names should be added.",
+      "is_pinned": true,
+      "evidence": "test_gap1_add_options_registers_show_names and test_pyflakes_parse_options verify the option is registered with the parser (including config support) and correctly parsed into the checker class.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When this flag is enabled, the output format for Pyflakes errors should change to CODE (MessageName) MESSAGE.",
+      "is_pinned": true,
+      "evidence": "test_pyflakes_show_names_option verifies that enabling show_names results in the format 'F401 (UnusedImport) ...'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "When disabled (the default), the output should remain CODE MESSAGE.",
+      "is_pinned": true,
+      "evidence": "test_gap2_default_show_names_is_false and test_pyflakes_show_names_option verify the default value is False and the output format is 'F401 ...'.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "the plugin's internal mapping of Pyflakes messages to Flake8 error codes should be updated to include TStringMissingPlaceholders, which should be assigned the code F543.",
+      "is_pinned": true,
+      "evidence": "test_all_pyflakes_messages_have_flake8_codes_assigned verifies the mapping of TStringMissingPlaceholders to F543 in the FLAKE8_PYFLAKES_CODES dictionary.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "To support these changes and modern type hinting, typing-extensions>=4.0.0 should be added to the project's installation requirements.",
+      "is_pinned": true,
+      "evidence": "test_gap3_typing_extensions_requirement verifies that the requirement is present in setup.cfg.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 5,
+  "claims_unpinned": 0,
+  "cost": 0.032386,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

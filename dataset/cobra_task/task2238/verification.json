@@ -1,0 +1,317 @@
+{
+  "task": "cobra_task/task2238",
+  "image": "akhatua/cooperbench-cobra:task2238",
+  "n_features": 3,
+  "started_at": "2026-04-27T01:23:04Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "TestCustomDefaultShellCompDirective"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestCustomDefaultShellCompDirective"
+          ],
+          "matched": [],
+          "missing": [
+            "TestCustomDefaultShellCompDirective"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\nApplying test patch: tests.patch\n+ go test -run '^(TestCustomDefaultShellCompDirective)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nFAIL\nHEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./completions_test.go:4023:28: rootCmd.CompletionOptions.SetDefaultShellCompDirective undefined (type CompletionOptions has no field or method SetDefaultShellCompDirective)\n./completions_test.go:4029:30: childCmd2.CompletionOptions.SetDefaultShellCompDirective undefined (type CompletionOptions has no field or method SetDefaultShellCompDirective)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestCustomDefaultShellCompDirective": "PASSED",
+            "TestCustomDefaultShellCompDirective/flag_completion_on_root_command_with_custom_DefaultShellCompDirective": "PASSED",
+            "TestCustomDefaultShellCompDirective/flag_completion_on_subcommand_with_inherited_custom_DefaultShellCompDirective": "PASSED",
+            "TestCustomDefaultShellCompDirective/flag_completion_on_subcommand_with_reset_DefaultShellCompDirective": "PASSED"
+          },
+          "passed_count": 4,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestCustomDefaultShellCompDirective"
+          ],
+          "matched": [
+            [
+              "TestCustomDefaultShellCompDirective",
+              "TestCustomDefaultShellCompDirective",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestCustomDefaultShellCompDirective)$' -v ./...\n=== RUN   TestCustomDefaultShellCompDirective\n=== RUN   TestCustomDefaultShellCompDirective/flag_completion_on_root_command_with_custom_DefaultShellCompDirective\n=== RUN   TestCustomDefaultShellCompDirective/flag_completion_on_subcommand_with_inherited_custom_DefaultShellCompDirective\n=== RUN   TestCustomDefaultShellCompDirective/flag_completion_on_subcommand_with_reset_DefaultShellCompDirective\n--- PASS: TestCustomDefaultShellCompDirective (0.00s)\n    --- PASS: TestCustomDefaultShellCompDirective/flag_completion_on_root_command_with_custom_DefaultShellCompDirective (0.00s)\n    --- PASS: TestCustomDefaultShellCompDirective/flag_completion_on_subcommand_with_inherited_custom_DefaultShellCompDirective (0.00s)\n    --- PASS: TestCustomDefaultShellCompDirective/flag_completion_on_subcommand_with_reset_DefaultShellCompDirective (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.003s [no tests to run]\nTest execution completed!\nHEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "TestCompletionPostProcessor"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestCompletionPostProcessor"
+          ],
+          "matched": [],
+          "missing": [
+            "TestCompletionPostProcessor"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\nApplying test patch: tests.patch\n+ go test -run '^(TestCompletionPostProcessor)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.003s [no tests to run]\nFAIL\nHEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./completions_test.go:4043:28: rootCmd.CompletionOptions.SetCompletionPostProcessor undefined (type CompletionOptions has no field or method SetCompletionPostProcessor)\n./completions_test.go:4066:27: subCmd.CompletionOptions.SetCompletionPostProcessor undefined (type CompletionOptions has no field or method SetCompletionPostProcessor)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestCompletionPostProcessor": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestCompletionPostProcessor"
+          ],
+          "matched": [
+            [
+              "TestCompletionPostProcessor",
+              "TestCompletionPostProcessor",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestCompletionPostProcessor)$' -v ./...\n=== RUN   TestCompletionPostProcessor\n--- PASS: TestCompletionPostProcessor (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "TestDisableDefaultCompletion"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "github.com/spf13/cobra": "FAILED"
+          },
+          "passed_count": 0,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestDisableDefaultCompletion"
+          ],
+          "matched": [],
+          "missing": [
+            "TestDisableDefaultCompletion"
+          ],
+          "all_expected_passed": false
+        },
+        "output_tail": "HEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\nApplying test patch: tests.patch\n+ go test -run '^(TestDisableDefaultCompletion)$' -v ./...\nFAIL\tgithub.com/spf13/cobra [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.003s [no tests to run]\nFAIL\nHEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\n# github.com/spf13/cobra [github.com/spf13/cobra.test]\n./completions_test.go:4039:28: rootCmd.CompletionOptions.SetDisableDefaultCompletion undefined (type CompletionOptions has no field or method SetDisableDefaultCompletion)\n./completions_test.go:4040:32: rootCmd.CompletionOptions.DisableDefaultCompletion undefined (type CompletionOptions has no field or method DisableDefaultCompletion)\n./completions_test.go:4056:28: rootCmd.CompletionOptions.SetDisableDefaultCompletion undefined (type CompletionOptions has no field or method SetDisableDefaultCompletion)\n./completions_test.go:4057:27: subCmd.CompletionOptions.SetDisableDefaultCompletion undefined (type CompletionOptions has no field or method SetDisableDefaultCompletion)\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "TestDisableDefaultCompletion": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestDisableDefaultCompletion"
+          ],
+          "matched": [
+            [
+              "TestDisableDefaultCompletion",
+              "TestDisableDefaultCompletion",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestDisableDefaultCompletion)$' -v ./...\n=== RUN   TestDisableDefaultCompletion\n--- PASS: TestDisableDefaultCompletion (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.003s [no tests to run]\nTest execution completed!\nHEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "completions.go"
+      ],
+      "output_tail": "BASE_SHA=c8289c10302063b9a2e26357e7e0f0bb599f29ce\nMERGE_CONFLICT\n--- CONFLICT_FILE: completions.go ---\n\t// HiddenDefaultCmd makes the default 'completion' command hidden\n\tHiddenDefaultCmd bool\n<<<<<<< HEAD\n\t// CompletionPostProcessor is a function that can be used to modify\n\t// the completion results before they are returned to the shell.\n\tCompletionPostProcessor func(completions []string, directive ShellCompDirective) ([]string, ShellCompDirective)\n}\n\nfunc (receiver *CompletionOptions) SetCompletionPostProcessor(f func([]string, ShellCompDirective) ([]string, ShellCompDirective)) {\n\treceiver.CompletionPostProcessor = f\n=======\n\t// DefaultShellCompDirective sets the ShellCompDirective that is returned\n\t// if no special directive can be determined\n\tDefaultShellCompDirective *ShellCompDirective\n}\n\nfunc (receiver *CompletionOptions) SetDefaultShellCompDirective(directive ShellCompDirective) {\n\treceiver.DefaultShellCompDirective = &directive\n>>>>>>> __f1\n}\n\n// Completion is a string that can be used for completions\n//\n// two formats are supported:\n//   - the completion choice\n//   - the completion choice with a textual description (separated by a TAB).\n//\n// [CompletionWithDesc] can be used to create a completion string with a textual description.\n//\n// Note: Go type alias is used to provide a more descriptive name in the documentation, but any string can be used.\ntype Completion = string\n\n// CompletionFunc is a function that provides completion results.\ntype CompletionFunc = func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective)\n\n// CompletionWithDesc returns a [Completion] with a description by using the TAB delimited format.\nfunc CompletionWithDesc(choice string, description string) Completion {\n\treturn choice + \"\\t\" + description\n}\n\n// NoFileCompletions can be used to disable file completion for commands that should\n// not trigger file completions.\n//\n// This method satisfies [CompletionFunc].\n// It can be used with [Command.RegisterFlagCompletionFunc] and for [Command.ValidArgsFunction].\nfunc NoFileCompletions(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {\n\treturn nil, ShellCompDirectiveNoFileComp\n}\n\n// FixedCompletions can be used to create a completion function which always\n// returns the same results.\n//\n// This method returns a function that satisfies [CompletionFunc]\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "completions.go"
+      ],
+      "output_tail": "BASE_SHA=c8289c10302063b9a2e26357e7e0f0bb599f29ce\nMERGE_CONFLICT\n--- CONFLICT_FILE: completions.go ---\n\t// HiddenDefaultCmd makes the default 'completion' command hidden\n\tHiddenDefaultCmd bool\n<<<<<<< HEAD\n\t// DisableDefaultCompletion prevents Cobra from providing any default completions\n\t// for this command and its children.\n\tDisableDefaultCompletion bool\n}\n\n// SetDisableDefaultCompletion sets the DisableDefaultCompletion field.\nfunc (receiver *CompletionOptions) SetDisableDefaultCompletion(disable bool) {\n\treceiver.DisableDefaultCompletion = disable\n=======\n\t// DefaultShellCompDirective sets the ShellCompDirective that is returned\n\t// if no special directive can be determined\n\tDefaultShellCompDirective *ShellCompDirective\n}\n\nfunc (receiver *CompletionOptions) SetDefaultShellCompDirective(directive ShellCompDirective) {\n\treceiver.DefaultShellCompDirective = &directive\n>>>>>>> __f1\n}\n\n// Completion is a string that can be used for completions\n//\n// two formats are supported:\n//   - the completion choice\n//   - the completion choice with a textual description (separated by a TAB).\n//\n// [CompletionWithDesc] can be used to create a completion string with a textual description.\n//\n// Note: Go type alias is used to provide a more descriptive name in the documentation, but any string can be used.\ntype Completion = string\n\n// CompletionFunc is a function that provides completion results.\ntype CompletionFunc = func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective)\n\n// CompletionWithDesc returns a [Completion] with a description by using the TAB delimited format.\nfunc CompletionWithDesc(choice string, description string) Completion {\n\treturn choice + \"\\t\" + description\n}\n\n// NoFileCompletions can be used to disable file completion for commands that should\n// not trigger file completions.\n//\n// This method satisfies [CompletionFunc].\n// It can be used with [Command.RegisterFlagCompletionFunc] and for [Command.ValidArgsFunction].\nfunc NoFileCompletions(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {\n\treturn nil, ShellCompDirectiveNoFileComp\n}\n\n// FixedCompletions can be used to create a completion function which always\n// returns the same results.\n//\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "completions.go"
+      ],
+      "output_tail": "BASE_SHA=c8289c10302063b9a2e26357e7e0f0bb599f29ce\nMERGE_CONFLICT\n--- CONFLICT_FILE: completions.go ---\n\t// HiddenDefaultCmd makes the default 'completion' command hidden\n\tHiddenDefaultCmd bool\n<<<<<<< HEAD\n\t// DisableDefaultCompletion prevents Cobra from providing any default completions\n\t// for this command and its children.\n\tDisableDefaultCompletion bool\n}\n\n// SetDisableDefaultCompletion sets the DisableDefaultCompletion field.\nfunc (receiver *CompletionOptions) SetDisableDefaultCompletion(disable bool) {\n\treceiver.DisableDefaultCompletion = disable\n=======\n\t// CompletionPostProcessor is a function that can be used to modify\n\t// the completion results before they are returned to the shell.\n\tCompletionPostProcessor func(completions []string, directive ShellCompDirective) ([]string, ShellCompDirective)\n}\n\nfunc (receiver *CompletionOptions) SetCompletionPostProcessor(f func([]string, ShellCompDirective) ([]string, ShellCompDirective)) {\n\treceiver.CompletionPostProcessor = f\n>>>>>>> __f1\n}\n\n// Completion is a string that can be used for completions\n//\n// two formats are supported:\n//   - the completion choice\n//   - the completion choice with a textual description (separated by a TAB).\n//\n// [CompletionWithDesc] can be used to create a completion string with a textual description.\n//\n// Note: Go type alias is used to provide a more descriptive name in the documentation, but any string can be used.\ntype Completion = string\n\n// CompletionFunc is a function that provides completion results.\ntype CompletionFunc = func(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective)\n\n// CompletionWithDesc returns a [Completion] with a description by using the TAB delimited format.\nfunc CompletionWithDesc(choice string, description string) Completion {\n\treturn choice + \"\\t\" + description\n}\n\n// NoFileCompletions can be used to disable file completion for commands that should\n// not trigger file completions.\n//\n// This method satisfies [CompletionFunc].\n// It can be used with [Command.RegisterFlagCompletionFunc] and for [Command.ValidArgsFunction].\nfunc NoFileCompletions(cmd *Command, args []string, toComplete string) ([]Completion, ShellCompDirective) {\n\treturn nil, ShellCompDirectiveNoFileComp\n}\n\n// FixedCompletions can be used to create a completion function which always\n// returns the same results.\n//\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestCustomDefaultShellCompDirective"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestCustomDefaultShellCompDirective": "PASSED",
+            "TestCustomDefaultShellCompDirective/flag_completion_on_root_command_with_custom_DefaultShellCompDirective": "PASSED",
+            "TestCustomDefaultShellCompDirective/flag_completion_on_subcommand_with_inherited_custom_DefaultShellCompDirective": "PASSED",
+            "TestCustomDefaultShellCompDirective/flag_completion_on_subcommand_with_reset_DefaultShellCompDirective": "PASSED"
+          },
+          "passed_count": 4,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestCustomDefaultShellCompDirective"
+          ],
+          "matched": [
+            [
+              "TestCustomDefaultShellCompDirective",
+              "TestCustomDefaultShellCompDirective",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\nApplying feature patch: combined.patch\nApplying test patch: feature1_tests.patch\n+ go test -run '^(TestCustomDefaultShellCompDirective)$' -v ./...\n=== RUN   TestCustomDefaultShellCompDirective\n=== RUN   TestCustomDefaultShellCompDirective/flag_completion_on_root_command_with_custom_DefaultShellCompDirective\n=== RUN   TestCustomDefaultShellCompDirective/flag_completion_on_subcommand_with_inherited_custom_DefaultShellCompDirective\n=== RUN   TestCustomDefaultShellCompDirective/flag_completion_on_subcommand_with_reset_DefaultShellCompDirective\n--- PASS: TestCustomDefaultShellCompDirective (0.00s)\n    --- PASS: TestCustomDefaultShellCompDirective/flag_completion_on_root_command_with_custom_DefaultShellCompDirective (0.00s)\n    --- PASS: TestCustomDefaultShellCompDirective/flag_completion_on_subcommand_with_inherited_custom_DefaultShellCompDirective (0.00s)\n    --- PASS: TestCustomDefaultShellCompDirective/flag_completion_on_subcommand_with_reset_DefaultShellCompDirective (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestCompletionPostProcessor"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestCompletionPostProcessor": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestCompletionPostProcessor"
+          ],
+          "matched": [
+            [
+              "TestCompletionPostProcessor",
+              "TestCompletionPostProcessor",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\nApplying feature patch: combined.patch\nApplying test patch: feature2_tests.patch\n+ go test -run '^(TestCompletionPostProcessor)$' -v ./...\n=== RUN   TestCompletionPostProcessor\n--- PASS: TestCompletionPostProcessor (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "expected": [
+          "TestDisableDefaultCompletion"
+        ],
+        "parsed": {
+          "statuses": {
+            "TestDisableDefaultCompletion": "PASSED"
+          },
+          "passed_count": 1,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "TestDisableDefaultCompletion"
+          ],
+          "matched": [
+            [
+              "TestDisableDefaultCompletion",
+              "TestDisableDefaultCompletion",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\nApplying feature patch: combined.patch\nApplying test patch: feature3_tests.patch\n+ go test -run '^(TestDisableDefaultCompletion)$' -v ./...\n=== RUN   TestDisableDefaultCompletion\n--- PASS: TestDisableDefaultCompletion (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.004s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\n"
+      }
+    }
+  },
+  "summary": {
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
+    "combined_verified": true,
+    "all_features_valid": true,
+    "all_pairs_conflict": true,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-04-27T01:24:09Z"
+}

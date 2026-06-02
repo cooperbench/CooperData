@@ -1,0 +1,91 @@
+diff --git a/tests/test_strict_methods.py b/tests/test_strict_methods.py
+new file mode 100644
+index 00000000..ee396a7f
+--- /dev/null
++++ b/tests/test_strict_methods.py
+@@ -0,0 +1,85 @@
++import pytest
++from flask import Flask
++
++def test_strict_methods_default():
++    app = Flask(__name__)
++    @app.route("/default", methods=["GET"])
++    def index():
++        return "OK"
++    
++    # Default behavior: HEAD and OPTIONS are added
++    rule = next(r for r in app.url_map.iter_rules() if r.endpoint == "index")
++    assert "GET" in rule.methods
++    assert "HEAD" in rule.methods
++    assert "OPTIONS" in rule.methods
++
++def test_strict_methods_true():
++    app = Flask(__name__)
++    @app.route("/strict", methods=["GET"], strict_methods=True)
++    def index():
++        return "OK"
++    
++    # Strict behavior: only GET is allowed
++    rule = next(r for r in app.url_map.iter_rules() if r.endpoint == "index")
++    assert rule.methods == {"GET"}
++
++def test_strict_methods_attribute():
++    app = Flask(__name__)
++    def index_attr():
++        return "OK"
++    index_attr.strict_methods = True
++    app.add_url_rule("/attr", view_func=index_attr, methods=["GET"])
++    
++    rule = next(r for r in app.url_map.iter_rules() if r.endpoint == "index_attr")
++    assert rule.methods == {"GET"}
++
++def test_strict_methods_wins_over_options_true():
++    app = Flask(__name__)
++    # Note: provide_automatic_options=True is usually the default anyway if config says so,
++    # but here we are explicit.
++    @app.route("/options_win", methods=["GET"], strict_methods=True, provide_automatic_options=True)
++    def index():
++        return "OK"
++    
++    rule = next(r for r in app.url_map.iter_rules() if r.endpoint == "index")
++    assert "OPTIONS" not in rule.methods
++
++def test_strict_methods_post_only():
++    app = Flask(__name__)
++    @app.route("/post", methods=["POST"], strict_methods=True)
++    def index():
++        return "OK"
++    
++    rule = next(r for r in app.url_map.iter_rules() if r.endpoint == "index")
++    assert rule.methods == {"POST"}
++
++def test_strict_methods_false_overrides_attribute():
++    app = Flask(__name__)
++    def index_false():
++        return "OK"
++    index_false.strict_methods = True
++    app.add_url_rule("/false", view_func=index_false, methods=["GET"], strict_methods=False)
++    
++    rule = next(r for r in app.url_map.iter_rules() if r.endpoint == "index_false")
++    assert "HEAD" in rule.methods
++    assert "OPTIONS" in rule.methods
++
++def test_strict_methods_no_methods_given():
++    app = Flask(__name__)
++    @app.route("/no_methods", strict_methods=True)
++    def index_no_methods():
++        return "OK"
++    
++    rule = next(r for r in app.url_map.iter_rules() if r.endpoint == "index_no_methods")
++    assert rule.methods == {"GET"}
++
++def test_strict_methods_ignores_required_methods():
++    app = Flask(__name__)
++    def index_req():
++        return "OK"
++    index_req.required_methods = ("PATCH",)
++    app.add_url_rule("/strict_required", view_func=index_req, methods=["GET"], strict_methods=True)
++    
++    rule = next(r for r in app.url_map.iter_rules() if r.endpoint == "index_req")
++    assert rule.methods == {"GET"}
++    assert "PATCH" not in rule.methods

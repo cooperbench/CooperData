@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWE-chat → coop dataset</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--accent:#6366f1;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff}
+  html{-webkit-font-smoothing:antialiased}
+  body{margin:0;font-family:ui-sans-serif,-apple-system,"Segoe UI",Inter,system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px 96px}
+  header.hero{background:linear-gradient(135deg,#1e1b4b 0%,#4338ca 55%,#6366f1 100%);color:#fff;
+    padding:56px 0 64px;margin-bottom:-32px}
+  header.hero .wrap{padding-bottom:0}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:600;opacity:.8}
+  h1{font-size:34px;margin:8px 0 10px;letter-spacing:-.02em;font-weight:700}
+  .sub{font-size:15px;opacity:.9;max-width:640px;margin:0}
+  .sub code{background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px;font-size:13px}
+  .sub a{color:#c7d2fe}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:36px 0 40px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -16px rgba(15,23,42,.18)}
+  .stat .v{font-size:26px;font-weight:700;letter-spacing:-.02em}
+  .stat .k{font-size:12px;color:var(--muted);margin-top:3px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;
+    margin:22px 0;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  h2{font-size:15px;margin:0 0 4px;letter-spacing:.01em}
+  .h-sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .bar-row{display:grid;grid-template-columns:200px 1fr 130px;align-items:center;gap:14px;margin:9px 0}
+  .bar-label{font-size:13px;font-weight:500} .bar-label .bd{display:block;color:var(--muted);font-weight:400;font-size:11px}
+  .bar-track{background:#f1f5f9;border-radius:999px;height:9px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px}
+  .bar-val{font-size:13px;text-align:right;font-variant-numeric:tabular-nums} .bar-val .bp{color:var(--muted);font-size:11px}
+  details.sample{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden;background:#fff}
+  details.sample>summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;justify-content:space-between;
+    align-items:center;gap:12px;flex-wrap:wrap}
+  details.sample>summary::-webkit-details-marker{display:none}
+  .repo{font-weight:600;font-size:14px;font-family:ui-monospace,Menlo,monospace}
+  .badges{display:flex;gap:6px;flex-wrap:wrap}
+  .badge{font-size:11px;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:#475569;font-weight:500}
+  .badge.agent{background:#eef2ff;color:#4338ca} .badge.model{background:#f1f5f9;color:#475569;font-family:ui-monospace,monospace}
+  .badge[class*="attr-matched"]{background:#dcfce7;color:#166534} .badge[class*="attr-mismatch"]{background:#fee2e2;color:#991b1b}
+  .badge[class*="attr-no_patch"]{background:#f1f5f9;color:#475569} .badge[class*="attr-partial"]{background:#fef3c7;color:#92400e}
+  .badge[class*="grade-pass"]{background:#dcfce7;color:#166534} .badge[class*="grade-fail"]{background:#fee2e2;color:#991b1b}
+  .chat{padding:6px 16px 18px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line)}
+  .bubble{max-width:82%;padding:10px 13px;border-radius:14px;font-size:13.5px}
+  .bubble .who{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:4px;opacity:.7}
+  .bubble .who .m{text-transform:none;letter-spacing:0;font-weight:400;margin-left:6px;opacity:.85}
+  .bubble .txt{white-space:pre-wrap;word-break:break-word}
+  .bubble.human{align-self:flex-start;background:#f1f5f9;border-bottom-left-radius:4px}
+  .bubble.asst{align-self:flex-end;background:#eef2ff;border-bottom-right-radius:4px}
+  table.reg{width:100%;border-collapse:collapse;font-size:13px}
+  table.reg th{text-align:left;color:var(--muted);font-weight:500;padding:6px 10px;width:170px;vertical-align:top}
+  table.reg td{padding:6px 10px;border-top:1px solid var(--line)}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#f1f5f9;padding:1px 5px;border-radius:4px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:40px}
+</style></head><body>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">CooperData · coop dataset</div>
+  <h1>SWE-chat → coop</h1>
+  <p class="sub">5,785 cooperbench coop trajectories converted from real human↔AI coding sessions
+  (<a href="https://huggingface.co/datasets/SALT-NLP/SWE-chat">SALT-NLP/SWE-chat</a>).
+  <strong>agent1 = human</strong> (task intent) · <strong>agent2 = assistant</strong> (tools),
+  talking via <code>[Message from&nbsp;X]</code>.</p>
+</div></header>
+
+<div class="wrap">
+  <div class="cards">
+    <div class="stat"><div class="v">5,785</div><div class="k">trajectories</div></div>
+    <div class="stat"><div class="v">430,881</div><div class="k">agent turns</div></div>
+    <div class="stat"><div class="v">95,959</div><div class="k">human↔AI messages</div></div>
+    <div class="stat"><div class="v">72%</div><div class="k">session_success pass</div></div>
+    <div class="stat"><div class="v">205</div><div class="k">source repos</div></div>
+  </div>
+
+  <section>
+    <h2>Agents</h2><p class="h-sub">Which coding assistant produced each session.</p>
+    <div class="bar-row">
+  <div class="bar-label">Claude Code</div>
+  <div class="bar-track"><div class="bar-fill" style="width:83.6%;background:#6366f1"></div></div>
+  <div class="bar-val">4,839 <span class="bp">83.6%</span></div>
+</div>
+<div class="bar-row">
+  <div class="bar-label">OpenCode</div>
+  <div class="bar-track"><div class="bar-fill" style="width:10.8%;background:#6366f1"></div></div>
+  <div class="bar-val">623 <span class="bp">10.8%</span></div>
+</div>
+<div class="bar-row">
+  <div class="bar-label">Codex</div>
+  <div class="bar-track"><div class="bar-fill" style="width:3.7%;background:#6366f1"></div></div>
+  <div class="bar-val">213 <span class="bp">3.7%</span></div>
+</div>
+<div class="bar-row">
+  <div class="bar-label">Cursor</div>
+  <div class="bar-track"><div class="bar-fill" style="width:0.3%;background:#6366f1"></div></div>
+  <div class="bar-val">19 <span class="bp">0.3%</span></div>
+</div>
+<div class="bar-row">
+  <div class="bar-label">Gemini CLI</div>
+  <div class="bar-track"><div class="bar-fill" style="width:0.2%;background:#6366f1"></div></div>
+  <div class="bar-val">11 <span class="bp">0.2%</span></div>
+</div>
+<div class="bar-row">
+  <div class="bar-label">other / unknown</div>
+  <div class="bar-track"><div class="bar-fill" style="width:1.4%;background:#6366f1"></div></div>
+  <div class="bar-val">80 <span class="bp">1.4%</span></div>
+</div>
+  </section>
+
+  <section>
+    <h2>Patch attribution</h2>
+    <p class="h-sub">Does the checkpoint commit match what the agent edited? Filter on <code>swechat.patch_attribution</code>.</p>
+    <div class="bar-row">
+  <div class="bar-label">matched<span class="bd">patch matches the agent's edits</span></div>
+  <div class="bar-track"><div class="bar-fill" style="width:59.9%;background:#10b981"></div></div>
+  <div class="bar-val">3,465 <span class="bp">59.9%</span></div>
+</div>
+<div class="bar-row">
+  <div class="bar-label">no_patch<span class="bd">no linked commit</span></div>
+  <div class="bar-track"><div class="bar-fill" style="width:33.5%;background:#94a3b8"></div></div>
+  <div class="bar-val">1,939 <span class="bp">33.5%</span></div>
+</div>
+<div class="bar-row">
+  <div class="bar-label">partial<span class="bd">partial overlap</span></div>
+  <div class="bar-track"><div class="bar-fill" style="width:3.4%;background:#f59e0b"></div></div>
+  <div class="bar-val">197 <span class="bp">3.4%</span></div>
+</div>
+<div class="bar-row">
+  <div class="bar-label">mismatch<span class="bd">patch unrelated</span></div>
+  <div class="bar-track"><div class="bar-fill" style="width:2.1%;background:#ef4444"></div></div>
+  <div class="bar-val">121 <span class="bp">2.1%</span></div>
+</div>
+<div class="bar-row">
+  <div class="bar-label">unknown<span class="bd">no files_touched</span></div>
+  <div class="bar-track"><div class="bar-fill" style="width:1.1%;background:#cbd5e1"></div></div>
+  <div class="bar-val">63 <span class="bp">1.1%</span></div>
+</div>
+  </section>
+
+  <section>
+    <h2>Grade <span style="font-weight:400;color:var(--muted)">(soft label from session_success)</span></h2>
+    <p class="h-sub">Not a verified test pass — <code>eval.json</code> is <code>verified:false</code>.</p>
+    <div class="bar-row">
+  <div class="bar-label">pass</div>
+  <div class="bar-track"><div class="bar-fill" style="width:72.1%;background:#10b981"></div></div>
+  <div class="bar-val">4,173 <span class="bp">72.1%</span></div>
+</div>
+<div class="bar-row">
+  <div class="bar-label">fail</div>
+  <div class="bar-track"><div class="bar-fill" style="width:20.3%;background:#ef4444"></div></div>
+  <div class="bar-val">1,172 <span class="bp">20.3%</span></div>
+</div>
+<div class="bar-row">
+  <div class="bar-label">ungraded</div>
+  <div class="bar-track"><div class="bar-fill" style="width:7.6%;background:#cbd5e1"></div></div>
+  <div class="bar-val">440 <span class="bp">7.6%</span></div>
+</div>
+  </section>
+
+  <section>
+    <h2>Sample trajectories <span style="font-weight:400;color:var(--muted)">(real sessions)</span></h2>
+    <p class="h-sub">The actual converted conversations — human messages and the assistant's replies.</p>
+    <details class="sample" open>
+  <summary><span class="repo">135yshr/documents</span>
+    <span class="badges"><span class="badge agent">Claude Code</span>
+    <span class="badge model">claude-opus-4-6</span>
+    <span class="badge attr-matched">matched</span>
+    <span class="badge grade-pass">pass · 95.0</span></span>
+  </summary>
+  <div class="chat"><div class="bubble human"><div class="who">human<span class="m">non_pushback · other</span></div><div class="txt">次に公開する記事を選択してください</div></div>
+<div class="bubble asst"><div class="who">assistant<span class="m">--wait</span></div><div class="txt">下書き記事は以下の8本です。どれを公開しますか？
+
+| # | タイトル |
+|---|---------|
+| 1 | Goでクリーンアーキテクチャを導入するとinterfaceが爆発する問題への処方箋 |
+| 2 | Go × DDDのエラーハンドリング設計〜ドメインエラーとインフラエラーを分離する〜 |
+| 3 | UseCase層は本当に必要か〜Goでのクリーンアーキテクチャ最小構成〜 |
+| 4 | macOS + iTerm2 + tmux + tmuxinator で Claude Code 開発環境を構築する |
+| 5 | セキュリティレビューで「修正しない」と判断する基準 |
+| 6 | コードを読むのをやめた——AIが書いたコードはどうレビューするのか |
+| 7 | 猫に関連する言葉でプログラミングできる言語「meow」を作った |
+| 8 | meow基礎文法：変数・関数・制御構文をFizzBuzzで学ぶ |
+
+番号で指定してください。</div></div>
+<div class="bubble human"><div class="who">human<span class="m">non_pushback · create new code</span></div><div class="txt">1の記事を公開してください</div></div>
+<div class="bubble asst"><div class="who">assistant<span class="m">--wait</span></div><div class="txt">「Goでクリーンアーキテクチャを導入するとinterfaceが爆発する問題への処方箋」を公開状態に変更しました。コミット・プッシュも行いますか？</div></div>
+<div class="bubble human"><div class="who">human<span class="m">non_pushback · other</span></div><div class="txt">はい。お願いします</div></div>
+<div class="bubble asst"><div class="who">assistant</div><div class="txt">コミット・プッシュ完了しました。「Goでクリーンアーキテクチャを導入するとinterfaceが爆発する問題への処方箋」が公開されます。</div></div></div>
+</details>
+<details class="sample" open>
+  <summary><span class="repo">araitatsuya-code/atena-print</span>
+    <span class="badges"><span class="badge agent">Claude Code</span>
+    <span class="badge model">claude-sonnet-4-6</span>
+    <span class="badge attr-matched">matched</span>
+    <span class="badge grade-pass">pass · 88.0</span></span>
+  </summary>
+  <div class="chat"><div class="bubble asst"><div class="who">assistant<span class="m">--wait</span></div><div class="txt">修正完了です。変更内容：
+
+- **MD060**: 全テーブルをスペースなしのコンパクトスタイル（`|col|col|`）に統一
+- **MD040**: ディレクトリ構成の2つのコードブロックに `text` 言語指定を追加</div></div>
+<div class="bubble asst"><div class="who">assistant<span class="m">--wait</span></div><div class="txt">PR を作成しました。
+
+**[PR #23](https://github.com/araitatsuya-code/atena-print/pull/23)** — `docs: README をプロジェクト仕様に合わせて更新`</div></div>
+<div class="bubble human"><div class="who">human<span class="m">correction · git</span></div><div class="txt">https://github.com/araitatsuya-code/atena-print/pull/22
+
+レビュー対応お願いします</div></div>
+<div class="bubble asst"><div class="who">assistant</div><div class="txt">対応完了しました。
+
+**修正内容 ([cf6a74a](https://github.com/araitatsuya-code/atena-print/pull/22)):**
+
+1. **Critical** — `contact nil チェック`: `FindByID` が `(nil, nil)` を返す場合に `*c` でパニックが発生するバグを修正。`c == nil` のチェックを追加しエラーを返すようにしました。
+2. **Minor** — `sender nil チェック`: `SenderID` が指定されているが存在しない場合も同様にエラーにしました。</div></div>
+<div class="bubble asst"><div class="who">assistant</div><div class="txt">`docs/04-TASK-LIST.md` を更新してプッシュしました。
+
+- **5.1 PDF生成エンジン (Go)** → `✅ 完了 (PR #22)`
+- **5.2 PDF内の透かし・QR合成** → `✅ 完了 (PR #22)`</div></div></div>
+</details>
+<details class="sample" open>
+  <summary><span class="repo">armelhbobdad/bmad-module-skill-forge</span>
+    <span class="badges"><span class="badge agent">Claude Code</span>
+    <span class="badge model">claude-opus-4-6</span>
+    <span class="badge attr-matched">matched</span>
+    <span class="badge grade-pass">pass · 82.0</span></span>
+  </summary>
+  <div class="chat"><div class="bubble human"><div class="who">human<span class="m">non_pushback · other</span></div><div class="txt">Tool loaded.</div></div>
+<div class="bubble human"><div class="who">human<span class="m">non_pushback · other</span></div><div class="txt">Tool loaded.</div></div>
+<div class="bubble human"><div class="who">human<span class="m">non_pushback · other</span></div><div class="txt">Tool loaded.</div></div>
+<div class="bubble human"><div class="who">human<span class="m">non_pushback · other</span></div><div class="txt">Tool loaded.</div></div>
+<div class="bubble human"><div class="who">human<span class="m">failure_report · debug</span></div><div class="txt">I got this error when I tried to install the skf module:  Module directories created
+│
+│
+▲  Failed to parse workflow at /home/armel/Projects/demo/quick/_bmad/skf/workflows/audit-skill/workflow.md: Nested mappings are not allowed in compact mappings at line 2, column 14:
+│
+│  description: Drift detection. Forge tier: structural. Deep tier: full.</div></div>
+<div class="bubble asst"><div class="who">assistant<span class="m">asked ? · --wait</span></div><div class="txt">No other files have the same issue. The `_bmad-output` directory is a build output so it will be regenerated. The fix was simple — the colons in the description value (`Forge tier:` and `Deep tier:`) were being interpreted as YAML nested mappings. Wrapping the value in quotes resolves the parsing error.
+
+You can try installing again now. Want me to commit this fix?</div></div>
+<div class="bubble human"><div class="who">human<span class="m">non_pushback · git</span></div><div class="txt">commit</div></div>
+<div class="bubble asst"><div class="who">assistant<span class="m">--wait</span></div><div class="txt">Committed. All tests pass. The fix quotes the `description` value in `src/workflows/audit-skill/workflow.md` so the colons in &quot;Forge tier:&quot; and &quot;Deep tier:&quot; aren&#x27;t parsed as YAML mappings.</div></div></div>
+</details>
+  </section>
+
+  <section>
+    <h2>Dataset registry</h2>
+    <table class="reg">
+      <tr><th>Data ID</th><td><code>swechat-coop-ak-v1</code></td></tr>
+      <tr><th>Generation</th><td>SWE-chat ingest (human↔AI session → coop) · owner Arpan · 2026-05-25</td></tr>
+      <tr><th>Source</th><td>SALT-NLP/SWE-chat (205 repos, real sessions)</td></tr>
+      <tr><th>Storage</th><td><a href="https://huggingface.co/datasets/CooperBench/swechat-coop">CooperBench/swechat-coop</a> (HuggingFace) · code at github.com/cooperbench/CooperData#98 · <code>data/</code> gitignored, regenerate via <code>cooperdata.cooperation.ingest.convert_swechat</code></td></tr>
+    </table>
+  </section>
+
+  <footer>Self-contained report · SWE-chat coop dataset · regenerate the data via the converter CLI.</footer>
+</div></body></html>

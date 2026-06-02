@@ -1,0 +1,50 @@
+diff --git a/tests/test_show_default_format.py b/tests/test_show_default_format.py
+new file mode 100644
+index 0000000..475a5c7
+--- /dev/null
++++ b/tests/test_show_default_format.py
+@@ -0,0 +1,44 @@
++import click
++from click.testing import CliRunner
++
++def test_show_default_format_option():
++    @click.command()
++    @click.option("--count", default=42, show_default=True, show_default_format=" (default is {default})")
++    def cli(count):
++        pass
++
++    runner = CliRunner()
++    result = runner.invoke(cli, ["--help"])
++    assert " (default is 42)" in result.output
++    assert "[default: 42]" not in result.output
++
++def test_show_default_format_context():
++    @click.command(context_settings={"show_default_format": " (def: {default})"})
++    @click.option("--count", default=42, show_default=True)
++    def cli(count):
++        pass
++
++    runner = CliRunner()
++    result = runner.invoke(cli, ["--help"])
++    assert " (def: 42)" in result.output
++
++def test_show_default_format_no_placeholder():
++    @click.command()
++    @click.option("--count", default=42, show_default=True, show_default_format="custom_repr")
++    def cli(count):
++        pass
++
++    runner = CliRunner()
++    result = runner.invoke(cli, ["--help"])
++    # If no {default} placeholder, it should still show but as a literal.
++    assert "custom_repr" in result.output
++
++def test_show_default_format_default():
++    @click.command()
++    @click.option("--count", default=42, show_default=True)
++    def cli(count):
++        pass
++
++    runner = CliRunner()
++    result = runner.invoke(cli, ["--help"])
++    assert "default: 42" in result.output

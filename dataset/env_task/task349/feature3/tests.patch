@@ -1,0 +1,105 @@
+diff --git a/env_test.go b/env_test.go
+index 1f717a8..d86cd90 100644
+--- a/env_test.go
++++ b/env_test.go
+@@ -2308,3 +2308,100 @@ func TestIssue339(t *testing.T) {
+ 		isEqual(t, &newValue, cfg.StringPtr)
+ 	})
+ }
++
++func TestGetterFeature(t *testing.T) {
++	t.Run("Normal", func(t *testing.T) {
++		type config struct {
++			Name string `env:"NAME"`
++			City string `env:"CITY,expand"`
++		}
++		opts := Options{
++			Getter: func(key string) string {
++				switch key {
++				case "NAME":
++					return "John"
++				case "CITY":
++					return "New ${STATE}"
++				case "STATE":
++					return "York"
++				default:
++					return ""
++				}
++			},
++		}
++		var cfg config
++		err := ParseWithOptions(&cfg, opts)
++		if err != nil {
++			t.Fatalf("ParseWithOptions failed: %v", err)
++		}
++		if cfg.Name != "John" {
++			t.Errorf("expected Name to be John, got %s", cfg.Name)
++		}
++		if cfg.City != "New York" {
++			t.Errorf("expected City to be New York, got %s", cfg.City)
++		}
++	})
++
++	t.Run("Default", func(t *testing.T) {
++		type config struct {
++			Name string `env:"NAME" envDefault:"DefaultName"`
++		}
++		opts := Options{
++			Getter: func(key string) string {
++				return ""
++			},
++		}
++		var cfg config
++		err := ParseWithOptions(&cfg, opts)
++		if err != nil {
++			t.Fatalf("ParseWithOptions failed: %v", err)
++		}
++		if cfg.Name != "DefaultName" {
++			t.Errorf("expected Name to be DefaultName, got %s", cfg.Name)
++		}
++	})
++
++	t.Run("OverEnvironment", func(t *testing.T) {
++		type config struct {
++			Name string `env:"NAME"`
++		}
++		opts := Options{
++			Environment: map[string]string{
++				"NAME": "EnvironmentName",
++			},
++			Getter: func(key string) string {
++				if key == "NAME" {
++					return "GetterName"
++				}
++				return ""
++			},
++		}
++		var cfg config
++		err := ParseWithOptions(&cfg, opts)
++		if err != nil {
++			t.Fatalf("ParseWithOptions failed: %v", err)
++		}
++		if cfg.Name != "GetterName" {
++			t.Errorf("expected Name to be GetterName, got %s", cfg.Name)
++		}
++	})
++
++	t.Run("NoGetterUseEnvironment", func(t *testing.T) {
++		type config struct {
++			Name string `env:"NAME"`
++		}
++		opts := Options{
++			Environment: map[string]string{
++				"NAME": "EnvironmentName",
++			},
++		}
++		var cfg config
++		err := ParseWithOptions(&cfg, opts)
++		if err != nil {
++			t.Fatalf("ParseWithOptions failed: %v", err)
++		}
++		if cfg.Name != "EnvironmentName" {
++			t.Errorf("expected Name to be EnvironmentName, got %s", cfg.Name)
++		}
++	})
++}

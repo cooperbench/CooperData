@@ -1,0 +1,61 @@
+diff --git a/astroid/nodes/node_classes.py b/astroid/nodes/node_classes.py
+index 7f0887ba..982bff21 100644
+--- a/astroid/nodes/node_classes.py
++++ b/astroid/nodes/node_classes.py
+@@ -4740,11 +4740,15 @@ class FormattedValue(NodeNG):
+                     uninferable_already_generated = True
+                 continue
+             for value in self.value.infer(context, **kwargs):
+-                value_to_format = value
+-                if isinstance(value, Const):
+-                    value_to_format = value.value
++                if value is util.Uninferable:
++                    yield util.Uninferable
++                    continue
++                value_to_format = value.value if isinstance(value, Const) else value
+                 try:
+                     formatted = format(value_to_format, format_spec.value)
++                    if JoinedStr.is_too_long(formatted):
++                        yield util.Uninferable
++                        continue
+                     yield Const(
+                         formatted,
+                         lineno=self.lineno,
+@@ -4764,6 +4768,12 @@ UNINFERABLE_VALUE = "{Uninferable}"
+ 
+ 
+ class JoinedStr(NodeNG):
++    max_inferred_string_length = 1000
++
++    @classmethod
++    def is_too_long(cls, string: str) -> bool:
++        return len(string) > cls.max_inferred_string_length
++
+     """Represents a list of string expressions to be joined.
+ 
+     >>> import astroid
+@@ -4855,7 +4865,11 @@ class JoinedStr(NodeNG):
+         if len(nodes) == 1:
+             for node in cls._safe_infer_from_node(nodes[0], context, **kwargs):
+                 if isinstance(node, Const):
+-                    yield node
++                    val = str(node.value)
++                    if cls.is_too_long(val):
++                        yield util.Uninferable
++                        continue
++                    yield Const(val)
+                     continue
+                 yield Const(UNINFERABLE_VALUE)
+             return
+@@ -4867,7 +4881,10 @@ class JoinedStr(NodeNG):
+                         result += str(node.value)
+                         continue
+                     result += UNINFERABLE_VALUE
+-                yield Const(result)
++                if cls.is_too_long(result):
++                    yield util.Uninferable
++                else:
++                    yield Const(result)
+ 
+     @classmethod
+     def _safe_infer_from_node(

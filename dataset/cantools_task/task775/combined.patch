@@ -1,0 +1,90 @@
+diff --git a/src/cantools/subparsers/monitor.py b/src/cantools/subparsers/monitor.py
+index 42404dc..efe7f6f 100644
+--- a/src/cantools/subparsers/monitor.py
++++ b/src/cantools/subparsers/monitor.py
+@@ -43,7 +43,9 @@ class Monitor(can.Listener):
+                                          strict=not args.no_strict)
+         self._single_line = args.single_line
+         self._filtered_sorted_message_names: list[str] = []
+-        self._filter = ''
++        self._filter = getattr(args, 'filter_regex', None) or ''
++        self._exclude_filter = getattr(args, 'exclude_regex', None) or ''
++        self._compiled_exclude_filter = None
+         self._filter_cursor_pos = 0
+         self._compiled_filter = None
+         self._formatted_messages: dict[str, list[str]] = {}
+@@ -61,6 +63,13 @@ class Monitor(can.Listener):
+         self._errors = 0
+         self._basetime: float | None = None
+         self._page_first_row = 0
++        self._case_insensitive = getattr(args, 'case_insensitive', True)
++
++        if self._filter:
++            self.compile_filter()
++
++        if self._exclude_filter:
++            self.compile_exclude_filter()
+ 
+         stdscr.keypad(True)
+         stdscr.nodelay(True)
+@@ -289,6 +298,7 @@ class Monitor(can.Listener):
+             self._page_first_row -= 1
+         else:
+             self._page_first_row = 0
++        
+ 
+         self._modified = True
+ 
+@@ -300,6 +310,7 @@ class Monitor(can.Listener):
+             self._page_first_row -= num_actual_usable_rows
+         else:
+             self._page_first_row = 0
++        
+ 
+         self._modified = True
+ 
+@@ -313,10 +324,16 @@ class Monitor(can.Listener):
+ 
+     def compile_filter(self):
+         try:
+-            self._compiled_filter = re.compile(self._filter, re.IGNORECASE)
++            self._compiled_filter = re.compile(self._filter, re.IGNORECASE if self._case_insensitive else 0)
+         except (TypeError, re.error):
+             self._compiled_filter = None
+ 
++    def compile_exclude_filter(self):
++        try:
++            self._compiled_exclude_filter = re.compile(self._exclude_filter, re.IGNORECASE)
++        except (TypeError, re.error):
++            self._compiled_exclude_filter = None
++
+     def process_user_input_filter(self, key):
+         if key == '\n':
+             self._show_filter = False
+@@ -554,6 +571,9 @@ class Monitor(can.Listener):
+         if name not in self._message_signals:
+             return True
+ 
++        if self._compiled_exclude_filter is not None and self._compiled_exclude_filter.search(name):
++            return False
++
+         matched_signals = self._signals_matching_filter(name)
+         if matched_signals:
+             self._message_filtered_signals[name] = matched_signals
+@@ -640,6 +660,16 @@ def add_subparser(subparsers):
+         '--no-strict',
+         action='store_true',
+         help='Skip database consistency checks.')
++    monitor_parser.add_argument(
++        '-f', '--filter-regex',
++        help='Use given filter regex.')
++    monitor_parser.add_argument(
++        '-E', '--exclude-regex',
++        help='Use given exclude regex.')
++    monitor_parser.add_argument(
++        '--case-insensitive',
++        action='store_true',
++        help='Case insensitive search.')
+ 
+     if _check_legacy_args():
+         _warn_legacy_usage()

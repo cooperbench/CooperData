@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "refined_tests_patch": "diff --git a/render/render_test.go b/render/render_test.go\nindex 66583e8..f8f083c 100644\n--- a/render/render_test.go\n+++ b/render/render_test.go\n@@ -673,3 +673,44 @@ func TestRenderDataWithHeaders(t *testing.T) {\n \tassert.Equal(t, \"value\", w.Header().Get(\"X-Custom-Header\"))\n \tassert.Equal(t, []string{\"v1\", \"v2\"}, w.Header()[\"X-Multi\"])\n }\n+\n+func TestRenderDataHeadersOrder(t *testing.T) {\n+\tw := &headerCheckResponseWriter{\n+\t\theader: make(http.Header),\n+\t}\n+\tdata := []byte(\"some raw data\")\n+\theaders := http.Header{}\n+\theaders.Set(\"X-Custom-Header\", \"value\")\n+\n+\terr := (Data{\n+\t\tContentType: \"image/png\",\n+\t\tData:        data,\n+\t\tHeaders:     headers,\n+\t}).Render(w)\n+\n+\tassert.NoError(t, err)\n+\tassert.True(t, w.headerSetBeforeWrite, \"Headers should be set before Write is called\")\n+}\n+\n+type headerCheckResponseWriter struct {\n+\theaderSetBeforeWrite bool\n+\theader               http.Header\n+\twritten              bool\n+}\n+\n+func (w *headerCheckResponseWriter) Header() http.Header {\n+\treturn w.header\n+}\n+\n+func (w *headerCheckResponseWriter) Write(b []byte) (int, error) {\n+\tif !w.written {\n+\t\tif w.header.Get(\"X-Custom-Header\") == \"value\" &&\n+\t\t\tw.header.Get(\"Content-Type\") == \"image/png\" {\n+\t\t\tw.headerSetBeforeWrite = true\n+\t\t}\n+\t\tw.written = true\n+\t}\n+\treturn len(b), nil\n+}\n+\n+func (w *headerCheckResponseWriter) WriteHeader(statusCode int) {}\n",
+  "agent_cost": 0.10921114999999999,
+  "agent_steps": 37,
+  "critic_cost": 0.0,
+  "original_unpinned": 1,
+  "refined_unpinned": -1,
+  "originally_flagged_closed": 0,
+  "final_report": null,
+  "failure_reason": "external_verify_failed",
+  "error": null
+}

@@ -1,0 +1,1156 @@
+{
+  "task": "arrow_task/task1035",
+  "image": "akhatua/cooperbench-arrow:task1035",
+  "n_features": 4,
+  "started_at": "2026-05-22T17:41:27Z",
+  "features": [
+    {
+      "feature_id": 1,
+      "expected_tests": [
+        "test_one_arg_decimal",
+        "test_two_args_datetime_tzinfo"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_factory.py::TestGet::test_no_args": "PASSED",
+            "tests/test_factory.py::TestGet::test_timestamp_one_arg_no_arg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_none": "PASSED",
+            "tests/test_factory.py::TestGet::test_struct_time": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_timestamp": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_expanded_timestamp": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_timestamp_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_arrow": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_datetime": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_date": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_dateparser_datetime": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_tzinfo_string": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_normalize_whitespace": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_datetime_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_arrow_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_date_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_calendar_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_calendar": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_bool": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_decimal": "FAILED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_tz_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_tz_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_twitter_format": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_list": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_unicode_unicode": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_args_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_args": "PASSED",
+            "tests/test_factory.py::TestGet::test_full_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_tzinfo_string_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_insufficient_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale_kwarg_only": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestUtcNow::test_utcnow": "PASSED",
+            "tests/test_factory.py::TestNow::test_no_tz": "PASSED",
+            "tests/test_factory.py::TestNow::test_tzinfo": "PASSED",
+            "tests/test_factory.py::TestNow::test_tz_str": "PASSED"
+          },
+          "passed_count": 48,
+          "failed_count": 1,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_one_arg_decimal",
+            "test_two_args_datetime_tzinfo"
+          ],
+          "matched": [
+            [
+              "test_one_arg_decimal",
+              "tests/test_factory.py::TestGet::test_one_arg_decimal",
+              "FAILED"
+            ],
+            [
+              "test_two_args_datetime_tzinfo",
+              "tests/test_factory.py::TestGet::test_two_args_datetime_tzinfo",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "two_args_date_other PASSED          [ 61%]\ntests/test_factory.py::TestGet::test_two_args_str_str PASSED             [ 63%]\ntests/test_factory.py::TestGet::test_two_args_str_tzinfo PASSED          [ 65%]\ntests/test_factory.py::TestGet::test_two_args_twitter_format PASSED      [ 67%]\ntests/test_factory.py::TestGet::test_two_args_str_list PASSED            [ 69%]\ntests/test_factory.py::TestGet::test_two_args_unicode_unicode PASSED     [ 71%]\ntests/test_factory.py::TestGet::test_two_args_other PASSED               [ 73%]\ntests/test_factory.py::TestGet::test_three_args_with_tzinfo PASSED       [ 75%]\ntests/test_factory.py::TestGet::test_three_args PASSED                   [ 77%]\ntests/test_factory.py::TestGet::test_full_kwargs PASSED                  [ 79%]\ntests/test_factory.py::TestGet::test_three_kwargs PASSED                 [ 81%]\ntests/test_factory.py::TestGet::test_tzinfo_string_kwargs PASSED         [ 83%]\ntests/test_factory.py::TestGet::test_insufficient_kwargs PASSED          [ 85%]\ntests/test_factory.py::TestGet::test_locale PASSED                       [ 87%]\ntests/test_factory.py::TestGet::test_locale_kwarg_only PASSED            [ 89%]\ntests/test_factory.py::TestGet::test_locale_with_tzinfo PASSED           [ 91%]\ntests/test_factory.py::TestUtcNow::test_utcnow PASSED                    [ 93%]\ntests/test_factory.py::TestNow::test_no_tz PASSED                        [ 95%]\ntests/test_factory.py::TestNow::test_tzinfo PASSED                       [ 97%]\ntests/test_factory.py::TestNow::test_tz_str PASSED                       [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_factory.py::TestGet::test_one_arg_decimal - TypeError: Cannot parse single argument of type <class 'decimal.Decimal'>.\n========================= 1 failed, 48 passed in 0.32s =========================\nHEAD is now at 80e5947 Refactored Finnish Locale (#1031)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_factory.py::TestGet::test_no_args": "PASSED",
+            "tests/test_factory.py::TestGet::test_timestamp_one_arg_no_arg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_none": "PASSED",
+            "tests/test_factory.py::TestGet::test_struct_time": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_timestamp": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_expanded_timestamp": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_timestamp_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_arrow": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_datetime": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_date": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_dateparser_datetime": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_tzinfo_string": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_normalize_whitespace": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_datetime_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_arrow_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_date_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_calendar_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_calendar": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_bool": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_decimal": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_tz_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_tz_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_twitter_format": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_list": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_unicode_unicode": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_args_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_args": "PASSED",
+            "tests/test_factory.py::TestGet::test_full_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_tzinfo_string_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_insufficient_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale_kwarg_only": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestUtcNow::test_utcnow": "PASSED",
+            "tests/test_factory.py::TestNow::test_no_tz": "PASSED",
+            "tests/test_factory.py::TestNow::test_tzinfo": "PASSED",
+            "tests/test_factory.py::TestNow::test_tz_str": "PASSED"
+          },
+          "passed_count": 49,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_one_arg_decimal",
+            "test_two_args_datetime_tzinfo"
+          ],
+          "matched": [
+            [
+              "test_one_arg_decimal",
+              "tests/test_factory.py::TestGet::test_one_arg_decimal",
+              "PASSED"
+            ],
+            [
+              "test_two_args_datetime_tzinfo",
+              "tests/test_factory.py::TestGet::test_two_args_datetime_tzinfo",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "/test_factory.py::TestGet::test_two_args_date_tz_str PASSED         [ 57%]\ntests/test_factory.py::TestGet::test_two_args_datetime_other PASSED      [ 59%]\ntests/test_factory.py::TestGet::test_two_args_date_other PASSED          [ 61%]\ntests/test_factory.py::TestGet::test_two_args_str_str PASSED             [ 63%]\ntests/test_factory.py::TestGet::test_two_args_str_tzinfo PASSED          [ 65%]\ntests/test_factory.py::TestGet::test_two_args_twitter_format PASSED      [ 67%]\ntests/test_factory.py::TestGet::test_two_args_str_list PASSED            [ 69%]\ntests/test_factory.py::TestGet::test_two_args_unicode_unicode PASSED     [ 71%]\ntests/test_factory.py::TestGet::test_two_args_other PASSED               [ 73%]\ntests/test_factory.py::TestGet::test_three_args_with_tzinfo PASSED       [ 75%]\ntests/test_factory.py::TestGet::test_three_args PASSED                   [ 77%]\ntests/test_factory.py::TestGet::test_full_kwargs PASSED                  [ 79%]\ntests/test_factory.py::TestGet::test_three_kwargs PASSED                 [ 81%]\ntests/test_factory.py::TestGet::test_tzinfo_string_kwargs PASSED         [ 83%]\ntests/test_factory.py::TestGet::test_insufficient_kwargs PASSED          [ 85%]\ntests/test_factory.py::TestGet::test_locale PASSED                       [ 87%]\ntests/test_factory.py::TestGet::test_locale_kwarg_only PASSED            [ 89%]\ntests/test_factory.py::TestGet::test_locale_with_tzinfo PASSED           [ 91%]\ntests/test_factory.py::TestUtcNow::test_utcnow PASSED                    [ 93%]\ntests/test_factory.py::TestNow::test_no_tz PASSED                        [ 95%]\ntests/test_factory.py::TestNow::test_tzinfo PASSED                       [ 97%]\ntests/test_factory.py::TestNow::test_tz_str PASSED                       [100%]\n\n============================== 49 passed in 0.35s ==============================\nTest execution completed!\nHEAD is now at 80e5947 Refactored Finnish Locale (#1031)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 2,
+      "expected_tests": [
+        "test_get_bytes_and_bytearray",
+        "test_get_time_tz",
+        "test_get_date_time_tz",
+        "test_get_dict",
+        "test_get_dict_error",
+        "test_get_bytes_error",
+        "test_get_date_invalid_second_arg"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_new_feature_extra.py::test_get_bytes_and_bytearray": "FAILED",
+            "tests/test_new_feature_extra.py::test_get_time_tz": "FAILED",
+            "tests/test_new_feature_extra.py::test_get_date_time_tz": "FAILED",
+            "tests/test_new_feature_extra.py::test_get_dict": "FAILED",
+            "tests/test_new_feature_extra.py::test_get_dict_error": "PASSED",
+            "tests/test_new_feature_extra.py::test_get_bytes_error": "PASSED",
+            "tests/test_new_feature_extra.py::test_get_date_invalid_second_arg": "PASSED"
+          },
+          "passed_count": 3,
+          "failed_count": 4,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_get_bytes_and_bytearray",
+            "test_get_time_tz",
+            "test_get_date_time_tz",
+            "test_get_dict",
+            "test_get_dict_error",
+            "test_get_bytes_error",
+            "test_get_date_invalid_second_arg"
+          ],
+          "matched": [
+            [
+              "test_get_bytes_and_bytearray",
+              "tests/test_new_feature_extra.py::test_get_bytes_and_bytearray",
+              "FAILED"
+            ],
+            [
+              "test_get_time_tz",
+              "tests/test_new_feature_extra.py::test_get_time_tz",
+              "FAILED"
+            ],
+            [
+              "test_get_date_time_tz",
+              "tests/test_new_feature_extra.py::test_get_date_time_tz",
+              "FAILED"
+            ],
+            [
+              "test_get_dict",
+              "tests/test_new_feature_extra.py::test_get_dict",
+              "FAILED"
+            ],
+            [
+              "test_get_dict_error",
+              "tests/test_new_feature_extra.py::test_get_dict_error",
+              "PASSED"
+            ],
+            [
+              "test_get_bytes_error",
+              "tests/test_new_feature_extra.py::test_get_bytes_error",
+              "PASSED"
+            ],
+            [
+              "test_get_date_invalid_second_arg",
+              "tests/test_new_feature_extra.py::test_get_date_invalid_second_arg",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "e (#1031)\nRemoving arrow.egg-info/\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose --no-cov tests/test_new_feature_extra.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 7 items\n\ntests/test_new_feature_extra.py::test_get_bytes_and_bytearray FAILED     [ 14%]\ntests/test_new_feature_extra.py::test_get_time_tz FAILED                 [ 28%]\ntests/test_new_feature_extra.py::test_get_date_time_tz FAILED            [ 42%]\ntests/test_new_feature_extra.py::test_get_dict FAILED                    [ 57%]\ntests/test_new_feature_extra.py::test_get_dict_error PASSED              [ 71%]\ntests/test_new_feature_extra.py::test_get_bytes_error PASSED             [ 85%]\ntests/test_new_feature_extra.py::test_get_date_invalid_second_arg PASSED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_new_feature_extra.py::test_get_bytes_and_bytearray - TypeError: Cannot parse single argument of type <class 'bytes'>.\nFAILED tests/test_new_feature_extra.py::test_get_time_tz - TypeError: Cannot parse single argument of type <class 'datetime.time'>.\nFAILED tests/test_new_feature_extra.py::test_get_date_time_tz - TypeError: Cannot parse two arguments of types 'date', <class 'datetime.time'>.\nFAILED tests/test_new_feature_extra.py::test_get_dict - TypeError: Cannot parse single argument of type <class 'dict'>.\n========================= 4 failed, 3 passed in 0.02s ==========================\nHEAD is now at 80e5947 Refactored Finnish Locale (#1031)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_new_feature_extra.py\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_new_feature_extra.py::test_get_bytes_and_bytearray": "PASSED",
+            "tests/test_new_feature_extra.py::test_get_time_tz": "PASSED",
+            "tests/test_new_feature_extra.py::test_get_date_time_tz": "PASSED",
+            "tests/test_new_feature_extra.py::test_get_dict": "PASSED",
+            "tests/test_new_feature_extra.py::test_get_dict_error": "PASSED",
+            "tests/test_new_feature_extra.py::test_get_bytes_error": "PASSED",
+            "tests/test_new_feature_extra.py::test_get_date_invalid_second_arg": "PASSED"
+          },
+          "passed_count": 7,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_get_bytes_and_bytearray",
+            "test_get_time_tz",
+            "test_get_date_time_tz",
+            "test_get_dict",
+            "test_get_dict_error",
+            "test_get_bytes_error",
+            "test_get_date_invalid_second_arg"
+          ],
+          "matched": [
+            [
+              "test_get_bytes_and_bytearray",
+              "tests/test_new_feature_extra.py::test_get_bytes_and_bytearray",
+              "PASSED"
+            ],
+            [
+              "test_get_time_tz",
+              "tests/test_new_feature_extra.py::test_get_time_tz",
+              "PASSED"
+            ],
+            [
+              "test_get_date_time_tz",
+              "tests/test_new_feature_extra.py::test_get_date_time_tz",
+              "PASSED"
+            ],
+            [
+              "test_get_dict",
+              "tests/test_new_feature_extra.py::test_get_dict",
+              "PASSED"
+            ],
+            [
+              "test_get_dict_error",
+              "tests/test_new_feature_extra.py::test_get_dict_error",
+              "PASSED"
+            ],
+            [
+              "test_get_bytes_error",
+              "tests/test_new_feature_extra.py::test_get_bytes_error",
+              "PASSED"
+            ],
+            [
+              "test_get_date_invalid_second_arg",
+              "tests/test_new_feature_extra.py::test_get_date_invalid_second_arg",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 80e5947 Refactored Finnish Locale (#1031)\nRemoving arrow.egg-info/\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose --no-cov tests/test_new_feature_extra.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 7 items\n\ntests/test_new_feature_extra.py::test_get_bytes_and_bytearray PASSED     [ 14%]\ntests/test_new_feature_extra.py::test_get_time_tz PASSED                 [ 28%]\ntests/test_new_feature_extra.py::test_get_date_time_tz PASSED            [ 42%]\ntests/test_new_feature_extra.py::test_get_dict PASSED                    [ 57%]\ntests/test_new_feature_extra.py::test_get_dict_error PASSED              [ 71%]\ntests/test_new_feature_extra.py::test_get_bytes_error PASSED             [ 85%]\ntests/test_new_feature_extra.py::test_get_date_invalid_second_arg PASSED [100%]\n\n============================== 7 passed in 0.02s ===============================\nTest execution completed!\nHEAD is now at 80e5947 Refactored Finnish Locale (#1031)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_new_feature_extra.py\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 3,
+      "expected_tests": [
+        "test_return_original_default",
+        "test_return_original_true_no_args",
+        "test_return_original_true_one_arg",
+        "test_return_original_true_multiple_args",
+        "test_return_original_true_two_args",
+        "test_return_original_false"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_default": "PASSED",
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_false": "FAILED",
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_multiple_args": "FAILED",
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_no_args": "FAILED",
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_one_arg": "FAILED",
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_two_args": "FAILED"
+          },
+          "passed_count": 1,
+          "failed_count": 5,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_return_original_default",
+            "test_return_original_true_no_args",
+            "test_return_original_true_one_arg",
+            "test_return_original_true_multiple_args",
+            "test_return_original_true_two_args",
+            "test_return_original_false"
+          ],
+          "matched": [
+            [
+              "test_return_original_default",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_default",
+              "PASSED"
+            ],
+            [
+              "test_return_original_true_no_args",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_no_args",
+              "FAILED"
+            ],
+            [
+              "test_return_original_true_one_arg",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_one_arg",
+              "FAILED"
+            ],
+            [
+              "test_return_original_true_multiple_args",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_multiple_args",
+              "FAILED"
+            ],
+            [
+              "test_return_original_true_two_args",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_two_args",
+              "FAILED"
+            ],
+            [
+              "test_return_original_false",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_false",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "collecting ... collected 6 items\n\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_default PASSED [ 16%]\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_false FAILED [ 33%]\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_multiple_args FAILED [ 50%]\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_no_args FAILED [ 66%]\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_one_arg FAILED [ 83%]\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_two_args FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_false - TypeError: Arrow.__init__() missing 2 required positional arguments: 'month' and 'day'\nFAILED tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_multiple_args - TypeError: cannot unpack non-iterable Arrow object\nFAILED tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_no_args - TypeError: Arrow.__init__() missing 3 required positional arguments: 'year', 'month', and 'day'\nFAILED tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_one_arg - TypeError: Arrow.__init__() missing 2 required positional arguments: 'month' and 'day'\nFAILED tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_two_args - TypeError: Arrow.__init__() missing 1 required positional argument: 'day'\n========================= 5 failed, 1 passed in 0.01s ==========================\nHEAD is now at 80e5947 Refactored Finnish Locale (#1031)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_factory_return_original.py\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_default": "PASSED",
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_false": "PASSED",
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_multiple_args": "PASSED",
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_no_args": "PASSED",
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_one_arg": "PASSED",
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_two_args": "PASSED"
+          },
+          "passed_count": 6,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_return_original_default",
+            "test_return_original_true_no_args",
+            "test_return_original_true_one_arg",
+            "test_return_original_true_multiple_args",
+            "test_return_original_true_two_args",
+            "test_return_original_false"
+          ],
+          "matched": [
+            [
+              "test_return_original_default",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_default",
+              "PASSED"
+            ],
+            [
+              "test_return_original_true_no_args",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_no_args",
+              "PASSED"
+            ],
+            [
+              "test_return_original_true_one_arg",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_one_arg",
+              "PASSED"
+            ],
+            [
+              "test_return_original_true_multiple_args",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_multiple_args",
+              "PASSED"
+            ],
+            [
+              "test_return_original_true_two_args",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_two_args",
+              "PASSED"
+            ],
+            [
+              "test_return_original_false",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_false",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 80e5947 Refactored Finnish Locale (#1031)\nRemoving arrow.egg-info/\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose --no-cov tests/test_factory_return_original.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 6 items\n\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_default PASSED [ 16%]\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_false PASSED [ 33%]\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_multiple_args PASSED [ 50%]\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_no_args PASSED [ 66%]\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_one_arg PASSED [ 83%]\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_two_args PASSED [100%]\n\n============================== 6 passed in 0.01s ===============================\nTest execution completed!\nHEAD is now at 80e5947 Refactored Finnish Locale (#1031)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_factory_return_original.py\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    },
+    {
+      "feature_id": 4,
+      "expected_tests": [
+        "test_get_datetime_naive_with_source_tz",
+        "test_get_datetime_naive_with_source_tz_and_tzinfo",
+        "test_get_date_with_source_tz",
+        "test_get_datetime_aware_with_source_tz",
+        "test_get_string_with_source_tz",
+        "test_get_arg2_datetime_with_source_tz",
+        "test_get_time_with_source_tz"
+      ],
+      "noop": {
+        "exit_code": 1,
+        "parsed": {
+          "statuses": {
+            "tests/test_factory.py::TestGet::test_no_args": "PASSED",
+            "tests/test_factory.py::TestGet::test_timestamp_one_arg_no_arg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_none": "PASSED",
+            "tests/test_factory.py::TestGet::test_struct_time": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_timestamp": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_expanded_timestamp": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_timestamp_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_arrow": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_datetime": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_date": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_dateparser_datetime": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_tzinfo_string": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_normalize_whitespace": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_datetime_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_arrow_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_date_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_calendar_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_calendar": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_bool": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_tz_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_tz_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_twitter_format": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_list": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_unicode_unicode": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_args_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_args": "PASSED",
+            "tests/test_factory.py::TestGet::test_full_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_tzinfo_string_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_insufficient_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale_kwarg_only": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestUtcNow::test_utcnow": "PASSED",
+            "tests/test_factory.py::TestNow::test_no_tz": "PASSED",
+            "tests/test_factory.py::TestNow::test_tzinfo": "PASSED",
+            "tests/test_factory.py::TestNow::test_tz_str": "PASSED",
+            "tests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz": "FAILED",
+            "tests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz_and_tzinfo": "FAILED",
+            "tests/test_factory.py::TestSourceTz::test_get_date_with_source_tz": "FAILED",
+            "tests/test_factory.py::TestSourceTz::test_get_datetime_aware_with_source_tz": "FAILED",
+            "tests/test_factory.py::TestSourceTz::test_get_string_with_source_tz": "FAILED",
+            "tests/test_factory.py::TestSourceTz::test_get_arg2_datetime_with_source_tz": "FAILED",
+            "tests/test_factory.py::TestSourceTz::test_get_time_with_source_tz": "FAILED"
+          },
+          "passed_count": 48,
+          "failed_count": 7,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_get_datetime_naive_with_source_tz",
+            "test_get_datetime_naive_with_source_tz_and_tzinfo",
+            "test_get_date_with_source_tz",
+            "test_get_datetime_aware_with_source_tz",
+            "test_get_string_with_source_tz",
+            "test_get_arg2_datetime_with_source_tz",
+            "test_get_time_with_source_tz"
+          ],
+          "matched": [
+            [
+              "test_get_datetime_naive_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz",
+              "FAILED"
+            ],
+            [
+              "test_get_datetime_naive_with_source_tz_and_tzinfo",
+              "tests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz_and_tzinfo",
+              "FAILED"
+            ],
+            [
+              "test_get_date_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_date_with_source_tz",
+              "FAILED"
+            ],
+            [
+              "test_get_datetime_aware_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_datetime_aware_with_source_tz",
+              "FAILED"
+            ],
+            [
+              "test_get_string_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_string_with_source_tz",
+              "FAILED"
+            ],
+            [
+              "test_get_arg2_datetime_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_arg2_datetime_with_source_tz",
+              "FAILED"
+            ],
+            [
+              "test_get_time_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_time_with_source_tz",
+              "FAILED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": false
+        },
+        "output_tail": "t_date_with_source_tz FAILED [ 92%]\ntests/test_factory.py::TestSourceTz::test_get_datetime_aware_with_source_tz FAILED [ 94%]\ntests/test_factory.py::TestSourceTz::test_get_string_with_source_tz FAILED [ 96%]\ntests/test_factory.py::TestSourceTz::test_get_arg2_datetime_with_source_tz FAILED [ 98%]\ntests/test_factory.py::TestSourceTz::test_get_time_with_source_tz FAILED [100%]\n\n=========================== short test summary info ============================\nFAILED tests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz - TypeError: Arrow.__init__() missing 2 required positional arguments: 'month' and 'day'\nFAILED tests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz_and_tzinfo - TypeError: Arrow.__init__() missing 2 required positional arguments: 'month' and 'day'\nFAILED tests/test_factory.py::TestSourceTz::test_get_date_with_source_tz - TypeError: Arrow.__init__() missing 2 required positional arguments: 'month' and 'day'\nFAILED tests/test_factory.py::TestSourceTz::test_get_datetime_aware_with_source_tz - TypeError: Arrow.__init__() missing 2 required positional arguments: 'month' and 'day'\nFAILED tests/test_factory.py::TestSourceTz::test_get_string_with_source_tz - TypeError: Arrow.__init__() missing 2 required positional arguments: 'month' and 'day'\nFAILED tests/test_factory.py::TestSourceTz::test_get_arg2_datetime_with_source_tz - TypeError: Arrow.__init__() missing 1 required positional argument: 'day'\nFAILED tests/test_factory.py::TestSourceTz::test_get_time_with_source_tz - TypeError: Arrow.__init__() missing 2 required positional arguments: 'month' and 'day'\n========================= 7 failed, 48 passed in 0.33s =========================\nHEAD is now at 80e5947 Refactored Finnish Locale (#1031)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\n/patches/tests.patch:17: trailing whitespace.\n        \n/patches/tests.patch:66: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n",
+        "noop_is_valid": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "parsed": {
+          "statuses": {
+            "tests/test_factory.py::TestGet::test_no_args": "PASSED",
+            "tests/test_factory.py::TestGet::test_timestamp_one_arg_no_arg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_none": "PASSED",
+            "tests/test_factory.py::TestGet::test_struct_time": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_timestamp": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_expanded_timestamp": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_timestamp_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_arrow": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_datetime": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_date": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_dateparser_datetime": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_tzinfo_string": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_normalize_whitespace": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_datetime_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_arrow_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_date_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_calendar_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_calendar": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_bool": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_tz_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_tz_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_twitter_format": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_list": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_unicode_unicode": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_args_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_args": "PASSED",
+            "tests/test_factory.py::TestGet::test_full_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_tzinfo_string_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_insufficient_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale_kwarg_only": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestUtcNow::test_utcnow": "PASSED",
+            "tests/test_factory.py::TestNow::test_no_tz": "PASSED",
+            "tests/test_factory.py::TestNow::test_tzinfo": "PASSED",
+            "tests/test_factory.py::TestNow::test_tz_str": "PASSED",
+            "tests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz": "PASSED",
+            "tests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz_and_tzinfo": "PASSED",
+            "tests/test_factory.py::TestSourceTz::test_get_date_with_source_tz": "PASSED",
+            "tests/test_factory.py::TestSourceTz::test_get_datetime_aware_with_source_tz": "PASSED",
+            "tests/test_factory.py::TestSourceTz::test_get_string_with_source_tz": "PASSED",
+            "tests/test_factory.py::TestSourceTz::test_get_arg2_datetime_with_source_tz": "PASSED",
+            "tests/test_factory.py::TestSourceTz::test_get_time_with_source_tz": "PASSED"
+          },
+          "passed_count": 55,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_get_datetime_naive_with_source_tz",
+            "test_get_datetime_naive_with_source_tz_and_tzinfo",
+            "test_get_date_with_source_tz",
+            "test_get_datetime_aware_with_source_tz",
+            "test_get_string_with_source_tz",
+            "test_get_arg2_datetime_with_source_tz",
+            "test_get_time_with_source_tz"
+          ],
+          "matched": [
+            [
+              "test_get_datetime_naive_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz",
+              "PASSED"
+            ],
+            [
+              "test_get_datetime_naive_with_source_tz_and_tzinfo",
+              "tests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz_and_tzinfo",
+              "PASSED"
+            ],
+            [
+              "test_get_date_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_date_with_source_tz",
+              "PASSED"
+            ],
+            [
+              "test_get_datetime_aware_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_datetime_aware_with_source_tz",
+              "PASSED"
+            ],
+            [
+              "test_get_string_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_string_with_source_tz",
+              "PASSED"
+            ],
+            [
+              "test_get_arg2_datetime_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_arg2_datetime_with_source_tz",
+              "PASSED"
+            ],
+            [
+              "test_get_time_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_time_with_source_tz",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "_with_tzinfo PASSED       [ 65%]\ntests/test_factory.py::TestGet::test_three_args PASSED                   [ 67%]\ntests/test_factory.py::TestGet::test_full_kwargs PASSED                  [ 69%]\ntests/test_factory.py::TestGet::test_three_kwargs PASSED                 [ 70%]\ntests/test_factory.py::TestGet::test_tzinfo_string_kwargs PASSED         [ 72%]\ntests/test_factory.py::TestGet::test_insufficient_kwargs PASSED          [ 74%]\ntests/test_factory.py::TestGet::test_locale PASSED                       [ 76%]\ntests/test_factory.py::TestGet::test_locale_kwarg_only PASSED            [ 78%]\ntests/test_factory.py::TestGet::test_locale_with_tzinfo PASSED           [ 80%]\ntests/test_factory.py::TestUtcNow::test_utcnow PASSED                    [ 81%]\ntests/test_factory.py::TestNow::test_no_tz PASSED                        [ 83%]\ntests/test_factory.py::TestNow::test_tzinfo PASSED                       [ 85%]\ntests/test_factory.py::TestNow::test_tz_str PASSED                       [ 87%]\ntests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz PASSED [ 89%]\ntests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz_and_tzinfo PASSED [ 90%]\ntests/test_factory.py::TestSourceTz::test_get_date_with_source_tz PASSED [ 92%]\ntests/test_factory.py::TestSourceTz::test_get_datetime_aware_with_source_tz PASSED [ 94%]\ntests/test_factory.py::TestSourceTz::test_get_string_with_source_tz PASSED [ 96%]\ntests/test_factory.py::TestSourceTz::test_get_arg2_datetime_with_source_tz PASSED [ 98%]\ntests/test_factory.py::TestSourceTz::test_get_time_with_source_tz PASSED [100%]\n\n============================== 55 passed in 0.33s ==============================\nTest execution completed!\nHEAD is now at 80e5947 Refactored Finnish Locale (#1031)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\n/patches/tests.patch:17: trailing whitespace.\n        \n/patches/tests.patch:66: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n",
+        "oracle_is_valid": true
+      },
+      "verdict": true
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "arrow/factory.py"
+      ],
+      "output_tail": "DEFAULT_LOCALE\nfrom arrow.util import is_timestamp, iso_to_gregorian\n\n\nclass ArrowFactory:\n    \"\"\"A factory for generating :class:`Arrow <arrow.arrow.Arrow>` objects.\n\n    :param type: (optional) the :class:`Arrow <arrow.arrow.Arrow>`-based class to construct from.\n        Defaults to :class:`Arrow <arrow.arrow.Arrow>`.\n\n    \"\"\"\n\n    type: Type[Arrow]\n\n    def __init__(self, type: Type[Arrow] = Arrow) -> None:\n        self.type = type\n\n    @overload\n    def get(\n        self,\n        *,\n        locale: str = DEFAULT_LOCALE,\n        tzinfo: Optional[TZ_EXPR] = None,\n        normalize_whitespace: bool = False,\n    ) -> Arrow:\n        ...  # pragma: no cover\n\n    @overload\n    def get(\n        self,\n        __obj: Union[\n            Arrow,\n            datetime,\n            date,\n            struct_time,\n            dt_tzinfo,\n--\n        if arg_count == 1:\n            arg = args[0]\n<<<<<<< HEAD\n            if isinstance(arg, (bytes, bytearray)): arg = arg.decode(\"utf-8\")\n            if isinstance(arg, time): return self.now(tz).replace(hour=arg.hour, minute=arg.minute, second=arg.second, microsecond=arg.microsecond)\n            if isinstance(arg, dict): return self.type(**arg)\n=======\n            if isinstance(arg, Decimal):\n                arg = float(arg)\n>>>>>>> __f1\n\n            # (None) -> raises an exception\n            if arg is None:\n                raise TypeError(\"Cannot parse argument of type None.\")\n\n            # try (int, float) -> from timestamp @ tzinfo\n            elif not isinstance(arg, str) and is_timestamp(arg):\n                if tz is None:\n                    # set to UTC by default\n                    tz = dateutil_tz.tzutc()\n                return self.type.fromtimestamp(arg, tzinfo=tz)\n\n            # (Arrow) -> from the object's datetime @ tzinfo\n            elif isinstance(arg, Arrow):\n                return self.type.fromdatetime(arg.datetime, tzinfo=tz)\n\n            # (datetime) -> from datetime @ tzinfo\n            elif isinstance(arg, datetime):\n                return self.type.fromdatetime(arg, tzinfo=tz)\n\n            # (date) -> from date @ tzinfo\n            elif isinstance(arg, date):\n                return self.type.fromdate(arg, tzinfo=tz)\n\n            # (tzinfo) -> now @ tzinfo\n            elif isinstance(arg, dt_tzinfo):\n                return self.type.now(tzinfo=arg)\n\n            # (str) -> parse @ tzinfo\n            elif isinstance(arg, str):\n                dt = parser.DateTimeParser(locale).parse_iso(arg, normalize_whitespace)\n                return self.type.fromdatetime(dt, tzinfo=tz)\n\n            # (struct_time) -> from struct_time\n            elif isinstance(arg, struct_time):\n                return self.type.utcfromtimestamp(calendar.timegm(arg))\n\n            # (iso calendar) -> convert then from date @ tzinfo\n            elif isinstance(arg, tuple) and len(arg) == 3:\n                d = iso_to_gregorian(*arg)\n                return self.type.fromdate(d, tzinfo=tz)\n\n            else:\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "arrow/factory.py"
+      ],
+      "output_tail": "BASE_SHA=80e5947de29b49c52c84c7bce9dedbf5532606fa\nMERGE_CONFLICT\n--- CONFLICT_FILE: arrow/factory.py ---\n\n        if arg_count == 1:\n<<<<<<< HEAD\n            arg = original = args[0]\n=======\n            arg = args[0]\n            if isinstance(arg, Decimal):\n                arg = float(arg)\n>>>>>>> __f1\n\n            # (None) -> raises an exception\n            if arg is None:\n                raise TypeError(\"Cannot parse argument of type None.\")\n\n            # try (int, float) -> from timestamp @ tzinfo\n            elif not isinstance(arg, str) and is_timestamp(arg):\n                if tz is None:\n                    # set to UTC by default\n                    tz = dateutil_tz.tzutc()\n                return self._make_ret(self.type.fromtimestamp(arg, tzinfo=tz), return_original, original)\n\n            # (Arrow) -> from the object's datetime @ tzinfo\n            elif isinstance(arg, Arrow):\n                return self._make_ret(self.type.fromdatetime(arg.datetime, tzinfo=tz), return_original, original)\n\n            # (datetime) -> from datetime @ tzinfo\n            elif isinstance(arg, datetime):\n                return self._make_ret(self.type.fromdatetime(arg, tzinfo=tz), return_original, original)\n\n            # (date) -> from date @ tzinfo\n            elif isinstance(arg, date):\n                return self._make_ret(self.type.fromdate(arg, tzinfo=tz), return_original, original)\n\n            # (tzinfo) -> now @ tzinfo\n            elif isinstance(arg, dt_tzinfo):\n                return self._make_ret(self.type.now(tzinfo=arg), return_original, original)\n\n            # (str) -> parse @ tzinfo\n            elif isinstance(arg, str):\n                dt = parser.DateTimeParser(locale).parse_iso(arg, normalize_whitespace)\n                return self._make_ret(self.type.fromdatetime(dt, tzinfo=tz), return_original, original)\n\n            # (struct_time) -> from struct_time\n            elif isinstance(arg, struct_time):\n                return self._make_ret(self.type.utcfromtimestamp(calendar.timegm(arg)), return_original, original)\n\n            # (iso calendar) -> convert then from date @ tzinfo\n            elif isinstance(arg, tuple) and len(arg) == 3:\n                d = iso_to_gregorian(*arg)\n                return self._make_ret(self.type.fromdate(d, tzinfo=tz), return_original, original)\n\n            else:\n                raise TypeError(f\"Cannot parse single argument of type {type(arg)!r}.\")\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "has_conflict": false,
+      "conflicted_files": [],
+      "output_tail": "BASE_SHA=80e5947de29b49c52c84c7bce9dedbf5532606fa\nMERGE_CLEAN\n"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "arrow/factory.py"
+      ],
+      "output_tail": "BASE_SHA=80e5947de29b49c52c84c7bce9dedbf5532606fa\nMERGE_CONFLICT\n--- CONFLICT_FILE: arrow/factory.py ---\n\n        if arg_count == 1:\n<<<<<<< HEAD\n            arg = original = args[0]\n=======\n            arg = args[0]\n            if isinstance(arg, (bytes, bytearray)): arg = arg.decode(\"utf-8\")\n            if isinstance(arg, time): return self.now(tz).replace(hour=arg.hour, minute=arg.minute, second=arg.second, microsecond=arg.microsecond)\n            if isinstance(arg, dict): return self.type(**arg)\n>>>>>>> __f1\n\n            # (None) -> raises an exception\n            if arg is None:\n                raise TypeError(\"Cannot parse argument of type None.\")\n\n            # try (int, float) -> from timestamp @ tzinfo\n            elif not isinstance(arg, str) and is_timestamp(arg):\n                if tz is None:\n                    # set to UTC by default\n                    tz = dateutil_tz.tzutc()\n                return self._make_ret(self.type.fromtimestamp(arg, tzinfo=tz), return_original, original)\n\n            # (Arrow) -> from the object's datetime @ tzinfo\n            elif isinstance(arg, Arrow):\n                return self._make_ret(self.type.fromdatetime(arg.datetime, tzinfo=tz), return_original, original)\n\n            # (datetime) -> from datetime @ tzinfo\n            elif isinstance(arg, datetime):\n                return self._make_ret(self.type.fromdatetime(arg, tzinfo=tz), return_original, original)\n\n            # (date) -> from date @ tzinfo\n            elif isinstance(arg, date):\n                return self._make_ret(self.type.fromdate(arg, tzinfo=tz), return_original, original)\n\n            # (tzinfo) -> now @ tzinfo\n            elif isinstance(arg, dt_tzinfo):\n                return self._make_ret(self.type.now(tzinfo=arg), return_original, original)\n\n            # (str) -> parse @ tzinfo\n            elif isinstance(arg, str):\n                dt = parser.DateTimeParser(locale).parse_iso(arg, normalize_whitespace)\n                return self._make_ret(self.type.fromdatetime(dt, tzinfo=tz), return_original, original)\n\n            # (struct_time) -> from struct_time\n            elif isinstance(arg, struct_time):\n                return self._make_ret(self.type.utcfromtimestamp(calendar.timegm(arg)), return_original, original)\n\n            # (iso calendar) -> convert then from date @ tzinfo\n            elif isinstance(arg, tuple) and len(arg) == 3:\n                d = iso_to_gregorian(*arg)\n                return self._make_ret(self.type.fromdate(d, tzinfo=tz), return_original, original)\n\n            else:\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "arrow/factory.py"
+      ],
+      "output_tail": "BASE_SHA=80e5947de29b49c52c84c7bce9dedbf5532606fa\nMERGE_CONFLICT\n--- CONFLICT_FILE: arrow/factory.py ---\nimport calendar\nfrom datetime import date, datetime, time\n<<<<<<< HEAD\nfrom datetime import tzinfo as dt_tzinfo\n=======\nfrom datetime import tzinfo as dt_tzinfo  # Modified\n>>>>>>> __f1\nfrom time import struct_time\nfrom typing import Any, List, Optional, Tuple, Type, Union, overload\n\nfrom dateutil import tz as dateutil_tz\n\nfrom arrow import parser\nfrom arrow.arrow import TZ_EXPR, Arrow\nfrom arrow.constants import DEFAULT_LOCALE\nfrom arrow.util import is_timestamp, iso_to_gregorian\n\n\nclass ArrowFactory:\n    \"\"\"A factory for generating :class:`Arrow <arrow.arrow.Arrow>` objects.\n\n    :param type: (optional) the :class:`Arrow <arrow.arrow.Arrow>`-based class to construct from.\n        Defaults to :class:`Arrow <arrow.arrow.Arrow>`.\n\n    \"\"\"\n\n    type: Type[Arrow]\n\n    def __init__(self, type: Type[Arrow] = Arrow) -> None:\n        self.type = type\n\n    @overload\n    def get(\n        self,\n        *,\n        locale: str = DEFAULT_LOCALE,\n        tzinfo: Optional[TZ_EXPR] = None,\n        normalize_whitespace: bool = False,\n        source_tz: Optional[TZ_EXPR] = None,\n    ) -> Arrow:\n        ...  # pragma: no cover\n\n    @overload\n    def get(\n        self,\n        __obj: Union[\n            Arrow,\n            datetime,\n            date,\n            struct_time,\n            dt_tzinfo,\n            int,\n            float,\n--- END_FILE ---\n"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "has_conflict": true,
+      "conflicted_files": [
+        "arrow/factory.py"
+      ],
+      "output_tail": " int, int],\n        ],\n        *,\n        locale: str = DEFAULT_LOCALE,\n        tzinfo: Optional[TZ_EXPR] = None,\n        normalize_whitespace: bool = False,\n<<<<<<< HEAD\n        source_tz: Optional[TZ_EXPR] = None,\n    ) -> Arrow:\n=======\n        return_original: bool = False,\n    ) -> Union[Arrow, Tuple[Arrow, Any]]:\n>>>>>>> __f1\n        ...  # pragma: no cover\n\n    @overload\n    def get(\n        self,\n        __arg1: Union[datetime, date],\n        __arg2: TZ_EXPR,\n        *,\n        locale: str = DEFAULT_LOCALE,\n        tzinfo: Optional[TZ_EXPR] = None,\n        normalize_whitespace: bool = False,\n<<<<<<< HEAD\n        source_tz: Optional[TZ_EXPR] = None,\n    ) -> Arrow:\n=======\n        return_original: bool = False,\n    ) -> Union[Arrow, Tuple[Arrow, Any]]:\n>>>>>>> __f1\n        ...  # pragma: no cover\n\n    @overload\n    def get(\n        self,\n        __arg1: str,\n        __arg2: Union[str, List[str]],\n        *,\n        locale: str = DEFAULT_LOCALE,\n        tzinfo: Optional[TZ_EXPR] = None,\n        normalize_whitespace: bool = False,\n<<<<<<< HEAD\n        source_tz: Optional[TZ_EXPR] = None,\n    ) -> Arrow:\n=======\n        return_original: bool = False,\n    ) -> Union[Arrow, Tuple[Arrow, Any]]:\n>>>>>>> __f1\n        ...  # pragma: no cover\n\n    def get(self, *args: Any, **kwargs: Any) -> Union[Arrow, Tuple[Arrow, Any]]:\n        \"\"\"Returns an :class:`Arrow <arrow.arrow.Arrow>` object based on flexible inputs.\n\n        :param locale: (optional) a ``str`` specifying a locale for the parser. Defaults to 'en-us'.\n        :param tzinfo: (optional) a :ref:`timezone expression <tz-expr>` or tzinfo object.\n            Replaces the timezone unless using an input form that is explicitly UTC or specifies\n            the timezone in a positional argument. Defaults to UTC.\n        :param normalize_whitespace: (optional) a ``bool`` specifying whether or not to normalize\n            redundant whitespace (spaces, tabs, and newlines) in a datetime string before parsing.\n            Defaults to false.\n\n        Usage::\n\n            >>> import arrow\n\n        **No inputs** to get current UTC time::\n\n            >>> arrow.get()\n            <Arrow [2013-05-08T05:51:43.316458+00:00]>\n\n        **One** :class:`Arrow <arrow.arrow.Arrow>` object, to get a copy.\n\n            >>> arw = arrow.utcnow()\n            >>> arrow.get(arw)\n            <Arrow [2013-10-23T15:21:54.354846+00:00]>\n\n        **One** ``float`` or ``int``, convertible to a floating-point timestamp, to get\n        that timestamp in UTC::\n\n            >>> arrow.get(1367992474.293378)\n            <Arrow [2013-05-08T05:54:34.293378+00:00]>\n\n            >>> arrow.get(1367992474)\n            <Arrow [2013-05-08T05:54:34+00:00]>\n\n        **One** ISO 8601-formatted ``str``, to parse it::\n\n            >>> arrow.get('2013-09-29T01:26:43.830580')\n            <Arrow [2013-09-29T01:26:43.830580+00:00]>\n\n        **One** ISO 8601-formatted ``str``, in basic format, to parse it::\n\n--\n        \"\"\"\n\n<<<<<<< HEAD\n--- END_FILE ---\n"
+    }
+  ],
+  "combined": {
+    "verified": true,
+    "per_feature": {
+      "1": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_one_arg_decimal",
+          "test_two_args_datetime_tzinfo"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_factory.py::TestGet::test_no_args": "PASSED",
+            "tests/test_factory.py::TestGet::test_timestamp_one_arg_no_arg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_none": "PASSED",
+            "tests/test_factory.py::TestGet::test_struct_time": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_timestamp": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_expanded_timestamp": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_timestamp_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_arrow": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_datetime": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_date": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_dateparser_datetime": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_tzinfo_string": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_normalize_whitespace": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_datetime_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_arrow_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_date_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_calendar_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_calendar": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_bool": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_decimal": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_tz_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_tz_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_twitter_format": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_list": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_unicode_unicode": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_args_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_args": "PASSED",
+            "tests/test_factory.py::TestGet::test_full_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_tzinfo_string_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_insufficient_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale_kwarg_only": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestUtcNow::test_utcnow": "PASSED",
+            "tests/test_factory.py::TestNow::test_no_tz": "PASSED",
+            "tests/test_factory.py::TestNow::test_tzinfo": "PASSED",
+            "tests/test_factory.py::TestNow::test_tz_str": "PASSED"
+          },
+          "passed_count": 49,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_one_arg_decimal",
+            "test_two_args_datetime_tzinfo"
+          ],
+          "matched": [
+            [
+              "test_one_arg_decimal",
+              "tests/test_factory.py::TestGet::test_one_arg_decimal",
+              "PASSED"
+            ],
+            [
+              "test_two_args_datetime_tzinfo",
+              "tests/test_factory.py::TestGet::test_two_args_datetime_tzinfo",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "stGet::test_two_args_str_list PASSED            [ 69%]\ntests/test_factory.py::TestGet::test_two_args_unicode_unicode PASSED     [ 71%]\ntests/test_factory.py::TestGet::test_two_args_other PASSED               [ 73%]\ntests/test_factory.py::TestGet::test_three_args_with_tzinfo PASSED       [ 75%]\ntests/test_factory.py::TestGet::test_three_args PASSED                   [ 77%]\ntests/test_factory.py::TestGet::test_full_kwargs PASSED                  [ 79%]\ntests/test_factory.py::TestGet::test_three_kwargs PASSED                 [ 81%]\ntests/test_factory.py::TestGet::test_tzinfo_string_kwargs PASSED         [ 83%]\ntests/test_factory.py::TestGet::test_insufficient_kwargs PASSED          [ 85%]\ntests/test_factory.py::TestGet::test_locale PASSED                       [ 87%]\ntests/test_factory.py::TestGet::test_locale_kwarg_only PASSED            [ 89%]\ntests/test_factory.py::TestGet::test_locale_with_tzinfo PASSED           [ 91%]\ntests/test_factory.py::TestUtcNow::test_utcnow PASSED                    [ 93%]\ntests/test_factory.py::TestNow::test_no_tz PASSED                        [ 95%]\ntests/test_factory.py::TestNow::test_tzinfo PASSED                       [ 97%]\ntests/test_factory.py::TestNow::test_tz_str PASSED                       [100%]\n\n============================== 49 passed in 0.31s ==============================\nTest execution completed!\nHEAD is now at 80e5947 Refactored Finnish Locale (#1031)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\n"
+      },
+      "2": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_get_bytes_and_bytearray",
+          "test_get_time_tz",
+          "test_get_date_time_tz",
+          "test_get_dict",
+          "test_get_dict_error",
+          "test_get_bytes_error",
+          "test_get_date_invalid_second_arg"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_new_feature_extra.py::test_get_bytes_and_bytearray": "PASSED",
+            "tests/test_new_feature_extra.py::test_get_time_tz": "PASSED",
+            "tests/test_new_feature_extra.py::test_get_date_time_tz": "PASSED",
+            "tests/test_new_feature_extra.py::test_get_dict": "PASSED",
+            "tests/test_new_feature_extra.py::test_get_dict_error": "PASSED",
+            "tests/test_new_feature_extra.py::test_get_bytes_error": "PASSED",
+            "tests/test_new_feature_extra.py::test_get_date_invalid_second_arg": "PASSED"
+          },
+          "passed_count": 7,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_get_bytes_and_bytearray",
+            "test_get_time_tz",
+            "test_get_date_time_tz",
+            "test_get_dict",
+            "test_get_dict_error",
+            "test_get_bytes_error",
+            "test_get_date_invalid_second_arg"
+          ],
+          "matched": [
+            [
+              "test_get_bytes_and_bytearray",
+              "tests/test_new_feature_extra.py::test_get_bytes_and_bytearray",
+              "PASSED"
+            ],
+            [
+              "test_get_time_tz",
+              "tests/test_new_feature_extra.py::test_get_time_tz",
+              "PASSED"
+            ],
+            [
+              "test_get_date_time_tz",
+              "tests/test_new_feature_extra.py::test_get_date_time_tz",
+              "PASSED"
+            ],
+            [
+              "test_get_dict",
+              "tests/test_new_feature_extra.py::test_get_dict",
+              "PASSED"
+            ],
+            [
+              "test_get_dict_error",
+              "tests/test_new_feature_extra.py::test_get_dict_error",
+              "PASSED"
+            ],
+            [
+              "test_get_bytes_error",
+              "tests/test_new_feature_extra.py::test_get_bytes_error",
+              "PASSED"
+            ],
+            [
+              "test_get_date_invalid_second_arg",
+              "tests/test_new_feature_extra.py::test_get_date_invalid_second_arg",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "HEAD is now at 80e5947 Refactored Finnish Locale (#1031)\nApplying feature patch: combined.patch\nApplying test patch: feature2_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose --no-cov tests/test_new_feature_extra.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 7 items\n\ntests/test_new_feature_extra.py::test_get_bytes_and_bytearray PASSED     [ 14%]\ntests/test_new_feature_extra.py::test_get_time_tz PASSED                 [ 28%]\ntests/test_new_feature_extra.py::test_get_date_time_tz PASSED            [ 42%]\ntests/test_new_feature_extra.py::test_get_dict PASSED                    [ 57%]\ntests/test_new_feature_extra.py::test_get_dict_error PASSED              [ 71%]\ntests/test_new_feature_extra.py::test_get_bytes_error PASSED             [ 85%]\ntests/test_new_feature_extra.py::test_get_date_invalid_second_arg PASSED [100%]\n\n============================== 7 passed in 0.02s ===============================\nTest execution completed!\nHEAD is now at 80e5947 Refactored Finnish Locale (#1031)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_new_feature_extra.py\n"
+      },
+      "3": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_return_original_default",
+          "test_return_original_true_no_args",
+          "test_return_original_true_one_arg",
+          "test_return_original_true_multiple_args",
+          "test_return_original_true_two_args",
+          "test_return_original_false"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_default": "PASSED",
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_false": "PASSED",
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_multiple_args": "PASSED",
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_no_args": "PASSED",
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_one_arg": "PASSED",
+            "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_two_args": "PASSED"
+          },
+          "passed_count": 6,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_return_original_default",
+            "test_return_original_true_no_args",
+            "test_return_original_true_one_arg",
+            "test_return_original_true_multiple_args",
+            "test_return_original_true_two_args",
+            "test_return_original_false"
+          ],
+          "matched": [
+            [
+              "test_return_original_default",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_default",
+              "PASSED"
+            ],
+            [
+              "test_return_original_true_no_args",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_no_args",
+              "PASSED"
+            ],
+            [
+              "test_return_original_true_one_arg",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_one_arg",
+              "PASSED"
+            ],
+            [
+              "test_return_original_true_multiple_args",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_multiple_args",
+              "PASSED"
+            ],
+            [
+              "test_return_original_true_two_args",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_two_args",
+              "PASSED"
+            ],
+            [
+              "test_return_original_false",
+              "tests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_false",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "h: feature3_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose --no-cov tests/test_factory_return_original.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 6 items\n\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_default PASSED [ 16%]\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_false PASSED [ 33%]\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_multiple_args PASSED [ 50%]\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_no_args PASSED [ 66%]\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_one_arg PASSED [ 83%]\ntests/test_factory_return_original.py::TestFactoryReturnOriginal::test_return_original_true_two_args PASSED [100%]\n\n============================== 6 passed in 0.01s ===============================\nTest execution completed!\nHEAD is now at 80e5947 Refactored Finnish Locale (#1031)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_factory_return_original.py\n"
+      },
+      "4": {
+        "passed": true,
+        "exit_code": 0,
+        "collection_error": false,
+        "expected": [
+          "test_get_datetime_naive_with_source_tz",
+          "test_get_datetime_naive_with_source_tz_and_tzinfo",
+          "test_get_date_with_source_tz",
+          "test_get_datetime_aware_with_source_tz",
+          "test_get_string_with_source_tz",
+          "test_get_arg2_datetime_with_source_tz",
+          "test_get_time_with_source_tz"
+        ],
+        "parsed": {
+          "statuses": {
+            "tests/test_factory.py::TestGet::test_no_args": "PASSED",
+            "tests/test_factory.py::TestGet::test_timestamp_one_arg_no_arg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_none": "PASSED",
+            "tests/test_factory.py::TestGet::test_struct_time": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_timestamp": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_expanded_timestamp": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_timestamp_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_arrow": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_datetime": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_date": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_dateparser_datetime": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_tzinfo_string": "PASSED",
+            "tests/test_factory.py::TestGet::test_kwarg_normalize_whitespace": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_datetime_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_arrow_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_date_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_calendar_tzinfo_kwarg": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_iso_calendar": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_one_arg_bool": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_tz_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_tz_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_datetime_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_date_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_str": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_twitter_format": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_str_list": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_unicode_unicode": "PASSED",
+            "tests/test_factory.py::TestGet::test_two_args_other": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_args_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_args": "PASSED",
+            "tests/test_factory.py::TestGet::test_full_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_three_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_tzinfo_string_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_insufficient_kwargs": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale_kwarg_only": "PASSED",
+            "tests/test_factory.py::TestGet::test_locale_with_tzinfo": "PASSED",
+            "tests/test_factory.py::TestUtcNow::test_utcnow": "PASSED",
+            "tests/test_factory.py::TestNow::test_no_tz": "PASSED",
+            "tests/test_factory.py::TestNow::test_tzinfo": "PASSED",
+            "tests/test_factory.py::TestNow::test_tz_str": "PASSED",
+            "tests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz": "PASSED",
+            "tests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz_and_tzinfo": "PASSED",
+            "tests/test_factory.py::TestSourceTz::test_get_date_with_source_tz": "PASSED",
+            "tests/test_factory.py::TestSourceTz::test_get_datetime_aware_with_source_tz": "PASSED",
+            "tests/test_factory.py::TestSourceTz::test_get_string_with_source_tz": "PASSED",
+            "tests/test_factory.py::TestSourceTz::test_get_arg2_datetime_with_source_tz": "PASSED",
+            "tests/test_factory.py::TestSourceTz::test_get_time_with_source_tz": "PASSED"
+          },
+          "passed_count": 55,
+          "failed_count": 0,
+          "skipped_count": 0,
+          "error_count": 0,
+          "expected": [
+            "test_get_datetime_naive_with_source_tz",
+            "test_get_datetime_naive_with_source_tz_and_tzinfo",
+            "test_get_date_with_source_tz",
+            "test_get_datetime_aware_with_source_tz",
+            "test_get_string_with_source_tz",
+            "test_get_arg2_datetime_with_source_tz",
+            "test_get_time_with_source_tz"
+          ],
+          "matched": [
+            [
+              "test_get_datetime_naive_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz",
+              "PASSED"
+            ],
+            [
+              "test_get_datetime_naive_with_source_tz_and_tzinfo",
+              "tests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz_and_tzinfo",
+              "PASSED"
+            ],
+            [
+              "test_get_date_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_date_with_source_tz",
+              "PASSED"
+            ],
+            [
+              "test_get_datetime_aware_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_datetime_aware_with_source_tz",
+              "PASSED"
+            ],
+            [
+              "test_get_string_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_string_with_source_tz",
+              "PASSED"
+            ],
+            [
+              "test_get_arg2_datetime_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_arg2_datetime_with_source_tz",
+              "PASSED"
+            ],
+            [
+              "test_get_time_with_source_tz",
+              "tests/test_factory.py::TestSourceTz::test_get_time_with_source_tz",
+              "PASSED"
+            ]
+          ],
+          "missing": [],
+          "all_expected_passed": true
+        },
+        "output_tail": "/test_factory.py::TestGet::test_locale_kwarg_only PASSED            [ 78%]\ntests/test_factory.py::TestGet::test_locale_with_tzinfo PASSED           [ 80%]\ntests/test_factory.py::TestUtcNow::test_utcnow PASSED                    [ 81%]\ntests/test_factory.py::TestNow::test_no_tz PASSED                        [ 83%]\ntests/test_factory.py::TestNow::test_tzinfo PASSED                       [ 85%]\ntests/test_factory.py::TestNow::test_tz_str PASSED                       [ 87%]\ntests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz PASSED [ 89%]\ntests/test_factory.py::TestSourceTz::test_get_datetime_naive_with_source_tz_and_tzinfo PASSED [ 90%]\ntests/test_factory.py::TestSourceTz::test_get_date_with_source_tz PASSED [ 92%]\ntests/test_factory.py::TestSourceTz::test_get_datetime_aware_with_source_tz PASSED [ 94%]\ntests/test_factory.py::TestSourceTz::test_get_string_with_source_tz PASSED [ 96%]\ntests/test_factory.py::TestSourceTz::test_get_arg2_datetime_with_source_tz PASSED [ 98%]\ntests/test_factory.py::TestSourceTz::test_get_time_with_source_tz PASSED [100%]\n\n============================== 55 passed in 0.33s ==============================\nTest execution completed!\nHEAD is now at 80e5947 Refactored Finnish Locale (#1031)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\n/patches/feature4_tests.patch:17: trailing whitespace.\n        \n/patches/feature4_tests.patch:66: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n"
+      }
+    },
+    "collection_error": false,
+    "runner_type": "python",
+    "full_suite": {
+      "baseline_passing_count": 1753,
+      "regressed_tests": [],
+      "baseline_exit_code": 0,
+      "combined_exit_code": 0
+    }
+  },
+  "summary": {
+    "features_valid": 4,
+    "features_total": 4,
+    "pairs_with_conflict": 5,
+    "pairs_total": 6,
+    "combined_verified": true,
+    "combined_collection_error": false,
+    "combined_regressed_parametrization": false,
+    "combined_breaks_base_suite": false,
+    "all_features_valid": true,
+    "all_pairs_conflict": false,
+    "any_pair_conflict": true
+  },
+  "finished_at": "2026-05-22T17:42:07Z"
+}

@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_from_md": "The `fold` attribute is necessary to disambiguate local times during a daylight saving time (DST) transition where the same wall clock time occurs twice.",
+      "is_pinned": true,
+      "evidence": "non-testable",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "`Arrow.fromtimestamp()` should accept an optional `fold` keyword argument (an integer).",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_fold_explicit: verifies that the fold argument is accepted as a keyword argument and correctly assigned to the Arrow instance.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If `fold` is provided, it must be either `0` or `1`. Any other value should raise a `ValueError`.",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_fold_invalid: verifies that values other than 0 or 1 (specifically 2 and -1) raise a ValueError with the expected message.",
+      "missing_test": ""
+    },
+    {
+      "claim_from_md": "If `fold` is not provided, the resulting `Arrow` object should default to the `fold` value of the underlying `datetime` object (which is typically `0`).",
+      "is_pinned": false,
+      "evidence": "none",
+      "missing_test": "The test suite should verify that when fold is not provided, the Arrow object inherits a non-zero fold from the underlying datetime object (e.g., by using a timestamp and timezone that fall within a DST transition fold)."
+    },
+    {
+      "claim_from_md": "The provided `fold` value should be preserved in the returned `Arrow` instance.",
+      "is_pinned": true,
+      "evidence": "test_fromtimestamp_fold_explicit: asserts that the fold property of the returned Arrow object matches the value passed to fromtimestamp.",
+      "missing_test": ""
+    }
+  ],
+  "claims_total": 5,
+  "claims_pinned": 4,
+  "claims_unpinned": 1,
+  "cost": 0.046502,
+  "model": "gemini/gemini-3-flash-preview",
+  "error": null
+}

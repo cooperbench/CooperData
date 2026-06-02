@@ -1,0 +1,74 @@
+diff --git a/tests/test_responses.py b/tests/test_responses.py
+index 6216694..7a41753 100644
+--- a/tests/test_responses.py
++++ b/tests/test_responses.py
+@@ -960,3 +960,69 @@ async def test_file_response_multi_small_chunk_size(readme_file: Path) -> None:
+         b"\r\n",
+         f"--{boundary}--".encode(),
+     ]
++
++def test_streaming_response_etag(test_client_factory: TestClientFactory) -> None:
++    async def content():
++        yield b"hello"
++        yield b"world"
++        
++    async def app(scope, receive, send):
++        response = StreamingResponse(content(), etag="123")
++        await response(scope, receive, send)
++    
++    client = test_client_factory(app)
++    
++    # Normal request
++    response = client.get("/")
++    assert response.status_code == 200
++    assert response.text == "helloworld"
++    assert response.headers["etag"] == '"123"'
++    
++    # Conditional request - match
++    response = client.get("/", headers={"If-None-Match": '"123"'})
++    assert response.status_code == 304
++    assert response.text == ""
++    
++    # Conditional request - no match
++    response = client.get("/", headers={"If-None-Match": '"456"'})
++    assert response.status_code == 200
++    assert response.text == "helloworld"
++
++def test_streaming_response_etag_weak(test_client_factory: TestClientFactory) -> None:
++    async def content():
++        yield b"hello"
++        
++    async def app(scope, receive, send):
++        response = StreamingResponse(content(), etag='W/"123"')
++        await response(scope, receive, send)
++    
++    client = test_client_factory(app)
++    response = client.get("/")
++    assert response.status_code == 200
++    assert response.headers["etag"] == 'W/"123"'
++    
++    response = client.get("/", headers={"If-None-Match": 'W/"123"'})
++    assert response.status_code == 304
++
++def test_streaming_response_etag_background_task(test_client_factory: TestClientFactory) -> None:
++    task_called = False
++    
++    async def set_task_called():
++        nonlocal task_called
++        task_called = True
++        
++    async def content():
++        yield b"hello"
++        
++    async def app(scope, receive, send):
++        response = StreamingResponse(
++            content(), 
++            etag="123", 
++            background=BackgroundTask(set_task_called)
++        )
++        await response(scope, receive, send)
++    
++    client = test_client_factory(app)
++    response = client.get("/", headers={"If-None-Match": '"123"'})
++    assert response.status_code == 304
++    assert task_called is True

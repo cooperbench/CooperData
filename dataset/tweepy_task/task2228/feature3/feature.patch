@@ -1,0 +1,139 @@
+diff --git a/tweepy/api.py b/tweepy/api.py
+index 7dff1da..b933bf3 100644
+--- a/tweepy/api.py
++++ b/tweepy/api.py
+@@ -263,19 +263,20 @@ class API:
+             # If an error was returned, throw an exception
+             self.last_response = resp
+             if resp.status_code == 400:
+-                raise BadRequest(resp)
++                raise BadRequest(resp, headers=resp.headers)
+             if resp.status_code == 401:
+-                raise Unauthorized(resp)
++                raise Unauthorized(resp, headers=resp.headers)
+             if resp.status_code == 403:
+-                raise Forbidden(resp)
++                raise Forbidden(resp, headers=resp.headers)
+             if resp.status_code == 404:
+-                raise NotFound(resp)
++                raise NotFound(resp, headers=resp.headers)
+             if resp.status_code == 429:
+-                raise TooManyRequests(resp)
++                headers = resp.headers
++                raise TooManyRequests(resp, headers=headers)
+             if resp.status_code >= 500:
+-                raise TwitterServerError(resp)
++                raise TwitterServerError(resp, headers=resp.headers)
+             if resp.status_code and not 200 <= resp.status_code < 300:
+-                raise HTTPException(resp)
++                raise HTTPException(resp, headers=resp.headers)
+ 
+             # Parse the response payload
+             return_cursors = return_cursors or 'cursor' in params or 'next' in params
+diff --git a/tweepy/asynchronous/client.py b/tweepy/asynchronous/client.py
+index 08b65ef..65bc947 100644
+--- a/tweepy/asynchronous/client.py
++++ b/tweepy/asynchronous/client.py
+@@ -111,14 +111,15 @@ class AsyncBaseClient(BaseClient):
+         if not 200 <= response.status < 300:
+             response_json = await response.json()
+         if response.status == 400:
+-            raise BadRequest(response, response_json=response_json)
++            raise BadRequest(response, response_json=response_json, headers=response.headers)
+         if response.status == 401:
+-            raise Unauthorized(response, response_json=response_json)
++            raise Unauthorized(response, response_json=response_json, headers=response.headers)
+         if response.status == 403:
+-            raise Forbidden(response, response_json=response_json)
++            raise Forbidden(response, response_json=response_json, headers=response.headers)
+         if response.status == 404:
+-            raise NotFound(response, response_json=response_json)
++            raise NotFound(response, response_json=response_json, headers=response.headers)
+         if response.status == 429:
++            headers = response.headers
+             if self.wait_on_rate_limit:
+                 reset_time = int(response.headers["x-rate-limit-reset"])
+                 sleep_time = reset_time - int(time.time()) + 1
+@@ -130,11 +131,11 @@ class AsyncBaseClient(BaseClient):
+                     await asyncio.sleep(sleep_time)
+                 return await self.request(method, route, params, json, user_auth)
+             else:
+-                raise TooManyRequests(response, response_json=response_json)
++                raise TooManyRequests(response, response_json=response_json, headers=headers)
+         if response.status >= 500:
+-            raise TwitterServerError(response, response_json=response_json)
++            raise TwitterServerError(response, response_json=response_json, headers=response.headers)
+         if not 200 <= response.status < 300:
+-            raise HTTPException(response, response_json=response_json)
++            raise HTTPException(response, response_json=response_json, headers=response.headers)
+ 
+         return response
+ 
+diff --git a/tweepy/client.py b/tweepy/client.py
+index 7d2e1ba..0601c3b 100644
+--- a/tweepy/client.py
++++ b/tweepy/client.py
+@@ -93,14 +93,15 @@ class BaseClient:
+             )
+ 
+             if response.status_code == 400:
+-                raise BadRequest(response)
++                raise BadRequest(response, headers=response.headers)
+             if response.status_code == 401:
+-                raise Unauthorized(response)
++                raise Unauthorized(response, headers=response.headers)
+             if response.status_code == 403:
+-                raise Forbidden(response)
++                raise Forbidden(response, headers=response.headers)
+             if response.status_code == 404:
+-                raise NotFound(response)
++                raise NotFound(response, headers=response.headers)
+             if response.status_code == 429:
++                headers = response.headers
+                 if self.wait_on_rate_limit:
+                     reset_time = int(response.headers["x-rate-limit-reset"])
+                     sleep_time = reset_time - int(time.time()) + 1
+@@ -112,11 +113,11 @@ class BaseClient:
+                         time.sleep(sleep_time)
+                     return self.request(method, route, params, json, user_auth)
+                 else:
+-                    raise TooManyRequests(response)
++                    raise TooManyRequests(response, headers=headers)
+             if response.status_code >= 500:
+-                raise TwitterServerError(response)
++                raise TwitterServerError(response, headers=response.headers)
+             if not 200 <= response.status_code < 300:
+-                raise HTTPException(response)
++                raise HTTPException(response, headers=response.headers)
+ 
+             return response
+ 
+diff --git a/tweepy/errors.py b/tweepy/errors.py
+index 030bad2..528f5d1 100644
+--- a/tweepy/errors.py
++++ b/tweepy/errors.py
+@@ -34,10 +34,23 @@ class HTTPException(TweepyException):
+         The error codes the Twitter API responded with, if any
+     api_messages : list[str]
+         The error messages the Twitter API responded with, if any
++    retry_after : int | None
++        The value of the Retry-After header, if available
+     """
+ 
+-    def __init__(self, response, *, response_json=None):
++    def __init__(self, response, *, response_json=None, headers=None):
+         self.response = response
++        
++        if headers is None:
++            try:
++                headers = response.headers
++            except AttributeError:
++                headers = {}
++
++        try:
++            self.retry_after = int(headers.get("Retry-After"))
++        except (TypeError, ValueError):
++            self.retry_after = None
+ 
+         self.api_errors = []
+         self.api_codes = []

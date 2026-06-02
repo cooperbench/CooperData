@@ -1,0 +1,90 @@
+diff --git a/lib/helpers/fromDataURI.js b/lib/helpers/fromDataURI.js
+index 989a417..3c92b25 100644
+--- a/lib/helpers/fromDataURI.js
++++ b/lib/helpers/fromDataURI.js
+@@ -4,7 +4,9 @@ import AxiosError from '../core/AxiosError.js';
+ import parseProtocol from './parseProtocol.js';
+ import platform from '../platform/index.js';
+ 
+-const DATA_URL_PATTERN = /^(?:([^;]+);)?(?:[^;]+;)?(base64|),([\s\S]*)$/;
++// Modified pattern to capture media type and parameters independently for charset detection.
++// This overlaps and conflicts with other features improving the regex.
++const DATA_URL_PATTERN = /^(?:([^/]+\/[^;]+))?((?:;[^;=]+=[^;,]+)*)(?:;?\s*(base64))?\s*,([\s\S]*)$/;
+ 
+ /**
+  * Parse data uri to a Buffer or Blob
+@@ -13,6 +15,7 @@ const DATA_URL_PATTERN = /^(?:([^;]+);)?(?:[^;]+;)?(base64|),([\s\S]*)$/;
+  * @param {?Boolean} asBlob
+  * @param {?Object} options
+  * @param {?Function} options.Blob
++ * @param {?String} options.targetCharset
+  *
+  * @returns {Buffer|Blob}
+  */
+@@ -33,17 +36,61 @@ export default function fromDataURI(uri, asBlob, options) {
+       throw new AxiosError('Invalid URL', AxiosError.ERR_INVALID_URL);
+     }
+ 
+-    const mime = match[1];
+-    const isBase64 = match[2];
+-    const body = match[3];
+-    const buffer = Buffer.from(decodeURIComponent(body), isBase64 ? 'base64' : 'utf8');
++    const mediaType = match[1];
++    const paramsString = match[2] || '';
++    const isBase64 = match[3] === 'base64';
++    const body = match[4];
++
++    // Extract parameters for charset detection
++    const params = {};
++    paramsString.split(';').forEach(p => {
++      if (!p) return;
++      const eqIndex = p.indexOf('=');
++      if (eqIndex !== -1) {
++        params[p.slice(0, eqIndex).trim().toLowerCase()] = p.slice(eqIndex + 1).trim();
++      }
++    });
++
++    const sourceCharset = params.charset || 'utf-8';
++    const targetCharset = options && options.targetCharset;
++
++    let buffer = isBase64 ? Buffer.from(body, 'base64') : Buffer.from(decodeURIComponent(body), 'utf8');
++
++    // Perform charset conversion if requested and different from source
++    if (targetCharset && sourceCharset.toLowerCase() !== targetCharset.toLowerCase()) {
++      try {
++        const decoded = new TextDecoder(sourceCharset).decode(buffer);
++        buffer = Buffer.from(decoded, targetCharset);
++      } catch (err) {
++        throw new AxiosError('Charset conversion failed: ' + err.message, AxiosError.ERR_BAD_OPTION);
++      }
++    }
+ 
+     if (asBlob) {
+       if (!_Blob) {
+         throw new AxiosError('Blob is not supported', AxiosError.ERR_NOT_SUPPORT);
+       }
+ 
+-      return new _Blob([buffer], { type: mime });
++      // Reconstruct MIME type with updated parameters
++      let blobMime = mediaType || 'text/plain';
++      let charsetFound = false;
++      
++      const paramKeys = Object.keys(params);
++      for (let i = 0; i < paramKeys.length; i++) {
++        const key = paramKeys[i];
++        let value = params[key];
++        if (key === 'charset') {
++          value = targetCharset || sourceCharset;
++          charsetFound = true;
++        }
++        blobMime += `;${key}=${value}`;
++      }
++      
++      if (!charsetFound && targetCharset) {
++        blobMime += `;charset=${targetCharset}`;
++      }
++
++      return new _Blob([buffer], { type: blobMime });
+     }
+ 
+     return buffer;

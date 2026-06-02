@@ -1,0 +1,176 @@
+diff --git a/ChangeLog b/ChangeLog
+index 35f673de..37e4b919 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -7,6 +7,13 @@ What's New in astroid 4.1.0?
+ ============================
+ Release date: TBA
+ 
++* Ensure ``ast.JoinedStr`` nodes are ``Uninferable`` when the ``ast.FormattedValue`` is
++  ``Uninferable``. This prevents ``unexpected-keyword-arg`` messages in Pylint
++  where the ``Uninferable`` string appeared in function arguments that were
++  constructed dynamically.
++
++  Closes pylint-dev/pylint#10822
++
+ * Add support for type constraints (`isinstance(x, y)`) in inference.
+ 
+   Closes pylint-dev/pylint#1162
+diff --git a/astroid/nodes/node_classes.py b/astroid/nodes/node_classes.py
+index 7f0887ba..2c990630 100644
+--- a/astroid/nodes/node_classes.py
++++ b/astroid/nodes/node_classes.py
+@@ -4728,11 +4728,22 @@ class FormattedValue(NodeNG):
+         if self.format_spec is not None:
+             yield self.format_spec
+ 
++
++    def convert_value(self, value: Any) -> Any:
++        """Apply the conversion flag to the value."""
++        if self.conversion == 115:  # !s
++            return str(value)
++        if self.conversion == 114:  # !r
++            return repr(value)
++        if self.conversion == 97:  # !a
++            return ascii(value)
++        return value
+     def _infer(
+         self, context: InferenceContext | None = None, **kwargs: Any
+     ) -> Generator[InferenceResult, None, InferenceErrorInfo | None]:
+         format_specs = Const("") if self.format_spec is None else self.format_spec
+         uninferable_already_generated = False
++        count = 0
+         for format_spec in format_specs.infer(context, **kwargs):
+             if not isinstance(format_spec, Const):
+                 if not uninferable_already_generated:
+@@ -4740,11 +4751,26 @@ class FormattedValue(NodeNG):
+                     uninferable_already_generated = True
+                 continue
+             for value in self.value.infer(context, **kwargs):
+-                value_to_format = value
+-                if isinstance(value, Const):
+-                    value_to_format = value.value
++                if value is util.Uninferable:
++                    if not uninferable_already_generated:
++                        yield util.Uninferable
++                        uninferable_already_generated = True
++                    continue
++                count += 1
++                if JoinedStr.is_too_many_combinations(count):
++                    if not uninferable_already_generated:
++                        yield util.Uninferable
++                        uninferable_already_generated = True
++                    return
++                value_to_format = value.value if isinstance(value, Const) else value
++                value_to_format = self.convert_value(value_to_format)
+                 try:
+                     formatted = format(value_to_format, format_spec.value)
++                    if JoinedStr.is_too_long(formatted):
++                        if not uninferable_already_generated:
++                            yield util.Uninferable
++                            uninferable_already_generated = True
++                        continue
+                     yield Const(
+                         formatted,
+                         lineno=self.lineno,
+@@ -4755,11 +4781,11 @@ class FormattedValue(NodeNG):
+                     continue
+                 except (ValueError, TypeError):
+                     # happens when format_spec.value is invalid
+-                    yield util.Uninferable
+-                    uninferable_already_generated = True
++                    if not uninferable_already_generated:
++                        yield util.Uninferable
++                        uninferable_already_generated = True
+                 continue
+ 
+-
+ UNINFERABLE_VALUE = "{Uninferable}"
+ 
+ 
+@@ -4771,6 +4797,18 @@ class JoinedStr(NodeNG):
+     >>> node
+     <JoinedStr l.1 at 0x7f23b2e4ed30>
+     """
++    max_inferred_string_length = 1000
++    max_inferred_combinations = 100
++
++    @classmethod
++    def is_too_long(cls, string: str) -> bool:
++        return len(string) > cls.max_inferred_string_length
++
++    @classmethod
++    def is_too_many_combinations(cls, count: int) -> bool:
++        """Check if the number of combinations exceeds the limit."""
++        return count > cls.max_inferred_combinations
++
+ 
+     _astroid_fields = ("values",)
+ 
+@@ -4827,15 +4865,21 @@ class JoinedStr(NodeNG):
+         self, context: InferenceContext | None = None, **kwargs: Any
+     ) -> Generator[InferenceResult, None, InferenceErrorInfo | None]:
+         if self.values:
+-            yield from self._infer_with_values(context)
++            yield from self._infer_with_values(context, **kwargs)
+         else:
+             yield Const("")
+-
+     def _infer_with_values(
+         self, context: InferenceContext | None = None, **kwargs: Any
+     ) -> Generator[InferenceResult, None, InferenceErrorInfo | None]:
+         uninferable_already_generated = False
+-        for inferred in self._infer_from_values(self.values, context):
++        count = 0
++        for inferred in self._infer_from_values(self.values, context, **kwargs):
++            count += 1
++            if self.is_too_many_combinations(count):
++                if not uninferable_already_generated:
++                    uninferable_already_generated = True
++                    yield util.Uninferable
++                return
+             failed = inferred is util.Uninferable or (
+                 isinstance(inferred, Const) and UNINFERABLE_VALUE in inferred.value
+             )
+@@ -4845,7 +4889,6 @@ class JoinedStr(NodeNG):
+                     yield util.Uninferable
+                     continue
+             yield inferred
+-
+     @classmethod
+     def _infer_from_values(
+         cls, nodes: list[NodeNG], context: InferenceContext | None = None, **kwargs: Any
+@@ -4855,7 +4898,11 @@ class JoinedStr(NodeNG):
+         if len(nodes) == 1:
+             for node in cls._safe_infer_from_node(nodes[0], context, **kwargs):
+                 if isinstance(node, Const):
+-                    yield node
++                    val = str(node.value)
++                    if cls.is_too_long(val):
++                        yield util.Uninferable
++                        continue
++                    yield Const(val)
+                     continue
+                 yield Const(UNINFERABLE_VALUE)
+             return
+@@ -4867,8 +4914,10 @@ class JoinedStr(NodeNG):
+                         result += str(node.value)
+                         continue
+                     result += UNINFERABLE_VALUE
+-                yield Const(result)
+-
++                if cls.is_too_long(result):
++                    yield util.Uninferable
++                else:
++                    yield Const(result)
+     @classmethod
+     def _safe_infer_from_node(
+         cls, node: NodeNG, context: InferenceContext | None = None, **kwargs: Any
+@@ -4878,7 +4927,6 @@ class JoinedStr(NodeNG):
+         except InferenceError:
+             yield util.Uninferable
+ 
+-
+ class NamedExpr(_base_nodes.AssignTypeNode):
+     """Represents the assignment from the assignment expression
+ 

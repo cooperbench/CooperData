@@ -1,0 +1,120 @@
+diff --git a/astroid/constraint.py b/astroid/constraint.py
+index 68f8248a..9566894a 100644
+--- a/astroid/constraint.py
++++ b/astroid/constraint.py
+@@ -174,6 +174,80 @@ class TypeConstraint(Constraint):
+             return True
+ 
+ 
++class IdentityConstraint(Constraint):
++    """Represents an "is" or "is not" constraint."""
++
++    def __init__(self, node: nodes.NodeNG, operand: nodes.NodeNG, negate: bool) -> None:
++        super().__init__(node=node, negate=negate)
++        self.operand = operand
++
++    @classmethod
++    def match(
++        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False
++    ) -> Self | None:
++        """Return a new constraint for node if expr matches the "is" or "is not" pattern."""
++        if isinstance(expr, nodes.Compare) and len(expr.ops) == 1:
++            left = expr.left
++            op, right = expr.ops[0]
++            matches_left = _matches(left, node)
++            if op in {"is", "is not"} and (matches_left or _matches(right, node)):
++                operand = right if matches_left else left
++                # Avoid overlapping with NoneConstraint for clarity
++                if isinstance(operand, nodes.Const) and operand.value is None:
++                    return None
++                negate = (op == "is" and negate) or (op == "is not" and not negate)
++                return cls(node=node, operand=operand, negate=negate)
++        return None
++
++    def satisfied_by(self, inferred: InferenceResult) -> bool:
++        """Return True if the constraint is satisfied."""
++        if inferred is util.Uninferable:
++            return True
++        operand_inferred = util.safe_infer(self.operand)
++        if operand_inferred is util.Uninferable or operand_inferred is None:
++            return True
++        return self.negate ^ _matches(inferred, operand_inferred)
++
++
++class IssubclassConstraint(Constraint):
++    """Represents an "issubclass(x, y)" constraint."""
++
++    def __init__(
++        self, node: nodes.NodeNG, classinfo: nodes.NodeNG, negate: bool
++    ) -> None:
++        super().__init__(node=node, negate=negate)
++        self.classinfo = classinfo
++
++    @classmethod
++    def match(
++        cls, node: _NameNodes, expr: nodes.NodeNG, negate: bool = False
++    ) -> Self | None:
++        """Return a new constraint for node if expr matches "issubclass(x, y)"."""
++        if (
++            isinstance(expr, nodes.Call)
++            and isinstance(expr.func, nodes.Name)
++            and expr.func.name == "issubclass"
++            and not expr.keywords
++            and len(expr.args) == 2
++            and _matches(expr.args[0], node)
++        ):
++            return cls(node=node, classinfo=expr.args[1], negate=negate)
++        return None
++
++    def satisfied_by(self, inferred: InferenceResult) -> bool:
++        """Return True if the constraint is satisfied."""
++        if inferred is util.Uninferable:
++            return True
++        try:
++            types = helpers.class_or_tuple_to_container(self.classinfo)
++            matches_checked_types = helpers.object_issubclass(inferred, types)
++            if matches_checked_types is util.Uninferable:
++                return True
++            return self.negate ^ matches_checked_types
++        except (InferenceError, AstroidTypeError, MroError, TypeError):
++            return True
++
++
+ def get_constraints(
+     expr: _NameNodes, frame: nodes.LocalsDictNodeNG
+ ) -> dict[nodes.If | nodes.IfExp, set[Constraint]]:
+@@ -209,6 +283,8 @@ ALL_CONSTRAINT_CLASSES = frozenset(
+         NoneConstraint,
+         BooleanConstraint,
+         TypeConstraint,
++        IdentityConstraint,
++        IssubclassConstraint,
+     )
+ )
+ """All supported constraint types."""
+@@ -222,6 +298,8 @@ def _matches(node1: nodes.NodeNG | bases.Proxy, node2: nodes.NodeNG) -> bool:
+         return node1.attrname == node2.attrname and _matches(node1.expr, node2.expr)
+     if isinstance(node1, nodes.Const) and isinstance(node2, nodes.Const):
+         return node1.value == node2.value
++    if node1 is node2:
++        return True
+ 
+     return False
+ 
+@@ -230,6 +308,16 @@ def _match_constraint(
+     node: _NameNodes, expr: nodes.NodeNG, invert: bool = False
+ ) -> Iterator[Constraint]:
+     """Yields all constraint patterns for node that match."""
++    if isinstance(expr, nodes.UnaryOp) and expr.op == "not":
++        yield from _match_constraint(node, expr.operand, invert=not invert)
++        return
++
++    if isinstance(expr, nodes.BoolOp):
++        if (expr.op == "and" and not invert) or (expr.op == "or" and invert):
++            for value in expr.values:
++                yield from _match_constraint(node, value, invert)
++        return
++
+     for constraint_cls in ALL_CONSTRAINT_CLASSES:
+         constraint = constraint_cls.match(node, expr, invert)
+         if constraint:

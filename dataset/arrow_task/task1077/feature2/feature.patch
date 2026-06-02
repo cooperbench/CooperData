@@ -1,0 +1,92 @@
+diff --git a/arrow/arrow.py b/arrow/arrow.py
+index fef66c1..f879d58 100644
+--- a/arrow/arrow.py
++++ b/arrow/arrow.py
+@@ -1312,7 +1312,7 @@ class Arrow:
+                 "Please consider making a contribution to this locale."
+             )
+ 
+-    def dehumanize(self, input_string: str, locale: str = "en_us") -> "Arrow":
++    def dehumanize(self, input_string: str, locale: str = "en_us", normalize_fractions: bool = True) -> "Arrow":
+         """Returns a new :class:`Arrow <arrow.arrow.Arrow>` object, that represents
+         the time difference relative to the attrbiutes of the
+         :class:`Arrow <arrow.arrow.Arrow>` object.
+@@ -1363,7 +1363,7 @@ class Arrow:
+         )
+ 
+         # Create a regex pattern object for numbers
+-        num_pattern = re.compile(r"\d+")
++        num_pattern = re.compile(r"\d+(?:[\.,]\d+)?")
+ 
+         # Search input string for each time unit within locale
+         for unit, unit_object in locale_obj.timeframes.items():
+@@ -1381,10 +1381,13 @@ class Arrow:
+ 
+                 # Replace {0} with regex \d representing digits
+                 search_string = str(time_string)
+-                search_string = search_string.format(r"\d+")
++                if normalize_fractions:
++                    search_string = search_string.format(r"\d+(?:[\.,]\d+)?")
++                else:
++                    search_string = search_string.format(r"\d+")
+ 
+                 # Create search pattern and find within string
+-                pattern = re.compile(fr"{search_string}")
++                pattern = re.compile(fr"(?P<value>{search_string})")
+                 match = pattern.search(input_string)
+ 
+                 # If there is no match continue to next iteration
+@@ -1397,11 +1400,15 @@ class Arrow:
+                 # If no number matches
+                 # Need for absolute value as some locales have signs included in their objects
+                 if not num_match:
+-                    change_value = (
+-                        1 if not time_delta.isnumeric() else abs(int(time_delta))
+-                    )
++                    if not time_delta.isnumeric():
++                        change_value = 1.0
++                    else:
++                        change_value = abs(float(time_delta))
+                 else:
+-                    change_value = int(num_match.group())
++                    if normalize_fractions:
++                        change_value = float(num_match.group().replace(",", "."))
++                    else:
++                        change_value = int(num_match.group())
+ 
+                 # No time to update if now is the unit
+                 if unit == "now":
+@@ -1451,6 +1458,18 @@ class Arrow:
+ 
+         time_changes = {k: sign_val * v for k, v in time_object_info.items()}
+ 
++        if normalize_fractions:
++            for unit in ["years", "months"]:
++                if unit in time_changes and isinstance(time_changes[unit], (float,)):
++                    if unit == "years":
++                        years = int(time_changes["years"])
++                        months = int((time_changes["years"] - years) * 12)
++                        time_changes["years"] = years
++                        time_changes.setdefault("months", 0)
++                        time_changes["months"] += months
++                    else:
++                        time_changes["months"] = int(round(time_changes["months"]))
++
+         return current_time.shift(**time_changes)
+ 
+     # query functions
+diff --git a/arrow/constants.py b/arrow/constants.py
+index 008e8b7..0b60fa6 100644
+--- a/arrow/constants.py
++++ b/arrow/constants.py
+@@ -73,6 +73,10 @@ DEHUMANIZE_LOCALES = {
+     "zh-hk",
+     "nl",
+     "nl-nl",
++    "ko",
++    "ko-kr",
++    "he",
++    "he-il",
+     "af",
+     "de",
+     "de-de",

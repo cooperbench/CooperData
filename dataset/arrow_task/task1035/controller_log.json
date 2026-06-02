@@ -1,0 +1,218 @@
+{
+  "task": "arrow_task/task1035",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 21,
+      "test_lines": 25,
+      "files_modified": [
+        "arrow/factory.py"
+      ],
+      "description": "**Title**: Support Decimal types in arrow.get()\n\n`arrow.get()` currently supports various types for timestamp parsing, including `int`, `float`, and `str`. However, passing a `decimal.Decimal` instance as the primary argument is not supported.\n\n`arrow.get()` should be updated to accept `decimal.Deci\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 36,
+      "test_lines": 63,
+      "files_modified": [
+        "arrow/factory.py"
+      ],
+      "description": "(auto-generated feature -- description generation failed: litellm.Timeout: Connection timed out after None seconds.)",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 181,
+      "test_lines": 52,
+      "files_modified": [
+        "arrow/factory.py"
+      ],
+      "description": "**Title**: arrow.get() should optionally return the original input alongside the parsed object\n\n`arrow.get()` currently returns a single `Arrow` object. In some processing pipelines, it is useful to keep track of the raw input that produced a specific date-time object without wrapping the call in a \u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 114,
+      "test_lines": 72,
+      "files_modified": [
+        "arrow/factory.py"
+      ],
+      "description": "**Title**: arrow.get() should support source_tz for naive inputs and accept datetime.time\n\n`ArrowFactory.get()` (and `arrow.get()`) currently defaults to UTC when handling naive `datetime` objects, `date` objects, or naive ISO-8601 strings.\n\nA new keyword argument `source_tz` should be added to `get\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 4,
+      "has_conflict": true
+    },
+    {
+      "f1": 3,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-22T09:16:42",
+      "cost": 0.11283620000000001,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Target the `get` method in `arrow/factory.py`. Add support for `datetime.date` objects (converting them to the start of the day in UTC or a provided timezone). This should overlap with the type-checking logic modified by feature1.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-22T09:49:21",
+      "cost": 0.0030020000000000003,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": \"f1\",\n      \"f2\": \"f2\",\n      \"verdict\": \"trivial\",\n      \"justification\": \"Both features extend the arrow.get() dispatcher by adding type checks at the start of the single-argument block, which can be resolved by simply sequencing the new if-statements.\"\n    }\n  ],\n  \"overall\": \"The current pair involves additive changes to a central dispatcher function, where the primary conflict is the physical location of new type-handling logic.\",\n  \"suggestion\": \"To increase complexity, target features that modify the core transformation logic or shared state within the factory, rather than just adding independent input type handlers.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-22T09:49:30",
+      "cost": 0.14734629999999999,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "weak_tests_after_refinement",
+      "failure_detail": "Conflicts with: [1, 2]",
+      "hints_given": "Modify `arrow/factory.py`. Add a new optional parameter `normalize_utc` (default False) to `ArrowFactory.get` and the top-level `arrow.get`. If `True`, the resulting Arrow object should be converted to UTC. This requires changing the function signature and the return logic of `get()`, which will conflict with the new type-handling blocks from f1 and f2 that also return Arrow objects.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-22T09:59:02",
+      "cost": 0.1498855,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Modify `arrow/factory.py`. Add a new optional boolean parameter `return_original` to `ArrowFactory.get`. If `True`, the method should return a tuple of `(Arrow, original_input)` instead of just the `Arrow` object. This will require modifying every return statement in the `get` method. Since Feature 1 and Feature 2 both add new return statements for `Decimal` and `date` types respectively, they will conflict with this change because their new code paths won't be returning the tuple, leading to test failures in the merged version.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-22T10:05:48",
+      "cost": 0.0052285000000000005,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"trivial\",\n      \"justification\": \"Both features simply add independent type-checking branches to the same conditional block, requiring only a simple union of if-statements.\"\n    },\n    {\n      \"f1\": 1,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Agent 1 modifies the input variable 'arg' via conversion, while Agent 3 must capture the 'original' input; they must coordinate to ensure the correct object is returned when return_original is True.\"\n    },\n    {\n      \"f1\": 2,\n      \"f2\": 3,\n      \"verdict\": \"rich\",\n      \"justification\": \"Agent 2 introduces several new return paths for specific types that Agent 3 must wrap with its new return-helper logic to avoid breaking the feature for those types.\"\n    }\n  ],\n  \"overall\": \"The inclusion of Feature 3 creates strong semantic conflicts because it fundamentally changes the return signature and internal return flow of the primary factory method, forcing other feature agents to adapt their logic to a new pattern.\",\n  \"suggestion\": \"Expand the set by adding more features that modify the internal parsing logic of the get() method to further conflict with the structural changes in Feature 3.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-22T10:06:02",
+      "cost": 0.32757575,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 2,
+          "f2": 4,
+          "has_conflict": true
+        },
+        {
+          "f1": 3,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Modify `arrow/factory.py`. Add a new optional parameter `source_tz` to `ArrowFactory.get`. If the input is a naive `datetime.date` (which Feature 2 adds support for) or a naive `datetime.datetime`, it should be localized to `source_tz` instead of the default behavior. This will require Feature 4 to interact with the logic introduced in Feature 2 and also respect the `return_original` logic in Feature 3.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-22T10:14:47",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 0.762266,
+  "consecutive_failures": 0,
+  "final_feature_count": 4,
+  "conflict_pairs": 5,
+  "total_pairs": 5
+}

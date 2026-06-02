@@ -1,0 +1,243 @@
+{
+  "task": "arrow_task/task1096",
+  "features": [
+    {
+      "feature_id": 1,
+      "patch_lines": 116,
+      "test_lines": 92,
+      "files_modified": [
+        "arrow/constants.py",
+        "arrow/locales.py"
+      ],
+      "description": "**Title**: Add Armenian locale support (`hy`, `hy-am`)\n\nCurrently, the Armenian language is not supported for humanizing dates or formatting localized strings. A new locale should be implemented to support the Armenian language under the codes `hy` and `hy-am`.\n\nThe locale should provide the followi\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 2,
+      "patch_lines": 190,
+      "test_lines": 140,
+      "files_modified": [
+        "arrow/constants.py",
+        "arrow/locales.py",
+        "mongolian_locale.txt"
+      ],
+      "description": "**Title**: Add Mongolian locale support\n\nArrow currently lacks support for the Mongolian language. A new locale should be implemented to support humanizing and dehumanizing dates in Mongolian using the identifiers `mn` and `mn-mn`.\n\nThe `MongolianLocale` should provide the following translations:\n- \u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 3,
+      "patch_lines": 75,
+      "test_lines": 67,
+      "files_modified": [
+        "arrow/constants.py",
+        "arrow/locales.py"
+      ],
+      "description": "**Title**: Implement locale fallback and configurable default locale\n\nCurrently, `get_locale()` raises a `ValueError` if a requested locale name is not found. It should be updated to support a fallback mechanism to make the library more resilient to regional variations and missing definitions.\n\nWhen\u2026",
+      "provenance": "seed"
+    },
+    {
+      "feature_id": 4,
+      "patch_lines": 709,
+      "test_lines": 50,
+      "files_modified": [
+        "arrow/locales.py",
+        "fix_get_locale.py"
+      ],
+      "description": "**Title**: Locale classes must define a native_name attribute\n\nCurrently, `Locale` subclasses in `arrow` define metadata like `names`, `past`, and `future`, but there is no standardized way to retrieve the name of the language in its own script (the \"native name\"). \n\nAll `Locale` subclasses should n\u2026",
+      "provenance": "expanded"
+    }
+  ],
+  "entanglement": [
+    {
+      "f1": 1,
+      "f2": 2,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 2,
+      "f2": 3,
+      "has_conflict": true
+    },
+    {
+      "f1": 1,
+      "f2": 4,
+      "has_conflict": true
+    }
+  ],
+  "history": [
+    {
+      "action": "expand",
+      "timestamp": "2026-05-21T12:23:04",
+      "cost": 0.15549960000000002,
+      "succeeded": true,
+      "accepted_features": [
+        2
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 2,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Add support for the Georgian locale (`ka`) in `arrow/locales.py` and `arrow/constants.py`. This should involve adding a `GeorgianLocale` class and updating the locale mapping, similar to how feature1 adds Armenian. This will likely cause conflicts in the locale registration and the constants file.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-21T13:18:12",
+      "cost": 0.11740584999999999,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "no_feature_patch",
+      "failure_detail": "No feature patch found in container (agent may not have passed validation)",
+      "hints_given": "Add support for the Georgian locale (`ka`) in `arrow/locales.py` and `arrow/constants.py`. Ensure it modifies the same `_LOCALE_MAP` dictionary and `constants.py` as feature1 and feature2. This should create a 3-way conflict.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-21T13:20:18",
+      "cost": 0.003703,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": 1,\n      \"f2\": 2,\n      \"verdict\": \"trivial\",\n      \"justification\": \"Both features add independent locale classes and constants in the same file locations, which can be resolved by a simple union merge without semantic coordination.\"\n    }\n  ],\n  \"overall\": \"The pair involves adding independent data-driven features (locales) to the same files, resulting in structural conflicts that do not require deep semantic coordination.\",\n  \"suggestion\": \"Target features that modify shared logic, internal APIs, or data processing flows rather than just adding independent entries to a registry or list of classes.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-21T13:20:26",
+      "cost": 0.18090864999999998,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "ext_no_conflicts",
+      "failure_detail": "Agent modified: ['arrow/arrow.py', 'arrow/locales.py', 'fix_all.py', 'fix_arrow.py', 'fix_arrow_2.py', 'fix_arrow_3.py', 'fix_arrow_4.py', 'fix_arrow_5.py', 'fix_arrow_final.py', 'fix_arrow_final_2.py', 'fix_locales.py']. Existing features touch: ['arrow/constants.py', 'arrow/locales.py', 'mongolian_locale.txt']. Overlap: ['arrow/locales.py']",
+      "hints_given": "Introduce a 'compact' mode to the `humanize` method and the `Locale` base class in `arrow/locales.py`. This should involve adding a new method or parameter to the `Locale` class (e.g., `describe_compact`) and updating the `humanize` logic in `arrow/arrow.py` to use it. This will force any new locale implementations (like Armenian in f1 and Mongolian in f2) to also implement this compact representation, creating a semantic conflict beyond just merging code blocks.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-21T13:23:32",
+      "cost": 0.18247270000000004,
+      "succeeded": true,
+      "accepted_features": [
+        3
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 3,
+          "has_conflict": true
+        },
+        {
+          "f1": 2,
+          "f2": 3,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 2,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Implement a locale fallback system in `arrow/locales.py`. Currently, `get_locale` does a direct lookup in `_LOCALE_MAP`. Modify it so that if a full locale code like 'hy-am' is not found, it tries the base language 'hy' before falling back to the default. This will require changes to `get_locale` and how `_LOCALE_MAP` is managed, which will conflict with the Armenian and Mongolian locale additions in `f1` and `f2`.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "assess_quality",
+      "timestamp": "2026-05-21T14:57:37",
+      "cost": 0.006039,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "{\n  \"pair_assessments\": [\n    {\n      \"f1\": \"f1\",\n      \"f2\": \"f2\",\n      \"verdict\": \"trivial\",\n      \"justification\": \"Both features are nearly identical additions of new locale classes and constants that only conflict on adjacent lines without any functional dependency.\"\n    },\n    {\n      \"f1\": \"f1\",\n      \"f2\": \"f3\",\n      \"verdict\": \"trivial\",\n      \"justification\": \"While F3 refactors the lookup mechanism, it does not change the interface for how new locales like Armenian are defined or registered.\"\n    },\n    {\n      \"f1\": \"f2\",\n      \"f2\": \"f3\",\n      \"verdict\": \"trivial\",\n      \"justification\": \"The conflict is limited to line-level overlaps in constants and the end of the locales file, requiring no semantic coordination between the agents.\"\n    }\n  ],\n  \"overall\": \"The current feature set produces only trivial conflicts where the resolution is a simple union of changes; the agents do not need to understand each other's logic to succeed.\",\n  \"suggestion\": \"Introduce a feature that modifies the base 'Locale' class or the registration decorator, forcing the agents adding new locales to adapt their implementation to the new structural requirements.\"\n}",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-21T14:57:49",
+      "cost": 0.24598754999999994,
+      "succeeded": false,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": "no_feature_patch",
+      "failure_detail": "No feature patch found in container (agent may not have passed validation)",
+      "hints_given": "Refactor `arrow/locales.py` to use a `@register_locale` decorator for registering locale classes instead of the manual `_LOCALE_MAP` dictionary updates. Additionally, add an abstract property `native_name` to the `Locale` base class that all subclasses must implement. Update all existing locales to include this property. This will create a semantic conflict with f1 and f2, as their new locale classes will lack the `native_name` property and won't use the decorator.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "expand",
+      "timestamp": "2026-05-21T15:00:45",
+      "cost": 0.19275789999999998,
+      "succeeded": true,
+      "accepted_features": [
+        4
+      ],
+      "new_edges": [
+        {
+          "f1": 1,
+          "f2": 4,
+          "has_conflict": true
+        }
+      ],
+      "conflict_edges": 1,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": null,
+      "hints_given": "Add a mandatory `native_name` attribute to the `Locale` base class in `arrow/locales.py`. Update the `Locale` constructor to require it, and update all existing locale subclasses to provide it. This will create a semantic conflict with f1 and f2 because their new locale classes (Armenian and Mongolian) will not have this attribute, causing them to fail after a simple merge.",
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    },
+    {
+      "action": "stop",
+      "timestamp": "2026-05-22T08:38:38",
+      "cost": 0.0,
+      "succeeded": true,
+      "accepted_features": [],
+      "new_edges": [],
+      "conflict_edges": 0,
+      "clean_edges": 0,
+      "failure_reason": null,
+      "failure_detail": "max features reached (4)",
+      "hints_given": null,
+      "attempted_sub_features": null,
+      "accepted_sub_features": null
+    }
+  ],
+  "total_cost": 1.11202555,
+  "consecutive_failures": 0,
+  "final_feature_count": 4,
+  "conflict_pairs": 4,
+  "total_pairs": 4
+}
