@@ -1,15 +1,14 @@
 from __future__ import annotations
 
 import json
+import os
 import uuid
 from pathlib import Path
 
 from cooperbench.agents.registry import get_runner
-from cooperbench.infra.redis import ensure_redis
 from cooperbench.utils import get_image_name
 
 from cooperhelp.models import RegressionCase, RerunResult
-from cooperhelp.rerun.seeder import seed_redis_message
 
 _COOP_SYSTEM_HEADER = """\
 **SCENARIO**: You are working on separate branches implementing different features, \
@@ -23,9 +22,35 @@ You must prevent any merge conflicts.
 
 """
 
+_MEMO_SECTION = """\
 
-def build_task_description(feature_md: str) -> str:
-    return _COOP_SYSTEM_HEADER + feature_md
+---
+**MESSAGE FROM AGENT2 (received before you started)**:
+
+{memo}
+
+---
+
+"""
+
+
+def build_task_description(feature_md: str, memo: str | None = None) -> str:
+    desc = _COOP_SYSTEM_HEADER
+    if memo:
+        desc += _MEMO_SECTION.format(memo=memo)
+    return desc + feature_md
+
+
+def _model_config_override() -> dict | None:
+    """Return config override to wire up OPENAI_API_BASE/KEY when set in env."""
+    api_base = os.environ.get("OPENAI_API_BASE")
+    api_key = os.environ.get("OPENAI_API_KEY")
+    if not api_base:
+        return None
+    extra_kwargs: dict = {"api_base": api_base}
+    if api_key:
+        extra_kwargs["api_key"] = api_key
+    return {"model": {"model_kwargs": {"drop_params": True, **extra_kwargs}}}
 
 
 def run_with_injected_memo(
@@ -35,16 +60,11 @@ def run_with_injected_memo(
     agent_runner: str,
     agent_model: str,
     redis_url: str,
-    backend: str,
     output_dir: Path,
 ) -> RerunResult:
     output_dir.mkdir(parents=True, exist_ok=True)
 
     run_id = uuid.uuid4().hex[:8]
-    namespaced_redis = f"{redis_url}#run:{run_id}"
-
-    ensure_redis(redis_url)
-    seed_redis_message(redis_url, run_id, memo)
 
     feature_md_path = (
         cooperbench_dataset_dir
@@ -53,7 +73,7 @@ def run_with_injected_memo(
         / f"feature{case.feature1_id}"
         / "feature.md"
     )
-    task_description = build_task_description(feature_md_path.read_text())
+    task_description = build_task_description(feature_md_path.read_text(), memo)
 
     runner = get_runner(agent_runner)
     result = runner.run(
@@ -61,9 +81,10 @@ def run_with_injected_memo(
         image=get_image_name(case.repo, case.task_id),
         agent_id="agent1",
         agents=["agent1", "agent2"],
-        comm_url=namespaced_redis,
+        comm_url=f"{redis_url}#run:{run_id}",
         messaging_enabled=True,
         model_name=agent_model,
+        config=_model_config_override(),
         log_dir=str(output_dir / "agent1_run"),
     )
 
@@ -81,3 +102,4 @@ def run_with_injected_memo(
         cost=result.cost,
         status=result.status,
     )
+
