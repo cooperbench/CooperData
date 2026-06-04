@@ -1,0 +1,4 @@
+setting,grade,count,pct
+coop,both_passed,3,6.1
+coop,exactly_one_passed,8,16.3
+coop,neither_passed,38,77.6
