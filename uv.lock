@@ -13,12 +13,6 @@ resolution-markers = [
     "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
-[manifest]
-members = [
-    "cooperdata",
-    "cooperhelp",
-]
-
 [[package]]
 name = "aiofile"
 version = "3.9.0"
@@ -697,6 +691,7 @@ wheels = [
 name = "cooperdata"
 source = { editable = "." }
 dependencies = [
+    { name = "click" },
     { name = "cooperbench" },
     { name = "docker" },
     { name = "duckdb" },
@@ -704,8 +699,10 @@ dependencies = [
     { name = "litellm" },
     { name = "mini-swe-agent" },
     { name = "pandas" },
+    { name = "pydantic" },
     { name = "python-dotenv" },
     { name = "pyyaml" },
+    { name = "redis" },
     { name = "rich" },
     { name = "swebench" },
     { name = "unidiff" },
@@ -719,47 +716,25 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "click", specifier = ">=8.1" },
     { name = "cooperbench", specifier = ">=0.0.14" },
     { name = "docker", specifier = ">=7.0" },
     { name = "duckdb", specifier = ">=1.1" },
     { name = "ghapi", specifier = ">=1.0.13" },
-    { name = "litellm", specifier = ">=1.0" },
+    { name = "litellm", specifier = ">=1.40" },
     { name = "mini-swe-agent", specifier = ">=2.0" },
     { name = "pandas", specifier = ">=2.0" },
+    { name = "pydantic", specifier = ">=2.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
     { name = "python-dotenv", specifier = ">=1.0" },
     { name = "pyyaml", specifier = ">=6.0" },
+    { name = "redis", specifier = ">=5.0" },
     { name = "rich", specifier = ">=13.0" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.4" },
     { name = "swebench", specifier = ">=4.1.0" },
     { name = "unidiff", specifier = ">=0.7.5" },
 ]
 provides-extras = ["dev"]
-
-[[package]]
-name = "cooperhelp"
-version = "0.1.0"
-source = { editable = "cooperhelp" }
-dependencies = [
-    { name = "click" },
-    { name = "cooperbench" },
-    { name = "litellm" },
-    { name = "pydantic" },
-    { name = "python-dotenv" },
-    { name = "redis" },
-    { name = "rich" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "click", specifier = ">=8.1" },
-    { name = "cooperbench" },
-    { name = "litellm", specifier = ">=1.40" },
-    { name = "pydantic", specifier = ">=2.0" },
-    { name = "python-dotenv", specifier = ">=1.0" },
-    { name = "redis", specifier = ">=5.0" },
-    { name = "rich", specifier = ">=13.0" },
-]
 
 [[package]]
 name = "cryptography"
