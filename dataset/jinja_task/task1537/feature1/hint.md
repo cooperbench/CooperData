@@ -1,0 +1,3 @@
+In `native_concat` in `src/jinja2/nativetypes.py`, the fix is in how the raw string is passed to `literal_eval`. Instead of passing the string directly (which on Python 3.10+ causes `ast.literal_eval` to silently strip leading/trailing whitespace before evaluation), first parse the string into an AST using `ast.parse(raw, mode="eval")` and pass the resulting AST node to `literal_eval`. This preserves whitespace because `literal_eval` can accept a pre-parsed AST object in addition to a raw string. You'll need to import `parse` from `ast` alongside the existing `literal_eval` import. The result must be a string (not a bool) whenever the raw concatenated output has leading or trailing whitespace — e.g., `" True"` must stay `" True"`.
+
+File: `src/jinja2/nativetypes.py`

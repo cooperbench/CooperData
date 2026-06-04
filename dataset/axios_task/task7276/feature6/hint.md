@@ -1,0 +1,3 @@
+In `settle`, the first line directly accesses `response.config.validateStatus` — replace that with a safe destructure using `const config = response.config || {}` so a missing `config` doesn't throw. Then pull `errorMessageGenerator` from `config`, and when building the rejection message, check `typeof errorMessageGenerator === 'function'` before calling it; if it's absent or non-function, fall back to the existing `'Request failed with status code ' + response.status` string exactly. Also update the `AxiosError` constructor call to pass `config` instead of `response.config` directly.
+
+File: `lib/core/settle.js`

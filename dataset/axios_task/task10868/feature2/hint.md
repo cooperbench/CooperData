@@ -1,0 +1,3 @@
+In `progressEventReducer`, add a closure-scoped `startTime` variable (initialized to `0`) and set it to `Date.now()` on the first invocation (guard with `if (!startTime)`). Then compute `elapsed = (Date.now() - startTime) / 1000` inside the throttled callback and include it in the object passed to the listener. Add `bytesPerSecond` alongside `rate` using the same falsy guard — both should be `undefined` when `rate` is falsy. The first event will always have `elapsed` of `0` because the start time is captured at the top of the same call before any time advances.
+
+File: `lib/helpers/progressEventReducer.js`

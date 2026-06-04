@@ -1,0 +1,3 @@
+Add a new `IncludeVersionInPath bool` field to the `Command` struct (near the existing `Version` field), then update `CommandPath()` in the same file. The current implementation returns early on the `HasParent()` branch — restructure it so both branches write into a local `path` variable first, and then append `@` + `c.Version` if `IncludeVersionInPath` is true and `c.Version` is non-empty. Because `CommandPath()` is recursive, the flag is checked independently per command, so a sub-command with the flag set but a root without it produces `"root sub@2.0"`, and vice versa produces `"root@1.0 sub"`.
+
+File: `command.go`

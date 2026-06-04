@@ -1,0 +1,3 @@
+In `src/style.rs`, find the `match` arm that handles the `"percent"` key — it uses `format_args!("{:.*}", 0, state.fraction() * 100f32)` to render a zero-decimal percentage. Add a `"percent_precise"` arm immediately after it using the same expression but with `3` decimal places instead of `0`. Also add a one-line doc comment entry for `percent_precise` in `src/lib.rs` alongside the existing `percent` entry. The rendered output must format as `"0.000%"`, `"10.000%"`, and `"100.000%"` at 0%, 10%, and 100% progress respectively, including when no length is set (fraction defaults to 0, so `0.000%` is expected on tick before length is assigned).
+
+Files: `src/style.rs`, `src/lib.rs`

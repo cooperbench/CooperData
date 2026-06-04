@@ -1,0 +1,3 @@
+Add a new `ArmenianLocale` class to `arrow/locales.py`, following the same pattern as nearby locale classes (e.g. `UzbekLocale`). Set `names = ["hy", "hy-am"]`, and populate `past`, `future`, `and_word`, `timeframes`, `meridians`, `month_names`, `month_abbreviations`, `day_names`, and `day_abbreviations` with the Armenian strings. The `month_abbreviations` list is identical to `month_names` (both start with an empty string at index 0). The `day_names` and `day_abbreviations` lists also start with an empty string. Also register `"hy-am"` and `"hy"` in the `_SUPPORTED_LOCALES` set in `arrow/constants.py` — insert them adjacent to the existing `"am"`/`"am-et"` entries (before `"uz"`).
+
+Files: `arrow/locales.py`, `arrow/constants.py`

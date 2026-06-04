@@ -1,0 +1,3 @@
+Add an `encoding: str | None` parameter to `open_resource` and `open_instance_resource` in both `app.py` and `blueprints.py`. The key behavioral detail: `encoding` must only be forwarded to `open()` when the file is opened in text mode — skip it entirely for binary mode and call `open(path, mode)` without the keyword. For `open_resource` in `app.py`, the default is `None`; for `open_instance_resource` in `app.py` and `open_resource` in `blueprints.py`, the default is `"utf-8"`. The binary check in `open_instance_resource` should use `"b" in mode` (since that method accepts any mode string), while `open_resource` can check `mode == "rb"` directly.
+
+Files: `src/flask/app.py`, `src/flask/blueprints.py`

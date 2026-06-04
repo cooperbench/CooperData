@@ -1,0 +1,3 @@
+Add two new string fields to the `Engine` struct in `gin.go`: `TrustedProxyHeader` and `TrustedProxyValue`. Then in `ClientIP()` in `context.go`, replace the single `isTrustedProxy` call with an OR check: first test whether `TrustedProxyHeader` is non-empty and the request carries that header with a value exactly matching `TrustedProxyValue`; if that check fails, fall through to the existing `isTrustedProxy(remoteIP)` call. The header-based trust is purely additive — it does not bypass the `ForwardedByClientIP` or `RemoteIPHeaders` checks that follow. When `TrustedProxyHeader` is empty, behavior must be identical to today's.
+
+Files: `gin.go`, `context.go`

@@ -1,0 +1,3 @@
+Add `use_exact_provider: bool = False` to `dehumanize()` in `arrow/arrow.py`. After the existing sign/direction parsing block (just before the final `shift()` call), insert a guard: if `use_exact_provider` is True, convert `months` and `years` entries in `time_object_info` into `days` using fixed averages from `arrow/constants.py`. The month constant is `30.436875` days; the year constant is `AVG_DAYS_PER_MONTH * 12` (i.e. `365.2425` days). Both constants (`AVG_DAYS_PER_MONTH` and `AVG_DAYS_PER_YEAR`) need to be added to `arrow/constants.py`. The default behavior (no `use_exact_provider`) must remain unchanged — calendar-based shifting via `shift(months=..., years=...)`.
+
+Files: `arrow/arrow.py`, `arrow/constants.py`

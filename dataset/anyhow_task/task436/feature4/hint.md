@@ -1,0 +1,3 @@
+Add a `tag: u64` field to `ErrorImpl<E>` in `src/error.rs` — it must be the *first* field (before `vtable`) so that the existing `repr(C)` layout keeps `E` in the final position. Initialize it to `0` in `_new`. Then add three methods directly on `Error`: `tag(&self) -> u64`, `set_tag(&mut self, tag: u64)`, and `has_tag(&self) -> bool` (non-zero means tagged). Because `tag` is now ahead of `vtable` in the struct, the `vtable()` helper can no longer cast the raw pointer directly to `*const &'static ErrorVTable` — replace that cast with `ptr::addr_of!((*p.as_ptr()).vtable)` to read the field by name. The `ptr.rs` change is a minor cosmetic cleanup to `as_ptr` and won't affect behavior.
+
+Files: `src/error.rs`, `src/ptr.rs`, `src/lib.rs`

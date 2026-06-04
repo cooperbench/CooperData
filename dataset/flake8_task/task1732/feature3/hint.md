@@ -1,0 +1,3 @@
+Add a small helper function `expand_config_path(path: str) -> str` to `config.py` that wraps `os.path.expandvars`. Then call it in `load_config` in two places: once on `config` (the primary path) right before the `cfg.read` call, and once on each `filename` in the `extra` loop. The expanded value should replace the original so the rest of the existing logic (the missing-file error, the read call) uses the resolved path. The `ExecutionError` message for a missing primary config must contain the already-expanded path, e.g. `"The specified config file does not exist: non-existent.cfg"` — not the unexpanded `$VAR` form.
+
+File: `src/flake8/options/config.py`

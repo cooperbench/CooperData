@@ -1,0 +1,3 @@
+Add a `CompletionPostProcessor` field (function type `func([]string, ShellCompDirective) ([]string, ShellCompDirective)`) to the `CompletionOptions` struct, and a `SetCompletionPostProcessor` method on `*CompletionOptions` that simply assigns it. Then refactor `getCompletions` on `*Command`: rename the existing body to `getCompletionsInternal`, and make `getCompletions` call it, then walk up the command chain (via `cmd.parent`) looking for the first non-nil `CompletionPostProcessor` and apply it before returning. The lookup must start at `finalCmd` (the command that actually handled the completion), not at `c`, so a subcommand's processor takes priority over its parent's. Skip the post-processor walk if `err != nil` or `finalCmd == nil`.
+
+File: `completions.go`

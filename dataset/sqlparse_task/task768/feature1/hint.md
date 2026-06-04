@@ -1,0 +1,3 @@
+In `sqlparse/sql.py`, the `Function` class needs two changes. First, fix `get_parameters()` so it finds the argument `Parenthesis` by searching the token list (use `token_next_by(i=Parenthesis)`) rather than blindly taking `self.tokens[-1]` — the last token won't be the parenthesis when an `OVER` clause follows. Second, add a `get_window()` method that looks up an `Over` token via `token_next_by(i=Over)`; if none is found return `None`, otherwise return the last token inside that `Over` node (which will be either a `Parenthesis` for an inline window spec or an `Identifier` for a named window).
+
+File: `sqlparse/sql.py`

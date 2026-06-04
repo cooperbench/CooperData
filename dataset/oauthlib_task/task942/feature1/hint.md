@@ -1,0 +1,3 @@
+In `oauthlib/common.py`, the `Request` class maintains a dict of known OAuth parameters that get parsed from the URI query string and request body and exposed as attributes. Adding `resource` support is a one-liner: insert `"resource": None` into that parameter mapping (it lives around line 371, alphabetically between `"request_token"` and `"response_type"`). Once it's in the mapping the existing machinery picks it up automatically — no other changes needed. The attribute defaults to `None` when the parameter is absent from both the query string and body, and is URL-decoded automatically when present.
+
+File: `oauthlib/common.py`

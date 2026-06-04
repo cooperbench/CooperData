@@ -1,0 +1,3 @@
+Add a `caseless: bool = False` keyword-only parameter to `Literal.__init__`. Store it as `self.caseless` and precompute `self.match_compare = match_string.upper()` when it's true (otherwise just `match_string`). Use `match_compare[0]` for `firstMatchChar`. In `parseImpl`, branch on `self.caseless`: compare `instring[loc:loc+self.matchLen].upper()` against `match_compare`, and on success return `self.match` (the original string, not the input slice). Guard the single-character `_SingleCharLiteral` class-swap with `and not caseless` so single-char caseless literals don't lose the `parseImpl` logic. The `matchString` keyword alias must go through the same path, and the `caseless` attribute must survive `copy.copy`.
+
+File: `pyparsing/core.py`

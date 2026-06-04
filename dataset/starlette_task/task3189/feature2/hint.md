@@ -1,0 +1,3 @@
+Add an `Expect: 100-continue` guard at the top of `__call__` in both `StreamingResponse` and `FileResponse` in `starlette/responses.py`. The check must only fire when `scope["type"] == "http"` **and** `"headers"` is present in the scope — if either condition is false, skip it entirely. Use `Headers(scope=scope)` to read the header and check `headers.get("expect") == "100-continue"` (case-insensitive via Starlette's `Headers`). When the condition matches, send `{"type": "http.response.start", "status": 100, "headers": []}` via `send` before any other response logic runs. Any other value of the `Expect` header (e.g. `"other"`) must not trigger the interim response — the first message the client sees should be the real 200.
+
+File: `starlette/responses.py`

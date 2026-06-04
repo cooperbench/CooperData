@@ -1,0 +1,3 @@
+In `completions.go`, add a `Completion` type alias (`type Completion = string`) and a `CompletionWithDesc(choice, description string) Completion` helper that joins the two with a TAB character. Then update the signatures of `CompletionFunc`, `NoFileCompletions`, and `FixedCompletions` to use `[]Completion` instead of `[]string`. Because `Completion` is a type alias (not a new type), all existing string-based callers stay compatible with no conversion needed. The `CompletionWithDesc` output format must be `choice + "\t" + description` — that TAB-delimited string is what the shell completion protocol parses for descriptions.
+
+File: `completions.go`

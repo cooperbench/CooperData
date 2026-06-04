@@ -1,0 +1,3 @@
+Two changes in `monitor.py`: store `args.case_insensitive` as `self._case_insensitive` in `Monitor.__init__`, then in `compile_filter` pass `re.IGNORECASE` only when that flag is true, otherwise pass `0` (so the compiled regex is case-sensitive by default). Also register `--case-insensitive` as a `store_true` argument in `add_subparser` — it must default to `False`, meaning case-sensitive is the default behavior. The `Args` helper in the test file will also need `case_insensitive` added to its kwargs so existing tests keep constructing `Monitor` without errors.
+
+File: `src/cantools/subparsers/monitor.py`

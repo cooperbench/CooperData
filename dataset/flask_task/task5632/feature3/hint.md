@@ -1,0 +1,3 @@
+Two small edits needed. In `src/flask/app.py`, add `"SESSION_NAMESPACE": None` to the default config dict alongside `SECRET_KEY`. In `src/flask/sessions.py`, update `SecureCookieSessionInterface.get_signing_serializer` to compute the salt dynamically: start from `self.salt`, and if `app.config.get("SESSION_NAMESPACE")` is set, use `f"{self.salt}-{namespace}"` as the salt passed to `URLSafeTimedSerializer`. The key behavioral requirements are: sessions created without a namespace must not be readable when a namespace is active, sessions from namespace A must not be readable under namespace B, and sessions created under a namespace must still be readable when that same namespace is restored.
+
+Files: `src/flask/app.py`, `src/flask/sessions.py`

@@ -1,0 +1,3 @@
+Two small changes needed. In `lib/defaults/transitional.js`, add `useStandardErrorCodes: false` to the exported defaults object. In `lib/core/settle.js`, refactor the `else` branch of `settle()` to read `config.transitional.useStandardErrorCodes` and conditionally build the error code: when `true`, use `AxiosError.ERR_BAD_REQUEST` for 4xx and `AxiosError.ERR_BAD_RESPONSE` for everything else; when `false` (legacy), use `ERR_BAD_REQUEST_<status>` for 4xx and `ERR_BAD_RESPONSE_<status>` for 5xx, and leave the code `undefined` for anything outside those ranges (e.g., 3xx). Make sure to guard against missing `config` or `transitional` (default to empty objects) so calls without those fields don't throw.
+
+Files: `lib/defaults/transitional.js`, `lib/core/settle.js`
