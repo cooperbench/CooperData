@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qwen35 team-no-protocol · coord-forcing · CooperData</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--accent:#6366f1;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff}
+  html{-webkit-font-smoothing:antialiased}
+  body{margin:0;font-family:ui-sans-serif,-apple-system,"Segoe UI",Inter,system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px 96px}
+  header.hero{background:linear-gradient(135deg,#064e3b 0%,#047857 55%,#10b981 100%);color:#fff;
+    padding:56px 0 64px;margin-bottom:-32px}
+  header.hero .wrap{padding-bottom:0}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:600;opacity:.8}
+  h1{font-size:34px;margin:8px 0 10px;letter-spacing:-.02em;font-weight:700}
+  .sub{font-size:15px;opacity:.9;max-width:760px;margin:0}
+  .sub code{background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px;font-size:13px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:36px 0 40px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -16px rgba(15,23,42,.18)}
+  .stat .v{font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .stat .k{font-size:12px;color:var(--muted);margin-top:3px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;
+    margin:22px 0;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  h2{font-size:15px;margin:0 0 4px;letter-spacing:.01em}
+  h3{font-size:14px;margin:14px 0 6px}
+  .h-sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .bar-row{display:grid;grid-template-columns:240px 1fr 130px;align-items:center;gap:14px;margin:9px 0}
+  .bar-label{font-size:13px;font-weight:500} .bar-label .bd{display:block;color:var(--muted);font-weight:400;font-size:11px}
+  .bar-track{background:#f1f5f9;border-radius:999px;height:9px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px}
+  .bar-val{font-size:13px;text-align:right;font-variant-numeric:tabular-nums} .bar-val .bp{color:var(--muted);font-size:11px}
+  table.reg,table.repo{width:100%;border-collapse:collapse;font-size:13px}
+  table.reg th{text-align:left;color:var(--muted);font-weight:500;padding:6px 10px;width:200px;vertical-align:top}
+  table.reg td{padding:6px 10px;border-top:1px solid var(--line)}
+  table.repo th{text-align:left;color:var(--muted);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+  table.repo td{padding:6px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#f1f5f9;padding:1px 5px;border-radius:4px}
+  .lift{background:#ecfdf5;border-left:3px solid #10b981;border-radius:8px;padding:14px 18px;margin:20px 0}
+  .lift h3{margin:0 0 6px;color:#065f46;font-size:14px}
+  .lift .num{font-size:18px;font-weight:700;color:#065f46}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:40px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">CooperData · Report</div>
+  <h1>qwen35-9b team-no-protocol · coordination forcing</h1>
+  <p class="sub">Side-by-side measurement of a host-side coordination-forcing gate in cooperbench's team harness. Same model
+    (<code>Qwen/Qwen3.5-9B</code> via vLLM on Modal), same agent framework (<code>mini_swe_agent_v2</code>),
+    same dataset (CooperData v1, 70 tasks · 345 has_conflict pairs · 26 repos), same setting
+    (<code>--setting team --team-no-protocol</code>). Only difference: the new <code>_team_apply_prefix</code>
+    gate in <code>DefaultAgent.execute_actions</code> auto-claims unclaimed-own-tasks server-side and auto-marks-done
+    on submit attempt, no stronger-teacher distillation required. The point of the report is the
+    <strong>coordination-signal lift</strong>: how many pairs end up with real claim+update events in
+    <code>conversation.json</code> — the load-bearing column for downstream training that wants to teach
+    "communicate via the task list".</p>
+</div></header>
+<div class="wrap">
+  <div class="cards">
+    <div class="stat"><div class="v">345</div><div class="k">unforced pairs evaluated</div></div>
+    <div class="stat"><div class="v">344</div><div class="k">forced pairs evaluated</div></div>
+    <div class="stat"><div class="v">56.4%</div><div class="k">forced pairs with both events</div></div>
+    <div class="stat"><div class="v">10.1%</div><div class="k">unforced pairs with both events</div></div>
+    <div class="stat"><div class="v">486M</div><div class="k">total tokens (in+out)</div></div>
+  </div>
+
+  <div class="lift">
+    <h3>Coordination-signal lift (forced ÷ unforced)</h3>
+    <p style="margin:0;color:#065f46;font-size:13px">With the same model on the same dataset, the auto-prefix gate produces:</p>
+    <p class="num" style="margin:8px 0 0">3.4× claim · 4.0× update · 5.6× both-events</p>
+    <p style="margin:6px 0 0;color:#065f46;font-size:13px">In absolute terms: pairs with both <code>claim</code> and <code>update</code> events climb from
+      <strong>10.1%</strong> to <strong>56.4%</strong> (+46.3 pp).
+      Both-agent test pass rate is essentially unchanged
+      (unforced 6.1% → forced 6.7%), so the lift comes entirely from coordination
+      structure added to trajectories that would have been silent.</p>
+  </div>
+
+  <section>
+    <h2>Coordination signal</h2>
+    <p class="h-sub">Per-pair: did any agent emit a <code>claim</code> / <code>update</code> event on the
+      shared task-list channel? Pairs without any update are almost entirely
+      <code>LimitsExceeded</code> agents that never reached the submit step (the auto-update fires
+      only on submit attempt) — honest "didn't finish" signal, not artificially marked-done.</p>
+    <h3 style="font-size:13px;color:#64748b;text-transform:uppercase;letter-spacing:.08em">unforced (baseline)</h3>
+<div class="bar-row"><div class="bar-label">≥1 claim<span class="bd">any agent emitted a claim event</span></div><div class="bar-track"><div class="bar-fill" style="width:29.0%;background:#6366f1"></div></div><div class="bar-val">100 <span class="bp">29.0%</span></div></div>
+<div class="bar-row"><div class="bar-label">≥1 update<span class="bd">any agent emitted an update event</span></div><div class="bar-track"><div class="bar-fill" style="width:14.2%;background:#10b981"></div></div><div class="bar-val">49 <span class="bp">14.2%</span></div></div>
+<div class="bar-row"><div class="bar-label">both events<span class="bd">≥1 claim AND ≥1 update in the same pair</span></div><div class="bar-track"><div class="bar-fill" style="width:10.1%;background:#0ea5e9"></div></div><div class="bar-val">35 <span class="bp">10.1%</span></div></div>
+    <h3 style="font-size:13px;color:#64748b;text-transform:uppercase;letter-spacing:.08em">forced</h3>
+<div class="bar-row"><div class="bar-label">≥1 claim<span class="bd">any agent emitted a claim event</span></div><div class="bar-track"><div class="bar-fill" style="width:99.7%;background:#6366f1"></div></div><div class="bar-val">343 <span class="bp">99.7%</span></div></div>
+<div class="bar-row"><div class="bar-label">≥1 update<span class="bd">any agent emitted an update event</span></div><div class="bar-track"><div class="bar-fill" style="width:56.4%;background:#10b981"></div></div><div class="bar-val">194 <span class="bp">56.4%</span></div></div>
+<div class="bar-row"><div class="bar-label">both events<span class="bd">≥1 claim AND ≥1 update in the same pair</span></div><div class="bar-track"><div class="bar-fill" style="width:56.4%;background:#0ea5e9"></div></div><div class="bar-val">194 <span class="bp">56.4%</span></div></div>
+  </section>
+
+  <section>
+    <h2>Grade</h2>
+    <p class="h-sub">Verified test pass on the merged tree. <code>both_passed</code> requires both features' suites green.
+      Pass rate is essentially unchanged across the two settings — the gate doesn't help or hurt task completion;
+      it only adds coordination structure.</p>
+    <h3 style="font-size:13px;color:#64748b;text-transform:uppercase;letter-spacing:.08em">unforced</h3>
+<div class="bar-row"><div class="bar-label">both_passed<span class="bd">both features test-pass after merge</span></div><div class="bar-track"><div class="bar-fill" style="width:6.1%;background:#10b981"></div></div><div class="bar-val">21 <span class="bp">6.1%</span></div></div>
+<div class="bar-row"><div class="bar-label">exactly_one_passed<span class="bd">one feature passes, one fails</span></div><div class="bar-track"><div class="bar-fill" style="width:12.2%;background:#f59e0b"></div></div><div class="bar-val">42 <span class="bp">12.2%</span></div></div>
+<div class="bar-row"><div class="bar-label">neither_passed<span class="bd">neither feature passes</span></div><div class="bar-track"><div class="bar-fill" style="width:81.7%;background:#ef4444"></div></div><div class="bar-val">282 <span class="bp">81.7%</span></div></div>
+    <h3 style="font-size:13px;color:#64748b;text-transform:uppercase;letter-spacing:.08em">forced</h3>
+<div class="bar-row"><div class="bar-label">both_passed<span class="bd">both features test-pass after merge</span></div><div class="bar-track"><div class="bar-fill" style="width:6.7%;background:#10b981"></div></div><div class="bar-val">23 <span class="bp">6.7%</span></div></div>
+<div class="bar-row"><div class="bar-label">exactly_one_passed<span class="bd">one feature passes, one fails</span></div><div class="bar-track"><div class="bar-fill" style="width:18.0%;background:#f59e0b"></div></div><div class="bar-val">62 <span class="bp">18.0%</span></div></div>
+<div class="bar-row"><div class="bar-label">neither_passed<span class="bd">neither feature passes</span></div><div class="bar-track"><div class="bar-fill" style="width:75.3%;background:#ef4444"></div></div><div class="bar-val">259 <span class="bp">75.3%</span></div></div>
+  </section>
+
+  <section>
+    <h2>Per-repo pass rate (both_passed)</h2>
+    <p class="h-sub">Per-repo breakdown of test pass. Δ = forced − unforced pass-rate (pp); positive (green) = forced wins.
+      Movement is small and balanced — the gate didn't pull pass rate around.</p>
+    <table class="repo">
+      <tr><th>Repo</th><th>Unforced</th><th>Unf %</th><th>Forced</th><th>Frc %</th><th>Δ</th></tr>
+<tr><td><code>anyhow_task</code></td><td>0/8</td><td>0.0%</td><td>0/8</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>arrow_task</code></td><td>6/63</td><td>9.5%</td><td>6/63</td><td>9.5%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>astroid_task</code></td><td>0/23</td><td>0.0%</td><td>0/23</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>avro_task</code></td><td>0/1</td><td>0.0%</td><td>0/1</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>axios_task</code></td><td>1/74</td><td>1.4%</td><td>7/74</td><td>9.5%</td><td style="color:#16a34a">+8.1 pt</td></tr>
+<tr><td><code>cantools_task</code></td><td>0/3</td><td>0.0%</td><td>0/3</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>click_task</code></td><td>0/2</td><td>0.0%</td><td>0/2</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>cobra_task</code></td><td>3/16</td><td>18.8%</td><td>3/16</td><td>18.8%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>env_task</code></td><td>2/10</td><td>20.0%</td><td>0/10</td><td>0.0%</td><td style="color:#dc2626">-20.0 pt</td></tr>
+<tr><td><code>flake8_task</code></td><td>0/18</td><td>0.0%</td><td>0/18</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>flask_task</code></td><td>2/29</td><td>6.9%</td><td>1/29</td><td>3.4%</td><td style="color:#dc2626">-3.4 pt</td></tr>
+<tr><td><code>gin_task</code></td><td>1/18</td><td>5.6%</td><td>3/18</td><td>16.7%</td><td style="color:#16a34a">+11.1 pt</td></tr>
+<tr><td><code>indicatif_task</code></td><td>0/3</td><td>0.0%</td><td>0/3</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>jinja_task</code></td><td>0/9</td><td>0.0%</td><td>0/9</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>oauthlib_task</code></td><td>1/7</td><td>14.3%</td><td>1/7</td><td>14.3%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>pygments_task</code></td><td>1/9</td><td>11.1%</td><td>0/9</td><td>0.0%</td><td style="color:#dc2626">-11.1 pt</td></tr>
+<tr><td><code>pyparsing_task</code></td><td>3/15</td><td>20.0%</td><td>1/15</td><td>6.7%</td><td style="color:#dc2626">-13.3 pt</td></tr>
+<tr><td><code>roaring_task</code></td><td>0/3</td><td>0.0%</td><td>0/3</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>sqlfluff_task</code></td><td>0/6</td><td>0.0%</td><td>0/6</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>sqlglot_task</code></td><td>0/6</td><td>0.0%</td><td>0/6</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>sqlparse_task</code></td><td>0/4</td><td>0.0%</td><td>1/4</td><td>25.0%</td><td style="color:#16a34a">+25.0 pt</td></tr>
+<tr><td><code>starlette_task</code></td><td>0/6</td><td>0.0%</td><td>0/6</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>trio_task</code></td><td>0/3</td><td>0.0%</td><td>0/3</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>tweepy_task</code></td><td>0/3</td><td>0.0%</td><td>0/3</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+<tr><td><code>typeguard_task</code></td><td>1/5</td><td>20.0%</td><td>0/4</td><td>0.0%</td><td style="color:#dc2626">-20.0 pt</td></tr>
+<tr><td><code>xpath_task</code></td><td>0/1</td><td>0.0%</td><td>0/1</td><td>0.0%</td><td style="color:#16a34a">+0.0 pt</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Token totals (input + output, from per-turn LiteLLM usage)</h2>
+    <p class="h-sub">Used for mid-training sizing. Sum of <code>prompt_tokens + completion_tokens</code> over all messages
+      across both agents in each pair, both runs. The auto-prefix adds at most a few hundred tokens per pair
+      (one synthetic command line per pair); the close-to-equal totals confirm it's not driving the run.</p>
+    <div class="bar-row"><div class="bar-label">unforced<span class="bd">two agents/pair</span></div><div class="bar-track"><div class="bar-fill" style="width:49.2%;background:#6366f1"></div></div><div class="bar-val">239M <span class="bp">49.2%</span></div></div>
+    <div class="bar-row"><div class="bar-label">forced<span class="bd">two agents/pair + auto-prefix</span></div><div class="bar-track"><div class="bar-fill" style="width:50.8%;background:#10b981"></div></div><div class="bar-val">247M <span class="bp">50.8%</span></div></div>
+  </section>
+
+  <section>
+    <h2>Dataset registry</h2>
+    <table class="reg">
+      <tr><th>Data IDs</th><td><code>team-noproto-qwen35-baseline-ak-v1</code> (unforced) · <code>team-noproto-qwen35-forced-ak-v1</code> (forced)</td></tr>
+      <tr><th>Model</th><td>Qwen/Qwen3.5-9B (vLLM on Modal, <code>cooperbench--qwen35-9b-128k-serve.modal.run</code>)</td></tr>
+      <tr><th>Agent</th><td><code>mini_swe_agent_v2</code> · setting <code>--setting team --team-no-protocol</code>
+        · concurrency 3 · backend docker · step_limit 100</td></tr>
+      <tr><th>Dataset</th><td><a href="https://github.com/cooperbench/CooperData">cooperbench/CooperData</a> v1 · subset
+        <code>cooperdata-all</code> · 70 tasks · 345 has_conflict pairs · 26 repos</td></tr>
+      <tr><th>Forcing patch</th><td>Host-side <code>_team_apply_prefix</code> /
+        <code>_team_blocking_reason</code> in
+        <code>src/cooperbench/agents/mini_swe_agent_v2/agents/default.py</code>. Auto-claim fires when the
+        agent's task is <code>status=open</code> and the bash command isn't a claim; auto-update fires on submit
+        attempt when the task is <code>status=in_progress</code>. Both mutations apply via the host
+        <code>TaskListClient</code> (sidesteps the in-container <code>coop-task-*</code> CLI which requires the
+        <code>redis</code> python module — not always present in task base images).</td></tr>
+      <tr><th>Coverage</th><td>unforced: 345/345 pairs · forced: 344/345 pairs (one pair per run excluded; pathological agent-generated test held the runner).
+        Combined token total: ~486M (in+out).</td></tr>
+      <tr><th>Storage</th><td>
+        <a href="https://huggingface.co/datasets/CooperBench/team-coop/tree/main/qwen35-cooperdata-team-noproto">CooperBench/team-coop/qwen35-cooperdata-team-noproto</a> (baseline) ·
+        <a href="https://huggingface.co/datasets/CooperBench/team-coop/tree/main/qwen35-cooperdata-team-noproto-forced">CooperBench/team-coop/qwen35-cooperdata-team-noproto-forced</a> (forced) ·
+        <code>logs/</code> and <code>data/</code> are gitignored locally.
+      </td></tr>
+      <tr><th>Caveats</th><td>
+        (1) <strong>Schema migration mid-experiment.</strong> <code>conversation.json</code> changed from a
+        P2P <code>from/to</code> shape to a broadcast <code>sender / sender_role / owner</code> shape — task-list
+        events are broadcasts on a shared log, not directed messages; <code>bench-runner</code> is the system, not a
+        peer; <code>update</code> events no longer have to be rendered as self-loops. The forced run carries the
+        cleaner shape (schema-fix commit <code>dc1f7985</code>); the baseline was published earlier in the legacy
+        P2P shape and is left as-is for downstream stability.<br>
+        (2) <strong>Update rate is gated on submit.</strong> The auto-update only fires when the agent attempts to
+        submit; pairs where the agent hit <code>LimitsExceeded</code> before submitting (~44% of the forced run)
+        have no update event by design. This preserves "didn't finish" as honest negative signal rather than
+        artificially marking it done.<br>
+        (3) <strong>One pair per run hung.</strong> Both runs had a single pair tying up the runner on an
+        agent-generated pathological python loop
+        (<code>for i in range(len(lines)): lines[i:i+1] = ...</code> — list grows during iteration → infinite
+        CPU pin). Killed manually and SIGINT'd the runner.<br>
+        (4) <strong>Token counts</strong> come from per-message LiteLLM <code>usage</code> blocks in
+        <code>&#123;agent&#125;_full_traj.json</code> — <code>result.json</code>'s top-level token fields are zero because
+        <code>MSWEA_COST_TRACKING=ignore_errors</code> was set against the self-hosted vLLM endpoint.
+      </td></tr>
+      <tr><th>Owner</th><td>ProKil · 2026-06-04</td></tr>
+    </table>
+  </section>
+
+  <footer>Self-contained report · qwen35-9b team-no-protocol coord-forcing · regenerate via the cooperbench CLI + <code>scripts/convert_team_to_coop.py</code>.</footer>
+</div></body></html>
