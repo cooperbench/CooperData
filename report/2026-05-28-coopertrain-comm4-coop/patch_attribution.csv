@@ -1,0 +1,5 @@
+label,runs,share,meaning
+both_agents_submitted_patch,352,95.7%,both coders produced a non-empty patch (the silent_monitor negotiation typically partitions files between them)
+agent1_only,5,1.4%,only agent1 submitted a patch (agent2 errored before producing one)
+agent2_only,6,1.6%,only agent2 submitted a patch (agent1 errored before producing one)
+neither_patch,5,1.4%,neither agent produced a patch (both errored early)

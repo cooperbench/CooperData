@@ -1,0 +1,3 @@
+status,agents,share,meaning
+Submitted,706,95.9%,coder agent finished and submitted a patch
+Error,30,4.1%,coder agent crashed mid-run (ConversationRunError, tool-arg validation loop, etc.); the partial trajectory is still saved
