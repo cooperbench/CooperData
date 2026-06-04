@@ -1,0 +1,10 @@
+combo (a1/a2),unforced_n,forced_n
+applied/applied,100,99
+applied/failed,4,1
+applied/skipped,45,35
+failed/applied,1,4
+failed/skipped,1,0
+skipped/applied,53,50
+skipped/failed,1,5
+skipped/skipped,139,150
+unknown/unknown,1,0

@@ -1,0 +1,3 @@
+data_id,setting,model,agent_framework,n_pairs,both_pass,both_pass_rate,total_tokens,hf_link
+team-noproto-qwen35-baseline-ak-v1,team --team-no-protocol (unforced),Qwen/Qwen3.5-9B,mini_swe_agent_v2,345,21,0.0609,238965981,https://huggingface.co/datasets/CooperBench/team-coop/tree/main/qwen35-cooperdata-team-noproto
+team-noproto-qwen35-forced-ak-v1,team --team-no-protocol (forced gate),Qwen/Qwen3.5-9B,mini_swe_agent_v2,344,23,0.0669,246567970,https://huggingface.co/datasets/CooperBench/team-coop/tree/main/qwen35-cooperdata-team-noproto-forced
