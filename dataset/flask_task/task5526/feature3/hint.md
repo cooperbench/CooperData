@@ -1,0 +1,3 @@
+Add a `newline: str | None = None` parameter to three methods: `Flask.open_resource`, `Flask.open_instance_resource`, and `Blueprint.open_resource`. In each method, after the existing mode-validation guard, split the `open()` call into two branches: when the mode is binary, call `open(path, mode)` without `newline`; when the mode is text, pass `newline=newline` through to `open()`. For `open_resource` and `Blueprint.open_resource` the binary check is `mode == "rb"`; for `open_instance_resource` use `"b" in mode` since that method accepts a broader range of modes. The `newline` parameter must be silently ignored in binary mode — do not raise an error if it is supplied.
+
+Files: `src/flask/app.py`, `src/flask/blueprints.py`

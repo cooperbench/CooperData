@@ -1,0 +1,3 @@
+Add a `DefaultValueTagName string` field to the `Options` struct in `env.go`. Wire it up in three places: set it to `"envDefault"` in `defaultOptions()`, fall back to the default when empty in `customOptions()`, and propagate it through both `optionsWithSliceEnvPrefix()` and `optionsWithEnvPrefix()` just like `TagName` is already propagated. Finally, in `parseFieldParams`, replace the hardcoded `"envDefault"` string in the `field.Tag.Lookup(...)` call with `opts.DefaultValueTagName`. When `DefaultValueTagName` is not set by the caller, it must behave identically to the current `envDefault` behavior — the fallback must be applied before the field is used, not lazily.
+
+File: `env.go`

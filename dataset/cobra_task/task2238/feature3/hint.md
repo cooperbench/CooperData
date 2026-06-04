@@ -1,0 +1,3 @@
+Add a `DisableDefaultCompletion bool` field to the `CompletionOptions` struct in `completions.go`, and a pointer-receiver method `SetDisableDefaultCompletion(disable bool)` on `*CompletionOptions` that sets it. Then, inside `getCompletions`, after `finalCmd` is resolved and its context is set, walk up the command hierarchy from `finalCmd` to the root via `.parent` links — if any command in that chain has `DisableDefaultCompletion` set to `true`, immediately return `(finalCmd, []Completion{}, ShellCompDirectiveNoFileComp, nil)`. The suppression must be inherited: if a parent has it disabled all descendants are silenced, but if only a child has it disabled the parent's own completions (e.g. suggesting that child as a subcommand) must remain active.
+
+File: `completions.go`

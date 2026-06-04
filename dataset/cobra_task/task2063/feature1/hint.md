@@ -1,0 +1,3 @@
+Replace the two existing functions — the package-level `GetFlagCompletion(flag *pflag.Flag)` and the method `GetFlagCompletionByName(flagName string)` — with a single new method `GetFlagCompletionFunc(flagName string)` on `*Command`. The key difference from `GetFlagCompletionByName` is how you look up the flag: use `c.Flag(flagName)` (which walks up to parent commands and finds persistent flags) instead of `c.Flags().Lookup(flagName)` (which only checks local flags). The new method should return `(func(*Command, []string, string) ([]string, ShellCompDirective), bool)`, return `nil, false` when the flag isn't found, and then look up the completion function in `flagCompletionFunctions` under the mutex just as the old code did.
+
+File: `completions.go`

@@ -1,0 +1,3 @@
+In `oauthlib/common.py`, the `Request` class initializes a `_params` dict that maps recognized OAuth2 parameter names to `None` as defaults — look for the block containing `redirect_uri`, `refresh_token`, `request_token`, `response_type`, etc. Adding `audience` support is as simple as inserting `"audience": None` into that dict alongside its neighbors; the existing `__getattr__` / parameter-extraction machinery will then automatically populate `r.audience` from the query string or body without any further changes. When multiple `audience` values appear (e.g. `?audience=aud1&audience=aud2`), the last one wins — this is already the default behavior of the parameter extraction logic, so no extra handling is needed.
+
+File: `oauthlib/common.py`

@@ -1,0 +1,3 @@
+Two small additions wired together. In `gen/gen.go`: add a `genEnums bool` field to the `Generator` struct, a `WithEnums(bool) OptsFunc` functional option that sets it, and expose it as a `GenEnums bool` field in the anonymous struct literal inside `Write` (alongside `WithEncoders`, `PackageName`, etc.). In `cmd/avrogen/main.go`: add an `EnumsGen bool` field to the `config` struct, register a `-enums` flag (default `false`) with `flgs.BoolVar`, and pass `gen.WithEnums(cfg.EnumsGen)` in the options slice alongside the other `gen.With*` calls. The template data field must be named exactly `GenEnums` so templates can reference `{{ .GenEnums }}`.
+
+Files: `gen/gen.go`, `cmd/avrogen/main.go`

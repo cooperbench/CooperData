@@ -1,0 +1,3 @@
+Add an optional `fold` keyword argument to `Arrow.fromtimestamp()` in the `Arrow` class. The signature change goes on the `fromtimestamp` classmethod — add `fold: Optional[int] = None` after the existing `tzinfo` parameter. Before calling `dt_datetime.fromtimestamp`, validate that if `fold` is provided it must be `0` or `1`; any other value must raise `ValueError` with the message `"fold must be 0 or 1."` (note the period). If `fold` is `None`, fall back to `getattr(dt, "fold", 0)` from the constructed datetime. Pass the resolved `fold` value into the final `cls(...)` constructor call, replacing the inline `getattr` that was there before.
+
+File: `arrow/arrow.py`

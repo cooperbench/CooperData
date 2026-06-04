@@ -1,0 +1,3 @@
+Add a `UrduLocale` class at the bottom of `arrow/locales.py`, following the same pattern as other simple locales (e.g. `SinhalaLocale` just above it). Set `names = ["ur", "ur-pk"]`, `past`, `future`, `and_word`, `timeframes`, `month_names`, `month_abbreviations`, `day_names`, and `day_abbreviations`. Both month and day abbreviations are identical to the full names. The month/day lists must be 1-indexed (leading empty string `""` at index 0). Also add `"ur"` and `"ur-pk"` to the `_SUPPORTED_LOCALES` set in `arrow/constants.py` — they belong at the end of the Tamil block, keeping the set sorted.
+
+Files: `arrow/locales.py`, `arrow/constants.py`

@@ -1,0 +1,3 @@
+Add `GetLocalIPs() ([]string, error)` and a package-level `var LocalIPsIPv4Only = false` to `utils.go`. To keep the function testable, introduce an indirection variable `var interfaceAddrs = net.InterfaceAddrs` and call it (rather than `net.InterfaceAddrs` directly) inside `GetLocalIPs`. The function should iterate over the returned addresses, handle both `*net.IPNet` and `*net.IPAddr` cases (and skip anything that doesn't resolve to a valid IP), filter out `"127.0.0.1"` and `"::1"` by string comparison, and when `LocalIPsIPv4Only` is true, additionally skip any address where `ip.To4() == nil`. On error from `interfaceAddrs`, return `nil, err` immediately.
+
+File: `utils.go`

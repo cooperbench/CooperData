@@ -1,0 +1,3 @@
+Modify `progressEventReducer` in `lib/helpers/progressEventReducer.js` to accept a fourth `config` argument (default `{}`). Extract `stalledThreshold` from config (default `1000` ms); treat any non-object config value as if no config was passed. Track a `lastLoadedTime` timestamp (initialized to `Date.now()` at construction) and update it whenever `progressBytes > 0`. Add a `stalled` boolean to the data object: `true` when `(now - lastLoadedTime) >= stalledThreshold`. The function must return an array with the throttled handler as the first element — callers destructure it as `const [onProgress] = progressEventReducer(...)`. Also guard the throttle callback against a falsy event (return early if `!e`).
+
+File: `lib/helpers/progressEventReducer.js`

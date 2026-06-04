@@ -1,0 +1,3 @@
+Two small changes needed in `TzinfoParser`, both in the same class. First, extend `_TZINFO_RE` to capture an optional third two-digit group (the seconds component) — the existing pattern already uses `(?:\:?(\d{2}))?` for minutes, so add an identical optional group right after it. Second, unpack four groups instead of three from `iso_match.groups()`, then fold the fourth group into the total offset calculation as `int(seconds_offset or 0)`. The total offset in seconds is `hours * 3600 + minutes * 60 + seconds_offset`, with sign applied afterward as before. All existing `±HH`, `±HH:mm`, and `±HHmm` formats must continue to work unchanged; the new groups just default to 0 when absent.
+
+File: `arrow/parser.py`

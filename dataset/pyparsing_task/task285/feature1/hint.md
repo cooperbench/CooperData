@@ -1,0 +1,3 @@
+Add a keyword-only parameter `allowTrailingDelim=False` to `delimitedList` in `helpers.py`. The key restructuring is to move the `Suppress(delim)` call out of the two separate combine/non-combine branches and apply it upfront (when `combine=False`) so you can build a single shared `delimited_list_expr = expr + ZeroOrMore(delim + expr)`, then conditionally append `Optional(delim)` when `allowTrailingDelim=True`. The name string should also reflect the trailing delimiter when enabled. When `combine=True` with `allowTrailingDelim=True`, the trailing delimiter must be included in the combined output string (e.g., `"AA:BB:CC:"` stays as-is); when `combine=False`, the trailing delimiter must be suppressed so it never appears in the token list.
+
+File: `pyparsing/helpers.py`

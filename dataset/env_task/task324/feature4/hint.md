@@ -1,0 +1,3 @@
+Add a `PrefixTagName string` field to the `Options` struct in `env.go`. The default value (`"envPrefix"`) must be set in `defaultOptions()`, and `customOptions()` must fall back to that default when the field is empty (mirroring the existing `TagName` guard). Two functions that construct child `Options` values — `optionsWithEnvPrefix` and `optionsWithSliceEnvPrefix` — must forward `PrefixTagName` so it propagates through recursive parsing. Finally, in `optionsWithEnvPrefix`, replace the hardcoded `field.Tag.Get("envPrefix")` call with `field.Tag.Get(opts.PrefixTagName)` so the custom tag is actually used when resolving struct prefixes.
+
+File: `env.go`

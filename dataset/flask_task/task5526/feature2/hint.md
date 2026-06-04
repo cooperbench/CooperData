@@ -1,0 +1,3 @@
+Add an `errors: str | None = None` parameter to three methods: `Flask.open_resource`, `Flask.open_instance_resource`, and `Blueprint.open_resource`. In each method, split the `open()` call by mode: when the mode is binary (check `mode == "rb"` for the read-only methods, or `"b" in mode` for `open_instance_resource` which also supports writing), call `open(path, mode)` without `errors`; otherwise pass `errors=errors` to the text-mode open call. The `errors` parameter is silently ignored in binary mode — no validation or error-raising needed for it.
+
+Files: `src/flask/app.py`, `src/flask/blueprints.py`

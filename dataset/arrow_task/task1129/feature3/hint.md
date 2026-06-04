@@ -1,0 +1,3 @@
+Three small, independent edits across three files. In `.pre-commit-config.yaml`, bump the `mirrors-mypy` `rev` from `v0.950` to `v0.982`. In `setup.cfg`, add `pretty = True` and `show_error_codes = True` under the existing `[mypy]` section (order doesn't matter). In `arrow/arrow.py`, narrow the two bare `# type: ignore` comments to `# type: ignore[misc]` — one on the `cls(*values, tzinfo=tzinfo).shift(...)` line inside the range generator, and one on the `self.__class__(*values, tzinfo=self.tzinfo)` line in the floor calculation. The exact comment text (spacing included) must match the original lines with only `[misc]` appended.
+
+Files: `.pre-commit-config.yaml`, `setup.cfg`, `arrow/arrow.py`

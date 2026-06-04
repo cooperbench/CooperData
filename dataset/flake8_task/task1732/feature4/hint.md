@@ -1,0 +1,5 @@
+Add a `--list-configs` boolean flag in `stage1_arg_parser()` (default `False`, `action="store_true"`), then thread a `list_configs: bool = False` keyword argument into `load_config()`. Inside `load_config`, handle the two early-exit cases first: if `isolated=True` and `list_configs=True`, call `sys.exit(0)` immediately before returning the empty parser (output must be empty). For the normal path, track which configs are actually read into a list — the primary config only if `cfg.read(...)` succeeds, and each `extra` file only when `cfg.read(...)` returns a non-empty result. When `list_configs=True`, print each loaded path via `os.path.abspath()` (one per line) then call `sys.exit(0)`. Finally, pass `list_configs=args0.list_configs` in the `load_config(...)` call inside `parse_args.py`.
+
+Key requirements: paths must be absolute (use `os.path.abspath`); files that fail to load must be excluded from output; isolated mode must print nothing before exiting; exit code must be 0 in all cases.
+
+Files: `src/flake8/main/options.py`, `src/flake8/options/config.py`, `src/flake8/options/parse_args.py`

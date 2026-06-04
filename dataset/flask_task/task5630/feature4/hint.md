@@ -1,0 +1,5 @@
+Add a `config_file: str | None = None` parameter to `ScriptInfo.__init__` and store it as `self.config_file`. In `ScriptInfo.load_app`, after the debug flag block, check `self.config_file`: if it ends with `.json`, load via `app.config.from_file(abs_path, load=json.load)`; otherwise use `app.config.from_pyfile(abs_path)`. Use `os.path.abspath` on the path before passing it to either method — files without a `.json` extension (including those with no extension at all) must go through the `from_pyfile` path.
+
+Then wire up the CLI side: add a `_config_file_callback` function and a `_config_file_option` Click option (`-c`/`--config`, `is_eager=True`, `expose_value=False`, `type=click.Path(exists=True, dir_okay=False)`) modeled on the existing `_env_file_option`/`_app_option` pattern. The callback should call `ctx.ensure_object(ScriptInfo)` and set `info.config_file = value`. Register `_config_file_option` in `FlaskGroup.__init__` (extend the `params` list alongside the existing options) and call `_config_file_option.handle_parse_result(ctx, {}, [])` in `FlaskGroup.parse_args` next to the existing eager-option calls.
+
+File: `src/flask/cli.py`

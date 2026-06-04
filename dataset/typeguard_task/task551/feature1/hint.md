@@ -1,0 +1,3 @@
+In `check_signature_compatible` (around line 761), there are two consecutive guards that unconditionally call `.pop(0)` to strip the implicit `self` parameter from `protocol_args` and `subject_args`. Both guards need an additional check that the respective list is non-empty before popping — so `if protocol_type == "instance":` becomes `if protocol_type == "instance" and protocol_args:`, and the same for the subject side. Without this, assigning a zero-argument callable at class scope (e.g. `meth = ZeroArg()`) causes an `IndexError` instead of a `TypeCheckError`. After the fix, the existing `zip_longest` logic naturally handles the mismatch and must raise a `TypeCheckError` with a message matching `"has too few positional arguments"`.
+
+File: `src/typeguard/_checkers.py`

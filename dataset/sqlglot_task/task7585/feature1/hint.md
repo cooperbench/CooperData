@@ -1,0 +1,5 @@
+The existing `_parse_approximate_count` method in `RedshiftParser` already handles the `APPROXIMATE COUNT(DISTINCT ...)` case — extend it to also handle `APPROXIMATE PERCENTILE_DISC(...) WITHIN GROUP (ORDER BY ...)`. After the `_parse_function()` call, add a second branch: if the parsed result is a `WithinGroup` whose `this` is a `PercentileDisc`, extract the first ordered expression and the quantile from `func.this.this`, then return an `ApproxQuantile(this=..., quantile=...)` expression. Make sure to update the return type annotation to include `exp.ApproxQuantile`.
+
+For the generator side, add an `approxquantile_sql` method to `RedshiftGenerator` that emits `APPROXIMATE ` prepended to a rendered `WithinGroup(this=PercentileDisc(this=quantile), expression=Order(...))`. The round-trip identity `SELECT APPROXIMATE PERCENTILE_DISC(0.5) WITHIN GROUP (ORDER BY totalprice)` must be preserved exactly (same casing, same structure).
+
+Files: `sqlglot/parsers/redshift.py`, `sqlglot/generators/redshift.py`

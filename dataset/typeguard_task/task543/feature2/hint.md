@@ -1,0 +1,7 @@
+Two changes needed, one in each file:
+
+- In `_config.py`, add a `self_resolution: bool = True` field to `TypeCheckConfiguration` (alongside the existing dataclass fields).
+- In `_utils.py`, there are three version-gated implementations of `evaluate_forwardref` (for Python 3.14+, 3.13+, and the else branch). All three need the same pre-call logic: if `memo.config.self_resolution` is `True`, `memo.self_type is not None`, and `"Self"` is absent from both `memo.globals` and `memo.locals`, build a new locals dict that adds `Self -> memo.self_type`. Use the patched locals instead of `memo.locals` when calling the underlying `_evaluate`/`evaluate` method. When `self_resolution` is `False` or `self_type` is `None`, the behavior must be unchanged — `"Self"` as a bare forward ref should raise `NameError`. If `"Self"` is already in globals, that existing binding wins and must not be overridden.
+- Also in `_utils.py`, add two small helpers (`is_annotated` and `unwrap_annotated`) and update `get_type_name` to handle `Annotated` types: detect via `get_origin(type_) is Annotated`, then return `"Annotated[<recursive get_type_name of first arg>, <repr of each remaining arg joined by ', '>]"`. For example, `Annotated[int, "foo"]` → `"Annotated[int, 'foo']"` and `Annotated[int, 1, 2]` → `"Annotated[int, 1, 2]"`. Add `Annotated` to the imports from `typing`.
+
+Files: `src/typeguard/_config.py`, `src/typeguard/_utils.py`
