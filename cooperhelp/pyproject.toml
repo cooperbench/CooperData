@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cooperhelp"
+version = "0.1.0"
+description = "SFT data pipeline: cooperative coding failure analysis and trajectory generation"
+requires-python = ">=3.10"
+dependencies = [
+    "python-dotenv>=1.0",
+    "cooperbench",
+    "litellm>=1.40",
+    "redis>=5.0",
+    "pydantic>=2.0",
+    "click>=8.1",
+    "rich>=13.0",
+]
+
+[project.scripts]
+cooperhelp = "cooperhelp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cooperhelp"]
+
