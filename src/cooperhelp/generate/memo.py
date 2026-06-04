@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import litellm
 
-from cooperhelp.generate.prompts import MEMO_PROMPT
+from cooperhelp.generate.prompts import select_prompt
 from cooperhelp.models import Memo, RegressionCase
 
 
@@ -13,8 +13,17 @@ def generate_memo(
     feature1_md: str,
     feature2_md: str,
     model: str,
+    classify_model: str | None = None,
 ) -> Memo:
-    prompt = MEMO_PROMPT.format(
+    error_category: str | None = None
+
+    if classify_model is not None:
+        from cooperhelp.analyze.classify import classify_trajectory
+        error_category, _ = classify_trajectory(case.coop_traj_path, classify_model)
+        if error_category == "unknown":
+            error_category = None
+
+    prompt = select_prompt(error_category).format(
         feature1_md=feature1_md.strip(),
         feature2_md=feature2_md.strip(),
         agent2_patch=agent2_patch.strip(),
@@ -26,4 +35,5 @@ def generate_memo(
         temperature=0.3,
     )
     content = response.choices[0].message.content.strip()
-    return Memo(case=case, content=content, model_used=model)
+    return Memo(case=case, content=content, model_used=model, error_category=error_category)
+

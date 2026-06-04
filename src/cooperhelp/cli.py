@@ -21,11 +21,13 @@ def _workspace() -> Path:
 
 
 def _default_coopertraj() -> str:
-    return str(_workspace() / "coopertraj")
+    import os
+    return os.environ.get("COOPERTRAJ_DIR") or str(_workspace() / "coopertraj")
 
 
 def _default_cooperbench_dataset() -> str:
-    return str(_workspace() / "cooperbench" / "dataset")
+    import os
+    return os.environ.get("COOPERBENCH_DATASET_DIR") or str(_workspace() / "cooperbench" / "dataset")
 
 
 # ── CLI root ─────────────────────────────────────────────────────────────────
@@ -77,8 +79,11 @@ def analyze(coopertraj: str, output: str) -> None:
 @click.option("--concurrency", default=4, show_default=True)
 @click.option("--limit", default=None, type=int,
               help="Process only the first N cases (useful for test runs)")
+@click.option("--classify-model", default=None,
+              help="litellm model for error classification; if omitted classification is skipped")
 def generate(cases: str, cooperbench_dataset: str, model: str,
-             output: str, concurrency: int, limit: int | None) -> None:
+             output: str, concurrency: int, limit: int | None,
+             classify_model: str | None) -> None:
     """Generate synthetic coordination memos for each regression case."""
     from cooperhelp.generate.memo import generate_memo
     from cooperhelp.models import RegressionCase
@@ -107,6 +112,7 @@ def generate(cases: str, cooperbench_dataset: str, model: str,
             feature1_md=(f1_dir / "feature.md").read_text(),
             feature2_md=(f2_dir / "feature.md").read_text(),
             model=model,
+            classify_model=classify_model,
         )
         return memo.model_dump(mode="json")
 
@@ -280,9 +286,11 @@ def export(reruns: str, output: str, backend: str, concurrency: int) -> None:
 @click.option("--concurrency", default=2, show_default=True)
 @click.option("--work-dir", default="./cooperhelp_work", show_default=True, type=click.Path(),
               help="Intermediate working directory for manifests and rerun outputs")
+@click.option("--classify-model", default=None,
+              help="litellm model for error classification; if omitted classification is skipped")
 def pipeline(coopertraj: str, cooperbench_dataset: str, memo_model: str, agent: str,
              agent_model: str, redis_url: str, backend: str, output: str,
-             concurrency: int, work_dir: str) -> None:
+             concurrency: int, work_dir: str, classify_model: str | None) -> None:
     """Run the full pipeline: analyze → generate → rerun → export."""
     work = Path(work_dir)
     work.mkdir(parents=True, exist_ok=True)
@@ -301,7 +309,8 @@ def pipeline(coopertraj: str, cooperbench_dataset: str, memo_model: str, agent: 
 
     console.rule("[bold]Step 2 / 4 — generate memos[/]")
     ctx.invoke(generate, cases=str(cases_file), cooperbench_dataset=cooperbench_dataset,
-               model=memo_model, output=str(memos_file), concurrency=concurrency)
+               model=memo_model, output=str(memos_file), concurrency=concurrency,
+               classify_model=classify_model)
 
     console.rule("[bold]Step 3 / 4 — rerun[/]")
     ctx.invoke(rerun, memos=str(memos_file), cooperbench_dataset=cooperbench_dataset,

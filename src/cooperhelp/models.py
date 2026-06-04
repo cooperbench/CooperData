@@ -27,6 +27,7 @@ class Memo(BaseModel):
     case: RegressionCase
     content: str
     model_used: str
+    error_category: str | None = None
 
 
 class RerunResult(BaseModel):
