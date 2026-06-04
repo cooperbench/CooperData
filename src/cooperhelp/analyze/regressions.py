@@ -4,6 +4,8 @@ import json
 import re
 from pathlib import Path
 
+import unidiff
+
 from cooperhelp.models import FailurePoint, RegressionCase
 
 _MODELS = ["claude", "gpt5", "minimax", "qwen_coder", "qwen"]
@@ -25,29 +27,73 @@ def _any_passed(result: dict) -> bool:
     return result.get("naive_ok") or result.get("union_ok") or result.get("llm_ok")
 
 
-def find_failure_point(traj: list[dict]) -> FailurePoint | None:
-    """Find last inter-agent message received before the final edit."""
+def _agent2_conflict_files(patch_text: str) -> set[str]:
+    """Return relative file paths modified by Agent 2's patch."""
+    try:
+        return {pf.path for pf in unidiff.PatchSet(patch_text)}
+    except Exception:
+        return set()
+
+
+def find_failure_point(
+    traj: list[dict],
+    agent2_patch_text: str | None = None,
+) -> FailurePoint | None:
+    """
+    Find the first Agent 1 edit that conflicts with Agent 2's patch and return
+    the last inter-agent message received before that edit.
+
+    When no file-level overlap exists (semantic conflict) or no patch is supplied,
+    falls back to the last-message + final-edit heuristic.
+    """
+    conflict_files = _agent2_conflict_files(agent2_patch_text) if agent2_patch_text else set()
+
     last_msg: str | None = None
     last_msg_turn: int = 0
     final_edit_path: str | None = None
 
+    # Last message seen before the first conflicting edit is found
+    msg_before_conflict: str | None = None
+
+    conflict_edit_path: str | None = None
+    conflict_turn: int | None = None
+
     for i, turn in enumerate(traj):
-        if (
+        is_inter_agent_msg = (
             turn.get("source") == "user"
             and turn.get("action") == "message"
             and "[Inter-agent message]" in str(turn.get("message", ""))
-        ):
+        )
+        if is_inter_agent_msg:
             last_msg = turn["message"]
             last_msg_turn = i
+            if conflict_turn is None:
+                msg_before_conflict = last_msg
 
         if turn.get("action") == "edit":
             args = turn.get("args", {})
             if isinstance(args, dict):
-                final_edit_path = args.get("path") or args.get("file")
+                edit_path = args.get("path") or args.get("file") or ""
+                final_edit_path = edit_path or final_edit_path
+
+                if conflict_turn is None and conflict_files and edit_path:
+                    # Strip container prefix so path is relative to repo root
+                    normalized = re.sub(r"^/workspace/", "", edit_path).lstrip("/")
+                    if any(cf in normalized or normalized in cf for cf in conflict_files):
+                        conflict_edit_path = edit_path
+                        conflict_turn = i
 
     if last_msg is None and final_edit_path is None:
         return None
 
+    if conflict_turn is not None:
+        return FailurePoint(
+            last_received_message=msg_before_conflict,
+            final_edit_path=conflict_edit_path,
+            turn_index=conflict_turn,
+        )
+
+    # Fallback: no file overlap found (semantic conflict or no patch provided)
     return FailurePoint(
         last_received_message=last_msg,
         final_edit_path=final_edit_path,
@@ -123,7 +169,7 @@ def load_regressions(coopertraj_dir: Path) -> list[RegressionCase]:
                             continue
 
                         traj = json.loads(traj_path.read_text())
-                        failure_point = find_failure_point(traj)
+                        failure_point = find_failure_point(traj, patch_f2.read_text())
 
                         cases.append(
                             RegressionCase(

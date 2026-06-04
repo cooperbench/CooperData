@@ -18,7 +18,7 @@ def generate_memo(
     error_category: str | None = None
 
     if classify_model is not None:
-        from cooperhelp.analyze.classify import classify_trajectory
+        from cooperhelp.generate.classify import classify_trajectory
         error_category, _ = classify_trajectory(case.coop_traj_path, classify_model)
         if error_category == "unknown":
             error_category = None
