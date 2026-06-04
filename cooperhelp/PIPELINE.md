@@ -110,15 +110,15 @@ Cases where the merged patch still fails are silently dropped — only genuine i
 
 ```bash
 # Individual stages
-cooperhelp analyze   --coopertraj ../coopertraj --output cases.json
-cooperhelp generate  --cases cases.json --cooperbench-dataset ../cooperbench/dataset \
-                     --model anthropic/claude-sonnet-4-6 --output memos.json
-cooperhelp rerun     --memos memos.json --cooperbench-dataset ../cooperbench/dataset \
-                     --agent-model anthropic/claude-sonnet-4-6 --backend docker
-cooperhelp export    --reruns ./reruns --output ./sft_output
+uv run python -m cooperhelp analyze  --coopertraj ../coopertraj --output cases.json
+uv run python -m cooperhelp generate --cases cases.json --cooperbench-dataset ../cooperbench/dataset \
+                                     --model anthropic/claude-sonnet-4-6 --output memos.json
+uv run python -m cooperhelp rerun    --memos memos.json --cooperbench-dataset ../cooperbench/dataset \
+                                     --agent-model anthropic/claude-sonnet-4-6 --backend docker
+uv run python -m cooperhelp export   --reruns ./reruns --output ./sft_output
 
 # All stages in one go
-cooperhelp pipeline \
+uv run python -m cooperhelp pipeline \
   --coopertraj ../coopertraj \
   --cooperbench-dataset ../cooperbench/dataset \
   --memo-model anthropic/claude-sonnet-4-6 \

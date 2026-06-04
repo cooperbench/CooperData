@@ -32,9 +32,6 @@ dev = [
     "ruff>=0.4",
 ]
 
-[project.scripts]
-cooperhelp = "cooperhelp.cli:main"
-
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
