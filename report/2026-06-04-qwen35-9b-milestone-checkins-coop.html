@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qwen35-9b-milestone-checkins-coop · CooperData</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--accent:#6366f1;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff}
+  html{-webkit-font-smoothing:antialiased}
+  body{margin:0;font-family:ui-sans-serif,-apple-system,"Segoe UI",Inter,system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px 96px}
+  header.hero{background:linear-gradient(135deg,#1e1b4b 0%,#4338ca 55%,#6366f1 100%);color:#fff;
+    padding:56px 0 64px;margin-bottom:-32px}
+  header.hero .wrap{padding-bottom:0}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:600;opacity:.8}
+  h1{font-size:34px;margin:8px 0 10px;letter-spacing:-.02em;font-weight:700}
+  .sub{font-size:15px;opacity:.9;max-width:760px;margin:0}
+  .sub code{background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px;font-size:13px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:36px 0 40px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -16px rgba(15,23,42,.18)}
+  .stat .v{font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .stat .k{font-size:12px;color:var(--muted);margin-top:3px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;
+    margin:22px 0;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  h2{font-size:15px;margin:0 0 4px;letter-spacing:.01em}
+  .h-sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .bar-row{display:grid;grid-template-columns:240px 1fr 130px;align-items:center;gap:14px;margin:9px 0}
+  .bar-label{font-size:13px;font-weight:500} .bar-label .bd{display:block;color:var(--muted);font-weight:400;font-size:11px}
+  .bar-track{background:#f1f5f9;border-radius:999px;height:9px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px}
+  .bar-val{font-size:13px;text-align:right;font-variant-numeric:tabular-nums} .bar-val .bp{color:var(--muted);font-size:11px}
+  table.reg,table.repo{width:100%;border-collapse:collapse;font-size:13px}
+  table.reg th{text-align:left;color:var(--muted);font-weight:500;padding:6px 10px;width:200px;vertical-align:top}
+  table.reg td{padding:6px 10px;border-top:1px solid var(--line)}
+  table.repo th{text-align:left;color:var(--muted);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+  table.repo td{padding:6px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  .na{color:var(--muted);font-style:italic}
+  .warn{background:#fef3c7;border-left:3px solid #f59e0b;border-radius:8px;padding:14px 18px;margin:20px 0}
+  .warn h3{margin:0 0 6px;color:#92400e;font-size:14px}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#f1f5f9;padding:1px 5px;border-radius:4px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:40px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">CooperData · Report</div>
+  <h1>qwen35-9b milestone-checkins coop · mini_swe_agent</h1>
+  <p class="sub">Cooperative two-agent run with milestone-checkins prompt variant on 18 repos · 211 task pairs (146 evaluated).
+    Model: <code>Qwen/Qwen3.5-9B</code> via vLLM · agent: <code>mini_swe_agent</code> · concurrency=30.
+    Agents use periodic milestone check-ins to coordinate progress. Patches auto-merged after both submit.</p>
+</div></header>
+<div class="wrap">
+  <div class="cards">
+    <div class="stat"><div class="v">211</div><div class="k">pairs (results)</div></div>
+    <div class="stat"><div class="v">146</div><div class="k">pairs evaluated</div></div>
+    <div class="stat"><div class="v">2.1%</div><div class="k">both-pass rate</div></div>
+    <div class="stat"><div class="v">16.1%</div><div class="k">per-feature pass rate</div></div>
+    <div class="stat"><div class="v">89.1M</div><div class="k">total tokens (in+out)</div></div>
+  </div>
+
+  <div class="warn">
+    <h3>Elevated error rate — coverage caveat</h3>
+    <p style="margin:0;color:#92400e;font-size:13px">29.9% of agent slots exited with Error (126/422). 65 of 211 pairs have no eval.json (eval errors across 12 repos). Grade and pass-rate stats cover only the 146 evaluated pairs — treat results cautiously.</p>
+  </div>
+
+  <section>
+    <h2>Grade</h2>
+    <p class="h-sub">Verified test pass on the merged tree. Denominator is 146 evaluated pairs (65 pairs had no eval.json).</p>
+    <div class="bar-row"><div class="bar-label">both_passed<span class="bd">both features test-pass after merge</span></div><div class="bar-track"><div class="bar-fill" style="width:2.1%;background:#10b981"></div></div><div class="bar-val">3 <span class="bp">2.1%</span></div></div>
+<div class="bar-row"><div class="bar-label">exactly_one_passed<span class="bd">one feature passes, one fails</span></div><div class="bar-track"><div class="bar-fill" style="width:28.1%;background:#f59e0b"></div></div><div class="bar-val">41 <span class="bp">28.1%</span></div></div>
+<div class="bar-row"><div class="bar-label">neither_passed<span class="bd">neither feature passes</span></div><div class="bar-track"><div class="bar-fill" style="width:69.9%;background:#ef4444"></div></div><div class="bar-val">102 <span class="bp">69.8%</span></div></div>
+  </section>
+
+  <section>
+    <h2>Per-repo pass rate</h2>
+    <p class="h-sub">n/a = results exist but all evals errored. Per-feat = (f1+f2) / (2 × n_evals).</p>
+    <table class="repo">
+      <tr><th>Repo</th><th>Results</th><th>Evals</th><th>Both pass</th><th>Both %</th><th>F1</th><th>F2</th><th>Per-feat %</th></tr>
+      <tr><td><code>anyhow_task</code></td><td>9</td><td>9</td><td>0</td><td>0.0%</td><td>0</td><td>0</td><td>0.0%</td></tr>
+<tr><td><code>astroid_task</code></td><td>24</td><td>24</td><td>1</td><td>4.2%</td><td>5</td><td>4</td><td>18.8%</td></tr>
+<tr><td><code>avro_task</code></td><td>1</td><td>1</td><td>0</td><td>0.0%</td><td>0</td><td>0</td><td>0.0%</td></tr>
+<tr><td><code>axios_task</code></td><td>74</td><td>70</td><td>1</td><td>1.4%</td><td>12</td><td>5</td><td>12.1%</td></tr>
+<tr><td><code>cantools_task</code></td><td>3</td><td>3</td><td>0</td><td>0.0%</td><td>0</td><td>1</td><td>16.7%</td></tr>
+<tr><td><code>cobra_task</code></td><td>13</td><td>13</td><td>1</td><td>7.7%</td><td>2</td><td>4</td><td>23.1%</td></tr>
+<tr><td><code>env_task</code></td><td>13</td><td>13</td><td>0</td><td>0.0%</td><td>3</td><td>6</td><td>34.6%</td></tr>
+<tr><td><code>flake8_task</code></td><td>18</td><td>13</td><td>0</td><td>0.0%</td><td>5</td><td>0</td><td>19.2%</td></tr>
+<tr><td><code>flask_task</code></td><td>12</td><td>0</td><td class="na">—</td><td class="na">n/a</td><td class="na">—</td><td class="na">—</td><td class="na">n/a</td></tr>
+<tr><td><code>indicatif_task</code></td><td>3</td><td>0</td><td class="na">—</td><td class="na">n/a</td><td class="na">—</td><td class="na">—</td><td class="na">n/a</td></tr>
+<tr><td><code>jinja_task</code></td><td>9</td><td>0</td><td class="na">—</td><td class="na">n/a</td><td class="na">—</td><td class="na">—</td><td class="na">n/a</td></tr>
+<tr><td><code>oauthlib_task</code></td><td>6</td><td>0</td><td class="na">—</td><td class="na">n/a</td><td class="na">—</td><td class="na">—</td><td class="na">n/a</td></tr>
+<tr><td><code>pyparsing_task</code></td><td>3</td><td>0</td><td class="na">—</td><td class="na">n/a</td><td class="na">—</td><td class="na">—</td><td class="na">n/a</td></tr>
+<tr><td><code>sqlparse_task</code></td><td>4</td><td>0</td><td class="na">—</td><td class="na">n/a</td><td class="na">—</td><td class="na">—</td><td class="na">n/a</td></tr>
+<tr><td><code>starlette_task</code></td><td>6</td><td>0</td><td class="na">—</td><td class="na">n/a</td><td class="na">—</td><td class="na">—</td><td class="na">n/a</td></tr>
+<tr><td><code>trio_task</code></td><td>3</td><td>0</td><td class="na">—</td><td class="na">n/a</td><td class="na">—</td><td class="na">—</td><td class="na">n/a</td></tr>
+<tr><td><code>tweepy_task</code></td><td>3</td><td>0</td><td class="na">—</td><td class="na">n/a</td><td class="na">—</td><td class="na">—</td><td class="na">n/a</td></tr>
+<tr><td><code>typeguard_task</code></td><td>7</td><td>0</td><td class="na">—</td><td class="na">n/a</td><td class="na">—</td><td class="na">—</td><td class="na">n/a</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Coop merge outcomes</h2>
+    <p class="h-sub">Naive merge of the two agents' patches. Denominator is 146 evaluated pairs.</p>
+    <div class="bar-row"><div class="bar-label">clean<span class="bd">naive merge succeeded with no conflicts</span></div><div class="bar-track"><div class="bar-fill" style="width:65.1%;background:#10b981"></div></div><div class="bar-val">95 <span class="bp">65.1%</span></div></div>
+<div class="bar-row"><div class="bar-label">conflicts<span class="bd">merge produced conflict markers; eval skipped</span></div><div class="bar-track"><div class="bar-fill" style="width:34.9%;background:#ef4444"></div></div><div class="bar-val">51 <span class="bp">34.9%</span></div></div>
+  </section>
+
+  <section>
+    <h2>Agent status breakdown</h2>
+    <p class="h-sub">Exit status across 422 agent slots (211 pairs × 2 agents). Elevated Error rate is the primary data quality concern for this run.</p>
+    <div class="bar-row"><div class="bar-label">Submitted<span class="bd">agent completed and submitted a patch</span></div><div class="bar-track"><div class="bar-fill" style="width:65.9%;background:#10b981"></div></div><div class="bar-val">278 <span class="bp">65.9%</span></div></div>
+<div class="bar-row"><div class="bar-label">Error<span class="bd">agent errored</span></div><div class="bar-track"><div class="bar-fill" style="width:29.9%;background:#ef4444"></div></div><div class="bar-val">126 <span class="bp">29.9%</span></div></div>
+<div class="bar-row"><div class="bar-label">LimitsExceeded<span class="bd">hit step cap before submitting</span></div><div class="bar-track"><div class="bar-fill" style="width:4.3%;background:#f59e0b"></div></div><div class="bar-val">18 <span class="bp">4.3%</span></div></div>
+  </section>
+
+  <section>
+    <h2>Token totals (input + output)</h2>
+    <p class="h-sub">Aggregated from per-message LiteLLM <code>usage</code> in <code>agent_full_traj.json</code>. Includes both agents per pair.</p>
+    <div class="bar-row"><div class="bar-label">input tokens<span class="bd">prompt tokens across all agents</span></div><div class="bar-track"><div class="bar-fill" style="width:98.5%;background:#6366f1"></div></div><div class="bar-val">87.8M <span class="bp">98.5%</span></div></div>
+<div class="bar-row"><div class="bar-label">output tokens<span class="bd">completion tokens across all agents</span></div><div class="bar-track"><div class="bar-fill" style="width:1.5%;background:#10b981"></div></div><div class="bar-val">1.3M <span class="bp">1.5%</span></div></div>
+  </section>
+
+  <section>
+    <h2>Dataset registry</h2>
+    <table class="reg">
+      <tr><th>Data ID</th><td><code>qwen35-9b-milestone-checkins-coop-ap-v1</code></td></tr>
+      <tr><th>Model</th><td>Qwen/Qwen3.5-9B (vLLM via OpenAI-compatible endpoint)</td></tr>
+      <tr><th>Generation</th><td>cooperbench <code>--setting coop -a mini_swe_agent -c 30</code> (milestone-checkins prompt variant) · owner Arya Prabhudesai · 2026-05-28</td></tr>
+      <tr><th>Coverage</th><td>18 repos · 211 pairs (results) · 146 evaluated · 28079 agent steps · 89.1M tokens (in+out)</td></tr>
+      <tr><th>Storage</th><td><a href="https://huggingface.co/datasets/CooperBench/qwen35-9b-milestone-checkins-coop">CooperBench/qwen35-9b-milestone-checkins-coop</a> (HuggingFace) · <code>logs/</code> is gitignored locally.</td></tr>
+      <tr><th>Owner</th><td>Arya Prabhudesai</td></tr>
+      <tr><th>Caveats</th><td>Very high Error rate: 29.9% (126/422 agent slots). 65 pairs have no eval.json (eval errors across 12 repos: flask×12, jinja×9, typeguard×7, starlette×6, flake8×5, oauthlib×6 results missing, axios×4, sqlparse×4, trio×3, tweepy×3, pyparsing×3, indicatif×3). Token fields in result.json are 0; aggregated from agent_full_traj.json. Low step count (28079 total) consistent with high Error exits cutting runs short.</td></tr>
+    </table>
+  </section>
+
+  <footer>Self-contained report · qwen35-9b-milestone-checkins-coop (coop, mini_swe_agent) · owner: Arya Prabhudesai · 2026-06-04</footer>
+</div></body></html>
