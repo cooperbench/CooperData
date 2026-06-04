@@ -88,7 +88,7 @@ def run_with_injected_memo(
         log_dir=str(output_dir / "agent1_run"),
     )
 
-    traj_path = output_dir / "sft_traj_agent1.json"
+    traj_path = output_dir / "midtraining_traj_agent1.json"
     traj_path.write_text(json.dumps(result.messages, indent=2))
 
     agent2_patch = case.coop_wo_comm_patch_f2.read_text()

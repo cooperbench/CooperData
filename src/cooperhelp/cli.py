@@ -175,10 +175,9 @@ def rerun(memos: str, cooperbench_dataset: str, agent: str, agent_model: str,
         from cooperhelp.models import RerunResult
         c = memo_obj.case
         case_out = output_dir / c.repo / f"task{c.task_id}" / f"feature{c.feature1_id}_feature{c.feature2_id}"
-        traj_file = case_out / f"execution_traj_{c.model}_k{c.k}_feature{c.feature1_id}.json"
-        meta_file = case_out / f"rerun_meta_{c.model}_k{c.k}.json"
-        if traj_file.exists() and not force:
-            return json.loads(meta_file.read_text()) if meta_file.exists() else {}
+        result_file = case_out / "rerun_result.json"
+        if result_file.exists() and not force:
+            return json.loads(result_file.read_text())
 
         try:
             rerun_result = run_with_injected_memo(
@@ -196,13 +195,13 @@ def rerun(memos: str, cooperbench_dataset: str, agent: str, agent_model: str,
                 memo=memo_obj.content,
                 agent1_patch="",
                 agent2_patch="",
-                traj_path=traj_file,
+                traj_path=case_out / "midtraining_traj_agent1.json",
                 cost=0.0,
                 status=f"Error: {e}",
             )
         data = rerun_result.model_dump(mode="json")
         case_out.mkdir(parents=True, exist_ok=True)
-        meta_file.write_text(json.dumps(data, indent=2))
+        result_file.write_text(json.dumps(data, indent=2))
         return data
 
     with Progress(SpinnerColumn(), TextColumn("{task.description}"), console=console) as p:
@@ -224,6 +223,49 @@ def rerun(memos: str, cooperbench_dataset: str, agent: str, agent_model: str,
         console.print(f"[yellow]{len(errors)} errors[/]")
 
 
+# ── export ────────────────────────────────────────────────────────────────────
+
+@main.command()
+@click.option("--reruns", required=True, type=click.Path(exists=True),
+              help="Output directory from `rerun`")
+@click.option("--output", "-o", default="./midtraining_output", show_default=True, type=click.Path())
+@click.option("--backend", default="docker", show_default=True,
+              type=click.Choice(["docker", "modal", "gcp"]))
+@click.option("--concurrency", default=4, show_default=True)
+def export(reruns: str, output: str, backend: str, concurrency: int) -> None:
+    """Evaluate rerun patches and export passing cases as SFT data."""
+    from cooperhelp.models import RerunResult
+    from cooperhelp.midtraining.export import evaluate_and_export
+
+    reruns_dir = Path(reruns)
+    output_dir = Path(output)
+    rerun_files = list(reruns_dir.rglob("rerun_result.json"))
+
+    passed = failed = 0
+
+    def _export(result_file: Path) -> bool:
+        rerun = RerunResult(**json.loads(result_file.read_text()))
+        c = rerun.case
+        case_out = output_dir / c.repo / f"task{c.task_id}" / f"feature{c.feature1_id}_feature{c.feature2_id}"
+        if (case_out / "eval.json").exists():
+            return True
+        return evaluate_and_export(rerun, case_out, backend=backend)
+
+    with Progress(SpinnerColumn(), TextColumn("{task.description}"), console=console) as p:
+        task = p.add_task(f"Evaluating {len(rerun_files)} reruns…", total=len(rerun_files))
+        with ThreadPoolExecutor(max_workers=concurrency) as ex:
+            futures = {ex.submit(_export, f): f for f in rerun_files}
+            for fut in as_completed(futures):
+                p.advance(task)
+                if fut.result():
+                    passed += 1
+                else:
+                    failed += 1
+
+    console.print(f"[green]Exported {passed} SFT trajectories → {output}[/]")
+    console.print(f"[yellow]{failed} failed evaluation[/]")
+
+
 # ── pipeline (all stages) ─────────────────────────────────────────────────────
 
 @main.command()
@@ -239,23 +281,24 @@ def rerun(memos: str, cooperbench_dataset: str, agent: str, agent_model: str,
 @click.option("--redis-url", default="redis://localhost:6379", show_default=True)
 @click.option("--backend", default="docker", show_default=True,
               type=click.Choice(["docker", "modal", "gcp"]))
-@click.option("--output", "-o", default="./reruns", show_default=True, type=click.Path())
+@click.option("--output", "-o", default="./midtraining_output", show_default=True, type=click.Path())
 @click.option("--concurrency", default=2, show_default=True)
 @click.option("--work-dir", default="./cooperhelp_work", show_default=True, type=click.Path(),
-              help="Intermediate working directory for manifests")
+              help="Intermediate working directory for manifests and rerun outputs")
 @click.option("--classify-model", default=None,
               help="litellm model for error classification; if omitted classification is skipped")
 def pipeline(coopertraj: str, cooperbench_dataset: str, memo_model: str, agent: str,
              agent_model: str, redis_url: str, backend: str, output: str,
              concurrency: int, work_dir: str, classify_model: str | None) -> None:
-    """Run the full pipeline: analyze → generate → rerun."""
+    """Run the full pipeline: analyze → generate → rerun → export."""
     work = Path(work_dir)
     work.mkdir(parents=True, exist_ok=True)
 
     cases_file = work / "cases.json"
     memos_file = work / "memos.json"
+    reruns_dir = work / "reruns"
 
-    console.rule("[bold]Step 1 / 3 — analyze[/]")
+    console.rule("[bold]Step 1 / 4 — analyze[/]")
     ctx = click.get_current_context()
     ctx.invoke(analyze, coopertraj=coopertraj, output=str(cases_file))
 
@@ -263,14 +306,18 @@ def pipeline(coopertraj: str, cooperbench_dataset: str, memo_model: str, agent: 
         console.print("[yellow]No regression cases found. Exiting.[/]")
         sys.exit(0)
 
-    console.rule("[bold]Step 2 / 3 — generate memos[/]")
+    console.rule("[bold]Step 2 / 4 — generate memos[/]")
     ctx.invoke(generate, cases=str(cases_file), cooperbench_dataset=cooperbench_dataset,
                model=memo_model, output=str(memos_file), concurrency=concurrency,
                classify_model=classify_model)
 
-    console.rule("[bold]Step 3 / 3 — rerun[/]")
+    console.rule("[bold]Step 3 / 4 — rerun[/]")
     ctx.invoke(rerun, memos=str(memos_file), cooperbench_dataset=cooperbench_dataset,
                agent=agent, agent_model=agent_model, redis_url=redis_url,
-               backend=backend, output=output, concurrency=concurrency)
+               backend=backend, output=str(reruns_dir), concurrency=concurrency)
+
+    console.rule("[bold]Step 4 / 4 — export[/]")
+    ctx.invoke(export, reruns=str(reruns_dir), output=output,
+               backend=backend, concurrency=concurrency)
 
     console.rule("[bold green]Done[/]")

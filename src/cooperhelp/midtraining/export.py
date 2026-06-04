@@ -34,7 +34,7 @@ def evaluate_and_export(
         return False
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "sft_traj_agent1.json").write_text(rerun.traj_path.read_text())
+    (output_dir / "midtraining_traj_agent1.json").write_text(rerun.traj_path.read_text())
     (output_dir / "memo.json").write_text(json.dumps({"memo": rerun.memo}, indent=2))
     (output_dir / "eval.json").write_text(json.dumps(result, indent=2))
     return True
