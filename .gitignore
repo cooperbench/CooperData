@@ -66,3 +66,5 @@ uv.toml
 cooperhelp/cases.json
 cooperhelp/memos.json
 cooperhelp/reruns/
+cooperhelp/midtraining_output/
+cooperhelp/sft_output/

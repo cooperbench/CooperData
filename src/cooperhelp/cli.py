@@ -275,7 +275,7 @@ def export(reruns: str, output: str, backend: str, concurrency: int) -> None:
               show_default=True, type=click.Path(exists=True, file_okay=False))
 @click.option("--model", "-m", required=True,
               help="litellm model string for memo generation, e.g. gemini/gemini-3-flash-preview")
-@click.option("--output", "-o", default="./sft_output", show_default=True,
+@click.option("--output", "-o", default="./midtraining_output", show_default=True,
               type=click.Path(), help="Output directory for SFT trajectories")
 @click.option("--concurrency", default=4, show_default=True)
 @click.option("--limit", default=None, type=int,
@@ -301,7 +301,7 @@ def synthesize(cases: str, cooperbench_dataset: str, model: str,
     def _synth(case: RegressionCase) -> dict | None:
         c = case
         case_out = output_dir / c.repo / f"task{c.task_id}" / f"feature{c.feature1_id}_feature{c.feature2_id}"
-        if (case_out / "sft_traj.json").exists() and not force:
+        if (case_out / "midtraining_traj.json").exists() and not force:
             return json.loads((case_out / "meta.json").read_text())
         try:
             result = synthesize_case(
@@ -342,7 +342,7 @@ def synthesize(cases: str, cooperbench_dataset: str, model: str,
               show_default=True, type=click.Path(exists=True, file_okay=False))
 @click.option("--model", "-m", required=True,
               help="litellm model for memo generation, e.g. gemini/gemini-3-flash-preview")
-@click.option("--output", "-o", default="./sft_output", show_default=True, type=click.Path())
+@click.option("--output", "-o", default="./midtraining_output", show_default=True, type=click.Path())
 @click.option("--concurrency", default=4, show_default=True)
 @click.option("--work-dir", default="./cooperhelp_work", show_default=True, type=click.Path(),
               help="Intermediate working directory for cases.json")
