@@ -266,6 +266,73 @@ def export(reruns: str, output: str, backend: str, concurrency: int) -> None:
     console.print(f"[yellow]{failed} failed evaluation[/]")
 
 
+# ── synthesize ────────────────────────────────────────────────────────────────
+
+@main.command()
+@click.option("--cases", required=True, type=click.Path(exists=True),
+              help="cases.json from `analyze`")
+@click.option("--cooperbench-dataset", default=_default_cooperbench_dataset,
+              show_default=True, type=click.Path(exists=True, file_okay=False))
+@click.option("--model", "-m", required=True,
+              help="litellm model string for memo generation, e.g. gemini/gemini-3-flash-preview")
+@click.option("--output", "-o", default="./sft_output", show_default=True,
+              type=click.Path(), help="Output directory for SFT trajectories")
+@click.option("--concurrency", default=4, show_default=True)
+@click.option("--limit", default=None, type=int,
+              help="Process only the first N cases (useful for test runs)")
+@click.option("--force", is_flag=True, default=False,
+              help="Overwrite existing results")
+def synthesize(cases: str, cooperbench_dataset: str, model: str,
+               output: str, concurrency: int, limit: int | None, force: bool) -> None:
+    """Build corrected SFT trajectories offline — no Docker or agent reruns needed."""
+    from cooperhelp.models import RegressionCase
+    from cooperhelp.synthesize.core import synthesize_case
+
+    raw_cases = json.loads(Path(cases).read_text())
+    regression_cases = [RegressionCase(**c) for c in raw_cases]
+    if limit is not None:
+        regression_cases = regression_cases[:limit]
+
+    dataset_dir = Path(cooperbench_dataset)
+    output_dir = Path(output)
+    succeeded: list[dict] = []
+    errors: list[str] = []
+
+    def _synth(case: RegressionCase) -> dict | None:
+        c = case
+        case_out = output_dir / c.repo / f"task{c.task_id}" / f"feature{c.feature1_id}_feature{c.feature2_id}"
+        if (case_out / "sft_traj.json").exists() and not force:
+            return json.loads((case_out / "meta.json").read_text())
+        try:
+            result = synthesize_case(
+                case=c,
+                dataset_dir=dataset_dir,
+                memo_model=model,
+                output_dir=case_out,
+            )
+            return result.model_dump(mode="json")
+        except Exception as e:
+            raise RuntimeError(f"{c.repo} task{c.task_id} f{c.feature1_id}_f{c.feature2_id}: {e}") from e
+
+    with Progress(SpinnerColumn(), TextColumn("{task.description}"), console=console) as p:
+        task = p.add_task(f"Synthesising {len(regression_cases)} trajectories…", total=len(regression_cases))
+        with ThreadPoolExecutor(max_workers=concurrency) as ex:
+            futures = {ex.submit(_synth, c): c for c in regression_cases}
+            for fut in as_completed(futures):
+                p.advance(task)
+                try:
+                    r = fut.result()
+                    if r:
+                        succeeded.append(r)
+                except Exception as e:
+                    errors.append(str(e))
+                    console.print(f"[red]{e}[/]")
+
+    console.print(f"[green]{len(succeeded)} trajectories synthesised → {output}[/]")
+    if errors:
+        console.print(f"[yellow]{len(errors)} errors[/]")
+
+
 # ── pipeline (all stages) ─────────────────────────────────────────────────────
 
 @main.command()
@@ -273,32 +340,22 @@ def export(reruns: str, output: str, backend: str, concurrency: int) -> None:
               type=click.Path(exists=True, file_okay=False))
 @click.option("--cooperbench-dataset", default=_default_cooperbench_dataset,
               show_default=True, type=click.Path(exists=True, file_okay=False))
-@click.option("--memo-model", required=True,
-              help="litellm model for memo generation")
-@click.option("--agent", default="mini_swe_agent", show_default=True)
-@click.option("--agent-model", required=True,
-              help="litellm model for agent reruns")
-@click.option("--redis-url", default="redis://localhost:6379", show_default=True)
-@click.option("--backend", default="docker", show_default=True,
-              type=click.Choice(["docker", "modal", "gcp"]))
-@click.option("--output", "-o", default="./midtraining_output", show_default=True, type=click.Path())
-@click.option("--concurrency", default=2, show_default=True)
+@click.option("--model", "-m", required=True,
+              help="litellm model for memo generation, e.g. gemini/gemini-3-flash-preview")
+@click.option("--output", "-o", default="./sft_output", show_default=True, type=click.Path())
+@click.option("--concurrency", default=4, show_default=True)
 @click.option("--work-dir", default="./cooperhelp_work", show_default=True, type=click.Path(),
-              help="Intermediate working directory for manifests and rerun outputs")
-@click.option("--classify-model", default=None,
-              help="litellm model for error classification; if omitted classification is skipped")
-def pipeline(coopertraj: str, cooperbench_dataset: str, memo_model: str, agent: str,
-             agent_model: str, redis_url: str, backend: str, output: str,
-             concurrency: int, work_dir: str, classify_model: str | None) -> None:
-    """Run the full pipeline: analyze → generate → rerun → export."""
+              help="Intermediate working directory for cases.json")
+@click.option("--limit", default=None, type=int,
+              help="Process only the first N cases (useful for test runs)")
+def pipeline(coopertraj: str, cooperbench_dataset: str, model: str,
+             output: str, concurrency: int, work_dir: str, limit: int | None) -> None:
+    """Run the full pipeline: analyze → synthesize."""
     work = Path(work_dir)
     work.mkdir(parents=True, exist_ok=True)
-
     cases_file = work / "cases.json"
-    memos_file = work / "memos.json"
-    reruns_dir = work / "reruns"
 
-    console.rule("[bold]Step 1 / 4 — analyze[/]")
+    console.rule("[bold]Step 1 / 2 — analyze[/]")
     ctx = click.get_current_context()
     ctx.invoke(analyze, coopertraj=coopertraj, output=str(cases_file))
 
@@ -306,18 +363,8 @@ def pipeline(coopertraj: str, cooperbench_dataset: str, memo_model: str, agent: 
         console.print("[yellow]No regression cases found. Exiting.[/]")
         sys.exit(0)
 
-    console.rule("[bold]Step 2 / 4 — generate memos[/]")
-    ctx.invoke(generate, cases=str(cases_file), cooperbench_dataset=cooperbench_dataset,
-               model=memo_model, output=str(memos_file), concurrency=concurrency,
-               classify_model=classify_model)
-
-    console.rule("[bold]Step 3 / 4 — rerun[/]")
-    ctx.invoke(rerun, memos=str(memos_file), cooperbench_dataset=cooperbench_dataset,
-               agent=agent, agent_model=agent_model, redis_url=redis_url,
-               backend=backend, output=str(reruns_dir), concurrency=concurrency)
-
-    console.rule("[bold]Step 4 / 4 — export[/]")
-    ctx.invoke(export, reruns=str(reruns_dir), output=output,
-               backend=backend, concurrency=concurrency)
+    console.rule("[bold]Step 2 / 2 — synthesize[/]")
+    ctx.invoke(synthesize, cases=str(cases_file), cooperbench_dataset=cooperbench_dataset,
+               model=model, output=output, concurrency=concurrency, limit=limit, force=False)
 
     console.rule("[bold green]Done[/]")

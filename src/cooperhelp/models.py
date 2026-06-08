@@ -38,3 +38,12 @@ class RerunResult(BaseModel):
     traj_path: Path
     cost: float
     status: str
+
+
+class SynthesisResult(BaseModel):
+    case: RegressionCase
+    memo: str
+    traj_path: Path
+    trim_turn: int
+    edit_turns_added: int
+    status: str
