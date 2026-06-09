@@ -1,0 +1,3 @@
+In the `Request.__init__` method in `oauthlib/common.py`, change the default value of `"ui_locales"` in `self._params` from `None` to `[]`. After the `_params.update` calls, add a post-processing block: if `_params["ui_locales"]` is a non-empty string, split it with `.split()` (no separator argument — this handles multiple spaces and strips edges); otherwise force it to `[]`. Also add a public method `is_ui_locale_supported(self, locale)` to the `Request` class that returns `locale in (self.ui_locales or [])`. Note that `+` in a query string decodes to a space, so `.split()` on the already-decoded value naturally splits on those boundaries and collapses consecutive spaces.
+
+File: `oauthlib/common.py`

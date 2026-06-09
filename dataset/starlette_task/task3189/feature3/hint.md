@@ -1,0 +1,3 @@
+Add an `etag: str | None = None` parameter to `StreamingResponse.__init__`. After `self.init_headers(headers)`, set the header only when `etag` is not `None` — wrap it in double quotes unless it already starts with `W/` or `"`. In `__call__`, before the existing ASGI spec-version check, inspect `scope` for an `If-None-Match` header (use `Headers(scope=scope)`); if it equals the stored ETag, send a `304` start event and an empty body event, run `self.background` if present, and return early. The ETag header key is lowercase `"etag"` and the match comparison is an exact string equality against the normalized header value.
+
+File: `starlette/responses.py`

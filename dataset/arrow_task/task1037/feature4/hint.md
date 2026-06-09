@@ -1,0 +1,3 @@
+Add an optional `unit` parameter to `Arrow.fromtimestamp()` in `arrow/arrow.py`. The signature becomes `fromtimestamp(cls, timestamp, tzinfo=None, unit=None)`. When `unit` is not `None`, normalize it with `.lower()` and branch: `"s"`/`"seconds"` → use the float as-is, `"ms"`/`"milliseconds"` → divide by 1000, `"us"`/`"microseconds"` → divide by 1_000_000; anything else must raise `ValueError` with the exact message `"Invalid unit. Please select between 's', 'ms', or 'us'."`. When `unit` is `None`, fall through to the existing `util.normalize_timestamp()` call unchanged to preserve backward compatibility.
+
+File: `arrow/arrow.py`

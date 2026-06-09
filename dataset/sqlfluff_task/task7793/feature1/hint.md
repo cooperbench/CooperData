@@ -1,0 +1,3 @@
+Add a new `VarEmulator` class in `dbt.py` that subclasses `str` with a default value of `"item"`. The class needs two extra dunder methods beyond what `str` already provides: `__getattr__` should return `self` for any attribute access, and `__getitem__` should fall through to the normal `str` implementation only for `int` or `slice` keys — for any string key it should return `self` so chained subscripting like `var['a']['b']` keeps resolving rather than raising. Then update the `"var"` entry in `DBT_BUILTINS` to return `VarEmulator()` instead of the bare string `"item"`. The `Any` type is already imported in the file, so the `__getitem__` signature can use it directly.
+
+File: `src/sqlfluff/core/templaters/builtins/dbt.py`

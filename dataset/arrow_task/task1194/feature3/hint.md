@@ -1,0 +1,3 @@
+Add a `normalize: bool = True` keyword parameter to `Arrow.shift()` in `arrow/arrow.py`. When `normalize=False` and the kwargs include `years` or `months` (or `quarters`, which already gets converted to months before this point), compute the target year and month, check the days-in-month via `calendar.monthrange`, and raise `ValueError` with the message `"Day {self.day} is out of range for month {target_month} in year {target_year}"` if `self.day` exceeds it. Insert this check after the `quarters`→months conversion but before the `relativedelta` call. Also pass `normalize=True` explicitly in the three internal `shift()` call sites in the same file (`range`, `span`/`ceil`, and `dehumanize`) so their behavior is unchanged.
+
+File: `arrow/arrow.py`

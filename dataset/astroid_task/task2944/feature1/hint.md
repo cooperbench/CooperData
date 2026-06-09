@@ -1,0 +1,3 @@
+In `FormattedValue._infer` inside `node_classes.py`, there's a loop that iterates over `self.value.infer(context, **kwargs)` to produce formatted values. Right now it doesn't handle the case where the inferred value is `util.Uninferable`. Add a guard at the top of that loop body: if the yielded value is `util.Uninferable`, yield `util.Uninferable` and return immediately — don't fall through to the formatting logic. This makes uncertainty propagate up so the enclosing `JoinedStr` also becomes `Uninferable` rather than silently skipping the unresolvable component.
+
+File: `astroid/nodes/node_classes.py`

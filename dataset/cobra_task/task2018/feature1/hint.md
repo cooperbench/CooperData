@@ -1,0 +1,3 @@
+Add a new exported constant `CommandDisplayNameAnnotation` alongside the existing `FlagSetByCobraAnnotation` constant in `command.go`. Then modify `CommandPath()` — the method that builds the full `"parent child grandchild"` path string — so that when the command has no parent, it checks `c.Annotations[CommandDisplayNameAnnotation]` before falling back to `c.Name()`. If the annotation is present, return its value directly as the root path segment. This makes all downstream help text, usage lines, and error messages reflect the custom display name (e.g. `"kubectl plugin"` instead of the binary name), and child command paths inherit it automatically through the existing recursive `Parent().CommandPath() + " " + c.Name()` logic.
+
+File: `command.go`

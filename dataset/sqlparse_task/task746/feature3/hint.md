@@ -1,0 +1,3 @@
+The `group_order` function in `grouping.py` currently only looks for `T.Keyword.Order` tokens (ASC/DESC). You need to extend it to also match `NULLS FIRST` and `NULLS LAST` keywords — update both `token_next_by` calls in the function to accept all three via the `m=` matcher parameter. Also add the `@recurse()` decorator to `group_order` so it handles nested subqueries; it's the only grouping function missing that decorator. The grouping condition — absorbing into an `sql.Identifier` when the previous token is an `sql.Identifier` or `T.Number` — stays exactly the same. A standalone `NULLS FIRST`/`NULLS LAST` with no preceding identifier or number should be left ungrouped.
+
+File: `sqlparse/engine/grouping.py`

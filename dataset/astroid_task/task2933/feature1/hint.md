@@ -1,0 +1,3 @@
+In `infer_random_sample` in `brain_random.py`, after the existing check that validates `inferred_sequence` is an accepted iterable type (and before the `random.sample(...)` call), add a guard that checks whether any element of `inferred_sequence.elts` is an instance of `UninferableBase`. If so, raise `UseInferenceDefault` to bail out gracefully. You'll need to import `UninferableBase` from `astroid.util` alongside the existing `safe_infer` import. When any element is uninferable, the call must return `astroid.Uninferable` rather than crashing with a `TypeError`.
+
+File: `astroid/brain/brain_random.py`

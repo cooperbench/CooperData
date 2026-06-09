@@ -1,0 +1,3 @@
+In `load_config` in `src/flake8/options/config.py`, the loop that reads extra config files calls `cfg.read(filename, encoding="UTF-8")` without checking whether the file was actually found. `ConfigParser.read` returns the list of successfully read files, so you can detect a missing file by checking if that return value is falsy. When a file in the `extra` list is missing, raise `flake8.exceptions.ExecutionError` with the message `"The specified config file does not exist: {filename}"`. The guard should only apply to `extra` files — the primary config file path handling stays untouched.
+
+File: `src/flake8/options/config.py`
