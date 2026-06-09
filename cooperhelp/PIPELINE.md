@@ -33,7 +33,7 @@ No Docker, Redis, or agent execution is required for the synthesis pipeline.
 coopertraj/
     │
     ▼
-┌─────────┐   cases.json   ┌─────────────┐   sft_output/
+┌─────────┐   cases.json   ┌─────────────┐   midtraining_output/
 │ analyze │ ─────────────► │ synthesize  │ ─────────────►
 └─────────┘                └─────────────┘
 ```
@@ -78,7 +78,7 @@ Models scanned: `claude`, `gpt5`, `minimax`, `qwen_coder`, `qwen` at k ∈ {1, 2
 ### Stage 2 — `synthesize`
 
 **Input:** `cases.json`, `cooperbench/dataset/`  
-**Output:** `sft_output/{repo}/task{id}/feature{f1}_feature{f2}/`
+**Output:** `midtraining_output/{repo}/task{id}/feature{f1}_feature{f2}/`
 
 For each regression case, builds a corrected trajectory entirely offline.
 
@@ -146,8 +146,8 @@ Pure-addition hunks (new files, new functions) have an empty `old_str`.
 **2f. Write output**
 
 ```
-sft_output/{repo}/task{task_id}/feature{f1}_feature{f2}/
-├── sft_traj.json    # assembled OpenHands trajectory
+midtraining_output/{repo}/task{task_id}/feature{f1}_feature{f2}/
+├── midtraining_traj.json    # assembled OpenHands trajectory
 ├── memo.json        # {"memo": <content>, "acknowledgment": <content>}
 └── meta.json        # case metadata, trim_turn, edit_turns_added, memo_model
 ```
@@ -170,7 +170,7 @@ sft_output/{repo}/task{task_id}/feature{f1}_feature{f2}/
 # Full pipeline (analyze → synthesize)
 uv run python cooperhelp/run.py pipeline \
   --model gemini/gemini-3-flash-preview \
-  --output cooperhelp/sft_output
+  --output cooperhelp/midtraining_output
 
 # Individual stages
 uv run python cooperhelp/run.py analyze \
@@ -179,13 +179,13 @@ uv run python cooperhelp/run.py analyze \
 uv run python cooperhelp/run.py synthesize \
   --cases cooperhelp/cases.json \
   --model gemini/gemini-3-flash-preview \
-  --output cooperhelp/sft_output
+  --output cooperhelp/midtraining_output
 
 # Limit to first N cases for test runs
 uv run python cooperhelp/run.py synthesize \
   --cases cooperhelp/cases.json \
   --model gemini/gemini-3-flash-preview \
-  --output cooperhelp/sft_output \
+  --output cooperhelp/midtraining_output \
   --limit 5 --force
 ```
 
@@ -195,7 +195,7 @@ uv run python cooperhelp/run.py synthesize \
 
 ## Output format
 
-The `sft_traj.json` files are OpenHands action/observation trajectories — the same format as `coopertraj/coop/`. Each turn is a JSON object with fields that vary by turn type:
+The `midtraining_traj.json` files are OpenHands action/observation trajectories — the same format as `coopertraj/coop/`. Each turn is a JSON object with fields that vary by turn type:
 
 **Action turns:**
 ```json
