@@ -1,0 +1,9 @@
+[submodule "src/cooperdata/cooperation/tasks/agent_collab_bench_utils"]
+	path = src/cooperdata/cooperation/tasks/agent_collab_bench_utils
+	url = https://github.com/wenyl22/CooperData-AgentCollab.git
+[submodule "src/cooperdata/cooperation/tasks/collab_overcooked_utils"]
+	path = src/cooperdata/cooperation/tasks/collab_overcooked_utils
+	url = https://github.com/wenyl22/CooperData-CollabOvercooked.git
+[submodule "src/cooperdata/cooperation/tasks/marble_utils"]
+	path = src/cooperdata/cooperation/tasks/marble_utils
+	url = https://github.com/wenyl22/CooperData-MARBLE.git
