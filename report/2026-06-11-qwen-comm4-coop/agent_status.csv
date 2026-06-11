@@ -1,0 +1,3 @@
+status,coder_agents,share,meaning
+Submitted,611,85.1%,coder finished and submitted a patch
+Error,107,14.9%,coder crashed mid-run (partial trajectory still retained); expected at higher rate for a 9B coder
