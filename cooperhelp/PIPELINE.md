@@ -33,12 +33,14 @@ No Docker, Redis, or agent execution is required for the synthesis pipeline.
 coopertraj/
     │
     ▼
-┌─────────┐   cases.json   ┌─────────────┐   midtraining_output/
-│ analyze │ ─────────────► │ synthesize  │ ─────────────►
-└─────────┘                └─────────────┘
+┌─────────┐   cases.json   ┌─────────────┐   ┌──────────┐   result.json
+│ analyze │ ─────────────► │ synthesize  │ ──►│ evaluate │ ─────────────►
+└─────────┘                └─────────────┘   └──────────┘
+                                 midtraining_output/
 ```
 
-Both stages can be run individually or chained with `cooperhelp pipeline`.
+All three stages can be run individually or chained with `cooperhelp pipeline`.
+The evaluate stage requires Docker; use `--skip-evaluate` to run offline only.
 
 ---
 
@@ -164,13 +166,52 @@ midtraining_output/{repo}/task{task_id}/feature{f1}_feature{f2}/
 
 ---
 
+### Stage 3 — `evaluate`
+
+**Input:** `cases.json`, `midtraining_output/` (from `synthesize`), `cooperbench/dataset/`  
+**Output:** `midtraining_output/{repo}/task{id}/feature{f1}_feature{f2}/result.json`
+
+For each synthesized case, runs a Docker-based merge+test evaluation:
+
+1. **Derives a patch** from the synthesized trajectory's edit action turns (`action == "edit"`) by reconstructing a unified diff from `old_str`/`new_str` pairs.
+2. **Merges** Agent 1's derived patch with Agent 2's `coop_wo_comm` patch using `merge_and_test()` from `cooperdata.eval.sandbox` — tries naive merge first, falls back to union merge.
+3. **Runs both test suites** (`feature{f1}/tests.patch` and `feature{f2}/tests.patch`) against the merged result inside the task's Docker container.
+
+If the task's Docker image is not present locally, it is built automatically from `cooperbench/dataset/{repo}/task{id}/Dockerfile` (pass `--no-auto-build` to disable).
+
+**`result.json` schema:**
+```json
+{
+  "case": {"repo": "...", "task_id": N, "feature1_id": N, "feature2_id": N, "model": "...", "k": N},
+  "merge": {"status": "clean|conflict", "strategy": "naive|union", "diff": "..."},
+  "feature1": {"passed": true|false, "test_output": "..."},
+  "feature2": {"passed": true|false, "test_output": "..."},
+  "both_passed": true|false,
+  "error": null,
+  "patch1_lines": N,
+  "patch2_lines": N
+}
+```
+
+`both_passed: true` means the synthesized trajectory, when its edits are extracted as a patch and merged with Agent 2's patch, produces a clean merge that passes both feature test suites — the gold standard for a correct cooperative outcome.
+
+---
+
 ## Running the pipeline
 
 ```bash
-# Full pipeline (analyze → synthesize)
+# Full pipeline (analyze → synthesize → evaluate)
 uv run python cooperhelp/run.py pipeline \
   --model gemini/gemini-3-flash-preview \
-  --output cooperhelp/midtraining_output
+  --output cooperhelp/midtraining_output \
+  --work-dir cooperhelp/work
+
+# Without Docker evaluation
+uv run python cooperhelp/run.py pipeline \
+  --model gemini/gemini-3-flash-preview \
+  --output cooperhelp/midtraining_output \
+  --work-dir cooperhelp/work \
+  --skip-evaluate
 
 # Individual stages
 uv run python cooperhelp/run.py analyze \
@@ -179,6 +220,10 @@ uv run python cooperhelp/run.py analyze \
 uv run python cooperhelp/run.py synthesize \
   --cases cooperhelp/cases.json \
   --model gemini/gemini-3-flash-preview \
+  --output cooperhelp/midtraining_output
+
+uv run python cooperhelp/run.py evaluate \
+  --cases cooperhelp/cases.json \
   --output cooperhelp/midtraining_output
 
 # Limit to first N cases for test runs
@@ -239,9 +284,9 @@ This format is **not** directly compatible with the `coopertrain` SFT pipeline, 
 
 `patch_to_edit_turns()` produces edit turns with `new_str = ""` for hunks that delete lines without adding any. Whether the OpenHands `str_replace` command handles empty `new_str` as a deletion depends on the agent runtime.
 
-### 3. No test-pass verification
+### 3. Patch extraction is approximate
 
-The synthesis pipeline does not verify that the assembled trajectory corresponds to a correct, conflict-free merge. The ground-truth patches are assumed to be correct (they come from `cooperbench/dataset/`), but no in-container validation is run.
+`_extract_patch_from_traj()` reconstructs a unified diff from `old_str`/`new_str` pairs in the edit turns. The resulting patch uses line-count headers (`@@ -1,N +1,M @@`) without true line offsets, which is sufficient for `git apply` on a clean repo but may fail if the same file is edited in multiple non-contiguous hunks that git cannot reconcile. Cases where this fails surface as `error` in `result.json`.
 
 ### 4. Memo quality is flash-model dependent
 

@@ -22,12 +22,12 @@ def _workspace() -> Path:
 
 def _default_coopertraj() -> str:
     import os
-    return os.environ.get("COOPERTRAJ_DIR") or str(_workspace() / "coopertraj")
+    return os.environ.get("COOP_DIR") or str(_workspace() / "qwen9b-coop-mini-swe-agent" / "coop")
 
 
 def _default_cooperbench_dataset() -> str:
     import os
-    return os.environ.get("COOPERBENCH_DATASET_DIR") or str(_workspace() / "cooperbench" / "dataset")
+    return os.environ.get("COOPERBENCH_DATASET_DIR") or str(_workspace() / "cooperdata" / "dataset")
 
 
 # ── CLI root ─────────────────────────────────────────────────────────────────
@@ -40,12 +40,12 @@ def main() -> None:
 # ── analyze ──────────────────────────────────────────────────────────────────
 
 @main.command()
-@click.option("--coopertraj", default=_default_coopertraj, show_default=True,
-              type=click.Path(exists=True, file_okay=False), help="Root of coopertraj dataset")
+@click.option("--coop-dir", "coopertraj", default=_default_coopertraj, show_default=True,
+              type=click.Path(exists=True, file_okay=False), help="Root coop directory (e.g. qwen9b-coop-mini-swe-agent/coop)")
 @click.option("--output", "-o", default="cases.json", show_default=True,
               type=click.Path(), help="Output JSON manifest")
 def analyze(coopertraj: str, output: str) -> None:
-    """Find regression cases: coop fails, coop_wo_comm succeeds."""
+    """Find regression cases: both_passed=false AND agents communicated."""
     from cooperhelp.analyze.regressions import load_regressions
 
     with console.status("Scanning trajectories…"):
@@ -56,11 +56,11 @@ def analyze(coopertraj: str, output: str) -> None:
 
     table = Table(title=f"Regression cases → {out}")
     table.add_column("repo"); table.add_column("task"); table.add_column("pair")
-    table.add_column("model"); table.add_column("k"); table.add_column("failure_point")
+    table.add_column("model"); table.add_column("failure_point")
     for c in cases:
         fp = "yes" if c.failure_point else "no"
         table.add_row(c.repo, str(c.task_id), f"f{c.feature1_id}_f{c.feature2_id}",
-                      c.model, str(c.k), fp)
+                      c.model, fp)
     console.print(table)
     console.print(f"[green]Found {len(cases)} regression cases → {out}[/]")
 
@@ -301,7 +301,7 @@ def synthesize(cases: str, cooperbench_dataset: str, model: str,
     def _synth(case: RegressionCase) -> dict | None:
         c = case
         case_out = output_dir / c.repo / f"task{c.task_id}" / f"feature{c.feature1_id}_feature{c.feature2_id}"
-        if (case_out / "midtraining_traj.json").exists() and not force:
+        if (case_out / "agent1_traj.json").exists() and not force:
             return json.loads((case_out / "meta.json").read_text())
         try:
             result = synthesize_case(
@@ -333,6 +333,83 @@ def synthesize(cases: str, cooperbench_dataset: str, model: str,
         console.print(f"[yellow]{len(errors)} errors[/]")
 
 
+# ── evaluate ──────────────────────────────────────────────────────────────────
+
+@main.command()
+@click.option("--cases", required=True, type=click.Path(exists=True),
+              help="cases.json from `analyze`")
+@click.option("--cooperbench-dataset", default=_default_cooperbench_dataset,
+              show_default=True, type=click.Path(exists=True, file_okay=False))
+@click.option("--output", "-o", default="./midtraining_output", show_default=True,
+              type=click.Path(), help="Output directory used by `synthesize`")
+@click.option("--concurrency", default=2, show_default=True,
+              help="Parallel Docker evaluations (keep low to avoid resource contention)")
+@click.option("--limit", default=None, type=int)
+@click.option("--force", is_flag=True, default=False, help="Re-evaluate even if result.json exists")
+@click.option("--no-auto-build", is_flag=True, default=False,
+              help="Skip Docker image builds; skip cases whose image is missing")
+@click.option("--timeout", default=600, show_default=True, help="Per-case Docker timeout in seconds")
+def evaluate(cases: str, cooperbench_dataset: str, output: str, concurrency: int,
+             limit: int | None, force: bool, no_auto_build: bool, timeout: int) -> None:
+    """Merge-test synthesized trajectories against Agent 2's patch in Docker."""
+    from cooperhelp.models import RegressionCase
+    from cooperhelp.synthesize.evaluate import evaluate_case
+
+    raw_cases = json.loads(Path(cases).read_text())
+    regression_cases = [RegressionCase(**c) for c in raw_cases]
+    if limit is not None:
+        regression_cases = regression_cases[:limit]
+
+    dataset_dir = Path(cooperbench_dataset)
+    output_dir = Path(output)
+    passed = failed = skipped = 0
+    errors: list[str] = []
+
+    def _eval(case: RegressionCase) -> dict | None:
+        c = case
+        case_out = output_dir / c.repo / f"task{c.task_id}" / f"feature{c.feature1_id}_feature{c.feature2_id}"
+        if not (case_out / "midtraining_traj.json").exists():
+            return None  # not synthesized yet
+        if (case_out / "result.json").exists() and not force:
+            return json.loads((case_out / "result.json").read_text())
+        return evaluate_case(
+            case=c,
+            output_dir=case_out,
+            dataset_dir=dataset_dir,
+            auto_build=not no_auto_build,
+            timeout=timeout,
+        )
+
+    with Progress(SpinnerColumn(), TextColumn("{task.description}"), console=console) as p:
+        task = p.add_task(f"Evaluating {len(regression_cases)} cases…", total=len(regression_cases))
+        with ThreadPoolExecutor(max_workers=concurrency) as ex:
+            futures = {ex.submit(_eval, c): c for c in regression_cases}
+            for fut in as_completed(futures):
+                p.advance(task)
+                try:
+                    r = fut.result()
+                    if r is None:
+                        skipped += 1
+                    elif r.get("error"):
+                        failed += 1
+                        errors.append(r["error"])
+                    elif r.get("both_passed"):
+                        passed += 1
+                    else:
+                        failed += 1
+                except Exception as e:
+                    failed += 1
+                    errors.append(str(e))
+                    console.print(f"[red]{e}[/]")
+
+    console.print(f"[green]{passed} both-passed[/]  [red]{failed} failed[/]  [dim]{skipped} skipped (not synthesized)[/]")
+    if errors:
+        for e in errors[:5]:
+            console.print(f"[yellow]  {e}[/]")
+        if len(errors) > 5:
+            console.print(f"[yellow]  … and {len(errors) - 5} more[/]")
+
+
 # ── pipeline (all stages) ─────────────────────────────────────────────────────
 
 @main.command()
@@ -348,14 +425,19 @@ def synthesize(cases: str, cooperbench_dataset: str, model: str,
               help="Intermediate working directory for cases.json")
 @click.option("--limit", default=None, type=int,
               help="Process only the first N cases (useful for test runs)")
+@click.option("--skip-evaluate", is_flag=True, default=False,
+              help="Skip the evaluate stage (useful when Docker is not available)")
+@click.option("--eval-concurrency", default=2, show_default=True,
+              help="Parallel Docker evaluations in the evaluate stage")
 def pipeline(coopertraj: str, cooperbench_dataset: str, model: str,
-             output: str, concurrency: int, work_dir: str, limit: int | None) -> None:
-    """Run the full pipeline: analyze → synthesize."""
+             output: str, concurrency: int, work_dir: str, limit: int | None,
+             skip_evaluate: bool, eval_concurrency: int) -> None:
+    """Run the full pipeline: analyze → synthesize → evaluate."""
     work = Path(work_dir)
     work.mkdir(parents=True, exist_ok=True)
     cases_file = work / "cases.json"
 
-    console.rule("[bold]Step 1 / 2 — analyze[/]")
+    console.rule("[bold]Step 1 / 3 — analyze[/]")
     ctx = click.get_current_context()
     ctx.invoke(analyze, coopertraj=coopertraj, output=str(cases_file))
 
@@ -363,8 +445,17 @@ def pipeline(coopertraj: str, cooperbench_dataset: str, model: str,
         console.print("[yellow]No regression cases found. Exiting.[/]")
         sys.exit(0)
 
-    console.rule("[bold]Step 2 / 2 — synthesize[/]")
+    console.rule("[bold]Step 2 / 3 — synthesize[/]")
     ctx.invoke(synthesize, cases=str(cases_file), cooperbench_dataset=cooperbench_dataset,
                model=model, output=output, concurrency=concurrency, limit=limit, force=False)
+
+    if skip_evaluate:
+        console.rule("[bold green]Done (evaluate skipped)[/]")
+        return
+
+    console.rule("[bold]Step 3 / 3 — evaluate[/]")
+    ctx.invoke(evaluate, cases=str(cases_file), cooperbench_dataset=cooperbench_dataset,
+               output=output, concurrency=eval_concurrency, limit=limit,
+               force=False, no_auto_build=False, timeout=600)
 
     console.rule("[bold green]Done[/]")

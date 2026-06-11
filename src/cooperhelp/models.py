@@ -17,9 +17,9 @@ class RegressionCase(BaseModel):
     feature1_id: int
     feature2_id: int
     model: str
-    k: int
-    coop_traj_path: Path
-    coop_wo_comm_patch_f2: Path
+    run_name: str
+    agent1_traj_path: Path
+    agent2_patch_path: Path
     failure_point: FailurePoint | None = None
 
 
