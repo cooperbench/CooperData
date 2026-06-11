@@ -167,6 +167,8 @@ def load_regressions(coop_dir: Path) -> list[RegressionCase]:
             continue
 
         agent1_traj_path = pair_dir / "agent1_traj.json"
+        if not agent1_traj_path.exists():
+            agent1_traj_path = pair_dir / "agent1_full_traj.json"
         agent2_patch_path = pair_dir / f"agent{f2}.patch"
 
         if not agent1_traj_path.exists() or not agent2_patch_path.exists():
@@ -175,8 +177,9 @@ def load_regressions(coop_dir: Path) -> list[RegressionCase]:
         try:
             traj_data = json.loads(agent1_traj_path.read_text())
             messages = traj_data.get("messages", [])
-            model = traj_data.get("model", "unknown")
-            run_name = traj_data.get("run_name", "unknown")
+            info = traj_data.get("info", {})
+            model = traj_data.get("model") or eval_data.get("model", "unknown")
+            run_name = traj_data.get("run_name") or eval_data.get("run_name", "unknown")
         except Exception:
             continue
 

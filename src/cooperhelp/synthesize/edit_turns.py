@@ -5,10 +5,62 @@ import json
 import unidiff
 
 
+def _sed_escape(s: str) -> str:
+    """Escape a string for use as a sed s||| pattern or replacement."""
+    return s.replace("\\", "\\\\").replace("|", "\\|")
+
+
+def _build_edit_command(file_path: str, old_str: str, new_str: str) -> str:
+    """
+    Produce a bash command that replaces old_str with new_str in file_path.
+
+    Single-line replacements without shell-hostile characters use sed -i,
+    matching the dominant pattern in real agent trajectories.
+    Multi-line or complex replacements fall back to a python3 inline script.
+    """
+    # Strip context lines — sed eligibility is based on the actual changed content
+    old_stripped = old_str.strip()
+    new_stripped = new_str.strip()
+
+    if (
+        old_stripped
+        and "\n" not in old_stripped
+        and "\n" not in new_stripped
+        and "'" not in old_stripped
+        and "'" not in new_stripped
+        and "\\" not in old_stripped
+        and "\\" not in new_stripped
+    ):
+        old_esc = _sed_escape(old_stripped)
+        new_esc = _sed_escape(new_stripped)
+        return f"sed -i 's|{old_esc}|{new_esc}|' {file_path}"
+
+    if old_str:
+        return (
+            f"python3 -c \"\n"
+            f"from pathlib import Path\n"
+            f"p = Path('{file_path}')\n"
+            f"old = {json.dumps(old_str)}\n"
+            f"new = {json.dumps(new_str)}\n"
+            f"p.write_text(p.read_text().replace(old, new, 1))\n"
+            f"print('Applied.')\n"
+            f"\""
+        )
+    return (
+        f"python3 -c \"\n"
+        f"from pathlib import Path\n"
+        f"p = Path('{file_path}')\n"
+        f"p.write_text(p.read_text() + {json.dumps(new_str + chr(10))})\n"
+        f"print('Appended.')\n"
+        f"\""
+    )
+
+
 def patch_to_chat_messages(patch_text: str) -> list[dict]:
     """Convert a unified diff patch into mini_swe_agent chat-format message pairs.
 
-    Each hunk becomes one assistant tool_call (bash str_replace) + one tool response.
+    Each hunk becomes one assistant tool_call (bash) + one tool response.
+    Single-line hunks use sed -i; multi-line use python3, matching real agent patterns.
     """
     messages: list[dict] = []
     try:
@@ -27,29 +79,7 @@ def patch_to_chat_messages(patch_text: str) -> list[dict]:
             if old_str == new_str:
                 continue
 
-            if old_str:
-                # Use Python to do an exact string replacement
-                py_cmd = (
-                    f"python3 -c \"\n"
-                    f"from pathlib import Path\n"
-                    f"p = Path('{file_path}')\n"
-                    f"old = {json.dumps(old_str)}\n"
-                    f"new = {json.dumps(new_str)}\n"
-                    f"p.write_text(p.read_text().replace(old, new, 1))\n"
-                    f"print('Applied.')\n"
-                    f"\""
-                )
-            else:
-                # Pure addition — append to file
-                py_cmd = (
-                    f"python3 -c \"\n"
-                    f"from pathlib import Path\n"
-                    f"p = Path('{file_path}')\n"
-                    f"p.write_text(p.read_text() + {json.dumps(new_str + chr(10))})\n"
-                    f"print('Appended.')\n"
-                    f"\""
-                )
-
+            cmd = _build_edit_command(file_path, old_str, new_str)
             tool_call_id = f"synth-edit-{len(messages)}"
             messages.append({
                 "role": "assistant",
@@ -59,7 +89,7 @@ def patch_to_chat_messages(patch_text: str) -> list[dict]:
                     "type": "function",
                     "function": {
                         "name": "bash",
-                        "arguments": json.dumps({"command": py_cmd}),
+                        "arguments": json.dumps({"command": cmd}),
                     },
                 }],
             })
