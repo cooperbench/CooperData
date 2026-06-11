@@ -368,7 +368,7 @@ def evaluate(cases: str, cooperbench_dataset: str, output: str, concurrency: int
     def _eval(case: RegressionCase) -> dict | None:
         c = case
         case_out = output_dir / c.repo / f"task{c.task_id}" / f"feature{c.feature1_id}_feature{c.feature2_id}"
-        if not (case_out / "midtraining_traj.json").exists():
+        if not (case_out / "agent1_traj.json").exists():
             return None  # not synthesized yet
         if (case_out / "result.json").exists() and not force:
             return json.loads((case_out / "result.json").read_text())

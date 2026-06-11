@@ -42,8 +42,8 @@ def evaluate_case(
     """
     result_path = output_dir / "result.json"
 
-    if not (output_dir / "midtraining_traj.json").exists():
-        result = _error_result("midtraining_traj.json not found — run synthesize first")
+    if not (output_dir / "agent1_traj.json").exists():
+        result = _error_result("agent1_traj.json not found — run synthesize first")
         result_path.write_text(json.dumps(result, indent=2))
         return result
 
@@ -56,7 +56,22 @@ def evaluate_case(
         return result
 
     patch1 = gt_patch_f1_path.read_text()
-    patch2 = case.coop_wo_comm_patch_f2.read_text()
+
+    gt_patch_f2_path = task_dir / f"feature{case.feature2_id}" / "feature.patch"
+    if not gt_patch_f2_path.exists():
+        result = _error_result(f"Ground-truth patch not found: {gt_patch_f2_path}")
+        result_path.write_text(json.dumps(result, indent=2))
+        return result
+    patch2 = gt_patch_f2_path.read_text()
+
+    combined_path = task_dir / "combined.patch"
+    if combined_path.exists():
+        from cooperhelp.synthesize.split_patch import split_combined_patch
+        patch1, patch2 = split_combined_patch(
+            combined_patch=combined_path.read_text(),
+            feature1_patch=patch1,
+            feature2_patch=patch2,
+        )
 
     # Ensure Docker image exists
     image = _get_image_name(case.repo, case.task_id)
@@ -108,7 +123,7 @@ def evaluate_case(
             "feature1_id": case.feature1_id,
             "feature2_id": case.feature2_id,
             "model": case.model,
-            "k": case.k,
+            "run_name": case.run_name,
         },
         "merge": eval_result.get("merge"),
         "feature1": eval_result.get("feature1"),
