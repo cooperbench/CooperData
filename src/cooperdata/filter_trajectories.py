@@ -12,7 +12,7 @@ Usage:
     python -m cooperdata.filter_trajectories \\
         --dataset logs/qwen35-9b-plan-first-coop \\
         --setting coop \\
-        --judge-model gemini/gemini-flash \\
+        --judge-model gemini/gemini-3-flash-preview \\
         [--protocol-config path/to/coop_plan_first.yaml] \\
         [--output approved_trajectories.json] \\
         [--workers 4]
@@ -30,14 +30,15 @@ from pathlib import Path
 import litellm
 import yaml
 
-
 # ---------------------------------------------------------------------------
 # Data model
 # ---------------------------------------------------------------------------
 
+
 @dataclass
 class TrajPair:
-    rel_path: str        # relative to dataset root
+    pair_dir: Path  # absolute path to the pair directory
+    rel_path: str  # relative to dataset root
     repo: str
     task_id: str
     feature_pair: str
@@ -47,6 +48,7 @@ class TrajPair:
 # ---------------------------------------------------------------------------
 # Discovery
 # ---------------------------------------------------------------------------
+
 
 def find_traj_pairs(dataset_path: Path, setting: str) -> list[TrajPair]:
     """Walk dataset_path/setting and return every complete trajectory pair."""
@@ -65,10 +67,7 @@ def find_traj_pairs(dataset_path: Path, setting: str) -> list[TrajPair]:
                 if not pair_dir.is_dir():
                     continue
                 # Collect agent*_traj.json files (exclude *_full_traj.json)
-                traj_files = sorted(
-                    f for f in pair_dir.glob("agent*_traj.json")
-                    if "_full_" not in f.name
-                )
+                traj_files = sorted(f for f in pair_dir.glob("agent*_traj.json") if "_full_" not in f.name)
                 if len(traj_files) < 2:
                     continue
                 agent_trajs = []
@@ -81,13 +80,16 @@ def find_traj_pairs(dataset_path: Path, setting: str) -> list[TrajPair]:
                         pass
                 if len(agent_trajs) < 2:
                     continue
-                pairs.append(TrajPair(
-                    rel_path=str(pair_dir.relative_to(dataset_path)),
-                    repo=repo_dir.name,
-                    task_id=task_dir.name,
-                    feature_pair=pair_dir.name,
-                    agent_trajs=agent_trajs,
-                ))
+                pairs.append(
+                    TrajPair(
+                        pair_dir=pair_dir,
+                        rel_path=str(pair_dir.relative_to(dataset_path)),
+                        repo=repo_dir.name,
+                        task_id=task_dir.name,
+                        feature_pair=pair_dir.name,
+                        agent_trajs=agent_trajs,
+                    )
+                )
     return pairs
 
 
@@ -96,17 +98,19 @@ def find_traj_pairs(dataset_path: Path, setting: str) -> list[TrajPair]:
 # ---------------------------------------------------------------------------
 
 # Matches the coordination-protocol section header used across all settings.
-_PROTOCOL_HEADERS = "|".join([
-    r"Plan-First Coordination Protocol",
-    r"Coordination Protocol",
-    r"Async Broadcasts",
-    r"Contract-First Gate",
-    r"Question-First Gate",
-    r"Two Gates",
-    r"Reasoning-Share Gate",
-    r"Milestone",
-    r"Explore.{0,30}Plan",
-])
+_PROTOCOL_HEADERS = "|".join(
+    [
+        r"Plan-First Coordination Protocol",
+        r"Coordination Protocol",
+        r"Async Broadcasts",
+        r"Contract-First Gate",
+        r"Question-First Gate",
+        r"Two Gates",
+        r"Reasoning-Share Gate",
+        r"Milestone",
+        r"Explore.{0,30}Plan",
+    ]
+)
 _PROTOCOL_RE = re.compile(
     r"(##\s*(?:" + _PROTOCOL_HEADERS + r")[^\n]*\n.*?)(?=\n## |\Z)",
     re.DOTALL | re.IGNORECASE,
@@ -150,7 +154,7 @@ def extract_protocol_from_trajectory(messages: list[dict]) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Trajectory summarisation
+# Trajectory summarisation — readable_merged.json (preferred)
 # ---------------------------------------------------------------------------
 
 # Tool calls shown from the start and end of each agent trajectory.
@@ -159,6 +163,75 @@ def extract_protocol_from_trajectory(messages: list[dict]) -> str:
 # requirements (did they send an A3 broadcast before submitting?).
 _HEAD_ACTIONS = 6
 _TAIL_ACTIONS = 4
+
+
+def load_merged_entries(pair_dir: Path) -> list[dict] | None:
+    """Load readable_merged.json entries, or return None if the file is absent/unreadable."""
+    path = pair_dir / "readable_merged.json"
+    if not path.exists():
+        return None
+    try:
+        with open(path) as f:
+            data = json.load(f)
+        return data.get("entries", [])
+    except (json.JSONDecodeError, OSError):
+        return None
+
+
+def agent_summary_from_merged(entries: list[dict], agent_label: str) -> dict:
+    """
+    Summarise one agent's activity from the interleaved readable_merged entries.
+
+    Each action carries its joint_timeline_index — the global position across
+    both agents — which lets the judge verify ordering requirements (e.g. was
+    the plan message sent before any bash commands in the joint timeline?).
+
+    Each message_sent entry also carries the --wait flag, which several
+    protocols explicitly permit or forbid.
+    """
+    agent_entries = [e for e in entries if e.get("agent") == agent_label]
+    actions = [e for e in agent_entries if e["type"] == "action"]
+    total = len(actions)
+
+    def fmt_action(per_agent_ordinal: int, e: dict) -> dict:
+        return {
+            "per_agent_ordinal": per_agent_ordinal,
+            "joint_timeline_index": e["index"],
+            "content": e["content"][:400],
+        }
+
+    head = [fmt_action(i + 1, e) for i, e in enumerate(actions[:_HEAD_ACTIONS])]
+
+    tail_start = max(_HEAD_ACTIONS, total - _TAIL_ACTIONS)
+    tail = [fmt_action(tail_start + i + 1, e) for i, e in enumerate(actions[tail_start:])]
+
+    sends = []
+    send_ordinal = 1
+    for e in agent_entries:
+        if e["type"] == "message_sent":
+            sends.append(
+                {
+                    "send_ordinal": send_ordinal,
+                    "joint_timeline_index": e["index"],
+                    "step": e["step"],
+                    "to": e.get("to", ""),
+                    "wait": e.get("wait", False),
+                    "content": e["content"][:600],
+                }
+            )
+            send_ordinal += 1
+
+    return {
+        "total_actions": total,
+        "first_actions": head,
+        "last_actions": tail,
+        "send_message_calls": sends,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Trajectory summarisation — _traj.json fallback
+# ---------------------------------------------------------------------------
 
 
 def _all_tool_calls(messages: list[dict]) -> list[tuple[int, dict]]:
@@ -171,28 +244,23 @@ def _all_tool_calls(messages: list[dict]) -> list[tuple[int, dict]]:
     return out
 
 
-def action_summary(messages: list[dict]) -> dict:
+def action_summary_from_traj(messages: list[dict]) -> dict:
     """
-    Summarise tool calls across the full trajectory:
-      - first _HEAD_ACTIONS calls  — verify ordering/gate requirements
-      - last  _TAIL_ACTIONS calls  — verify completion/late-stage requirements
-        (omitted when the head already covers the whole trajectory)
-      - every send_message call with its ordinal position
+    Summarise tool calls from a raw _traj.json messages list.
+
+    Used as a fallback when readable_merged.json is unavailable. Ordering is
+    relative to the agent's own trajectory only — joint timeline position is
+    not available from this source.
     """
     all_calls = _all_tool_calls(messages)
     total = len(all_calls)
 
     head = [{"ordinal": i, **c} for i, c in all_calls[:_HEAD_ACTIONS]]
 
-    # Only include a tail section when there are calls beyond what head shows.
     tail_start = max(_HEAD_ACTIONS, total - _TAIL_ACTIONS)
     tail = [{"ordinal": i, **c} for i, c in all_calls[tail_start:]]
 
-    sends = [
-        {"ordinal": i, "args": c["args"]}
-        for i, c in all_calls
-        if "send_message" in c["args"]
-    ]
+    sends = [{"ordinal": i, "args": c["args"]} for i, c in all_calls if "send_message" in c["args"]]
 
     return {
         "total_tool_calls": total,
@@ -219,39 +287,88 @@ _RESPONSE_SCHEMA = """{
 }"""
 
 
+def _fmt_agent_section_merged(label: str, summary: dict) -> str:
+    total = summary["total_actions"]
+    head = summary["first_actions"]
+    tail = summary["last_actions"]
+    sends = summary["send_message_calls"]
+
+    tail_section = (
+        f"### Last actions (per-agent ordinal {total - len(tail) + 1}–{total})\n{json.dumps(tail, indent=2)}"
+        if tail
+        else f"### Last actions\n(covered by first actions above — agent has {total} total actions)"
+    )
+
+    return (
+        f"## {label} — {total} actions in joint timeline\n\n"
+        f"### First actions (per-agent ordinal 1–{len(head)})\n"
+        f"(joint_timeline_index shows position in the interleaved sequence of both agents)\n"
+        f"{json.dumps(head, indent=2)}\n\n"
+        f"{tail_section}\n\n"
+        f"### Messages sent ({len(sends)} total)\n"
+        f"(joint_timeline_index and step show exactly when in the joint timeline each message was sent;\n"
+        f"wait=true means the agent blocked until the partner replied)\n"
+        f"{json.dumps(sends, indent=2) if sends else '(none)'}"
+    )
+
+
+def _fmt_agent_section_fallback(label: str, summary: dict) -> str:
+    total = summary["total_tool_calls"]
+    head = summary["first_actions"]
+    tail = summary["last_actions"]
+    sends = summary["send_message_calls"]
+
+    tail_section = (
+        f"### Last actions (ordinal {total - len(tail) + 1}–{total})\n{json.dumps(tail, indent=2)}"
+        if tail
+        else f"### Last actions\n(covered by first actions above — trajectory has {total} total calls)"
+    )
+
+    return (
+        f"## {label} — {total} tool calls (ordering within own trajectory only)\n\n"
+        f"### First actions (ordinal 1–{len(head)})\n"
+        f"{json.dumps(head, indent=2)}\n\n"
+        f"{tail_section}\n\n"
+        f"### All send_message calls ({len(sends)} total, with ordinal position)\n"
+        f"{json.dumps(sends, indent=2) if sends else '(none)'}"
+    )
+
+
 def build_judge_prompt(pair: TrajPair, protocol: str) -> str:
-    agent_sections = []
-    for i, msgs in enumerate(pair.agent_trajs, start=1):
-        summary = action_summary(msgs)
-        total = summary["total_tool_calls"]
-        head = summary["first_actions"]
-        tail = summary["last_actions"]
-        sends = summary["send_message_calls"]
+    merged_entries = load_merged_entries(pair.pair_dir)
 
-        tail_section = (
-            f"### Last actions (ordinal {total - len(tail) + 1}–{total})\n"
-            f"{json.dumps(tail, indent=2)}"
-            if tail else
-            f"### Last actions\n(covered by first actions above — trajectory has {total} total calls)"
+    if merged_entries is not None:
+        agent_labels = sorted(set(e["agent"] for e in merged_entries if "agent" in e))
+        agent_sections = [
+            _fmt_agent_section_merged(label, agent_summary_from_merged(merged_entries, label)) for label in agent_labels
+        ]
+        source_note = (
+            "Evidence source: **readable_merged.json** — actions and messages are shown with "
+            "their joint_timeline_index, which is the global position across both agents' "
+            "interleaved timelines. Use this to verify ordering requirements precisely."
         )
-
-        agent_sections.append(
-            f"## Agent{i} — trajectory summary ({total} total tool calls)\n\n"
-            f"### First actions (ordinal 1–{len(head)})\n"
-            f"{json.dumps(head, indent=2)}\n\n"
-            f"{tail_section}\n\n"
-            f"### All send_message calls ({len(sends)} total, with ordinal position)\n"
-            f"{json.dumps(sends, indent=2) if sends else '(none)'}"
+    else:
+        agent_sections = [
+            _fmt_agent_section_fallback(f"Agent {i}", action_summary_from_traj(msgs))
+            for i, msgs in enumerate(pair.agent_trajs, start=1)
+        ]
+        source_note = (
+            "Evidence source: **agent*_traj.json** (fallback — readable_merged.json not available). "
+            "Ordinals are relative to each agent's own trajectory; joint ordering is not available."
         )
 
     agents_block = "\n\n".join(agent_sections)
-    protocol_block = protocol or "(No explicit protocol found — evaluate general communication quality and naturalness.)"
+    protocol_block = (
+        protocol or "(No explicit protocol found — evaluate general communication quality and naturalness.)"
+    )
 
     return f"""## Coordination Protocol
 
 {protocol_block}
 
 ---
+
+{source_note}
 
 {agents_block}
 
@@ -260,10 +377,10 @@ def build_judge_prompt(pair: TrajPair, protocol: str) -> str:
 Evaluate whether the agents followed the coordination protocol above.
 
 Ask yourself:
-1. Did agents perform required actions in the correct ORDER (e.g., send a plan message before any file-reading or bash commands)?
+1. Did agents perform required actions in the correct ORDER (e.g., send a plan message before any file-reading or bash commands)? Use joint_timeline_index to verify this precisely when available.
 2. Did each agent send every required message type (plan proposals, role declarations, intent broadcasts, question gates, interface contracts, etc.)?
 3. Was the communication substantive, not token compliance (e.g., the message contains an actual plan, not just "I'm starting")?
-4. Did agents avoid any explicitly prohibited behaviours (e.g., using --wait when the protocol says no waiting, or skipping the gate entirely)?
+4. Did agents use or avoid --wait correctly per the protocol (wait=true means the agent blocked for a reply)?
 
 If there is no explicit protocol, approve the trajectory when the agents communicated naturally, coordinated clearly, and avoided duplicate work.
 
@@ -306,29 +423,34 @@ def judge_pair(pair: TrajPair, judge_model: str, protocol: str) -> dict:
 # Main
 # ---------------------------------------------------------------------------
 
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Filter CooperData trajectories by protocol compliance using an LLM judge.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    parser.add_argument("--dataset", required=True,
-                        help="Path to the dataset run directory (e.g. logs/qwen35-9b-plan-first-coop)")
-    parser.add_argument("--setting", required=True,
-                        help="Setting subdirectory to scan (e.g. coop)")
-    parser.add_argument("--judge-model", required=True,
-                        help="LLM judge model in litellm format (e.g. gemini/gemini-flash)")
-    parser.add_argument("--protocol-config", default=None,
-                        help=(
-                            "Path to a YAML agent config whose agent.instance_template "
-                            "contains the coordination protocol. If omitted, the protocol "
-                            "is extracted from each trajectory's own user message; if none "
-                            "is found there either, the judge falls back to general "
-                            "communication quality assessment."
-                        ))
-    parser.add_argument("--output", default="approved_trajectories.json",
-                        help="Output filename written inside the dataset directory")
-    parser.add_argument("--workers", type=int, default=4,
-                        help="Number of parallel judge workers")
+    parser.add_argument(
+        "--dataset", required=True, help="Path to the dataset run directory (e.g. logs/qwen35-9b-plan-first-coop)"
+    )
+    parser.add_argument("--setting", required=True, help="Setting subdirectory to scan (e.g. coop)")
+    parser.add_argument(
+        "--judge-model", required=True, help="LLM judge model in litellm format (e.g. gemini/gemini-3-flash-preview)"
+    )
+    parser.add_argument(
+        "--protocol-config",
+        default=None,
+        help=(
+            "Path to a YAML agent config whose agent.instance_template "
+            "contains the coordination protocol. If omitted, the protocol "
+            "is extracted from each trajectory's own user message; if none "
+            "is found there either, the judge falls back to general "
+            "communication quality assessment."
+        ),
+    )
+    parser.add_argument(
+        "--output", default="approved_trajectories.json", help="Output filename written inside the dataset directory"
+    )
+    parser.add_argument("--workers", type=int, default=4, help="Number of parallel judge workers")
     args = parser.parse_args()
 
     dataset_path = Path(args.dataset).resolve()
@@ -358,6 +480,10 @@ def main() -> None:
     if not pairs:
         print("Nothing to evaluate.")
         sys.exit(0)
+
+    # Report how many pairs have readable_merged.json available
+    n_merged = sum(1 for p in pairs if (p.pair_dir / "readable_merged.json").exists())
+    print(f"readable_merged.json available: {n_merged}/{len(pairs)} pairs\n")
 
     all_results: list[dict] = []
     errors: list[dict] = []
