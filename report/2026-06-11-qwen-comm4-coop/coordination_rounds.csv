@@ -1,0 +1,5 @@
+round_type,count,share,coop_mapping
+negotiation,331,44.1%,send_message --wait + reply (coders agree on file ownership)
+negotiation_with_consultation,244,32.5%,send_message --wait + reply (consultation folded into coder reasoning)
+violation,102,13.6%,internal thinking entry (self-correction on agreement breach)
+halt,74,9.9%,send_message --wait (coder self-blocks to avoid conflict)
