@@ -24,6 +24,16 @@ def _build_image(repo: str, task_id: int, dataset_dir: Path) -> tuple[bool, str]
     return build_task_image(repo, task_id, dataset_dir=dataset_dir)
 
 
+def _approx_tokens(traj_path: Path) -> int:
+    """Approximate token count from agent1_traj.json message lengths (chars / 4)."""
+    try:
+        traj = json.loads(traj_path.read_text())
+        total_chars = sum(len(str(m.get("content", ""))) for m in traj.get("messages", []))
+        return total_chars // 4
+    except Exception:
+        return 0
+
+
 def evaluate_case(
     case: RegressionCase,
     output_dir: Path,
@@ -132,6 +142,7 @@ def evaluate_case(
         "error": eval_result.get("error"),
         "patch1_lines": len(patch1.splitlines()),
         "patch2_lines": len(patch2.splitlines()),
+        "approx_tokens": _approx_tokens(output_dir / "agent1_traj.json"),
     }
 
     result_path.write_text(json.dumps(result, indent=2))
