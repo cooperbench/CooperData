@@ -64,6 +64,100 @@ def _build_submit_messages() -> list[dict]:
     ]
 
 
+def _build_outgoing_memo_message(memo_text: str) -> list[dict]:
+    """Agent 2 sends the memo to Agent 1 (outgoing from Agent 2's perspective)."""
+    call_id = f"{_TOOL_CALL_ID_PREFIX}-memo"
+    command = f"send_message agent1 <<'MSG'\n{memo_text}\nMSG"
+    return [
+        {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [_make_tool_call(call_id, command)],
+        },
+        _make_tool_result(call_id, "Message sent to agent1"),
+    ]
+
+
+def _build_incoming_ack_message(ack_text: str) -> dict:
+    """Agent 2 receives Agent 1's acknowledgment."""
+    return {
+        "role": "user",
+        "content": f"[Message from agent1]: {ack_text}",
+    }
+
+
+def synthesize_agent2_case(
+    case: RegressionCase,
+    dataset_dir: Path,
+    memo_model: str,
+    output_dir: Path,
+) -> SynthesisResult | None:
+    """Build a corrected SFT trajectory from Agent 2's perspective.
+
+    Symmetric to synthesize_case: Agent 2 sends the memo and receives the
+    acknowledgment. Reads memo/ack from the already-written memo.json so no
+    additional LLM calls are made.
+    """
+    if case.agent2_traj_path is None or not case.agent2_traj_path.exists():
+        return None
+
+    memo_path = output_dir / "memo.json"
+    if not memo_path.exists():
+        return None
+
+    memo_data = json.loads(memo_path.read_text())
+    memo_text = memo_data["memo"]
+    ack_text = memo_data["acknowledgment"]
+
+    f2_dir = dataset_dir / case.repo / f"task{case.task_id}" / f"feature{case.feature2_id}"
+    gt_patch_f2 = (f2_dir / "feature.patch").read_text()
+
+    # Trim Agent 2's trajectory at its failure point
+    traj_data = json.loads(case.agent2_traj_path.read_text())
+    messages: list[dict] = traj_data.get("messages", [])
+    trim_turn = case.agent2_failure_point.turn_index if case.agent2_failure_point else len(messages)
+    trimmed = messages[:trim_turn]
+
+    # Build synthetic messages — outgoing memo + incoming ack + gt_patch_f2 edits + submit
+    outgoing_memo = _build_outgoing_memo_message(memo_text)
+    incoming_ack = _build_incoming_ack_message(ack_text)
+    edit_messages = patch_to_chat_messages(gt_patch_f2)
+    submit_messages = _build_submit_messages()
+
+    final_messages = (
+        trimmed
+        + outgoing_memo
+        + [incoming_ack]
+        + edit_messages
+        + submit_messages
+    )
+
+    output = {
+        "repo": case.repo,
+        "task_id": case.task_id,
+        "feature_id": case.feature2_id,
+        "agent_id": "agent2",
+        "model": traj_data.get("model", case.model),
+        "run_name": traj_data.get("run_name", case.run_name),
+        "status": "Submitted",
+        "cost": 0.0,
+        "steps": len(final_messages),
+        "messages": final_messages,
+    }
+
+    traj_path = output_dir / "agent2_traj.json"
+    traj_path.write_text(json.dumps(output, indent=2))
+
+    return SynthesisResult(
+        case=case,
+        memo=memo_text,
+        traj_path=traj_path,
+        trim_turn=trim_turn,
+        edit_turns_added=len(edit_messages) // 2,
+        status="ok",
+    )
+
+
 def synthesize_case(
     case: RegressionCase,
     dataset_dir: Path,

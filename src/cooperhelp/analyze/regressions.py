@@ -180,6 +180,13 @@ def load_regressions(coop_dir: Path) -> list[RegressionCase]:
         if not agent1_traj_path.exists() or not agent2_patch_path.exists():
             continue
 
+        # Agent 2's trajectory — needed for symmetric synthesis
+        agent2_traj_path: Path | None = pair_dir / f"agent{f2}_traj.json"
+        if not agent2_traj_path.exists():
+            agent2_traj_path = pair_dir / f"agent{f2}_full_traj.json"
+        if not agent2_traj_path.exists():
+            agent2_traj_path = None
+
         try:
             traj_data = json.loads(agent1_traj_path.read_text())
             messages = traj_data.get("messages", [])
@@ -192,6 +199,18 @@ def load_regressions(coop_dir: Path) -> list[RegressionCase]:
         agent2_patch_text = agent2_patch_path.read_text()
         failure_point = find_failure_point(messages, conversation, agent2_patch_text)
 
+        # Agent 2's failure point — use gt_patch_f1 as the conflict file set
+        agent2_failure_point = None
+        if agent2_traj_path is not None:
+            try:
+                agent1_patch_path = pair_dir / f"agent{f1}.patch"
+                agent1_patch_text = agent1_patch_path.read_text() if agent1_patch_path.exists() else None
+                a2_traj_data = json.loads(agent2_traj_path.read_text())
+                a2_messages = a2_traj_data.get("messages", [])
+                agent2_failure_point = find_failure_point(a2_messages, conversation, agent1_patch_text)
+            except Exception:
+                pass
+
         cases.append(
             RegressionCase(
                 repo=repo,
@@ -203,6 +222,8 @@ def load_regressions(coop_dir: Path) -> list[RegressionCase]:
                 agent1_traj_path=agent1_traj_path,
                 agent2_patch_path=agent2_patch_path,
                 failure_point=failure_point,
+                agent2_traj_path=agent2_traj_path,
+                agent2_failure_point=agent2_failure_point,
             )
         )
 

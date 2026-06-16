@@ -20,7 +20,7 @@ The result is a dataset that teaches agents how to send and act on concise coord
 
 | Dependency | Role |
 |---|---|
-| `coopertraj/` | Trajectory archives from previous CooperBench runs (read-only input) |
+| `datasets/{run}/coop/` | Coop trajectory run directory (e.g. `datasets/qwen9b-coop-mini-swe-agent/coop/`) |
 | `cooperbench/dataset/` | Task descriptions (`feature.md`) and ground-truth patches (`feature.patch`) |
 
 No Docker, Redis, or agent execution is required for the synthesis pipeline.
@@ -30,7 +30,7 @@ No Docker, Redis, or agent execution is required for the synthesis pipeline.
 ## Pipeline stages
 
 ```
-coopertraj/
+datasets/{run}/coop/
     │
     ▼
 ┌─────────┐   cases.json   ┌─────────────┐   ┌──────────┐   result.json
@@ -46,7 +46,7 @@ The evaluate stage requires Docker; use `--skip-evaluate` to run offline only.
 
 ### Stage 1 — `analyze`
 
-**Input:** `coopertraj/coop/`, `coopertraj/coop_wo_comm/`  
+**Input:** `datasets/{run}/coop/`  
 **Output:** `cases.json`
 
 Scans `aggregated_results_{model}_k{k}.json` files across both trajectory sets. A *regression case* is a `(repo, task, feature-pair, model, k)` tuple where:
@@ -234,13 +234,13 @@ uv run python cooperhelp/run.py synthesize \
   --limit 5 --force
 ```
 
-`coopertraj` and `cooperbench/dataset` are resolved automatically from the workspace root, or overridden via `COOPERTRAJ_DIR` and `COOPERBENCH_DATASET_DIR` in `.env`.
+`--coop-dir` and `cooperbench/dataset` are resolved automatically from the workspace root, or overridden via `COOP_DIR` and `COOPERBENCH_DATASET_DIR` in `.env`.
 
 ---
 
 ## Output format
 
-The `midtraining_traj.json` files are OpenHands action/observation trajectories — the same format as `coopertraj/coop/`. Each turn is a JSON object with fields that vary by turn type:
+The `agent1_traj.json` files are mini-swe-agent chat-format trajectories — the same format as the source coop run. Each turn is a JSON object with fields that vary by turn type:
 
 **Action turns:**
 ```json
@@ -269,8 +269,6 @@ The `midtraining_traj.json` files are OpenHands action/observation trajectories 
 ```
 
 The synthetic turns lack `tool_call_metadata` and `llm_metrics` (agent runtime fields that cannot be reconstructed offline). All other structural fields match the real trajectory format.
-
-This format is **not** directly compatible with the `coopertrain` SFT pipeline, which expects `mini_swe_agent` chat-format trajectories (`{"messages": [{"role": ..., "content": ...}]}`). A converter from OpenHands action/observation format to `messages` arrays would be needed to use this output with `coopertrain`.
 
 ---
 

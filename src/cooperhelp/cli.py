@@ -20,9 +20,9 @@ def _workspace() -> Path:
     return Path(__file__).resolve().parent.parent.parent.parent
 
 
-def _default_coopertraj() -> str:
+def _default_coop_dir() -> str:
     import os
-    return os.environ.get("COOP_DIR") or str(_workspace() / "qwen9b-coop-mini-swe-agent" / "coop")
+    return os.environ.get("COOP_DIR") or str(_workspace() / "datasets" / "qwen9b-coop-mini-swe-agent" / "coop")
 
 
 def _default_cooperbench_dataset() -> str:
@@ -40,16 +40,16 @@ def main() -> None:
 # ── analyze ──────────────────────────────────────────────────────────────────
 
 @main.command()
-@click.option("--coop-dir", "coopertraj", default=_default_coopertraj, show_default=True,
-              type=click.Path(exists=True, file_okay=False), help="Root coop directory (e.g. qwen9b-coop-mini-swe-agent/coop)")
+@click.option("--coop-dir", "coop_dir", default=_default_coop_dir, show_default=True,
+              type=click.Path(exists=True, file_okay=False), help="Root coop directory (e.g. datasets/qwen9b-coop-mini-swe-agent/coop)")
 @click.option("--output", "-o", default="cases.json", show_default=True,
               type=click.Path(), help="Output JSON manifest")
-def analyze(coopertraj: str, output: str) -> None:
+def analyze(coop_dir: str, output: str) -> None:
     """Find regression cases: both_passed=false AND agents communicated."""
     from cooperhelp.analyze.regressions import load_regressions
 
     with console.status("Scanning trajectories…"):
-        cases = load_regressions(Path(coopertraj))
+        cases = load_regressions(Path(coop_dir))
 
     out = Path(output)
     out.write_text(json.dumps([c.model_dump(mode="json") for c in cases], indent=2))
@@ -286,7 +286,7 @@ def synthesize(cases: str, cooperbench_dataset: str, model: str,
                output: str, concurrency: int, limit: int | None, force: bool) -> None:
     """Build corrected SFT trajectories offline — no Docker or agent reruns needed."""
     from cooperhelp.models import RegressionCase
-    from cooperhelp.synthesize.core import synthesize_case
+    from cooperhelp.synthesize.core import synthesize_agent2_case, synthesize_case
 
     raw_cases = json.loads(Path(cases).read_text())
     regression_cases = [RegressionCase(**c) for c in raw_cases]
@@ -301,16 +301,32 @@ def synthesize(cases: str, cooperbench_dataset: str, model: str,
     def _synth(case: RegressionCase) -> dict | None:
         c = case
         case_out = output_dir / c.repo / f"task{c.task_id}" / f"feature{c.feature1_id}_feature{c.feature2_id}"
-        if (case_out / "agent1_traj.json").exists() and not force:
+        agent1_done = (case_out / "agent1_traj.json").exists()
+        agent2_done = (case_out / "agent2_traj.json").exists()
+
+        if agent1_done and agent2_done and not force:
             return json.loads((case_out / "meta.json").read_text())
         try:
-            result = synthesize_case(
-                case=c,
-                dataset_dir=dataset_dir,
-                memo_model=model,
-                output_dir=case_out,
-            )
-            return result.model_dump(mode="json")
+            if not agent1_done or force:
+                result = synthesize_case(
+                    case=c,
+                    dataset_dir=dataset_dir,
+                    memo_model=model,
+                    output_dir=case_out,
+                )
+            else:
+                result = None  # agent1 already exists, skip LLM calls
+
+            # Always attempt agent2 if missing (no LLM calls needed — reads memo.json)
+            if not agent2_done or force:
+                synthesize_agent2_case(
+                    case=c,
+                    dataset_dir=dataset_dir,
+                    memo_model=model,
+                    output_dir=case_out,
+                )
+
+            return result.model_dump(mode="json") if result else json.loads((case_out / "meta.json").read_text())
         except Exception as e:
             raise RuntimeError(f"{c.repo} task{c.task_id} f{c.feature1_id}_f{c.feature2_id}: {e}") from e
 
@@ -413,7 +429,7 @@ def evaluate(cases: str, cooperbench_dataset: str, output: str, concurrency: int
 # ── pipeline (all stages) ─────────────────────────────────────────────────────
 
 @main.command()
-@click.option("--coopertraj", default=_default_coopertraj, show_default=True,
+@click.option("--coop-dir", default=_default_coop_dir, show_default=True,
               type=click.Path(exists=True, file_okay=False))
 @click.option("--cooperbench-dataset", default=_default_cooperbench_dataset,
               show_default=True, type=click.Path(exists=True, file_okay=False))
@@ -429,7 +445,7 @@ def evaluate(cases: str, cooperbench_dataset: str, output: str, concurrency: int
               help="Skip the evaluate stage (useful when Docker is not available)")
 @click.option("--eval-concurrency", default=2, show_default=True,
               help="Parallel Docker evaluations in the evaluate stage")
-def pipeline(coopertraj: str, cooperbench_dataset: str, model: str,
+def pipeline(coop_dir: str, cooperbench_dataset: str, model: str,
              output: str, concurrency: int, work_dir: str, limit: int | None,
              skip_evaluate: bool, eval_concurrency: int) -> None:
     """Run the full pipeline: analyze → synthesize → evaluate."""
@@ -439,7 +455,7 @@ def pipeline(coopertraj: str, cooperbench_dataset: str, model: str,
 
     console.rule("[bold]Step 1 / 3 — analyze[/]")
     ctx = click.get_current_context()
-    ctx.invoke(analyze, coopertraj=coopertraj, output=str(cases_file))
+    ctx.invoke(analyze, coop_dir=coop_dir, output=str(cases_file))
 
     if not json.loads(cases_file.read_text()):
         console.print("[yellow]No regression cases found. Exiting.[/]")

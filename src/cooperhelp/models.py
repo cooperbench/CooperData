@@ -21,6 +21,8 @@ class RegressionCase(BaseModel):
     agent1_traj_path: Path
     agent2_patch_path: Path
     failure_point: FailurePoint | None = None
+    agent2_traj_path: Path | None = None
+    agent2_failure_point: FailurePoint | None = None
 
 
 class Memo(BaseModel):
