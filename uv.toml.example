@@ -1,0 +1,4 @@
+# Copy this file to uv.toml (git-ignored) to use a local cooperbench checkout.
+# Without uv.toml, cooperbench resolves from PyPI.
+[sources]
+cooperbench = { path = "../cooperbench", editable = true }
