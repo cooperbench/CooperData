@@ -141,6 +141,12 @@ def load_regressions(coop_dir: Path) -> list[RegressionCase]:
         if eval_data.get("both_passed"):
             continue
 
+        result_path = pair_dir / "result.json"
+        try:
+            result_data = json.loads(result_path.read_text()) if result_path.exists() else {}
+        except Exception:
+            result_data = {}
+
         conv_path = pair_dir / "conversation.json"
         try:
             conversation = json.loads(conv_path.read_text()) if conv_path.exists() else []
@@ -178,8 +184,8 @@ def load_regressions(coop_dir: Path) -> list[RegressionCase]:
             traj_data = json.loads(agent1_traj_path.read_text())
             messages = traj_data.get("messages", [])
             info = traj_data.get("info", {})
-            model = traj_data.get("model") or eval_data.get("model", "unknown")
-            run_name = traj_data.get("run_name") or eval_data.get("run_name", "unknown")
+            model = traj_data.get("model") or result_data.get("model", "unknown")
+            run_name = traj_data.get("run_name") or result_data.get("run_name", "unknown")
         except Exception:
             continue
 

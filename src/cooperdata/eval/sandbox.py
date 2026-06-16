@@ -154,10 +154,14 @@ def merge_and_test(
         },
         "feature1": {
             "passed": test1_result["passed"],
+            "tests_passed": test1_result.get("tests_passed", 0),
+            "tests_failed": test1_result.get("tests_failed", 0),
             "test_output": test1_result["output"],
         },
         "feature2": {
             "passed": test2_result["passed"],
+            "tests_passed": test2_result.get("tests_passed", 0),
+            "tests_failed": test2_result.get("tests_failed", 0),
             "test_output": test2_result["output"],
         },
         "both_passed": test1_result["passed"] and test2_result["passed"],
@@ -300,10 +304,14 @@ def test_solo(
             "patch_lines": len(patch_content.splitlines()) if patch_content else 0,
             "feature1": {
                 "passed": test1_result["passed"],
+                "tests_passed": test1_result.get("tests_passed", 0),
+                "tests_failed": test1_result.get("tests_failed", 0),
                 "test_output": test1_result["output"],
             },
             "feature2": {
                 "passed": test2_result["passed"],
+                "tests_passed": test2_result.get("tests_passed", 0),
+                "tests_failed": test2_result.get("tests_failed", 0),
                 "test_output": test2_result["output"],
             },
             "both_passed": test1_result["passed"] and test2_result["passed"],
