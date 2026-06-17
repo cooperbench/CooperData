@@ -58,3 +58,14 @@ data/
 
 # HF upload staging dirs (transient, mirrored on HF after push)
 report/_hf-stage-*/
+
+# local uv sources override (copy uv.toml.example → uv.toml to use local cooperbench)
+uv.toml
+
+# cooperhelp working-directory artifacts (runtime outputs, not source)
+cooperhelp/cases.json
+cooperhelp/memos.json
+cooperhelp/reruns/
+cooperhelp/midtraining_output/
+cooperhelp/sft_output/
+cooperhelp/work/

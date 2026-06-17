@@ -9,15 +9,18 @@ authors = [
     {name = "CooperBench team"},
 ]
 dependencies = [
+    "click>=8.1",
     "cooperbench>=0.0.14",
     "docker>=7.0",
     "duckdb>=1.1",
     "ghapi>=1.0.13",
-    "litellm>=1.0",
+    "litellm>=1.40",
     "mini-swe-agent>=2.0",
     "pandas>=2.0",
+    "pydantic>=2.0",
     "python-dotenv>=1.0",
     "pyyaml>=6.0",
+    "redis>=5.0",
     "rich>=13.0",
     "swebench>=4.1.0",
     "unidiff>=0.7.5",
@@ -37,7 +40,7 @@ build-backend = "hatchling.build"
 path = "src/cooperdata/__about__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/cooperdata"]
+packages = ["src/cooperdata", "src/cooperhelp"]
 
 [tool.ruff]
 line-length = 120
@@ -48,5 +51,5 @@ select = ["E", "F", "I", "UP"]
 ignore = ["E501"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["cooperdata"]
+known-first-party = ["cooperdata", "cooperhelp"]
 
