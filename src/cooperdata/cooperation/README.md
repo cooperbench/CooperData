@@ -126,6 +126,25 @@ python -m cooperdata.cooperation.ingest.convert_swechat \
     --agent "Claude Code" --min-success 70 --limit 20
 ```
 
+[`ingest/convert_team.py`](ingest/convert_team.py) converts cooperbench
+**team-harness** runs (`--setting team` — a lead + one member sharing a
+Redis-backed task list, scratchpad volume, and MCP) into the same coop
+layout. The lead becomes `agent1` (asymmetric: holds integration
+responsibility), the member becomes `agent2`; the team's `task_log.json`
+(create/claim/update events) becomes the inter-agent
+`conversation.json`, augmented with any `coop-send`/`coop-broadcast`
+invocations extracted from bash tool calls. `eval.json` carries
+`verified: true` — cooperbench DOES run held-out tests (unlike SWE-chat,
+this isn't a soft label). Each agent trajectory preserves the raw
+mini_swe segments under `mini_swe_segments` so the original is
+recoverable.
+
+```bash
+# No network — purely reshapes an on-disk team run.
+python -m cooperdata.cooperation.ingest.convert_team \
+    path/to/logs/<team-run> --out data
+```
+
 ## How to add a new task
 
 A task is one file under `tasks/`. It subclasses `TaskHarness` and
