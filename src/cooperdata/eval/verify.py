@@ -21,6 +21,7 @@ All checks return plain dicts suitable for JSON serialization.
 from __future__ import annotations
 
 import logging
+import threading
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -372,6 +373,7 @@ def verify_full_suite(
     task_id: int,
     *,
     combined_patch: str | None = None,
+    patches: list[str] | None = None,
     image: str | None = None,
     test_timeout: int = 600,
 ) -> dict:
@@ -380,6 +382,9 @@ def verify_full_suite(
     When *combined_patch* is provided it's applied before the run; otherwise
     the run captures the baseline of the per-task base image (i.e. tests
     passing at the PR's parent commit, with no features applied).
+    *patches* (v1.5) is an ordered list of further patches applied after
+    *combined_patch* — e.g. ``[feature_patch, tests_patch]`` for the
+    per-feature pass-to-pass check.
 
     Returns ``{exit_code, statuses, output_tail}`` where ``statuses`` maps
     test id → "PASSED"/"FAILED"/etc.  Used by ``verify_task`` to detect
@@ -392,17 +397,23 @@ def verify_full_suite(
         return {"error": "container start failed", "statuses": {}}
     try:
         _refresh_runner(cid, repo_name)
+        to_apply: list[tuple[str, str]] = []
         if combined_patch is not None:
-            write_file_to_container(cid, "/patches/combined.patch", combined_patch)
+            to_apply.append(("combined.patch", combined_patch))
+        for i, p in enumerate(patches or []):
+            if p and p.strip():
+                to_apply.append((f"full_suite_{i}.patch", p))
+        for name, content in to_apply:
+            write_file_to_container(cid, f"/patches/{name}", content)
             apply_cmd = (
                 "set -e; cd /workspace/repo; "
-                "git apply /patches/combined.patch || "
-                "git apply --3way /patches/combined.patch"
+                f"git apply --ignore-whitespace --ignore-space-change /patches/{name} || "
+                f"git apply --3way /patches/{name}"
             )
             ar = exec_in_container(cid, apply_cmd, timeout=120)
             if ar.returncode != 0:
                 return {
-                    "error": "combined.patch did not apply",
+                    "error": f"{name} did not apply",
                     "exit_code": ar.returncode,
                     "statuses": {},
                     "output_tail": (ar.stdout + ar.stderr)[-1500:],
@@ -424,6 +435,134 @@ def verify_full_suite(
         }
     finally:
         stop_container(cid)
+
+
+# ---------------------------------------------------------------------------
+# Pass-to-pass on gold (v1.5)
+# ---------------------------------------------------------------------------
+
+def _is_expected(test_id: str, expected_tests: Iterable[str]) -> bool:
+    """Same substring rule :func:`check_tests` uses to match expected names."""
+    return any(e and e in test_id for e in expected_tests)
+
+
+def pass_to_pass_regressions(
+    before: dict[str, str],
+    after: dict[str, str],
+    expected_tests: Iterable[str] | None = None,
+) -> list[str]:
+    """Test ids that PASSED in *before*, FAILED/ERROR in *after*, and are not
+    one of the feature's own *expected_tests*.
+
+    Pure function over parsed status maps (``check_tests(...)["statuses"]``).
+    A feature is allowed to change behaviour its own tests.patch updates;
+    anything else that flips from pass to fail is collateral breakage.
+    """
+    exp = [e for e in (expected_tests or []) if e]
+    passing = {t for t, st in before.items() if st == "PASSED"}
+    failing = {t for t, st in after.items() if st in ("FAILED", "ERROR")}
+    return sorted(t for t in passing & failing if not _is_expected(t, exp))
+
+
+_BASELINE_CACHE: dict[tuple[str, int, str], dict] = {}
+_BASELINE_LOCK = threading.Lock()
+
+
+def full_suite_baseline(
+    repo_name: str,
+    task_id: int,
+    *,
+    image: str | None = None,
+    test_timeout: int = 600,
+    refresh: bool = False,
+) -> dict:
+    """Full-suite run on the unmodified base, memoised per (repo, task, image).
+
+    Stage 4 checks every candidate feature against the same baseline, and
+    Stage 5 reuses it for both per-feature and combined checks.  Failed
+    baseline runs (container error / empty parse) are not cached.
+    """
+    image = image or get_image_name(repo_name, task_id)
+    key = (repo_name, task_id, image)
+    with _BASELINE_LOCK:
+        if not refresh and key in _BASELINE_CACHE:
+            return _BASELINE_CACHE[key]
+    baseline = verify_full_suite(repo_name, task_id, image=image, test_timeout=test_timeout)
+    if baseline.get("statuses") and not baseline.get("error"):
+        with _BASELINE_LOCK:
+            _BASELINE_CACHE[key] = baseline
+    return baseline
+
+
+def verify_pass_to_pass(
+    repo_name: str,
+    task_id: int,
+    feature_patch: str,
+    tests_patch: str,
+    expected_tests: list[str] | None,
+    *,
+    image: str | None = None,
+    test_timeout: int = 600,
+    baseline: dict | None = None,
+) -> dict:
+    """Full suite on base vs base+feature.patch+tests.patch.
+
+    Fails (``passed=False``) when any test that passed on the base fails
+    with the feature applied and is not in *expected_tests*.  Catches gold
+    that breaks the rest of the repo (check B: arrow 1035 f3 made
+    ``arrow.utcnow()`` raise NameError; cobra 2241 f2 / typeguard 551 f2
+    broke pre-existing tests) — Stage-4 ``check_tests`` and Stage-5
+    noop/oracle only run the feature's own test files.
+
+    ``passed`` is ``None`` when the check could not run (container error,
+    baseline parse empty) — callers must not gate on an unknown.
+    """
+    image = image or get_image_name(repo_name, task_id)
+    if baseline is None:
+        baseline = full_suite_baseline(
+            repo_name, task_id, image=image, test_timeout=test_timeout,
+        )
+    out: dict = {
+        "scope": "full_suite",
+        "baseline_exit_code": baseline.get("exit_code"),
+        "baseline_passing_count": sum(
+            1 for st in (baseline.get("statuses") or {}).values() if st == "PASSED"
+        ),
+        "regressed_tests": [],
+        "passed": None,
+    }
+    if baseline.get("error") or not baseline.get("statuses"):
+        out["error"] = baseline.get("error") or "baseline produced no parsed statuses"
+        return out
+    with_feature = verify_full_suite(
+        repo_name, task_id, patches=[feature_patch, tests_patch],
+        image=image, test_timeout=test_timeout,
+    )
+    out["feature_exit_code"] = with_feature.get("exit_code")
+    if with_feature.get("error") or not with_feature.get("statuses"):
+        out["error"] = with_feature.get("error") or "feature run produced no parsed statuses"
+        out["output_tail"] = with_feature.get("output_tail", "")
+        return out
+    regressed = pass_to_pass_regressions(
+        baseline["statuses"], with_feature["statuses"], expected_tests,
+    )
+    if regressed:
+        # Flake guard: only keep regressions that reproduce on a re-run.
+        rerun = verify_full_suite(
+            repo_name, task_id, patches=[feature_patch, tests_patch],
+            image=image, test_timeout=test_timeout,
+        )
+        if rerun.get("statuses") and not rerun.get("error"):
+            again = set(pass_to_pass_regressions(
+                baseline["statuses"], rerun["statuses"], expected_tests,
+            ))
+            out["flaky_tests"] = sorted(set(regressed) - again)
+            regressed = sorted(set(regressed) & again)
+    out["regressed_tests"] = regressed
+    out["passed"] = not regressed
+    if regressed:
+        out["output_tail"] = with_feature.get("output_tail", "")
+    return out
 
 
 def verify_task(task_dir: Path, *, test_timeout: int = 300, check_full_suite: bool = True) -> dict:
@@ -456,14 +595,52 @@ def verify_task(task_dir: Path, *, test_timeout: int = 300, check_full_suite: bo
         "combined": None,
     }
 
+    baseline: dict | None = None
+    if check_full_suite:
+        logger.info("[%s] full-suite baseline …", report["task"])
+        baseline = full_suite_baseline(
+            repo_name, task_id, image=image, test_timeout=test_timeout,
+        )
+
     logger.info("[%s] noop+oracle for %d features …", report["task"], len(features))
     for fid, fp, tp, expected in features:
         logger.info("[%s] feature %d …", report["task"], fid)
-        report["features"].append(
-            verify_noop_oracle(repo_name, task_id, fid, fp, tp,
-                               image=image, test_timeout=test_timeout,
-                               expected_tests=expected)
+        fres = verify_noop_oracle(repo_name, task_id, fid, fp, tp,
+                                  image=image, test_timeout=test_timeout,
+                                  expected_tests=expected)
+        # Pass-to-pass on gold (v1.5).  Always: tests in tests.patch's own
+        # files that passed under noop (base+tests) but fail under oracle
+        # (base+feature+tests).  With check_full_suite: the whole suite,
+        # base vs base+feature+tests.  A regression invalidates the feature.
+        touched = pass_to_pass_regressions(
+            (fres.get("noop") or {}).get("parsed", {}).get("statuses", {}),
+            (fres.get("oracle") or {}).get("parsed", {}).get("statuses", {}),
+            expected,
         )
+        p2p: dict = {"touched_files_regressed_tests": touched}
+        if baseline is not None:
+            logger.info("[%s] feature %d pass-to-pass (full suite) …", report["task"], fid)
+            p2p.update(verify_pass_to_pass(
+                repo_name, task_id, fp, tp, expected,
+                image=image, test_timeout=test_timeout, baseline=baseline,
+            ))
+        else:
+            p2p["scope"] = "touched_files"
+        regressed = sorted(set(touched) | set(p2p.get("regressed_tests") or []))
+        p2p["regressed_tests"] = regressed
+        if regressed:
+            p2p["passed"] = False
+        elif p2p.get("error"):
+            p2p["passed"] = None   # full-suite check couldn't run; don't gate
+        else:
+            p2p["passed"] = True
+        fres["pass_to_pass"] = p2p
+        if regressed:
+            fres["verdict"] = False
+            fres["failure"] = "breaks_pass_to_pass"
+            logger.warning("[%s] feature %d breaks %d previously-passing test(s): %s",
+                           report["task"], fid, len(regressed), regressed[:5])
+        report["features"].append(fres)
 
     n_pairs = len(features) * (len(features) - 1) // 2
     logger.info("[%s] 3-way merge for %d pairs …", report["task"], n_pairs)
@@ -513,11 +690,7 @@ def verify_task(task_dir: Path, *, test_timeout: int = 300, check_full_suite: bo
         # typeguard cons #4 (e.g. task544 strict_typeddict broke base
         # TypedDict tests). Skipped via check_full_suite=False for repos
         # whose suites are too slow to run twice per task.
-        if check_full_suite:
-            logger.info("[%s] full-suite baseline …", report["task"])
-            baseline = verify_full_suite(
-                repo_name, task_id, image=image, test_timeout=test_timeout,
-            )
+        if check_full_suite and baseline is not None:
             logger.info("[%s] full-suite under combined.patch …", report["task"])
             with_combined = verify_full_suite(
                 repo_name, task_id, combined_patch=combined_text,
@@ -527,11 +700,16 @@ def verify_task(task_dir: Path, *, test_timeout: int = 300, check_full_suite: bo
                 tid for tid, st in baseline.get("statuses", {}).items()
                 if st == "PASSED"
             }
-            combined_failing = {
-                tid for tid, st in with_combined.get("statuses", {}).items()
-                if st in ("FAILED", "ERROR")
-            }
-            base_regressions = sorted(baseline_passing & combined_failing)
+            # combined.patch runs WITHOUT any tests.patch here, so a test a
+            # feature intentionally updates still has its old assertion and
+            # would "regress".  Exclude every feature's expected_tests (v1.5:
+            # this signal now gates promotion, so false positives matter).
+            all_expected = [e for _, _, _, exp in features for e in (exp or [])]
+            base_regressions = pass_to_pass_regressions(
+                baseline.get("statuses", {}),
+                with_combined.get("statuses", {}),
+                all_expected,
+            )
             report["combined"]["full_suite"] = {
                 "baseline_passing_count": len(baseline_passing),
                 "regressed_tests": base_regressions,
@@ -569,6 +747,13 @@ def verify_task(task_dir: Path, *, test_timeout: int = 300, check_full_suite: bo
         "combined_breaks_base_suite": bool(
             (combined_obj.get("full_suite") or {}).get("regressed_tests")
         ),
+        # Pass-to-pass on gold (v1.5): features whose feature.patch broke a
+        # previously-passing test outside their own expected_tests.  These
+        # features also have verdict=False, so all_features_valid is False.
+        "features_breaking_pass_to_pass": [
+            f.get("feature_id") for f in report["features"]
+            if (f.get("pass_to_pass") or {}).get("regressed_tests")
+        ],
         "all_features_valid": features_valid == len(report["features"]),
         # Reported for visibility; gates downstream use any_pair_conflict.
         "all_pairs_conflict": pairs_with_conflict == len(report["pairs"]),
@@ -588,6 +773,9 @@ def verify_task(task_dir: Path, *, test_timeout: int = 300, check_full_suite: bo
 
 
 __all__ = [
+    "full_suite_baseline",
+    "pass_to_pass_regressions",
+    "verify_pass_to_pass",
     "verify_noop_oracle",
     "verify_3way_merge",
     "verify_combined",

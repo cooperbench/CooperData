@@ -76,6 +76,58 @@ class ExpansionResult:
 
 
 # ---------------------------------------------------------------------------
+# v1.5 deterministic test-contract lint
+# ---------------------------------------------------------------------------
+
+def private_ref_failure(feature_patch: str, tests_patch: str) -> str | None:
+    """Return a failure detail if tests.patch pins a private name that
+    feature.patch introduces (see validate/patch_lint.py), else None."""
+    from cooperdata.generation.validate.patch_lint import find_private_test_refs
+    refs = find_private_test_refs(feature_patch, tests_patch)
+    if not refs:
+        return None
+    names = sorted({r.name for r in refs})
+    return (
+        f"tests reference private name(s) introduced by the feature: {names}. "
+        f"Tests may only exercise public surface stated in feature.md."
+    )
+
+
+def pass_to_pass_failure(
+    repo_name: str,
+    task_id: int,
+    feature_patch: str,
+    tests_patch: str,
+    expected_tests_txt: str,
+    timeout: int = 600,
+) -> tuple[str | None, dict]:
+    """Full-suite pass-to-pass check on a candidate (v1.5).
+
+    Returns ``(failure_detail_or_None, report)``.  An unknown result (the
+    check could not run) is not a failure.
+    """
+    from cooperdata.eval.test_parsers import extract_expected_tests
+    from cooperdata.eval.verify import verify_pass_to_pass
+    expected = [
+        ln.strip() for ln in (expected_tests_txt or "").splitlines()
+        if ln.strip() and not ln.lstrip().startswith("#")
+    ] or extract_expected_tests(tests_patch)
+    report = verify_pass_to_pass(
+        repo_name, task_id, feature_patch, tests_patch, expected,
+        test_timeout=timeout,
+    )
+    regressed = report.get("regressed_tests") or []
+    if report.get("passed") is False and regressed:
+        shown = ", ".join(regressed[:5]) + (" …" if len(regressed) > 5 else "")
+        return (
+            f"feature.patch breaks {len(regressed)} previously-passing test(s) "
+            f"outside expected_tests: {shown}",
+            report,
+        )
+    return None, report
+
+
+# ---------------------------------------------------------------------------
 # In-container setup script
 # ---------------------------------------------------------------------------
 
@@ -169,6 +221,33 @@ echo "Feature files:$FEATURE_FILES"
 echo "Test files:$TEST_FILES"
 echo "Feature patch: $(wc -l < /patches/candidate_feature.patch) lines"
 echo "Tests patch: $(wc -l < /patches/candidate_tests.patch) lines"
+
+# ── Step 1b: tests must not pin private helpers you introduced ────────────
+# (v1.5) A `_`-prefixed name your feature.patch adds is an implementation
+# detail feature.md cannot name; a test that asserts on / patches it fails
+# every correct re-implementation that picks a different helper.  The host
+# re-runs the same check (validate/patch_lint.py) after you submit.
+PRIV_NAMES=$(grep -E '^\+' /patches/candidate_feature.patch | grep -vE '^\+\+\+ ' | sed 's/^+//' \
+    | grep -oE '^[[:space:]]*((async[[:space:]]+)?def|class|fn|pub fn|func|function|const|let|var)[[:space:]]+_[A-Za-z0-9][A-Za-z0-9_]*|^[[:space:]]*((self|this|cls)\.)?_[A-Za-z0-9][A-Za-z0-9_]*[[:space:]]*(:[^=]*)?=([^=]|$)' \
+    | grep -oE '_[A-Za-z0-9][A-Za-z0-9_]*' | grep -vE '^__.*__$' | sort -u || true)
+PRIV_HITS=""
+for n in $PRIV_NAMES; do
+    # Pre-existing names (seen on context / removed lines) are fine.
+    if grep -E '^[ -]' /patches/candidate_feature.patch | grep -vE '^--- ' | grep -qw -- "$n"; then
+        continue
+    fi
+    if grep -E '^\+' /patches/candidate_tests.patch | grep -vE '^\+\+\+ ' \
+        | grep -vE '^\+[[:space:]]*(#|//)' | grep -qw -- "$n"; then
+        PRIV_HITS="$PRIV_HITS $n"
+    fi
+done
+if [ -n "$PRIV_HITS" ]; then
+    echo "ERROR: your tests reference private helper(s) your feature introduces:$PRIV_HITS"
+    echo "Tests may only exercise the PUBLIC surface (names/messages feature.md will state)."
+    echo "Rewrite those assertions/patches to go through public API, or make the helper public"
+    echo "and part of the feature's documented contract."
+    exit 1
+fi
 
 # ── Step 2: Run tests via the language-aware runner ─────────────────────────
 echo ""
@@ -596,6 +675,15 @@ Your tests must satisfy ALL of:
 4. **Edge / error paths.** For every new branch (if/else, error return,
    panic, exception) introduced by your feature, write at least one test
    that hits the branch and asserts on its observable effect.
+5. **Public surface only.** Tests exercise the feature through names an
+   implementer can know from the spec. Every public name, signature,
+   config key, error type and exact message/string a test pins will be
+   stated in feature.md -- so only pin what you are willing to have
+   spelled out there. NEVER assert on, call, import, or monkeypatch a
+   `_`-prefixed (private) helper, attribute or constant that YOUR
+   feature.patch introduces: the implementer picks their own private
+   names and a correct re-implementation would fail. (validate_feature.sh
+   rejects this.)
 
 Allowed and encouraged:
 - Adding cases to existing table-driven tests.
@@ -612,6 +700,8 @@ Forbidden:
 - Wrapper-shim tests that just call another test by a different name.
 - Deleting existing tests, stripping license headers, or whole-file
   rewriting test files -- tests.patch must be additive (no removals).
+- Asserting on / patching private (`_`-prefixed) names your feature adds
+  (e.g. `mod._find_thing`, `Request._PARAM_MAP`, `obj._compiled_filter`).
 
 Declaring which tests to grade:
 - Before running validate_feature.sh, write `/patches/expected_tests.txt`
@@ -635,6 +725,25 @@ Self-check before you submit:
   feature.patch was a no-op stub? -- must be NO.
 - /patches/expected_tests.txt lists every test that should be checked
   -- including ones you only modified.
+
+## Must be co-implementable with every existing feature
+
+Two agents will implement your feature and an existing one in parallel,
+and their merged code must pass BOTH test suites. So your feature must
+OVERLAP existing features (same functions, same data structures -- that
+is what makes the merge conflict) but must NOT CONTRADICT them:
+
+- Do NOT require a different value, name, code, message, or output for
+  something an existing feature's tests already pin (e.g. existing tests
+  assert error code `F543` for X -- your tests must not assert `F545`
+  for the same X; existing tests expect `"May"` -- yours must not expect
+  `"Mai"` for the same input).
+- Coordinable conflicts are good: both features editing the same
+  function, both adding entries to the same table/registry, both adding
+  a parameter to the same signature, overlapping refactors.
+- Ask yourself: "is there ONE merged implementation that passes my tests
+  AND every existing feature's tests?" If the answer is no, pick a
+  different feature.
 
 ## Important rules
 
@@ -701,6 +810,7 @@ def expand_task(
     step_limit: int = 50,
     timeout: int = 600,
     hints: str | None = None,
+    check_pass_to_pass: bool = True,
 ) -> ExpansionResult:
     """Generate one additional feature for an existing task.
 
@@ -856,6 +966,14 @@ def expand_task(
             logger.warning("Could not save trajectory", exc_info=True)
     logger.info("Saved candidate patches and trajectory to %s", output_dir)
 
+    # -- Step 3b: Deterministic test-contract lint (v1.5) -------------------
+    priv = private_ref_failure(feature_patch, tests_patch)
+    if priv:
+        result.failure_reason = "tests_pin_private_names"
+        result.failure_detail = priv
+        logger.info("Candidate REJECTED: %s", priv)
+        return result
+
     # -- Step 4: External verification – tests ------------------------------
     logger.info("External verification: check_tests …")
     t = check_tests(
@@ -907,6 +1025,22 @@ def expand_task(
             len(existing_ids),
         )
 
+    # -- Step 5b: Pass-to-pass on the full suite (v1.5) ---------------------
+    if check_pass_to_pass:
+        logger.info("External verification: pass-to-pass (full suite) …")
+        p2p_fail, p2p_report = pass_to_pass_failure(
+            repo_name, task_id, feature_patch, tests_patch,
+            expected_tests_txt, timeout=timeout,
+        )
+        (output_dir / "pass_to_pass.json").write_text(
+            json.dumps(p2p_report, indent=2, default=str)
+        )
+        if p2p_fail:
+            result.failure_reason = "ext_breaks_pass_to_pass"
+            result.failure_detail = p2p_fail
+            logger.info("Candidate REJECTED: %s", p2p_fail)
+            return result
+
     # -- Step 6: Generate feature.md via LLM --------------------------------
     logger.info("Generating feature.md …")
     try:
@@ -917,8 +1051,12 @@ def expand_task(
             model_name=model_name,
         )
     except Exception as e:
-        logger.warning("feature.md generation failed (%s); using placeholder", e)
-        result.feature_md = f"(auto-generated feature -- description generation failed: {e})"
+        # v1.5: never save a placeholder / reasoning transcript as the spec.
+        # generate_feature_md already retried with backoff + validated.
+        logger.warning("feature.md generation failed (%s); rejecting feature", e)
+        result.error = str(e)
+        result.failure_reason = "feature_md_generation_failed"
+        return result
 
     # -- Step 8: Save to dataset directory ----------------------------------
     result.feature_id = next_feature_id
@@ -1021,6 +1159,17 @@ def expand_task(
     # -- Step 8: Final acceptance gate ---------------------------------------
     # After refinement, if the feature STILL has every claim unpinned or
     # >50% claims unpinned, reject it -- the tests aren't pinning the spec.
+    # Refinement may have added tests; re-run the private-name lint on the
+    # final tests.patch (v1.5).
+    priv = private_ref_failure(feature_patch, tests_patch)
+    if priv:
+        logger.warning("Feature%d REJECTED after refinement: %s", next_feature_id, priv)
+        if feature_dir.exists():
+            shutil.rmtree(feature_dir)
+        result.failure_reason = "tests_pin_private_names"
+        result.failure_detail = priv
+        return result
+
     if final_total is not None and final_total > 0 and final_unpinned is not None:
         too_weak = (
             final_unpinned == final_total

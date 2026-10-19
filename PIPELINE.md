@@ -758,6 +758,17 @@ Tests MUST satisfy:
      AND one on non-default with observably different output.
   4. Edge / error paths. Every new branch (if/else, error return,
      panic, exception) has a test that hits it.
+  5. Public surface only (v1.5). Every public name / signature / config
+     key / error code / exact message a test pins is stated in
+     feature.md. Never assert on, call, import or monkeypatch a
+     `_`-prefixed name that feature.patch introduces.
+
+## Must be co-implementable with every existing feature (v1.5)
+
+  Overlap existing features (same functions / tables / signatures) but
+  never contradict them: do not require a different value, code, name
+  or message for something an existing feature's tests already pin.
+  There must be ONE merged implementation passing every suite.
 
 ## Allowed and encouraged
 
@@ -775,6 +786,8 @@ Tests MUST satisfy:
     these — modify the existing test directly)
   - Deleting existing tests, stripping license headers, or whole-file
     rewriting tests.patch must be additive in the "no removals" sense
+  - (v1.5) Asserting on / patching private names the feature adds
+    (enforced in validate_feature.sh step 1b + validate/patch_lint.py)
 
 ## Self-check before submit
 
@@ -845,6 +858,14 @@ Loop until exit 0, then submit.
 If your /patches/combined.patch is byte-equal to any single feature's
 patch, the task is degenerate. Do NOT submit; exit without writing
 combined.patch.
+
+## Do NOT game the tests (v1.5)
+
+Never override __eq__/__ne__/__hash__, `impl PartialEq`, valueOf, or
+subclass str/int/datetime/... to make one value equal several literals;
+never monkeypatch or special-case test inputs in source. If two features'
+tests demand different values for the same thing, print
+`CONTRADICTION: feature<A> vs feature<B>: <reason>` and stop.
 ```
 
 ### 5.8 `onboard.FEATURE_MD_SYSTEM_PROMPT` — structured contract
@@ -1146,6 +1167,155 @@ Cost is low either way; expected value is small when N < 20.
   per-rank shipping outcomes and refit weights to maximize promoted
   yield. This requires per-PR shipping outcome tracking, which the new
   funnel logger now records.
+
+---
+
+## v1.5 — dataset-quality gates from quality check B (2026-10-19)
+
+Quality check B ran an LLM spec auditor (`scripts/quality/judge_spec.py`,
+CooperBench SPEC_AUDIT rubric) over all 243 features in `dataset/` (69
+tasks) for RL training with CooperBench as the test set (RL uses
+feature.md as the prompt and tests.patch as the reward; the gold patch is
+never seen). Verdicts: 69 blocker, 31 major spec/test, 45 coverage-only,
+98 OK. The dataset itself is repaired separately (`scripts/quality/
+fix_feature.py`: spec amendments, test rewrites, pair exclusions — a pair
+is excluded only when no merged tree can satisfy both test suites). v1.5
+stops the pipeline from producing the four pipeline-attributable classes.
+
+### Cons (sourced from check B)
+
+| Class | Examples | Slipped through because |
+|---|---|---|
+| feature.md is an error string / reasoning transcript | arrow 1035 f2, 1037 f3, 1222 f4 (`(auto-generated feature -- description generation failed: litellm.Timeout ...)`); arrow 1107 f3 (truncated "*Wait*, the reference implementation for `dehumanize` uses ..." transcript quoting gold) | `expand`/`decompose` caught any `generate_feature_md` exception and **saved a placeholder**; no retry; output never validated (no `**Title**` check, `finish_reason=length` ignored) |
+| Gold breaks the rest of the repo | arrow 1035 f3 (`arrow.utcnow()` → NameError), arrow 1036 f5/f6 (`Arrow.utcfromtimestamp` → NameError), cobra 2241 f2, typeguard 551 f2 (pre-existing tests fail) | Stage 4 `check_tests` runs only the newly-added test functions; Stage 5 noop/oracle only the test files tests.patch touches; the v1.3 full-suite check ran only on combined.patch and **never gated** (`combined_breaks_base_suite` was outside the `verified` condition) |
+| Tests pin private helpers the agent invented | flake8 1618 f2/f3 (`config._is_pyproject_config`, `_get_user_config_file`), oauthlib 942 f3 (`Request._PARAM_MAP`), cantools 775 f2 (`monitor._compiled_exclude_filter`), arrow 1046 f3/f4, flake8 1985 f3, pygments 3106 f2 — 8 features | Test Contract only demanded identifier coverage of *public* names; nothing forbade private ones, and feature.md is told **not** to name private helpers, so spec and tests disagree by construction |
+| Contradictory features + hacked combined.patch | flake8 1985 (f2 wants `FLAKE8_PYFLAKES_CODES['TStringMissingPlaceholders']=='F543'`, f3 wants `'F545'`; combined: `class MagicString(str): def __eq__`), arrow 1184 (Greek May abbreviation; `SpecialMay`), sqlfluff 7793 (f4 vs f2/f3 on `source()` identifier; `DbtMockString`) | controller rewards "union merge doesn't pass" without asking whether *any* merge passes; `assess_quality` rated F542-vs-F543 "rich" and asked for more; expand hints said "likely conflicting with feature 2"; combine prompt didn't forbid gaming; Stage 5 had no scan, and its only remedy for failure was a strong-model retry |
+
+### Root cause
+
+The pipeline verified each artefact against itself (feature vs its own
+tests, combined vs every feature's tests) but never against the
+**contract** a downstream consumer relies on: feature.md must be a spec,
+gold must not regress the repo, tests must be satisfiable from the spec
+alone, and every pair must be jointly satisfiable by an honest merge.
+"Hard to merge" was optimised without the constraint "possible to merge".
+
+### Goals
+
+1. Never write a non-spec into feature.md; fail the feature instead.
+2. Pass-to-pass on gold at both Stage 4 (reject candidate) and Stage 5
+   (invalidate feature, recorded in verification.json).
+3. Tests may only pin public surface that feature.md states.
+4. Pairs must be coordinable; a combine that needs a hack is evidence of
+   a contradiction → drop the offending feature, never ship the hack.
+
+### What shipped
+
+**1. feature.md generation** (`ingest/onboard.py`)
+- `generate_feature_md` retries (3 attempts, exponential backoff 5s/10s)
+  on LLM errors *and* on unusable output; raises
+  `FeatureMdGenerationError` on final failure.
+- `feature_md_problem(text)` (deterministic): empty, placeholder text,
+  < 200 chars, no `**Title**` in the first 5 lines, ≥ 2 reasoning markers
+  ("*Wait*,", "the reference implementation uses", "let me", …), or
+  `finish_reason == "length"`. On the v1.5 dataset it flags exactly the 4
+  known-bad files out of 251, zero false positives.
+- expand / decompose → `failure_reason="feature_md_generation_failed"`
+  (no feature dir written); seed → task dir removed, PR skipped.
+- System prompt: every public name / config key / error code / exact
+  message the reference tests assert on MUST be stated; output only the
+  spec, starting with `**Title**`.
+
+**2. Pass-to-pass on gold** (`eval/verify.py`)
+- `pass_to_pass_regressions(before, after, expected_tests)`: tests PASSED
+  before, FAILED/ERROR after, not substring-matching any expected test.
+- `full_suite_baseline()`: full suite on the base image, memoised per
+  (repo, task, image) so Stage 4 candidates and Stage 5 share one run.
+- `verify_pass_to_pass()`: base vs base+feature.patch+tests.patch on the
+  full suite (`verify_full_suite` now takes `patches=[...]`); regressions
+  are confirmed by one re-run (flake guard; flips go to `flaky_tests`).
+  `passed=None` when it could not run — never gates on an unknown.
+- Stage 4 (expand + decompose, after the conflict check):
+  `failure_reason="ext_breaks_pass_to_pass"`, report in
+  `agent_artifacts/pass_to_pass.json`. Controlled by
+  `ControllerConfig.check_pass_to_pass` ← `--no-full-suite-check`.
+- Stage 5 `verify_task`: every feature gets `pass_to_pass` in
+  verification.json — always the touched-files scope (noop PASSED →
+  oracle FAILED, free), plus the full suite when `check_full_suite`. A
+  regression sets `verdict=False`, `failure="breaks_pass_to_pass"`;
+  summary gains `features_breaking_pass_to_pass`. Combine reports
+  `failure_reason="feature_breaks_pass_to_pass"`.
+- `combined_breaks_base_suite` now **gates** `verified` (was label-only),
+  and excludes every feature's expected_tests (tests a tests.patch
+  intentionally updates still carry old assertions in that run).
+
+**3. Private-helper tests** (`validate/patch_lint.py`, prompts)
+- `find_private_test_refs(feature_patch, tests_patch)`: `_`-prefixed
+  names *introduced* on added definition lines of feature.patch (def /
+  class / fn / func / function / const|let|var / `self.`|`this.` attr /
+  module attr; dunders and names on context/removed lines excluded) that
+  appear on non-comment added lines of tests.patch (tests' own same-named
+  helpers excluded). Flags the 8 features listed above.
+- Enforced twice: in-container `validate_feature.sh` step 1b (bash twin,
+  so the agent self-corrects before submit) and externally right after
+  patch extraction + again after refinement →
+  `failure_reason="tests_pin_private_names"` with the names in
+  `failure_detail` (now forwarded to the controller).
+- Test Contract (§5.1, expand + decompose): rule 5 "public surface only".
+
+**4. Contradictions** (`generate/combined.py`, `controller.py`, `pipeline.py`)
+- (a) Combine prompt: "Do NOT game the tests" + an explicit
+  `CONTRADICTION: feature<A> vs feature<B>` escape hatch (§5.7).
+- (b) `find_test_gaming(combined, feature_patches)`: added `__eq__`/`__ne__`,
+  `impl PartialEq/PartialOrd`, Go `Equal()`, JS `valueOf`/`toPrimitive`,
+  builtin subclasses (`class X(str)`, `extends Date`, …) not present in any
+  feature.patch. Runs before verification → `combined_test_gaming`
+  (candidate kept, `test_gaming_reject.json`). Flags exactly flake8 1985,
+  arrow 1184, sqlfluff 7793 of the 70 shipped combined.patch files.
+- (c) Stage 5 drop loop: `combined_test_gaming`,
+  `combined_declared_contradiction`, `feature_breaks_pass_to_pass` and
+  `combined_*_after_strong_retry` are contradiction-class. Gaming /
+  declared contradictions skip the strong-model retry.
+  `choose_feature_to_drop` picks the newest implicated non-seed feature
+  (later features were generated *against* earlier ones; feature1 is the
+  real PR); `drop_feature` moves it to
+  `stage5_combine/dropped_features/task<N>/feature<K>/` with
+  `drop_reason.json` and the remaining ≥ 2 features are re-combined.
+  `--max-feature-drops` (default 2). Feature ids may have gaps
+  afterwards, as already happens after Stage-4 rejections.
+- (d) `assess_quality` rubric gains verdict `"invalid"`: a pair is
+  INVALID (never rich) when no merged tree satisfies both suites;
+  conflicts must be coordinable (duplicate declarations / overlapping
+  edits fine; contradictory required values not). Controller system
+  prompt: datapoint condition 4 "coordinable"; hints must ask for
+  overlapping work, never "a different value than feature N". Expand /
+  decompose prompts: "Must be co-implementable with every existing
+  feature".
+
+Tests: `tests/test_feature_md_validation.py`, `tests/test_patch_lint.py`,
+`tests/test_pass_to_pass.py`, `tests/test_combine_contradiction.py`
+(33 tests, no Docker / LLM).
+
+### Cost
+
+Stage 4: +1 full-suite run per candidate that passes the conflict check,
++1 baseline per task per process (+1 re-run only when a regression is
+seen). Stage 5: +N full-suite runs per task (baseline is reused).
+`--no-full-suite-check` turns both off; the touched-files pass-to-pass
+and every deterministic lint still run.
+
+### Not yet covered / follow-ups
+
+- `assess_quality`'s `"invalid"` verdict is advisory to the controller
+  LLM; nothing prunes on it in Stage 4 (Stage 5's drop loop is the
+  deterministic backstop).
+- Private-name detection is diff-local: a test that patches a private
+  helper that *already existed* in the base (flake8
+  `config._find_config_file`) is not flagged.
+- Contradiction detection is post-hoc (needs a combine attempt); a
+  cheap Stage-4 "do the new tests contradict an existing feature's
+  tests" check (run existing features' tests against the candidate
+  merged with each conflicting feature) would save the combine cost.
 
 ---
 

@@ -21,6 +21,8 @@ from __future__ import annotations
 import base64
 import json
 import logging
+import re
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -40,6 +42,10 @@ class CombinedResult:
     agent_cost: float = 0.0
     failure_reason: str | None = None
     failing_features: list[int] | None = None
+    # v1.5: combine-agent hacks found by validate/patch_lint.find_test_gaming
+    gaming_hits: list[dict] | None = None
+    # v1.5: agent-declared "CONTRADICTION: featureA vs featureB" line, if any
+    declared_contradiction: str | None = None
 
 
 def _load_feature_patches(task_dir: Path) -> list[tuple[int, str, str]]:
@@ -130,6 +136,28 @@ If your /patches/combined.patch ends up byte-equal to any single feature's
 patch, the task is degenerate (one feature subsumes the others). Do NOT
 submit. Exit without printing COMBINED_DONE -- the pipeline will drop the
 task on the next external check.
+
+## Do NOT game the tests
+
+combined.patch must be an honest implementation a maintainer would merge.
+If two features' tests demand DIFFERENT values for the same thing (e.g.
+feature A's test asserts a code is "F543" and feature B's asserts the same
+code is "F545"), the features contradict each other -- no honest merge can
+satisfy both. In that case do NOT print COMBINED_DONE; instead print, on
+its own line:
+     echo "CONTRADICTION: feature<A> vs feature<B>: <one-line reason>"
+and stop.
+
+Never make tests pass by:
+  - overriding __eq__ / __ne__ / __hash__, `impl PartialEq`, `Equal()`,
+    valueOf / Symbol.toPrimitive so one value compares equal to several
+    different literals
+  - subclassing str / int / dict / datetime / other builtins to fake a
+    value (e.g. `class MagicString(str): def __eq__(...)`)
+  - monkeypatching, mocking, or special-casing test inputs / test module
+    names inside source code
+The host scans combined.patch for these constructs (any not already present
+in an individual feature.patch) and rejects the patch.
 """
 
 
@@ -209,6 +237,9 @@ def generate_combined_patch(
             )
             agent.run(task=_build_prompt(patches))
             result.agent_cost = getattr(agent, "cost", 0.0)
+            result.declared_contradiction = _find_declared_contradiction(
+                getattr(agent, "messages", []) or []
+            )
 
             traj_out = traj_dir or task_dir
             traj_out.mkdir(parents=True, exist_ok=True)
@@ -228,12 +259,49 @@ def generate_combined_patch(
                 except Exception:
                     pass
 
+    if result.declared_contradiction and not result.failure_reason:
+        # The agent judged the features un-mergeable; trust it over any
+        # half-finished diff it may have written in step 2.
+        result.failure_reason = "combined_declared_contradiction"
+        result.failing_features = _fids_in(result.declared_contradiction)
+        if combined_content and combined_content.strip():
+            (task_dir / "combined.candidate.patch").write_text(combined_content)
+        logger.warning("%s: combine agent declared %s",
+                       result.task, result.declared_contradiction)
+        return result
+
     if not combined_content or not combined_content.strip():
         result.failure_reason = result.failure_reason or "empty_patch"
         logger.warning("%s: agent produced no patch", result.task)
         return result
 
     result.bytes = len(combined_content)
+
+    # --- Test-gaming scan (v1.5, pre-verify, deterministic) ---------------
+    # An equality override / builtin subclass that no individual feature
+    # introduced is how the combine agent "satisfies" contradictory test
+    # suites (check B: flake8 1985 MagicString, arrow 1184 SpecialMay,
+    # sqlfluff 7793 DbtMockString).  Reject without spending a verify run.
+    from cooperdata.generation.validate.patch_lint import find_test_gaming
+    hits = find_test_gaming(combined_content, [fp for _, fp, _ in patches])
+    if hits:
+        result.gaming_hits = [h.to_dict() for h in hits]
+        result.failure_reason = "combined_test_gaming"
+        result.failing_features = _features_touching(
+            patches, {h["file"] for h in result.gaming_hits},
+        )
+        (task_dir / "combined.candidate.patch").write_text(combined_content)
+        (task_dir / "test_gaming_reject.json").write_text(json.dumps({
+            "reason": "combined_test_gaming",
+            "hits": result.gaming_hits,
+            "features_touching_hit_files": result.failing_features,
+        }, indent=2))
+        existing = task_dir / "combined.patch"
+        if existing.exists():
+            existing.unlink()
+        logger.warning("%s: combined.patch REJECTED — test gaming: %s",
+                       result.task, [(h["kind"], h["line"][:60]) for h in result.gaming_hits])
+        return result
 
     # Decide provisionally so we can place the file where full verify_task
     # expects it; if verification fails we rename to combined.candidate.patch.
@@ -263,6 +331,9 @@ def generate_combined_patch(
     combined_breaks_base_suite = report.get("summary", {}).get(
         "combined_breaks_base_suite", False
     )
+    features_breaking_p2p = report.get("summary", {}).get(
+        "features_breaking_pass_to_pass", []
+    ) or []
 
     # --- Subset / equivalence reject (post-verify) -----------------------
     # Even when verification passes, the task is degenerate if combined.patch
@@ -286,7 +357,11 @@ def generate_combined_patch(
                 subset_reason = "feature_subset_of_feature"
                 subset_detail = {"subset_pairs": sub_pairs}
 
-    if combined_ok and all_features_ok and any_pair_conflict and subset_reason is None:
+    # v1.5: combined_breaks_base_suite now gates (pre-v1.5 it only labelled
+    # failures, so a combined.patch that regressed the base suite but
+    # passed every feature's own tests was promoted).
+    if (combined_ok and all_features_ok and any_pair_conflict
+            and not combined_breaks_base_suite and subset_reason is None):
         result.verified = True
         logger.info("%s: task fully VERIFIED", result.task)
     else:
@@ -320,7 +395,11 @@ def generate_combined_patch(
             # is True (per-feature expected_tests passed), because a feature
             # that ships a non-default mode can regress unrelated tests
             # outside any feature's expected_tests filter.
-            if not combined_ok and combined_collection_error:
+            if features_breaking_p2p:
+                # Broken gold, not a combine problem: a feature.patch on its
+                # own regresses previously-passing tests (v1.5).
+                result.failure_reason = "feature_breaks_pass_to_pass"
+            elif not combined_ok and combined_collection_error:
                 result.failure_reason = "combined_collection_error"
             elif not combined_ok and combined_regressed_parametrization:
                 result.failure_reason = "combined_regressed_parametrization"
@@ -337,9 +416,104 @@ def generate_combined_patch(
                 result.task, result.failure_reason,
                 combined_ok, all_features_ok, any_pair_conflict,
             )
-        result.failing_features = failing
+        result.failing_features = (
+            sorted(features_breaking_p2p)
+            if result.failure_reason == "feature_breaks_pass_to_pass" else failing
+        )
 
     return result
 
 
-__all__ = ["CombinedResult", "generate_combined_patch"]
+# ---------------------------------------------------------------------------
+# v1.5: contradiction handling — drop the offending feature
+# ---------------------------------------------------------------------------
+
+_CONTRADICTION_RE = re.compile(r"CONTRADICTION:\s*(.+)")
+
+
+def _find_declared_contradiction(messages: list) -> str | None:
+    """Last ``CONTRADICTION: ...`` line the combine agent printed, if any."""
+    found = None
+    for m in messages:
+        content = m.get("content") if isinstance(m, dict) else None
+        if not isinstance(content, str):
+            continue
+        for line in content.splitlines():
+            mm = _CONTRADICTION_RE.search(line)
+            if mm and "feature<A>" not in line:
+                found = mm.group(0).strip()[:300]
+    return found
+
+
+def _fids_in(text: str) -> list[int]:
+    return sorted({int(x) for x in re.findall(r"feature\s*(\d+)", text)})
+
+
+def _features_touching(patches: list[tuple[int, str, str]], files: set[str]) -> list[int]:
+    from cooperdata.generation.generate.controller import _files_from_patch
+    return sorted(fid for fid, fp, _ in patches if set(_files_from_patch(fp)) & files)
+
+
+# Failure reasons that mean "no honest merged tree satisfies every feature's
+# tests" (or a feature is broken on its own) — retrying the combine agent
+# can't fix these; dropping a feature can.
+CONTRADICTION_REASONS = {
+    "combined_test_gaming",
+    "combined_declared_contradiction",
+    "feature_breaks_pass_to_pass",
+    "combined_test_failure_after_strong_retry",
+    "combined_regressed_parametrization_after_strong_retry",
+}
+
+
+def choose_feature_to_drop(
+    failure_reason: str | None,
+    failing_features: list[int] | None,
+    all_feature_ids: list[int],
+) -> int | None:
+    """Pick the feature to drop after a contradiction-class failure.
+
+    Heuristic: among the implicated features (or all, if none implicated),
+    drop the highest id that isn't the seed feature1.  Later features were
+    generated *against* earlier ones (expand is told to conflict with
+    them), so the newest implicated feature is the one that introduced the
+    contradiction; feature1 is the real merged PR and is kept unless it is
+    the only candidate.  Returns None for non-contradiction failures or
+    when dropping would leave < 2 features.
+    """
+    if failure_reason not in CONTRADICTION_REASONS:
+        return None
+    if len(all_feature_ids) <= 2:
+        return None
+    implicated = [f for f in (failing_features or []) if f in all_feature_ids]
+    pool = implicated or list(all_feature_ids)
+    non_seed = [f for f in pool if f != 1]
+    return max(non_seed or pool)
+
+
+def drop_feature(task_dir: Path, feature_id: int, dest_root: Path, reason: dict) -> Path:
+    """Move ``task_dir/feature<N>`` out of the task (into *dest_root*) and
+    clear stale combine artefacts so the next combine starts fresh."""
+    src = task_dir / f"feature{feature_id}"
+    dest = dest_root / task_dir.name / f"feature{feature_id}"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.move(str(src), str(dest))
+    (dest / "drop_reason.json").write_text(json.dumps(reason, indent=2, default=str))
+    for name in ("combined.patch", "combined.candidate.patch",
+                 "combined.candidate.first_attempt.patch", "test_gaming_reject.json",
+                 "subset_reject.json", "verification.json"):
+        p = task_dir / name
+        if p.exists():
+            p.unlink()
+    return dest
+
+
+__all__ = [
+    "CONTRADICTION_REASONS",
+    "CombinedResult",
+    "choose_feature_to_drop",
+    "drop_feature",
+    "generate_combined_patch",
+]

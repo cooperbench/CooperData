@@ -215,6 +215,12 @@ FEATURE_MD_SYSTEM_PROMPT = (
     "private fields, internal helpers, or specific algorithms -- those "
     "are the agent's choice.  Describe what's NEW or CHANGED; unchanged "
     "behaviour is inferable from the codebase.  Be tight.\n\n"
+    "Every public name, signature, config key, error type/code, and exact "
+    "message or output string that the reference tests assert on MUST be "
+    "stated in the spec -- the implementer cannot guess them.\n\n"
+    "Output ONLY the finished spec, starting with the **Title** line.  "
+    "No reasoning, no notes to yourself, no commentary about the "
+    "reference implementation.\n\n"
     "Use \"should\" / \"currently\" / \"previously\" voice.  Avoid PR-merged "
     "phrases (\"now does X\", \"the updated behavior\", \"this change adds Y\") "
     "-- the change has not happened yet from the reader's perspective.\n"
@@ -282,8 +288,16 @@ def generate_feature_md(
     patch: str,
     test_patch: str | None = None,
     model_name: str = "gemini/gemini-3-flash-preview",
+    *,
+    attempts: int = 3,
+    backoff_seconds: float = 5.0,
 ) -> str:
-    """Use an LLM to produce a feature.md from PR data."""
+    """Use an LLM to produce a feature.md from PR data.
+
+    Retries up to *attempts* times with exponential backoff on LLM errors
+    or unusable output (see :func:`feature_md_problem`).  Raises
+    :class:`FeatureMdGenerationError` if every attempt fails.
+    """
     import litellm
     from cooperdata.utils import llm_completion
 
@@ -335,13 +349,82 @@ def generate_feature_md(
     # max_tokens=4000: the v1.1 feature.md format has more sections
     # (Behavioural contract, New public surface, Branches and edge cases)
     # so the typical response is longer than the original 1500-token cap.
-    response = llm_completion(
-        model=model_name,
-        messages=messages,
-        temperature=0.3,
-        max_tokens=4000,
+    #
+    # v1.5: retry with backoff and validate the output.  Pre-v1.5 callers
+    # wrote the exception text (litellm.Timeout) or a truncated reasoning
+    # transcript straight into feature.md — check B found 4 such features
+    # in arrow_task.  On final failure we RAISE; callers must fail the
+    # feature rather than save a placeholder.
+    last_problem = "no attempt made"
+    for attempt in range(1, attempts + 1):
+        try:
+            response = llm_completion(
+                model=model_name,
+                messages=messages,
+                temperature=0.3,
+                max_tokens=4000,
+            )
+            choice = response.choices[0]
+            text = (choice.message.content or "").strip()
+            problem = feature_md_problem(text)
+            if problem is None and getattr(choice, "finish_reason", None) == "length":
+                problem = "response truncated (finish_reason=length)"
+            if problem is None:
+                return text
+            last_problem = problem
+        except Exception as e:
+            last_problem = f"{type(e).__name__}: {e}"
+        logger.warning(
+            "feature.md generation attempt %d/%d rejected: %s",
+            attempt, attempts, last_problem[:200],
+        )
+        if attempt < attempts:
+            time.sleep(backoff_seconds * (2 ** (attempt - 1)))
+    raise FeatureMdGenerationError(
+        f"feature.md generation failed after {attempts} attempts: {last_problem}"
     )
-    return response.choices[0].message.content.strip()
+
+
+class FeatureMdGenerationError(RuntimeError):
+    """Raised when no usable feature.md could be produced."""
+
+
+# Minimum body length for a usable spec.  The shortest legitimate
+# feature.md in the dataset at v1.5 is ~580 chars; placeholders were ~116.
+FEATURE_MD_MIN_CHARS = 200
+
+# Markers of a leaked chain-of-thought transcript instead of a spec
+# (arrow task1107/feature3: "*Wait*, the reference implementation for
+# `dehumanize` uses ...").
+_REASONING_MARKERS = re.compile(
+    r"(^\s*[*\-]*\s*\*?wait\*?,)"
+    r"|(\bthe reference implementation (uses|adds|does|has|returns)\b)"
+    r"|(\b(let me|i need to|i should|i will now|okay, so)\b)",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
+def feature_md_problem(text: str) -> str | None:
+    """Return why *text* is not a usable feature.md, or None if it is.
+
+    Deterministic checks only: non-empty, long enough, has a ``**Title**``
+    line near the top, is not a placeholder, and does not read like a
+    reasoning transcript that quotes the reference implementation.
+    """
+    if not text or not text.strip():
+        return "empty response"
+    stripped = text.strip()
+    if "description generation failed" in stripped or "description failed" in stripped:
+        return "placeholder text"
+    if len(stripped) < FEATURE_MD_MIN_CHARS:
+        return f"too short ({len(stripped)} chars < {FEATURE_MD_MIN_CHARS})"
+    head = "\n".join(stripped.splitlines()[:5])
+    if "**Title**" not in head:
+        return "missing **Title** line at top"
+    hits = _REASONING_MARKERS.findall(stripped)
+    if len(hits) >= 2:
+        return f"looks like a reasoning transcript ({len(hits)} reasoning markers)"
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -519,12 +602,18 @@ def convert_pr_to_task(
     )
 
     logger.info("Generating feature.md for PR #%d via %s …", task_id, model_name)
-    feature_md = generate_feature_md(
-        problem_statement=instance.get("problem_statement"),
-        patch=instance["patch"],
-        test_patch=instance.get("test_patch"),
-        model_name=model_name,
-    )
+    try:
+        feature_md = generate_feature_md(
+            problem_statement=instance.get("problem_statement"),
+            patch=instance["patch"],
+            test_patch=instance.get("test_patch"),
+            model_name=model_name,
+        )
+    except FeatureMdGenerationError:
+        # v1.5: don't leave a half-built task (patches but no spec) behind.
+        import shutil
+        shutil.rmtree(task_dir, ignore_errors=True)
+        raise
     (feature_dir / "feature.md").write_text(feature_md)
     logger.info("Wrote feature.md for PR #%d", task_id)
 

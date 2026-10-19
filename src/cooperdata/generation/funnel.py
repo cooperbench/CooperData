@@ -12,7 +12,9 @@ Failure classes (post-v1.3) sourced from PIPELINE.md:
   Stage 4 generate: ok | timeout | controller_error | <2 features (pruned)
   Stage 5 combine: ok | combined_collection_error | combined_test_failure |
                    combined_regressed_parametrization | combined_breaks_base_suite |
-                   some_feature_invalid | agent_exception | *_after_strong_retry
+                   some_feature_invalid | agent_exception | *_after_strong_retry |
+                   (v1.5) combined_test_gaming | combined_declared_contradiction |
+                   feature_breaks_pass_to_pass  (+ per-task dropped_features)
 
 Usage::
 

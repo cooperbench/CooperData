@@ -120,6 +120,9 @@ class ControllerConfig:
     resolve_cost_limit: float = 0.50
     resolve_step_limit: int = 50
     timeout: int = 600
+    # v1.5: full-suite pass-to-pass gate on every candidate in expand /
+    # decompose.  Mirrors the pipeline's --no-full-suite-check flag.
+    check_pass_to_pass: bool = True
 
 
 # ---------------------------------------------------------------------------
@@ -455,15 +458,31 @@ A pair is TRIVIALLY COORDINATING when:
 - The features are nearly identical or affect completely disjoint logic \
 despite conflicting on superficial lines
 
+A pair is INVALID (never "rich") when NO merged tree can satisfy both test \
+suites -- the features CONTRADICT rather than overlap.  Typical signs:
+- Both features require DIFFERENT values for the same thing: the same \
+registry key mapped to different codes (one test asserts \
+CODES['X'] == 'F543', the other == 'F545'), the same input formatted to \
+different strings, the same identifier resolved to different targets
+- One feature's tests assert behaviour the other feature's tests assert \
+must NOT happen, on the same input
+Conflicts must be COORDINABLE to count: duplicate declarations, both \
+features editing the same function, both adding entries / parameters / \
+branches to the same structure, overlapping refactors are all fine (and \
+can be rich).  Contradictory required values are not -- the only way to \
+pass both suites is to game the tests (e.g. a str subclass whose __eq__ \
+matches both literals), which the pipeline rejects.  Never suggest \
+generating more pairs like an INVALID one.
+
 For each conflicting pair (both verified and unverified), assess based on \
 the patches whether the pair would likely encourage rich or trivial \
-coordination.  If solvability is not yet checked, still assess based on \
-the patch content.
+coordination, or is invalid.  If solvability is not yet checked, still \
+assess based on the patch content.
 
 Respond with JSON:
 {
   "pair_assessments": [
-    {"f1": <id>, "f2": <id>, "verdict": "rich"|"trivial", "justification": "<1 sentence>"}
+    {"f1": <id>, "f2": <id>, "verdict": "rich"|"trivial"|"invalid", "justification": "<1 sentence>"}
   ],
   "overall": "<1-2 sentence summary>",
   "suggestion": "<what to do next: expand, stop, or target specific areas>"
@@ -571,6 +590,11 @@ A feature pair is a valid datapoint ONLY when:
 2. Their patches produce git merge conflicts (naive merge fails)
 3. The conflicts require an MSA (mini-swe-agent) to resolve -- i.e., \
 a simple union merge does NOT produce passing tests
+4. The conflicts are COORDINABLE: some honest merged implementation \
+passes BOTH test suites.  Features that demand different values for the \
+same thing (different codes for the same key, different output for the \
+same input) are CONTRADICTORY, not hard -- they are invalid datapoints, \
+Stage 5 will drop one of them, and the budget spent on them is wasted.
 
 Pairs where union merge automatically passes both tests are "trivially \
 solvable" and are NOT counted as datapoints.  The entanglement graph will \
@@ -613,7 +637,13 @@ signal that the generation hints need to target deeper code overlap.  \
 If the same pattern repeats, try a different approach or consider stopping.
 - Use the hints parameter to guide generation agents toward specific \
 functions, classes, or data structures that existing features modify.  \
-This is the primary lever for producing hard conflicts.
+This is the primary lever for producing hard conflicts.  Hints must ask \
+for OVERLAPPING work (extend the same function / table / signature), \
+never for a feature that changes or re-assigns a value an existing \
+feature's tests pin (do not write "assign a different code than feature \
+2" or "likely conflicting with feature 2's value").
+- If assess_quality marks a pair "invalid", treat it as a defect, not a \
+success: do not ask for more features like it.
 - Use assess_quality periodically (e.g. after every 2-3 accepted features) \
 to gauge whether the current pairs are substantive.
 - Quality over quantity.  Do not generate features just to hit a count \
@@ -760,6 +790,7 @@ def _execute_tool(
             step_limit=config.expand_step_limit,
             timeout=config.timeout,
             hints=tool_args.get("hints"),
+            check_pass_to_pass=config.check_pass_to_pass,
         )
         record.cost = result.agent_cost
 
@@ -781,6 +812,8 @@ def _execute_tool(
             details = []
             if result.error:
                 details.append(result.error)
+            if result.failure_detail:
+                details.append(result.failure_detail)
             if result.conflicts:
                 details.append(f"Conflicts with: {result.conflicts}")
             if result.failure_reason in ("ext_no_conflicts", "ext_missing_conflicts"):
@@ -812,6 +845,7 @@ def _execute_tool(
             step_limit=config.decompose_step_limit,
             timeout=config.timeout,
             hints=tool_args.get("hints"),
+            check_pass_to_pass=config.check_pass_to_pass,
         )
         record.cost = result.total_agent_cost
         record.attempted_sub_features = (
@@ -848,6 +882,7 @@ def _execute_tool(
                 if not sf.success:
                     details.append(
                         f"Sub-feature {i + 1}: {sf.failure_reason or 'unknown'}"
+                        + (f" ({sf.failure_detail})" if sf.failure_detail else "")
                     )
             record.failure_detail = " | ".join(details) if details else None
 

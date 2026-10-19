@@ -577,6 +577,7 @@ def stage_generate(run_dir: Path, config: dict) -> dict:
         decompose_cost_limit=config.get("decompose_cost_limit", 0.50),
         resolve_cost_limit=config.get("resolve_cost_limit", 0.50),
         timeout=config.get("timeout", 600),
+        check_pass_to_pass=config.get("check_full_suite", True),
     )
 
     results = []
@@ -668,7 +669,12 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
     at least two ``featureN/`` subdirectories (i.e. survived pruning), runs
     the combined-patch agent, and writes the verified patch to disk.
     """
-    from cooperdata.generation.generate.combined import generate_combined_patch
+    from cooperdata.generation.generate.combined import (
+        CONTRADICTION_REASONS,
+        choose_feature_to_drop,
+        drop_feature,
+        generate_combined_patch,
+    )
 
     stage_dir = run_dir / "stage5_combine"
     stage_dir.mkdir(parents=True, exist_ok=True)
@@ -707,6 +713,66 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
         len(task_dirs), repo_name, model, concurrency,
     )
 
+    max_feature_drops = config.get("max_feature_drops", 2)
+    drop_root = stage_dir / "dropped_features"
+
+    def _attempt(td: Path, task_id: int, traj_dir: Path):
+        """One combine attempt: base model, then strong-model retry."""
+        r = generate_combined_patch(
+            td, repo_name, task_id,
+            model_name=model,
+            cost_limit=cost_limit,
+            step_limit=step_limit,
+            timeout=timeout,
+            traj_dir=traj_dir,
+            check_full_suite=check_full_suite,
+        )
+        # Strong-model retry — only on failures a smarter model can plausibly
+        # fix. Collection errors (import / compile failures in combined.patch)
+        # and "some_feature_invalid" (an individual feature is broken) are
+        # not model-quality bugs and would just burn 3× cost. See v1.3
+        # typeguard cons #3.  v1.5: test gaming / a declared contradiction /
+        # a feature breaking pass-to-pass are NOT retried either — they are
+        # evidence the feature set itself is unsatisfiable (see below).
+        RETRYABLE_REASONS = {
+            "combined_test_failure",
+            "combined_regressed_parametrization",
+            # Pre-v1.3 generic reason; treat as test failure for retry purposes.
+            "verification_failed",
+        }
+        if (
+            not r.verified
+            and strong_model
+            and strong_model != model
+            and r.failure_reason in RETRYABLE_REASONS
+        ):
+            candidate = td / "combined.candidate.patch"
+            if candidate.exists():
+                # Save first attempt for audit before overwriting
+                candidate.rename(td / "combined.candidate.first_attempt.patch")
+            logger.info(
+                "task%d: %s failed (reason=%s), retrying with %s (cost=%sx) …",
+                task_id, model, r.failure_reason, strong_model,
+                int(cost_limit * 3 / cost_limit) if cost_limit else "n/a",
+            )
+            first_cost = r.agent_cost
+            r = generate_combined_patch(
+                td, repo_name, task_id,
+                model_name=strong_model,
+                cost_limit=cost_limit * 3,
+                step_limit=step_limit,
+                timeout=timeout,
+                traj_dir=traj_dir / "strong_model_retry",
+                check_full_suite=check_full_suite,
+            )
+            # Surface that we retried + cumulative cost for the per-task entry.
+            r.agent_cost += first_cost
+            r.failure_reason = (
+                None if r.verified
+                else f"{r.failure_reason}_after_strong_retry"
+            )
+        return r
+
     def _run_one(td: Path) -> dict:
         try:
             task_id = int(td.name.removeprefix("task"))
@@ -714,65 +780,54 @@ def stage_combine(run_dir: Path, config: dict) -> dict:
             return {"task_id": -1, "verified": False,
                     "failure_reason": "bad_task_dir", "task_dir": str(td)}
         try:
-            traj_dir = stage_dir / f"task{task_id}" / "agent_artifacts"
-            r = generate_combined_patch(
-                td, repo_name, task_id,
-                model_name=model,
-                cost_limit=cost_limit,
-                step_limit=step_limit,
-                timeout=timeout,
-                traj_dir=traj_dir,
-                check_full_suite=check_full_suite,
-            )
-            # Strong-model retry — only on failures a smarter model can plausibly
-            # fix. Collection errors (import / compile failures in combined.patch)
-            # and "some_feature_invalid" (an individual feature is broken) are
-            # not model-quality bugs and would just burn 3× cost. See v1.3
-            # typeguard cons #3.
-            RETRYABLE_REASONS = {
-                "combined_test_failure",
-                "combined_regressed_parametrization",
-                # Pre-v1.3 generic reason; treat as test failure for retry purposes.
-                "verification_failed",
-            }
-            if (
-                not r.verified
-                and strong_model
-                and strong_model != model
-                and r.failure_reason in RETRYABLE_REASONS
-            ):
-                candidate = td / "combined.candidate.patch"
-                if candidate.exists():
-                    # Save first attempt for audit before overwriting
-                    candidate.rename(td / "combined.candidate.first_attempt.patch")
-                logger.info(
-                    "task%d: %s failed (reason=%s), retrying with %s (cost=%sx) …",
-                    task_id, model, r.failure_reason, strong_model,
-                    int(cost_limit * 3 / cost_limit) if cost_limit else "n/a",
+            traj_root = stage_dir / f"task{task_id}" / "agent_artifacts"
+            total_cost = 0.0
+            dropped: list[dict] = []
+            # v1.5: a combine failure that indicates the features contradict
+            # each other (test gaming, declared contradiction, still failing
+            # after the strong retry) or a feature that breaks pass-to-pass
+            # drops the offending feature and re-combines the rest, instead
+            # of discarding the whole task or shipping a hacked combined.patch.
+            while True:
+                traj_dir = traj_root if not dropped else traj_root / f"after_drop_{len(dropped)}"
+                r = _attempt(td, task_id, traj_dir)
+                total_cost += r.agent_cost
+                if r.verified or len(dropped) >= max_feature_drops:
+                    break
+                fids = sorted(
+                    int(p.name.removeprefix("feature")) for p in td.iterdir()
+                    if p.is_dir() and p.name.startswith("feature")
+                    and p.name.removeprefix("feature").isdigit()
                 )
-                first_cost = r.agent_cost
-                r = generate_combined_patch(
-                    td, repo_name, task_id,
-                    model_name=strong_model,
-                    cost_limit=cost_limit * 3,
-                    step_limit=step_limit,
-                    timeout=timeout,
-                    traj_dir=traj_dir / "strong_model_retry",
-                    check_full_suite=check_full_suite,
+                base_reason = (r.failure_reason or "").removesuffix("_after_strong_retry")
+                victim = choose_feature_to_drop(
+                    r.failure_reason if r.failure_reason in CONTRADICTION_REASONS else base_reason,
+                    r.failing_features, fids,
                 )
-                # Surface that we retried + cumulative cost for the per-task entry.
-                r.agent_cost += first_cost
-                r.failure_reason = (
-                    None if r.verified
-                    else f"{r.failure_reason}_after_strong_retry"
+                if victim is None:
+                    break
+                info = {
+                    "feature_id": victim,
+                    "failure_reason": r.failure_reason,
+                    "failing_features": r.failing_features,
+                    "gaming_hits": r.gaming_hits,
+                    "declared_contradiction": r.declared_contradiction,
+                }
+                drop_feature(td, victim, drop_root, info)
+                dropped.append(info)
+                logger.warning(
+                    "task%d: dropped feature%d (%s); re-combining %d remaining feature(s) …",
+                    task_id, victim, r.failure_reason, len(fids) - 1,
                 )
             entry = {
                 "task_id": task_id,
                 "verified": r.verified,
                 "bytes": r.bytes,
-                "agent_cost": r.agent_cost,
+                "agent_cost": total_cost,
                 "failure_reason": r.failure_reason,
                 "failing_features": r.failing_features,
+                "gaming_hits": r.gaming_hits,
+                "dropped_features": dropped,
             }
         except Exception as e:
             logger.exception("Combined stage failed for task %d", task_id)
@@ -1015,13 +1070,22 @@ def main() -> None:
                              "leaving the retry path dormant. "
                              "Pass an empty string to disable retry entirely.")
     parser.add_argument("--no-full-suite-check", action="store_true",
-                        help="Skip the post-combine full-suite backward-compat "
-                             "check. By default, after combined.patch passes "
-                             "per-feature verification, the pipeline runs the "
-                             "unfiltered test command twice (baseline + with "
-                             "combined.patch) and demotes the task if any "
-                             "previously-passing test now fails. Disable for "
-                             "repos with very slow test suites.")
+                        help="Skip the full-suite backward-compat checks. By "
+                             "default the pipeline runs the unfiltered test "
+                             "command on the base (once per task, cached) and "
+                             "again with each candidate feature (Stage 4 + "
+                             "Stage 5 pass-to-pass on gold, v1.5) and with "
+                             "combined.patch; any previously-passing test that "
+                             "now fails (outside the feature's expected_tests) "
+                             "rejects the feature / demotes the task. Disable "
+                             "for repos with very slow test suites (the "
+                             "touched-test-files pass-to-pass check still runs).")
+    parser.add_argument("--max-feature-drops", type=int, default=2,
+                        help="Stage 5 (v1.5): max features to drop per task when "
+                             "combine shows the feature set is contradictory "
+                             "(test gaming, declared contradiction, failure after "
+                             "strong retry, feature breaks pass-to-pass). 0 = "
+                             "never drop.")
     parser.add_argument("--baseline-trials", type=int, default=3,
                         help="pass@N trials per setting in stage validate.")
     parser.add_argument("--baseline-timeout", type=int, default=1800,
@@ -1159,6 +1223,7 @@ def main() -> None:
         "concurrency": args.concurrency,
         "timeout": args.timeout,
         "check_full_suite": not args.no_full_suite_check,
+        "max_feature_drops": args.max_feature_drops,
         "target_candidates": args.target_candidates,
         "seed_top_n": args.seed_top_n,
         "skip_rank": args.skip_rank,

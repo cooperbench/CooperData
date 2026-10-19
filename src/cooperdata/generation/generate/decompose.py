@@ -43,6 +43,8 @@ from cooperdata.generation.generate.expand import (
     _extract_patches_from_container,
     _LoggingAgent,
     _test_file_regex,
+    pass_to_pass_failure,
+    private_ref_failure,
 )
 from cooperdata.generation.ingest.onboard import generate_feature_md
 from cooperdata.generation.validate.validator import _get_existing_feature_ids
@@ -468,6 +470,12 @@ Your tests must satisfy ALL of:
    differs.
 5. **Edge / error paths.** For every new branch you add: one test that
    hits it and asserts on its observable effect.
+6. **Public surface only.** Every public name, signature, config key,
+   error type and exact message/string a test pins will be stated in
+   feature.md. NEVER assert on, call, import, or monkeypatch a
+   `_`-prefixed (private) helper, attribute or constant that YOUR
+   feature.patch introduces -- the implementer picks their own private
+   names. (validate_feature.sh rejects this.)
 
 Allowed and encouraged:
 - Adding cases to existing table-driven tests.
@@ -479,6 +487,12 @@ Forbidden:
   assertions, wrapper-shim tests.
 - Deleting existing tests, stripping license headers, whole-file
   rewriting test files.
+- Asserting on / patching private (`_`-prefixed) names your sub-feature adds.
+- Contradicting an existing feature: requiring a different value, name,
+  code or message for something an existing feature's tests already pin.
+  There must be ONE merged implementation that passes your tests AND every
+  existing feature's tests. Overlapping edits are good; contradictory
+  required values are not.
 
 Declaring which tests to grade:
 - Before running validate_feature.sh, write `/patches/expected_tests.txt`
@@ -515,6 +529,7 @@ def decompose_feature(
     timeout: int = 600,
     skip_heuristic: bool = False,
     hints: str | None = None,
+    check_pass_to_pass: bool = True,
 ) -> DecompositionResult:
     """Decompose an existing feature into multiple sub-features.
 
@@ -746,6 +761,15 @@ def decompose_feature(
             except Exception:
                 logger.warning("Could not save trajectory", exc_info=True)
 
+        # -- Deterministic test-contract lint (v1.5) -------------------------
+        priv = private_ref_failure(sf_feature_patch, sf_tests_patch)
+        if priv:
+            sf_result.failure_reason = "tests_pin_private_names"
+            sf_result.failure_detail = priv
+            logger.info("Sub-feature REJECTED: %s", priv)
+            result.sub_feature_results.append(sf_result)
+            continue
+
         # -- External verification: tests ------------------------------------
         logger.info("External verification: check_tests …")
         t = check_tests(
@@ -798,6 +822,23 @@ def decompose_feature(
                 len(existing_ids),
             )
 
+        # -- Pass-to-pass on the full suite (v1.5) ---------------------------
+        if check_pass_to_pass:
+            logger.info("External verification: pass-to-pass (full suite) …")
+            p2p_fail, p2p_report = pass_to_pass_failure(
+                repo_name, task_id, sf_feature_patch, sf_tests_patch,
+                sf_expected_tests_txt, timeout=timeout,
+            )
+            (sf_out / "pass_to_pass.json").write_text(
+                json.dumps(p2p_report, indent=2, default=str)
+            )
+            if p2p_fail:
+                sf_result.failure_reason = "ext_breaks_pass_to_pass"
+                sf_result.failure_detail = p2p_fail
+                logger.info("Sub-feature REJECTED: %s", p2p_fail)
+                result.sub_feature_results.append(sf_result)
+                continue
+
         # -- Generate feature.md ---------------------------------------------
         logger.info("Generating feature.md …")
         try:
@@ -808,8 +849,12 @@ def decompose_feature(
                 model_name=model_name,
             )
         except Exception as e:
-            logger.warning("feature.md generation failed: %s", e)
-            sf_result.feature_md = f"(auto-generated -- description failed: {e})"
+            # v1.5: never save a placeholder / reasoning transcript as the spec.
+            logger.warning("feature.md generation failed (%s); rejecting sub-feature", e)
+            sf_result.error = str(e)
+            sf_result.failure_reason = "feature_md_generation_failed"
+            result.sub_feature_results.append(sf_result)
+            continue
 
         # -- Save to dataset directory ---------------------------------------
         sf_result.feature_id = fid_for_this
@@ -898,6 +943,18 @@ def decompose_feature(
                 final_total = critic_report.claims_total
         except Exception:
             logger.warning("test-rigor critic step crashed (non-fatal)", exc_info=True)
+
+        # Refinement may have added tests; re-lint the final tests.patch (v1.5).
+        priv = private_ref_failure(sf_feature_patch, sf_tests_patch)
+        if priv:
+            logger.warning("Sub-feature %d (feature%d) REJECTED: %s",
+                           sf_idx + 1, fid_for_this, priv)
+            if feature_dir.exists():
+                shutil.rmtree(feature_dir)
+            sf_result.failure_reason = "tests_pin_private_names"
+            sf_result.failure_detail = priv
+            result.sub_feature_results.append(sf_result)
+            continue
 
         # Final acceptance gate: reject sub-features whose tests still don't
         # pin the spec after refinement.
