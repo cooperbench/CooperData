@@ -1,9 +1,0 @@
-{
-  "claims": [],
-  "claims_total": 0,
-  "claims_pinned": 0,
-  "claims_unpinned": 0,
-  "cost": 0.0,
-  "model": "gemini/gemini-3-flash-preview",
-  "error": "llm_call_failed: litellm.Timeout: Connection timed out after None seconds."
-}

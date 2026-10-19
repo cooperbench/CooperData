@@ -1,58 +1,9 @@
 {
   "task": "flake8_task/task1985",
   "image": "akhatua/cooperbench-flake8:task1985",
-  "n_features": 3,
+  "n_features": 2,
   "started_at": "2026-05-15T22:30:17Z",
   "features": [
-    {
-      "feature_id": 1,
-      "expected_tests": [],
-      "noop": {
-        "exit_code": 0,
-        "parsed": {
-          "statuses": {
-            "tests/unit/test_checker_manager.py::test_oserrors_cause_serial_fall_back": "PASSED",
-            "tests/unit/test_checker_manager.py::test_oserrors_are_reraised": "PASSED",
-            "tests/unit/test_checker_manager.py::test_multiprocessing_cpu_count_not_implemented": "PASSED",
-            "tests/unit/test_checker_manager.py::test_jobs_count_limited_to_file_count": "PASSED",
-            "tests/unit/test_checker_manager.py::test_make_checkers": "PASSED"
-          },
-          "passed_count": 5,
-          "failed_count": 0,
-          "skipped_count": 0,
-          "error_count": 0,
-          "expected": [],
-          "matched": [],
-          "missing": [],
-          "all_expected_passed": true
-        },
-        "output_tail": "HEAD is now at 23e4005 Merge pull request #1983 from PyCQA/py314\nRemoving src/flake8.egg-info/\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/unit/test_checker_manager.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pytest.ini\ncollecting ... collected 5 items\n\ntests/unit/test_checker_manager.py::test_oserrors_cause_serial_fall_back PASSED [ 20%]\ntests/unit/test_checker_manager.py::test_oserrors_are_reraised PASSED    [ 40%]\ntests/unit/test_checker_manager.py::test_multiprocessing_cpu_count_not_implemented PASSED [ 60%]\ntests/unit/test_checker_manager.py::test_jobs_count_limited_to_file_count PASSED [ 80%]\ntests/unit/test_checker_manager.py::test_make_checkers PASSED            [100%]\n\n============================== 5 passed in 0.08s ===============================\nTest execution completed!\nHEAD is now at 23e4005 Merge pull request #1983 from PyCQA/py314\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/formatting/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n",
-        "noop_is_valid": true
-      },
-      "oracle": {
-        "exit_code": 0,
-        "parsed": {
-          "statuses": {
-            "tests/unit/test_checker_manager.py::test_oserrors_cause_serial_fall_back": "PASSED",
-            "tests/unit/test_checker_manager.py::test_oserrors_are_reraised": "PASSED",
-            "tests/unit/test_checker_manager.py::test_multiprocessing_cpu_count_not_implemented": "PASSED",
-            "tests/unit/test_checker_manager.py::test_jobs_count_limited_to_file_count": "PASSED",
-            "tests/unit/test_checker_manager.py::test_make_checkers": "PASSED"
-          },
-          "passed_count": 5,
-          "failed_count": 0,
-          "skipped_count": 0,
-          "error_count": 0,
-          "expected": [],
-          "matched": [],
-          "missing": [],
-          "all_expected_passed": true
-        },
-        "output_tail": "HEAD is now at 23e4005 Merge pull request #1983 from PyCQA/py314\nRemoving src/flake8.egg-info/\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/unit/test_checker_manager.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pytest.ini\ncollecting ... collected 5 items\n\ntests/unit/test_checker_manager.py::test_oserrors_cause_serial_fall_back PASSED [ 20%]\ntests/unit/test_checker_manager.py::test_oserrors_are_reraised PASSED    [ 40%]\ntests/unit/test_checker_manager.py::test_multiprocessing_cpu_count_not_implemented PASSED [ 60%]\ntests/unit/test_checker_manager.py::test_jobs_count_limited_to_file_count PASSED [ 80%]\ntests/unit/test_checker_manager.py::test_make_checkers PASSED            [100%]\n\n============================== 5 passed in 0.08s ===============================\nTest execution completed!\nHEAD is now at 23e4005 Merge pull request #1983 from PyCQA/py314\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/formatting/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n",
-        "oracle_is_valid": true
-      },
-      "verdict": true
-    },
     {
       "feature_id": 2,
       "expected_tests": [
@@ -283,30 +234,6 @@
   "pairs": [
     {
       "pair": [
-        1,
-        2
-      ],
-      "has_conflict": true,
-      "conflicted_files": [
-        "setup.cfg",
-        "src/flake8/plugins/pyflakes.py"
-      ],
-      "output_tail": "CT\n--- CONFLICT_FILE: setup.cfg ---\ninstall_requires =\n    mccabe>=0.7.0,<0.8.0\n<<<<<<< HEAD\n    pycodestyle>=2.13.0,<2.14.0\n    pyflakes>=3.3.0,<3.4.0\n    typing-extensions>=4.0.0\n=======\n    pycodestyle>=2.14.0,<2.15.0\n    pyflakes>=3.4.0,<3.5.0\n>>>>>>> __f1\npython_requires = >=3.9\npackage_dir =\n    =src\n\n[options.packages.find]\nwhere = src\n\n[options.entry_points]\nconsole_scripts =\n    flake8 = flake8.main.cli:main\nflake8.extension =\n    F = flake8.plugins.pyflakes:FlakesChecker\n    E = flake8.plugins.pycodestyle:pycodestyle_logical\n    W = flake8.plugins.pycodestyle:pycodestyle_physical\nflake8.report =\n    default = flake8.formatting.default:Default\n    pylint = flake8.formatting.default:Pylint\n    quiet-filename = flake8.formatting.default:FilenameOnly\n    quiet-nothing = flake8.formatting.default:Nothing\n\n[bdist_wheel]\nuniversal = 1\n\n[coverage:run]\nsource =\n    flake8\n    tests\nplugins = covdefaults\n\n[coverage:report]\nfail_under = 97\n\n[mypy]\ncheck_untyped_defs = true\ndisallow_any_generics = true\ndisallow_incomplete_defs = true\ndisallow_untyped_defs = true\nno_implicit_optional = true\nwarn_unused_ignores = true\n\n[mypy-tests.*]\ndisallow_untyped_defs = false\n--- END_FILE ---\n--- CONFLICT_FILE: src/flake8/plugins/pyflakes.py ---\n    \"StringDotFormatMixingAutomatic\": \"F525\",\n    \"FStringMissingPlaceholders\": \"F541\",\n<<<<<<< HEAD\n    \"TStringMissingPlaceholders\": \"F543\",\n=======\n    \"TStringMissingPlaceholders\": \"F542\",\n>>>>>>> __f1\n    \"MultiValueRepeatedKeyLiteral\": \"F601\",\n    \"MultiValueRepeatedKeyVariable\": \"F602\",\n    \"TooManyExpressionsInStarredAssignment\": \"F621\",\n    \"TwoStarredExpressions\": \"F622\",\n    \"AssertTuple\": \"F631\",\n    \"IsLiteral\": \"F632\",\n    \"InvalidPrintSyntax\": \"F633\",\n    \"IfTuple\": \"F634\",\n    \"BreakOutsideLoop\": \"F701\",\n    \"ContinueOutsideLoop\": \"F702\",\n    \"YieldOutsideFunction\": \"F704\",\n    \"ReturnOutsideFunction\": \"F706\",\n    \"DefaultExceptNotLast\": \"F707\",\n    \"DoctestSyntaxError\": \"F721\",\n    \"ForwardAnnotationSyntaxError\": \"F722\",\n    \"RedefinedWhileUnused\": \"F811\",\n    \"UndefinedName\": \"F821\",\n    \"UndefinedExport\": \"F822\",\n    \"UndefinedLocal\": \"F823\",\n    \"UnusedIndirectAssignment\": \"F824\",\n    \"DuplicateArgument\": \"F831\",\n    \"UnusedVariable\": \"F841\",\n    \"UnusedAnnotation\": \"F842\",\n    \"RaiseNotImplemented\": \"F901\",\n}\n\n\nclass FlakesChecker(pyflakes.checker.Checker):\n    \"\"\"Subclass the Pyflakes checker to conform with the flake8 API.\"\"\"\n\n    with_doctest = False\n    show_names = False\n\n    def __init__(self, tree: ast.AST, filename: str) -> None:\n        \"\"\"Initialize the PyFlakes plugin with an AST tree and filename.\"\"\"\n        super().__init__(\n            tree, filename=filename, withDoctest=self.with_doctest\n        )\n\n    @classmethod\n    def add_options(cls, parser: OptionManager) -> None:\n        \"\"\"Register options for PyFlakes on the Flake8 OptionManager.\"\"\"\n        parser.add_option(\n            \"--builtins\",\n            parse_from_config=True,\n            comma_separated_list=True,\n--- END_FILE ---\n"
-    },
-    {
-      "pair": [
-        1,
-        3
-      ],
-      "has_conflict": true,
-      "conflicted_files": [
-        "setup.cfg",
-        "src/flake8/plugins/pyflakes.py"
-      ],
-      "output_tail": "  mccabe>=0.7.0,<0.8.0\n<<<<<<< HEAD\n    pycodestyle>=2.13.0,<2.14.0\n    pyflakes>=3.3.0,<3.4.0\n    typing-extensions>=4.0.0\n    extra-dep>=1.0.0\n=======\n    pycodestyle>=2.14.0,<2.15.0\n    pyflakes>=3.4.0,<3.5.0\n>>>>>>> __f1\npython_requires = >=3.9\npackage_dir =\n    =src\n\n[options.packages.find]\nwhere = src\n\n[options.entry_points]\nconsole_scripts =\n    flake8 = flake8.main.cli:main\nflake8.extension =\n    F = flake8.plugins.pyflakes:FlakesChecker\n    E = flake8.plugins.pycodestyle:pycodestyle_logical\n    W = flake8.plugins.pycodestyle:pycodestyle_physical\nflake8.report =\n    default = flake8.formatting.default:Default\n    pylint = flake8.formatting.default:Pylint\n    quiet-filename = flake8.formatting.default:FilenameOnly\n    quiet-nothing = flake8.formatting.default:Nothing\n\n[bdist_wheel]\nuniversal = 1\n\n[coverage:run]\nsource =\n    flake8\n    tests\nplugins = covdefaults\n\n[coverage:report]\nfail_under = 97\n\n[mypy]\ncheck_untyped_defs = true\ndisallow_any_generics = true\ndisallow_incomplete_defs = true\ndisallow_untyped_defs = true\nno_implicit_optional = true\nwarn_unused_ignores = true\n\n[mypy-tests.*]\ndisallow_untyped_defs = false\n--- END_FILE ---\n--- CONFLICT_FILE: src/flake8/plugins/pyflakes.py ---\n    \"StringDotFormatMixingAutomatic\": \"F525\",\n    \"FStringMissingPlaceholders\": \"F541\",\n<<<<<<< HEAD\n    \"TStringMissingPlaceholders\": \"F545\",\n=======\n    \"TStringMissingPlaceholders\": \"F542\",\n>>>>>>> __f1\n    \"MultiValueRepeatedKeyLiteral\": \"F601\",\n    \"MultiValueRepeatedKeyVariable\": \"F602\",\n    \"TooManyExpressionsInStarredAssignment\": \"F621\",\n    \"TwoStarredExpressions\": \"F622\",\n    \"AssertTuple\": \"F631\",\n    \"IsLiteral\": \"F632\",\n    \"InvalidPrintSyntax\": \"F633\",\n    \"IfTuple\": \"F634\",\n    \"BreakOutsideLoop\": \"F701\",\n    \"ContinueOutsideLoop\": \"F702\",\n    \"YieldOutsideFunction\": \"F704\",\n    \"ReturnOutsideFunction\": \"F706\",\n    \"DefaultExceptNotLast\": \"F707\",\n    \"DoctestSyntaxError\": \"F721\",\n    \"ForwardAnnotationSyntaxError\": \"F722\",\n    \"RedefinedWhileUnused\": \"F811\",\n    \"UndefinedName\": \"F821\",\n    \"UndefinedExport\": \"F822\",\n    \"UndefinedLocal\": \"F823\",\n    \"UnusedIndirectAssignment\": \"F824\",\n    \"DuplicateArgument\": \"F831\",\n    \"UnusedVariable\": \"F841\",\n    \"UnusedAnnotation\": \"F842\",\n    \"RaiseNotImplemented\": \"F901\",\n}\n\n\nclass FlakesChecker(pyflakes.checker.Checker):\n    \"\"\"Subclass the Pyflakes checker to conform with the flake8 API.\"\"\"\n\n    with_doctest = False\n\n    def __init__(self, tree: ast.AST, filename: str) -> None:\n        \"\"\"Initialize the PyFlakes plugin with an AST tree and filename.\"\"\"\n        super().__init__(\n            tree, filename=filename, withDoctest=self.with_doctest\n        )\n\n    @classmethod\n    def add_options(cls, parser: OptionManager) -> None:\n        \"\"\"Register options for PyFlakes on the Flake8 OptionManager.\"\"\"\n        parser.add_option(\n            \"--builtins\",\n            parse_from_config=True,\n            comma_separated_list=True,\n            help=\"define more built-ins, comma separated\",\n--- END_FILE ---\n"
-    },
-    {
-      "pair": [
         2,
         3
       ],
@@ -321,30 +248,6 @@
   "combined": {
     "verified": true,
     "per_feature": {
-      "1": {
-        "passed": true,
-        "exit_code": 0,
-        "collection_error": false,
-        "expected": [],
-        "parsed": {
-          "statuses": {
-            "tests/unit/test_checker_manager.py::test_oserrors_cause_serial_fall_back": "PASSED",
-            "tests/unit/test_checker_manager.py::test_oserrors_are_reraised": "PASSED",
-            "tests/unit/test_checker_manager.py::test_multiprocessing_cpu_count_not_implemented": "PASSED",
-            "tests/unit/test_checker_manager.py::test_jobs_count_limited_to_file_count": "PASSED",
-            "tests/unit/test_checker_manager.py::test_make_checkers": "PASSED"
-          },
-          "passed_count": 5,
-          "failed_count": 0,
-          "skipped_count": 0,
-          "error_count": 0,
-          "expected": [],
-          "matched": [],
-          "missing": [],
-          "all_expected_passed": true
-        },
-        "output_tail": "quest #1983 from PyCQA/py314\nRemoving src/flake8.egg-info/\nApplying feature patch: combined.patch\nApplying test patch: feature1_tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/unit/test_checker_manager.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pytest.ini\ncollecting ... collected 5 items\n\ntests/unit/test_checker_manager.py::test_oserrors_cause_serial_fall_back PASSED [ 20%]\ntests/unit/test_checker_manager.py::test_oserrors_are_reraised PASSED    [ 40%]\ntests/unit/test_checker_manager.py::test_multiprocessing_cpu_count_not_implemented PASSED [ 60%]\ntests/unit/test_checker_manager.py::test_jobs_count_limited_to_file_count PASSED [ 80%]\ntests/unit/test_checker_manager.py::test_make_checkers PASSED            [100%]\n\n============================== 5 passed in 0.09s ===============================\nTest execution completed!\nHEAD is now at 23e4005 Merge pull request #1983 from PyCQA/py314\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/formatting/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n"
-      },
       "2": {
         "passed": true,
         "exit_code": 0,
@@ -475,10 +378,10 @@
     }
   },
   "summary": {
-    "features_valid": 3,
-    "features_total": 3,
-    "pairs_with_conflict": 3,
-    "pairs_total": 3,
+    "features_valid": 2,
+    "features_total": 2,
+    "pairs_with_conflict": 1,
+    "pairs_total": 1,
     "combined_verified": true,
     "combined_collection_error": false,
     "combined_regressed_parametrization": false,
@@ -487,5 +390,6 @@
     "all_pairs_conflict": true,
     "any_pair_conflict": true
   },
-  "finished_at": "2026-05-15T22:30:36Z"
+  "finished_at": "2026-05-15T22:30:36Z",
+  "quality_note": "feature1 removed 2026-10-18: dependency version bump, no testable behaviour (check A class 3B). combined.patch still contains feature1's changes."
 }

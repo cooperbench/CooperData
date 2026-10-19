@@ -1,0 +1,1498 @@
+[
+ {
+  "task": "anyhow_task/task436",
+  "feature": 1,
+  "runner": "rust-legacy",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "anyhow_task/task436",
+  "feature": 1,
+  "runner": "rust-legacy",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "arrow_task/task1016",
+  "feature": 2,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_humanize_depth_default']"
+ },
+ {
+  "task": "arrow_task/task1016",
+  "feature": 3,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_precise_humanize_invalid_granularity']"
+ },
+ {
+  "task": "arrow_task/task1035",
+  "feature": 1,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_two_args_datetime_tzinfo']"
+ },
+ {
+  "task": "arrow_task/task1035",
+  "feature": 2,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_get_dict_error', 'test_get_bytes_error', 'test_get_date_invalid_second_arg']"
+ },
+ {
+  "task": "arrow_task/task1035",
+  "feature": 3,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_return_original_default']"
+ },
+ {
+  "task": "arrow_task/task1036",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "arrow_task/task1036",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "arrow_task/task1036",
+  "feature": 2,
+  "runner": "universal",
+  "code": "gold_touches_test_path",
+  "severity": "high",
+  "detail": "feature.patch edits ['new_test.txt']; harness strips these before grading"
+ },
+ {
+  "task": "arrow_task/task1036",
+  "feature": 2,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_utcfromtimestamp']"
+ },
+ {
+  "task": "arrow_task/task1036",
+  "feature": 3,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_get_timestamp_default_utc', 'test_fromtimestamp_default_utc']"
+ },
+ {
+  "task": "arrow_task/task1036",
+  "feature": 5,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_fromtimestamp_fold_default']"
+ },
+ {
+  "task": "arrow_task/task1037",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "arrow_task/task1037",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "arrow_task/task1037",
+  "feature": 2,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_fromtimestamp_both_args_raises']"
+ },
+ {
+  "task": "arrow_task/task1037",
+  "feature": 2,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_utcfromtimestamp']"
+ },
+ {
+  "task": "arrow_task/task1037",
+  "feature": 4,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_fromtimestamp_gaps']"
+ },
+ {
+  "task": "arrow_task/task1046",
+  "feature": 2,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_and_word', 'test_day_names', 'test_get_locale_dv_mv', 'test_month_names', 'test_timeframes']"
+ },
+ {
+  "task": "arrow_task/task1077",
+  "feature": 2,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_no_number_match', 'test_invalid_input']"
+ },
+ {
+  "task": "arrow_task/task1096",
+  "feature": 2,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_and_word', 'test_day_abbreviations', 'test_day_names', 'test_dehumanize_registration', 'test_identifiers', 'test_month_abbreviations', 'test_month_names', 'test_plurals']"
+ },
+ {
+  "task": "arrow_task/task1099",
+  "feature": 1,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_parse_iso']"
+ },
+ {
+  "task": "arrow_task/task1099",
+  "feature": 2,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_gap_1', 'test_gap_2', 'test_parse_str']"
+ },
+ {
+  "task": "arrow_task/task1107",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "arrow_task/task1107",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "arrow_task/task1107",
+  "feature": 2,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_floor_ceil_consistency']"
+ },
+ {
+  "task": "arrow_task/task1107",
+  "feature": 3,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_dehumanize_multiple_different_units']"
+ },
+ {
+  "task": "arrow_task/task1107",
+  "feature": 4,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_now']"
+ },
+ {
+  "task": "arrow_task/task1129",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "arrow_task/task1129",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "arrow_task/task1129",
+  "feature": 2,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "arrow_task/task1131",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "arrow_task/task1131",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "arrow_task/task1131",
+  "feature": 2,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_dehumanize_direction_auto_default']"
+ },
+ {
+  "task": "arrow_task/task1184",
+  "feature": 3,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_gap1_custom_locales_handle_compact', 'test_gap2_greek_compact_all_units', 'test_gap3_greek_month_abbreviations']"
+ },
+ {
+  "task": "arrow_task/task1194",
+  "feature": 1,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_shift_with_imaginary_check']"
+ },
+ {
+  "task": "arrow_task/task1194",
+  "feature": 2,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_shift_fold_default', 'test_range_uses_fold', 'test_span_uses_fold', 'test_dehumanize_uses_fold']"
+ },
+ {
+  "task": "arrow_task/task1194",
+  "feature": 3,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_shift_normalize_default', 'test_range_uses_normalize', 'test_span_uses_normalize', 'test_dehumanize_uses_normalize']"
+ },
+ {
+  "task": "arrow_task/task1201",
+  "feature": 3,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_case_modifiers_escaped']"
+ },
+ {
+  "task": "arrow_task/task1222",
+  "feature": 1,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_span_inclusive_inclusive']"
+ },
+ {
+  "task": "arrow_task/task1222",
+  "feature": 2,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_invalid_frame']"
+ },
+ {
+  "task": "arrow_task/task1222",
+  "feature": 3,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_semester_shift_boundary']"
+ },
+ {
+  "task": "astroid_task/task2927",
+  "feature": 1,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_equality_uninferable_operand', 'test_equality_ambiguous_operand', 'test_equality_fractions']"
+ },
+ {
+  "task": "astroid_task/task2927",
+  "feature": 2,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_identity_constraint_is_not_gap1', 'test_identity_constraint_rhs_gap2', 'test_issubclass_constraint_tuple_gap3', 'test_matches_identical_nodes_gap4']"
+ },
+ {
+  "task": "astroid_task/task2927",
+  "feature": 3,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_membership_constraint_uninferable_container', 'test_membership_constraint_unsupported_container', 'test_membership_constraint_uninferable_element', 'test_membership_constraint_dict_kwargs', 'test_membership_constraint_tuple_set']"
+ },
+ {
+  "task": "astroid_task/task2933",
+  "feature": 2,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_random_choice', 'test_random_choice_empty_sequence', 'test_random_choices_invalid_k', 'test_random_choice_uninferable_sequence']"
+ },
+ {
+  "task": "astroid_task/task2933",
+  "feature": 3,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_random_shuffle_return_none', 'test_random_randrange_one_arg', 'test_random_sample_uses_new_validation']"
+ },
+ {
+  "task": "astroid_task/task2933",
+  "feature": 4,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_random_sample_module', 'test_random_sample_instance', 'test_random_choice_module', 'test_random_choice_instance', 'test_random_shuffle_module', 'test_random_sample_uninferable_sequence', 'test_random_sample_invalid_k']"
+ },
+ {
+  "task": "astroid_task/task2933",
+  "feature": 4,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_gap1_shuffle_returns_none', 'test_gap2_metadata_preservation', 'test_gap3_sample_invalid_k_uninferable', 'test_gap4_set_node_input', 'test_gap5_choices_default_k', 'test_gap6_randrange_non_int_uninferable']"
+ },
+ {
+  "task": "astroid_task/task2937",
+  "feature": 2,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_random_choice_list', 'test_random_choice_string', 'test_random_choices_invalid_k', 'test_random_choice_empty_sequence', 'test_random_sample_large_k']"
+ },
+ {
+  "task": "astroid_task/task2937",
+  "feature": 2,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_random_choice_tuple_set', 'test_random_choices_default_k', 'test_random_choices_tuple_set', 'test_random_sample_tuple_set', 'test_random_uninferable_elements']"
+ },
+ {
+  "task": "astroid_task/task2937",
+  "feature": 4,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_random_uniform_uninferable', 'test_random_uniform_wrong_args']"
+ },
+ {
+  "task": "astroid_task/task2944",
+  "feature": 2,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_formatted_value_conversion_with_uninferable']"
+ },
+ {
+  "task": "astroid_task/task2944",
+  "feature": 3,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_joined_str_non_string_const', 'test_joined_str_uninferable_propagation_limit']"
+ },
+ {
+  "task": "astroid_task/task2944",
+  "feature": 4,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_formattedvalue_uninferable_propagation', 'test_formattedvalue_invalid_format_spec']"
+ },
+ {
+  "task": "avro_task/task574",
+  "feature": 1,
+  "runner": "go-legacy",
+  "code": "gold_touches_test_path",
+  "severity": "high",
+  "detail": "feature.patch edits ['gen/testdata/golden_enum.go']; harness strips these before grading"
+ },
+ {
+  "task": "avro_task/task574",
+  "feature": 1,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "avro_task/task574",
+  "feature": 4,
+  "runner": "go-legacy",
+  "code": "gold_touches_test_path",
+  "severity": "high",
+  "detail": "feature.patch edits ['cmd/avrogen/testdata/enums_test.tmpl']; harness strips these before grading"
+ },
+ {
+  "task": "avro_task/task574",
+  "feature": 4,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "axios_task/task10829",
+  "feature": 5,
+  "runner": "universal",
+  "code": "tests_removed",
+  "severity": "high",
+  "detail": "tests.patch deletes existing tests ['should return buffer from data uri']"
+ },
+ {
+  "task": "axios_task/task10868",
+  "feature": 9,
+  "runner": "universal",
+  "code": "tests_removed",
+  "severity": "high",
+  "detail": "tests.patch deletes existing tests ['should clamp loaded/progress and avoid negative bytes for out-of-order events']"
+ },
+ {
+  "task": "cantools_task/task775",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "cantools_task/task775",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "cantools_task/task775",
+  "feature": 2,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_exclude_regex_none']"
+ },
+ {
+  "task": "cantools_task/task775",
+  "feature": 3,
+  "runner": "pytest-x",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_case_insensitive_default_false', 'test_case_insensitive_flag_registered']"
+ },
+ {
+  "task": "click_task/task3299",
+  "feature": 3,
+  "runner": "pytest-verbose",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_show_default_format_default']"
+ },
+ {
+  "task": "click_task/task3299",
+  "feature": 4,
+  "runner": "pytest-verbose",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_show_default_globally_default', 'test_show_default_globally_disabled_override']"
+ },
+ {
+  "task": "cobra_task/task2018",
+  "feature": 1,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "cobra_task/task2018",
+  "feature": 2,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "cobra_task/task2018",
+  "feature": 3,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "cobra_task/task2018",
+  "feature": 4,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "cobra_task/task2063",
+  "feature": 1,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "cobra_task/task2063",
+  "feature": 2,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "cobra_task/task2063",
+  "feature": 3,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "cobra_task/task2231",
+  "feature": 2,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "cobra_task/task2231",
+  "feature": 3,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "cobra_task/task2231",
+  "feature": 4,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "cobra_task/task2238",
+  "feature": 1,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "cobra_task/task2238",
+  "feature": 2,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "cobra_task/task2238",
+  "feature": 3,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "cobra_task/task2241",
+  "feature": 1,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "cobra_task/task2241",
+  "feature": 2,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "env_task/task349",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "env_task/task349",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "flake8_task/task1618",
+  "feature": 1,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_load_config_config_specified_skips_discovery']"
+ },
+ {
+  "task": "flake8_task/task1618",
+  "feature": 2,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_find_config_file_pyproject_toml_no_section']"
+ },
+ {
+  "task": "flake8_task/task1618",
+  "feature": 2,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_find_config_file_pyproject_no_section_continues_in_same_dir', 'test_find_config_file_pyproject_no_section_continues_to_parent']"
+ },
+ {
+  "task": "flake8_task/task1618",
+  "feature": 3,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_find_config_file_none_path', 'test_get_user_config_file_windows_fallback', 'test_load_config_user_utf8']"
+ },
+ {
+  "task": "flake8_task/task1618",
+  "feature": 4,
+  "runner": "universal",
+  "code": "tests_removed",
+  "severity": "high",
+  "detail": "tests.patch deletes existing tests ['test_config_not_found_returns_none']"
+ },
+ {
+  "task": "flake8_task/task1618",
+  "feature": 4,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_hierarchical_config_override', 'test_load_config_missing_file_raises_exception']"
+ },
+ {
+  "task": "flake8_task/task1732",
+  "feature": 1,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_invalid_ignore_codes_raise_error']"
+ },
+ {
+  "task": "flake8_task/task1732",
+  "feature": 4,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_load_config_list_configs_excludes_non_existent_files_strict', 'test_load_config_list_configs_one_per_line_and_absolute_strict']"
+ },
+ {
+  "task": "flake8_task/task1767",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "flake8_task/task1767",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "flake8_task/task1767",
+  "feature": 2,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_no_minimal_preserves_behavior']"
+ },
+ {
+  "task": "flake8_task/task1767",
+  "feature": 2,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_minimal_option_cli_parsing', 'test_minimal_option_config_parsing', 'test_minimal_option_registration']"
+ },
+ {
+  "task": "flake8_task/task1767",
+  "feature": 3,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_priority_option_cli_integration', 'test_priority_option_comma_separated_list_parsing', 'test_priority_option_config_integration', 'test_priority_option_registered']"
+ },
+ {
+  "task": "flake8_task/task1985",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "flake8_task/task1985",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "flake8_task/task1985",
+  "feature": 2,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_gap1_add_options_registers_show_names', 'test_gap2_default_show_names_is_false', 'test_gap3_typing_extensions_requirement']"
+ },
+ {
+  "task": "flake8_task/task1985",
+  "feature": 3,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_gap1_option_parser_default_prefix', 'test_gap1_pyflakes_prefix_default_no_option', 'test_gap2_option_parser_comma_separated_list', 'test_gap2_pyflakes_map_multiple_mappings', 'test_gap3_tstring_missing_placeholders_code', 'test_gap4_setup_cfg_requirements']"
+ },
+ {
+  "task": "flask_task/task5526",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_open_resource', 'test_open_resource_exceptions']"
+ },
+ {
+  "task": "flask_task/task5626",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "tests_removed",
+  "severity": "high",
+  "detail": "tests.patch deletes existing tests ['test_url_processors']"
+ },
+ {
+  "task": "flask_task/task5626",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_max_content_length']"
+ },
+ {
+  "task": "flask_task/task5630",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "flask_task/task5630",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "flask_task/task5632",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "gold_touches_test_path",
+  "severity": "high",
+  "detail": "feature.patch edits ['tests/type_check/typing_app_decorators.py', 'tests/type_check/typing_error_handler.py', 'tests/type_check/typing_route.py']; harness strips these before grading"
+ },
+ {
+  "task": "flask_task/task5632",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_session_expiration']"
+ },
+ {
+  "task": "flask_task/task5632",
+  "feature": 2,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_session_digest_method', 'test_session_key_derivation']"
+ },
+ {
+  "task": "flask_task/task5797",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "tests_removed",
+  "severity": "high",
+  "detail": "tests.patch deletes existing tests ['test_redirect_keep_session']"
+ },
+ {
+  "task": "flask_task/task5797",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "asserts_net_removed",
+  "severity": "medium",
+  "detail": "tests.patch removes 6 assert lines, adds 2"
+ },
+ {
+  "task": "flask_task/task5797",
+  "feature": 2,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_keep_preserved_contexts_default', 'test_push_contexts_error_path']"
+ },
+ {
+  "task": "flask_task/task5797",
+  "feature": 3,
+  "runner": "pytest-x",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_get_context_raises_after_with_block', 'test_other_methods_context_label', 'test_post_context_label']"
+ },
+ {
+  "task": "flask_task/task5917",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "tests_removed",
+  "severity": "high",
+  "detail": "tests.patch deletes existing tests ['test_provide_automatic_options_attr', 'test_provide_automatic_options_kwarg', 'test_view_provide_automatic_options_attr']"
+ },
+ {
+  "task": "flask_task/task5917",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "asserts_net_removed",
+  "severity": "medium",
+  "detail": "tests.patch removes 15 assert lines, adds 7"
+ },
+ {
+  "task": "flask_task/task5917",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_provide_automatic_options_attr_disable', 'test_provide_automatic_options_arg_disable', 'test_provide_automatic_options_method_disable', 'test_default_static_max_age', 'test_view_provide_automatic_options_attr_disable']"
+ },
+ {
+  "task": "flask_task/task5917",
+  "feature": 2,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_strict_methods_default']"
+ },
+ {
+  "task": "flask_task/task5917",
+  "feature": 3,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_automatic_head_default']"
+ },
+ {
+  "task": "flask_task/task5917",
+  "feature": 3,
+  "runner": "pytest-x",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_automatic_head_priority_arg_over_attr']"
+ },
+ {
+  "task": "flask_task/task5917",
+  "feature": 4,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_exclude_methods_none']"
+ },
+ {
+  "task": "gin_task/task3359",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "gin_task/task3359",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "gin_task/task4392",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "gin_task/task4392",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "gin_task/task4481",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "gin_task/task4481",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "indicatif_task/task628",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "indicatif_task/task628",
+  "feature": 2,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "indicatif_task/task628",
+  "feature": 3,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "jinja_task/task1537",
+  "feature": 2,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_native_result_func_default']"
+ },
+ {
+  "task": "jinja_task/task1537",
+  "feature": 2,
+  "runner": "pytest-x",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_native_concat_no_env', 'test_native_result_func_memory_error', 'test_native_result_func_syntax_error']"
+ },
+ {
+  "task": "jinja_task/task1702",
+  "feature": 4,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_block_execution_tracking_native']"
+ },
+ {
+  "task": "jinja_task/task1702",
+  "feature": 4,
+  "runner": "pytest-x",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_gap1_block_call_depth_restored', 'test_gap2_block_call_context_isolation', 'test_gap3_async_block_call_depth_tracking', 'test_gap3_async_block_call_with_kwargs', 'test_gap4_initial_render_no_depth_increment']"
+ },
+ {
+  "task": "oauthlib_task/task938",
+  "feature": 2,
+  "runner": "pytest-verbose",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_enforce_signature_method_check_disabled']"
+ },
+ {
+  "task": "oauthlib_task/task938",
+  "feature": 2,
+  "runner": "pytest-verbose",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_gap1_error_code', 'test_gap2_enforce_signature_method_check_default', 'test_gap3_non_short_circuiting']"
+ },
+ {
+  "task": "oauthlib_task/task938",
+  "feature": 3,
+  "runner": "pytest-verbose",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_create_access_token_merges_extra_data_before_save', 'test_request_validator_defaults', 'test_validator_log_custom']"
+ },
+ {
+  "task": "oauthlib_task/task938",
+  "feature": 4,
+  "runner": "pytest-verbose",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_request_token_expiry_default']"
+ },
+ {
+  "task": "oauthlib_task/task942",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_resource_param_from_body', 'test_resource_param_from_query', 'test_sanitized_request_non_debug_mode']"
+ },
+ {
+  "task": "pygments_task/task3078",
+  "feature": 2,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_wrap_styles_default', 'test_wrap_styles_empty', 'test_wrap_styles_none']"
+ },
+ {
+  "task": "pygments_task/task3078",
+  "feature": 3,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_cssid_default']"
+ },
+ {
+  "task": "pygments_task/task3078",
+  "feature": 3,
+  "runner": "pytest-x",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_cssid_empty_string', 'test_cssid_with_class_and_style']"
+ },
+ {
+  "task": "pygments_task/task3078",
+  "feature": 4,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_show_filename_default']"
+ },
+ {
+  "task": "pygments_task/task3078",
+  "feature": 4,
+  "runner": "pytest-x",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_cssclass_escape', 'test_cssstyles_escape', 'test_lineanchors_escape', 'test_lineseparator_escape', 'test_linespans_escape', 'test_options_none']"
+ },
+ {
+  "task": "pygments_task/task3106",
+  "feature": 2,
+  "runner": "pytest-verbose",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_filename_none_fix', 'test_filename_default']"
+ },
+ {
+  "task": "pygments_task/task3106",
+  "feature": 3,
+  "runner": "pytest-verbose",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_title_escaping', 'test_no_title_no_filename']"
+ },
+ {
+  "task": "pygments_task/task3106",
+  "feature": 3,
+  "runner": "pytest-verbose",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_header_in_table', 'test_header_with_inline_linenos']"
+ },
+ {
+  "task": "pyparsing_task/task281",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "pyparsing_task/task281",
+  "feature": 4,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_close_match_show_best_default']"
+ },
+ {
+  "task": "pyparsing_task/task285",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "pyparsing_task/task285",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "pyparsing_task/task285",
+  "feature": 2,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_delimited_list_default']"
+ },
+ {
+  "task": "pyparsing_task/task285",
+  "feature": 2,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_delimited_list_combine_min_max_gap', 'test_delimited_list_keyword_only_gap']"
+ },
+ {
+  "task": "pyparsing_task/task285",
+  "feature": 3,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_gap1_stopOn_keyword_only', 'test_gap2_str_representation_with_stopOn']"
+ },
+ {
+  "task": "pyparsing_task/task285",
+  "feature": 4,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_ignore_parameter_default']"
+ },
+ {
+  "task": "pyparsing_task/task413",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "pyparsing_task/task413",
+  "feature": 3,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_single_char_literal_strip_whitespace', 'test_strip_whitespace_keyword_only']"
+ },
+ {
+  "task": "roaring_task/task522",
+  "feature": 1,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "roaring_task/task522",
+  "feature": 2,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "roaring_task/task522",
+  "feature": 3,
+  "runner": "go-legacy",
+  "code": "go_unanchored_run",
+  "severity": "low",
+  "detail": "go runner uses unanchored -run without -v; no-match exits 0"
+ },
+ {
+  "task": "sqlfluff_task/task7793",
+  "feature": 1,
+  "runner": "pytest-verbose",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test__fix__warning_only_violations_are_still_fixed', 'test_relation_emulator_magic_methods']"
+ },
+ {
+  "task": "sqlglot_task/task7585",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "sqlglot_task/task7585",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "sqlglot_task/task7585",
+  "feature": 4,
+  "runner": "pytest-x",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_approx_median_gaps']"
+ },
+ {
+  "task": "sqlparse_task/task746",
+  "feature": 1,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_grouping_where']"
+ },
+ {
+  "task": "sqlparse_task/task746",
+  "feature": 2,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_group_order_collate_no_identifier', 'test_group_order_asc_no_identifier', 'test_group_order_collate_at_end']"
+ },
+ {
+  "task": "sqlparse_task/task746",
+  "feature": 3,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_nulls_first_no_identifier']"
+ },
+ {
+  "task": "sqlparse_task/task746",
+  "feature": 3,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_group_order_number_nulls_first']"
+ },
+ {
+  "task": "sqlparse_task/task768",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "sqlparse_task/task768",
+  "feature": 1,
+  "runner": "universal",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "sqlparse_task/task768",
+  "feature": 2,
+  "runner": "universal",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_gap1_grouping_lowercase', 'test_gap2_over_clause_in_function', 'test_gap3_get_parameters_with_over', 'test_gap4_get_ignore_respect_nulls_normalization', 'test_gap5_respect_not_followed_by_nulls']"
+ },
+ {
+  "task": "starlette_task/task3166",
+  "feature": 3,
+  "runner": "pytest-x",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_session_missing_version_defaults_to_zero']"
+ },
+ {
+  "task": "starlette_task/task3189",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_send_response_multi']"
+ },
+ {
+  "task": "starlette_task/task3189",
+  "feature": 2,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_streaming_response_no_expect_100_continue', 'test_streaming_response_expect_other_than_100_continue']"
+ },
+ {
+  "task": "starlette_task/task3189",
+  "feature": 2,
+  "runner": "pytest-x",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_file_response_expect_other_than_100_continue', 'test_file_response_no_expect_100_continue', 'test_file_response_no_headers_in_scope', 'test_file_response_non_http_scope', 'test_streaming_response_no_headers_in_scope', 'test_streaming_response_non_http_scope']"
+ },
+ {
+  "task": "trio_task/task3415",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "skip_marker_added",
+  "severity": "medium",
+  "detail": "tests.patch adds skip/xfail/only markers: +@pytest.mark.xfail"
+ },
+ {
+  "task": "trio_task/task3415",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "trio_task/task3415",
+  "feature": 1,
+  "runner": "pytest-x",
+  "code": "no_expected_tests",
+  "severity": "medium",
+  "detail": "expected_tests empty -> noop is vacuously valid"
+ },
+ {
+  "task": "trio_task/task3415",
+  "feature": 2,
+  "runner": "pytest-x",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_path_as_uri_enhanced', 'test_path_is_relative_to']"
+ },
+ {
+  "task": "tweepy_task/task2228",
+  "feature": 1,
+  "runner": "universal",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_sync_client_rate_limit_with_reset_header_wait_true', 'test_async_client_rate_limit_with_reset_header_wait_true']"
+ },
+ {
+  "task": "typeguard_task/task543",
+  "feature": 1,
+  "runner": "pytest-verbose",
+  "code": "gold_touches_test_path",
+  "severity": "high",
+  "detail": "feature.patch edits ['tests/dummymodule.py']; harness strips these before grading"
+ },
+ {
+  "task": "typeguard_task/task543",
+  "feature": 2,
+  "runner": "pytest-verbose",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_evaluate_forwardref_self_not_set', 'test_evaluate_forwardref_self_already_in_globals']"
+ },
+ {
+  "task": "typeguard_task/task551",
+  "feature": 1,
+  "runner": "pytest-verbose",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_no_varargs']"
+ },
+ {
+  "task": "typeguard_task/task551",
+  "feature": 2,
+  "runner": "pytest-verbose",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_pos_or_kw_satisfies_kw_only']"
+ },
+ {
+  "task": "typeguard_task/task551",
+  "feature": 2,
+  "runner": "pytest-verbose",
+  "code": "added_tests_not_in_expected",
+  "severity": "low",
+  "detail": "new tests not graded by pipeline: ['test_pos_or_kw_with_default_satisfies_kw_only']"
+ },
+ {
+  "task": "typeguard_task/task551",
+  "feature": 5,
+  "runner": "pytest-verbose",
+  "code": "new_test_passes_on_base",
+  "severity": "low",
+  "detail": "newly added tests already pass without the feature: ['test_extra_mandatory_kwonly_is_flagged', 'test_extra_optional_kwonly_is_not_flagged', 'test_pos_or_kw_as_extra_mandatory_is_flagged', 'test_subject_pos_or_kw_matches_protocol_pos_or_kw_no_extra_flag', 'test_missing_kwonly_is_still_flagged']"
+ },
+ {
+  "task": "xpath_task/task97",
+  "feature": 2,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ },
+ {
+  "task": "xpath_task/task97",
+  "feature": 3,
+  "runner": "universal",
+  "code": "no_new_test_functions",
+  "severity": "low",
+  "detail": "tests.patch only modifies existing tests"
+ }
+]

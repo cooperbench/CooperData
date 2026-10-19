@@ -1,8 +1,8 @@
 diff --git a/tests/test_cli.py b/tests/test_cli.py
-index 09995488cc..e254c1dd8e 100644
+index 09995488..dcc5fcae 100644
 --- a/tests/test_cli.py
 +++ b/tests/test_cli.py
-@@ -398,7 +398,12 @@ def show():
+@@ -398,7 +398,12 @@ def test_flaskgroup_nested(app, runner):
  def test_no_command_echo_loading_error():
      from flask.cli import cli
  
@@ -30,7 +30,7 @@ index 09995488cc..e254c1dd8e 100644
      result = runner.invoke(cli, ["--help"])
      assert result.exit_code == 0
      assert "FLASK_APP" in result.stderr
-@@ -420,7 +430,13 @@ def create_app():
+@@ -420,7 +430,13 @@ def test_help_echo_exception():
          raise Exception("oh no")
  
      cli = FlaskGroup(create_app=create_app)
@@ -54,3 +54,113 @@ index 09995488cc..e254c1dd8e 100644
  
  
  @need_dotenv
+@@ -684,3 +700,109 @@ def test_cli_empty(app):
+ def test_run_exclude_patterns():
+     ctx = run_command.make_context("run", ["--exclude-patterns", __file__])
+     assert ctx.params["exclude_patterns"] == [__file__]
++
++
++class _FakeDotenv(types.ModuleType):
++    """Minimal stand-in for python-dotenv's public API (``dotenv_values``,
++    ``load_dotenv``, ``find_dotenv``), so env-file precedence is exercised even
++    where python-dotenv is not installed."""
++
++    def __init__(self):
++        super().__init__("dotenv")
++
++    @staticmethod
++    def dotenv_values(dotenv_path=None, stream=None, verbose=False,
++                      interpolate=True, encoding="utf-8"):
++        values = {}
++        if dotenv_path and os.path.isfile(dotenv_path):
++            with open(dotenv_path, encoding=encoding or "utf-8") as f:
++                for line in f:
++                    line = line.strip()
++                    if line and not line.startswith("#") and "=" in line:
++                        key, _, value = line.partition("=")
++                        values[key.strip()] = value.strip()
++        return values
++
++    def load_dotenv(self, dotenv_path=None, stream=None, verbose=False,
++                    override=False, interpolate=True, encoding="utf-8"):
++        values = self.dotenv_values(dotenv_path, encoding=encoding)
++        for key, value in values.items():
++            if override or key not in os.environ:
++                os.environ[key] = value
++        return bool(values)
++
++    @staticmethod
++    def find_dotenv(filename=".env", raise_error_if_not_found=False, usecwd=False):
++        current = os.getcwd()
++        while True:
++            candidate = os.path.join(current, filename)
++            if os.path.isfile(candidate):
++                return candidate
++            parent = os.path.dirname(current)
++            if parent == current:
++                return ""
++            current = parent
++
++
++ENV_KEYS = ("FOO", "BAR", "BAZ", "SYSTEM")
++
++
++@pytest.fixture
++def env_files(tmp_path, monkeypatch):
++    monkeypatch.setitem(sys.modules, "dotenv", _FakeDotenv())
++    for key in ENV_KEYS:
++        monkeypatch.delenv(key, raising=False)
++    (tmp_path / ".flaskenv").write_text("FOO=flaskenv\nBAR=flaskenv\nSYSTEM=flaskenv\n")
++    (tmp_path / ".env").write_text("FOO=env\nBAZ=env\n")
++    (tmp_path / "custom.env").write_text("FOO=custom\nSYSTEM=custom\n")
++    monkeypatch.chdir(tmp_path)
++    monkeypatch.setenv("SYSTEM", "os")
++    yield tmp_path
++    for key in ENV_KEYS:
++        os.environ.pop(key, None)
++
++
++def test_load_dotenv_path_takes_precedence_over_defaults(env_files):
++    load_dotenv("custom.env")
++
++    # -e path > .env > .flaskenv, and existing os.environ is never overwritten.
++    assert os.environ["FOO"] == "custom"
++    assert os.environ["SYSTEM"] == "os"
++
++
++def test_load_dotenv_path_and_defaults_are_both_loaded(env_files):
++    load_dotenv("custom.env")
++
++    assert os.environ["BAR"] == "flaskenv"
++    assert os.environ["BAZ"] == "env"
++
++
++def test_load_dotenv_defaults_without_path(env_files):
++    load_dotenv()
++
++    assert os.environ["FOO"] == "env"
++    assert os.environ["BAR"] == "flaskenv"
++    assert os.environ["BAZ"] == "env"
++    assert os.environ["SYSTEM"] == "os"
++
++
++def test_load_dotenv_load_defaults_false_only_loads_path(env_files):
++    load_dotenv("custom.env", load_defaults=False)
++
++    assert os.environ["FOO"] == "custom"
++    assert "BAR" not in os.environ
++    assert "BAZ" not in os.environ
++
++
++def test_cli_env_file_option_combines_with_default_files(env_files):
++    @click.command("show-env")
++    def show_env():
++        click.echo("|".join(os.environ.get(k, "-") for k in ENV_KEYS))
++
++    cli = FlaskGroup(create_app=lambda: Flask("envfile"))
++    cli.add_command(show_env)
++
++    result = CliRunner().invoke(cli, ["-e", "custom.env", "show-env"])
++
++    assert result.exit_code == 0, result.output
++    assert "custom|flaskenv|env|os" in result.output.splitlines()

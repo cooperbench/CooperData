@@ -1,8 +1,8 @@
 diff --git a/tests/test_monitor.py b/tests/test_monitor.py
-index dcb0adb6..e143d544 100644
+index dcb0adb..550f4cb 100644
 --- a/tests/test_monitor.py
 +++ b/tests/test_monitor.py
-@@ -34,6 +34,7 @@ def __init__(self,
+@@ -34,6 +34,7 @@ class Args(argparse.Namespace):
              "single_line": single_line,
              "fd": False,
              "channel": 'vcan0',
@@ -10,3 +10,132 @@ index dcb0adb6..e143d544 100644
          }
  
          if legacy_args:
+@@ -2096,5 +2097,128 @@ class CanToolsMonitorTest(unittest.TestCase):
+                                       host='192.168.0.10', port=29536)])
+ 
+ 
++def _parse_monitor_cli(argv):
++    """Build the monitor Namespace exactly as `cantools monitor ...` would."""
++    from cantools.subparsers import monitor as monitor_subparser
++
++    parser = argparse.ArgumentParser()
++    subparsers = parser.add_subparsers()
++    monitor_subparser.add_subparser(subparsers)
++    return parser.parse_args(['monitor', *argv])
++
++
++@unittest.skipIf(not have_curses,
++                 "The curses module is not available on your system")
++class CanToolsMonitorFilterRegexArgTest(unittest.TestCase):
++
++    maxDiff = None
++
++    color_pair_side_effect = [ "default", "green", "cyan", "cyan inverted" ]
++
++    def _run(self, args, user_input, color_pair, is_term_resized):
++        stdscr = StdScr(user_input=user_input)
++        color_pair.side_effect = lambda i: self.color_pair_side_effect[i]
++        is_term_resized.return_value = False
++        monitor = Monitor(stdscr, args)
++        monitor.on_message_received(can.Message(
++            arbitration_id=496,
++            is_extended_id=False,
++            data=b'\xc0\x06\xe0\x00\x00\x00\x00\x00'))
++        monitor.run(1)
++        return stdscr.addstr.call_args_list
++
++    def test_filter_regex_option_is_parsed(self):
++        self.assertEqual(
++            _parse_monitor_cli(['--filter-regex', 'Example.*', 'db.dbc']).filter_regex,
++            'Example.*')
++        self.assertEqual(
++            _parse_monitor_cli(['-f', 'Engine', 'db.dbc']).filter_regex,
++            'Engine')
++
++    @patch('can.Notifier')
++    @patch('can.cli.create_bus_from_namespace')
++    @patch('curses.color_pair')
++    @patch('curses.is_term_resized')
++    @patch('curses.init_pair')
++    @patch('curses.curs_set')
++    @patch('curses.use_default_colors')
++    def test_initial_filter_without_match_hides_messages(self,
++                                                          _use_default_colors,
++                                                          _curs_set,
++                                                          _init_pair,
++                                                          is_term_resized,
++                                                          color_pair,
++                                                          _create_bus,
++                                                          _notifier):
++        args = _parse_monitor_cli(['-f', 'Y', 'tests/files/dbc/motohawk.dbc'])
++
++        calls = self._run(args, ['q'], color_pair, is_term_resized)
++
++        self.assertEqual(calls, [
++            call(0, 0, 'Received: 1, Discarded: 0, Errors: 0, Filter: Y'),
++            call(1, 0, '   TIMESTAMP  MESSAGE                                           ', 'green'),
++            call(29, 0, 'q: Quit, f: Filter, p: Play/Pause, r: Reset                     ', 'cyan'),
++        ])
++
++    @patch('can.Notifier')
++    @patch('can.cli.create_bus_from_namespace')
++    @patch('curses.color_pair')
++    @patch('curses.is_term_resized')
++    @patch('curses.init_pair')
++    @patch('curses.curs_set')
++    @patch('curses.use_default_colors')
++    def test_initial_filter_regex_shows_matching_messages(self,
++                                                     _use_default_colors,
++                                                     _curs_set,
++                                                     _init_pair,
++                                                     is_term_resized,
++                                                     color_pair,
++                                                     _create_bus,
++                                                     _notifier):
++        args = _parse_monitor_cli(['--filter-regex', 'Example.*sage',
++                                   'tests/files/dbc/motohawk.dbc'])
++
++        calls = self._run(args, ['q'], color_pair, is_term_resized)
++
++        self.assertEqual(calls, [
++            call(0, 0, 'Received: 1, Discarded: 0, Errors: 0, Filter: Example.*sage'),
++            call(1, 0, '   TIMESTAMP  MESSAGE                                           ', 'green'),
++            call(2, 0, '       0.000  ExampleMessage('),
++            call(3, 0, "                  Enable: Enabled,"),
++            call(4, 0, '                  AverageRadius: 3.2 m,'),
++            call(5, 0, '                  Temperature: 250.55 degK'),
++            call(6, 0, '              )'),
++            call(29, 0, 'q: Quit, f: Filter, p: Play/Pause, r: Reset                     ', 'cyan'),
++        ])
++
++    @patch('can.Notifier')
++    @patch('can.cli.create_bus_from_namespace')
++    @patch('curses.color_pair')
++    @patch('curses.is_term_resized')
++    @patch('curses.init_pair')
++    @patch('curses.curs_set')
++    @patch('curses.use_default_colors')
++    def test_without_filter_regex_interactive_filter_still_works(self,
++                                                                _use_default_colors,
++                                                                _curs_set,
++                                                                _init_pair,
++                                                                is_term_resized,
++                                                                color_pair,
++                                                                _create_bus,
++                                                                _notifier):
++        # Omitting -f must behave exactly as before: no filter, and the
++        # interactive filter prompt ('f') still works.
++        args = _parse_monitor_cli(['tests/files/dbc/motohawk.dbc'])
++
++        calls = self._run(args, ['f', 'Y', '\n', 'q'], color_pair, is_term_resized)
++
++        self.assertEqual(calls[0], call(0, 0, 'Received: 1, Discarded: 0, Errors: 0'))
++        self.assertEqual(calls[-3:], [
++            call(0, 0, 'Received: 1, Discarded: 0, Errors: 0, Filter: Y'),
++            call(1, 0, '   TIMESTAMP  MESSAGE                                           ', 'green'),
++            call(29, 0, 'q: Quit, f: Filter, p: Play/Pause, r: Reset                     ', 'cyan'),
++        ])
++
++
+ if __name__ == '__main__':
+     unittest.main()

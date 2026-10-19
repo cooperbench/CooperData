@@ -1,8 +1,8 @@
 diff --git a/tests/test_arrow.py b/tests/test_arrow.py
-index 096b9701..cd963ab0 100644
+index 096b970..5e30809 100644
 --- a/tests/test_arrow.py
 +++ b/tests/test_arrow.py
-@@ -102,11 +102,10 @@ def test_utcnow(self):
+@@ -102,11 +102,10 @@ class TestTestArrowFactory:
  
      def test_fromtimestamp(self):
  
@@ -17,3 +17,49 @@ index 096b9701..cd963ab0 100644
          )
  
          result = arrow.Arrow.fromtimestamp(timestamp, tzinfo=tz.gettz("Europe/Paris"))
+@@ -2937,3 +2936,45 @@ class TestArrowUtil:
+ 
+         with pytest.raises(ValueError):
+             arrow.Arrow._get_iteration_params(None, None)
++
++
++class TestArrowFromTimestampDefaultTimezone:
++    """fromtimestamp() without a tzinfo must default to UTC, whatever the host timezone is."""
++
++    @pytest.fixture(autouse=True)
++    def non_utc_local_timezone(self, monkeypatch):
++        # Run with a local zone that is NOT UTC so a local-time default is observable.
++        monkeypatch.setenv("TZ", "America/New_York")
++        time.tzset()
++        yield
++        monkeypatch.undo()
++        time.tzset()
++
++    def test_fromtimestamp_defaults_to_utc(self):
++        result = arrow.Arrow.fromtimestamp(0)
++
++        assert result.utcoffset() == timedelta(0)
++        assert result.isoformat() == "1970-01-01T00:00:00+00:00"
++
++    def test_fromtimestamp_tzinfo_none_is_utc(self):
++        result = arrow.Arrow.fromtimestamp(1609459200, tzinfo=None)
++
++        assert result.utcoffset() == timedelta(0)
++        assert result.isoformat() == "2021-01-01T00:00:00+00:00"
++
++    def test_fromtimestamp_default_ignores_local_dst(self):
++        # 2021-07-01T12:00:00Z falls in EDT locally; the default must still be +00:00.
++        result = arrow.Arrow.fromtimestamp(1625140800.5)
++
++        assert result.utcoffset() == timedelta(0)
++        assert (result.hour, result.microsecond) == (12, 500000)
++
++    def test_fromtimestamp_explicit_tzinfo_still_overrides(self):
++        assert (
++            arrow.Arrow.fromtimestamp(0, tzinfo="US/Pacific").isoformat()
++            == "1969-12-31T16:00:00-08:00"
++        )
++        assert (
++            arrow.Arrow.fromtimestamp(0, tzinfo=tz.gettz("Europe/Paris")).isoformat()
++            == "1970-01-01T01:00:00+01:00"
++        )

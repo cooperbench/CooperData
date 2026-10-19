@@ -10,6 +10,7 @@ Previously, the precedence of environment variables in Flask was inconsistent, w
 
 **Solution**:
 The implementation refactors `load_dotenv` to aggregate values from `.flaskenv`, `.env`, and the user-provided path into a single dictionary (where later files overwrite earlier ones) before applying them to `os.environ` without overwriting existing system variables. 
+- `load_dotenv(path=None, load_defaults=True)` gains a `load_defaults` keyword argument. With `load_defaults=False`, only the given `path` is loaded and the default `.env` / `.flaskenv` files are not searched.
 - `ScriptInfo` now includes a `load_dotenv_defaults` attribute to track configuration.
 - The `_env_file_callback` was updated to be the primary driver for loading environment variables, ensuring that `load_dotenv` is called even when the `-e` flag is absent (to handle default files).
 - `FlaskGroup.make_context` was simplified to delegate the loading responsibility to the eager callback mechanism.

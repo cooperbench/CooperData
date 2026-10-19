@@ -1,25 +1,3 @@
-diff --git a/pyproject.toml b/pyproject.toml
-index f2d33c2d..80c88242 100644
---- a/pyproject.toml
-+++ b/pyproject.toml
-@@ -79,7 +79,7 @@ source = ["src", "*/site-packages"]
- 
- [tool.mypy]
- python_version = "3.9"
--files = ["src/flask", "tests/typing"]
-+files = ["src/flask", "tests/type_check"]
- show_error_codes = true
- pretty = true
- strict = true
-@@ -95,7 +95,7 @@ ignore_missing_imports = true
- 
- [tool.pyright]
- pythonVersion = "3.9"
--include = ["src/flask", "tests/typing"]
-+include = ["src/flask", "tests/type_check"]
- typeCheckingMode = "basic"
- 
- [tool.ruff]
 diff --git a/src/flask/app.py b/src/flask/app.py
 index 5133052f..3c434ef6 100644
 --- a/src/flask/app.py

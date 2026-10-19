@@ -7,7 +7,7 @@ index 42404dcd..edafba22 100644
          self._single_line = args.single_line
          self._filtered_sorted_message_names: list[str] = []
 -        self._filter = ''
-+        self._filter = args.filter_regex
++        self._filter = args.filter_regex or ''
          self._filter_cursor_pos = 0
          self._compiled_filter = None
          self._formatted_messages: dict[str, list[str]] = {}
@@ -15,7 +15,7 @@ index 42404dcd..edafba22 100644
          self._basetime: float | None = None
          self._page_first_row = 0
  
-+        if self._filter is not None:
++        if self._filter:
 +            self.compile_filter()
 +
          stdscr.keypad(True)

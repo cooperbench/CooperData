@@ -1,8 +1,8 @@
 diff --git a/tests/test_arrow.py b/tests/test_arrow.py
-index cd963ab0..096b9701 100644
+index cd963ab..85ff8a2 100644
 --- a/tests/test_arrow.py
 +++ b/tests/test_arrow.py
-@@ -102,10 +102,11 @@ def test_utcnow(self):
+@@ -102,10 +102,11 @@ class TestTestArrowFactory:
  
      def test_fromtimestamp(self):
  
@@ -17,3 +17,47 @@ index cd963ab0..096b9701 100644
          )
  
          result = arrow.Arrow.fromtimestamp(timestamp, tzinfo=tz.gettz("Europe/Paris"))
+@@ -2936,3 +2937,43 @@ class TestArrowUtil:
+ 
+         with pytest.raises(ValueError):
+             arrow.Arrow._get_iteration_params(None, None)
++
++
++class TestArrowFromTimestampDefaultTimezone:
++    """fromtimestamp() without a tzinfo must default to the local timezone, not UTC."""
++
++    @pytest.fixture(autouse=True)
++    def non_utc_local_timezone(self, monkeypatch):
++        # Run with a local zone that is NOT UTC so a UTC default is observable.
++        monkeypatch.setenv("TZ", "America/New_York")
++        time.tzset()
++        yield
++        monkeypatch.undo()
++        time.tzset()
++
++    def test_fromtimestamp_defaults_to_local_time(self):
++        result = arrow.Arrow.fromtimestamp(0)
++
++        assert result.utcoffset() == timedelta(hours=-5)
++        assert result.isoformat() == "1969-12-31T19:00:00-05:00"
++
++    def test_fromtimestamp_tzinfo_none_is_local_time(self):
++        result = arrow.Arrow.fromtimestamp(1609459200, tzinfo=None)
++
++        assert result.isoformat() == "2020-12-31T19:00:00-05:00"
++
++    def test_fromtimestamp_default_follows_local_dst(self):
++        # 2021-07-01T12:00:00Z is during EDT (-04:00) locally.
++        result = arrow.Arrow.fromtimestamp(1625140800)
++
++        assert result.utcoffset() == timedelta(hours=-4)
++        assert result.hour == 8
++
++    def test_fromtimestamp_explicit_tzinfo_still_overrides(self):
++        assert arrow.Arrow.fromtimestamp(0, tzinfo="UTC").isoformat() == (
++            "1970-01-01T00:00:00+00:00"
++        )
++        assert (
++            arrow.Arrow.fromtimestamp(0, tzinfo=tz.gettz("Europe/Paris")).isoformat()
++            == "1970-01-01T01:00:00+01:00"
++        )
