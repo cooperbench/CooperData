@@ -20,4 +20,6 @@ The data object passed to the `listener` should be enriched with the following f
 
 The reducer should ensure that `loaded` bytes never exceed the `total` bytes if the total is known. The `bytes` field should continue to represent the delta of bytes loaded since the last notification.
 
+The reducer should also tolerate malformed progress events without throwing: a `null` or `undefined` event is dropped silently, so the `listener` is not called for it. An event object that is present but simply lacks a `loaded` property is still reported to the `listener`, with `loaded` treated as `0`. Dropping an event must not prevent subsequent events from being processed.
+
 **Files to modify**: lib/helpers/progressEventReducer.js

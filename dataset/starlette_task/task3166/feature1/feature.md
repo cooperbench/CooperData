@@ -4,6 +4,8 @@
 
 The session object in `scope["session"]` should be changed from a plain `dict` to a specialized dictionary subclass that tracks whether it has been accessed or modified during a request.
 
+This subclass should be named `Session` and be importable as `from starlette.middleware.sessions import Session`. Like `dict`, it is constructible from an optional mapping (e.g. `Session({"a": "1"})`), and it exposes two public boolean attributes, `accessed` and `modified`, which are both `False` on a newly constructed instance.
+
 **Tracking Behavior**:
 - **Accessed**: The session should be marked as accessed whenever the `.session` property is read on a `Request` or `HTTPConnection`.
 - **Modified**: The session should be marked as modified whenever its contents change. This includes:

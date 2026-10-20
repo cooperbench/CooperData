@@ -123,14 +123,14 @@
     {
       "feature_id": 2,
       "expected_tests": [
-        "test_is_pyproject_toml_supported",
         "test_find_config_file_pyproject_toml",
         "test_find_config_file_pyproject_toml_no_section",
+        "test_is_pyproject_config_no_tomli",
+        "test_is_pyproject_toml_supported",
+        "test_load_config_pyproject_no_tomli",
         "test_load_config_pyproject_toml",
         "test_load_config_pyproject_toml_malformed",
-        "test_load_config_pyproject_toml_not_dict",
-        "test_is_pyproject_config_no_tomli",
-        "test_load_config_pyproject_no_tomli"
+        "test_load_config_pyproject_toml_not_dict"
       ],
       "noop": {
         "exit_code": 1,
@@ -330,19 +330,27 @@
         "output_tail": "test_options_config.py::test_load_auto_config_utf8 PASSED     [ 50%]\ntests/unit/test_options_config.py::test_load_explicit_config_utf8 PASSED [ 53%]\ntests/unit/test_options_config.py::test_load_extra_config_utf8 PASSED    [ 56%]\ntests/unit/test_options_config.py::test_parse_config_no_values PASSED    [ 59%]\ntests/unit/test_options_config.py::test_parse_config_typed_values PASSED [ 62%]\ntests/unit/test_options_config.py::test_parse_config_ignores_unknowns PASSED [ 65%]\ntests/unit/test_options_config.py::test_load_config_missing_file_raises_exception PASSED [ 68%]\ntests/unit/test_options_config.py::test_is_pyproject_toml_supported PASSED [ 71%]\ntests/unit/test_options_config.py::test_find_config_file_pyproject_toml PASSED [ 75%]\ntests/unit/test_options_config.py::test_find_config_file_pyproject_toml_no_section PASSED [ 78%]\ntests/unit/test_options_config.py::test_load_config_pyproject_toml PASSED [ 81%]\ntests/unit/test_options_config.py::test_load_config_pyproject_toml_malformed PASSED [ 84%]\ntests/unit/test_options_config.py::test_load_config_pyproject_toml_not_dict PASSED [ 87%]\ntests/unit/test_options_config.py::test_is_pyproject_config_no_tomli PASSED [ 90%]\ntests/unit/test_options_config.py::test_load_config_pyproject_no_tomli PASSED [ 93%]\ntests/unit/test_pyproject_search.py::test_find_config_file_pyproject_no_section_continues_to_parent PASSED [ 96%]\ntests/unit/test_pyproject_search.py::test_find_config_file_pyproject_no_section_continues_in_same_dir PASSED [100%]\n\n============================== 32 passed in 0.13s ==============================\nTest execution completed!\nHEAD is now at fb439e1 Merge pull request #1615 from PyCQA/pre-commit-ci-update-config\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\nRemoving tests/unit/test_pyproject_search.py\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 3,
       "expected_tests": [
-        "test_get_user_config_file_windows",
-        "test_get_user_config_file_linux_xdg",
+        "test_find_config_file_empty_path",
         "test_get_user_config_file_linux_default",
+        "test_get_user_config_file_linux_xdg",
         "test_get_user_config_file_not_found",
-        "test_load_config_with_user_config",
-        "test_load_config_user_config_overridden_by_project",
+        "test_get_user_config_file_windows",
         "test_load_config_isolated_ignores_user_config",
-        "test_find_config_file_empty_path"
+        "test_load_config_user_config_overridden_by_project",
+        "test_load_config_with_user_config"
       ],
       "noop": {
         "exit_code": 1,
@@ -544,432 +552,15 @@
         "output_tail": ".py::test_parse_config_typed_values PASSED [ 60%]\ntests/unit/test_options_config.py::test_parse_config_ignores_unknowns PASSED [ 63%]\ntests/unit/test_options_config.py::test_load_config_missing_file_raises_exception PASSED [ 66%]\ntests/unit/test_options_config.py::test_get_user_config_file_windows PASSED [ 69%]\ntests/unit/test_options_config.py::test_get_user_config_file_linux_xdg PASSED [ 72%]\ntests/unit/test_options_config.py::test_get_user_config_file_linux_default PASSED [ 75%]\ntests/unit/test_options_config.py::test_get_user_config_file_not_found PASSED [ 78%]\ntests/unit/test_options_config.py::test_load_config_with_user_config PASSED [ 81%]\ntests/unit/test_options_config.py::test_load_config_user_config_overridden_by_project PASSED [ 84%]\ntests/unit/test_options_config.py::test_load_config_isolated_ignores_user_config PASSED [ 87%]\ntests/unit/test_options_config.py::test_find_config_file_empty_path PASSED [ 90%]\ntests/unit/test_options_config_gaps.py::test_get_user_config_file_windows_fallback PASSED [ 93%]\ntests/unit/test_options_config_gaps.py::test_load_config_user_utf8 PASSED [ 96%]\ntests/unit/test_options_config_gaps.py::test_find_config_file_none_path PASSED [100%]\n\n============================== 33 passed in 0.14s ==============================\nTest execution completed!\nHEAD is now at fb439e1 Merge pull request #1615 from PyCQA/pre-commit-ci-update-config\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\nRemoving tests/unit/test_options_config_gaps.py\n/patches/tests.patch:39: trailing whitespace.\n    \n/patches/tests.patch:48: trailing whitespace.\n    \n/patches/tests.patch:51: trailing whitespace.\n    \n/patches/tests.patch:61: trailing whitespace.\n    \n/patches/tests.patch:94: trailing whitespace.\n    \nwarning: 5 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
-    },
-    {
-      "feature_id": 4,
-      "expected_tests": [
-        "test_is_hierarchical_config_supported",
-        "test_config_not_found_returns_empty_list",
-        "test_config_file_without_section_is_not_considered",
-        "test_config_file_with_parse_error_is_not_considered",
-        "test_config_file_with_encoding_error_is_not_considered",
-        "test_find_config_file_exists_at_path",
-        "test_find_config_either_section",
-        "test_find_config_searches_upwards",
-        "test_hierarchical_config_merge",
-        "test_hierarchical_config_override",
-        "test_pyproject_toml_support",
-        "test_hierarchical_config_stops_at_home",
-        "test_load_config_config_specified_skips_discovery",
-        "test_load_config_no_config_file_does_discovery",
-        "test_load_config_no_config_found_sets_cfg_dir_to_pwd",
-        "test_load_config_isolated_ignores_configuration",
-        "test_load_config_append_config",
-        "test_load_auto_config_utf8",
-        "test_load_explicit_config_utf8",
-        "test_load_extra_config_utf8",
-        "test_parse_config_no_values",
-        "test_parse_config_typed_values",
-        "test_parse_config_ignores_unknowns",
-        "test_load_config_missing_file_raises_exception",
-        "test_pyproject_toml_invalid_tool_flake8_section"
-      ],
-      "noop": {
-        "exit_code": 1,
-        "parsed": {
-          "statuses": {
-            "tests/unit/test_options_config.py::test_is_hierarchical_config_supported": "FAILED",
-            "tests/unit/test_options_config.py::test_config_not_found_returns_empty_list": "FAILED",
-            "tests/unit/test_options_config.py::test_config_file_without_section_is_not_considered": "FAILED",
-            "tests/unit/test_options_config.py::test_config_file_with_parse_error_is_not_considered": "FAILED",
-            "tests/unit/test_options_config.py::test_config_file_with_encoding_error_is_not_considered": "FAILED",
-            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[setup.cfg]": "FAILED",
-            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[tox.ini]": "FAILED",
-            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[.flake8]": "FAILED",
-            "tests/unit/test_options_config.py::test_find_config_either_section[flake8]": "FAILED",
-            "tests/unit/test_options_config.py::test_find_config_either_section[flake8:local-plugins]": "FAILED",
-            "tests/unit/test_options_config.py::test_find_config_searches_upwards": "FAILED",
-            "tests/unit/test_options_config.py::test_hierarchical_config_merge": "FAILED",
-            "tests/unit/test_options_config.py::test_hierarchical_config_override": "PASSED",
-            "tests/unit/test_options_config.py::test_pyproject_toml_support": "FAILED",
-            "tests/unit/test_options_config.py::test_hierarchical_config_stops_at_home": "FAILED",
-            "tests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery": "PASSED",
-            "tests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery": "PASSED",
-            "tests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd": "PASSED",
-            "tests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration": "PASSED",
-            "tests/unit/test_options_config.py::test_load_config_append_config": "PASSED",
-            "tests/unit/test_options_config.py::test_load_auto_config_utf8": "PASSED",
-            "tests/unit/test_options_config.py::test_load_explicit_config_utf8": "PASSED",
-            "tests/unit/test_options_config.py::test_load_extra_config_utf8": "PASSED",
-            "tests/unit/test_options_config.py::test_parse_config_no_values": "PASSED",
-            "tests/unit/test_options_config.py::test_parse_config_typed_values": "PASSED",
-            "tests/unit/test_options_config.py::test_parse_config_ignores_unknowns": "PASSED",
-            "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception": "PASSED",
-            "tests/unit/test_options_config.py::test_pyproject_toml_invalid_tool_flake8_section": "FAILED"
-          },
-          "passed_count": 13,
-          "failed_count": 15,
-          "skipped_count": 0,
-          "error_count": 0,
-          "expected": [
-            "test_is_hierarchical_config_supported",
-            "test_config_not_found_returns_empty_list",
-            "test_config_file_without_section_is_not_considered",
-            "test_config_file_with_parse_error_is_not_considered",
-            "test_config_file_with_encoding_error_is_not_considered",
-            "test_find_config_file_exists_at_path",
-            "test_find_config_either_section",
-            "test_find_config_searches_upwards",
-            "test_hierarchical_config_merge",
-            "test_hierarchical_config_override",
-            "test_pyproject_toml_support",
-            "test_hierarchical_config_stops_at_home",
-            "test_load_config_config_specified_skips_discovery",
-            "test_load_config_no_config_file_does_discovery",
-            "test_load_config_no_config_found_sets_cfg_dir_to_pwd",
-            "test_load_config_isolated_ignores_configuration",
-            "test_load_config_append_config",
-            "test_load_auto_config_utf8",
-            "test_load_explicit_config_utf8",
-            "test_load_extra_config_utf8",
-            "test_parse_config_no_values",
-            "test_parse_config_typed_values",
-            "test_parse_config_ignores_unknowns",
-            "test_load_config_missing_file_raises_exception",
-            "test_pyproject_toml_invalid_tool_flake8_section"
-          ],
-          "matched": [
-            [
-              "test_is_hierarchical_config_supported",
-              "tests/unit/test_options_config.py::test_is_hierarchical_config_supported",
-              "FAILED"
-            ],
-            [
-              "test_config_not_found_returns_empty_list",
-              "tests/unit/test_options_config.py::test_config_not_found_returns_empty_list",
-              "FAILED"
-            ],
-            [
-              "test_config_file_without_section_is_not_considered",
-              "tests/unit/test_options_config.py::test_config_file_without_section_is_not_considered",
-              "FAILED"
-            ],
-            [
-              "test_config_file_with_parse_error_is_not_considered",
-              "tests/unit/test_options_config.py::test_config_file_with_parse_error_is_not_considered",
-              "FAILED"
-            ],
-            [
-              "test_config_file_with_encoding_error_is_not_considered",
-              "tests/unit/test_options_config.py::test_config_file_with_encoding_error_is_not_considered",
-              "FAILED"
-            ],
-            [
-              "test_find_config_file_exists_at_path",
-              "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[tox.ini]",
-              "FAILED"
-            ],
-            [
-              "test_find_config_either_section",
-              "tests/unit/test_options_config.py::test_find_config_either_section[flake8]",
-              "FAILED"
-            ],
-            [
-              "test_find_config_searches_upwards",
-              "tests/unit/test_options_config.py::test_find_config_searches_upwards",
-              "FAILED"
-            ],
-            [
-              "test_hierarchical_config_merge",
-              "tests/unit/test_options_config.py::test_hierarchical_config_merge",
-              "FAILED"
-            ],
-            [
-              "test_hierarchical_config_override",
-              "tests/unit/test_options_config.py::test_hierarchical_config_override",
-              "PASSED"
-            ],
-            [
-              "test_pyproject_toml_support",
-              "tests/unit/test_options_config.py::test_pyproject_toml_support",
-              "FAILED"
-            ],
-            [
-              "test_hierarchical_config_stops_at_home",
-              "tests/unit/test_options_config.py::test_hierarchical_config_stops_at_home",
-              "FAILED"
-            ],
-            [
-              "test_load_config_config_specified_skips_discovery",
-              "tests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery",
-              "PASSED"
-            ],
-            [
-              "test_load_config_no_config_file_does_discovery",
-              "tests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery",
-              "PASSED"
-            ],
-            [
-              "test_load_config_no_config_found_sets_cfg_dir_to_pwd",
-              "tests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd",
-              "PASSED"
-            ],
-            [
-              "test_load_config_isolated_ignores_configuration",
-              "tests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration",
-              "PASSED"
-            ],
-            [
-              "test_load_config_append_config",
-              "tests/unit/test_options_config.py::test_load_config_append_config",
-              "PASSED"
-            ],
-            [
-              "test_load_auto_config_utf8",
-              "tests/unit/test_options_config.py::test_load_auto_config_utf8",
-              "PASSED"
-            ],
-            [
-              "test_load_explicit_config_utf8",
-              "tests/unit/test_options_config.py::test_load_explicit_config_utf8",
-              "PASSED"
-            ],
-            [
-              "test_load_extra_config_utf8",
-              "tests/unit/test_options_config.py::test_load_extra_config_utf8",
-              "PASSED"
-            ],
-            [
-              "test_parse_config_no_values",
-              "tests/unit/test_options_config.py::test_parse_config_no_values",
-              "PASSED"
-            ],
-            [
-              "test_parse_config_typed_values",
-              "tests/unit/test_options_config.py::test_parse_config_typed_values",
-              "PASSED"
-            ],
-            [
-              "test_parse_config_ignores_unknowns",
-              "tests/unit/test_options_config.py::test_parse_config_ignores_unknowns",
-              "PASSED"
-            ],
-            [
-              "test_load_config_missing_file_raises_exception",
-              "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception",
-              "PASSED"
-            ],
-            [
-              "test_pyproject_toml_invalid_tool_flake8_section",
-              "tests/unit/test_options_config.py::test_pyproject_toml_invalid_tool_flake8_section",
-              "FAILED"
-            ]
-          ],
-          "missing": [],
-          "all_expected_passed": false
-        },
-        "output_tail": "test_options_config.py::test_hierarchical_config_stops_at_home FAILED [ 53%]\ntests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery PASSED [ 57%]\ntests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery PASSED [ 60%]\ntests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd PASSED [ 64%]\ntests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration PASSED [ 67%]\ntests/unit/test_options_config.py::test_load_config_append_config PASSED [ 71%]\ntests/unit/test_options_config.py::test_load_auto_config_utf8 PASSED     [ 75%]\ntests/unit/test_options_config.py::test_load_explicit_config_utf8 PASSED [ 78%]\ntests/unit/test_options_config.py::test_load_extra_config_utf8 PASSED    [ 82%]\ntests/unit/test_options_config.py::test_parse_config_no_values PASSED    [ 85%]\ntests/unit/test_options_config.py::test_parse_config_typed_values PASSED [ 89%]\ntests/unit/test_options_config.py::test_parse_config_ignores_unknowns PASSED [ 92%]\ntests/unit/test_options_config.py::test_load_config_missing_file_raises_exception PASSED [ 96%]\ntests/unit/test_options_config.py::test_pyproject_toml_invalid_tool_flake8_section FAILED [100%]\n\n======================== 15 failed, 13 passed in 0.11s =========================\nHEAD is now at fb439e1 Merge pull request #1615 from PyCQA/pre-commit-ci-update-config\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n/patches/tests.patch:80: trailing whitespace.\n    \n/patches/tests.patch:86: trailing whitespace.\n    \n/patches/tests.patch:90: trailing whitespace.\n    \n/patches/tests.patch:106: trailing whitespace.\n    \n/patches/tests.patch:112: trailing whitespace.\n    \nwarning: squelched 7 whitespace errors\nwarning: 12 lines add whitespace errors.\n",
-        "noop_is_valid": true
-      },
-      "oracle": {
-        "exit_code": 0,
-        "parsed": {
-          "statuses": {
-            "tests/unit/test_options_config.py::test_is_hierarchical_config_supported": "PASSED",
-            "tests/unit/test_options_config.py::test_config_not_found_returns_empty_list": "PASSED",
-            "tests/unit/test_options_config.py::test_config_file_without_section_is_not_considered": "PASSED",
-            "tests/unit/test_options_config.py::test_config_file_with_parse_error_is_not_considered": "PASSED",
-            "tests/unit/test_options_config.py::test_config_file_with_encoding_error_is_not_considered": "PASSED",
-            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[setup.cfg]": "PASSED",
-            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[tox.ini]": "PASSED",
-            "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[.flake8]": "PASSED",
-            "tests/unit/test_options_config.py::test_find_config_either_section[flake8]": "PASSED",
-            "tests/unit/test_options_config.py::test_find_config_either_section[flake8:local-plugins]": "PASSED",
-            "tests/unit/test_options_config.py::test_find_config_searches_upwards": "PASSED",
-            "tests/unit/test_options_config.py::test_hierarchical_config_merge": "PASSED",
-            "tests/unit/test_options_config.py::test_hierarchical_config_override": "PASSED",
-            "tests/unit/test_options_config.py::test_pyproject_toml_support": "PASSED",
-            "tests/unit/test_options_config.py::test_hierarchical_config_stops_at_home": "PASSED",
-            "tests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery": "PASSED",
-            "tests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery": "PASSED",
-            "tests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd": "PASSED",
-            "tests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration": "PASSED",
-            "tests/unit/test_options_config.py::test_load_config_append_config": "PASSED",
-            "tests/unit/test_options_config.py::test_load_auto_config_utf8": "PASSED",
-            "tests/unit/test_options_config.py::test_load_explicit_config_utf8": "PASSED",
-            "tests/unit/test_options_config.py::test_load_extra_config_utf8": "PASSED",
-            "tests/unit/test_options_config.py::test_parse_config_no_values": "PASSED",
-            "tests/unit/test_options_config.py::test_parse_config_typed_values": "PASSED",
-            "tests/unit/test_options_config.py::test_parse_config_ignores_unknowns": "PASSED",
-            "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception": "PASSED",
-            "tests/unit/test_options_config.py::test_pyproject_toml_invalid_tool_flake8_section": "PASSED"
-          },
-          "passed_count": 28,
-          "failed_count": 0,
-          "skipped_count": 0,
-          "error_count": 0,
-          "expected": [
-            "test_is_hierarchical_config_supported",
-            "test_config_not_found_returns_empty_list",
-            "test_config_file_without_section_is_not_considered",
-            "test_config_file_with_parse_error_is_not_considered",
-            "test_config_file_with_encoding_error_is_not_considered",
-            "test_find_config_file_exists_at_path",
-            "test_find_config_either_section",
-            "test_find_config_searches_upwards",
-            "test_hierarchical_config_merge",
-            "test_hierarchical_config_override",
-            "test_pyproject_toml_support",
-            "test_hierarchical_config_stops_at_home",
-            "test_load_config_config_specified_skips_discovery",
-            "test_load_config_no_config_file_does_discovery",
-            "test_load_config_no_config_found_sets_cfg_dir_to_pwd",
-            "test_load_config_isolated_ignores_configuration",
-            "test_load_config_append_config",
-            "test_load_auto_config_utf8",
-            "test_load_explicit_config_utf8",
-            "test_load_extra_config_utf8",
-            "test_parse_config_no_values",
-            "test_parse_config_typed_values",
-            "test_parse_config_ignores_unknowns",
-            "test_load_config_missing_file_raises_exception",
-            "test_pyproject_toml_invalid_tool_flake8_section"
-          ],
-          "matched": [
-            [
-              "test_is_hierarchical_config_supported",
-              "tests/unit/test_options_config.py::test_is_hierarchical_config_supported",
-              "PASSED"
-            ],
-            [
-              "test_config_not_found_returns_empty_list",
-              "tests/unit/test_options_config.py::test_config_not_found_returns_empty_list",
-              "PASSED"
-            ],
-            [
-              "test_config_file_without_section_is_not_considered",
-              "tests/unit/test_options_config.py::test_config_file_without_section_is_not_considered",
-              "PASSED"
-            ],
-            [
-              "test_config_file_with_parse_error_is_not_considered",
-              "tests/unit/test_options_config.py::test_config_file_with_parse_error_is_not_considered",
-              "PASSED"
-            ],
-            [
-              "test_config_file_with_encoding_error_is_not_considered",
-              "tests/unit/test_options_config.py::test_config_file_with_encoding_error_is_not_considered",
-              "PASSED"
-            ],
-            [
-              "test_find_config_file_exists_at_path",
-              "tests/unit/test_options_config.py::test_find_config_file_exists_at_path[tox.ini]",
-              "PASSED"
-            ],
-            [
-              "test_find_config_either_section",
-              "tests/unit/test_options_config.py::test_find_config_either_section[flake8]",
-              "PASSED"
-            ],
-            [
-              "test_find_config_searches_upwards",
-              "tests/unit/test_options_config.py::test_find_config_searches_upwards",
-              "PASSED"
-            ],
-            [
-              "test_hierarchical_config_merge",
-              "tests/unit/test_options_config.py::test_hierarchical_config_merge",
-              "PASSED"
-            ],
-            [
-              "test_hierarchical_config_override",
-              "tests/unit/test_options_config.py::test_hierarchical_config_override",
-              "PASSED"
-            ],
-            [
-              "test_pyproject_toml_support",
-              "tests/unit/test_options_config.py::test_pyproject_toml_support",
-              "PASSED"
-            ],
-            [
-              "test_hierarchical_config_stops_at_home",
-              "tests/unit/test_options_config.py::test_hierarchical_config_stops_at_home",
-              "PASSED"
-            ],
-            [
-              "test_load_config_config_specified_skips_discovery",
-              "tests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery",
-              "PASSED"
-            ],
-            [
-              "test_load_config_no_config_file_does_discovery",
-              "tests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery",
-              "PASSED"
-            ],
-            [
-              "test_load_config_no_config_found_sets_cfg_dir_to_pwd",
-              "tests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd",
-              "PASSED"
-            ],
-            [
-              "test_load_config_isolated_ignores_configuration",
-              "tests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration",
-              "PASSED"
-            ],
-            [
-              "test_load_config_append_config",
-              "tests/unit/test_options_config.py::test_load_config_append_config",
-              "PASSED"
-            ],
-            [
-              "test_load_auto_config_utf8",
-              "tests/unit/test_options_config.py::test_load_auto_config_utf8",
-              "PASSED"
-            ],
-            [
-              "test_load_explicit_config_utf8",
-              "tests/unit/test_options_config.py::test_load_explicit_config_utf8",
-              "PASSED"
-            ],
-            [
-              "test_load_extra_config_utf8",
-              "tests/unit/test_options_config.py::test_load_extra_config_utf8",
-              "PASSED"
-            ],
-            [
-              "test_parse_config_no_values",
-              "tests/unit/test_options_config.py::test_parse_config_no_values",
-              "PASSED"
-            ],
-            [
-              "test_parse_config_typed_values",
-              "tests/unit/test_options_config.py::test_parse_config_typed_values",
-              "PASSED"
-            ],
-            [
-              "test_parse_config_ignores_unknowns",
-              "tests/unit/test_options_config.py::test_parse_config_ignores_unknowns",
-              "PASSED"
-            ],
-            [
-              "test_load_config_missing_file_raises_exception",
-              "tests/unit/test_options_config.py::test_load_config_missing_file_raises_exception",
-              "PASSED"
-            ],
-            [
-              "test_pyproject_toml_invalid_tool_flake8_section",
-              "tests/unit/test_options_config.py::test_pyproject_toml_invalid_tool_flake8_section",
-              "PASSED"
-            ]
-          ],
-          "missing": [],
-          "all_expected_passed": true
-        },
-        "output_tail": "st_hierarchical_config_stops_at_home PASSED [ 53%]\ntests/unit/test_options_config.py::test_load_config_config_specified_skips_discovery PASSED [ 57%]\ntests/unit/test_options_config.py::test_load_config_no_config_file_does_discovery PASSED [ 60%]\ntests/unit/test_options_config.py::test_load_config_no_config_found_sets_cfg_dir_to_pwd PASSED [ 64%]\ntests/unit/test_options_config.py::test_load_config_isolated_ignores_configuration PASSED [ 67%]\ntests/unit/test_options_config.py::test_load_config_append_config PASSED [ 71%]\ntests/unit/test_options_config.py::test_load_auto_config_utf8 PASSED     [ 75%]\ntests/unit/test_options_config.py::test_load_explicit_config_utf8 PASSED [ 78%]\ntests/unit/test_options_config.py::test_load_extra_config_utf8 PASSED    [ 82%]\ntests/unit/test_options_config.py::test_parse_config_no_values PASSED    [ 85%]\ntests/unit/test_options_config.py::test_parse_config_typed_values PASSED [ 89%]\ntests/unit/test_options_config.py::test_parse_config_ignores_unknowns PASSED [ 92%]\ntests/unit/test_options_config.py::test_load_config_missing_file_raises_exception PASSED [ 96%]\ntests/unit/test_options_config.py::test_pyproject_toml_invalid_tool_flake8_section PASSED [100%]\n\n============================== 28 passed in 0.13s ==============================\nTest execution completed!\nHEAD is now at fb439e1 Merge pull request #1615 from PyCQA/pre-commit-ci-update-config\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\n/patches/tests.patch:80: trailing whitespace.\n    \n/patches/tests.patch:86: trailing whitespace.\n    \n/patches/tests.patch:90: trailing whitespace.\n    \n/patches/tests.patch:106: trailing whitespace.\n    \n/patches/tests.patch:112: trailing whitespace.\n    \nwarning: squelched 7 whitespace errors\nwarning: 12 lines add whitespace errors.\n",
-        "oracle_is_valid": true
-      },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [
@@ -997,17 +588,6 @@
     },
     {
       "pair": [
-        1,
-        4
-      ],
-      "has_conflict": true,
-      "conflicted_files": [
-        "src/flake8/options/config.py"
-      ],
-      "output_tail": "ion is supported.\"\"\"\n    return True\n\n\ndef _is_pyproject_config(path: str) -> bool:\n    try:\n        import tomli\n    except ImportError:\n        return False\n    if not os.path.isfile(path):\n        return False\n    try:\n        with open(path, \"rb\") as f:\n            data = tomli.load(f)\n        return \"flake8\" in data.get(\"tool\", {})\n    except Exception:\n        return False\n\n\ndef _find_config_file(path: str) -> List[str]:\n    # Name kept but return type changed to List[str]\n    home = os.path.expanduser(\"~\")\n    try:\n        home_stat = os.stat(home)\n        home_id: Optional[Tuple[int, int]] = (home_stat.st_ino, home_stat.st_dev)\n    except Exception:\n        home_id = None\n\n    configs = []\n    is_initial = True\n=======\ndef _stat_key(s: str) -> Tuple[int, int]:\n    # same as what's used by samefile / samestat\n    st = os.stat(s)\n    return st.st_ino, st.st_dev\n\n\ndef _find_config_file(path: str) -> Optional[str]:\n    # on windows if the homedir isn't detected this returns back `~`\n    home = os.path.expanduser(\"~\")\n    home_stat = _stat_key(home) if home != \"~\" else None\n\n    dir_stat = _stat_key(path)\n    cfg = configparser.RawConfigParser()\n>>>>>>> __f1\n    while True:\n        path = os.path.abspath(path)\n        try:\n            curr_stat = os.stat(path)\n--\n            curr_id = None\n\n<<<<<<< HEAD\n        if not is_initial and curr_id == home_id and home_id is not None:\n            break\n=======\n        new_path = os.path.dirname(path)\n        new_dir_stat = _stat_key(new_path)\n        if new_dir_stat == dir_stat or new_dir_stat == home_stat:\n            break\n        else:\n            path = new_path\n            dir_stat = new_dir_stat\n>>>>>>> __f1\n\n        dir_configs = []\n        for candidate in (\"setup.cfg\", \"tox.ini\", \".flake8\", \"pyproject.toml\"):\n            cfg_path = os.path.join(path, candidate)\n            if candidate == \"pyproject.toml\":\n                if _is_pyproject_config(cfg_path):\n                    dir_configs.append(cfg_path)\n            else:\n                cfg = configparser.RawConfigParser()\n                try:\n                    if cfg.read(cfg_path, encoding=\"UTF-8\"):\n                        if \"flake8\" in cfg or \"flake8:local-plugins\" in cfg:\n                            dir_configs.append(cfg_path)\n                except (UnicodeDecodeError, configparser.ParsingError) as e:\n                    LOG.warning(\"ignoring unparseable config %s: %s\", cfg_path, e)\n                except Exception:\n                    continue\n\n        dir_configs.sort()\n        configs = dir_configs + configs\n\n        is_initial = False\n        parent = os.path.dirname(path)\n        if parent == path:\n            break\n        path = parent\n\n    return configs\n\n\ndef load_config(\n    config: Optional[str],\n    extra: List[str],\n    *,\n    isolated: bool = False,\n) -> Tuple[configparser.RawConfigParser, str]:\n    \"\"\"Load the configuration given the user options.\n\n    - in isolated mode, return an empty configuration\n--- END_FILE ---\n"
-    },
-    {
-      "pair": [
         2,
         3
       ],
@@ -1016,28 +596,6 @@
         "src/flake8/options/config.py"
       ],
       "output_tail": "BASE_SHA=fb439e15454f4762b06109aa8712d740f0b52c6d\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/flake8/options/config.py ---\n\n\n<<<<<<< HEAD\ndef _get_user_config_file() -> Optional[str]:\n    \"\"\"Get the platform-specific user configuration file path.\"\"\"\n    if os.name == \"nt\":\n        appdata = os.environ.get(\"APPDATA\")\n        if appdata:\n            path = os.path.join(appdata, \"flake8\", \"config\")\n        else:\n            path = os.path.expanduser(\"~\\\\AppData\\\\Roaming\\\\flake8\\\\config\")\n    else:\n        xdg_config_home = os.environ.get(\"XDG_CONFIG_HOME\")\n        if xdg_config_home:\n            path = os.path.join(xdg_config_home, \"flake8\", \"config\")\n        else:\n            path = os.path.expanduser(\"~/.config/flake8/config\")\n\n    if os.path.isfile(path):\n        return path\n    return None\n\n\ndef _find_config_file(path: str) -> Optional[str]:\n    if not path:\n        return None\n    cfg = configparser.RawConfigParser()\n=======\ndef is_pyproject_toml_supported() -> bool:\n    \"\"\"Return True if pyproject.toml support is available.\"\"\"\n    return tomli is not None\n\n\ndef _is_pyproject_config(path: str) -> bool:\n    if tomli is None or not os.path.isfile(path):\n        return False\n    try:\n        with open(path, \"rb\") as f:\n            data = tomli.load(f)\n        return \"flake8\" in data.get(\"tool\", {})\n    except Exception:\n        return False\n\n\ndef _find_config_file(path: str) -> Optional[str]:\n>>>>>>> __f1\n    while True:\n        for candidate in (\"setup.cfg\", \"tox.ini\", \".flake8\", \"pyproject.toml\"):\n            cfg_path = os.path.join(path, candidate)\n            if candidate == \"pyproject.toml\":\n                if _is_pyproject_config(cfg_path):\n                    return cfg_path\n                continue\n--- END_FILE ---\n"
-    },
-    {
-      "pair": [
-        2,
-        4
-      ],
-      "has_conflict": true,
-      "conflicted_files": [
-        "src/flake8/options/config.py"
-      ],
-      "output_tail": "rn type changed to List[str]\n    home = os.path.expanduser(\"~\")\n    try:\n        home_stat = os.stat(home)\n        home_id: Optional[Tuple[int, int]] = (home_stat.st_ino, home_stat.st_dev)\n    except Exception:\n        home_id = None\n\n    configs = []\n    is_initial = True\n    while True:\n        path = os.path.abspath(path)\n        try:\n            curr_stat = os.stat(path)\n            curr_id: Optional[Tuple[int, int]] = (curr_stat.st_ino, curr_stat.st_dev)\n        except Exception:\n            curr_id = None\n=======\ndef _find_config_file(path: str) -> Optional[str]:\n    while True:\n        for candidate in (\"setup.cfg\", \"tox.ini\", \".flake8\", \"pyproject.toml\"):\n            cfg_path = os.path.join(path, candidate)\n            if candidate == \"pyproject.toml\":\n                if _is_pyproject_config(cfg_path):\n                    return cfg_path\n                continue\n\n            cfg = configparser.RawConfigParser()\n            try:\n                cfg.read(cfg_path, encoding=\"UTF-8\")\n            except (UnicodeDecodeError, configparser.ParsingError) as e:\n                LOG.warning(\"ignoring unparseable config %s: %s\", cfg_path, e)\n            else:\n                # only consider it a config if it contains flake8 sections\n                if \"flake8\" in cfg or \"flake8:local-plugins\" in cfg:\n                    return cfg_path\n>>>>>>> __f1\n\n        if not is_initial and curr_id == home_id and home_id is not None:\n            break\n\n        dir_configs = []\n        for candidate in (\"setup.cfg\", \"tox.ini\", \".flake8\", \"pyproject.toml\"):\n            cfg_path = os.path.join(path, candidate)\n            if candidate == \"pyproject.toml\":\n                if _is_pyproject_config(cfg_path):\n                    dir_configs.append(cfg_path)\n            else:\n                cfg = configparser.RawConfigParser()\n--\n    \"\"\"Load the configuration given the user options.\n\n<<<<<<< HEAD\n    - in isolated mode, return an empty configuration\n    - if a config file is given in config use that, otherwise attempt to\n      discover a configuration using tox.ini / setup.cfg / .flake8\n    - finally, load any extra configuration files\n=======\n    - in ``isolated`` mode, return an empty configuration\n    - if a config file is given in ``config`` use that, otherwise attempt to\n      discover a configuration using ``tox.ini`` / ``setup.cfg`` / `` .flake8``\n    - finally, load any ``extra`` configuration files\n>>>>>>> __f1\n    \"\"\"\n    pwd = os.path.abspath(\".\")\n\n    if isolated:\n        return configparser.RawConfigParser(), pwd\n\n    if config is None:\n        configs = _find_config_file(pwd)\n    else:\n        configs = [config]\n\n    cfg = configparser.RawConfigParser()\n<<<<<<< HEAD\n    cfg_dir = pwd\n    for cfg_path in configs:\n        if cfg_path.endswith(\".toml\"):\n            import tomli\n            try:\n                with open(cfg_path, \"rb\") as f:\n=======\n    if config is not None:\n        if config.endswith(\".toml\"):\n            if tomli is None:\n--- END_FILE ---\n"
-    },
-    {
-      "pair": [
-        3,
-        4
-      ],
-      "has_conflict": true,
-      "conflicted_files": [
-        "src/flake8/options/config.py"
-      ],
-      "output_tail": " str) -> List[str]:\n    # Name kept but return type changed to List[str]\n    home = os.path.expanduser(\"~\")\n    try:\n        home_stat = os.stat(home)\n        home_id: Optional[Tuple[int, int]] = (home_stat.st_ino, home_stat.st_dev)\n    except Exception:\n        home_id = None\n\n    configs = []\n    is_initial = True\n=======\ndef _get_user_config_file() -> Optional[str]:\n    \"\"\"Get the platform-specific user configuration file path.\"\"\"\n    if os.name == \"nt\":\n        appdata = os.environ.get(\"APPDATA\")\n        if appdata:\n            path = os.path.join(appdata, \"flake8\", \"config\")\n        else:\n            path = os.path.expanduser(\"~\\\\AppData\\\\Roaming\\\\flake8\\\\config\")\n    else:\n        xdg_config_home = os.environ.get(\"XDG_CONFIG_HOME\")\n        if xdg_config_home:\n            path = os.path.join(xdg_config_home, \"flake8\", \"config\")\n        else:\n            path = os.path.expanduser(\"~/.config/flake8/config\")\n\n    if os.path.isfile(path):\n        return path\n    return None\n--\n\n    cfg = configparser.RawConfigParser()\n<<<<<<< HEAD\n    cfg_dir = pwd\n    for cfg_path in configs:\n        if cfg_path.endswith(\".toml\"):\n            import tomli\n            try:\n                with open(cfg_path, \"rb\") as f:\n                    data = tomli.load(f)\n                flake8_data = data.get(\"tool\", {}).get(\"flake8\", {})\n                if not isinstance(flake8_data, dict):\n                    raise exceptions.ExecutionError(\n                        f\"tool.flake8 section in {cfg_path} must be a dictionary\"\n                    )\n                if \"flake8\" not in cfg:\n                    cfg.add_section(\"flake8\")\n                for k, v in flake8_data.items():\n                    if isinstance(v, list):\n                        v = \",\".join(str(i) for i in v)\n                    cfg.set(\"flake8\", k, str(v))\n                cfg_dir = os.path.dirname(cfg_path)\n            except Exception as e:\n                if isinstance(e, exceptions.ExecutionError):\n                    raise\n                LOG.warning(\"ignoring unparseable config %s: %s\", cfg_path, e)\n        else:\n            if not cfg.read(cfg_path, encoding=\"UTF-8\"):\n                if config is not None:\n                    raise exceptions.ExecutionError(\n                        f\"The specified config file does not exist: {cfg_path}\"\n                    )\n            else:\n                cfg_dir = os.path.dirname(cfg_path)\n=======\n    if user_config:\n        cfg.read(user_config, encoding=\"UTF-8\")\n\n    if config is not None:\n        if not cfg.read(config, encoding=\"UTF-8\"):\n            raise exceptions.ExecutionError(\n                f\"The specified config file does not exist: {config}\"\n            )\n        cfg_dir = os.path.dirname(config)\n    else:\n        cfg_dir = pwd\n>>>>>>> __f1\n\n    # TODO: remove this and replace it with configuration modifying plugins\n    # read the additional configs afterwards\n    for filename in extra:\n        cfg.read(filename, encoding=\"UTF-8\")\n\n--- END_FILE ---\n"
     }
   ],
   "combined": {
@@ -1559,10 +1117,10 @@
     }
   },
   "summary": {
-    "features_valid": 4,
-    "features_total": 4,
-    "pairs_with_conflict": 6,
-    "pairs_total": 6,
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
     "combined_verified": true,
     "combined_collection_error": false,
     "combined_regressed_parametrization": false,
@@ -1571,5 +1129,7 @@
     "all_pairs_conflict": true,
     "any_pair_conflict": true
   },
-  "finished_at": "2026-05-15T22:30:59Z"
+  "finished_at": "2026-05-15T22:30:59Z",
+  "excluded_pairs": [],
+  "quality_note": "feature4 removed 2026-10-20: check B reviewer decision."
 }

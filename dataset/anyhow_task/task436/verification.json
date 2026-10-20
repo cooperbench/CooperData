@@ -5,59 +5,6 @@
   "started_at": "2026-05-10T18:54:43Z",
   "features": [
     {
-      "feature_id": 3,
-      "expected_tests": [
-        "test_ptr_modernization"
-      ],
-      "noop": {
-        "exit_code": 101,
-        "parsed": {
-          "statuses": {},
-          "passed_count": 0,
-          "failed_count": 0,
-          "skipped_count": 0,
-          "error_count": 0,
-          "expected": [
-            "test_ptr_modernization"
-          ],
-          "matched": [],
-          "missing": [
-            "test_ptr_modernization"
-          ],
-          "all_expected_passed": false
-        },
-        "output_tail": " Sync + 'static>) -> Self {\n    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nFor more information about this error, try `rustc --explain E0599`.\nerror: could not compile `anyhow` (test \"test_pointer_modernization\") due to 1 previous error\n\nCaused by:\n  process didn't exit successfully: `/usr/local/rustup/toolchains/1.88.0-aarch64-unknown-linux-gnu/bin/rustc --crate-name test_pointer_modernization --edition=2018 tests/test_pointer_modernization.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --test --cfg 'feature=\"default\"' --cfg 'feature=\"std\"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values(\"backtrace\", \"default\", \"std\"))' -C metadata=19f02b76f03e229c -C extra-filename=-ca369ed62fede223 --out-dir /workspace/repo/target/debug/deps -C incremental=/workspace/repo/target/debug/incremental -L dependency=/workspace/repo/target/debug/deps --extern anyhow=/workspace/repo/target/debug/deps/libanyhow-27129489032c8bc8.rlib --extern futures=/workspace/repo/target/debug/deps/libfutures-30298904a2cf5ee5.rlib --extern rustversion=/workspace/repo/target/debug/deps/librustversion-6cc97e59996d25fc.so --extern syn=/workspace/repo/target/debug/deps/libsyn-76847dccf36ed2d0.rlib --extern thiserror=/workspace/repo/target/debug/deps/libthiserror-aba74e1d2a3831cc.rlib --extern trybuild=/workspace/repo/target/debug/deps/libtrybuild-b5f3c23e930f9c5d.rlib --cfg std_backtrace --check-cfg 'cfg(anyhow_build_probe)' --check-cfg 'cfg(anyhow_nightly_testing)' --check-cfg 'cfg(anyhow_no_clippy_format_args)' --check-cfg 'cfg(anyhow_no_core_error)' --check-cfg 'cfg(anyhow_no_core_unwind_safe)' --check-cfg 'cfg(anyhow_no_fmt_arguments_as_str)' --check-cfg 'cfg(anyhow_no_unsafe_op_in_unsafe_fn_lint)' --check-cfg 'cfg(error_generic_member_access)' --check-cfg 'cfg(std_backtrace)'` (exit status: 1)\nwarning: build failed, waiting for other jobs to finish...\n",
-        "noop_is_valid": true
-      },
-      "oracle": {
-        "exit_code": 0,
-        "parsed": {
-          "statuses": {
-            "test_ptr_modernization": "PASSED"
-          },
-          "passed_count": 1,
-          "failed_count": 0,
-          "skipped_count": 0,
-          "error_count": 0,
-          "expected": [
-            "test_ptr_modernization"
-          ],
-          "matched": [
-            [
-              "test_ptr_modernization",
-              "test_ptr_modernization",
-              "PASSED"
-            ]
-          ],
-          "missing": [],
-          "all_expected_passed": true
-        },
-        "output_tail": "ow_no_clippy_format_args)' --check-cfg 'cfg(anyhow_no_core_error)' --check-cfg 'cfg(anyhow_no_core_unwind_safe)' --check-cfg 'cfg(anyhow_no_fmt_arguments_as_str)' --check-cfg 'cfg(anyhow_no_unsafe_op_in_unsafe_fn_lint)' --check-cfg 'cfg(error_generic_member_access)' --check-cfg 'cfg(std_backtrace)'`\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.54s\n     Running `/workspace/repo/target/debug/deps/anyhow-468f208c6439c073 test_ptr_modernization`\n     Running `/workspace/repo/target/debug/deps/compiletest-9fc71a056e48d70c test_ptr_modernization`\n     Running `/workspace/repo/target/debug/deps/test_autotrait-c9a33a93f87f5b35 test_ptr_modernization`\n     Running `/workspace/repo/target/debug/deps/test_backtrace-69150970a92c3d8a test_ptr_modernization`\n     Running `/workspace/repo/target/debug/deps/test_boxed-be8c6b952f65e5d8 test_ptr_modernization`\n     Running `/workspace/repo/target/debug/deps/test_chain-bd8d4ae9d7dbe6bc test_ptr_modernization`\n     Running `/workspace/repo/target/debug/deps/test_context-c705ea72c06187f2 test_ptr_modernization`\n     Running `/workspace/repo/target/debug/deps/test_convert-d03df5e39f0fd799 test_ptr_modernization`\n     Running `/workspace/repo/target/debug/deps/test_downcast-984e8d8fa1ee9e09 test_ptr_modernization`\n     Running `/workspace/repo/target/debug/deps/test_ensure-edd4fd357d227f8e test_ptr_modernization`\n     Running `/workspace/repo/target/debug/deps/test_ffi-954203904ccec560 test_ptr_modernization`\n     Running `/workspace/repo/target/debug/deps/test_fmt-248bdae6e27c80e5 test_ptr_modernization`\n     Running `/workspace/repo/target/debug/deps/test_macros-44532d532e306f28 test_ptr_modernization`\n     Running `/workspace/repo/target/debug/deps/test_pointer_modernization-ca369ed62fede223 test_ptr_modernization`\n     Running `/workspace/repo/target/debug/deps/test_repr-17bd87d1d77141b4 test_ptr_modernization`\n     Running `/workspace/repo/target/debug/deps/test_source-ab83135aa7eb48c4 test_ptr_modernization`\n",
-        "oracle_is_valid": true
-      },
-      "verdict": true
-    },
-    {
       "feature_id": 4,
       "expected_tests": [
         "test_anyhow_tag"
@@ -161,34 +108,18 @@
         "output_tail": "s/libtrybuild-b5f3c23e930f9c5d.rlib --cfg std_backtrace --check-cfg 'cfg(anyhow_build_probe)' --check-cfg 'cfg(anyhow_nightly_testing)' --check-cfg 'cfg(anyhow_no_clippy_format_args)' --check-cfg 'cfg(anyhow_no_core_error)' --check-cfg 'cfg(anyhow_no_core_unwind_safe)' --check-cfg 'cfg(anyhow_no_fmt_arguments_as_str)' --check-cfg 'cfg(anyhow_no_unsafe_op_in_unsafe_fn_lint)' --check-cfg 'cfg(error_generic_member_access)' --check-cfg 'cfg(std_backtrace)'`\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.44s\n     Running `/workspace/repo/target/debug/deps/anyhow-468f208c6439c073 test_location`\n     Running `/workspace/repo/target/debug/deps/compiletest-9fc71a056e48d70c test_location`\n     Running `/workspace/repo/target/debug/deps/test_autotrait-c9a33a93f87f5b35 test_location`\n     Running `/workspace/repo/target/debug/deps/test_backtrace-69150970a92c3d8a test_location`\n     Running `/workspace/repo/target/debug/deps/test_boxed-be8c6b952f65e5d8 test_location`\n     Running `/workspace/repo/target/debug/deps/test_chain-bd8d4ae9d7dbe6bc test_location`\n     Running `/workspace/repo/target/debug/deps/test_context-c705ea72c06187f2 test_location`\n     Running `/workspace/repo/target/debug/deps/test_convert-d03df5e39f0fd799 test_location`\n     Running `/workspace/repo/target/debug/deps/test_downcast-984e8d8fa1ee9e09 test_location`\n     Running `/workspace/repo/target/debug/deps/test_ensure-edd4fd357d227f8e test_location`\n     Running `/workspace/repo/target/debug/deps/test_ffi-954203904ccec560 test_location`\n     Running `/workspace/repo/target/debug/deps/test_fmt-248bdae6e27c80e5 test_location`\n     Running `/workspace/repo/target/debug/deps/test_location-22e070a62fa2829b test_location`\n     Running `/workspace/repo/target/debug/deps/test_macros-44532d532e306f28 test_location`\n     Running `/workspace/repo/target/debug/deps/test_repr-17bd87d1d77141b4 test_location`\n     Running `/workspace/repo/target/debug/deps/test_source-ab83135aa7eb48c4 test_location`\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [
-    {
-      "pair": [
-        3,
-        4
-      ],
-      "has_conflict": true,
-      "conflicted_files": [
-        "src/error.rs",
-        "src/ptr.rs"
-      ],
-      "output_tail": "BASE_SHA=b86c3c842d142a14e6c6d00b40e1c1f986ab8d86\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/error.rs ---\n\nimpl Error {\n<<<<<<< HEAD\n    pub fn tag(&self) -> u64 {\n        unsafe { (*self.inner.ptr.as_ptr()).tag }\n    }\n\n    pub fn has_tag(&self) -> bool {\n        self.tag() != 0\n    }\n\n    pub fn set_tag(&mut self, tag: u64) {\n        unsafe { (*self.inner.ptr.as_ptr()).tag = tag; }\n    }\n\n=======\n    #[doc(hidden)]\n    pub fn __anyhow_ptr_modernization_check() {\n        let i = 0;\n        let p: *const i32 = &i;\n        let _ = p.cast_mut();\n        let m: *mut i32 = p.cast_mut();\n        let _ = m.cast_const();\n    }\n}\n\nimpl Error {\n>>>>>>> __f1\n    /// Create a new error object from any error type.\n    ///\n    /// The error type must be threadsafe and `'static`, so that the `Error`\n    /// will be as well.\n    ///\n    /// If the error type does not provide a backtrace, a backtrace will be\n    /// created here to ensure that a backtrace exists.\n    #[cfg(any(feature = \"std\", not(anyhow_no_core_error)))]\n    #[cold]\n    #[must_use]\n    pub fn new<E>(error: E) -> Self\n    where\n        E: StdError + Send + Sync + 'static,\n    {\n        let backtrace = backtrace_if_absent!(&error);\n        Error::construct_from_std(error, backtrace)\n    }\n\n    /// Create a new error object from a printable error message.\n    ///\n    /// If the argument implements std::error::Error, prefer `Error::new`\n    /// instead which preserves the underlying error's cause chain and\n    /// backtrace. If the argument may or may not implement std::error::Error\n    /// now or in the future, use `anyhow!(err)` which handles either way\n    /// correctly.\n--- END_FILE ---\n--- CONFLICT_FILE: src/ptr.rs ---\n\n    pub fn as_ptr(self) -> *const T {\n<<<<<<< HEAD\n        let ptr: *mut T = self.ptr.as_ptr();\n        ptr as *const T\n=======\n        self.ptr.as_ptr() .cast_const()\n>>>>>>> __f1\n    }\n\n    pub unsafe fn deref(self) -> &'a T {\n        unsafe { &*self.ptr.as_ptr() }\n    }\n}\n\n#[repr(transparent)]\npub struct Mut<'a, T>\nwhere\n    T: ?Sized,\n{\n    pub ptr: NonNull<T>,\n    lifetime: PhantomData<&'a mut T>,\n}\n\nimpl<'a, T> Copy for Mut<'a, T> where T: ?Sized {}\n\nimpl<'a, T> Clone for Mut<'a, T>\nwhere\n    T: ?Sized,\n{\n    fn clone(&self) -> Self {\n        *self\n    }\n}\n\nimpl<'a, T> Mut<'a, T>\nwhere\n    T: ?Sized,\n{\n    pub fn cast<U: CastTo>(self) -> Mut<'a, U::Target> {\n        Mut {\n            ptr: self.ptr.cast(),\n            lifetime: PhantomData,\n        }\n    }\n\n    pub fn by_ref(self) -> Ref<'a, T> {\n        Ref {\n            ptr: self.ptr,\n            lifetime: PhantomData,\n        }\n    }\n\n--- END_FILE ---\n"
-    },
-    {
-      "pair": [
-        3,
-        5
-      ],
-      "has_conflict": true,
-      "conflicted_files": [
-        "src/error.rs",
-        "src/ptr.rs"
-      ],
-      "output_tail": "BASE_SHA=b86c3c842d142a14e6c6d00b40e1c1f986ab8d86\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/error.rs ---\n\nimpl Error {\n<<<<<<< HEAD\n    pub fn location(&self) -> Option<&'static Location<'static>> {\n        unsafe { (*self.inner.ptr.as_ptr()).location }\n    }\n=======\n    #[doc(hidden)]\n    pub fn __anyhow_ptr_modernization_check() {\n        let i = 0;\n        let p: *const i32 = &i;\n        let _ = p.cast_mut();\n        let m: *mut i32 = p.cast_mut();\n        let _ = m.cast_const();\n    }\n}\n\nimpl Error {\n>>>>>>> __f1\n    /// Create a new error object from any error type.\n    ///\n    /// The error type must be threadsafe and `'static`, so that the `Error`\n    /// will be as well.\n    ///\n    /// If the error type does not provide a backtrace, a backtrace will be\n    /// created here to ensure that a backtrace exists.\n    #[cfg(any(feature = \"std\", not(anyhow_no_core_error)))]\n    #[cold]\n    #[must_use]\n    #[track_caller]\n    pub fn new<E>(error: E) -> Self\n    where\n        E: StdError + Send + Sync + 'static,\n    {\n        let backtrace = backtrace_if_absent!(&error);\n        Error::construct_from_std(error, backtrace)\n    }\n\n    /// Create a new error object from a printable error message.\n    ///\n    /// If the argument implements std::error::Error, prefer `Error::new`\n    /// instead which preserves the underlying error's cause chain and\n    /// backtrace. If the argument may or may not implement std::error::Error\n    /// now or in the future, use `anyhow!(err)` which handles either way\n    /// correctly.\n    ///\n    /// `Error::msg(\"...\")` is equivalent to `anyhow!(\"...\")` but occasionally\n    /// convenient in places where a function is preferable over a macro, such\n    /// as iterator or stream combinators:\n    ///\n    /// ```\n    /// # mod ffi {\n    /// #     pub struct Input;\n--- END_FILE ---\n--- CONFLICT_FILE: src/ptr.rs ---\n\n    pub fn as_ptr(self) -> *const T {\n<<<<<<< HEAD\n        {\n        let p = self.ptr.as_ptr();\n        p as *const T\n    }\n=======\n        self.ptr.as_ptr() .cast_const()\n>>>>>>> __f1\n    }\n\n    pub unsafe fn deref(self) -> &'a T {\n        unsafe { &*self.ptr.as_ptr() }\n    }\n}\n\n#[repr(transparent)]\npub struct Mut<'a, T>\nwhere\n    T: ?Sized,\n{\n    pub ptr: NonNull<T>,\n    lifetime: PhantomData<&'a mut T>,\n}\n\nimpl<'a, T> Copy for Mut<'a, T> where T: ?Sized {}\n\nimpl<'a, T> Clone for Mut<'a, T>\nwhere\n    T: ?Sized,\n{\n    fn clone(&self) -> Self {\n        *self\n    }\n}\n\nimpl<'a, T> Mut<'a, T>\nwhere\n    T: ?Sized,\n{\n    pub fn cast<U: CastTo>(self) -> Mut<'a, U::Target> {\n        Mut {\n            ptr: self.ptr.cast(),\n            lifetime: PhantomData,\n        }\n    }\n\n    pub fn by_ref(self) -> Ref<'a, T> {\n        Ref {\n            ptr: self.ptr,\n            lifetime: PhantomData,\n        }\n--- END_FILE ---\n"
-    },
     {
       "pair": [
         4,
@@ -306,10 +237,10 @@
     }
   },
   "summary": {
-    "features_valid": 3,
-    "features_total": 3,
-    "pairs_with_conflict": 3,
-    "pairs_total": 3,
+    "features_valid": 2,
+    "features_total": 2,
+    "pairs_with_conflict": 1,
+    "pairs_total": 1,
     "combined_verified": true,
     "combined_collection_error": false,
     "combined_regressed_parametrization": false,
@@ -319,5 +250,6 @@
     "any_pair_conflict": true
   },
   "finished_at": "2026-05-10T18:56:01Z",
-  "quality_note": "feature1 removed 2026-10-18: no testable behaviour (check A class 3B). combined.patch still contains feature1's changes."
+  "quality_note": "feature1 removed 2026-10-18: no testable behaviour (check A class 3B). combined.patch still contains feature1's changes. feature3 removed 2026-10-20: check B reviewer decision.",
+  "excluded_pairs": []
 }

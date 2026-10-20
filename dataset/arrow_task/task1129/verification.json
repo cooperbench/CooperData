@@ -6,7 +6,11 @@
   "features": [
     {
       "feature_id": 1,
-      "expected_tests": [],
+      "expected_tests": [
+        "test_pre_commit_mypy_revision",
+        "test_setup_cfg_mypy_options",
+        "test_type_ignores_have_error_codes"
+      ],
       "noop": {
         "exit_code": 1,
         "parsed": {
@@ -481,7 +485,15 @@
         "output_tail": "/test_locales.py::TestDanishLocale::test_plurals PASSED             [ 90%]\ntests/test_locales.py::TestDanishLocale::test_ordinal_number PASSED      [ 90%]\ntests/test_locales.py::TestDanishLocale::test_format_timeframe PASSED    [ 91%]\ntests/test_locales.py::TestDanishLocale::test_format_relative_now PASSED [ 91%]\ntests/test_locales.py::TestDanishLocale::test_format_relative_past PASSED [ 92%]\ntests/test_locales.py::TestDanishLocale::test_format_relative_future PASSED [ 92%]\ntests/test_locales.py::TestDanishLocale::test_weekday PASSED             [ 93%]\ntests/test_locales.py::TestAmharicLocale::test_format_timeframe PASSED   [ 93%]\ntests/test_locales.py::TestAmharicLocale::test_describe_am PASSED        [ 94%]\ntests/test_locales.py::TestAmharicLocale::test_format_relative_now PASSED [ 94%]\ntests/test_locales.py::TestAmharicLocale::test_ordinal_number PASSED     [ 95%]\ntests/test_locales.py::TestAmharicLocale::test_format_relative_future PASSED [ 95%]\ntests/test_locales.py::TestAmharicLocale::test_format_relative_past PASSED [ 95%]\ntests/test_locales.py::TestAmharicLocale::test_weekday PASSED            [ 96%]\ntests/test_locales.py::TestArmenianLocale::test_describe PASSED          [ 96%]\ntests/test_locales.py::TestArmenianLocale::test_meridians_hy PASSED      [ 97%]\ntests/test_locales.py::TestArmenianLocale::test_format_timeframe PASSED  [ 97%]\ntests/test_locales.py::TestArmenianLocale::test_weekday PASSED           [ 98%]\ntests/test_locales.py::TestUzbekLocale::test_singles_mk PASSED           [ 98%]\ntests/test_locales.py::TestUzbekLocale::test_describe_mk PASSED          [ 99%]\ntests/test_locales.py::TestUzbekLocale::test_relative_mk PASSED          [ 99%]\ntests/test_locales.py::TestUzbekLocale::test_plurals_mk PASSED           [100%]\n\n============================= 220 passed in 1.12s ==============================\nTest execution completed!\nHEAD is now at 8cac5fa Spelling Fixes (#1131)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 2,

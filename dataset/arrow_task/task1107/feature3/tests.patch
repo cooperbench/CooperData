@@ -1,9 +1,9 @@
 diff --git a/tests/test_new_feature.py b/tests/test_new_feature.py
 new file mode 100644
-index 0000000..42cc272
+index 0000000..ec267d3
 --- /dev/null
 +++ b/tests/test_new_feature.py
-@@ -0,0 +1,51 @@
+@@ -0,0 +1,49 @@
 +import unittest
 +import arrow
 +from datetime import datetime
@@ -33,9 +33,7 @@ index 0000000..42cc272
 +        # Default should be True
 +        self.assertEqual(arw.dehumanize("2 hours and 1 hours ago"), arrow.get(2021, 1, 1, 9, 0))
 +        
-+        # When False, it should take the last match (to be consistent with old overwriting behavior)
-+        # Wait, old behavior was search(), which takes the FIRST match.
-+        # Let's see.
++        # When False, the last occurrence of the unit wins
 +        result = arw.dehumanize("2 hours and 1 hours ago", sum_units=False)
 +        expected = arrow.get(2021, 1, 1, 11, 0) # Last match is 1 hour
 +        self.assertEqual(result, expected, f"Expected {expected}, got {result}")

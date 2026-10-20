@@ -9,7 +9,7 @@ The following improvements should be made to the signature validation logic:
     - If a subject method has mandatory keyword-only arguments that are not present in the protocol, a `TypeCheckError` should be raised.
     - If a subject method has extra mandatory positional-or-keyword arguments not accounted for by the protocol's positional or keyword-only requirements, it should be flagged (e.g., as "too many mandatory positional arguments").
     - Optional parameters (those with default values) in the subject that are missing from the protocol should be ignored and not cause validation failures.
-- **Consistent Method Stripping**: The logic that removes the initial `self` or `cls` parameter from instance or class methods should be applied uniformly to both the protocol and the subject signatures before they are compared.
+- **Consistent Method Stripping**: The logic that removes the initial `self` or `cls` parameter from instance or class methods should be applied uniformly to both the protocol and the subject signatures before they are compared. A method that declares no parameters at all (for example a callable such as `lambda: None` assigned in the class body) must be compared as having zero parameters instead of failing with an unexpected error; such a method therefore satisfies a protocol method that declares nothing besides `self`.
 
 ```python
 class MyProtocol(Protocol):

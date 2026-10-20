@@ -5,7 +5,7 @@ Currently, the mocked dbt `var()` builtin in the Jinja templater returns a plain
 The `var()` builtin should instead return a string-like placeholder object that emulates dbt's variable behavior during templating. This object should:
 
 - Maintain string-like behavior, defaulting to the value `"item"`. It should support standard string operations such as equality, concatenation, casing (e.g., `.upper()`), and integer-based indexing or slicing.
-- Support string-based subscripting (e.g., `var['key']`) and attribute access (e.g., `var.attribute`). Instead of failing or returning `None`, these operations should return a placeholder (ideally the object itself) to allow for deeply nested access like `var['a']['b'].c`.
+- Support string-based subscripting (e.g., `var['key']`) and attribute access (e.g., `var.attribute`). Instead of failing or returning `None`, these operations must return the very same placeholder object, i.e. both `var['key'] is var` and `var.attribute is var` are true, so that deeply nested access like `var['a']['b'].c` keeps resolving to that same placeholder.
 
 This ensures that complex dbt variable references do not collapse to empty strings, allowing the resulting SQL to be parsed and fixed correctly.
 

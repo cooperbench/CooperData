@@ -258,10 +258,10 @@
       "feature_id": 4,
       "expected_tests": [
         "should clamp loaded/progress and avoid negative bytes for out-of-order events",
-        "should include stalled property and detect stalled progress",
-        "should support default stalledThreshold",
+        "should handle missing event object gracefully",
         "should handle non-object config and use default stalledThreshold",
-        "should handle missing event object gracefully"
+        "should include stalled property and detect stalled progress",
+        "should support default stalledThreshold"
       ],
       "noop": {
         "exit_code": 1,
@@ -353,7 +353,15 @@
         "output_tail": "ling JS deps \u2026\n+ npm run test:vitest -- --reporter=verbose tests/unit/helpers/progressEventReducer.test.js \n\n> axios@1.16.0 test:vitest\n> vitest run --reporter=verbose tests/unit/helpers/progressEventReducer.test.js\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.5 \u001b[39m\u001b[90m/workspace/repo\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould clamp loaded/progress and avoid negative bytes for out-of-order events\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould include stalled property and detect stalled progress\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould support default stalledThreshold\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould handle non-object config and use default stalledThreshold\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould handle missing event object gracefully\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:02:44\n\u001b[2m   Duration \u001b[22m 202ms\u001b[2m (transform 43ms, setup 0ms, import 76ms, tests 8ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at 44f0c5b chore: change sponsorship link and add Twicsy advertisement (#10869)\nRemoving node_modules/\n/patches/tests.patch:38: trailing whitespace.\n    \n/patches/tests.patch:78: trailing whitespace.\n    \n/patches/tests.patch:84: trailing whitespace.\n  \nwarning: 3 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 5,
@@ -574,18 +582,26 @@
         "output_tail": "ink and add Twicsy advertisement (#10869)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n[runner.sh] Installing JS deps \u2026\n+ npm run test:vitest -- --reporter=verbose tests/unit/helpers/progressEventReducer.test.js \n\n> axios@1.16.0 test:vitest\n> vitest run --reporter=verbose tests/unit/helpers/progressEventReducer.test.js\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.5 \u001b[39m\u001b[90m/workspace/repo\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould clamp loaded/progress and avoid negative bytes for out-of-order events\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould support pause and resume functionality and track elapsed/duration\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould handle edge cases for pause/resume and malformed events\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:03:11\n\u001b[2m   Duration \u001b[22m 194ms\u001b[2m (transform 44ms, setup 0ms, import 76ms, tests 6ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at 44f0c5b chore: change sponsorship link and add Twicsy advertisement (#10869)\nRemoving node_modules/\n/patches/tests.patch:20: trailing whitespace.\n      events.push({...data}); \n/patches/tests.patch:31: trailing whitespace.\n    \n/patches/tests.patch:42: trailing whitespace.\n    expect(events[2].elapsed).toBe(2); \n/patches/tests.patch:48: trailing whitespace.\n    expect(events.length).toBe(3); \n/patches/tests.patch:54: trailing whitespace.\n    expect(events[3].elapsed).toBe(2); \nwarning: squelched 2 whitespace errors\nwarning: 7 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 7,
       "expected_tests": [
-        "should clamp loaded/progress and avoid negative bytes for out-of-order events",
-        "should use total from config if provided",
-        "should use total as a shorthand number for config",
-        "should throttle based on minUpdateBytes",
         "should calculate estimatedTimestamp when rate is available",
+        "should clamp loaded/progress and avoid negative bytes for out-of-order events",
+        "should handle missing event object gracefully",
         "should support custom speedometer configuration",
-        "should handle missing event object gracefully"
+        "should throttle based on minUpdateBytes",
+        "should use total as a shorthand number for config",
+        "should use total from config if provided"
       ],
       "noop": {
         "exit_code": 1,
@@ -703,7 +719,15 @@
         "output_tail": " unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould use total as a shorthand number for config\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould throttle based on minUpdateBytes\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould calculate estimatedTimestamp when rate is available\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould support custom speedometer configuration\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould handle missing event object gracefully\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m7 passed\u001b[39m\u001b[22m\u001b[90m (7)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:03:25\n\u001b[2m   Duration \u001b[22m 202ms\u001b[2m (transform 45ms, setup 0ms, import 77ms, tests 6ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at 44f0c5b chore: change sponsorship link and add Twicsy advertisement (#10869)\nRemoving node_modules/\n/patches/tests.patch:49: trailing whitespace.\n    onProgress({ lengthComputable: true, loaded: 50, total: 1000 }); \n/patches/tests.patch:50: trailing whitespace.\n    onProgress({ lengthComputable: true, loaded: 80, total: 1000 }); \n/patches/tests.patch:51: trailing whitespace.\n    onProgress({ lengthComputable: true, loaded: 160, total: 1000 }); \n/patches/tests.patch:52: trailing whitespace.\n    onProgress({ lengthComputable: true, loaded: 1000, total: 1000 }); \n/patches/tests.patch:111: trailing whitespace.\n  \nwarning: 5 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": false,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 8,
@@ -817,7 +841,15 @@
         "output_tail": "\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould clamp loaded/progress and avoid negative bytes for out-of-order events\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould support estimatedArrival and totalDuration\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould detect trend changes\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould support custom startTime\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould support total override as a number\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer\u001b[2m > \u001b[22mshould handle malformed events gracefully\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m6 passed\u001b[39m\u001b[22m\u001b[90m (6)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:03:43\n\u001b[2m   Duration \u001b[22m 199ms\u001b[2m (transform 45ms, setup 0ms, import 77ms, tests 7ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at 44f0c5b chore: change sponsorship link and add Twicsy advertisement (#10869)\nRemoving node_modules/\n/patches/feature.patch:48: trailing whitespace.\n    \nwarning: 1 line adds whitespace errors.\n/patches/tests.patch:28: trailing whitespace.\n    \n/patches/tests.patch:39: trailing whitespace.\n    \n/patches/tests.patch:61: trailing whitespace.\n    \n/patches/tests.patch:97: trailing whitespace.\n  \nwarning: 4 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 9,
@@ -950,7 +982,15 @@
         "output_tail": "sEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer batching\u001b[2m > \u001b[22mshould batch events until batchSize is reached\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer batching\u001b[2m > \u001b[22mshould batch events until batchDelay is reached\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer batching\u001b[2m > \u001b[22mshould notify the final event immediately\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer batching\u001b[2m > \u001b[22mshould support total override in options\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer batching\u001b[2m > \u001b[22mshould support shorthand total as options\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mhelpers::progressEventReducer batching\u001b[2m > \u001b[22mshould return early if event is null\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m tests/unit/helpers/progressEventReducer.test.js\u001b[2m > \u001b[22mshould notify all events by default (no batching)\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m8 passed\u001b[39m\u001b[22m\u001b[90m (8)\u001b[39m\n\u001b[2m   Start at \u001b[22m 05:03:57\n\u001b[2m   Duration \u001b[22m 197ms\u001b[2m (transform 44ms, setup 0ms, import 75ms, tests 8ms, environment 0ms)\u001b[22m\n\nTest execution completed!\nHEAD is now at 44f0c5b chore: change sponsorship link and add Twicsy advertisement (#10869)\nRemoving node_modules/\n/patches/feature.patch:17: trailing whitespace.\n  \n/patches/feature.patch:48: trailing whitespace.\n    \n/patches/feature.patch:51: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [

@@ -7,7 +7,7 @@ The `Context` class should be updated to track block execution metadata:
 - `block_call_depth`: An integer tracking the current nesting level of block calls.
 
 When a block is invoked through a `BlockReference`, the system should:
-1. Check if `environment.max_block_depth` is set. If the current `block_call_depth` meets or exceeds this limit, raise a `TemplateRuntimeError`.
+1. Check if `environment.max_block_depth` is set. If the current `block_call_depth` meets or exceeds this limit, raise a `TemplateRuntimeError` whose message reads `Maximum block depth exceeded (max N)`, where `N` is the configured limit.
 2. Increment the `block_call_depth` for the duration of that block's execution.
 3. Append the block's name to `blocks_executed`.
 4. Create a derived context for the block execution that includes any provided variables.

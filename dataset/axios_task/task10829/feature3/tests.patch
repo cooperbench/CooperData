@@ -1,5 +1,5 @@
 diff --git a/tests/unit/fromDataURI.test.js b/tests/unit/fromDataURI.test.js
-index ef4f1e3..61eb8ff 100644
+index ef4f1e3..e4d5898 100644
 --- a/tests/unit/fromDataURI.test.js
 +++ b/tests/unit/fromDataURI.test.js
 @@ -1,6 +1,7 @@
@@ -10,7 +10,7 @@ index ef4f1e3..61eb8ff 100644
  
  describe('helpers::fromDataURI', () => {
    it('should return buffer from data uri', () => {
-@@ -10,4 +11,34 @@ describe('helpers::fromDataURI', () => {
+@@ -10,4 +11,38 @@ describe('helpers::fromDataURI', () => {
  
      assert.deepStrictEqual(fromDataURI(dataURI, false), buffer);
    });
@@ -43,5 +43,9 @@ index ef4f1e3..61eb8ff 100644
 +    const isoData = 'data:text/plain;charset=iso-8859-1;base64,6Q==';
 +    const blob = fromDataURI(isoData, true, { targetCharset: 'utf-16le' });
 +    assert.ok(blob.type.includes('charset=utf-16le'), 'Blob type should include target charset');
++
++    // No charset declared and no targetCharset requested: the type is left untouched
++    const plain = fromDataURI('data:application/octet-stream;base64,MTIz', true);
++    assert.strictEqual(plain.type, 'application/octet-stream');
 +  });
  });

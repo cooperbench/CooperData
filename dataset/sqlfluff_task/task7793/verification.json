@@ -126,7 +126,15 @@
         "output_tail": "[ 92%]\ntest/core/templaters/builtins_test.py::test_relation_emulator_magic_methods PASSED [100%]\n\n============================== 14 passed in 1.34s ==============================\nTest execution completed!\nHEAD is now at f32ab9fb7 fix: ST11 false positive on struct/nested field access (#7795)\nRemoving .pytest_cache/\nRemoving src/sqlfluff/__pycache__/\nRemoving src/sqlfluff/api/__pycache__/\nRemoving src/sqlfluff/cli/__pycache__/\nRemoving src/sqlfluff/core/__pycache__/\nRemoving src/sqlfluff/core/config/__pycache__/\nRemoving src/sqlfluff/core/dialects/__pycache__/\nRemoving src/sqlfluff/core/helpers/__pycache__/\nRemoving src/sqlfluff/core/linter/__pycache__/\nRemoving src/sqlfluff/core/parser/__pycache__/\nRemoving src/sqlfluff/core/parser/grammar/__pycache__/\nRemoving src/sqlfluff/core/parser/segments/__pycache__/\nRemoving src/sqlfluff/core/plugin/__pycache__/\nRemoving src/sqlfluff/core/rules/__pycache__/\nRemoving src/sqlfluff/core/templaters/__pycache__/\nRemoving src/sqlfluff/core/templaters/builtins/__pycache__/\nRemoving src/sqlfluff/core/templaters/slicers/__pycache__/\nRemoving src/sqlfluff/dialects/__pycache__/\nRemoving src/sqlfluff/rules/__pycache__/\nRemoving src/sqlfluff/rules/aliasing/__pycache__/\nRemoving src/sqlfluff/rules/ambiguous/__pycache__/\nRemoving src/sqlfluff/rules/capitalisation/__pycache__/\nRemoving src/sqlfluff/rules/convention/__pycache__/\nRemoving src/sqlfluff/rules/jinja/__pycache__/\nRemoving src/sqlfluff/rules/layout/__pycache__/\nRemoving src/sqlfluff/rules/oracle/__pycache__/\nRemoving src/sqlfluff/rules/references/__pycache__/\nRemoving src/sqlfluff/rules/structure/__pycache__/\nRemoving src/sqlfluff/rules/tsql/__pycache__/\nRemoving src/sqlfluff/utils/__pycache__/\nRemoving src/sqlfluff/utils/analysis/__pycache__/\nRemoving src/sqlfluff/utils/functional/__pycache__/\nRemoving src/sqlfluff/utils/reflow/__pycache__/\nRemoving test/__pycache__/\nRemoving test/core/__pycache__/\nRemoving test/core/linter/__pycache__/\nRemoving test/core/templaters/__pycache__/\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 2,
@@ -185,15 +193,23 @@
         "output_tail": "-3.6.1, cov-6.0.0, hypothesis-6.119.2\ncollecting ... collected 1 item\n\ntest/core/templaters/dbt_builtins_enhanced_test.py::test__templater_jinja_dbt_ref_enhanced PASSED [100%]\n\n============================== 1 passed in 0.71s ===============================\nTest execution completed!\nHEAD is now at f32ab9fb7 fix: ST11 false positive on struct/nested field access (#7795)\nRemoving .pytest_cache/\nRemoving src/sqlfluff/__pycache__/\nRemoving src/sqlfluff/api/__pycache__/\nRemoving src/sqlfluff/cli/__pycache__/\nRemoving src/sqlfluff/core/__pycache__/\nRemoving src/sqlfluff/core/config/__pycache__/\nRemoving src/sqlfluff/core/dialects/__pycache__/\nRemoving src/sqlfluff/core/helpers/__pycache__/\nRemoving src/sqlfluff/core/linter/__pycache__/\nRemoving src/sqlfluff/core/parser/__pycache__/\nRemoving src/sqlfluff/core/parser/grammar/__pycache__/\nRemoving src/sqlfluff/core/parser/segments/__pycache__/\nRemoving src/sqlfluff/core/plugin/__pycache__/\nRemoving src/sqlfluff/core/rules/__pycache__/\nRemoving src/sqlfluff/core/templaters/__pycache__/\nRemoving src/sqlfluff/core/templaters/builtins/__pycache__/\nRemoving src/sqlfluff/core/templaters/slicers/__pycache__/\nRemoving src/sqlfluff/dialects/__pycache__/\nRemoving src/sqlfluff/rules/__pycache__/\nRemoving src/sqlfluff/rules/aliasing/__pycache__/\nRemoving src/sqlfluff/rules/ambiguous/__pycache__/\nRemoving src/sqlfluff/rules/capitalisation/__pycache__/\nRemoving src/sqlfluff/rules/convention/__pycache__/\nRemoving src/sqlfluff/rules/jinja/__pycache__/\nRemoving src/sqlfluff/rules/layout/__pycache__/\nRemoving src/sqlfluff/rules/oracle/__pycache__/\nRemoving src/sqlfluff/rules/references/__pycache__/\nRemoving src/sqlfluff/rules/structure/__pycache__/\nRemoving src/sqlfluff/rules/tsql/__pycache__/\nRemoving test/__pycache__/\nRemoving test/core/__pycache__/\nRemoving test/core/templaters/__pycache__/\nRemoving test/core/templaters/dbt_builtins_enhanced_test.py\n/patches/tests.patch:53: trailing whitespace.\n    \nwarning: 1 line adds whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "needs_review",
+        "action": "exclude_pairs",
+        "approved_by_reviewer": true,
+        "spec_changed": false,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 3,
       "expected_tests": [
+        "test_dbt_builtins_integration",
         "test_dbt_mock_object_behavior",
-        "test_relation_emulator_behavior",
         "test_dbt_mock_string_behavior",
-        "test_dbt_builtins_integration"
+        "test_relation_emulator_behavior"
       ],
       "noop": {
         "exit_code": 2,
@@ -268,260 +284,15 @@
         "output_tail": "======================= 4 passed in 0.71s ===============================\nTest execution completed!\nHEAD is now at f32ab9fb7 fix: ST11 false positive on struct/nested field access (#7795)\nRemoving .pytest_cache/\nRemoving src/sqlfluff/__pycache__/\nRemoving src/sqlfluff/api/__pycache__/\nRemoving src/sqlfluff/cli/__pycache__/\nRemoving src/sqlfluff/core/__pycache__/\nRemoving src/sqlfluff/core/config/__pycache__/\nRemoving src/sqlfluff/core/dialects/__pycache__/\nRemoving src/sqlfluff/core/helpers/__pycache__/\nRemoving src/sqlfluff/core/linter/__pycache__/\nRemoving src/sqlfluff/core/parser/__pycache__/\nRemoving src/sqlfluff/core/parser/grammar/__pycache__/\nRemoving src/sqlfluff/core/parser/segments/__pycache__/\nRemoving src/sqlfluff/core/plugin/__pycache__/\nRemoving src/sqlfluff/core/rules/__pycache__/\nRemoving src/sqlfluff/core/templaters/__pycache__/\nRemoving src/sqlfluff/core/templaters/builtins/__pycache__/\nRemoving src/sqlfluff/core/templaters/slicers/__pycache__/\nRemoving src/sqlfluff/dialects/__pycache__/\nRemoving src/sqlfluff/rules/__pycache__/\nRemoving src/sqlfluff/rules/aliasing/__pycache__/\nRemoving src/sqlfluff/rules/ambiguous/__pycache__/\nRemoving src/sqlfluff/rules/capitalisation/__pycache__/\nRemoving src/sqlfluff/rules/convention/__pycache__/\nRemoving src/sqlfluff/rules/jinja/__pycache__/\nRemoving src/sqlfluff/rules/layout/__pycache__/\nRemoving src/sqlfluff/rules/oracle/__pycache__/\nRemoving src/sqlfluff/rules/references/__pycache__/\nRemoving src/sqlfluff/rules/structure/__pycache__/\nRemoving src/sqlfluff/rules/tsql/__pycache__/\nRemoving test/__pycache__/\nRemoving test/core/__pycache__/\nRemoving test/core/templaters/__pycache__/\nRemoving test/core/templaters/builtins/\n/patches/tests.patch:38: trailing whitespace.\n    \n/patches/tests.patch:59: trailing whitespace.\n    \n/patches/tests.patch:64: trailing whitespace.\n    \n/patches/tests.patch:83: trailing whitespace.\n    \n/patches/tests.patch:88: trailing whitespace.\n    \nwarning: 5 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
-    },
-    {
-      "feature_id": 4,
-      "expected_tests": [
-        "test_dbt_builtins_registry_and_extras",
-        "test_dbt_builtins_registry_and_extras_v2",
-        "test__templater_jinja_dbt_builtin_function"
-      ],
-      "noop": {
-        "exit_code": 1,
-        "parsed": {
-          "statuses": {
-            "test/core/templaters/jinja_test.py::test__templater_jinja[simple]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja[unboundlocal_bugfix]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[basic_block]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[strip_left_block]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[strip_both_block]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[strip_and_templated_whitespace]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[strip_both_block_hard]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[basic_data]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[strip_right_data]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[strip_both_data]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[strip_both_comment]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[union_all_loop1]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[set_multiple_variables_and_define_macro]": "PASSED",
-            "test/core/templaters/jinja_test.py::test_templater_set_block_handling": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_error_variable": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_dynamic_variable_no_violations": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_dbt_builtin_function": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_error_syntax": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_error_catastrophic": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_error_macro_path_does_not_exist": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_error_macro_invalid": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_lint_empty": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_a/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_b/jinja-False-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_cross_ref-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_config-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_is_incremental-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_ref-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_source-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_this-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_this_callable-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_var_default-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_test-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_zip-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_zip_strict-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_return-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_e/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_f/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_g_macros/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_exclude_macro_path/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_exclude_macro_path/model_directory/jinja_sub_directory-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_h_macros/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_i_raw/raw_tag-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_i_raw/raw_tag_2-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_j_libraries/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_k_config_override_path_macros/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/001-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/002-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/003-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/004-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/005-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/006-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/007-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/008-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/009-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/010-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/011-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_m_libraries_module/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_n_nested_macros/explicit_import-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_n_nested_macros/implicit_import-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_o_config_override_dbt_builtins/override_dbt_builtins-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_p_disable_dbt_builtins/disable_dbt_builtins-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_q_multiple_path_macros/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_s_filters_in_library/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_t_loader_search_path/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_block_matching": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slice_template[-result0-JinjaAnalyzer]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slice_template[foo-result1-JinjaAnalyzer]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slice_file[-None-result0-JinjaTemplater]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slice_file[foo-None-result1-JinjaTemplater]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_large_file_check": "PASSED",
-            "test/core/templaters/jinja_test.py::test_dummy_undefined_fail_with_undefined_error": "PASSED",
-            "test/core/templaters/jinja_test.py::test_undefined_magic_methods": "PASSED",
-            "test/core/templaters/jinja_test.py::test_undefined_recorder_iter_records_name": "PASSED",
-            "test/core/templaters/jinja_test.py::test_jinja_undefined_multivar_for_loop_user_friendly_error": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_lint_unreached_code[simple_if_true]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_lint_unreached_code[simple_if_false]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_lint_unreached_code[if_elif_else]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_lint_unreached_code[if_else_if_nested]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_lint_unreached_code[if_elif_else_chain_scoring]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_lint_unreached_code[if_true_elif_type_error_else]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_lint_unreached_code[inline_select]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_dotted_context_config": "PASSED",
-            "test/core/templaters/jinja_test.py::test_dbt_builtins_registry_and_extras": "FAILED",
-            "test/core/templaters/jinja_test.py::test_dbt_builtins_registry_and_extras_v2": "FAILED"
-          },
-          "passed_count": 83,
-          "failed_count": 2,
-          "skipped_count": 0,
-          "error_count": 0,
-          "expected": [
-            "test_dbt_builtins_registry_and_extras",
-            "test_dbt_builtins_registry_and_extras_v2",
-            "test__templater_jinja_dbt_builtin_function"
-          ],
-          "matched": [
-            [
-              "test_dbt_builtins_registry_and_extras",
-              "test/core/templaters/jinja_test.py::test_dbt_builtins_registry_and_extras",
-              "FAILED"
-            ],
-            [
-              "test_dbt_builtins_registry_and_extras_v2",
-              "test/core/templaters/jinja_test.py::test_dbt_builtins_registry_and_extras_v2",
-              "FAILED"
-            ],
-            [
-              "test__templater_jinja_dbt_builtin_function",
-              "test/core/templaters/jinja_test.py::test__templater_jinja_dbt_builtin_function",
-              "PASSED"
-            ]
-          ],
-          "missing": [],
-          "all_expected_passed": false
-        },
-        "output_tail": "core/config/__pycache__/\nRemoving src/sqlfluff/core/dialects/__pycache__/\nRemoving src/sqlfluff/core/helpers/__pycache__/\nRemoving src/sqlfluff/core/linter/__pycache__/\nRemoving src/sqlfluff/core/parser/__pycache__/\nRemoving src/sqlfluff/core/parser/grammar/__pycache__/\nRemoving src/sqlfluff/core/parser/segments/__pycache__/\nRemoving src/sqlfluff/core/plugin/__pycache__/\nRemoving src/sqlfluff/core/rules/__pycache__/\nRemoving src/sqlfluff/core/templaters/__pycache__/\nRemoving src/sqlfluff/core/templaters/builtins/__pycache__/\nRemoving src/sqlfluff/core/templaters/slicers/__pycache__/\nRemoving src/sqlfluff/dialects/__pycache__/\nRemoving src/sqlfluff/rules/__pycache__/\nRemoving src/sqlfluff/rules/aliasing/__pycache__/\nRemoving src/sqlfluff/rules/ambiguous/__pycache__/\nRemoving src/sqlfluff/rules/capitalisation/__pycache__/\nRemoving src/sqlfluff/rules/convention/__pycache__/\nRemoving src/sqlfluff/rules/jinja/__pycache__/\nRemoving src/sqlfluff/rules/layout/__pycache__/\nRemoving src/sqlfluff/rules/oracle/__pycache__/\nRemoving src/sqlfluff/rules/references/__pycache__/\nRemoving src/sqlfluff/rules/structure/__pycache__/\nRemoving src/sqlfluff/rules/tsql/__pycache__/\nRemoving test/__pycache__/\nRemoving test/core/__pycache__/\nRemoving test/core/templaters/__pycache__/\nRemoving test/fixtures/templater/jinja_j_libraries/libs/__pycache__/\nRemoving test/fixtures/templater/jinja_m_libraries_module/libs/__pycache__/\nRemoving test/fixtures/templater/jinja_m_libraries_module/libs/foo/__pycache__/\nRemoving test/fixtures/templater/jinja_m_libraries_module/libs/foo/bar/__pycache__/\nRemoving test/fixtures/templater/jinja_s_filters_in_library/libs/__pycache__/\n/patches/tests.patch:13: trailing whitespace.\n    \n/patches/tests.patch:18: trailing whitespace.\n    \n/patches/tests.patch:22: trailing whitespace.\n    \n/patches/tests.patch:30: trailing whitespace.\n    \n/patches/tests.patch:46: trailing whitespace.\n    \nwarning: squelched 8 whitespace errors\nwarning: 13 lines add whitespace errors.\n",
-        "noop_is_valid": true
-      },
-      "oracle": {
-        "exit_code": 0,
-        "parsed": {
-          "statuses": {
-            "test/core/templaters/jinja_test.py::test__templater_jinja[simple]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja[unboundlocal_bugfix]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[basic_block]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[strip_left_block]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[strip_both_block]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[strip_and_templated_whitespace]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[strip_both_block_hard]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[basic_data]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[strip_right_data]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[strip_both_data]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[strip_both_comment]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[union_all_loop1]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slices[set_multiple_variables_and_define_macro]": "PASSED",
-            "test/core/templaters/jinja_test.py::test_templater_set_block_handling": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_error_variable": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_dynamic_variable_no_violations": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_dbt_builtin_function": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_error_syntax": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_error_catastrophic": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_error_macro_path_does_not_exist": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_error_macro_invalid": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_lint_empty": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_a/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_b/jinja-False-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_cross_ref-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_config-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_is_incremental-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_ref-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_source-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_this-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_this_callable-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_var_default-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_test-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_zip-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_zip_strict-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_c_dbt/dbt_builtins_return-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_e/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_f/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_g_macros/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_exclude_macro_path/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_exclude_macro_path/model_directory/jinja_sub_directory-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_h_macros/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_i_raw/raw_tag-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_i_raw/raw_tag_2-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_j_libraries/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_k_config_override_path_macros/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/001-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/002-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/003-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/004-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/005-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/006-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/007-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/008-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/009-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/010-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_l_metas/011-False-True]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_m_libraries_module/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_n_nested_macros/explicit_import-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_n_nested_macros/implicit_import-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_o_config_override_dbt_builtins/override_dbt_builtins-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_p_disable_dbt_builtins/disable_dbt_builtins-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_q_multiple_path_macros/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_s_filters_in_library/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_full[jinja_t_loader_search_path/jinja-True-False]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_block_matching": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slice_template[-result0-JinjaAnalyzer]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slice_template[foo-result1-JinjaAnalyzer]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slice_file[-None-result0-JinjaTemplater]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_slice_file[foo-None-result1-JinjaTemplater]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_large_file_check": "PASSED",
-            "test/core/templaters/jinja_test.py::test_dummy_undefined_fail_with_undefined_error": "PASSED",
-            "test/core/templaters/jinja_test.py::test_undefined_magic_methods": "PASSED",
-            "test/core/templaters/jinja_test.py::test_undefined_recorder_iter_records_name": "PASSED",
-            "test/core/templaters/jinja_test.py::test_jinja_undefined_multivar_for_loop_user_friendly_error": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_lint_unreached_code[simple_if_true]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_lint_unreached_code[simple_if_false]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_lint_unreached_code[if_elif_else]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_lint_unreached_code[if_else_if_nested]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_lint_unreached_code[if_elif_else_chain_scoring]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_lint_unreached_code[if_true_elif_type_error_else]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_lint_unreached_code[inline_select]": "PASSED",
-            "test/core/templaters/jinja_test.py::test__templater_jinja_dotted_context_config": "PASSED",
-            "test/core/templaters/jinja_test.py::test_dbt_builtins_registry_and_extras": "PASSED",
-            "test/core/templaters/jinja_test.py::test_dbt_builtins_registry_and_extras_v2": "PASSED"
-          },
-          "passed_count": 85,
-          "failed_count": 0,
-          "skipped_count": 0,
-          "error_count": 0,
-          "expected": [
-            "test_dbt_builtins_registry_and_extras",
-            "test_dbt_builtins_registry_and_extras_v2",
-            "test__templater_jinja_dbt_builtin_function"
-          ],
-          "matched": [
-            [
-              "test_dbt_builtins_registry_and_extras",
-              "test/core/templaters/jinja_test.py::test_dbt_builtins_registry_and_extras",
-              "PASSED"
-            ],
-            [
-              "test_dbt_builtins_registry_and_extras_v2",
-              "test/core/templaters/jinja_test.py::test_dbt_builtins_registry_and_extras_v2",
-              "PASSED"
-            ],
-            [
-              "test__templater_jinja_dbt_builtin_function",
-              "test/core/templaters/jinja_test.py::test__templater_jinja_dbt_builtin_function",
-              "PASSED"
-            ]
-          ],
-          "missing": [],
-          "all_expected_passed": true
-        },
-        "output_tail": "core/config/__pycache__/\nRemoving src/sqlfluff/core/dialects/__pycache__/\nRemoving src/sqlfluff/core/helpers/__pycache__/\nRemoving src/sqlfluff/core/linter/__pycache__/\nRemoving src/sqlfluff/core/parser/__pycache__/\nRemoving src/sqlfluff/core/parser/grammar/__pycache__/\nRemoving src/sqlfluff/core/parser/segments/__pycache__/\nRemoving src/sqlfluff/core/plugin/__pycache__/\nRemoving src/sqlfluff/core/rules/__pycache__/\nRemoving src/sqlfluff/core/templaters/__pycache__/\nRemoving src/sqlfluff/core/templaters/builtins/__pycache__/\nRemoving src/sqlfluff/core/templaters/slicers/__pycache__/\nRemoving src/sqlfluff/dialects/__pycache__/\nRemoving src/sqlfluff/rules/__pycache__/\nRemoving src/sqlfluff/rules/aliasing/__pycache__/\nRemoving src/sqlfluff/rules/ambiguous/__pycache__/\nRemoving src/sqlfluff/rules/capitalisation/__pycache__/\nRemoving src/sqlfluff/rules/convention/__pycache__/\nRemoving src/sqlfluff/rules/jinja/__pycache__/\nRemoving src/sqlfluff/rules/layout/__pycache__/\nRemoving src/sqlfluff/rules/oracle/__pycache__/\nRemoving src/sqlfluff/rules/references/__pycache__/\nRemoving src/sqlfluff/rules/structure/__pycache__/\nRemoving src/sqlfluff/rules/tsql/__pycache__/\nRemoving test/__pycache__/\nRemoving test/core/__pycache__/\nRemoving test/core/templaters/__pycache__/\nRemoving test/fixtures/templater/jinja_j_libraries/libs/__pycache__/\nRemoving test/fixtures/templater/jinja_m_libraries_module/libs/__pycache__/\nRemoving test/fixtures/templater/jinja_m_libraries_module/libs/foo/__pycache__/\nRemoving test/fixtures/templater/jinja_m_libraries_module/libs/foo/bar/__pycache__/\nRemoving test/fixtures/templater/jinja_s_filters_in_library/libs/__pycache__/\n/patches/tests.patch:13: trailing whitespace.\n    \n/patches/tests.patch:18: trailing whitespace.\n    \n/patches/tests.patch:22: trailing whitespace.\n    \n/patches/tests.patch:30: trailing whitespace.\n    \n/patches/tests.patch:46: trailing whitespace.\n    \nwarning: squelched 8 whitespace errors\nwarning: 13 lines add whitespace errors.\n",
-        "oracle_is_valid": true
-      },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "rejected",
+        "action": "fixed",
+        "approved_by_reviewer": true,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     }
   ],
   "pairs": [
@@ -549,17 +320,6 @@
     },
     {
       "pair": [
-        1,
-        4
-      ],
-      "has_conflict": true,
-      "conflicted_files": [
-        "src/sqlfluff/core/templaters/builtins/dbt.py"
-      ],
-      "output_tail": "BASE_SHA=f32ab9fb717de65d3e6e67571aed522b55c1d617\nMERGE_CONFLICT\n--- CONFLICT_FILE: src/sqlfluff/core/templaters/builtins/dbt.py ---\n\n\n<<<<<<< HEAD\n@registry.register_callable(\"ref\")\ndef ref(*args, **kwargs):\n    \"\"\"Mock for dbt ref().\"\"\"\n    if len(args) > 1:\n        return RelationEmulator(database=args[0], identifier=args[1])\n    return RelationEmulator(identifier=args[-1] if args else \"unknown\")\n\n\n@registry.register_callable(\"source\")\ndef source(source_name: str, table_name: str):\n    \"\"\"Mock for dbt source().\"\"\"\n    # Keep original identifier format for backward compatibility with existing mocks\n    return RelationEmulator(schema=source_name, identifier=f\"{source_name}_{table_name}\")\n\n\n@registry.register_callable(\"function\")\ndef function(*args, **kwargs):\n    \"\"\"Mock for dbt function().\"\"\"\n    return RelationEmulator(args[-1] if args else \"unknown\")\n\n\n@registry.register_callable(\"config\")\ndef config(**kwargs):\n    \"\"\"Mock for dbt config().\"\"\"\n    return \"\"\n\n\n@registry.register_callable(\"var\")\ndef var(variable: str, default: Any = \"item\"):\n    \"\"\"Mock for dbt var().\"\"\"\n    return \"item\"\n\n\n@registry.register_callable(\"doc\")\ndef doc(*args):\n    \"\"\"Mock for dbt doc().\"\"\"\n    return f\"doc_{args[-1]}\"\n\n\n@registry.register_callable(\"is_incremental\")\ndef is_incremental():\n    \"\"\"Mock for dbt is_incremental().\"\"\"\n    return True\n\n\n@registry.register_callable(\"zip_strict\")\ndef zip_strict_wrapper(*args):\n    \"\"\"Mock for dbt zip_strict().\"\"\"\n    return zip(*args)\n\n--- END_FILE ---\n"
-    },
-    {
-      "pair": [
         2,
         3
       ],
@@ -568,28 +328,6 @@
         "src/sqlfluff/core/templaters/builtins/dbt.py"
       ],
       "output_tail": "nother relation.\"\"\"\n        return self\n\n    def __getattr__(self, name: str) -> Any:\n        \"\"\"When relation.attribute is called return self as another relation.\n>>>>>>> __f1\n\n        Special case: attributes starting with 'is_' return True.\n        \"\"\"\n        if name.startswith(\"is_\"):\n            return True\n        return self\n\n<<<<<<< HEAD\n    def __getitem__(self, key: Any) -> Any:\n        \"\"\"By default, subscripting returns the object itself.\"\"\"\n        return self\n\n\nclass RelationEmulator(DbtMockObject):\n    \"\"\"A class which emulates dbt relations (ref, source, this).\"\"\"\n\n    def __init__(\n        self,\n        identifier: str = \"this_model\",\n        schema: str = \"this_schema\",\n        database: str = \"this_database\",\n    ) -> None:\n        self.identifier = identifier\n        self.schema = schema\n        self.database = database\n\n    @property\n    def table(self) -> str:\n        \"\"\"Alias for identifier, common in dbt relations.\"\"\"\n        return self.identifier\n\n=======\n    def __getitem__(self, key: Any) -> \"RelationEmulator\":\n        \"\"\"Support subscripting to support more dbt-like behavior.\"\"\"\n        return self\n\n>>>>>>> __f1\n    def __str__(self) -> str:\n        return self.identifier\n\n\nclass DbtMockString(str, DbtMockObject):\n    \"\"\"A string-like class which emulates dbt values that also support attributes.\"\"\"\n\n    def __new__(cls, value: str = \"item\") -> \"DbtMockString\":\n        \"\"\"Construct a string-like placeholder.\"\"\"\n        return super().__new__(cls, value)\n\n    def __getitem__(self, key: Any) -> Any:\n        \"\"\"Support both string-like indexing and object-like subscripting.\"\"\"\n        if isinstance(key, (int, slice)):\n            return super().__getitem__(key)\n        return self\n\n\nclass MacroReturn(Exception):\n    \"\"\"Exception used to allow macros to return non-string values.\"\"\"\n\n--\n    \"source\": FunctionWrapper(\n        \"source\",\n<<<<<<< HEAD\n        lambda source_name, table: RelationEmulator(identifier=table, schema=source_name),\n=======\n        lambda source_name, table: RelationEmulator(\n            identifier=table, schema=source_name\n        ),\n>>>>>>> __f1\n    ),\n    \"function\": FunctionWrapper(\n        \"function\",\n        # Mirror `ref` handling: tolerate optional qualifier args and use the\n        # last positional argument as the function identifier.\n        lambda *args, **kwargs: RelationEmulator(args[-1]),\n    ),\n    \"config\": FunctionWrapper(\"config\", lambda **kwargs: \"\"),\n<<<<<<< HEAD\n    \"var\": FunctionWrapper(\"var\", lambda variable, default=\"\": DbtMockString()),\n=======\n    \"var\": FunctionWrapper(\n        \"var\", lambda variable, default=\"\": \"item\"\n    ),\n>>>>>>> __f1\n    # `is_incremental()` renders as True, always in this case.\n    # TODO: This means we'll never parse other parts of the query,\n    # that are only reachable when `is_incremental()` returns False.\n    # We should try to find a solution to that. Perhaps forcing the file\n    # to be parsed TWICE if it uses this variable.\n--- END_FILE ---\n"
-    },
-    {
-      "pair": [
-        2,
-        4
-      ],
-      "has_conflict": true,
-      "conflicted_files": [
-        "src/sqlfluff/core/templaters/builtins/dbt.py"
-      ],
-      "output_tail": "identifier\n\n    @property\n    def name(self) -> str:\n        \"\"\"Alias for identifier, common in dbt.\"\"\"\n        return self.identifier\n\n    def render(self) -> str:\n        \"\"\"Render the relation as a string.\"\"\"\n        return str(self)\n=======\n        \"\"\"Alias for identifier.\"\"\"\n        return self.identifier\n>>>>>>> __f1\n\n    def __call__(self, *args: Any, **kwargs: Any) -> \"RelationEmulator\":\n        \"\"\"When relation(*) is called return self as another relation.\"\"\"\n        return self\n\n    def __getattr__(self, name: str) -> Any:\n        \"\"\"When relation.attribute is called return self as another relation.\n\n        NOTE: If the attribute begins with `is_`, then return a boolean True.\n        \"\"\"\n        if name.startswith(\"is_\"):\n            return True\n        return self\n\n    def __getitem__(self, key: Any) -> \"RelationEmulator\":\n<<<<<<< HEAD\n        \"\"\"Support subscripting on relations.\"\"\"\n=======\n        \"\"\"Support subscripting to support more dbt-like behavior.\"\"\"\n>>>>>>> __f1\n        return self\n\n    def __str__(self) -> str:\n        return self.identifier\n\n\nclass MacroReturn(Exception):\n    \"\"\"Exception used to allow macros to return non-string values.\"\"\"\n\n    def __init__(self, value: Any) -> None:\n        self.value = value\n\n\ndef _builtin_return(value: Any) -> None:\n    raise MacroReturn(value)\n\n\nclass DbtMacroWrapper:\n    \"\"\"Class that wraps macros to catch MacroReturn exceptions during execution.\"\"\"\n\n    # Tell Jinja this object is safe to call and does not alter data.\n    # https://jinja.palletsprojects.com/en/3.0.x/sandbox/#jinja2.sandbox.SandboxedEnvironment.is_safe_callable\n    unsafe_callable = False\n    alters_data = False\n\n    def __init__(self, macro: Callable[..., Any]):\n        self.macro = macro\n\n    def __call__(self, *args: Any, **kwargs: Any) -> Any:\n        \"\"\"Wraps jinja macro calls to handle dbt's `return` jinja function.\"\"\"\n        try:\n            return self.macro(*args, **kwargs)\n        except MacroReturn as e:\n            return e.value\n\n\n<<<<<<< HEAD\n@registry.register_callable(\"ref\")\ndef ref(*args, **kwargs):\n    \"\"\"Mock for dbt ref().\"\"\"\n    if len(args) > 1:\n        return RelationEmulator(database=args[0], identifier=args[1])\n    return RelationEmulator(identifier=args[-1] if args else \"unknown\")\n\n\n@registry.register_callable(\"source\")\ndef source(source_name: str, table_name: str):\n    \"\"\"Mock for dbt source().\"\"\"\n    # Keep original identifier format for backward compatibility with existing mocks\n    return RelationEmulator(schema=source_name, identifier=f\"{source_name}_{table_name}\")\n\n\n@registry.register_callable(\"function\")\ndef function(*args, **kwargs):\n    \"\"\"Mock for dbt function().\"\"\"\n    return RelationEmulator(args[-1] if args else \"unknown\")\n\n\n@registry.register_callable(\"config\")\ndef config(**kwargs):\n    \"\"\"Mock for dbt config().\"\"\"\n    return \"\"\n\n\n@registry.register_callable(\"var\")\ndef var(variable: str, default: Any = \"item\"):\n    \"\"\"Mock for dbt var().\"\"\"\n    return \"item\"\n--- END_FILE ---\n"
-    },
-    {
-      "pair": [
-        3,
-        4
-      ],
-      "has_conflict": true,
-      "conflicted_files": [
-        "src/sqlfluff/core/templaters/builtins/dbt.py"
-      ],
-      "output_tail": "urn decorator\n\n    def register_object(self, name: str, obj: Any):\n        \"\"\"Register a dbt built-in object.\"\"\"\n        self._builtins[name] = obj\n\n    def get_builtins(self) -> Dict[str, Any]:\n        \"\"\"Return the registered built-ins.\"\"\"\n        return self._builtins.copy()\n\n\nregistry = DbtBuiltinRegistry()\n\n\nclass RelationEmulator:\n    \"\"\"A class which emulates the dbt relation objects.\"\"\"\n=======\nclass DbtMockObject:\n    \"\"\"A base class for emulating dbt objects in Jinja.\"\"\"\n>>>>>>> __f1\n\n    # Tell Jinja this object is safe to call and does not alter data.\n    # https://jinja.palletsprojects.com/en/3.0.x/sandbox/#jinja2.sandbox.SandboxedEnvironment.is_safe_callable\n    unsafe_callable = False\n    alters_data = False\n\n<<<<<<< HEAD\n    def __init__(\n        self,\n        identifier: str = \"this_model\",\n        schema: Optional[str] = \"this_schema\",\n        database: Optional[str] = \"this_database\",\n    ) -> None:\n        self.identifier = identifier\n        self.schema = schema\n        self.database = database\n\n    @property\n    def table(self) -> str:\n        \"\"\"Alias for identifier, common in dbt.\"\"\"\n        return self.identifier\n\n    @property\n    def name(self) -> str:\n        \"\"\"Alias for identifier, common in dbt.\"\"\"\n        return self.identifier\n\n    def render(self) -> str:\n        \"\"\"Render the relation as a string.\"\"\"\n        return str(self)\n\n    def __call__(self, *args: Any, **kwargs: Any) -> \"RelationEmulator\":\n        \"\"\"When relation(*) is called return self as another relation.\"\"\"\n        return self\n\n    def __getattr__(self, name: str) -> Any:\n        \"\"\"When relation.attribute is called return self as another relation.\n=======\n    def __call__(self, *args: Any, **kwargs: Any) -> Any:\n        \"\"\"By default, calling a mocked object returns itself.\"\"\"\n        return self\n\n    def __getattr__(self, name: str) -> Any:\n        \"\"\"By default, accessing an attribute returns the object itself.\n>>>>>>> __f1\n\n        Special case: attributes starting with 'is_' return True.\n        \"\"\"\n        if name.startswith(\"is_\"):\n            return True\n        return self\n\n<<<<<<< HEAD\n    def __getitem__(self, key: Any) -> \"RelationEmulator\":\n        \"\"\"Support subscripting on relations.\"\"\"\n        return self\n\n=======\n    def __getitem__(self, key: Any) -> Any:\n        \"\"\"By default, subscripting returns the object itself.\"\"\"\n        return self\n\n\nclass RelationEmulator(DbtMockObject):\n    \"\"\"A class which emulates dbt relations (ref, source, this).\"\"\"\n\n    def __init__(\n        self,\n        identifier: str = \"this_model\",\n        schema: str = \"this_schema\",\n        database: str = \"this_database\",\n    ) -> None:\n        self.identifier = identifier\n        self.schema = schema\n        self.database = database\n\n    @property\n    def table(self) -> str:\n        \"\"\"Alias for identifier, common in dbt relations.\"\"\"\n        return self.identifier\n\n>>>>>>> __f1\n    def __str__(self) -> str:\n        return self.identifier\n\n\n--- END_FILE ---\n"
     }
   ],
   "combined": {
@@ -870,14 +608,16 @@
     }
   },
   "summary": {
-    "features_valid": 4,
-    "features_total": 4,
-    "pairs_with_conflict": 6,
-    "pairs_total": 6,
+    "features_valid": 3,
+    "features_total": 3,
+    "pairs_with_conflict": 3,
+    "pairs_total": 3,
     "combined_verified": true,
     "all_features_valid": true,
     "all_pairs_conflict": true,
     "any_pair_conflict": true
   },
-  "finished_at": "2026-05-06T02:23:45Z"
+  "finished_at": "2026-05-06T02:23:45Z",
+  "excluded_pairs": [],
+  "quality_note": "feature4 removed 2026-10-20: check B reviewer decision."
 }

@@ -489,7 +489,15 @@
         "output_tail": "HEAD is now at b97387c Update changelog and code cleanup.\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_nulls_order.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 7 items\n\ntests/test_nulls_order.py::test_group_nulls_first PASSED                 [ 14%]\ntests/test_nulls_order.py::test_group_nulls_last PASSED                  [ 28%]\ntests/test_nulls_order.py::test_group_asc_nulls_first PASSED             [ 42%]\ntests/test_nulls_order.py::test_group_order_number_nulls PASSED          [ 57%]\ntests/test_nulls_order.py::test_nested_group_order_nulls PASSED          [ 71%]\ntests/test_nulls_order.py::test_nulls_first_no_identifier PASSED         [ 85%]\ntests/test_nulls_order.py::test_group_order_number_nulls_first PASSED    [100%]\n\n============================== 7 passed in 0.07s ===============================\nTest execution completed!\nHEAD is now at b97387c Update changelog and code cleanup.\nRemoving .pytest_cache/\nRemoving sqlparse/__pycache__/\nRemoving sqlparse/engine/__pycache__/\nRemoving sqlparse/filters/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_nulls_order.py\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [

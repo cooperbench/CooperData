@@ -11,6 +11,8 @@ By default, Flask's `SecureCookieSessionInterface` uses `itsdangerous` to sign s
 **Solution**:
 A new `SessionEncryptionSerializer` class was implemented to wrap the standard session serializer. If `SESSION_ENCRYPTION_KEY` is defined in the application configuration, the `SecureCookieSessionInterface` uses this wrapper to apply a symmetric XOR-based encryption to the serialized data before it is signed. The session loading logic was also updated to handle potential decryption failures by catching `BadPayload` exceptions alongside `BadSignature`.
 
+The wrapper is constructed as `SessionEncryptionSerializer(serializer, key)`, taking the serializer it wraps first and the key second, and accepting the key as either `str` or `bytes`. It behaves like a text serializer: `dumps(obj)` returns the encrypted bytes Base64-encoded as a plain ASCII `str`, and `loads(data)` accepts that value as `str` or `bytes` and returns the original object, raising an error when the data was encrypted under a different key.
+
 **Files Modified**
 - `CHANGES.rst`
 - `docs/config.rst`

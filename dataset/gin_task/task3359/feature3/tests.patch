@@ -1,8 +1,8 @@
 diff --git a/context_test.go b/context_test.go
-index 3080015..ff4eedc 100644
+index 3080015..af056ec 100644
 --- a/context_test.go
 +++ b/context_test.go
-@@ -3708,3 +3708,45 @@ func BenchmarkGetMapFromFormData(b *testing.B) {
+@@ -3708,3 +3708,48 @@ func BenchmarkGetMapFromFormData(b *testing.B) {
  		})
  	}
  }
@@ -35,10 +35,13 @@ index 3080015..ff4eedc 100644
 +	c.Request.Header.Set("Forwarded", "for=1.1.1.1")
 +	assert.Equal(t, "192.168.1.1", c.ClientIP())
 +
-+	// 5. Direct call to validateForwardedHeader
-+	ip, valid := engine.validateForwardedHeader("for=192.0.2.60")
-+	assert.True(t, valid)
-+	assert.Equal(t, "192.0.2.60", ip)
++	// 5. Single element, with and without a quoted address and port
++	c.Request, _ = http.NewRequest("POST", "/", nil)
++	c.Request.RemoteAddr = "127.0.0.1:12345"
++	c.Request.Header.Set("Forwarded", "for=192.0.2.60")
++	assert.Equal(t, "192.0.2.60", c.ClientIP())
++	c.Request.Header.Set("Forwarded", "for=\"192.0.2.61:8080\"")
++	assert.Equal(t, "192.0.2.61", c.ClientIP())
 +
 +	// 6. Forwarded disabled
 +	engine.RemoteIPHeaders = []string{"X-Forwarded-For"}

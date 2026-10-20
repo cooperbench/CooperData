@@ -1,8 +1,8 @@
 diff --git a/tests/test_arrow.py b/tests/test_arrow.py
-index 38d5000..3421973 100644
+index 38d5000..4b6e372 100644
 --- a/tests/test_arrow.py
 +++ b/tests/test_arrow.py
-@@ -2581,6 +2581,69 @@ def slavic_locales() -> List[str]:
+@@ -2581,6 +2581,40 @@ def slavic_locales() -> List[str]:
  
  
  class TestArrowDehumanize:
@@ -39,36 +39,7 @@ index 38d5000..3421973 100644
 +            arw.dehumanize(input_str)
 +        with pytest.raises(ValueError, match="granularity"):
 +            arw.dehumanize(input_str)
-+    def test_dehumanize_short_units(self):
-+        import pytest
-+        arw = arrow.Arrow(2021, 4, 20, 22, 27, 34)
-+        
-+        # Test default (short_units=True)
-+        assert arw.dehumanize("in 1s") == arw.shift(seconds=1)
-+        assert arw.dehumanize("in 2m") == arw.shift(minutes=2)
-+        assert arw.dehumanize("in 3h") == arw.shift(hours=3)
-+        assert arw.dehumanize("4d ago") == arw.shift(days=-4)
-+        assert arw.dehumanize("5w ago") == arw.shift(weeks=-5)
-+        assert arw.dehumanize("in 6M") == arw.shift(months=6)
-+        assert arw.dehumanize("7y ago") == arw.shift(years=-7)
-+        
-+        # Test multiple short units
-+        assert arw.dehumanize("in 1h 30m") == arw.shift(hours=1, minutes=30)
-+        
-+        # Test non-default value (short_units=False)
-+        with pytest.raises(ValueError, match="not valid"):
-+            arw.dehumanize("in 1h", short_units=False)
-+            
-+        # Test edge case: invalid short unit
-+        with pytest.raises(ValueError, match="not valid"):
-+            arw.dehumanize("in 1z")
 +
-+        # Test error message contains input string and fixed typo
-+        input_str = "invalid string"
-+        with pytest.raises(ValueError, match=f"Input string {input_str!r} not valid"):
-+            arw.dehumanize(input_str)
-+        with pytest.raises(ValueError, match="granularity"):
-+            arw.dehumanize(input_str)
      def test_now(self, locale_list_no_weeks: List[str]):
  
          for lang in locale_list_no_weeks:

@@ -1,9 +1,9 @@
 diff --git a/tests/test_gaps.py b/tests/test_gaps.py
 new file mode 100644
-index 0000000..6809f42
+index 0000000..f8cb8ad
 --- /dev/null
 +++ b/tests/test_gaps.py
-@@ -0,0 +1,23 @@
+@@ -0,0 +1,29 @@
 +import unittest
 +import pyparsing as pp
 +
@@ -23,10 +23,16 @@ index 0000000..6809f42
 +        results = lit_a.parse_string("A")
 +        self.assertEqual(results[0], "A")
 +
-+        self.assertIs(type(lit_a), pp.Literal)
-+        
++        # A single-character literal must still require an exact match
++        with self.assertRaises(pp.ParseException):
++            lit_a.parse_string("B")
++
++        # Single-character literals are unaffected when stripping is off
 +        lit_no_strip = pp.Literal("B")
-+        self.assertIsNot(type(lit_no_strip), pp.Literal)
++        self.assertEqual(lit_no_strip.parse_string("B")[0], "B")
++
++        lit_space_no_strip = pp.Literal(" ").leave_whitespace()
++        self.assertEqual(lit_space_no_strip.parse_string(" ")[0], " ")
 diff --git a/tests/test_unit.py b/tests/test_unit.py
 index 4733029..6d0cb34 100644
 --- a/tests/test_unit.py

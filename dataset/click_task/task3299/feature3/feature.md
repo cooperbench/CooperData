@@ -10,7 +10,7 @@ The format string should be resolved using the following precedence:
 3. The `show_default_format` value inherited from a parent `Context`.
 4. The legacy system default: `_("default: {default}")`.
 
-When a custom format is provided, it should be applied to the default value's string representation. If the default value is an empty string and a custom format is active, the format should be used; previously, empty strings were hardcoded to display as `""` regardless of configuration.
+When a custom format is provided, it should be applied to the default value's string representation. Click shows an empty-string default as the literal `""`, and it keeps doing so when the format comes from a `Context`; an option that sets its own `show_default_format`, however, treats an empty-string default as plain empty text, so no default fragment is added to that option's help text at all.
 
 ```python
 @click.command(context_settings={"show_default_format": " (def: {default})"})

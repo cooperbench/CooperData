@@ -7,7 +7,9 @@ A new `--priority` option should be added to allow specific error codes to alway
 - The option should accept a comma-separated list of error codes.
 - It should be available as a CLI flag (`--priority`) and be parseable from Flake8 configuration files.
 - It should take precedence over all other filtering logic: if a violation code starts with any string provided in `--priority`, that violation must be reported, even if it is explicitly ignored via `--ignore` or excluded by `--select`.
+- The precedence is decided by the decision engine itself: for any code starting with one of the priority prefixes, `flake8.style_guide.DecisionEngine.decision_for(code)` returns `Decision.Selected`, whatever `--select`/`--ignore`/`--extend-select`/`--extend-ignore` contain.
 - If a violation code does not match the priority list, the standard selection and ignore logic applies.
+- The option defaults to no priority codes: the value `None`, an empty list, or an options namespace that carries no `priority` attribute at all must all behave exactly as if no priority codes were given, leaving the existing selection and ignore behaviour unchanged.
 
 Example behavior:
 ```bash

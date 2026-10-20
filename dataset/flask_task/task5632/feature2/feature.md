@@ -13,6 +13,8 @@ The `SecureCookieSessionInterface` was updated to prioritize values from `app.co
 - `SESSION_KEY_DERIVATION`: Controls how the secret key is derived (defaults to `"hmac"`, supports `"concat"`, `"django-concat"`, or `"none"`).
 - `SESSION_DIGEST_METHOD`: Sets the hash function used for the signature (defaults to `hashlib.sha1` via the interface, but can now be set to functions like `hashlib.sha256`).
 
+Both keys are present in `Flask.default_config`, so `app.config["SESSION_KEY_DERIVATION"]` is `"hmac"` and `app.config["SESSION_DIGEST_METHOD"]` is `None` on a fresh app; a falsy value for either key keeps the session interface's own `key_derivation` / `digest_method` (HMAC and SHA-1). Because both options take part in signing, a session cookie written under one setting no longer validates after that setting is changed, and the session is then read back as empty.
+
 **Files Modified**
 - `CHANGES.rst`
 - `docs/config.rst`

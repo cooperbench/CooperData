@@ -1,8 +1,8 @@
 diff --git a/tests/test_helpers.py b/tests/test_helpers.py
-index 3566385cf1..ee77f1760c 100644
+index 3566385c..03cb9880 100644
 --- a/tests/test_helpers.py
 +++ b/tests/test_helpers.py
-@@ -334,16 +334,27 @@ def test_make_response(self):
+@@ -334,16 +334,45 @@ class TestHelpers:
              assert rv.data == b"Hello"
              assert rv.mimetype == "text/html"
  
@@ -39,4 +39,22 @@ index 3566385cf1..ee77f1760c 100644
 +    (tmp_path / "test").write_text("test", encoding=encoding)
 +
 +    with app.open_resource("test", mode="rt", encoding=encoding) as f:
++        assert f.read() == "test"
++
++
++@pytest.mark.parametrize("encoding", ("utf-8", "utf-16-le"))
++def test_open_instance_resource_with_encoding(tmp_path, encoding):
++    app = flask.Flask(__name__, instance_path=os.fspath(tmp_path))
++    (tmp_path / "test").write_text("test", encoding=encoding)
++
++    with app.open_instance_resource("test", mode="rt", encoding=encoding) as f:
++        assert f.read() == "test"
++
++
++@pytest.mark.parametrize("encoding", ("utf-8", "utf-16-le"))
++def test_blueprint_open_resource_with_encoding(tmp_path, encoding):
++    bp = flask.Blueprint("bp", __name__, root_path=os.fspath(tmp_path))
++    (tmp_path / "test").write_text("test", encoding=encoding)
++
++    with bp.open_resource("test", mode="rt", encoding=encoding) as f:
 +        assert f.read() == "test"

@@ -1,8 +1,8 @@
 diff --git a/completions_test.go b/completions_test.go
-index 1f6d5c2..1b585a1 100644
+index 1f6d5c2..45d3d8e 100644
 --- a/completions_test.go
 +++ b/completions_test.go
-@@ -4015,3 +4015,62 @@ func TestInitDefaultCompletionCmd(t *testing.T) {
+@@ -4015,3 +4015,89 @@ func TestInitDefaultCompletionCmd(t *testing.T) {
  		})
  	}
  }
@@ -41,6 +41,33 @@ index 1f6d5c2..1b585a1 100644
 +	}
 +	if directive != ShellCompDirectiveNoFileComp {
 +		t.Errorf("Expected directive %v, got %v", ShellCompDirectiveNoFileComp, directive)
++	}
++
++	// root sub <TAB> should suggest nothing either: the suppression is
++	// inherited by the children of the disabled command
++	_, comps, directive, err = rootCmd.getCompletions([]string{"sub", ""})
++	if err != nil {
++		t.Errorf("Unexpected error: %v", err)
++	}
++	if len(comps) != 0 {
++		t.Errorf("Expected no completions, got %v", comps)
++	}
++	if directive != ShellCompDirectiveNoFileComp {
++		t.Errorf("Expected directive %v, got %v", ShellCompDirectiveNoFileComp, directive)
++	}
++
++	// The same must be observable through the shell completion command
++	output, err := executeCommand(rootCmd, ShellCompRequestCmd, "sub", "")
++	if err != nil {
++		t.Errorf("Unexpected error: %v", err)
++	}
++
++	expected := strings.Join([]string{
++		":4",
++		"Completion ended with directive: ShellCompDirectiveNoFileComp", ""}, "\n")
++
++	if output != expected {
++		t.Errorf("expected: %q, got: %q", expected, output)
 +	}
 +
 +	// 3. Test disabled on sub (should affect completions for sub)

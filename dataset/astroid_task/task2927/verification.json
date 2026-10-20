@@ -178,7 +178,15 @@
         "output_tail": "_collision[self.x != 3-None-3] PASSED [ 92%]\ntests/test_constraint.py::test_if_exp_instance_attr_varname_collision[3 == self.x-3-None] PASSED [ 93%]\ntests/test_constraint.py::test_if_exp_instance_attr_varname_collision[3 != self.x-None-3] PASSED [ 93%]\ntests/test_constraint.py::test_isinstance_equal_types PASSED             [ 93%]\ntests/test_constraint.py::test_isinstance_subtype PASSED                 [ 94%]\ntests/test_constraint.py::test_isinstance_unrelated_types PASSED         [ 94%]\ntests/test_constraint.py::test_isinstance_supertype PASSED               [ 95%]\ntests/test_constraint.py::test_isinstance_multiple_inheritance PASSED    [ 95%]\ntests/test_constraint.py::test_isinstance_diamond_inheritance PASSED     [ 95%]\ntests/test_constraint.py::test_isinstance_keyword_arguments PASSED       [ 96%]\ntests/test_constraint.py::test_isinstance_extra_argument PASSED          [ 96%]\ntests/test_constraint.py::test_isinstance_classinfo_inference_error PASSED [ 97%]\ntests/test_constraint.py::test_isinstance_uninferable_classinfo PASSED   [ 97%]\ntests/test_constraint.py::test_isinstance_mro_error PASSED               [ 97%]\ntests/test_constraint.py::test_isinstance_uninferable PASSED             [ 98%]\ntests/test_constraint.py::test_equality_callable PASSED                  [ 98%]\ntests/test_constraint.py::test_equality_uninferable_operand PASSED       [ 99%]\ntests/test_constraint.py::test_equality_ambiguous_operand PASSED         [ 99%]\ntests/test_constraint.py::test_equality_fractions PASSED                 [100%]\n\n============================= 247 passed in 0.67s ==============================\nTest execution completed!\nHEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 2,
@@ -305,19 +313,27 @@
         "output_tail": "e/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0\ncollecting ... collected 12 items\n\ntests/test_constraint_enhanced.py::test_identity_constraint_basic PASSED [  8%]\ntests/test_constraint_enhanced.py::test_issubclass_constraint_basic PASSED [ 16%]\ntests/test_constraint_enhanced.py::test_logical_not_constraint PASSED    [ 25%]\ntests/test_constraint_enhanced.py::test_logical_and_constraint PASSED    [ 33%]\ntests/test_constraint_enhanced.py::test_logical_or_invert_constraint PASSED [ 41%]\ntests/test_constraint_enhanced.py::test_identity_constraint_inference PASSED [ 50%]\ntests/test_constraint_enhanced.py::test_issubclass_constraint_inference PASSED [ 58%]\ntests/test_constraint_enhanced.py::test_not_isinstance_inference PASSED  [ 66%]\ntests/test_gaps_coverage.py::test_identity_constraint_is_not_gap1 PASSED [ 75%]\ntests/test_gaps_coverage.py::test_identity_constraint_rhs_gap2 PASSED    [ 83%]\ntests/test_gaps_coverage.py::test_issubclass_constraint_tuple_gap3 PASSED [ 91%]\ntests/test_gaps_coverage.py::test_matches_identical_nodes_gap4 PASSED    [100%]\n\n============================== 12 passed in 0.25s ==============================\nTest execution completed!\nHEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_constraint_enhanced.py\nRemoving tests/test_gaps_coverage.py\n/patches/tests.patch:17: trailing whitespace.\n    \n/patches/tests.patch:116: trailing whitespace.\n    \n/patches/tests.patch:129: trailing whitespace.\n    \n/patches/tests.patch:151: trailing whitespace.\n    # Gap 4: _matches returns True when the exact same node object is passed as both arguments, \n/patches/tests.patch:156: trailing whitespace.\n    \nwarning: 5 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 3,
       "expected_tests": [
+        "test_membership_constraint_dict",
+        "test_membership_constraint_dict_kwargs",
         "test_membership_constraint_list",
         "test_membership_constraint_not_in_list",
-        "test_membership_constraint_dict",
+        "test_membership_constraint_tuple_set",
         "test_membership_constraint_uninferable_container",
-        "test_membership_constraint_unsupported_container",
         "test_membership_constraint_uninferable_element",
-        "test_membership_constraint_dict_kwargs",
-        "test_membership_constraint_tuple_set"
+        "test_membership_constraint_unsupported_container"
       ],
       "noop": {
         "exit_code": 1,
@@ -469,14 +485,22 @@
         "output_tail": "t 60547481 Fix namespace detection crash (#2949)\nRemoving astroid.egg-info/\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_membership_constraint.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0\ncollecting ... collected 8 items\n\ntests/test_membership_constraint.py::test_membership_constraint_list PASSED [ 12%]\ntests/test_membership_constraint.py::test_membership_constraint_not_in_list PASSED [ 25%]\ntests/test_membership_constraint.py::test_membership_constraint_dict PASSED [ 37%]\ntests/test_membership_constraint.py::test_membership_constraint_uninferable_container PASSED [ 50%]\ntests/test_membership_constraint.py::test_membership_constraint_unsupported_container PASSED [ 62%]\ntests/test_membership_constraint.py::test_membership_constraint_uninferable_element PASSED [ 75%]\ntests/test_membership_constraint.py::test_membership_constraint_dict_kwargs PASSED [ 87%]\ntests/test_membership_constraint.py::test_membership_constraint_tuple_set PASSED [100%]\n\n============================== 8 passed in 0.23s ===============================\nTest execution completed!\nHEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_membership_constraint.py\n/patches/tests.patch:19: trailing whitespace.\n    \n/patches/tests.patch:43: trailing whitespace.\n    \nwarning: 2 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 4,
       "expected_tests": [
-        "test_hasattr_constraint",
         "test_callable_constraint",
-        "test_constraint_api_direct"
+        "test_constraint_api_direct",
+        "test_hasattr_constraint"
       ],
       "noop": {
         "exit_code": 1,
@@ -630,7 +654,15 @@
         "output_tail": "ts/test_constraint.py::test_isinstance_equal_types PASSED             [ 90%]\ntests/test_constraint.py::test_isinstance_subtype PASSED                 [ 91%]\ntests/test_constraint.py::test_isinstance_unrelated_types PASSED         [ 92%]\ntests/test_constraint.py::test_isinstance_supertype PASSED               [ 92%]\ntests/test_constraint.py::test_isinstance_multiple_inheritance PASSED    [ 93%]\ntests/test_constraint.py::test_isinstance_diamond_inheritance PASSED     [ 94%]\ntests/test_constraint.py::test_isinstance_keyword_arguments PASSED       [ 94%]\ntests/test_constraint.py::test_isinstance_extra_argument PASSED          [ 95%]\ntests/test_constraint.py::test_isinstance_classinfo_inference_error PASSED [ 96%]\ntests/test_constraint.py::test_isinstance_uninferable_classinfo PASSED   [ 96%]\ntests/test_constraint.py::test_isinstance_mro_error PASSED               [ 97%]\ntests/test_constraint.py::test_isinstance_uninferable PASSED             [ 98%]\ntests/test_constraint.py::test_hasattr_constraint PASSED                 [ 98%]\ntests/test_constraint.py::test_callable_constraint PASSED                [ 99%]\ntests/test_constraint.py::test_constraint_api_direct PASSED              [100%]\n\n============================= 154 passed in 0.57s ==============================\nTest execution completed!\nHEAD is now at 60547481 Fix namespace detection crash (#2949)\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\n/patches/tests.patch:87: trailing whitespace.\n    \n/patches/tests.patch:92: trailing whitespace.\n    \n/patches/tests.patch:97: trailing whitespace.\n    \n/patches/tests.patch:106: trailing whitespace.\n    \n/patches/tests.patch:110: trailing whitespace.\n    \nwarning: squelched 3 whitespace errors\nwarning: 8 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     }
   ],
   "pairs": [

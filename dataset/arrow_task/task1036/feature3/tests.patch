@@ -1,12 +1,31 @@
+diff --git a/tests/test_arrow.py b/tests/test_arrow.py
+index 096b970..1971ee2 100644
+--- a/tests/test_arrow.py
++++ b/tests/test_arrow.py
+@@ -105,9 +105,7 @@ class TestTestArrowFactory:
+         timestamp = time.time()
+ 
+         result = arrow.Arrow.fromtimestamp(timestamp)
+-        assert_datetime_equality(
+-            result._datetime, datetime.now().replace(tzinfo=tz.tzlocal())
+-        )
++        assert_datetime_equality(result._datetime, datetime.now(tz.tzutc()))
+ 
+         result = arrow.Arrow.fromtimestamp(timestamp, tzinfo=tz.gettz("Europe/Paris"))
+         assert_datetime_equality(
 diff --git a/tests/test_get_fold_utc.py b/tests/test_get_fold_utc.py
 new file mode 100644
-index 0000000..502645f
+index 0000000..5dc24c7
 --- /dev/null
 +++ b/tests/test_get_fold_utc.py
-@@ -0,0 +1,38 @@
+@@ -0,0 +1,79 @@
++import os
++import time
++
 +import pytest
 +import arrow
-+from datetime import datetime
++from arrow.parser import ParserError
++from datetime import datetime, timedelta
 +from dateutil import tz
 +
 +class TestGetFoldUTC:
@@ -27,13 +46,50 @@ index 0000000..502645f
 +        arw_1 = arrow.get(t_fold1, tzinfo=tz_us, fold=1)
 +        assert arw_1.fold == 1
 +
++    def test_get_string_is_not_a_timestamp(self):
++        # a numeric string is still parsed as a datetime string, not a timestamp
++        with pytest.raises(ParserError):
++            arrow.get("1699165800")
++        with pytest.raises(ParserError):
++            arrow.get("1699165800", fold=1)
++
 +    def test_get_invalid_fold(self):
 +        with pytest.raises(ValueError, match="fold must be"):
 +            arrow.get(1699165800, fold=2)
 +
 +    def test_fromtimestamp_default_utc(self):
-+        arw = arrow.Arrow.fromtimestamp(0)
-+        assert arw.tzinfo == tz.tzutc()
++        # force a non-UTC local zone so that "defaults to UTC" is observable
++        # (a POSIX TZ string is honoured by libc even without zoneinfo files)
++        old_tz = os.environ.get("TZ")
++        os.environ["TZ"] = "PST8PDT,M3.2.0,M11.1.0"
++        time.tzset()
++        try:
++            # sanity check: the local zone really is not UTC anymore
++            assert datetime.now().astimezone().utcoffset() != timedelta(0)
++
++            arw = arrow.Arrow.fromtimestamp(0)
++            assert arw.tzinfo == tz.tzutc()
++            assert arw.utcoffset() == timedelta(0)
++            assert arw.year == 1970
++            assert arw.month == 1
++            assert arw.day == 1
++            assert arw.hour == 0
++
++            # 1699165800 is 2023-11-05T06:30:00 in UTC
++            arw = arrow.Arrow.fromtimestamp(1699165800)
++            assert arw.tzinfo == tz.tzutc()
++            assert arw.utcoffset() == timedelta(0)
++            assert arw.year == 2023
++            assert arw.month == 11
++            assert arw.day == 5
++            assert arw.hour == 6
++            assert arw.minute == 30
++        finally:
++            if old_tz is None:
++                os.environ.pop("TZ", None)
++            else:
++                os.environ["TZ"] = old_tz
++            time.tzset()
 +
 +    def test_fromtimestamp_with_fold(self):
 +        tz_us = tz.gettz("US/Eastern")

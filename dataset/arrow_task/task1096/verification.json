@@ -971,11 +971,11 @@
     {
       "feature_id": 2,
       "expected_tests": [
-        "test_singles_mn",
+        "test_days_mn",
         "test_describe_mn",
-        "test_relative_mn",
         "test_months_mn",
-        "test_days_mn"
+        "test_relative_mn",
+        "test_singles_mn"
       ],
       "noop": {
         "exit_code": 1,
@@ -1533,7 +1533,15 @@
         "output_tail": "ekday PASSED            [ 92%]\ntests/test_locales.py::TestUzbekLocale::test_singles_mk PASSED           [ 93%]\ntests/test_locales.py::TestUzbekLocale::test_describe_mk PASSED          [ 93%]\ntests/test_locales.py::TestUzbekLocale::test_relative_mk PASSED          [ 93%]\ntests/test_locales.py::TestUzbekLocale::test_plurals_mk PASSED           [ 94%]\ntests/test_locales.py::TestMongolianLocale::test_singles_mn PASSED       [ 94%]\ntests/test_locales.py::TestMongolianLocale::test_describe_mn PASSED      [ 95%]\ntests/test_locales.py::TestMongolianLocale::test_relative_mn PASSED      [ 95%]\ntests/test_locales.py::TestMongolianLocale::test_months_mn PASSED        [ 96%]\ntests/test_locales.py::TestMongolianLocale::test_days_mn PASSED          [ 96%]\ntests/test_mn_gaps.py::TestMongolianLocale::test_identifiers PASSED      [ 96%]\ntests/test_mn_gaps.py::TestMongolianLocale::test_plurals PASSED          [ 97%]\ntests/test_mn_gaps.py::TestMongolianLocale::test_and_word PASSED         [ 97%]\ntests/test_mn_gaps.py::TestMongolianLocale::test_month_names PASSED      [ 98%]\ntests/test_mn_gaps.py::TestMongolianLocale::test_month_abbreviations PASSED [ 98%]\ntests/test_mn_gaps.py::TestMongolianLocale::test_day_names PASSED        [ 99%]\ntests/test_mn_gaps.py::TestMongolianLocale::test_day_abbreviations PASSED [ 99%]\ntests/test_mn_gaps.py::TestMongolianLocale::test_dehumanize_registration PASSED [100%]\n\n============================= 229 passed in 1.07s ==============================\nTest execution completed!\nHEAD is now at 7b5c1aa Sphinx language set to \"en\" as they no longer support None as of 5.x releases. (#1114)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving mongolian_locale.txt\nRemoving tests/__pycache__/\nRemoving tests/test_mn_gaps.py\n/patches/feature.patch:22: trailing whitespace.\n \n/patches/feature.patch:189: new blank line at EOF.\n+\nwarning: 2 lines add whitespace errors.\n/patches/tests.patch:136: trailing whitespace.\n        \nwarning: 1 line adds whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 3,
@@ -2644,7 +2652,15 @@
         "output_tail": "stNewNorwegianLocale::test_format_relative_future PASSED [ 90%]\ntests/test_locales.py::TestNewNorwegianLocale::test_weekday PASSED       [ 91%]\ntests/test_locales.py::TestDanishLocale::test_describe PASSED            [ 91%]\ntests/test_locales.py::TestDanishLocale::test_plurals PASSED             [ 92%]\ntests/test_locales.py::TestDanishLocale::test_ordinal_number PASSED      [ 92%]\ntests/test_locales.py::TestDanishLocale::test_format_timeframe PASSED    [ 93%]\ntests/test_locales.py::TestDanishLocale::test_format_relative_now PASSED [ 93%]\ntests/test_locales.py::TestDanishLocale::test_format_relative_past PASSED [ 94%]\ntests/test_locales.py::TestDanishLocale::test_format_relative_future PASSED [ 94%]\ntests/test_locales.py::TestDanishLocale::test_weekday PASSED             [ 94%]\ntests/test_locales.py::TestAmharicLocale::test_format_timeframe PASSED   [ 95%]\ntests/test_locales.py::TestAmharicLocale::test_describe_am PASSED        [ 95%]\ntests/test_locales.py::TestAmharicLocale::test_format_relative_now PASSED [ 96%]\ntests/test_locales.py::TestAmharicLocale::test_ordinal_number PASSED     [ 96%]\ntests/test_locales.py::TestAmharicLocale::test_format_relative_future PASSED [ 97%]\ntests/test_locales.py::TestAmharicLocale::test_format_relative_past PASSED [ 97%]\ntests/test_locales.py::TestAmharicLocale::test_weekday PASSED            [ 98%]\ntests/test_locales.py::TestUzbekLocale::test_singles_mk PASSED           [ 98%]\ntests/test_locales.py::TestUzbekLocale::test_describe_mk PASSED          [ 99%]\ntests/test_locales.py::TestUzbekLocale::test_relative_mk PASSED          [ 99%]\ntests/test_locales.py::TestUzbekLocale::test_plurals_mk PASSED           [100%]\n\n============================= 218 passed in 1.04s ==============================\nTest execution completed!\nHEAD is now at 7b5c1aa Sphinx language set to \"en\" as they no longer support None as of 5.x releases. (#1114)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving fix_get_locale.py\nRemoving tests/__pycache__/\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [

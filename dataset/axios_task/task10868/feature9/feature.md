@@ -15,6 +15,8 @@ The data object passed to the listener should include a new `batchCount` propert
 
 The internal speedometer should be updated on every event using the byte delta since the previous event, even if no notification is triggered for that specific event.
 
+The reducer should also handle cases where the progress event itself is null or undefined by returning early, leaving the accumulated state untouched and not notifying the listener.
+
 ```javascript
 // Example: Batching every 1MB or every 1 second
 const reducer = progressEventReducer(myListener, false, 3, {

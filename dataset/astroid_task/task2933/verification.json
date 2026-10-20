@@ -335,7 +335,15 @@
         "output_tail": "n/test_brain.py::TestFunctoolsPartial::test_infer_partial PASSED [ 88%]\ntests/brain/test_brain.py::TestFunctoolsPartial::test_invalid_functools_partial_calls PASSED [ 89%]\ntests/brain/test_brain.py::TestFunctoolsPartial::test_inferred_partial_function_calls PASSED [ 89%]\ntests/brain/test_brain.py::TestFunctoolsPartial::test_partial_assignment PASSED [ 90%]\ntests/brain/test_brain.py::TestFunctoolsPartial::test_partial_does_not_affect_scope PASSED [ 91%]\ntests/brain/test_brain.py::TestFunctoolsPartial::test_multiple_partial_args PASSED [ 92%]\ntests/brain/test_brain.py::test_http_client_brain PASSED                 [ 92%]\ntests/brain/test_brain.py::test_http_status_brain PASSED                 [ 93%]\ntests/brain/test_brain.py::test_http_status_brain_iterable PASSED        [ 94%]\ntests/brain/test_brain.py::test_oserror_model PASSED                     [ 94%]\ntests/brain/test_brain.py::test_crypt_brain PASSED                       [ 95%]\ntests/brain/test_brain.py::test_str_and_bytes['hey'.encode()-Const-] PASSED [ 96%]\ntests/brain/test_brain.py::test_str_and_bytes[b'hey'.decode()-Const-] PASSED [ 97%]\ntests/brain/test_brain.py::test_str_and_bytes['hey'.encode().decode()-Const-] PASSED [ 97%]\ntests/brain/test_brain.py::test_no_recursionerror_on_self_referential_length_check PASSED [ 98%]\ntests/brain/test_brain.py::test_inference_on_outer_referential_length_check PASSED [ 99%]\ntests/brain/test_brain.py::test_no_attributeerror_on_self_referential_length_check PASSED [100%]\n\n================== 135 passed, 2 skipped, 1 xfailed in 1.89s ===================\nTest execution completed!\nHEAD is now at bdcfeb7d [doc] Remove duplicate entry in 2.15.8 changelog\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/brain/__pycache__/\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 2,
@@ -1212,19 +1220,19 @@
     {
       "feature_id": 4,
       "expected_tests": [
-        "test_random_sample_module",
-        "test_random_sample_instance",
-        "test_random_choice_module",
         "test_random_choice_instance",
+        "test_random_choice_module",
         "test_random_choices_module",
-        "test_random_shuffle_module",
-        "test_random_randrange_module",
         "test_random_method_on_other_class_ignored",
-        "test_random_sample_uninferable_sequence",
-        "test_random_sample_uninferable_elements",
+        "test_random_randrange_args",
+        "test_random_randrange_module",
+        "test_random_sample_instance",
         "test_random_sample_invalid_k",
-        "test_random_shuffle_non_list",
-        "test_random_randrange_args"
+        "test_random_sample_module",
+        "test_random_sample_uninferable_elements",
+        "test_random_sample_uninferable_sequence",
+        "test_random_shuffle_module",
+        "test_random_shuffle_non_list"
       ],
       "noop": {
         "exit_code": 1,
@@ -1496,7 +1504,15 @@
         "output_tail": " PASSED [ 68%]\ntests/brain/test_random_final.py::TestRandomEnhanced::test_random_sample_invalid_k PASSED [ 71%]\ntests/brain/test_random_final.py::TestRandomEnhanced::test_random_sample_module PASSED [ 73%]\ntests/brain/test_random_final.py::TestRandomEnhanced::test_random_sample_uninferable_elements PASSED [ 76%]\ntests/brain/test_random_final.py::TestRandomEnhanced::test_random_sample_uninferable_sequence PASSED [ 78%]\ntests/brain/test_random_final.py::TestRandomEnhanced::test_random_shuffle_module PASSED [ 81%]\ntests/brain/test_random_final.py::TestRandomEnhanced::test_random_shuffle_non_list PASSED [ 84%]\ntests/brain/test_random_final.py::TestRandomGaps::test_gap1_shuffle_returns_none PASSED [ 86%]\ntests/brain/test_random_final.py::TestRandomGaps::test_gap2_metadata_preservation PASSED [ 89%]\ntests/brain/test_random_final.py::TestRandomGaps::test_gap3_sample_invalid_k_uninferable PASSED [ 92%]\ntests/brain/test_random_final.py::TestRandomGaps::test_gap4_set_node_input PASSED [ 94%]\ntests/brain/test_random_final.py::TestRandomGaps::test_gap5_choices_default_k PASSED [ 97%]\ntests/brain/test_random_final.py::TestRandomGaps::test_gap6_randrange_non_int_uninferable PASSED [100%]\n\n============================== 38 passed in 0.33s ==============================\nTest execution completed!\nHEAD is now at bdcfeb7d [doc] Remove duplicate entry in 2.15.8 changelog\nRemoving .pytest_cache/\nRemoving astroid/__pycache__/\nRemoving astroid/brain/__pycache__/\nRemoving astroid/interpreter/__pycache__/\nRemoving astroid/interpreter/_import/__pycache__/\nRemoving astroid/nodes/__pycache__/\nRemoving astroid/nodes/scoped_nodes/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/brain/__pycache__/\nRemoving tests/brain/test_random_combined.py\nRemoving tests/brain/test_random_final.py\n/patches/tests.patch:166: trailing whitespace.\n        # Gap 3: If the random module would raise an exception (e.g., random.sample with a k larger than the population), \nwarning: 1 line adds whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     }
   ],
   "pairs": [

@@ -9,7 +9,7 @@ A new base class `DbtMockObject` should be introduced to provide "infinite" attr
 - Be marked as safe for Jinja (not altering data, safe callable).
 
 `RelationEmulator` should inherit from this base and:
-- Support `identifier`, `schema`, and `database` as initialization arguments.
+- Support `identifier`, `schema`, and `database` as initialization arguments, defaulting to `"this_model"`, `"this_schema"` and `"this_database"` respectively (as today).
 - Provide a `.table` property as an alias for `.identifier`.
 - Return the `identifier` when cast to a string.
 
@@ -17,7 +17,7 @@ A `DbtMockString` class should be created that inherits from both `str` and `Dbt
 
 The `DBT_BUILTINS` mapping should be updated to use these improved mocks:
 - `ref` should map its first argument to `database` if two arguments are provided (cross-project ref), and its last argument to `identifier`. If only one argument is provided, `database` should default to `"this_database"`.
-- `source` should map the first argument to `schema` and the second to `identifier`.
+- `source` should map the first argument to `schema` and the second to `identifier`. Previously the two were concatenated into a single identifier, so `{{ source('my_schema', 'my_table') }}` now renders as `my_table`.
 - `var` should return a `DbtMockString` instead of a standard string.
 
 **Files to modify**: src/sqlfluff/core/templaters/builtins/dbt.py

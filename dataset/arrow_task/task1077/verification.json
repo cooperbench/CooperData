@@ -490,16 +490,16 @@
     {
       "feature_id": 2,
       "expected_tests": [
-        "test_fractional_hours",
-        "test_fractional_minutes",
         "test_comma_separator",
         "test_fractional_days",
-        "test_fractional_years_conversion",
+        "test_fractional_hours",
+        "test_fractional_minutes",
         "test_fractional_months_rounding",
-        "test_normalize_fractions_false",
-        "test_no_number_match",
+        "test_fractional_years_conversion",
+        "test_invalid_input",
         "test_korean_locale_support",
-        "test_invalid_input"
+        "test_no_number_match",
+        "test_normalize_fractions_false"
       ],
       "noop": {
         "exit_code": 1,
@@ -679,7 +679,15 @@
         "output_tail": "sts.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose --no-cov tests/test_fractional_dehumanize.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 10 items\n\ntests/test_fractional_dehumanize.py::TestFractionalDehumanize::test_fractional_hours PASSED [ 10%]\ntests/test_fractional_dehumanize.py::TestFractionalDehumanize::test_fractional_minutes PASSED [ 20%]\ntests/test_fractional_dehumanize.py::TestFractionalDehumanize::test_comma_separator PASSED [ 30%]\ntests/test_fractional_dehumanize.py::TestFractionalDehumanize::test_fractional_days PASSED [ 40%]\ntests/test_fractional_dehumanize.py::TestFractionalDehumanize::test_fractional_years_conversion PASSED [ 50%]\ntests/test_fractional_dehumanize.py::TestFractionalDehumanize::test_fractional_months_rounding PASSED [ 60%]\ntests/test_fractional_dehumanize.py::TestFractionalDehumanize::test_normalize_fractions_false PASSED [ 70%]\ntests/test_fractional_dehumanize.py::TestFractionalDehumanize::test_no_number_match PASSED [ 80%]\ntests/test_fractional_dehumanize.py::TestFractionalDehumanize::test_korean_locale_support PASSED [ 90%]\ntests/test_fractional_dehumanize.py::TestFractionalDehumanize::test_invalid_input PASSED [100%]\n\n============================== 10 passed in 0.02s ==============================\nTest execution completed!\nHEAD is now at be57df5 Expand locale timeframe testing for multiple variations (#1073)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_fractional_dehumanize.py\n/patches/tests.patch:53: trailing whitespace.\n        \n/patches/tests.patch:85: new blank line at EOF.\n+\nwarning: 2 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     }
   ],
   "pairs": [

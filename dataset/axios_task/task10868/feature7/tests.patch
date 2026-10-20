@@ -1,5 +1,5 @@
 diff --git a/tests/unit/helpers/progressEventReducer.test.js b/tests/unit/helpers/progressEventReducer.test.js
-index 1569bee..efbd9e3 100644
+index 1569bee..202fb20 100644
 --- a/tests/unit/helpers/progressEventReducer.test.js
 +++ b/tests/unit/helpers/progressEventReducer.test.js
 @@ -1,4 +1,4 @@
@@ -8,7 +8,7 @@ index 1569bee..efbd9e3 100644
  import { progressEventReducer } from '../../../lib/helpers/progressEventReducer.js';
  
  describe('helpers::progressEventReducer', () => {
-@@ -24,4 +24,113 @@ describe('helpers::progressEventReducer', () => {
+@@ -24,4 +24,117 @@ describe('helpers::progressEventReducer', () => {
      expect(last.upload).toBe(true);
      expect(last.bytes).toBe(20);
    });
@@ -93,17 +93,21 @@ index 1569bee..efbd9e3 100644
 +    const events = [];
 +    const [onProgress, flush] = progressEventReducer((data) => {
 +      events.push(data);
-+    }, false, Number.POSITIVE_INFINITY, { samplesCount: 10, minSampleInterval: 10000 });
++    }, false, Number.POSITIVE_INFINITY, { samplesCount: 2, minSampleInterval: 10 });
 +
-+    onProgress({ lengthComputable: true, loaded: 0, total: 1000 });
++    onProgress({ lengthComputable: true, loaded: 100, total: 1000 });
 +    mockTime += 100;
-+    onProgress({ lengthComputable: true, loaded: 500, total: 1000 });
++    onProgress({ lengthComputable: true, loaded: 300, total: 1000 });
 +    mockTime += 100;
-+    onProgress({ lengthComputable: true, loaded: 600, total: 1000 });
++    onProgress({ lengthComputable: true, loaded: 400, total: 1000 });
 +    flush();
 +
 +    try {
-+      expect(events[2].rate).toBeUndefined();
++      // only the last 2 samples are kept: 200 bytes over the last 100 ms.
++      // with the default 50-sample window the rate would be 300 bytes over 200 ms (1500).
++      expect(events[2].rate).toBe(2000);
++      expect(events[2].estimated).toBeCloseTo(0.3, 5);
++      expect(events[2].estimatedTimestamp).toBeCloseTo(mockTime + events[2].estimated * 1000, -1);
 +    } finally {
 +      Date.now = originalNow;
 +    }

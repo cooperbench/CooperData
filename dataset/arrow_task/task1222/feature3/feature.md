@@ -13,6 +13,10 @@ The following methods should be updated to support `semester` (singular) and `se
 - **`floor()` and `ceil()`**: Should accept `"semester"` as a frame. Additionally, these methods should be updated to accept and pass `**kwargs` to the underlying `span()` call. This allows users to pass parameters like `week_start` directly to `floor` and `ceil`.
 - **`range()` / `span_range()`**: Should support `"semester"` and `"semesters"` as valid frames for generating sequences of dates.
 
+When an unsupported frame is passed to these methods, the resulting `ValueError` message should include `semester(s)` in the list of supported frames.
+
+While working on `span()`, its `week_start` validation message should also be shortened: when `week_start` is outside the range 1-7, the raised `ValueError` message must read exactly `week_start must be between 1 and 7.` (the word "argument" is dropped from the previous wording).
+
 ```python
 import arrow
 

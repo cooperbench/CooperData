@@ -3,7 +3,7 @@
 Astroid's constraint system, used to narrow types during inference within conditional blocks, currently misses several common Python patterns. Support should be added for identity checks, subclass checks, and logical compositions.
 
 **New Constraints**
-- **`IdentityConstraint`**: Should represent `is` and `is not` expressions. It should match when a node is compared against an operand using these operators. If the operand is `None`, it should typically defer to the existing `NoneConstraint` to avoid redundancy.
+- **`IdentityConstraint`**: Should represent `is` and `is not` expressions. It should match when a node is compared against an operand using these operators. The constrained node may appear on either side of the comparison (`node is operand` or `operand is node`); the other side is taken as the operand. If the operand is `None`, it should typically defer to the existing `NoneConstraint` to avoid redundancy.
 - **`IssubclassConstraint`**: Should represent `issubclass(node, classinfo)` calls. It should correctly handle cases where `classinfo` is a single class or a tuple of classes.
 
 **Logical Composition**

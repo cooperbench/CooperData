@@ -66,7 +66,15 @@
         "output_tail": "HEAD is now at 07e49cb feat: add SOE codecs (#514)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestGenerator_GenEnum)$' -v ./...\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/cmd/avrogen\t0.009s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/cmd/avrosv\t0.006s [no tests to run]\n=== RUN   TestGenerator_GenEnum\n--- PASS: TestGenerator_GenEnum (0.00s)\nPASS\nok  \tgithub.com/hamba/avro/v2/gen\t0.010s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/internal/bytesx\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/ocf\t0.008s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/pkg/crc64\t0.005s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/registry\t0.005s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/soe\t0.007s [no tests to run]\n?   \tgithub.com/hamba/avro/v2/soe/resolvers\t[no test files]\nTest execution completed!\nHEAD is now at 07e49cb feat: add SOE codecs (#514)\nRemoving gen/testdata/golden_enum.go\n/patches/feature.patch:136: trailing whitespace.\n\t{{- end }} \n/patches/feature.patch:138: trailing whitespace.\n{{- end }} \nwarning: 2 lines add whitespace errors.\ngo: downloading golang.org/x/tools v0.38.0\ngo: downloading github.com/go-viper/mapstructure/v2 v2.4.0\ngo: downloading golang.org/x/mod v0.29.0\ngo: downloading golang.org/x/sync v0.17.0\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "no_change",
+        "approved_by_reviewer": false,
+        "spec_changed": false,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 4,
@@ -126,7 +134,15 @@
         "output_tail": "HEAD is now at 07e49cb feat: add SOE codecs (#514)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestAvroGen_EnumsFlag)$' -v ./...\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2\t0.006s [no tests to run]\n=== RUN   TestAvroGen_EnumsFlag\n--- PASS: TestAvroGen_EnumsFlag (0.01s)\nPASS\nok  \tgithub.com/hamba/avro/v2/cmd/avrogen\t0.019s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/cmd/avrosv\t0.005s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/gen\t0.008s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/internal/bytesx\t0.005s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/ocf\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/pkg/crc64\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/registry\t0.006s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/hamba/avro/v2/soe\t0.006s [no tests to run]\n?   \tgithub.com/hamba/avro/v2/soe/resolvers\t[no test files]\nTest execution completed!\nHEAD is now at 07e49cb feat: add SOE codecs (#514)\nRemoving cmd/avrogen/testdata/enums_test.tmpl\n/patches/tests.patch:18: trailing whitespace.\n\t\n/patches/tests.patch:23: trailing whitespace.\n\t\n/patches/tests.patch:32: trailing whitespace.\n\t\nwarning: 3 lines add whitespace errors.\ngo: downloading golang.org/x/tools v0.38.0\ngo: downloading github.com/go-viper/mapstructure/v2 v2.4.0\ngo: downloading golang.org/x/mod v0.29.0\ngo: downloading golang.org/x/sync v0.17.0\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "no_change",
+        "approved_by_reviewer": false,
+        "spec_changed": false,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [

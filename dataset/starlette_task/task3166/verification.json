@@ -100,7 +100,15 @@
         "output_tail": "t.toml\nplugins: anyio-4.6.2.post1\ncollecting ... collected 19 items\n\ntests/middleware/test_session.py::test_session[asyncio] PASSED           [  5%]\ntests/middleware/test_session.py::test_session_expires[asyncio] PASSED   [ 10%]\ntests/middleware/test_session.py::test_secure_session[asyncio] PASSED    [ 15%]\ntests/middleware/test_session.py::test_session_cookie_subpath[asyncio] PASSED [ 21%]\ntests/middleware/test_session.py::test_invalid_session_cookie[asyncio] PASSED [ 26%]\ntests/middleware/test_session.py::test_session_cookie[asyncio] PASSED    [ 31%]\ntests/middleware/test_session.py::test_domain_cookie[asyncio] PASSED     [ 36%]\ntests/middleware/test_session.py::test_set_cookie_only_on_modification[asyncio] PASSED [ 42%]\ntests/middleware/test_session.py::test_vary_cookie_on_access[asyncio] PASSED [ 47%]\ntests/middleware/test_session.py::test_session[trio] PASSED              [ 52%]\ntests/middleware/test_session.py::test_session_expires[trio] PASSED      [ 57%]\ntests/middleware/test_session.py::test_secure_session[trio] PASSED       [ 63%]\ntests/middleware/test_session.py::test_session_cookie_subpath[trio] PASSED [ 68%]\ntests/middleware/test_session.py::test_invalid_session_cookie[trio] PASSED [ 73%]\ntests/middleware/test_session.py::test_session_cookie[trio] PASSED       [ 78%]\ntests/middleware/test_session.py::test_domain_cookie[trio] PASSED        [ 84%]\ntests/middleware/test_session.py::test_set_cookie_only_on_modification[trio] PASSED [ 89%]\ntests/middleware/test_session.py::test_vary_cookie_on_access[trio] PASSED [ 94%]\ntests/middleware/test_session.py::test_session_tracks_modification PASSED [100%]\n\n============================== 19 passed in 0.35s ==============================\nTest execution completed!\nHEAD is now at fb49d24 Warn against overly permissive `allow_origin_regex` patterns (#3165)\nRemoving .pytest_cache/\nRemoving starlette/__pycache__/\nRemoving starlette/middleware/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/middleware/__pycache__/\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 2,
@@ -206,7 +214,15 @@
         "output_tail": "ASSED           [  5%]\ntests/middleware/test_session.py::test_session_expires[asyncio] PASSED   [ 11%]\ntests/middleware/test_session.py::test_secure_session[asyncio] PASSED    [ 16%]\ntests/middleware/test_session.py::test_session_cookie_subpath[asyncio] PASSED [ 22%]\ntests/middleware/test_session.py::test_invalid_session_cookie[asyncio] PASSED [ 27%]\ntests/middleware/test_session.py::test_session_cookie[asyncio] PASSED    [ 33%]\ntests/middleware/test_session.py::test_domain_cookie[asyncio] PASSED     [ 38%]\ntests/middleware/test_session.py::test_session_idle_timeout[asyncio] PASSED [ 44%]\ntests/middleware/test_session.py::test_session_idle_timeout_update_frequency[asyncio] PASSED [ 50%]\ntests/middleware/test_session.py::test_session[trio] PASSED              [ 55%]\ntests/middleware/test_session.py::test_session_expires[trio] PASSED      [ 61%]\ntests/middleware/test_session.py::test_secure_session[trio] PASSED       [ 66%]\ntests/middleware/test_session.py::test_session_cookie_subpath[trio] PASSED [ 72%]\ntests/middleware/test_session.py::test_invalid_session_cookie[trio] PASSED [ 77%]\ntests/middleware/test_session.py::test_session_cookie[trio] PASSED       [ 83%]\ntests/middleware/test_session.py::test_domain_cookie[trio] PASSED        [ 88%]\ntests/middleware/test_session.py::test_session_idle_timeout[trio] PASSED [ 94%]\ntests/middleware/test_session.py::test_session_idle_timeout_update_frequency[trio] PASSED [100%]\n\n============================== 18 passed in 0.36s ==============================\nTest execution completed!\nHEAD is now at fb49d24 Warn against overly permissive `allow_origin_regex` patterns (#3165)\nRemoving .pytest_cache/\nRemoving starlette/__pycache__/\nRemoving starlette/middleware/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/middleware/__pycache__/\n/patches/tests.patch:21: trailing whitespace.\n    \n/patches/tests.patch:55: trailing whitespace.\n        \n/patches/tests.patch:73: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 3,

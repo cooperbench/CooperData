@@ -8,8 +8,9 @@ Specific changes:
 - `Arrow.fromtimestamp` should accept an optional `fold` parameter (0 or 1).
 - `Arrow.fromtimestamp` should default its `tzinfo` to UTC instead of local time.
 - `arrow.get()` (and the underlying `ArrowFactory.get`) should accept an optional `fold` parameter.
-- When `arrow.get()` is used to create an object from a timestamp (integer, float, or string), it should pass the `fold` value through to the creation logic.
-- If a `fold` value other than 0 or 1 is provided, it should raise a `ValueError`.
+- When `arrow.get()` is given a single integer or float timestamp argument, it should pass the `fold` value through to the timestamp-creation logic.
+- The handling of string arguments is unchanged: a string is still parsed as a datetime string rather than being treated as a timestamp, so `arrow.get("1699165800")` (with or without `fold`) still raises a `ParserError`.
+- If a `fold` value other than 0 or 1 is provided, it should raise a `ValueError` whose message contains the text `fold must be` (for example, "fold must be either 0 or 1").
 
 ```python
 # Current behavior: defaults to local, no fold support

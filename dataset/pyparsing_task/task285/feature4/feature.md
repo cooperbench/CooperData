@@ -8,7 +8,7 @@ When `combine=True` is specified:
 - If `ignore` is provided, the internal `Combine` helper should be initialized with `adjacent=False`. This allows the ignored expressions and intervening whitespace to exist between the tokens being combined.
 - If `ignore` is not provided, the legacy behavior of `Combine` (which defaults to `adjacent=True`) should be preserved.
 
-The name of the returned expression (set via `setName`) should be updated to include a string representation of the `ignore` expression when it is present.
+The name of the returned expression (the value used in `setName()`) should be updated to include `(ignore=...)`, with `...` being the string representation of the `ignore` expression, when the parameter is provided. When `ignore` is not provided the name is unchanged from the current behavior.
 
 ```python
 # Currently, this would fail to parse if comments are present

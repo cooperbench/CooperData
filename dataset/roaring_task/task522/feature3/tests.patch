@@ -1,8 +1,8 @@
 diff --git a/iter_test.go b/iter_test.go
-index 2eae1d3..cc6d1df 100644
+index 2eae1d3..590ef0c 100644
 --- a/iter_test.go
 +++ b/iter_test.go
-@@ -480,3 +480,194 @@ func TestUnsetIteratorPeekable(t *testing.T) {
+@@ -480,3 +480,187 @@ func TestUnsetIteratorPeekable(t *testing.T) {
  		assert.False(t, it.HasNext())
  	})
  }
@@ -143,26 +143,19 @@ index 2eae1d3..cc6d1df 100644
 +        assert.Equal(t, 1, count)
 +    })
 +
-+	t.Run("containerScanner coverage", func(t *testing.T) {
++	t.Run("bits in several containers", func(t *testing.T) {
 +		b := New()
 +		b.Add(0)
 +		b.Add(0x10000)
-+		scanner := containerScanner{
-+			keys: b.highlowcontainer.keys,
-+			containers: b.highlowcontainer.containers,
-+		}
-+		hs, c, ok := scanner.next()
-+		assert.True(t, ok)
-+		assert.Equal(t, uint64(0), hs)
-+		assert.NotNil(t, c)
-+		
-+		hs, c, ok = scanner.next()
-+		assert.True(t, ok)
-+		assert.Equal(t, uint64(0x10000), hs)
-+		assert.NotNil(t, c)
-+		
-+		hs, c, ok = scanner.next()
-+		assert.False(t, ok)
++		it := b.EachRange(true)
++		var ranges []BitRange
++		it(func(start uint32, end uint64) bool {
++			ranges = append(ranges, BitRange{Start: start, End: end})
++			return true
++		})
++		assert.Equal(t, 2, len(ranges))
++		assert.Equal(t, BitRange{0, 1}, ranges[0])
++		assert.Equal(t, BitRange{0x10000, 0x10001}, ranges[1])
 +	})
 +    
 +    t.Run("bitmap spanning multiple words", func(t *testing.T) {

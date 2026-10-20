@@ -1,8 +1,8 @@
 diff --git a/tests/test_locales.py b/tests/test_locales.py
-index bef91d74..8312a939 100644
+index bef91d7..8312a93 100644
 --- a/tests/test_locales.py
 +++ b/tests/test_locales.py
-@@ -1394,7 +1394,7 @@ def test_ordinal_number(self):
+@@ -1394,7 +1394,7 @@ class TestBengaliLocale:
          assert self.locale._ordinal_number(10) == "10ম"
          assert self.locale._ordinal_number(11) == "11তম"
          assert self.locale._ordinal_number(42) == "42তম"
@@ -11,3 +11,42 @@ index bef91d74..8312a939 100644
  
  
  @pytest.mark.usefixtures("lang_locale")
+diff --git a/tests/test_mypy_config.py b/tests/test_mypy_config.py
+new file mode 100644
+index 0000000..daebd54
+--- /dev/null
++++ b/tests/test_mypy_config.py
+@@ -0,0 +1,33 @@
++import configparser
++import re
++from pathlib import Path
++
++PROJECT_ROOT = Path(__file__).resolve().parents[1]
++
++
++class TestMypyConfig:
++    def test_pre_commit_mypy_revision(self):
++        config = (PROJECT_ROOT / ".pre-commit-config.yaml").read_text()
++
++        match = re.search(r"repo: *\S*mirrors-mypy\s*?\n\s*rev: *(\S+)", config)
++
++        assert match is not None
++        assert match.group(1).strip("\"'") == "v0.982"
++
++    def test_setup_cfg_mypy_options(self):
++        config = configparser.ConfigParser()
++        config.read(str(PROJECT_ROOT / "setup.cfg"))
++
++        assert config.getboolean("mypy", "show_error_codes")
++        assert config.getboolean("mypy", "pretty")
++
++    def test_type_ignores_have_error_codes(self):
++        bare_ignores = []
++
++        for source in sorted((PROJECT_ROOT / "arrow").glob("*.py")):
++            lines = source.read_text().splitlines()
++            for number, line in enumerate(lines, start=1):
++                if re.search(r"#\s*type:\s*ignore(?!\[)", line):
++                    bare_ignores.append(f"{source.name}:{number}")
++
++        assert bare_ignores == []

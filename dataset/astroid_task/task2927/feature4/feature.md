@@ -4,7 +4,7 @@
 
 Two new constraint types should be added:
 
-- **AttributeConstraint**: This should match calls to `hasattr(obj, "attr")` where the first argument is the node being constrained and the second is a string constant. A value satisfies this constraint if it possesses the named attribute.
+- **AttributeConstraint**: This should match calls to `hasattr(obj, "attr")` where the first argument is the node being constrained and the second is a string constant. A value satisfies this constraint if it possesses the named attribute. The matched attribute name is exposed on the constraint as the public attribute `attr_name`, and the constructor accepts it as the second positional argument: `AttributeConstraint(node, attr_name, negate)`.
 - **CallableConstraint**: This should match calls to `callable(obj)`. A value satisfies this constraint if it is determined to be callable.
 
 The constraint matching logic should be updated to handle negation via the `not` operator. If a constraint is wrapped in `not`, its logic should be inverted (e.g., `if not callable(x):` should narrow `x` to non-callable types).

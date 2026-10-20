@@ -414,7 +414,15 @@
         "output_tail": " 36%]\ntests/test_common.py::GeneratorTest::test_generate_token PASSED          [ 39%]\ntests/test_common.py::RequestTest::test_dict_body PASSED                 [ 42%]\ntests/test_common.py::RequestTest::test_empty_dict_body PASSED           [ 45%]\ntests/test_common.py::RequestTest::test_empty_list_body PASSED           [ 48%]\ntests/test_common.py::RequestTest::test_empty_string_body PASSED         [ 51%]\ntests/test_common.py::RequestTest::test_getattr_existing_attribute PASSED [ 54%]\ntests/test_common.py::RequestTest::test_getattr_raise_attribute_error PASSED [ 57%]\ntests/test_common.py::RequestTest::test_getattr_return_default PASSED    [ 60%]\ntests/test_common.py::RequestTest::test_headers_params PASSED            [ 63%]\ntests/test_common.py::RequestTest::test_list_body PASSED                 [ 66%]\ntests/test_common.py::RequestTest::test_non_formencoded_string_body PASSED [ 69%]\ntests/test_common.py::RequestTest::test_non_unicode_params PASSED        [ 72%]\ntests/test_common.py::RequestTest::test_none_body PASSED                 [ 75%]\ntests/test_common.py::RequestTest::test_param_free_sequence_body PASSED  [ 78%]\ntests/test_common.py::RequestTest::test_parameter_registry PASSED        [ 81%]\ntests/test_common.py::RequestTest::test_password_body PASSED             [ 84%]\ntests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode PASSED [ 87%]\ntests/test_common.py::RequestTest::test_sanitizing_authorization_header PASSED [ 90%]\ntests/test_common.py::RequestTest::test_token_body PASSED                [ 93%]\ntests/test_common.py::CaseInsensitiveDictTest::test_basic PASSED         [ 96%]\ntests/test_common.py::CaseInsensitiveDictTest::test_update PASSED        [100%]\n\n============================== 33 passed in 0.07s ==============================\nTest execution completed!\nHEAD is now at a4689be Merge pull request #938 from cclauss/typos\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/unittest/__pycache__/\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 4,
@@ -537,7 +545,15 @@
         "output_tail": " 36%]\ntests/test_common.py::GeneratorTest::test_generate_token PASSED          [ 39%]\ntests/test_common.py::RequestTest::test_dict_body PASSED                 [ 42%]\ntests/test_common.py::RequestTest::test_empty_dict_body PASSED           [ 45%]\ntests/test_common.py::RequestTest::test_empty_list_body PASSED           [ 48%]\ntests/test_common.py::RequestTest::test_empty_string_body PASSED         [ 51%]\ntests/test_common.py::RequestTest::test_getattr_existing_attribute PASSED [ 54%]\ntests/test_common.py::RequestTest::test_getattr_raise_attribute_error PASSED [ 57%]\ntests/test_common.py::RequestTest::test_getattr_return_default PASSED    [ 60%]\ntests/test_common.py::RequestTest::test_headers_params PASSED            [ 63%]\ntests/test_common.py::RequestTest::test_list_body PASSED                 [ 66%]\ntests/test_common.py::RequestTest::test_non_formencoded_string_body PASSED [ 69%]\ntests/test_common.py::RequestTest::test_non_unicode_params PASSED        [ 72%]\ntests/test_common.py::RequestTest::test_none_body PASSED                 [ 75%]\ntests/test_common.py::RequestTest::test_param_free_sequence_body PASSED  [ 78%]\ntests/test_common.py::RequestTest::test_password_body PASSED             [ 81%]\ntests/test_common.py::RequestTest::test_sanitized_request_non_debug_mode PASSED [ 84%]\ntests/test_common.py::RequestTest::test_sanitizing_authorization_header PASSED [ 87%]\ntests/test_common.py::RequestTest::test_token_body PASSED                [ 90%]\ntests/test_common.py::RequestTest::test_ui_locales_parsing PASSED        [ 93%]\ntests/test_common.py::CaseInsensitiveDictTest::test_basic PASSED         [ 96%]\ntests/test_common.py::CaseInsensitiveDictTest::test_update PASSED        [100%]\n\n============================== 33 passed in 0.07s ==============================\nTest execution completed!\nHEAD is now at a4689be Merge pull request #938 from cclauss/typos\nRemoving .pytest_cache/\nRemoving oauthlib/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/unittest/__pycache__/\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [

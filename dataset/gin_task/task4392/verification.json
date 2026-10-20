@@ -253,7 +253,15 @@
         "output_tail": "gJsonFallback/json_ignore\n=== RUN   TestFormBindingJsonFallback/not_form_tag\n=== RUN   TestFormBindingJsonFallback/nested_fallback\n--- PASS: TestFormBindingJsonFallback (0.01s)\n    --- PASS: TestFormBindingJsonFallback/default_no_fallback (0.00s)\n    --- PASS: TestFormBindingJsonFallback/enabled_fallback (0.00s)\n    --- PASS: TestFormBindingJsonFallback/form_priority (0.00s)\n    --- PASS: TestFormBindingJsonFallback/no_tags (0.00s)\n    --- PASS: TestFormBindingJsonFallback/json_ignore (0.00s)\n    --- PASS: TestFormBindingJsonFallback/not_form_tag (0.00s)\n    --- PASS: TestFormBindingJsonFallback/nested_fallback (0.00s)\nPASS\nok  \tgithub.com/gin-gonic/gin/binding\t0.141s\n?   \tgithub.com/gin-gonic/gin/codec/json\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/ginS\t0.150s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/bytesconv\t0.149s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/fs\t0.107s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/render\t0.166s [no tests to run]\nTest execution completed!\nHEAD is now at cad29c5 perf(tree): reduce allocations in findCaseInsensitivePath (#4417)\n/patches/tests.patch:34: trailing whitespace.\n\t\t\n/patches/tests.patch:102: trailing whitespace.\n\t\t\nwarning: 2 lines add whitespace errors.\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading github.com/go-playground/validator/v10 v10.28.0\ngo: downloading github.com/goccy/go-yaml v1.19.1\ngo: downloading github.com/ugorji/go/codec v1.3.1\ngo: downloading google.golang.org/protobuf v1.36.10\ngo: downloading github.com/quic-go/quic-go v0.57.1\ngo: downloading golang.org/x/net v0.47.0\ngo: downloading golang.org/x/sys v0.38.0\ngo: downloading golang.org/x/text v0.31.0\ngo: downloading github.com/gabriel-vasile/mimetype v1.4.10\ngo: downloading golang.org/x/crypto v0.45.0\ngo: downloading github.com/quic-go/qpack v0.6.0\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 4,

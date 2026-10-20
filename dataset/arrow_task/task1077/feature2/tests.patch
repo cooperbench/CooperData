@@ -1,3 +1,31 @@
+diff --git a/tests/test_arrow.py b/tests/test_arrow.py
+index 7cb3b51..797d89f 100644
+--- a/tests/test_arrow.py
++++ b/tests/test_arrow.py
+@@ -2785,18 +2785,18 @@ class TestArrowDehumanize:
+         second_future = arw.shift(seconds=5)
+ 
+         second_ago_string = second_ago.humanize(
+-            arw, locale="ko", granularity=["second"]
++            arw, locale="hu", granularity=["second"]
+         )
+         second_future_string = second_future.humanize(
+-            arw, locale="ko", granularity=["second"]
++            arw, locale="hu", granularity=["second"]
+         )
+ 
+-        # ko is an example of many unsupported locales currently
++        # hu is an example of many unsupported locales currently
+         with pytest.raises(ValueError):
+-            arw.dehumanize(second_ago_string, locale="ko")
++            arw.dehumanize(second_ago_string, locale="hu")
+ 
+         with pytest.raises(ValueError):
+-            arw.dehumanize(second_future_string, locale="ko")
++            arw.dehumanize(second_future_string, locale="hu")
+ 
+     # Test to ensure old style locale strings are supported
+     def test_normalized_locale(self):
 diff --git a/tests/test_fractional_dehumanize.py b/tests/test_fractional_dehumanize.py
 new file mode 100644
 index 0000000..e52666a

@@ -188,7 +188,15 @@
         "output_tail": "ge/container_types_-_bitmap\n=== RUN   TestEachRange/early_termination\n=== RUN   TestEachRange/containerScanner_coverage\n=== RUN   TestEachRange/bitmap_spanning_multiple_words\n=== RUN   TestEachRange/bitmap_with_complex_patterns\n--- PASS: TestEachRange (0.00s)\n    --- PASS: TestEachRange/empty_bitmap (0.00s)\n    --- PASS: TestEachRange/single_range_in_one_container (0.00s)\n    --- PASS: TestEachRange/multiple_ranges_in_one_container (0.00s)\n    --- PASS: TestEachRange/merge_across_containers_-_default (0.00s)\n    --- PASS: TestEachRange/no_merge_across_containers (0.00s)\n    --- PASS: TestEachRange/container_types_-_run (0.00s)\n    --- PASS: TestEachRange/container_types_-_array (0.00s)\n    --- PASS: TestEachRange/container_types_-_bitmap (0.00s)\n    --- PASS: TestEachRange/early_termination (0.00s)\n    --- PASS: TestEachRange/containerScanner_coverage (0.00s)\n    --- PASS: TestEachRange/bitmap_spanning_multiple_words (0.00s)\n    --- PASS: TestEachRange/bitmap_with_complex_patterns (0.00s)\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2\t0.006s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/BitSliceIndexing\t0.003s [no tests to run]\n?   \tgithub.com/RoaringBitmap/roaring/v2/internal\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/RoaringBitmap/roaring/v2/roaring64\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 286ea05 Merge pull request #523 from e2b-dev/fix-flaky-test-range-big\n/patches/tests.patch:57: trailing whitespace.\n\t\t\n/patches/tests.patch:74: trailing whitespace.\n\t\t\n/patches/tests.patch:132: trailing whitespace.\n    \n/patches/tests.patch:158: trailing whitespace.\n\t\t\n/patches/tests.patch:163: trailing whitespace.\n\t\t\nwarning: squelched 4 whitespace errors\nwarning: 9 lines add whitespace errors.\ngo: downloading github.com/bits-and-blooms/bitset v1.24.2\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading github.com/davecgh/go-spew v1.1.1\ngo: downloading gopkg.in/yaml.v3 v3.0.1\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     }
   ],
   "pairs": [

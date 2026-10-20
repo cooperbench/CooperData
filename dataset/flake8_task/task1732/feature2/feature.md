@@ -1,8 +1,8 @@
 **Title**: Support ignoring missing configuration files via --ignore-missing-config
 
-Currently, Flake8 raises an `ExecutionError` if a configuration file specified via the `--config` or `--append-config` command-line options does not exist. This behavior can be restrictive in CI environments or shared shell aliases where a specific config file is preferred but not guaranteed to exist in every project directory.
+A configuration file specified via the `--config` command-line option already raises an `ExecutionError` if it does not exist, while a file specified via `--append-config` is currently skipped silently. Both options should behave consistently: a file that cannot be read should raise a `flake8.exceptions.ExecutionError` whose message is `The specified config file does not exist: <path>`, where `<path>` is the file that was requested. Raising for missing configuration can however be restrictive in CI environments or shared shell aliases where a specific config file is preferred but not guaranteed to exist in every project directory.
 
-A new boolean flag `--ignore-missing-config` should be added. When this flag is enabled, Flake8 should skip any files specified by `--config` or `--append-config` that are not found on disk, rather than raising an error. 
+A new boolean flag `--ignore-missing-config` should be added. When this flag is enabled, Flake8 should skip any files specified by `--config` or `--append-config` that are not found on disk, rather than raising an error; configuration discovery and the files that do exist are still honoured. 
 
 The default value for `--ignore-missing-config` should be `False` to preserve existing behavior. The `load_config` function should be updated to accept an `ignore_missing_config` keyword argument to facilitate this check during the configuration loading phase.
 

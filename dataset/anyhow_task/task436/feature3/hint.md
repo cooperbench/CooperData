@@ -1,3 +1,0 @@
-Two mechanical changes plus one new method. In `src/error.rs`, add a new `impl Error` block near the top (before the existing `impl Error` blocks) with a `#[doc(hidden)]` pub method `__anyhow_ptr_modernization_check()` containing the four-line pointer-cast body shown in the feature description. Then, in two places within `src/error.rs` where `ptr::addr_of!((*unerased_ref.as_ptr())._object) as *mut E` appears, replace the `as *mut E` cast with `.cast_mut()`. In `src/ptr.rs`, the `as_ptr` method returns `self.ptr.as_ptr() as *const T` — swap the `as *const T` cast for `.cast_const()`.
-
-Files: `src/error.rs`, `src/ptr.rs`

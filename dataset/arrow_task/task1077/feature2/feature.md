@@ -12,7 +12,7 @@ When `normalize_fractions` is `True`:
 
 When `normalize_fractions` is `False`, the method should preserve its legacy behavior of only matching and parsing integers.
 
-Additionally, the following locales should be added to the supported dehumanization list in the constants: `ko`, `ko-kr`, `he`, and `he-il`.
+Additionally, the following locales should be added to the supported dehumanization list in the constants: `ko`, `ko-kr`, `he`, and `he-il`. Locales that remain outside that list (e.g. `hu`) must still cause `dehumanize()` to raise a `ValueError`.
 
 ```python
 # Example behavior with normalize_fractions=True (default)

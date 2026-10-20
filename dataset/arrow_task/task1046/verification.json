@@ -1238,7 +1238,15 @@
         "output_tail": "define PASSED       [ 88%]\ntests/test_locales.py::TestLuxembourgishLocale::test_weekday PASSED      [ 88%]\ntests/test_locales.py::TestTamilLocale::test_format_timeframe PASSED     [ 89%]\ntests/test_locales.py::TestTamilLocale::test_ordinal_number PASSED       [ 90%]\ntests/test_locales.py::TestTamilLocale::test_format_relative_now PASSED  [ 90%]\ntests/test_locales.py::TestTamilLocale::test_format_relative_past PASSED [ 91%]\ntests/test_locales.py::TestTamilLocale::test_format_relative_future PASSED [ 91%]\ntests/test_locales.py::TestTamilLocale::test_weekday PASSED              [ 92%]\ntests/test_locales.py::TestSinhalaLocale::test_format_timeframe PASSED   [ 93%]\ntests/test_locales.py::TestSinhalaLocale::test_describe_si PASSED        [ 93%]\ntests/test_locales.py::TestSinhalaLocale::test_format_relative_now PASSED [ 94%]\ntests/test_locales.py::TestSinhalaLocale::test_format_relative_future PASSED [ 95%]\ntests/test_locales.py::TestSinhalaLocale::test_format_relative_past PASSED [ 95%]\ntests/test_locales.py::TestSinhalaLocale::test_weekday PASSED            [ 96%]\ntests/test_locales.py::TestLocaleDirection::test_direction PASSED        [ 96%]\ntests/test_locales.py::TestLocaleDirection::test_humanize_rtl_prefix PASSED [ 97%]\ntests/test_locales.py::TestLocaleDirection::test_describe_multi_rtl_prefix PASSED [ 98%]\ntests/test_locales.py::TestLocaleDirection::test_only_distance_rtl_prefix PASSED [ 98%]\ntests/test_locales.py::TestLocaleDirection::test_divehi_locale PASSED    [ 99%]\ntests/test_locales.py::TestLocaleDirection::test_divehi_dehumanize_supported PASSED [100%]\n\n============================= 160 passed in 0.64s ==============================\nTest execution completed!\nHEAD is now at 8b4e566 Fix pypy CI issues and begin testing against Python 3.10 (#1045)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_divehi_locale_gaps.py\n/patches/tests.patch:80: trailing whitespace.\n        \nwarning: 1 line adds whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 3,
@@ -1331,7 +1339,15 @@
         "output_tail": " issues and begin testing against Python 3.10 (#1045)\nRemoving arrow.egg-info/\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose --no-cov tests/test_pluralization_feature.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 5 items\n\ntests/test_pluralization_feature.py::test_iu_pluralization PASSED        [ 20%]\ntests/test_pluralization_feature.py::test_callable_pluralization PASSED  [ 40%]\ntests/test_pluralization_feature.py::test_get_plural_key_default PASSED  [ 60%]\ntests/test_pluralization_feature.py::test_post_process_humanized PASSED  [ 80%]\ntests/test_pluralization_feature.py::test_missing_other_key PASSED       [100%]\n\n============================== 5 passed in 0.02s ===============================\nTest execution completed!\nHEAD is now at 8b4e566 Fix pypy CI issues and begin testing against Python 3.10 (#1045)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving modify_repo.py\nRemoving tests/__pycache__/\nRemoving tests/test_pluralization_feature.py\n/patches/feature.patch:158: trailing whitespace.\n    \n/patches/feature.patch:164: trailing whitespace.\n    \n/patches/feature.patch:171: trailing whitespace.\n    \n/patches/feature.patch:177: trailing whitespace.\n            \n/patches/feature.patch:188: trailing whitespace.\n    \nwarning: squelched 5 whitespace errors\nwarning: 10 lines add whitespace errors.\n/patches/tests.patch:13: trailing whitespace.\n    \n/patches/tests.patch:41: trailing whitespace.\n    \n/patches/tests.patch:58: trailing whitespace.\n    \n/patches/tests.patch:70: trailing whitespace.\n    \nwarning: 4 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "no_change",
+        "approved_by_reviewer": false,
+        "spec_changed": false,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 4,
@@ -1495,7 +1511,15 @@
         "output_tail": "feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose --no-cov tests/test_slovenian_plural.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 8 items\n\ntests/test_slovenian_plural.py::TestSlovenianPlural::test_slovenian_plural_keys PASSED [ 12%]\ntests/test_slovenian_plural.py::TestSlovenianPlural::test_slovenian_humanize PASSED [ 25%]\ntests/test_slovenian_plural.py::TestSlovenianPlural::test_custom_locale_with_post_process PASSED [ 37%]\ntests/test_slovenian_plural.py::TestSlovenianPlural::test_custom_locale_with_mapping PASSED [ 50%]\ntests/test_slovenian_plural.py::TestSlovenianPlural::test_custom_locale_with_callable PASSED [ 62%]\ntests/test_slovenian_plural.py::TestSlovenianPlural::test_default_plural_key PASSED [ 75%]\ntests/test_slovenian_plural.py::TestSlovenianPlural::test_default_post_process PASSED [ 87%]\ntests/test_slovenian_plural.py::TestSlovenianPlural::test_mapping_other_fallback PASSED [100%]\n\n============================== 8 passed in 0.02s ===============================\nTest execution completed!\nHEAD is now at 8b4e566 Fix pypy CI issues and begin testing against Python 3.10 (#1045)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_slovenian_plural.py\n/patches/feature.patch:65: trailing whitespace.\n        \nwarning: 1 line adds whitespace errors.\n/patches/tests.patch:27: trailing whitespace.\n        \n/patches/tests.patch:41: trailing whitespace.\n        \n/patches/tests.patch:52: trailing whitespace.\n        \n/patches/tests.patch:63: trailing whitespace.\n        \nwarning: 4 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [

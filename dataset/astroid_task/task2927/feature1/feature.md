@@ -10,6 +10,7 @@ The constraint should recognize both `node == operand` and `operand == node` pat
 - If the comparison involves constants, it should check for value equality.
 - If the comparison involves callables, it should check for identity.
 - If the inferred value or the operand is `Uninferable`, the constraint should be considered satisfied (no narrowing).
+- If the operand does not resolve to a single definite value — either it cannot be inferred at all, or it has several possible inferred values (e.g. a parameter with a default, which may be either the default or an unknown argument) — the constraint should likewise be considered satisfied (no narrowing).
 - For all other types of nodes where comparison logic isn't explicitly defined, it should default to being satisfied to avoid incorrect narrowing.
 
 This constraint should be integrated into the existing constraint discovery logic so that it is automatically applied during inference in conditional branches.

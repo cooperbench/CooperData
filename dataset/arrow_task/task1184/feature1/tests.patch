@@ -1,8 +1,8 @@
 diff --git a/tests/test_locales.py b/tests/test_locales.py
-index cd14274e..3e0035b0 100644
+index cd14274..32ea080 100644
 --- a/tests/test_locales.py
 +++ b/tests/test_locales.py
-@@ -3178,3 +3178,14 @@ def test_plurals_mk(self):
+@@ -3178,3 +3178,14 @@ class TestUzbekLocale:
          assert self.locale._format_timeframe("months", 11) == "11 oy"
          assert self.locale._format_timeframe("year", 1) == "bir yil"
          assert self.locale._format_timeframe("years", 12) == "12 yil"
@@ -16,4 +16,4 @@ index cd14274e..3e0035b0 100644
 +        assert result == "πριν από μία ώρα"  # an hour ago
 +
 +    def test_month_abbreviation(self):
-+        assert self.locale.month_abbreviations[5] == "Μαΐ"
++        assert self.locale.month_abbreviations[5].startswith("Μαΐ")

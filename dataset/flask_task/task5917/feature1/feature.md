@@ -7,7 +7,7 @@ Currently, the override logic is flawed. If `PROVIDE_AUTOMATIC_OPTIONS` is set t
 `add_url_rule` should be updated to ensure that explicit overrides are respected regardless of the global default:
 1. If `provide_automatic_options` is explicitly passed as an argument to `add_url_rule`, that value should be used.
 2. If the argument is `None`, the `provide_automatic_options` attribute on the view function should be checked.
-3. If both are `None`, the behavior should fall back to the value of `app.config["PROVIDE_AUTOMATIC_OPTIONS"]`.
+3. If both are `None`, the behavior should fall back to the value of `app.config["PROVIDE_AUTOMATIC_OPTIONS"]`, but only when `OPTIONS` is not already one of the route's declared methods. A route that declares `OPTIONS` itself and gives no explicit override keeps answering `OPTIONS` requests with its own view rather than the automatic response.
 4. If the resolved value is `True`, `OPTIONS` should be added to the route's supported methods.
 
 ```python

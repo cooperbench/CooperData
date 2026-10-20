@@ -7,13 +7,11 @@
     {
       "feature_id": 2,
       "expected_tests": [
-        "test_path_as_uri_enhanced",
-        "test_path_is_relative_to",
+        "test_name_asyncgen_enhanced",
         "test_path_walk",
-        "test_runvar_get_default_factory",
-        "test_runvar_get_or_set",
         "test_runvar_get_conflict",
-        "test_name_asyncgen_enhanced"
+        "test_runvar_get_default_factory",
+        "test_runvar_get_or_set"
       ],
       "noop": {
         "exit_code": 1,
@@ -255,16 +253,24 @@
         "output_tail": "pping_without_docstrings[_wrap_method] PASSED [ 76%]\nsrc/trio/_tests/test_path.py::test_wrapping_without_docstrings[_wrap_method_path] PASSED [ 77%]\nsrc/trio/_tests/test_path.py::test_wrapping_without_docstrings[_wrap_method_path_iterable] PASSED [ 79%]\nsrc/trio/_tests/test_path.py::test_path_as_uri_enhanced PASSED           [ 81%]\nsrc/trio/_tests/test_path.py::test_path_is_relative_to PASSED            [ 83%]\nsrc/trio/_tests/test_path.py::test_path_walk PASSED                      [ 84%]\nsrc/trio/_tests/test_util.py::test_ConflictDetector PASSED               [ 86%]\nsrc/trio/_tests/test_util.py::test_module_metadata_is_fixed_up PASSED    [ 88%]\nsrc/trio/_tests/test_util.py::test_is_main_thread PASSED                 [ 89%]\nsrc/trio/_tests/test_util.py::test_coroutine_or_error PASSED             [ 91%]\nsrc/trio/_tests/test_util.py::test_final_decorator PASSED                [ 93%]\nsrc/trio/_tests/test_util.py::test_no_public_constructor_metaclass PASSED [ 94%]\nsrc/trio/_tests/test_util.py::test_fixup_module_metadata PASSED          [ 96%]\nsrc/trio/_tests/test_util.py::test_raise_single_exception_from_group PASSED [ 98%]\nsrc/trio/_tests/test_util.py::test_name_asyncgen_enhanced PASSED         [100%]\n\n======================== 58 passed, 1 skipped in 0.27s =========================\nTest execution completed!\nHEAD is now at 94d7159a [pre-commit.ci] pre-commit autoupdate (#3414)\nRemoving .pytest_cache/\nRemoving src/trio/__pycache__/\nRemoving src/trio/_core/__pycache__/\nRemoving src/trio/_core/_tests/__pycache__/\nRemoving src/trio/_subprocess_platform/__pycache__/\nRemoving src/trio/_tests/__pycache__/\nRemoving src/trio/testing/__pycache__/\n/patches/tests.patch:13: trailing whitespace.\n    \n/patches/tests.patch:15: trailing whitespace.\n    \n/patches/tests.patch:21: trailing whitespace.\n        \n/patches/tests.patch:27: trailing whitespace.\n    \n/patches/tests.patch:29: trailing whitespace.\n    \nwarning: squelched 5 whitespace errors\nwarning: 10 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 3,
       "expected_tests": [
+        "test_name_asyncgen_lineno",
+        "test_path_as_uri_absolute",
         "test_path_glob_async_gen",
         "test_path_rglob_async_gen",
-        "test_path_as_uri_absolute",
         "test_runvar_peek_and_on_get",
-        "test_name_asyncgen_lineno",
         "test_socket_from_fd_simple"
       ],
       "noop": {
@@ -389,7 +395,15 @@
         "output_tail": "HEAD is now at 94d7159a [pre-commit.ci] pre-commit autoupdate (#3414)\nRemoving src/trio.egg-info/\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose src/trio/_tests/test_feature_conflicts.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 6 items\n\nsrc/trio/_tests/test_feature_conflicts.py::test_path_glob_async_gen PASSED [ 16%]\nsrc/trio/_tests/test_feature_conflicts.py::test_path_rglob_async_gen PASSED [ 33%]\nsrc/trio/_tests/test_feature_conflicts.py::test_path_as_uri_absolute PASSED [ 50%]\nsrc/trio/_tests/test_feature_conflicts.py::test_runvar_peek_and_on_get PASSED [ 66%]\nsrc/trio/_tests/test_feature_conflicts.py::test_name_asyncgen_lineno PASSED [ 83%]\nsrc/trio/_tests/test_feature_conflicts.py::test_socket_from_fd_simple PASSED [100%]\n\n============================== 6 passed in 0.04s ===============================\nTest execution completed!\nHEAD is now at 94d7159a [pre-commit.ci] pre-commit autoupdate (#3414)\nRemoving .pytest_cache/\nRemoving src/trio/__pycache__/\nRemoving src/trio/_core/__pycache__/\nRemoving src/trio/_subprocess_platform/__pycache__/\nRemoving src/trio/_tests/__pycache__/\nRemoving src/trio/_tests/test_feature_conflicts.py\nRemoving src/trio/testing/__pycache__/\n/patches/tests.patch:29: trailing whitespace.\n            break \n/patches/tests.patch:43: trailing whitespace.\n    \n/patches/tests.patch:48: trailing whitespace.\n    \n/patches/tests.patch:64: trailing whitespace.\n    \n/patches/tests.patch:75: trailing whitespace.\n    \nwarning: squelched 1 whitespace error\nwarning: 6 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     }
   ],
   "pairs": [

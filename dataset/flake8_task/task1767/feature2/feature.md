@@ -6,8 +6,9 @@ A new `--minimal` boolean option should be introduced. When this flag is enabled
 - Only codes starting with `F` are selected.
 - Any other codes (e.g., `E`, `W`) are ignored, regardless of whether they appear in `--select` or `--extend-select`.
 - Any existing ignores (e.g., `--ignore`, `--extend-ignore`) are bypassed for `F` codes.
+- `F` codes count as *explicitly* selected and as not ignored at all: for any code starting with `F`, `DecisionEngine.was_selected(code)` returns `Selected.Explicitly` and `DecisionEngine.was_ignored(code)` returns `Selected.Implicitly`, whatever `--select`/`--ignore`/`--extend-select`/`--extend-ignore` contain.
 
-The option should be available via the command line and supported in configuration files.
+The option should be available via the command line and supported in configuration files. It is off unless it is passed (so the parsed options expose `minimal` as `False` when the flag is absent), and when it is off the existing selection behaviour is unchanged.
 
 ```bash
 # Only Pyflakes errors are reported

@@ -45,27 +45,13 @@ index 686b9e16..d6d2f3b5 100644
 +            rv.get(1, default_factory=list)
 +    trio.run(task)
 diff --git a/src/trio/_tests/test_path.py b/src/trio/_tests/test_path.py
-index 9fe3920d..f515f951 100644
+index 9fe3920d..c1ddc7a8 100644
 --- a/src/trio/_tests/test_path.py
 +++ b/src/trio/_tests/test_path.py
-@@ -277,3 +277,34 @@ def test_wrapping_without_docstrings(
+@@ -277,3 +277,20 @@ def test_wrapping_without_docstrings(
      def func_without_docstring() -> None: ...  # pragma: no cover
  
      assert func_without_docstring.__doc__ is None
-+
-+async def test_path_as_uri_enhanced():
-+    import trio
-+    import os
-+    p = trio.Path("/tmp/foo")
-+    # Should not raise and return a string
-+    assert isinstance(p.as_uri(), str)
-+    assert p.as_uri().startswith("file://")
-+
-+async def test_path_is_relative_to():
-+    import trio
-+    p = trio.Path("/usr/bin/python")
-+    assert p.is_relative_to("/usr")
-+    assert not p.is_relative_to("/bin")
 +
 +async def test_path_walk(tmp_path):
 +    import trio

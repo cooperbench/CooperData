@@ -11,6 +11,8 @@ The listing should respect existing configuration discovery and override logic:
 - If `--isolated` is used, no configuration files are loaded, so the output should be empty before exiting.
 - Only files that are successfully read/loaded should be displayed.
 
+The `load_config` function in `flake8.options.config` should be updated to accept a `list_configs` boolean keyword argument (defaulting to `False`) to drive this behaviour: when it is true, `load_config` prints the listing itself and exits with status 0 instead of returning a configuration. The value of the new command-line flag is passed through to it.
+
 ```bash
 $ flake8 --append-config extra.cfg --list-configs
 /home/user/project/.flake8

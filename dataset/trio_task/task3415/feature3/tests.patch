@@ -78,3 +78,25 @@ index 00000000..cf00a912
 +    assert trio_s.fileno() == fd
 +    
 +    trio_s.close()
+diff --git a/src/trio/_tests/test_path.py b/src/trio/_tests/test_path.py
+index 9fe3920d..8734b560 100644
+--- a/src/trio/_tests/test_path.py
++++ b/src/trio/_tests/test_path.py
+@@ -215,7 +215,7 @@ async def test_globmethods(path: trio.Path) -> None:
+         "**/*.txt": {"_bar.txt", "bar.txt"},
+     }.items():
+         entries = set()
+-        for entry in await path.glob(pattern):
++        async for entry in path.glob(pattern):
+             assert isinstance(entry, trio.Path)
+             entries.add(entry.name)
+ 
+@@ -223,7 +223,7 @@ async def test_globmethods(path: trio.Path) -> None:
+ 
+     # Path.rglob
+     entries = set()
+-    for entry in await path.rglob("*.txt"):
++    async for entry in path.rglob("*.txt"):
+         assert isinstance(entry, trio.Path)
+         entries.add(entry.name)
+ 
