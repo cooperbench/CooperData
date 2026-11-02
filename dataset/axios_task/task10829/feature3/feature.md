@@ -6,7 +6,7 @@ The `fromDataURI` helper currently parses Data URIs into Buffers or Blobs but ig
 
 - **Charset Detection**: The utility should parse the media type parameters of the Data URI to identify the `charset`. If no charset is specified, it should default to `utf-8`.
 - **Transcoding**: If `options.targetCharset` is provided and differs from the source charset, the data should be transcoded to the target encoding. 
-- **Blob Metadata**: When `asBlob` is true, the resulting Blob's `type` property should reflect the `targetCharset` (or the original source charset if no target was requested). All other original media type parameters should be preserved in the Blob's type string.
+- **Blob Metadata**: When `asBlob` is true, the resulting Blob's `type` should keep the original media type and all of its original parameters, with the value of an existing `charset` parameter replaced by `targetCharset` when one is requested. A `charset` parameter is only present if the URI declared one or a `targetCharset` was requested, so a URI that declares no charset and is read without a `targetCharset` keeps its type unchanged (e.g. `fromDataURI('data:application/octet-stream;base64,MTIz', true)` still yields a Blob of type `application/octet-stream`).
 - **Error Handling**: If transcoding fails due to an unsupported or invalid charset, the function should throw an `AxiosError` with the code `ERR_BAD_OPTION`.
 
 ```javascript

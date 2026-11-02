@@ -384,7 +384,15 @@
         "output_tail": "HEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_feature_block_args.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 7 items\n\ntests/test_feature_block_args.py::test_block_reference_properties PASSED [ 14%]\ntests/test_feature_block_args.py::test_block_reference_call_args PASSED  [ 28%]\ntests/test_feature_block_args.py::test_block_reference_varargs PASSED    [ 42%]\ntests/test_feature_block_args.py::test_block_reference_native_concat PASSED [ 57%]\ntests/test_feature_block_args.py::test_block_reference_async_call_args PASSED [ 71%]\ntests/test_feature_block_args.py::test_block_reference_super_args PASSED [ 85%]\ntests/test_feature_block_args.py::test_block_reference_call_errors PASSED [100%]\n\n============================== 7 passed in 0.05s ===============================\nTest execution completed!\nHEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_feature_block_args.py\n/patches/tests.patch:18: trailing whitespace.\n    \n/patches/tests.patch:22: trailing whitespace.\n    \n/patches/tests.patch:60: trailing whitespace.\n    \n/patches/tests.patch:79: trailing whitespace.\n    \n/patches/tests.patch:83: trailing whitespace.\n    \nwarning: 5 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 4,
@@ -528,7 +536,15 @@
         "output_tail": "nings --color=no --tb=no --verbose tests/test_block_tracking.py tests/test_block_tracking_gaps.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 11 items\n\ntests/test_block_tracking.py::test_block_execution_tracking PASSED       [  9%]\ntests/test_block_tracking.py::test_block_initial_render_not_tracked PASSED [ 18%]\ntests/test_block_tracking.py::test_block_call_depth PASSED               [ 27%]\ntests/test_block_tracking.py::test_block_max_depth PASSED                [ 36%]\ntests/test_block_tracking.py::test_block_reference_args_conflict PASSED  [ 45%]\ntests/test_block_tracking.py::test_block_execution_tracking_native PASSED [ 54%]\ntests/test_block_tracking_gaps.py::test_gap1_block_call_depth_restored PASSED [ 63%]\ntests/test_block_tracking_gaps.py::test_gap2_block_call_context_isolation PASSED [ 72%]\ntests/test_block_tracking_gaps.py::test_gap3_async_block_call_with_kwargs PASSED [ 81%]\ntests/test_block_tracking_gaps.py::test_gap4_initial_render_no_depth_increment PASSED [ 90%]\ntests/test_block_tracking_gaps.py::test_gap3_async_block_call_depth_tracking PASSED [100%]\n\n============================== 11 passed in 0.06s ==============================\nTest execution completed!\nHEAD is now at 791dd3b0 Simplify example for ModuleLoader (#1695)\nRemoving .pytest_cache/\nRemoving src/jinja2/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_block_tracking.py\nRemoving tests/test_block_tracking_gaps.py\n/patches/tests.patch:14: trailing whitespace.\n    \n/patches/tests.patch:19: trailing whitespace.\n    \n/patches/tests.patch:45: trailing whitespace.\n    \n/patches/tests.patch:108: trailing whitespace.\n    \n/patches/tests.patch:123: trailing whitespace.\n    \nwarning: squelched 6 whitespace errors\nwarning: 11 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [

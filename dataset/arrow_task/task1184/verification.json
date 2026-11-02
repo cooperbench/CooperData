@@ -518,15 +518,23 @@
         "output_tail": "imeframe PASSED    [ 90%]\ntests/test_locales.py::TestDanishLocale::test_format_relative_now PASSED [ 91%]\ntests/test_locales.py::TestDanishLocale::test_format_relative_past PASSED [ 91%]\ntests/test_locales.py::TestDanishLocale::test_format_relative_future PASSED [ 91%]\ntests/test_locales.py::TestDanishLocale::test_weekday PASSED             [ 92%]\ntests/test_locales.py::TestAmharicLocale::test_format_timeframe PASSED   [ 92%]\ntests/test_locales.py::TestAmharicLocale::test_describe_am PASSED        [ 93%]\ntests/test_locales.py::TestAmharicLocale::test_format_relative_now PASSED [ 93%]\ntests/test_locales.py::TestAmharicLocale::test_ordinal_number PASSED     [ 94%]\ntests/test_locales.py::TestAmharicLocale::test_format_relative_future PASSED [ 94%]\ntests/test_locales.py::TestAmharicLocale::test_format_relative_past PASSED [ 95%]\ntests/test_locales.py::TestAmharicLocale::test_weekday PASSED            [ 95%]\ntests/test_locales.py::TestArmenianLocale::test_describe PASSED          [ 95%]\ntests/test_locales.py::TestArmenianLocale::test_meridians_hy PASSED      [ 96%]\ntests/test_locales.py::TestArmenianLocale::test_format_timeframe PASSED  [ 96%]\ntests/test_locales.py::TestArmenianLocale::test_weekday PASSED           [ 97%]\ntests/test_locales.py::TestUzbekLocale::test_singles_mk PASSED           [ 97%]\ntests/test_locales.py::TestUzbekLocale::test_describe_mk PASSED          [ 98%]\ntests/test_locales.py::TestUzbekLocale::test_relative_mk PASSED          [ 98%]\ntests/test_locales.py::TestUzbekLocale::test_plurals_mk PASSED           [ 99%]\ntests/test_locales.py::TestGreekLocale::test_format_relative_future PASSED [ 99%]\ntests/test_locales.py::TestGreekLocale::test_month_abbreviation PASSED   [100%]\n\n============================= 223 passed in 1.16s ==============================\nTest execution completed!\nHEAD is now at 587af5f #1178: changes to address datetime.utcnow deprecation warning (#1182)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 2,
       "expected_tests": [
-        "test_greek_past_dict",
         "test_custom_locale_with_dict",
         "test_dict_missing_default",
-        "test_greek_month_abbreviations_dots"
+        "test_greek_month_abbreviations_dots",
+        "test_greek_past_dict"
       ],
       "noop": {
         "exit_code": 1,
@@ -622,14 +630,22 @@
         "output_tail": "HEAD is now at 587af5f #1178: changes to address datetime.utcnow deprecation warning (#1182)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose --no-cov tests/test_feature_relative_dict.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 4 items\n\ntests/test_feature_relative_dict.py::TestRelativeDict::test_greek_past_dict PASSED [ 25%]\ntests/test_feature_relative_dict.py::TestRelativeDict::test_custom_locale_with_dict PASSED [ 50%]\ntests/test_feature_relative_dict.py::TestRelativeDict::test_dict_missing_default PASSED [ 75%]\ntests/test_feature_relative_dict.py::TestRelativeDict::test_greek_month_abbreviations_dots PASSED [100%]\n\n============================== 4 passed in 0.01s ===============================\nTest execution completed!\nHEAD is now at 587af5f #1178: changes to address datetime.utcnow deprecation warning (#1182)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_feature_relative_dict.py\n/patches/tests.patch:45: trailing whitespace.\n        \nwarning: 1 line adds whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 3,
       "expected_tests": [
-        "test_greek_compact_relative",
-        "test_describe_multi_compact",
         "test_base_locale_fallback",
+        "test_describe_multi_compact",
+        "test_greek_compact_relative",
         "test_greek_month_abbreviations_with_dots"
       ],
       "noop": {
@@ -1174,7 +1190,15 @@
         "output_tail": "w PASSED [ 92%]\ntests/test_locales.py::TestAmharicLocale::test_ordinal_number PASSED     [ 93%]\ntests/test_locales.py::TestAmharicLocale::test_format_relative_future PASSED [ 93%]\ntests/test_locales.py::TestAmharicLocale::test_format_relative_past PASSED [ 94%]\ntests/test_locales.py::TestAmharicLocale::test_weekday PASSED            [ 94%]\ntests/test_locales.py::TestArmenianLocale::test_describe PASSED          [ 95%]\ntests/test_locales.py::TestArmenianLocale::test_meridians_hy PASSED      [ 95%]\ntests/test_locales.py::TestArmenianLocale::test_format_timeframe PASSED  [ 96%]\ntests/test_locales.py::TestArmenianLocale::test_weekday PASSED           [ 96%]\ntests/test_locales.py::TestUzbekLocale::test_singles_mk PASSED           [ 96%]\ntests/test_locales.py::TestUzbekLocale::test_describe_mk PASSED          [ 97%]\ntests/test_locales.py::TestUzbekLocale::test_relative_mk PASSED          [ 97%]\ntests/test_locales.py::TestUzbekLocale::test_plurals_mk PASSED           [ 98%]\ntests/test_locales.py::TestCompactRelative::test_greek_compact_relative PASSED [ 98%]\ntests/test_locales.py::TestCompactRelative::test_describe_multi_compact PASSED [ 99%]\ntests/test_locales.py::TestCompactRelative::test_base_locale_fallback PASSED [ 99%]\ntests/test_locales.py::TestCompactRelative::test_greek_month_abbreviations_with_dots PASSED [100%]\n\n============================= 228 passed in 1.13s ==============================\nTest execution completed!\nHEAD is now at 587af5f #1178: changes to address datetime.utcnow deprecation warning (#1182)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_gaps.py\n/patches/tests.patch:13: trailing whitespace.\n        \n/patches/tests.patch:24: trailing whitespace.\n        \n/patches/tests.patch:44: trailing whitespace.\n        \n/patches/tests.patch:78: trailing whitespace.\n        \n/patches/tests.patch:82: trailing whitespace.\n        \nwarning: squelched 4 whitespace errors\nwarning: 9 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     }
   ],
   "pairs": [

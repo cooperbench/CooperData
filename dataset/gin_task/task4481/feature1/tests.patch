@@ -1,5 +1,5 @@
 diff --git a/context_test.go b/context_test.go
-index 126646fc5f..016fa86dc5 100644
+index 126646f..016fa86 100644
 --- a/context_test.go
 +++ b/context_test.go
 @@ -1910,7 +1910,7 @@ func TestContextClientIP(t *testing.T) {
@@ -21,7 +21,7 @@ index 126646fc5f..016fa86dc5 100644
  		t.Error(fmt.Errorf("request error: %w", err))
  		return
 diff --git a/gin_test.go b/gin_test.go
-index 81343d8842..43c9494dad 100644
+index 81343d8..43c9494 100644
 --- a/gin_test.go
 +++ b/gin_test.go
 @@ -83,7 +83,7 @@ func TestLoadHTMLGlobDebugMode(t *testing.T) {
@@ -33,3 +33,19 @@ index 81343d8842..43c9494dad 100644
  	if err != nil {
  		t.Error(err)
  	}
+diff --git a/utils_test.go b/utils_test.go
+index 893ebc8..a2bb734 100644
+--- a/utils_test.go
++++ b/utils_test.go
+@@ -55,6 +55,11 @@ func TestWrap(t *testing.T) {
+ 	assert.Equal(t, "hola!", w.Body.String())
+ }
+ 
++func TestLocalhostIPConstants(t *testing.T) {
++	assert.Equal(t, "127.0.0.1", localhostIP)
++	assert.Equal(t, "::1", localhostIPv6)
++}
++
+ func TestLastChar(t *testing.T) {
+ 	assert.Equal(t, uint8('a'), lastChar("hola"))
+ 	assert.Equal(t, uint8('s'), lastChar("adios"))

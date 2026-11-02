@@ -1,8 +1,8 @@
 diff --git a/tests/unit/test_options_config.py b/tests/unit/test_options_config.py
-index 02dd218..d947336 100644
+index 02dd218..0d39a79 100644
 --- a/tests/unit/test_options_config.py
 +++ b/tests/unit/test_options_config.py
-@@ -195,3 +195,79 @@ def test_parse_config_ignores_unknowns(tmp_path, opt_manager, caplog):
+@@ -195,3 +195,80 @@ def test_parse_config_ignores_unknowns(tmp_path, opt_manager, caplog):
  def test_load_config_missing_file_raises_exception(capsys):
      with pytest.raises(exceptions.ExecutionError):
          config.load_config("foo.cfg", [])
@@ -70,7 +70,8 @@ index 02dd218..d947336 100644
 +    pyproject = tmp_path.joinpath("pyproject.toml")
 +    pyproject.write_text("[tool.flake8]\n")
 +
-+    assert config._is_pyproject_config(str(pyproject)) is False
++    # without TOML support a pyproject.toml is not a usable configuration
++    assert config._find_config_file(str(tmp_path)) is None
 +
 +
 +def test_load_config_pyproject_no_tomli(tmpdir, monkeypatch):

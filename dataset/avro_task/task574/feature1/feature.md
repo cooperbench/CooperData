@@ -17,6 +17,7 @@ When enum generation is enabled:
 3.  The generator should produce a `const` block containing all symbols defined in the Avro enum.
 4.  Constant names should be constructed by concatenating the Enum name and the Symbol name, formatted in PascalCase (UpperCamelCase).
 5.  The value of each constant should be the original string representation of the Avro symbol.
+6.  The enum type definitions and their `const` blocks should be emitted at the top of the generated file, directly after the import block and before all of the generated struct definitions.
 
 **Example Output:**
 For an Avro enum named `Cards` with symbols `["SPADES", "HEARTS"]`:

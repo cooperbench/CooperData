@@ -346,7 +346,15 @@
         "output_tail": "sync_client_rate_limit_with_reset_header_wait_false PASSED [ 60%]\ntests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_with_reset_header_wait_true PASSED [ 65%]\ntests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_async_client_rate_limit_without_reset_header_wait_false PASSED [ 70%]\ntests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_false PASSED [ 75%]\ntests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_with_reset_header_wait_true PASSED [ 80%]\ntests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_false PASSED [ 85%]\ntests/test_rate_limit_reset_time.py::RateLimitResetTimeTests::test_sync_client_rate_limit_without_reset_header_wait_true PASSED [ 90%]\ntests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_application_can_handle_reset_time PASSED [ 95%]\ntests/test_rate_limit_reset_time.py::RateLimitIntegrationTests::test_backward_compatibility_maintained PASSED [100%]\n\n======================== 20 passed, 2 warnings in 0.29s ========================\nTest execution completed!\nHEAD is now at 7f1baf1 Release 4.16.0\nRemoving .pytest_cache/\nRemoving tests/__pycache__/\nRemoving tests/test_exceptions.py\nRemoving tests/test_rate_limit_reset_time.py\nRemoving tweepy/__pycache__/\nRemoving tweepy/asynchronous/__pycache__/\n/patches/feature.patch:33: trailing whitespace.\n            \n/patches/feature.patch:69: trailing whitespace.\n                \nwarning: 2 lines add whitespace errors.\n/patches/tests.patch:25: trailing whitespace.\n        \n/patches/tests.patch:31: trailing whitespace.\n        \n/patches/tests.patch:39: trailing whitespace.\n        \n/patches/tests.patch:46: trailing whitespace.\n        \n/patches/tests.patch:54: trailing whitespace.\n            self.mock_response, \nwarning: squelched 53 whitespace errors\nwarning: 58 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 2,

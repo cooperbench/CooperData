@@ -6,6 +6,8 @@ The configuration loading logic should be updated to expand environment variable
 1. The primary configuration file path.
 2. Any additional configuration files provided as "extra" paths (typically via `--append-config`).
 
+The expansion must also be usable on its own: `flake8.options.config` should provide a module-level function `expand_config_path(path: str) -> str` that returns `path` with environment variables expanded in the usual shell forms (`$VAR` and `${VAR}`). For example, with `FOO=bar` in the environment, `expand_config_path("$FOO/baz")` returns `"bar/baz"` and `expand_config_path("${FOO}bar")` returns `"barbar"`.
+
 If a primary configuration file is explicitly specified but the path (after environment variable expansion) does not exist on the file system, an `ExecutionError` should be raised. The error message must contain the expanded path to help users debug variable resolution.
 
 ```python

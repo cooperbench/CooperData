@@ -1,9 +1,9 @@
 diff --git a/tests/unit/test_priority.py b/tests/unit/test_priority.py
 new file mode 100644
-index 0000000..596dff0
+index 0000000..be11f65
 --- /dev/null
 +++ b/tests/unit/test_priority.py
-@@ -0,0 +1,48 @@
+@@ -0,0 +1,54 @@
 +import argparse
 +import pytest
 +from flake8 import style_guide
@@ -41,17 +41,23 @@ index 0000000..596dff0
 +    assert decider.decision_for(error_code) is expected
 +
 +def test_priority_empty_default():
-+    # Test with default value (None or empty list)
++    # Test with default value (None or empty list): the standard selection
++    # and ignore logic is left untouched.
 +    options = create_options(priority=None)
 +    decider = style_guide.DecisionEngine(options)
-+    assert decider.priority == ()
++    assert decider.decision_for("W503") is style_guide.Decision.Ignored
++    assert decider.decision_for("E121") is style_guide.Decision.Ignored
++    assert decider.decision_for("E501") is style_guide.Decision.Selected
 +
 +def test_priority_non_default():
-+    # Test with non-default value
++    # Test with non-default value: a prefix match is always reported, codes
++    # that do not match keep following the standard logic.
 +    options = create_options(priority=["W5"])
 +    decider = style_guide.DecisionEngine(options)
-+    assert decider.priority == ("W5",)
 +    assert decider.decision_for("W503") is style_guide.Decision.Selected
++    assert decider.decision_for("W504") is style_guide.Decision.Selected
++    assert decider.decision_for("E121") is style_guide.Decision.Ignored
++    assert decider.decision_for("E501") is style_guide.Decision.Selected
 diff --git a/tests/unit/test_priority_option_gaps.py b/tests/unit/test_priority_option_gaps.py
 new file mode 100644
 index 0000000..0fb2694

@@ -508,7 +508,15 @@
         "output_tail": "aming_response[trio] PASSED [ 89%]\ntests/test_websockets.py::test_send_denial_response_with_file_response[trio] PASSED [ 90%]\ntests/test_websockets.py::test_send_response_multi[trio] PASSED          [ 90%]\ntests/test_websockets.py::test_send_response_unsupported[trio] PASSED    [ 91%]\ntests/test_websockets.py::test_send_response_duplicate_start[trio] PASSED [ 91%]\ntests/test_websockets.py::test_subprotocol[trio] PASSED                  [ 92%]\ntests/test_websockets.py::test_additional_headers[trio] PASSED           [ 92%]\ntests/test_websockets.py::test_no_additional_headers[trio] PASSED        [ 93%]\ntests/test_websockets.py::test_websocket_exception[trio] PASSED          [ 93%]\ntests/test_websockets.py::test_duplicate_close[trio] PASSED              [ 94%]\ntests/test_websockets.py::test_duplicate_disconnect[trio] PASSED         [ 94%]\ntests/test_websockets.py::test_websocket_close_reason[trio] PASSED       [ 95%]\ntests/test_websockets.py::test_send_json_invalid_mode[trio] PASSED       [ 95%]\ntests/test_websockets.py::test_receive_json_invalid_mode[trio] PASSED    [ 96%]\ntests/test_websockets.py::test_receive_text_before_accept[trio] PASSED   [ 96%]\ntests/test_websockets.py::test_receive_bytes_before_accept[trio] PASSED  [ 97%]\ntests/test_websockets.py::test_receive_json_before_accept[trio] PASSED   [ 97%]\ntests/test_websockets.py::test_send_before_accept[trio] PASSED           [ 98%]\ntests/test_websockets.py::test_send_wrong_message_type[trio] PASSED      [ 98%]\ntests/test_websockets.py::test_receive_before_accept[trio] PASSED        [ 99%]\ntests/test_websockets.py::test_receive_wrong_message_type[trio] PASSED   [ 99%]\ntests/test_websockets.py::test_websocket_scope_interface PASSED          [100%]\n\n============================= 205 passed in 1.14s ==============================\nTest execution completed!\nHEAD is now at a0bcc26 chore(deps-dev): bump black from 26.1.0 to 26.3.1 (#3183)\nRemoving .pytest_cache/\nRemoving starlette/__pycache__/\nRemoving tests/__pycache__/\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 2,

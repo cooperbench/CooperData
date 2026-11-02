@@ -1,8 +1,8 @@
 diff --git a/tests/test_arrow.py b/tests/test_arrow.py
-index 38d5000a..5cd12c82 100644
+index 38d5000..2041ea5 100644
 --- a/tests/test_arrow.py
 +++ b/tests/test_arrow.py
-@@ -2295,8 +2295,8 @@ def test_empty_granularity_list(self):
+@@ -2295,8 +2295,8 @@ class TestArrowHumanize:
              arw.humanize(later, granularity=[])
  
      # Bulgarian is an example of a language that overrides _format_timeframe
@@ -13,11 +13,34 @@ index 38d5000a..5cd12c82 100644
      # is truncated on call
  
      def test_no_floats(self):
+@@ -3115,3 +3115,22 @@ class TestArrowUtil:
+ 
+         with pytest.raises(ValueError):
+             arrow.Arrow._get_iteration_params(None, None)
++
++
++class TestArrowDehumanizeSpelling:
++    def test_no_units_modified_error_message_spelling(self):
++        arw = arrow.Arrow(2000, 6, 18, 5, 55, 0)
++        empty_past_string = locales.get_locale("en").past
++
++        with pytest.raises(ValueError) as excinfo:
++            arw.dehumanize(empty_past_string, locale="en")
++
++        message = str(excinfo.value)
++        assert "granulairty" not in message
++        assert "Some locales do not support the week granularity in Arrow." in message
++
++    def test_dehumanize_docstring_spelling(self):
++        doc = arrow.Arrow.dehumanize.__doc__
++
++        assert "attrbiutes" not in doc
++        assert "relative to the attributes of the" in " ".join(doc.split())
 diff --git a/tests/test_parser.py b/tests/test_parser.py
-index e92d30c1..bdcc1026 100644
+index e92d30c..bdcc102 100644
 --- a/tests/test_parser.py
 +++ b/tests/test_parser.py
-@@ -917,9 +917,9 @@ def test_timestamp_milli(self):
+@@ -917,9 +917,9 @@ class TestDateTimeParserRegex:
  
      def test_time(self):
          time_re = parser.DateTimeParser._TIME_RE

@@ -369,7 +369,15 @@
         "output_tail": "             [ 78%]\ntests/test_cli.py::test_disable_dotenv_from_env SKIPPED (dotenv is n...) [ 79%]\ntests/test_cli.py::test_run_cert_path PASSED                             [ 81%]\ntests/test_cli.py::test_run_cert_adhoc PASSED                            [ 82%]\ntests/test_cli.py::test_run_cert_import PASSED                           [ 84%]\ntests/test_cli.py::test_run_cert_no_ssl PASSED                           [ 85%]\ntests/test_cli.py::test_cli_blueprints PASSED                            [ 87%]\ntests/test_cli.py::test_cli_empty PASSED                                 [ 89%]\ntests/test_cli.py::test_run_exclude_patterns PASSED                      [ 90%]\ntests/test_subfeature2.py::test_script_info_load_dotenv_defaults PASSED  [ 92%]\ntests/test_subfeature2.py::test_flask_group_passes_load_dotenv PASSED    [ 93%]\ntests/test_subfeature2.py::test_env_file_callback[custom.env-True-expected_call0] PASSED [ 95%]\ntests/test_subfeature2.py::test_env_file_callback[custom.env-False-expected_call1] PASSED [ 96%]\ntests/test_subfeature2.py::test_env_file_callback[None-True-expected_call2] PASSED [ 98%]\ntests/test_subfeature2.py::test_env_file_callback_no_call_if_both_false PASSED [100%]\n\n======================== 61 passed, 3 skipped in 0.26s =========================\nTest execution completed!\nHEAD is now at ce08bc70 add SESSION_COOKIE_PARTITIONED config (#5499)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_apps/cliapp/__pycache__/\nRemoving tests/test_apps/helloworld/__pycache__/\nRemoving tests/test_subfeature2.py\n/patches/tests.patch:28: trailing whitespace.\n    \n/patches/tests.patch:34: trailing whitespace.\n    \n/patches/tests.patch:36: trailing whitespace.\n    \n/patches/tests.patch:41: trailing whitespace.\n            \n/patches/tests.patch:45: trailing whitespace.\n    \nwarning: squelched 12 whitespace errors\nwarning: 17 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 4,

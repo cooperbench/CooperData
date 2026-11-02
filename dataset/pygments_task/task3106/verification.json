@@ -7,11 +7,11 @@
     {
       "feature_id": 2,
       "expected_tests": [
-        "test_filename_url",
-        "test_filename_id",
         "test_filename_both",
-        "test_filename_none_fix",
         "test_filename_default",
+        "test_filename_id",
+        "test_filename_none_fix",
+        "test_filename_url",
         "test_format_filename_method"
       ],
       "noop": {
@@ -136,7 +136,15 @@
         "output_tail": "HEAD is now at c001c252 Add SVG filenames (#3093)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_html_filename_enhancements.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nUsing --randomly-seed=2779030824\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0, randomly-3.16.0\ncollecting ... collected 6 items\n\ntests/test_html_filename_enhancements.py::test_filename_id PASSED        [ 16%]\ntests/test_html_filename_enhancements.py::test_filename_url PASSED       [ 33%]\ntests/test_html_filename_enhancements.py::test_filename_both PASSED      [ 50%]\ntests/test_html_filename_enhancements.py::test_format_filename_method PASSED [ 66%]\ntests/test_html_filename_enhancements.py::test_filename_none_fix PASSED  [ 83%]\ntests/test_html_filename_enhancements.py::test_filename_default PASSED   [100%]\n\n============================== 6 passed in 0.09s ===============================\nTest execution completed!\nHEAD is now at c001c252 Add SVG filenames (#3093)\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/filters/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_html_filename_enhancements.py\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": false,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 3,

@@ -1,3 +1,11 @@
+diff --git a/cmd/avrogen/testdata/enums_test.tmpl b/cmd/avrogen/testdata/enums_test.tmpl
+new file mode 100644
+index 0000000..e978604
+--- /dev/null
++++ b/cmd/avrogen/testdata/enums_test.tmpl
+@@ -0,0 +1,2 @@
++package {{ .PackageName }}
++// Enums enabled: {{ .GenEnums }}
 diff --git a/cmd/avrogen/main_test.go b/cmd/avrogen/main_test.go
 index a0be622..95946da 100644
 --- a/cmd/avrogen/main_test.go

@@ -1,12 +1,46 @@
 diff --git a/completions_test.go b/completions_test.go
-index a8f378e..b08ab6b 100644
+index a8f378e..3b4276a 100644
 --- a/completions_test.go
 +++ b/completions_test.go
-@@ -3742,3 +3742,7 @@ func TestDisableDescriptions(t *testing.T) {
+@@ -3742,3 +3742,41 @@ func TestDisableDescriptions(t *testing.T) {
  		})
  	}
  }
 +
 +func TestCompletionTypeAliasSimple(t *testing.T) {
-+	var _ Completion = "abc"
++	// Completion must be a true type alias for string, so values and slices
++	// are interchangeable in both directions.
++	var c Completion = "abc"
++	var s string = c
++	if s != "abc" {
++		t.Errorf("expected %q, got %q", "abc", s)
++	}
++
++	var completions []Completion = []string{"abc"}
++	var choices []string = completions
++	if len(choices) != 1 || choices[0] != "abc" {
++		t.Errorf("expected %v, got %v", []string{"abc"}, choices)
++	}
++
++	var _ CompletionFunc = func(cmd *Command, args []string, toComplete string) ([]string, ShellCompDirective) {
++		return nil, ShellCompDirectiveNoFileComp
++	}
++}
++
++func TestCompletionWithDesc(t *testing.T) {
++	tests := []struct {
++		choice      string
++		description string
++		expected    string
++	}{
++		{"choice", "description", "choice\tdescription"},
++		{"choice", "", "choice\t"},
++		{"", "description", "\tdescription"},
++	}
++
++	for _, tc := range tests {
++		if got := CompletionWithDesc(tc.choice, tc.description); got != tc.expected {
++			t.Errorf("expected %q, got %q", tc.expected, got)
++		}
++	}
 +}

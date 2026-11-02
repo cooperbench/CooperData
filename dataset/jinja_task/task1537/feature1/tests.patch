@@ -1,8 +1,8 @@
 diff --git a/tests/test_nativetypes.py b/tests/test_nativetypes.py
-index 22581813c..9bae938cd 100644
+index 2258181..2acd3f6 100644
 --- a/tests/test_nativetypes.py
 +++ b/tests/test_nativetypes.py
-@@ -147,3 +147,9 @@ def test_no_intermediate_eval(env):
+@@ -147,3 +147,15 @@ def test_no_intermediate_eval(env):
  def test_spontaneous_env():
      t = NativeTemplate("{{ true }}")
      assert isinstance(t.environment, NativeEnvironment)
@@ -12,3 +12,9 @@ index 22581813c..9bae938cd 100644
 +    t = env.from_string(" {{ True }}")
 +    result = t.render()
 +    assert result == " True"
++
++
++def test_trailing_spaces(env):
++    t = env.from_string("{{ True }} ")
++    result = t.render()
++    assert result is True

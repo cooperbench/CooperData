@@ -115,7 +115,15 @@
         "output_tail": "HEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestCompletionPostProcessor)$' -v ./...\n=== RUN   TestCompletionPostProcessor\n--- PASS: TestCompletionPostProcessor (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": false,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 3,
@@ -170,7 +178,15 @@
         "output_tail": "HEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestDisableDefaultCompletion)$' -v ./...\n=== RUN   TestDisableDefaultCompletion\n--- PASS: TestDisableDefaultCompletion (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.003s [no tests to run]\nTest execution completed!\nHEAD is now at c8289c1 chore(golangci-lint): add some exclusion presets\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": false,
+        "tests_changed": true
+      }
     }
   ],
   "pairs": [

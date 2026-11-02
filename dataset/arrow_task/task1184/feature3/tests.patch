@@ -64,7 +64,7 @@ index 0000000..8c5125d
 +        ]
 +        assert el.month_abbreviations == expected_abbreviations
 diff --git a/tests/test_locales.py b/tests/test_locales.py
-index cd14274..b24bdf5 100644
+index cd14274..fcebf19 100644
 --- a/tests/test_locales.py
 +++ b/tests/test_locales.py
 @@ -3178,3 +3178,40 @@ class TestUzbekLocale:
@@ -77,7 +77,7 @@ index cd14274..b24bdf5 100644
 +        el = locales.get_locale("el")
 +        
 +        # Test default (not compact)
-+        assert el.describe("minute", delta=-1) == "ένα λεπτό πριν"
++        assert el.describe("minute", delta=-1, only_distance=True) == "ένα λεπτό"
 +        assert el.describe("minute", delta=1) == "σε ένα λεπτό"
 +        
 +        # Test compact
@@ -89,11 +89,11 @@ index cd14274..b24bdf5 100644
 +
 +    def test_describe_multi_compact(self):
 +        el = locales.get_locale("el")
-+        # 2 hours and 11 seconds -> "2 ώρες και 11 δευτερόλεπτα πριν"
++        # 2 hours and 11 seconds -> "2 ώρες και 11 δευτερόλεπτα"
 +        # multi: [('hours', -2), ('seconds', -11)]
-+        
++
 +        # Default
-+        assert el.describe_multi([('hours', -2), ('seconds', -11)]) == "2 ώρες και 11 δευτερόλεπτα πριν"
++        assert el.describe_multi([('hours', -2), ('seconds', -11)], only_distance=True) == "2 ώρες και 11 δευτερόλεπτα"
 +        
 +        # Compact
 +        assert el.describe_multi([('hours', -2), ('seconds', -11)], compact=True) == "2ω και 11δ"

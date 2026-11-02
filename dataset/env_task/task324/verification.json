@@ -177,7 +177,15 @@
         "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestAllNewFeatures)$' -v ./...\n=== RUN   TestAllNewFeatures\n=== RUN   TestAllNewFeatures/CustomPrefixTagName\n=== RUN   TestAllNewFeatures/CustomSeparatorTagName\n=== RUN   TestAllNewFeatures/CustomKeyValSeparatorTagName\n=== RUN   TestAllNewFeatures/TrimOption\n=== RUN   TestAllNewFeatures/DefaultTagNames\n--- PASS: TestAllNewFeatures (0.01s)\n    --- PASS: TestAllNewFeatures/CustomPrefixTagName (0.00s)\n    --- PASS: TestAllNewFeatures/CustomSeparatorTagName (0.00s)\n    --- PASS: TestAllNewFeatures/CustomKeyValSeparatorTagName (0.00s)\n    --- PASS: TestAllNewFeatures/TrimOption (0.00s)\n    --- PASS: TestAllNewFeatures/DefaultTagNames (0.00s)\nPASS\nok  \tgithub.com/caarlos0/env/v11\t0.048s\nTest execution completed!\nHEAD is now at 3afa723 fix: improve errors (#329)\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "no_change",
+        "approved_by_reviewer": false,
+        "spec_changed": false,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 4,
@@ -302,7 +310,15 @@
         "output_tail": "HEAD is now at 3afa723 fix: improve errors (#329)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestTrim)$' -v ./...\n=== RUN   TestTrim\n=== RUN   TestTrim/trim_option_enabled\n=== RUN   TestTrim/trim_option_disabled_(default)\n=== RUN   TestTrim/trim_with_expand\n=== RUN   TestTrim/trim_with_default_value\n--- PASS: TestTrim (0.00s)\n    --- PASS: TestTrim/trim_option_enabled (0.00s)\n    --- PASS: TestTrim/trim_option_disabled_(default) (0.00s)\n    --- PASS: TestTrim/trim_with_expand (0.00s)\n    --- PASS: TestTrim/trim_with_default_value (0.00s)\nPASS\nok  \tgithub.com/caarlos0/env/v11\t0.048s\nTest execution completed!\nHEAD is now at 3afa723 fix: improve errors (#329)\nRemoving env_trim_test.go\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [

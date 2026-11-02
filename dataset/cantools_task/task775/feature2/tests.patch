@@ -1,5 +1,5 @@
 diff --git a/tests/test_monitor.py b/tests/test_monitor.py
-index dcb0adb..078164c 100644
+index dcb0adb..90d7a5d 100644
 --- a/tests/test_monitor.py
 +++ b/tests/test_monitor.py
 @@ -24,9 +24,11 @@ class Args(argparse.Namespace):
@@ -15,7 +15,7 @@ index dcb0adb..078164c 100644
              "encoding": None,
              "frame_id_mask": None,
              "prune": False,
-@@ -2096,5 +2098,118 @@ class CanToolsMonitorTest(unittest.TestCase):
+@@ -2096,5 +2098,131 @@ class CanToolsMonitorTest(unittest.TestCase):
                                        host='192.168.0.10', port=29536)])
  
  
@@ -130,7 +130,20 @@ index dcb0adb..078164c 100644
 +
 +        # Run monitor.
 +        monitor = Monitor(stdscr, args)
-+        self.assertIsNone(monitor._compiled_exclude_filter)
++
++        # Message 'Foo' (ID 0x12330)
++        monitor.on_message_received(can.Message(
++            arbitration_id=0x12330,
++            is_extended_id=True,
++            data=b'\x00' * 8))
++
++        monitor.run(1)
++
++        addstr_calls = [call[0][2] for call in stdscr.addstr.call_args_list if len(call[0]) > 2]
++        all_strings = "".join(str(s) for s in addstr_calls)
++
++        # The invalid regex is ignored, so messages are still displayed.
++        self.assertIn('Foo(', all_strings)
 +
  if __name__ == '__main__':
      unittest.main()

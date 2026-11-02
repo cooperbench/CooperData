@@ -8,8 +8,8 @@ The `fromDataURI` helper currently parses basic data URIs but does not handle UR
 - **Decompression Option**: A new `decompress` property should be supported in the `options` argument. It should default to `true`. If explicitly set to `false`, decompression should be skipped even if the `compression` parameter is present.
 - **MIME Type Cleanup**: When `asBlob` is true and decompression occurs, the `compression` parameter should be removed from the resulting Blob's `type` string to accurately reflect the state of the decompressed data. Other parameters should be preserved.
 - **Error Handling**: 
-    - If an unsupported compression algorithm is specified, it should throw an `AxiosError` with code `ERR_BAD_OPTION`.
-    - If decompression fails (e.g., due to corrupted data), it should throw an `AxiosError` with code `ERR_BAD_OPTION` and a message indicating the failure.
+    - If an unsupported compression algorithm is specified, it should throw an `AxiosError` with code `ERR_BAD_OPTION` whose message contains `Unsupported compression` followed by the offending algorithm name.
+    - If decompression fails (e.g., due to corrupted data), it should throw an `AxiosError` with code `ERR_BAD_OPTION` whose message contains `Decompression failed` along with the underlying failure message.
 
 ```javascript
 // Example usage

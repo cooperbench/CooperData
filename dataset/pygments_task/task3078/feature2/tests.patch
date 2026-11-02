@@ -1,10 +1,9 @@
 diff --git a/tests/test_html_formatter_wrap_styles.py b/tests/test_html_formatter_wrap_styles.py
 new file mode 100644
-index 00000000..b845bea8
+index 00000000..43ce541c
 --- /dev/null
 +++ b/tests/test_html_formatter_wrap_styles.py
-@@ -0,0 +1,36 @@
-+import pytest
+@@ -0,0 +1,28 @@
 +from pygments.formatters import HtmlFormatter
 +
 +def test_wrap_styles_default():
@@ -33,10 +32,3 @@ index 00000000..b845bea8
 +    # Test contract: Edge case for empty styles
 +    fmt = HtmlFormatter(cssstyles="", wrap_styles=True)
 +    assert fmt.cssstyles == ""
-+
-+def test_wrap_styles_none():
-+    # Test contract: Edge case for None styles
-+    # Before feature 1, this raises AttributeError. After feature 1, it should work.
-+    # Our feature modifies the same lines, creating conflicts.
-+    with pytest.raises(AttributeError):
-+        HtmlFormatter(cssstyles=None, wrap_styles=True)

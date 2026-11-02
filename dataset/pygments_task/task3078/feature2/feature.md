@@ -11,6 +11,8 @@ Normalization should perform the following steps:
 4. Re-join the declarations using `; ` (semicolon followed by a space).
 5. Ensure the resulting string ends with a trailing semicolon if it is not empty.
 
+Normalization happens while the options are being processed, so the normalized string is what the formatter exposes as its public `cssstyles` and `prestyles` attributes right after construction (and consequently what ends up in the generated HTML).
+
 If `wrap_styles` is `False` (the default), the legacy behavior of using the strings as-is (except for standard HTML escaping) should be preserved.
 
 ```python
@@ -19,6 +21,11 @@ If `wrap_styles` is `False` (the default), the legacy behavior of using the stri
 
 # New behavior with wrap_styles=True:
 # cssstyles="color: red;  padding: 5px " -> "color: red; padding: 5px;"
+
+assert HtmlFormatter(cssstyles="color: red;  padding: 5px ",
+                     wrap_styles=True).cssstyles == "color: red; padding: 5px;"
+assert HtmlFormatter(prestyles="margin: 0 ; ", wrap_styles=True).prestyles == "margin: 0;"
+assert HtmlFormatter(cssstyles="", wrap_styles=True).cssstyles == ""
 ```
 
 **Files to modify**: pygments/formatters/html.py

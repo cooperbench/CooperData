@@ -5,7 +5,7 @@
 The reducer should recognize events with `type: 'pause'` and `type: 'resume'`. 
 - When a `pause` event is received, the reducer should set an `isPaused` flag to `true`.
 - When a `resume` event is received, the reducer should set `isPaused` to `false`.
-- Both `pause` and `resume` events should trigger an immediate call to the listener with the current state, bypassing the usual throttle frequency.
+- Both `pause` and `resume` events should trigger an immediate call to the listener with the current state, but only when they actually change the pause state: a `pause` received before the first progress event or while already paused, and a `resume` received while not paused, are no-ops and must not call the listener.
 - While `isPaused` is `true`, any standard progress events (those containing `loaded` data) should be ignored.
 
 The data object passed to the listener should be extended with the following properties:
@@ -14,6 +14,8 @@ The data object passed to the listener should be extended with the following pro
 - `isPaused`: A boolean indicating the current pause state.
 
 The start time for these calculations should be established when the first valid progress event is processed.
+
+Malformed input must be tolerated: if the event object is missing (`null`/`undefined`), or if its `loaded` property is not a number, the reducer should skip the update without throwing and without calling the listener. Subsequent valid events must still be processed normally.
 
 ```javascript
 // Example of the updated data object structure

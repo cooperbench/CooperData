@@ -1102,7 +1102,15 @@
         "output_tail": "HEAD is now at 04ef3a6 update dev dependencies\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_show_default_format.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 4 items\n\ntests/test_show_default_format.py::test_show_default_format_option PASSED [ 25%]\ntests/test_show_default_format.py::test_show_default_format_context PASSED [ 50%]\ntests/test_show_default_format.py::test_show_default_format_no_placeholder PASSED [ 75%]\ntests/test_show_default_format.py::test_show_default_format_default PASSED [100%]\n\n============================== 4 passed in 0.02s ===============================\nTest execution completed!\nHEAD is now at 04ef3a6 update dev dependencies\nRemoving .pytest_cache/\nRemoving src/click/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_show_default_format.py\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 4,

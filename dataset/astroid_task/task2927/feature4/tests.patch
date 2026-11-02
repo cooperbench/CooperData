@@ -1,8 +1,8 @@
 diff --git a/tests/test_constraint.py b/tests/test_constraint.py
-index be1511af..cc5e1ffd 100644
+index be1511af..2bd8fb18 100644
 --- a/tests/test_constraint.py
 +++ b/tests/test_constraint.py
-@@ -999,3 +999,120 @@ def test_isinstance_uninferable():
+@@ -999,3 +999,126 @@ def test_isinstance_uninferable():
          assert len(inferred) == 1
          assert isinstance(inferred[0], nodes.Const)
          assert inferred[0].value == 3
@@ -95,31 +95,37 @@ index be1511af..cc5e1ffd 100644
 +    assert isinstance(c1, AttributeConstraint)
 +    assert c1.attr_name == "attr"
 +    
-+    # Test satisfied_by
-+    class MockResult:
-+        def getattr(self, name):
-+            if name == "attr": return True
-+            from astroid.exceptions import AttributeInferenceError
-+            raise AttributeInferenceError(target=self, attribute=name)
-+        def bool_value(self): return True
-+        def callable(self): return False
-+    
-+    res = MockResult()
-+    assert c1.satisfied_by(res) is True
++    # Test satisfied_by against real inferred values
++    with_attr = builder.extract_node("""
++    class WithAttr:
++        attr = 1
++    WithAttr()  #@
++    """).inferred()[0]
++    without_attr = builder.extract_node("""
++    class WithoutAttr:
++        pass
++    WithoutAttr()  #@
++    """).inferred()[0]
++
++    assert c1.satisfied_by(with_attr) is True
++    assert c1.satisfied_by(without_attr) is False
 +    assert c1.satisfied_by(Uninferable) is True
-+    
++
 +    c1_negated = AttributeConstraint(name_node, "attr", negate=True)
-+    assert c1_negated.satisfied_by(res) is False
-+    
++    assert c1_negated.satisfied_by(with_attr) is False
++    assert c1_negated.satisfied_by(without_attr) is True
++
 +    call_callable = builder.extract_node("__(callable(x))")
 +    c2 = CallableConstraint.match(name_node, call_callable)
 +    assert isinstance(c2, CallableConstraint)
-+    
-+    class MockCallable:
-+        def callable(self): return True
-+    
-+    assert c2.satisfied_by(MockCallable()) is True
++
++    callable_value = builder.extract_node("lambda: None")
++    non_callable_value = builder.extract_node("3")
++
++    assert c2.satisfied_by(callable_value) is True
++    assert c2.satisfied_by(non_callable_value) is False
 +    assert c2.satisfied_by(Uninferable) is True
 +
 +    c2_negated = CallableConstraint(name_node, negate=True)
-+    assert c2_negated.satisfied_by(MockCallable()) is False
++    assert c2_negated.satisfied_by(callable_value) is False
++    assert c2_negated.satisfied_by(non_callable_value) is True

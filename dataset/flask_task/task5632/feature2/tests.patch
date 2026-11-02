@@ -1,9 +1,9 @@
 diff --git a/tests/test_session_config.py b/tests/test_session_config.py
 new file mode 100644
-index 00000000..bee754da
+index 00000000..9388ef9e
 --- /dev/null
 +++ b/tests/test_session_config.py
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,91 @@
 +import hashlib
 +from flask import Flask, session
 +
@@ -44,6 +44,37 @@ index 00000000..bee754da
 +    
 +    resp = client.get("/get")
 +    assert resp.data == b"concat"
++
++def test_session_signing_config_defaults(app):
++    assert app.config["SESSION_KEY_DERIVATION"] == "hmac"
++    assert app.config["SESSION_DIGEST_METHOD"] is None
++
++def test_session_invalid_key_derivation_fails(app, client):
++    app.secret_key = "test"
++
++    @app.route("/set")
++    def set_session():
++        session["val"] = "value"
++        return "ok"
++
++    @app.route("/get")
++    def get_session():
++        return session.get("val", "none")
++
++    resp = client.get("/set")
++    assert "session" in resp.headers["Set-Cookie"]
++
++    # Change key derivation and try to read it
++    app.config["SESSION_KEY_DERIVATION"] = "concat"
++
++    resp = client.get("/get")
++    # Should fail to decode and return "none"
++    assert resp.data == b"none"
++
++    # Restoring the original derivation makes the old cookie readable again
++    app.config["SESSION_KEY_DERIVATION"] = "hmac"
++    resp = client.get("/get")
++    assert resp.data == b"value"
 +
 +def test_session_invalid_digest_fails(app, client):
 +    app.secret_key = "test"

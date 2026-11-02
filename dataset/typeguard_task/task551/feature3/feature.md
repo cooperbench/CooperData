@@ -19,6 +19,11 @@ class MySubject:
 check_type(MySubject(), MyProtocol)
 ```
 
-The error message should clearly identify the parameter that is missing the required default value.
+The raised error must identify the offending parameter with one of these wordings, embedded in the usual `<subject> is not compatible with the <Protocol> protocol because its '<method>' method ...` wrapper:
+
+- for a positional-or-keyword parameter: `parameter '<name>' must have a default value`
+- for a keyword-only parameter: `keyword-only argument '<name>' must have a default value`
+
+For example, the check above fails with `... protocol because its 'method' method parameter 'x' must have a default value`.
 
 **Files to modify**: src/typeguard/_checkers.py

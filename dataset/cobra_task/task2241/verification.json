@@ -123,7 +123,15 @@
         "output_tail": "HEAD is now at f98cf42 Remove traling curlybrace (#2237)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestHelpFormat)$' -v ./...\n=== RUN   TestHelpFormat\n=== RUN   TestHelpFormat/default_text_format\n=== RUN   TestHelpFormat/json_format_via_flag\n=== RUN   TestHelpFormat/json_format_via_public_field\n=== RUN   TestHelpFormat/json_format_excludes_usage\n=== RUN   TestHelpFormat/flag_overrides_field_to_text\n=== RUN   TestHelpFormat/flag_overrides_field_to_json\n--- PASS: TestHelpFormat (0.00s)\n    --- PASS: TestHelpFormat/default_text_format (0.00s)\n    --- PASS: TestHelpFormat/json_format_via_flag (0.00s)\n    --- PASS: TestHelpFormat/json_format_via_public_field (0.00s)\n    --- PASS: TestHelpFormat/json_format_excludes_usage (0.00s)\n    --- PASS: TestHelpFormat/flag_overrides_field_to_text (0.00s)\n    --- PASS: TestHelpFormat/flag_overrides_field_to_json (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.004s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at f98cf42 Remove traling curlybrace (#2237)\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [

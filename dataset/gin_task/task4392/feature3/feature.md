@@ -12,4 +12,6 @@ When `EnableFormTagFallback` is set to `true`, the form mapping logic should beh
 
 This fallback should apply throughout the recursive mapping of nested structs.
 
+The fallback is limited to form binding (the `form` tag). Binding driven by any other tag, such as URI binding (`uri`), is unaffected by `EnableFormTagFallback` and keeps using its own tag or the field name, so a field carrying only a `json` tag stays unbound there.
+
 **Files to modify**: binding/form_mapping.go

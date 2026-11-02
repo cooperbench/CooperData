@@ -16,6 +16,8 @@ ips, _ = gin.GetLocalIPs()
 // returns e.g., ["192.168.1.15"], nil
 ```
 
-The implementation should handle various network address types provided by the system and skip any entries that do not resolve to a valid IP address. If the underlying system call to retrieve interface addresses fails, `GetLocalIPs()` should return that error.
+The implementation should handle various network address types provided by the system and skip any entries that do not resolve to a valid IP address. Each returned entry should be the plain IP string (no mask or prefix suffix). If the underlying system call to retrieve interface addresses fails, `GetLocalIPs()` should return that error unchanged (not wrapped) together with a nil slice.
+
+So that the address lookup can be substituted from inside the `gin` package (for example by the package's own tests), `GetLocalIPs()` must obtain the interface addresses through a reassignable package-level variable declared as `var interfaceAddrs = net.InterfaceAddrs` (of type `func() ([]net.Addr, error)`), rather than calling `net.InterfaceAddrs` directly.
 
 **Files to modify**: utils.go

@@ -7,6 +7,8 @@ The `Request` class should utilize a parameter mapping to define recognized para
 - **Single parameters**: If the parameter is provided multiple times in the request (e.g., in both the query string and the body, or repeated in the query), the last value encountered should be used. These should default to `None`.
 - **List parameters**: All occurrences of the parameter should be collected into a list in the order they appear. These should default to an empty list `[]`.
 
+Occurrences in the query string are considered to come before occurrences in the request body, so for a single parameter present in both the body value wins, and for a list parameter the query string values are listed first.
+
 The following parameters should be recognized:
 1. All existing OAuth/OIDC parameters (such as `client_id`, `scope`, `nonce`, `prompt`, etc.) should be treated as "single" types.
 2. A new `tenant` parameter should be treated as a "single" type.

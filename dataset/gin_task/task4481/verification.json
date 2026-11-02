@@ -6,7 +6,9 @@
   "features": [
     {
       "feature_id": 1,
-      "expected_tests": [],
+      "expected_tests": [
+        "TestLocalhostIPConstants"
+      ],
       "noop": {
         "exit_code": 1,
         "parsed": {
@@ -889,7 +891,15 @@
         "output_tail": "(0.00s)\n=== RUN   TestRenderTOMLFail\n--- PASS: TestRenderTOMLFail (0.00s)\n=== RUN   TestRenderProtoBuf\n--- PASS: TestRenderProtoBuf (0.01s)\n=== RUN   TestRenderProtoBufFail\n--- PASS: TestRenderProtoBufFail (0.00s)\n=== RUN   TestRenderXML\n--- PASS: TestRenderXML (0.00s)\n=== RUN   TestRenderRedirect\n--- PASS: TestRenderRedirect (0.00s)\n=== RUN   TestRenderData\n--- PASS: TestRenderData (0.00s)\n=== RUN   TestRenderString\n--- PASS: TestRenderString (0.00s)\n=== RUN   TestRenderStringLenZero\n--- PASS: TestRenderStringLenZero (0.00s)\n=== RUN   TestRenderHTMLTemplate\n--- PASS: TestRenderHTMLTemplate (0.01s)\n=== RUN   TestRenderHTMLTemplateEmptyName\n--- PASS: TestRenderHTMLTemplateEmptyName (0.00s)\n=== RUN   TestRenderHTMLDebugFiles\n--- PASS: TestRenderHTMLDebugFiles (0.00s)\n=== RUN   TestRenderHTMLDebugGlob\n--- PASS: TestRenderHTMLDebugGlob (0.00s)\n=== RUN   TestRenderHTMLDebugFS\n--- PASS: TestRenderHTMLDebugFS (0.00s)\n=== RUN   TestRenderHTMLDebugPanics\n--- PASS: TestRenderHTMLDebugPanics (0.00s)\n=== RUN   TestRenderReader\n--- PASS: TestRenderReader (0.00s)\n=== RUN   TestRenderReaderNoContentLength\n--- PASS: TestRenderReaderNoContentLength (0.00s)\n=== RUN   TestRenderWriteError\n--- PASS: TestRenderWriteError (0.00s)\nPASS\nok  \tgithub.com/gin-gonic/gin/render\t0.274s\nTest execution completed!\nHEAD is now at 26c3a62 chore(response): prevent Flush() panic when `http.Flusher` (#4479)\nRemoving test\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading github.com/go-playground/validator/v10 v10.28.0\ngo: downloading github.com/goccy/go-yaml v1.19.0\ngo: downloading github.com/ugorji/go/codec v1.3.1\ngo: downloading google.golang.org/protobuf v1.36.10\ngo: downloading github.com/quic-go/quic-go v0.57.1\ngo: downloading golang.org/x/net v0.47.0\ngo: downloading golang.org/x/sys v0.38.0\ngo: downloading golang.org/x/text v0.31.0\ngo: downloading github.com/gabriel-vasile/mimetype v1.4.10\ngo: downloading golang.org/x/crypto v0.45.0\ngo: downloading github.com/quic-go/qpack v0.6.0\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 2,
@@ -1039,7 +1049,15 @@
         "output_tail": "HEAD is now at 26c3a62 chore(response): prevent Flush() panic when `http.Flusher` (#4479)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestGetLocalIPs)$' -v ./...\n=== RUN   TestGetLocalIPs\n=== RUN   TestGetLocalIPs/Real\n=== RUN   TestGetLocalIPs/Mocked\n=== RUN   TestGetLocalIPs/IPv4Only\n=== RUN   TestGetLocalIPs/Error\n--- PASS: TestGetLocalIPs (0.01s)\n    --- PASS: TestGetLocalIPs/Real (0.00s)\n    --- PASS: TestGetLocalIPs/Mocked (0.00s)\n    --- PASS: TestGetLocalIPs/IPv4Only (0.00s)\n    --- PASS: TestGetLocalIPs/Error (0.00s)\nPASS\nok  \tgithub.com/gin-gonic/gin\t0.161s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/binding\t0.132s [no tests to run]\n?   \tgithub.com/gin-gonic/gin/codec/json\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/ginS\t0.112s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/bytesconv\t0.067s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/fs\t0.076s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/render\t0.085s [no tests to run]\nTest execution completed!\nHEAD is now at 26c3a62 chore(response): prevent Flush() panic when `http.Flusher` (#4479)\ngo: downloading github.com/ugorji/go/codec v1.3.1\ngo: downloading google.golang.org/protobuf v1.36.10\ngo: downloading github.com/goccy/go-yaml v1.19.0\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading github.com/quic-go/quic-go v0.57.1\ngo: downloading golang.org/x/net v0.47.0\ngo: downloading github.com/go-playground/validator/v10 v10.28.0\ngo: downloading golang.org/x/sys v0.38.0\ngo: downloading golang.org/x/text v0.31.0\ngo: downloading github.com/gabriel-vasile/mimetype v1.4.10\ngo: downloading golang.org/x/crypto v0.45.0\ngo: downloading github.com/quic-go/qpack v0.6.0\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [

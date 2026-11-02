@@ -12,10 +12,10 @@ index 7c1feba..69e59f1 100644
 +    opts, args = stage1_parser.parse_known_args(["--list-configs"])
 +    assert opts.list_configs is True
 diff --git a/tests/unit/test_options_config.py b/tests/unit/test_options_config.py
-index 43d8104..8615fef 100644
+index 43d8104..d72cdd8 100644
 --- a/tests/unit/test_options_config.py
 +++ b/tests/unit/test_options_config.py
-@@ -252,3 +252,80 @@ def test_invalid_extend_ignore_codes_raise_error(tmpdir, opt_manager):
+@@ -252,3 +252,87 @@ def test_invalid_extend_ignore_codes_raise_error(tmpdir, opt_manager):
      )
      (msg,) = excinfo.value.args
      assert msg == expected
@@ -24,9 +24,11 @@ index 43d8104..8615fef 100644
 +    cfg_file = tmpdir.join("setup.cfg")
 +    cfg_file.write("[flake8]")
 +    
-+    with tmpdir.as_cwd(), mock.patch("sys.exit") as mocked_exit:
-+        config.load_config(str(cfg_file), [], list_configs=True)
-+        mocked_exit.assert_called_once_with(0)
++    with tmpdir.as_cwd():
++        with pytest.raises(SystemExit) as excinfo:
++            config.load_config(str(cfg_file), [], list_configs=True)
++
++    assert excinfo.value.code == 0
 +
 +def test_load_config_list_configs_output(tmpdir, capsys):
 +    cfg_file = tmpdir.join("setup.cfg")
@@ -34,18 +36,21 @@ index 43d8104..8615fef 100644
 +    extra_file = tmpdir.join("extra.cfg")
 +    extra_file.write("[flake8]")
 +    
-+    with tmpdir.as_cwd(), mock.patch("sys.exit"):
-+        config.load_config(str(cfg_file), [str(extra_file)], list_configs=True)
-+    
++    with tmpdir.as_cwd():
++        with pytest.raises(SystemExit):
++            config.load_config(str(cfg_file), [str(extra_file)], list_configs=True)
++
 +    out, _ = capsys.readouterr()
 +    assert os.path.abspath(str(cfg_file)) in out
 +    assert os.path.abspath(str(extra_file)) in out
 +
 +def test_load_config_list_configs_isolated(tmpdir, capsys):
-+    with tmpdir.as_cwd(), mock.patch("sys.exit") as mocked_exit:
-+        config.load_config(None, [], isolated=True, list_configs=True)
-+        mocked_exit.assert_called_once_with(0)
-+    
++    with tmpdir.as_cwd():
++        with pytest.raises(SystemExit) as excinfo:
++            config.load_config(None, [], isolated=True, list_configs=True)
++
++    assert excinfo.value.code == 0
++
 +    out, _ = capsys.readouterr()
 +    assert out == ""
 +
@@ -53,9 +58,10 @@ index 43d8104..8615fef 100644
 +    cfg_file = tmpdir.join(".flake8")
 +    cfg_file.write("[flake8]")
 +    
-+    with tmpdir.as_cwd(), mock.patch("sys.exit"):
-+        config.load_config(None, [], list_configs=True)
-+    
++    with tmpdir.as_cwd():
++        with pytest.raises(SystemExit):
++            config.load_config(None, [], list_configs=True)
++
 +    out, _ = capsys.readouterr()
 +    assert os.path.abspath(str(cfg_file)) in out
 +
@@ -67,10 +73,10 @@ index 43d8104..8615fef 100644
 +    extra_file.write("[flake8]")
 +    
 +    # We will use relative paths to verify they are converted to absolute
-+    with tmpdir.as_cwd(), mock.patch("sys.exit"):
-+        # load_config(config, extra, isolated, list_configs)
-+        config.load_config("setup.cfg", ["extra.cfg"], list_configs=True)
-+    
++    with tmpdir.as_cwd():
++        with pytest.raises(SystemExit):
++            config.load_config("setup.cfg", ["extra.cfg"], list_configs=True)
++
 +    out, _ = capsys.readouterr()
 +    lines = out.strip().splitlines()
 +    
@@ -86,9 +92,10 @@ index 43d8104..8615fef 100644
 +    cfg_file.write("[flake8]")
 +    non_existent = tmpdir.join("non_existent.cfg")
 +    
-+    with tmpdir.as_cwd(), mock.patch("sys.exit"):
-+        config.load_config(str(cfg_file), [str(non_existent)], list_configs=True)
-+    
++    with tmpdir.as_cwd():
++        with pytest.raises(SystemExit):
++            config.load_config(str(cfg_file), [str(non_existent)], list_configs=True)
++
 +    out, _ = capsys.readouterr()
 +    lines = out.strip().splitlines()
 +    

@@ -1,5 +1,5 @@
 diff --git a/tests/unit/test_decision_engine.py b/tests/unit/test_decision_engine.py
-index 27ced3f9..d543d5ec 100644
+index 27ced3f..4edff80 100644
 --- a/tests/unit/test_decision_engine.py
 +++ b/tests/unit/test_decision_engine.py
 @@ -14,7 +14,7 @@ def create_options(**kwargs):
@@ -11,3 +11,50 @@ index 27ced3f9..d543d5ec 100644
      kwargs.setdefault("extended_default_ignore", [])
      kwargs.setdefault("disable_noqa", False)
      return argparse.Namespace(**kwargs)
+@@ -243,3 +243,46 @@ def test_plugin_extends_default_ignore_but_extend_selected():
+     )
+ 
+     assert decider.decision_for("P002") is style_guide.Decision.Selected
++
++
++@pytest.mark.parametrize(
++    "error_code,expected",
++    [
++        ("X101", style_guide.Selected.Implicitly),
++        ("X", style_guide.Selected.Implicitly),
++        ("E501", style_guide.Ignored.Implicitly),
++        ("W291", style_guide.Ignored.Implicitly),
++        ("F401", style_guide.Ignored.Implicitly),
++        ("C901", style_guide.Ignored.Implicitly),
++    ],
++)
++def test_default_select_is_only_registered_plugin_codes(error_code, expected):
++    """With no --select, the selection is exactly the installed plugin codes.
++
++    There is no hard-coded E,F,W,C90 default any more: a prefix that no
++    installed plugin registers is not selected implicitly.
++    """
++    decider = style_guide.DecisionEngine(
++        create_options(select=None, extended_default_select=["X"])
++    )
++    assert decider.was_selected(error_code) is expected
++
++
++def test_default_select_reports_plugin_codes_and_not_others():
++    decider = style_guide.DecisionEngine(
++        create_options(select=None, extended_default_select=["ABC", "E"])
++    )
++    assert decider.decision_for("ABC123") is style_guide.Decision.Selected
++    assert decider.decision_for("E501") is style_guide.Decision.Selected
++    assert decider.decision_for("W291") is style_guide.Decision.Ignored
++
++
++def test_extend_select_adds_to_plugin_default():
++    decider = style_guide.DecisionEngine(
++        create_options(
++            select=None, extend_select=["W2"], extended_default_select=["X"]
++        )
++    )
++    assert decider.decision_for("W291") is style_guide.Decision.Selected
++    assert decider.decision_for("X101") is style_guide.Decision.Selected
++    assert decider.decision_for("E501") is style_guide.Decision.Ignored

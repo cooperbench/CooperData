@@ -4,7 +4,7 @@
 
 `Arrow.fromtimestamp()` should accept an optional `fold` keyword argument (an integer). 
 
-- If `fold` is provided, it must be either `0` or `1`. Any other value should raise a `ValueError`.
+- If `fold` is provided, it must be either `0` or `1`. Any other value should raise a `ValueError` whose message is exactly `fold must be 0 or 1.` (including the trailing period).
 - If `fold` is not provided, the resulting `Arrow` object should default to the `fold` value of the underlying `datetime` object (which is typically `0`).
 - The provided `fold` value should be preserved in the returned `Arrow` instance.
 

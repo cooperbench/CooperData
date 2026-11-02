@@ -6,4 +6,6 @@ Two new constants should be introduced:
 - `localhostIP`: representing the default IPv4 loopback address ("127.0.0.1").
 - `localhostIPv6`: representing the default IPv6 loopback address ("::1").
 
-All internal references to these hardcoded IP strings, including those within test files and utility functions, should be updated to use these new constants. This ensures consistency and simplifies future maintenance if the default loop
+All internal references to these hardcoded IP strings, including those within test files and utility functions, should be updated to use these new constants. This ensures consistency and simplifies future maintenance if the default loopback addresses ever change.
+
+The constants must be declared at package level in `package gin` with exactly those names and string values, so that code in the same package can refer to them as `localhostIP` and `localhostIPv6`.

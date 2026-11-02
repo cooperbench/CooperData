@@ -4,6 +4,8 @@ The `Literal` class is currently always case-sensitive. While `CaselessLiteral` 
 
 `Literal` should accept a new boolean keyword argument `caseless`, defaulting to `False`. When `caseless=True`, the parser should match the input string regardless of case. 
 
+The setting should also be readable from the expression as a public boolean attribute named `caseless` (mirroring `Keyword`), and it must survive copying (`copy.copy(expr)` / `expr.copy()`), so that a copy reports the same `caseless` value, keeps the same `match` string, and still parses caselessly.
+
 When a match is found in caseless mode, the returned token should be the original string defined in the `Literal` constructor, not the specific casing found in the input text. This behavior should be consistent whether the match string is passed as a positional argument or via the `matchString` keyword argument.
 
 ```python

@@ -172,7 +172,15 @@
         "output_tail": "HEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestDefaultFlagCompletion)$' -v ./...\n=== RUN   TestDefaultFlagCompletion\n--- PASS: TestDefaultFlagCompletion (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.003s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 890302a Support usage as plugin for tools like kubectl (#2018)\n/patches/tests.patch:24: trailing whitespace.\n    \n/patches/tests.patch:58: trailing whitespace.\n    \n/patches/tests.patch:77: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\ngo: downloading github.com/cpuguy83/go-md2man/v2 v2.0.3\ngo: downloading github.com/spf13/pflag v1.0.5\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "no_change",
+        "approved_by_reviewer": false,
+        "spec_changed": false,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [

@@ -332,8 +332,10 @@
       "feature_id": 2,
       "expected_tests": [
         "test_session_digest_method",
+        "test_session_invalid_digest_fails",
+        "test_session_invalid_key_derivation_fails",
         "test_session_key_derivation",
-        "test_session_invalid_digest_fails"
+        "test_session_signing_config_defaults"
       ],
       "noop": {
         "exit_code": 1,
@@ -415,7 +417,15 @@
         "output_tail": "HEAD is now at 7522c4bc update env file precedence (#5630)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_session_config.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_session_config.py::test_session_digest_method PASSED          [ 33%]\ntests/test_session_config.py::test_session_key_derivation PASSED         [ 66%]\ntests/test_session_config.py::test_session_invalid_digest_fails PASSED   [100%]\n\n============================== 3 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 7522c4bc update env file precedence (#5630)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_session_config.py\n/patches/tests.patch:13: trailing whitespace.\n    \n/patches/tests.patch:18: trailing whitespace.\n    \n/patches/tests.patch:22: trailing whitespace.\n    \n/patches/tests.patch:25: trailing whitespace.\n    \n/patches/tests.patch:32: trailing whitespace.\n    \nwarning: squelched 6 whitespace errors\nwarning: 11 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 3,
@@ -567,7 +577,15 @@
         "output_tail": "HEAD is now at 7522c4bc update env file precedence (#5630)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_session_encryption.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 5 items\n\ntests/test_session_encryption.py::test_session_encryption PASSED         [ 20%]\ntests/test_session_encryption.py::test_session_encryption_different_cookie PASSED [ 40%]\ntests/test_session_encryption.py::test_session_encryption_opaque PASSED  [ 60%]\ntests/test_session_encryption.py::test_session_encryption_fail_without_key PASSED [ 80%]\ntests/test_session_encryption.py::test_serializer_directly PASSED        [100%]\n\n============================== 5 passed in 0.04s ===============================\nTest execution completed!\nHEAD is now at 7522c4bc update env file precedence (#5630)\nRemoving .pytest_cache/\nRemoving get_signing_serializer.txt\nRemoving session_encryption_serializer.txt\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_session_encryption.py\n/patches/tests.patch:36: trailing whitespace.\n    \n/patches/tests.patch:57: trailing whitespace.\n    \n/patches/tests.patch:64: trailing whitespace.\n    \n/patches/tests.patch:67: trailing whitespace.\n    assert b\"foo\" not in rv.data \n/patches/tests.patch:83: trailing whitespace.\n    \nwarning: squelched 5 whitespace errors\nwarning: 10 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [

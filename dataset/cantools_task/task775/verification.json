@@ -93,8 +93,8 @@
       "feature_id": 2,
       "expected_tests": [
         "test_exclude_regex",
-        "test_exclude_regex_none",
-        "test_exclude_regex_invalid"
+        "test_exclude_regex_invalid",
+        "test_exclude_regex_none"
       ],
       "noop": {
         "exit_code": 1,
@@ -222,7 +222,15 @@
         "output_tail": "SED [ 46%]\ntests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex PASSED    [ 50%]\ntests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_invalid PASSED [ 53%]\ntests/test_monitor.py::CanToolsMonitorTest::test_exclude_regex_none PASSED [ 57%]\ntests/test_monitor.py::CanToolsMonitorTest::test_extra_args_parsing PASSED [ 61%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter PASSED           [ 65%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter_container_signal PASSED [ 69%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter_muxed_signal PASSED [ 73%]\ntests/test_monitor.py::CanToolsMonitorTest::test_filter_signal PASSED    [ 76%]\ntests/test_monitor.py::CanToolsMonitorTest::test_immediate_quit PASSED   [ 80%]\ntests/test_monitor.py::CanToolsMonitorTest::test_malformed_and_correct_frame PASSED [ 84%]\ntests/test_monitor.py::CanToolsMonitorTest::test_play_pause PASSED       [ 88%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reject_muxed_data_invalid_mux_index PASSED [ 92%]\ntests/test_monitor.py::CanToolsMonitorTest::test_reset PASSED            [ 96%]\ntests/test_monitor.py::CanToolsMonitorTest::test_resize PASSED           [100%]\n\n============================== 26 passed in 2.09s ==============================\nTest execution completed!\nHEAD is now at c54948c Merge pull request #776 from trnila/monitor_dont_duplicate_frames_on_error\nRemoving .pytest_cache/\nRemoving src/cantools/__pycache__/\nRemoving src/cantools/database/__pycache__/\nRemoving src/cantools/database/can/__pycache__/\nRemoving src/cantools/database/can/formats/__pycache__/\nRemoving src/cantools/database/can/formats/arxml/__pycache__/\nRemoving src/cantools/database/diagnostics/__pycache__/\nRemoving src/cantools/database/diagnostics/formats/__pycache__/\nRemoving src/cantools/subparsers/__pycache__/\nRemoving tests/__pycache__/\n/patches/tests.patch:67: trailing whitespace.\n        \n/patches/tests.patch:106: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": false,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 3,

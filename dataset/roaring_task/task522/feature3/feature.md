@@ -10,6 +10,8 @@ The `mergeAcross` parameter determines how ranges that span container boundaries
 
 The implementation should efficiently identify contiguous runs within all internal container types (array, bitmap, and run-length encoded).
 
+For callers that want to collect the yielded pairs, an exported struct `BitRange` should also be added, representing a contiguous range of set bits `[Start, End)` and declaring exactly two fields, in this order: `Start uint32` followed by `End uint64`.
+
 ```go
 bm := New()
 bm.AddRange(10, 20)

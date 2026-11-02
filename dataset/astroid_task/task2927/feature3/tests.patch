@@ -1,9 +1,9 @@
 diff --git a/tests/test_membership_constraint.py b/tests/test_membership_constraint.py
 new file mode 100644
-index 00000000..e59f2453
+index 00000000..2e2ad7ed
 --- /dev/null
 +++ b/tests/test_membership_constraint.py
-@@ -0,0 +1,151 @@
+@@ -0,0 +1,169 @@
 +from __future__ import annotations
 +import pytest
 +from astroid import builder, nodes
@@ -137,7 +137,7 @@ index 00000000..e59f2453
 +    assert inferred[0].value == 1
 +
 +def test_membership_constraint_tuple_set():
-+    node1, node2 = builder.extract_node("""
++    node1, node2, node3, node4 = builder.extract_node("""
 +    def f1(x = 1):
 +        if x in (1, 2):
 +            return (
@@ -149,9 +149,27 @@ index 00000000..e59f2453
 +            return (
 +                x  #@
 +            )
++
++    def f3(x = 3):
++        if x in (1, 2):
++            return (
++                x  #@
++            )
++
++    def f4(x = 3):
++        if x in {1, 2}:
++            return (
++                x  #@
++            )
 +    """)
 +    for node in (node1, node2):
 +        inferred = node.inferred()
 +        assert len(inferred) == 2
 +        assert isinstance(inferred[0], nodes.Const)
 +        assert inferred[0].value == 1
++        assert inferred[1] is Uninferable
++
++    for node in (node3, node4):
++        inferred = node.inferred()
++        assert len(inferred) == 1
++        assert inferred[0] is Uninferable

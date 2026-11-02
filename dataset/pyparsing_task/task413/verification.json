@@ -3099,7 +3099,15 @@
         "output_tail": "HEAD is now at f39ab9d Clean up docstrings to use new PEP8 names instead of old camelCase names\nRemoving pyparsing/__pycache__/\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_literal_caseless.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 4 items\n\ntests/test_literal_caseless.py::TestLiteralCaseless::test_literal_caseless PASSED [ 25%]\ntests/test_literal_caseless.py::TestLiteralCaseless::test_literal_caseless_copy PASSED [ 50%]\ntests/test_literal_caseless.py::TestLiteralCaseless::test_literal_caseless_matchString_kwarg PASSED [ 75%]\ntests/test_literal_caseless.py::TestLiteralCaseless::test_literal_caseless_single_char PASSED [100%]\n\n======================== 4 passed, 2 warnings in 0.06s =========================\nTest execution completed!\nHEAD is now at f39ab9d Clean up docstrings to use new PEP8 names instead of old camelCase names\nRemoving .pytest_cache/\nRemoving pyparsing/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_literal_caseless.py\n/patches/tests.patch:17: trailing whitespace.\n        \n/patches/tests.patch:23: trailing whitespace.\n        \n/patches/tests.patch:34: trailing whitespace.\n            \n/patches/tests.patch:41: trailing whitespace.\n    \n/patches/tests.patch:46: trailing whitespace.\n        \nwarning: 5 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 3,
@@ -6104,7 +6112,15 @@
         "output_tail": "est10_WithLeftRecursionParsingBoundedMemo::testWordInternalReRangesKnownSet PASSED [ 98%]\ntests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testWordMaxGreaterThanZeroAndAsKeyword1 PASSED [ 99%]\ntests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testWordMaxGreaterThanZeroAndAsKeyword2 PASSED [ 99%]\ntests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testWordMinMaxArgs PASSED [ 99%]\ntests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testWordMinMaxExactArgs PASSED [ 99%]\ntests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testWordMinOfZero PASSED [ 99%]\ntests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testWordWithIdentChars PASSED [ 99%]\ntests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testZeroOrMoreStop PASSED [ 99%]\ntests/test_unit.py::Test11_LR1_Recursion::test_add_sub PASSED            [ 99%]\ntests/test_unit.py::Test11_LR1_Recursion::test_binary_associative PASSED [ 99%]\ntests/test_unit.py::Test11_LR1_Recursion::test_binary_recursive PASSED   [ 99%]\ntests/test_unit.py::Test11_LR1_Recursion::test_math PASSED               [ 99%]\ntests/test_unit.py::Test11_LR1_Recursion::test_non_peg PASSED            [ 99%]\ntests/test_unit.py::Test11_LR1_Recursion::test_repeat_as_recurse PASSED  [ 99%]\ntests/test_unit.py::Test11_LR1_Recursion::test_terminate_empty PASSED    [ 99%]\ntests/test_unit.py::TestLiteralStripWhitespace::test_strip_whitespace PASSED [100%]\n\n====================== 1474 passed, 2 warnings in 15.97s =======================\nTest execution completed!\nHEAD is now at f39ab9d Clean up docstrings to use new PEP8 names instead of old camelCase names\nRemoving .pytest_cache/\nRemoving examples/__pycache__/\nRemoving pyparsing/__pycache__/\nRemoving pyparsing/diagram/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_gaps.py\n/patches/tests.patch:21: trailing whitespace.\n        \n/patches/tests.patch:27: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": false,
+        "tests_changed": true
+      }
     }
   ],
   "pairs": [

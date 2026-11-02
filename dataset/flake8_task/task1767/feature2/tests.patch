@@ -36,10 +36,10 @@ index 27ced3f..1950cae 100644
 +    assert decider.was_ignored("F401") is style_guide.Selected.Implicitly
 diff --git a/tests/unit/test_minimal_option_registration.py b/tests/unit/test_minimal_option_registration.py
 new file mode 100644
-index 0000000..48e50f3
+index 0000000..65e35b0
 --- /dev/null
 +++ b/tests/unit/test_minimal_option_registration.py
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,44 @@
 +from __future__ import annotations
 +import configparser
 +import pytest
@@ -59,9 +59,10 @@ index 0000000..48e50f3
 +    # Verify --minimal is registered in OptionManager (Gap 1)
 +    minimal_option = next((opt for opt in opt_manager.options if opt.long_option_name == "--minimal"), None)
 +    assert minimal_option is not None
-+    assert minimal_option.default is False
 +    assert minimal_option.action == "store_true"
 +    assert minimal_option.parse_from_config is True
++    # the flag is off unless it is passed
++    assert opt_manager.parse_args([]).minimal is False
 +
 +def test_minimal_option_cli_parsing(opt_manager):
 +    # Verify --minimal is correctly parsed from CLI arguments (Gap 2 part 1)

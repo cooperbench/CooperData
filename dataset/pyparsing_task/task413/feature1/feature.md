@@ -18,4 +18,4 @@ e = Literal("")
 lit = Literal("a") 
 ```
 
-**Files to modify**: src/pyparsing/core.py
+**Files to modify**: pyparsing/core.py

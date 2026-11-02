@@ -156,24 +156,24 @@
     {
       "feature_id": 2,
       "expected_tests": [
+        "test_decision_for",
+        "test_handle_error_does_not_raise_type_errors",
+        "test_implicitly_selected_and_implicitly_ignored_defers_to_length",
+        "test_minimal_overrides_everything",
+        "test_minimal_selects_only_f_errors",
+        "test_no_minimal_preserves_behavior",
+        "test_plugin_extends_default_ignore_but_extend_selected",
+        "test_style_guide_applies_to",
+        "test_style_guide_manager",
+        "test_style_guide_manager_pre_file_ignores",
+        "test_style_guide_manager_pre_file_ignores_parsing",
+        "test_style_guide_manager_style_guide_for",
+        "test_user_can_extend_select_to_enable_plugin_default_ignored",
         "test_was_ignored_ignores_errors",
         "test_was_ignored_implicitly_selects_errors",
-        "test_was_selected_selects_errors",
-        "test_was_selected_implicitly_selects_errors",
         "test_was_selected_excludes_errors",
-        "test_decision_for",
-        "test_implicitly_selected_and_implicitly_ignored_defers_to_length",
-        "test_user_can_extend_select_to_enable_plugin_default_ignored",
-        "test_plugin_extends_default_ignore_but_extend_selected",
-        "test_minimal_overrides_everything",
-        "test_handle_error_does_not_raise_type_errors",
-        "test_style_guide_manager",
-        "test_style_guide_applies_to",
-        "test_style_guide_manager_pre_file_ignores_parsing",
-        "test_style_guide_manager_pre_file_ignores",
-        "test_style_guide_manager_style_guide_for",
-        "test_minimal_selects_only_f_errors",
-        "test_no_minimal_preserves_behavior"
+        "test_was_selected_implicitly_selects_errors",
+        "test_was_selected_selects_errors"
       ],
       "noop": {
         "exit_code": 1,
@@ -591,7 +591,15 @@
         "output_tail": "-0] PASSED [ 86%]\ntests/unit/test_style_guide.py::test_style_guide_manager_pre_file_ignores[ignores3-F401-third_file.py-1] PASSED [ 87%]\ntests/unit/test_style_guide.py::test_style_guide_manager_pre_file_ignores[ignores4-E311-third_file.py-0] PASSED [ 88%]\ntests/unit/test_style_guide.py::test_style_guide_manager_pre_file_ignores[ignores5-F401-sub_dir/file.py-0] PASSED [ 90%]\ntests/unit/test_style_guide.py::test_style_guide_manager_style_guide_for[first_file.py-first_file.py] PASSED [ 91%]\ntests/unit/test_style_guide.py::test_style_guide_manager_style_guide_for[second_file.py-second_file.py] PASSED [ 92%]\ntests/unit/test_style_guide.py::test_style_guide_manager_style_guide_for[third_file.py-third_file.py] PASSED [ 93%]\ntests/unit/test_style_guide.py::test_style_guide_manager_style_guide_for[fourth_file.py-None] PASSED [ 95%]\ntests/unit/test_style_guide.py::test_style_guide_manager_style_guide_for[sub_dir/__init__.py-/workspace/repo/sub_dir/*] PASSED [ 96%]\ntests/unit/test_style_guide.py::test_style_guide_manager_style_guide_for[other_dir/__init__.py-None] PASSED [ 97%]\ntests/unit/test_style_guide.py::test_minimal_selects_only_f_errors PASSED [ 98%]\ntests/unit/test_style_guide.py::test_no_minimal_preserves_behavior PASSED [100%]\n\n============================== 81 passed in 0.28s ==============================\nTest execution completed!\nHEAD is now at 780f64f Merge pull request #1766 from PyCQA/pre-commit-ci-update-config\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/formatting/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\nRemoving tests/unit/test_minimal_option_registration.py\n/patches/tests.patch:70: trailing whitespace.\n    \n/patches/tests.patch:79: trailing whitespace.\n    \n/patches/tests.patch:82: trailing whitespace.\n    \nwarning: 3 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 3,
@@ -698,7 +706,15 @@
         "output_tail": "est.ini\ncollecting ... collected 12 items\n\ntests/unit/test_priority.py::test_priority_decision[priority_list0-ignore_list0-None-E111-Decision.Selected] PASSED [  8%]\ntests/unit/test_priority.py::test_priority_decision[priority_list1-ignore_list1-None-E111-Decision.Selected] PASSED [ 16%]\ntests/unit/test_priority.py::test_priority_decision[priority_list2-None-select_list2-E111-Decision.Selected] PASSED [ 25%]\ntests/unit/test_priority.py::test_priority_decision[priority_list3-ignore_list3-None-E111-Decision.Ignored] PASSED [ 33%]\ntests/unit/test_priority.py::test_priority_decision[priority_list4-ignore_list4-None-E121-Decision.Selected] PASSED [ 41%]\ntests/unit/test_priority.py::test_priority_decision[priority_list5-ignore_list5-None-E111-Decision.Ignored] PASSED [ 50%]\ntests/unit/test_priority.py::test_priority_empty_default PASSED          [ 58%]\ntests/unit/test_priority.py::test_priority_non_default PASSED            [ 66%]\ntests/unit/test_priority_option_gaps.py::test_priority_option_registered PASSED [ 75%]\ntests/unit/test_priority_option_gaps.py::test_priority_option_comma_separated_list_parsing PASSED [ 83%]\ntests/unit/test_priority_option_gaps.py::test_priority_option_config_integration PASSED [ 91%]\ntests/unit/test_priority_option_gaps.py::test_priority_option_cli_integration PASSED [100%]\n\n============================== 12 passed in 0.06s ==============================\nTest execution completed!\nHEAD is now at 780f64f Merge pull request #1766 from PyCQA/pre-commit-ci-update-config\nRemoving .pytest_cache/\nRemoving src/flake8/__pycache__/\nRemoving src/flake8/formatting/__pycache__/\nRemoving src/flake8/main/__pycache__/\nRemoving src/flake8/options/__pycache__/\nRemoving src/flake8/plugins/__pycache__/\nRemoving test-logs-3.10.log\nRemoving tests/__pycache__/\nRemoving tests/unit/__pycache__/\nRemoving tests/unit/test_priority.py\nRemoving tests/unit/test_priority_option_gaps.py\n/patches/tests.patch:89: trailing whitespace.\n    \nwarning: 1 line adds whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [

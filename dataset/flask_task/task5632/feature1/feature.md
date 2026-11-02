@@ -14,6 +14,5 @@ The `SECRET_KEY_FALLBACKS` configuration variable was added to the default Flask
 **Files Modified**
 - `CHANGES.rst`
 - `docs/config.rst`
-- `pyproject.toml`
 - `src/flask/app.py`
 - `src/flask/sessions.py`

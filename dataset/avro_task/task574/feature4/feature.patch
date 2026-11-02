@@ -26,14 +26,6 @@ index 39651a2..6965eb9 100644
  	}
  	for _, entry := range lt {
  		logicalType, err := parseLogicalType(entry)
-diff --git a/cmd/avrogen/testdata/enums_test.tmpl b/cmd/avrogen/testdata/enums_test.tmpl
-new file mode 100644
-index 0000000..e978604
---- /dev/null
-+++ b/cmd/avrogen/testdata/enums_test.tmpl
-@@ -0,0 +1,2 @@
-+package {{ .PackageName }}
-+// Enums enabled: {{ .GenEnums }}
 diff --git a/gen/gen.go b/gen/gen.go
 index 8ac94b8..107ec15 100644
 --- a/gen/gen.go

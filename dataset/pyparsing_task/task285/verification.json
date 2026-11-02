@@ -208,7 +208,15 @@
         "output_tail": "test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_delimited_list_min_max.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\ncollecting ... collected 9 items\n\ntests/test_delimited_list_min_max.py::test_delimited_list_default PASSED [ 11%]\ntests/test_delimited_list_min_max.py::test_delimited_list_min PASSED     [ 22%]\ntests/test_delimited_list_min_max.py::test_delimited_list_max PASSED     [ 33%]\ntests/test_delimited_list_min_max.py::test_delimited_list_min_zero PASSED [ 44%]\ntests/test_delimited_list_min_max.py::test_delimited_list_max_zero PASSED [ 55%]\ntests/test_delimited_list_min_max.py::test_delimited_list_errors PASSED  [ 66%]\ntests/test_delimited_list_min_max.py::test_delimited_list_combine_min_max PASSED [ 77%]\ntests/test_delimited_list_min_max.py::test_delimited_list_keyword_only_gap PASSED [ 88%]\ntests/test_delimited_list_min_max.py::test_delimited_list_combine_min_max_gap PASSED [100%]\n\n============================== 9 passed in 0.07s ===============================\nTest execution completed!\nHEAD is now at d108a29 Remove old language stating that parseString returns \"a list of matched strings\", and clarify use of the returned ParseResults\nRemoving .pytest_cache/\nRemoving pyparsing/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_delimited_list_min_max.py\n/patches/tests.patch:36: trailing whitespace.\n    \n/patches/tests.patch:48: trailing whitespace.\n    \n/patches/tests.patch:68: trailing whitespace.\n    \n/patches/tests.patch:89: trailing whitespace.\n    # Gap 2: Test that delimitedList with combine=True correctly stops at max items \n/patches/tests.patch:91: trailing whitespace.\n    \nwarning: squelched 1 whitespace error\nwarning: 6 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 3,
@@ -1863,7 +1871,15 @@
         "output_tail": "tlyDetectsInvalidLeftRecursion PASSED [ 98%]\ntests/test_unit.py::Test8_WithUnboundedPackrat::testVariableParseActionArgs PASSED [ 98%]\ntests/test_unit.py::Test8_WithUnboundedPackrat::testWarnIncorrectAssignmentToForward PASSED [ 98%]\ntests/test_unit.py::Test8_WithUnboundedPackrat::testWarnNameSetOnEmptyForward PASSED [ 98%]\ntests/test_unit.py::Test8_WithUnboundedPackrat::testWarnOnMultipleStringArgsToOneOf PASSED [ 98%]\ntests/test_unit.py::Test8_WithUnboundedPackrat::testWarnParsingEmptyForward PASSED [ 98%]\ntests/test_unit.py::Test8_WithUnboundedPackrat::testWarnUngroupedNamedTokens PASSED [ 98%]\ntests/test_unit.py::Test8_WithUnboundedPackrat::testWarnUsingLshiftForward PASSED [ 99%]\ntests/test_unit.py::Test8_WithUnboundedPackrat::testWithAttributeParseAction PASSED [ 99%]\ntests/test_unit.py::Test8_WithUnboundedPackrat::testWordBoundaryExpressions PASSED [ 99%]\ntests/test_unit.py::Test8_WithUnboundedPackrat::testWordExclude PASSED   [ 99%]\ntests/test_unit.py::Test8_WithUnboundedPackrat::testWordInternalReRanges PASSED [ 99%]\ntests/test_unit.py::Test8_WithUnboundedPackrat::testWordMinOfZero PASSED [ 99%]\ntests/test_unit.py::Test8_WithUnboundedPackrat::testZeroOrMoreStop PASSED [ 99%]\ntests/test_unit.py::TestStopOn::test_delimited_list_with_stop_on PASSED  [100%]\n\n============================= 799 passed in 5.49s ==============================\nTest execution completed!\nHEAD is now at d108a29 Remove old language stating that parseString returns \"a list of matched strings\", and clarify use of the returned ParseResults\nRemoving .pytest_cache/\nRemoving __pycache__/\nRemoving examples/__pycache__/\nRemoving fix_helpers.py\nRemoving pyparsing/__pycache__/\nRemoving test_final_logic.py\nRemoving tests/__pycache__/\nRemoving tests/test_gap_coverage.py\n/patches/tests.patch:34: trailing whitespace.\n        # Gap 2: The string representation of the expression (the value used in setName()) \n/patches/tests.patch:60: trailing whitespace.\n        \nwarning: 2 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 4,
@@ -1982,7 +1998,15 @@
         "output_tail": "HEAD is now at d108a29 Remove old language stating that parseString returns \"a list of matched strings\", and clarify use of the returned ParseResults\nRemoving pyparsing.egg-info/\nRemoving pyparsing/__pycache__/\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_feature_ignore.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\ncollecting ... collected 5 items\n\ntests/test_feature_ignore.py::TestDelimitedListIgnore::test_ignore_multiple_elements PASSED [ 20%]\ntests/test_feature_ignore.py::TestDelimitedListIgnore::test_ignore_parameter_default PASSED [ 40%]\ntests/test_feature_ignore.py::TestDelimitedListIgnore::test_ignore_parameter_non_default PASSED [ 60%]\ntests/test_feature_ignore.py::TestDelimitedListIgnore::test_ignore_setName PASSED [ 80%]\ntests/test_feature_ignore.py::TestDelimitedListIgnore::test_ignore_with_combine PASSED [100%]\n\n============================== 5 passed in 0.06s ===============================\nTest execution completed!\nHEAD is now at d108a29 Remove old language stating that parseString returns \"a list of matched strings\", and clarify use of the returned ParseResults\nRemoving .pytest_cache/\nRemoving pyparsing/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_feature_ignore.py\n/patches/tests.patch:34: trailing whitespace.\n        \nwarning: 1 line adds whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [

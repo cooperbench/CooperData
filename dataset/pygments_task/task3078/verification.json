@@ -150,10 +150,9 @@
       "feature_id": 2,
       "expected_tests": [
         "test_wrap_styles_default",
-        "test_wrap_styles_enabled",
-        "test_wrap_styles_prestyles",
         "test_wrap_styles_empty",
-        "test_wrap_styles_none"
+        "test_wrap_styles_enabled",
+        "test_wrap_styles_prestyles"
       ],
       "noop": {
         "exit_code": 1,
@@ -263,7 +262,15 @@
         "output_tail": "HEAD is now at e14392fa Development continues.\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_html_formatter_wrap_styles.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nUsing --randomly-seed=3213729474\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: cov-6.0.0, randomly-3.16.0\ncollecting ... collected 5 items\n\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_default PASSED [ 20%]\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_enabled PASSED [ 40%]\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_prestyles PASSED [ 60%]\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_empty PASSED  [ 80%]\ntests/test_html_formatter_wrap_styles.py::test_wrap_styles_none PASSED   [100%]\n\n============================== 5 passed in 0.04s ===============================\nTest execution completed!\nHEAD is now at e14392fa Development continues.\nRemoving .pytest_cache/\nRemoving pygments/__pycache__/\nRemoving pygments/formatters/__pycache__/\nRemoving pygments/lexers/__pycache__/\nRemoving pygments/styles/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_html_formatter_wrap_styles.py\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 3,

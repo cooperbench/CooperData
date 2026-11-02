@@ -1209,7 +1209,15 @@
         "output_tail": "tocol::test_inherited_classmethod PASSED  [ 91%]\ntests/test_checkers.py::TestProtocol::test_inherited_staticmethod PASSED [ 91%]\ntests/test_checkers.py::TestRecursiveType::test_valid PASSED             [ 91%]\ntests/test_checkers.py::TestRecursiveType::test_fail PASSED              [ 92%]\ntests/test_checkers.py::TestAnnotated::test_valid PASSED                 [ 92%]\ntests/test_checkers.py::TestAnnotated::test_fail PASSED                  [ 93%]\ntests/test_checkers.py::TestLiteralString::test_valid PASSED             [ 93%]\ntests/test_checkers.py::TestLiteralString::test_fail PASSED              [ 94%]\ntests/test_checkers.py::TestTypeGuard::test_valid PASSED                 [ 94%]\ntests/test_checkers.py::TestTypeGuard::test_fail PASSED                  [ 94%]\ntests/test_checkers.py::test_forward_reference_policy[error] PASSED      [ 95%]\ntests/test_checkers.py::test_forward_reference_policy[warn] PASSED       [ 95%]\ntests/test_checkers.py::test_forward_reference_policy[ignore] PASSED     [ 96%]\ntests/test_checkers.py::test_any PASSED                                  [ 96%]\ntests/test_checkers.py::test_suppressed_checking PASSED                  [ 97%]\ntests/test_checkers.py::test_suppressed_checking_exception PASSED        [ 97%]\ntests/test_checkers.py::test_any_subclass PASSED                         [ 97%]\ntests/test_checkers.py::test_none PASSED                                 [ 98%]\ntests/test_checkers.py::test_return_checked_value PASSED                 [ 98%]\ntests/test_checkers.py::test_imported_str_forward_ref PASSED             [ 99%]\ntests/test_checkers.py::test_check_against_tuple_success PASSED          [ 99%]\ntests/test_checkers.py::test_check_against_tuple_failure PASSED          [100%]\n\n================== 227 passed, 7 skipped, 3 xfailed in 0.27s ===================\nTest execution completed!\nHEAD is now at ff2b88b Bump the github-actions group with 2 updates (#547)\nRemoving .pytest_cache/\nRemoving src/typeguard/__pycache__/\nRemoving tests/__pycache__/\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 5,
@@ -1358,7 +1366,15 @@
         "output_tail": "HEAD is now at ff2b88b Bump the github-actions group with 2 updates (#547)\nRemoving src/typeguard.egg-info/\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_issue_subfeature3.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.4, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\nplugins: typeguard-4.5.1.post1\ncollecting ... collected 7 items\n\ntests/test_issue_subfeature3.py::test_pos_or_kw_satisfying_kwonly PASSED [ 14%]\ntests/test_issue_subfeature3.py::test_extra_mandatory_kwonly_is_flagged PASSED [ 28%]\ntests/test_issue_subfeature3.py::test_extra_optional_kwonly_is_not_flagged PASSED [ 42%]\ntests/test_issue_subfeature3.py::test_pos_or_kw_as_extra_mandatory_is_flagged PASSED [ 57%]\ntests/test_issue_subfeature3.py::test_subject_pos_or_kw_matches_protocol_pos_or_kw_no_extra_flag PASSED [ 71%]\ntests/test_issue_subfeature3.py::test_missing_kwonly_is_still_flagged PASSED [ 85%]\ntests/test_issue_subfeature3.py::test_empty_params_crash_fix PASSED      [100%]\n\n============================== 7 passed in 0.01s ===============================\nTest execution completed!\nHEAD is now at ff2b88b Bump the github-actions group with 2 updates (#547)\nRemoving .pytest_cache/\nRemoving src/typeguard/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_issue_subfeature3.py\n/patches/tests.patch:54: trailing whitespace.\n    # x is POSITIONAL_OR_KEYWORD. \n/patches/tests.patch:92: new blank line at EOF.\n+\nwarning: 2 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [

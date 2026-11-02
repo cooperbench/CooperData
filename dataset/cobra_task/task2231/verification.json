@@ -7,7 +7,8 @@
     {
       "feature_id": 2,
       "expected_tests": [
-        "TestCompletionTypeAliasSimple"
+        "TestCompletionTypeAliasSimple",
+        "TestCompletionWithDesc"
       ],
       "noop": {
         "exit_code": 1,
@@ -57,7 +58,15 @@
         "output_tail": "HEAD is now at 17b6dca doc: add Conduit (#2230)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestCompletionTypeAliasSimple)$' -v ./...\n=== RUN   TestCompletionTypeAliasSimple\n--- PASS: TestCompletionTypeAliasSimple (0.00s)\nPASS\nok  \tgithub.com/spf13/cobra\t0.004s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/spf13/cobra/doc\t0.004s [no tests to run]\nTest execution completed!\nHEAD is now at 17b6dca doc: add Conduit (#2230)\ngo: downloading github.com/spf13/pflag v1.0.5\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 3,

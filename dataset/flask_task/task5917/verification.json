@@ -661,7 +661,15 @@
         "output_tail": " PASSED                                 [ 93%]\ntests/test_cli.py::test_run_exclude_patterns PASSED                      [ 94%]\ntests/test_views.py::test_basic_view PASSED                              [ 94%]\ntests/test_views.py::test_method_based_view PASSED                       [ 95%]\ntests/test_views.py::test_view_patching PASSED                           [ 95%]\ntests/test_views.py::test_view_inheritance PASSED                        [ 95%]\ntests/test_views.py::test_view_decorators PASSED                         [ 96%]\ntests/test_views.py::test_view_provide_automatic_options_attr_disable PASSED [ 96%]\ntests/test_views.py::test_view_provide_automatic_options_attr_enable PASSED [ 96%]\ntests/test_views.py::test_provide_automatic_options_method_disable PASSED [ 97%]\ntests/test_views.py::test_implicit_head PASSED                           [ 97%]\ntests/test_views.py::test_explicit_head PASSED                           [ 98%]\ntests/test_views.py::test_endpoint_override PASSED                       [ 98%]\ntests/test_views.py::test_methods_var_inheritance PASSED                 [ 98%]\ntests/test_views.py::test_multiple_inheritance PASSED                    [ 99%]\ntests/test_views.py::test_remove_method_from_parent PASSED               [ 99%]\ntests/test_views.py::test_init_once PASSED                               [100%]\n\n======================== 262 passed, 3 skipped in 1.28s ========================\nTest execution completed!\nHEAD is now at d3b78fd1 Merge remote-tracking branch 'origin/stable'\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_apps/blueprintapp/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/admin/__pycache__/\nRemoving tests/test_apps/blueprintapp/apps/frontend/__pycache__/\nRemoving tests/test_apps/cliapp/__pycache__/\nRemoving tests/test_apps/helloworld/__pycache__/\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 2,

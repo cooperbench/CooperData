@@ -5,7 +5,7 @@ Currently, `Arrow.dehumanize()` always calculates the relative time offset based
 `dehumanize()` should accept an optional `base` keyword argument:
 - If `base` is `None` (default), the method should continue to use `self` as the reference point.
 - If `base` is an `Arrow` instance, the relative time described in `input_string` should be applied to `base` instead of `self`.
-- If `base` is provided but is not an `Arrow` instance, a `TypeError` should be raised.
+- If `base` is provided but is not an `Arrow` instance, a `TypeError` should be raised with the message `f"base must be an Arrow object, not {type(base).__name__}"`.
 
 The resulting `Arrow` object should inherit the timezone and properties of the reference point used.
 

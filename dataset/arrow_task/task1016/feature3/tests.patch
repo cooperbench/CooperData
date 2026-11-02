@@ -1,3 +1,45 @@
+diff --git a/tests/test_arrow.py b/tests/test_arrow.py
+index 589f911..bd023c6 100644
+--- a/tests/test_arrow.py
++++ b/tests/test_arrow.py
+@@ -1983,7 +1983,9 @@ class TestArrowHumanize:
+         assert self.now.humanize(granularity="second") == "just now"
+         assert self.now.humanize(granularity=["second"]) == "just now"
+         assert (
+-            self.now.humanize(granularity=["year", "month", "day", "hour", "second"])
++            self.now.humanize(
++                granularity=["year", "month", "day", "hour", "second"], precise=True
++            )
+             == "in 0 years 0 months 0 days 0 hours and 0 seconds"
+         )
+ 
+@@ -2003,14 +2005,24 @@ class TestArrowHumanize:
+             == "an hour and 6 minutes"
+         )
+         assert (
+-            later4000.humanize(self.now, granularity=["day", "hour", "minute"])
++            later4000.humanize(
++                self.now, granularity=["day", "hour", "minute"], precise=True
++            )
+             == "in 0 days an hour and 6 minutes"
+         )
+         assert (
+-            self.now.humanize(later4000, granularity=["day", "hour", "minute"])
++            self.now.humanize(
++                later4000, granularity=["day", "hour", "minute"], precise=True
++            )
+             == "0 days an hour and 6 minutes ago"
+         )
+ 
++        later_day_minute = self.now.shift(days=1, minutes=1)
++        assert (
++            later_day_minute.humanize(self.now, granularity=["day", "hour", "minute"])
++            == "in a day and a minute"
++        )
++
+         later105 = self.now.shift(seconds=10 ** 5)
+         assert (
+             self.now.humanize(later105, granularity=["hour", "day", "minute"])
 diff --git a/tests/test_precise_humanize.py b/tests/test_precise_humanize.py
 new file mode 100644
 index 0000000..63880e1

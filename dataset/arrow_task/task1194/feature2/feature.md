@@ -2,7 +2,7 @@
 
 `Arrow.shift()` currently does not support the `fold` parameter, making it impossible to disambiguate wall clock times during Daylight Saving Time (DST) "fall back" transitions. In these transitions, the same wall clock time occurs twice; the `fold` attribute (0 or 1) is the standard Python mechanism to select which instance is intended.
 
-`shift()` should be updated to accept a `fold` keyword argument (integer `0` or `1`, defaulting to `0`). This value should be applied to the resulting datetime object. When a shift results in a time that exists twice due to a DST transition, `fold=0` selects the first occurrence and `fold=1` selects the second.
+`shift()` should be updated to accept a `fold` keyword argument (integer `0` or `1`, defaulting to `0`). This value should be applied to the resulting datetime object. When a shift results in a time that exists twice due to a DST transition, `fold=0` selects the first occurrence and `fold=1` selects the second. Any other `fold` value must raise `ValueError` with the message `fold must be either 0 or 1`.
 
 Internal logic in `range()`, `span()`, and `dehumanize()` that utilizes `shift()` should be updated to explicitly specify `fold=0` in their internal calls. This ensures that interval calculations and human-readable time offsets remain predictable and deterministic when crossing DST boundaries.
 

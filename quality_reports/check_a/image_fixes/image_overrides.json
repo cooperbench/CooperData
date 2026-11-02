@@ -1,0 +1,13 @@
+{
+ "flake8_task/task1618": "wenyule2022/cooperbench-flake8:task1618",
+ "flake8_task/task1732": "wenyule2022/cooperbench-flake8:task1732",
+ "flake8_task/task1767": "wenyule2022/cooperbench-flake8:task1767",
+ "flake8_task/task1985": "wenyule2022/cooperbench-flake8:task1985",
+ "tweepy_task/task2228": "wenyule2022/cooperbench-tweepy:task2228",
+ "anyhow_task/task390": "wenyule2022/cooperbench-anyhow:task390",
+ "anyhow_task/task436": "wenyule2022/cooperbench-anyhow:task436",
+ "indicatif_task/task628": "wenyule2022/cooperbench-indicatif:task628",
+ "axios_task/task10829": "wenyule2022/cooperbench-axios:task10829",
+ "axios_task/task10868": "wenyule2022/cooperbench-axios:task10868",
+ "axios_task/task7276": "wenyule2022/cooperbench-axios:task7276"
+}

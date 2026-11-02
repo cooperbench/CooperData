@@ -1,6 +1,6 @@
-**Title**: Enhance RunVar with factories, add Path.walk and is_relative_to, and improve asyncgen naming
+**Title**: Enhance RunVar with factories, add Path.walk, and improve asyncgen naming
 
-`RunVar.get()` (in `trio.lowlevel`) currently only accepts an optional `default` value. It should be updated to support a `default_factory` keyword-only argument. If the `RunVar` has no value and a `default_factory` is provided, the factory should be called, the resulting value should be stored in the `RunVar` via `set()`, and then returned. Providing both `default` and `default_factory` to `get()` should raise a `ValueError`. A new method `get_or_set(default_factory)` should be added as a convenience wrapper for `get(default_factory=default_factory)`.
+`RunVar.get()` (in `trio.lowlevel`) currently only accepts an optional `default` value. It should be updated to support a `default_factory` keyword-only argument. If the `RunVar` has no value and a `default_factory` is provided, the factory should be called, the resulting value should be stored in the `RunVar` via `set()`, and then returned. Providing both `default` and `default_factory` to `get()` should raise `ValueError("must specify at most one of default and default_factory")`. A new method `get_or_set(default_factory)` should be added as a convenience wrapper for `get(default_factory=default_factory)`.
 
 ```python
 rv = RunVar("rv")
@@ -8,7 +8,7 @@ rv = RunVar("rv")
 val = rv.get(default_factory=list) 
 ```
 
-`trio.Path` should be updated with methods matching modern `pathlib` behavior. It should implement `is_relative_to(*other)`, returning a boolean indicating if the path is a subpath of the provided argument. It should also implement `walk(topdown=True, on_error=None, follow_symlinks=False)` as an async iterator. This method should yield tuples of `(dirpath, dirnames, filenames)` where `dirpath` is a `trio.Path` instance. The `as_uri()` method should also be updated to ensure it correctly handles the path representation by using the underlying path's URI conversion logic.
+`trio.Path` should be updated with methods matching modern `pathlib` behavior. It should implement `walk(topdown=True, on_error=None, follow_symlinks=False)` as an async iterator, so that it is iterated directly with `async for` (without awaiting the call first). This method should yield a tuple of `(dirpath, dirnames, filenames)` for the path itself and for each directory below it, where `dirpath` is a `trio.Path` instance equal to the directory being described.
 
 ```python
 async for root, dirs, files in trio.Path(".").walk():

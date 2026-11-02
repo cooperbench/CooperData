@@ -2047,34 +2047,42 @@
         "output_tail": "HEAD is now at 1bba2a8 Merge pull request #1126 from gruebel/add-python-311\nRemoving arrow.egg-info/\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose --no-cov tests/test_dehumanize_direction.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 6 items\n\ntests/test_dehumanize_direction.py::test_dehumanize_direction_past PASSED [ 16%]\ntests/test_dehumanize_direction.py::test_dehumanize_direction_future PASSED [ 33%]\ntests/test_dehumanize_direction.py::test_dehumanize_direction_auto_default PASSED [ 50%]\ntests/test_dehumanize_direction.py::test_dehumanize_direction_override PASSED [ 66%]\ntests/test_dehumanize_direction.py::test_dehumanize_invalid_direction PASSED [ 83%]\ntests/test_dehumanize_direction.py::test_dehumanize_no_units_error_message PASSED [100%]\n\n============================== 6 passed in 0.02s ===============================\nTest execution completed!\nHEAD is now at 1bba2a8 Merge pull request #1126 from gruebel/add-python-311\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_dehumanize_direction.py\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 3,
       "expected_tests": [
+        "test_czech_slovak",
         "test_dehumanize_short_units",
-        "test_now",
-        "test_seconds",
-        "test_minute",
-        "test_minutes",
+        "test_gt_than_10_years",
         "test_hour",
         "test_hours",
+        "test_minute",
+        "test_minutes",
+        "test_mixed_granularity",
+        "test_mixed_granularity_day",
+        "test_mixed_granularity_day_hour",
+        "test_mixed_granularity_hours",
+        "test_no_units_modified",
+        "test_normalized_locale",
+        "test_now",
+        "test_require_relative_unit",
+        "test_scrambled_input",
+        "test_seconds",
+        "test_slavic_locales",
+        "test_unsupported_locale",
         "test_week",
         "test_weeks",
         "test_year",
-        "test_years",
-        "test_gt_than_10_years",
-        "test_mixed_granularity",
-        "test_mixed_granularity_hours",
-        "test_mixed_granularity_day",
-        "test_mixed_granularity_day_hour",
-        "test_unsupported_locale",
-        "test_normalized_locale",
-        "test_require_relative_unit",
-        "test_scrambled_input",
-        "test_no_units_modified",
-        "test_slavic_locales",
-        "test_czech_slovak"
+        "test_years"
       ],
       "noop": {
         "exit_code": 1,
@@ -2820,7 +2828,15 @@
         "output_tail": "ASSED [ 92%]\ntests/test_arrow.py::TestArrowDehumanize::test_scrambled_input PASSED    [ 93%]\ntests/test_arrow.py::TestArrowDehumanize::test_no_units_modified PASSED  [ 93%]\ntests/test_arrow.py::TestArrowDehumanize::test_slavic_locales PASSED     [ 94%]\ntests/test_arrow.py::TestArrowDehumanize::test_czech_slovak PASSED       [ 94%]\ntests/test_arrow.py::TestArrowIsBetween::test_start_before_end PASSED    [ 94%]\ntests/test_arrow.py::TestArrowIsBetween::test_exclusive_exclusive_bounds PASSED [ 95%]\ntests/test_arrow.py::TestArrowIsBetween::test_exclusive_exclusive_bounds_same_date PASSED [ 95%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_exclusive_bounds PASSED [ 96%]\ntests/test_arrow.py::TestArrowIsBetween::test_exclusive_inclusive_bounds PASSED [ 96%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_same_date PASSED [ 97%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_target_before_start PASSED [ 97%]\ntests/test_arrow.py::TestArrowIsBetween::test_type_error_exception PASSED [ 98%]\ntests/test_arrow.py::TestArrowIsBetween::test_value_error_exception PASSED [ 98%]\ntests/test_arrow.py::TestArrowUtil::test_get_datetime PASSED             [ 99%]\ntests/test_arrow.py::TestArrowUtil::test_get_tzinfo PASSED               [ 99%]\ntests/test_arrow.py::TestArrowUtil::test_get_iteration_params PASSED     [100%]\n\n======================== 215 passed, 2 xpassed in 1.58s ========================\nTest execution completed!\nHEAD is now at 1bba2a8 Merge pull request #1126 from gruebel/add-python-311\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\n/patches/tests.patch:12: trailing whitespace.\n        \n/patches/tests.patch:21: trailing whitespace.\n        \n/patches/tests.patch:24: trailing whitespace.\n        \n/patches/tests.patch:27: trailing whitespace.\n        \n/patches/tests.patch:31: trailing whitespace.\n            \nwarning: squelched 4 whitespace errors\nwarning: 9 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 4,
@@ -2924,7 +2940,15 @@
         "output_tail": "HEAD is now at 1bba2a8 Merge pull request #1126 from gruebel/add-python-311\nRemoving arrow.egg-info/\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose --no-cov tests/test_dehumanize_base.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 4 items\n\ntests/test_dehumanize_base.py::TestDehumanizeBase::test_dehumanize_with_base PASSED [ 25%]\ntests/test_dehumanize_base.py::TestDehumanizeBase::test_dehumanize_invalid_base_type PASSED [ 50%]\ntests/test_dehumanize_base.py::TestDehumanizeBase::test_dehumanize_base_different_timezone PASSED [ 75%]\ntests/test_dehumanize_base.py::TestDehumanizeBase::test_dehumanize_granularity_typo_fix PASSED [100%]\n\n============================== 4 passed in 0.02s ===============================\nTest execution completed!\nHEAD is now at 1bba2a8 Merge pull request #1126 from gruebel/add-python-311\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_dehumanize_base.py\n/patches/tests.patch:16: trailing whitespace.\n        \n/patches/tests.patch:20: trailing whitespace.\n        \n/patches/tests.patch:33: trailing whitespace.\n        \nwarning: 3 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [

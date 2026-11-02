@@ -1,9 +1,9 @@
 diff --git a/tests/test_html_filename_enhancements.py b/tests/test_html_filename_enhancements.py
 new file mode 100644
-index 00000000..1c45655b
+index 00000000..a3684e67
 --- /dev/null
 +++ b/tests/test_html_filename_enhancements.py
-@@ -0,0 +1,62 @@
+@@ -0,0 +1,66 @@
 +import pytest
 +from io import StringIO
 +from pygments.formatters import HtmlFormatter
@@ -60,9 +60,13 @@ index 00000000..1c45655b
 +    assert 'id=' not in output
 +
 +def test_format_filename_method():
-+    # Direct test of the new method to satisfy identifier coverage
++    # The rendered filename span carries both the link and the id
++    tokens = list(PythonLexer().get_tokens('print("hello")'))
 +    fmt = HtmlFormatter(filename='test.py', filename_url='url', filename_id='id')
-+    rv = fmt._format_filename()
++    outfile = StringIO()
++    fmt.format(tokens, outfile)
++    rv = outfile.getvalue()
 +    assert 'href="url"' in rv
 +    assert 'id="id"' in rv
 +    assert 'test.py' in rv
++    assert '<span class="filename" id="id"><a href="url">test.py</a></span>' in rv

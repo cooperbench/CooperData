@@ -13,7 +13,11 @@ A new optional boolean parameter `short_units` should be added to `dehumanize()`
 
 These short forms should work in combination with existing humanized strings and can be mixed. If `short_units` is set to `False`, only the full unit names defined in the locale should be recognized.
 
-Additionally, the `ValueError` raised when a string cannot be dehumanized should be improved to include the invalid input string in the message, and a typo in the existing error message ("granulairty") should be corrected to "granularity".
+Additionally, the `ValueError` raised when a string cannot be dehumanized should be improved to include the invalid input string in the message, and a typo in the existing error message ("granulairty") should be corrected to "granularity". The input string is inserted directly after "Input string", quoted the way `repr()` renders it, and the rest of the message is unchanged, so that e.g. `arw.dehumanize("invalid string")` raises a `ValueError` reading:
+
+```
+Input string 'invalid string' not valid. Note: Some locales do not support the week granularity in Arrow. If you are attempting to use the week granularity on an unsupported locale, this could be the cause of this error.
+```
 
 ```python
 arw = arrow.get("2021-04-20 22:27:34")

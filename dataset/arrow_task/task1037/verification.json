@@ -1434,7 +1434,15 @@
         "output_tail": "st_mixed_granularity PASSED  [ 90%]\ntests/test_arrow.py::TestArrowDehumanize::test_mixed_granularity_hours PASSED [ 91%]\ntests/test_arrow.py::TestArrowDehumanize::test_mixed_granularity_day PASSED [ 91%]\ntests/test_arrow.py::TestArrowDehumanize::test_mixed_granularity_day_hour PASSED [ 92%]\ntests/test_arrow.py::TestArrowDehumanize::test_unsupported_locale PASSED [ 92%]\ntests/test_arrow.py::TestArrowDehumanize::test_normalized_locale PASSED  [ 92%]\ntests/test_arrow.py::TestArrowDehumanize::test_require_relative_unit PASSED [ 93%]\ntests/test_arrow.py::TestArrowDehumanize::test_scrambled_input PASSED    [ 93%]\ntests/test_arrow.py::TestArrowDehumanize::test_no_units_modified PASSED  [ 94%]\ntests/test_arrow.py::TestArrowIsBetween::test_start_before_end PASSED    [ 94%]\ntests/test_arrow.py::TestArrowIsBetween::test_exclusive_exclusive_bounds PASSED [ 95%]\ntests/test_arrow.py::TestArrowIsBetween::test_exclusive_exclusive_bounds_same_date PASSED [ 95%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_exclusive_bounds PASSED [ 96%]\ntests/test_arrow.py::TestArrowIsBetween::test_exclusive_inclusive_bounds PASSED [ 96%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_same_date PASSED [ 97%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_target_before_start PASSED [ 97%]\ntests/test_arrow.py::TestArrowIsBetween::test_type_error_exception PASSED [ 98%]\ntests/test_arrow.py::TestArrowIsBetween::test_value_error_exception PASSED [ 98%]\ntests/test_arrow.py::TestArrowUtil::test_get_datetime PASSED             [ 99%]\ntests/test_arrow.py::TestArrowUtil::test_get_tzinfo PASSED               [ 99%]\ntests/test_arrow.py::TestArrowUtil::test_get_iteration_params PASSED     [100%]\n\n======================== 211 passed, 2 xpassed in 0.79s ========================\nTest execution completed!\nHEAD is now at 8ad64d0 Default to UTC for arrow.fromtimestamp() (#1036)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 4,

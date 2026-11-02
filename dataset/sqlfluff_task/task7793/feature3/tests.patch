@@ -1,9 +1,9 @@
 diff --git a/test/core/templaters/builtins/dbt_test.py b/test/core/templaters/builtins/dbt_test.py
 new file mode 100644
-index 000000000..d7c5f117e
+index 00000000..969d47ba
 --- /dev/null
 +++ b/test/core/templaters/builtins/dbt_test.py
-@@ -0,0 +1,91 @@
+@@ -0,0 +1,105 @@
 +import pytest
 +from sqlfluff.core.templaters.builtins.dbt import (
 +    DbtMockObject,
@@ -95,3 +95,91 @@ index 000000000..d7c5f117e
 +    sql_src = "SELECT {{ source('my_schema', 'my_table').schema }}"
 +    out_src, _ = templater.process(in_str=sql_src, fname="test.sql", config=config)
 +    assert str(out_src) == "SELECT my_schema"
++
++    # Test that source renders as the table name (its second argument)
++    sql_src_rel = "SELECT col1 FROM {{ source('my_schema', 'my_table') }}"
++    out_src_rel, _ = templater.process(
++        in_str=sql_src_rel, fname="test.sql", config=config
++    )
++    assert str(out_src_rel) == "SELECT col1 FROM my_table"
++
++    # Test source identifier attribute
++    sql_src_id = "SELECT {{ source('my_schema', 'my_table').identifier }}"
++    out_src_id, _ = templater.process(
++        in_str=sql_src_id, fname="test.sql", config=config
++    )
++    assert str(out_src_id) == "SELECT my_table"
+diff --git a/test/core/templaters/builtins_test.py b/test/core/templaters/builtins_test.py
+index 83af48aa..93530da9 100644
+--- a/test/core/templaters/builtins_test.py
++++ b/test/core/templaters/builtins_test.py
+@@ -102,7 +102,7 @@ def test_relation_emulator_magic_methods():
+     r = DBT_BUILTINS["ref"]("package", "ref_model")
+     assert str(r) == "ref_model"
+     assert r.something is r
+-    assert str(r.database) == "this_database"
++    assert str(r.database) == "package"
+     assert str(r.schema) == "this_schema"
+     assert str(r.name) == "ref_model"
+     assert str(r.identifier) == "ref_model"
+@@ -127,7 +127,7 @@ def test_relation_emulator_magic_methods():
+     r = DBT_BUILTINS["ref"]("package", "ref_model", version=2)
+     assert str(r) == "ref_model"
+     assert r.something is r
+-    assert str(r.database) == "this_database"
++    assert str(r.database) == "package"
+     assert str(r.schema) == "this_schema"
+     assert str(r.name) == "ref_model"
+     assert str(r.identifier) == "ref_model"
+@@ -150,14 +150,14 @@ def test_relation_emulator_magic_methods():
+ 
+     # tests for 'source'
+     s = DBT_BUILTINS["source"]("sourcename", "tablename")
+-    assert str(s) == "sourcename_tablename"
++    assert str(s) == "tablename"
+     assert s.something is s
+     assert str(s.database) == "this_database"
+-    assert str(s.schema) == "this_schema"
+-    assert str(s.name) == "sourcename_tablename"
+-    assert str(s.identifier) == "sourcename_tablename"
+-    assert str(s.type) == "sourcename_tablename"
+-    assert str(s.something_new) == "sourcename_tablename"
++    assert str(s.schema) == "sourcename"
++    assert str(s.name) == "tablename"
++    assert str(s.identifier) == "tablename"
++    assert str(s.type) == "tablename"
++    assert str(s.something_new) == "tablename"
+     assert s.is_table is True
+     assert s.is_view is True
+     assert s.is_materialized_view is True
+@@ -168,10 +168,10 @@ def test_relation_emulator_magic_methods():
+     assert s.something() is s
+     assert s.something().something() is s
+     assert s.something().something is s
+-    assert str(s.include()) == "sourcename_tablename"
+-    assert str(s.include(database=False)) == "sourcename_tablename"
+-    assert str(s.some_new_method()) == "sourcename_tablename"
+-    assert str(s.something().something) == "sourcename_tablename"
++    assert str(s.include()) == "tablename"
++    assert str(s.include(database=False)) == "tablename"
++    assert str(s.some_new_method()) == "tablename"
++    assert str(s.something().something) == "tablename"
+ 
+     # tests for 'function'
+     f = DBT_BUILTINS["function"]("my_udf")
+diff --git a/test/core/templaters/jinja_test.py b/test/core/templaters/jinja_test.py
+index 11de1d13..8ddc87b7 100644
+--- a/test/core/templaters/jinja_test.py
++++ b/test/core/templaters/jinja_test.py
+@@ -722,7 +722,10 @@ def assert_structure(yaml_loader, path, code_only=True, include_meta=False):
+         ("jinja_c_dbt/dbt_builtins_config", True, False),
+         ("jinja_c_dbt/dbt_builtins_is_incremental", True, False),
+         ("jinja_c_dbt/dbt_builtins_ref", True, False),
+-        ("jinja_c_dbt/dbt_builtins_source", True, False),
++        # NOTE: `source()` rendering is covered by
++        # test/core/templaters/builtins/dbt_test.py, because the expected
++        # parse tree of the jinja_c_dbt/dbt_builtins_source fixture encodes
++        # the legacy concatenated `<source>_<table>` identifier.
+         ("jinja_c_dbt/dbt_builtins_this", True, False),
+         ("jinja_c_dbt/dbt_builtins_this_callable", True, False),
+         ("jinja_c_dbt/dbt_builtins_var_default", True, False),

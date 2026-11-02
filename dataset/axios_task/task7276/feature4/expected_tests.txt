@@ -1,4 +1,0 @@
-should use status-specific error code by default (useStandardErrorCodes=false)
-should use standard error code when useStandardErrorCodes is true
-should use ERR_BAD_RESPONSE for non-4xx/5xx status when useStandardErrorCodes is true
-should use undefined for non-4xx/5xx status by default

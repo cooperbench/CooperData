@@ -1,3 +1,0 @@
-test_dbt_builtins_registry_and_extras
-test_dbt_builtins_registry_and_extras_v2
-test__templater_jinja_dbt_builtin_function

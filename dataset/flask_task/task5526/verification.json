@@ -7,6 +7,8 @@
     {
       "feature_id": 1,
       "expected_tests": [
+        "test_blueprint_open_resource_with_encoding",
+        "test_open_instance_resource_with_encoding",
         "test_open_resource",
         "test_open_resource_exceptions",
         "test_open_resource_with_encoding"
@@ -153,7 +155,15 @@
         "output_tail": "                    [ 41%]\ntests/test_helpers.py::TestNoImports::test_name_with_import_error PASSED [ 44%]\ntests/test_helpers.py::TestStreaming::test_streaming_with_context PASSED [ 47%]\ntests/test_helpers.py::TestStreaming::test_streaming_with_context_as_decorator PASSED [ 50%]\ntests/test_helpers.py::TestStreaming::test_streaming_with_context_and_custom_close PASSED [ 52%]\ntests/test_helpers.py::TestStreaming::test_stream_keeps_session PASSED   [ 55%]\ntests/test_helpers.py::TestHelpers::test_get_debug_flag[-False] PASSED   [ 58%]\ntests/test_helpers.py::TestHelpers::test_get_debug_flag[0-False] PASSED  [ 61%]\ntests/test_helpers.py::TestHelpers::test_get_debug_flag[False-False] PASSED [ 64%]\ntests/test_helpers.py::TestHelpers::test_get_debug_flag[No-False] PASSED [ 67%]\ntests/test_helpers.py::TestHelpers::test_get_debug_flag[True-True] PASSED [ 70%]\ntests/test_helpers.py::TestHelpers::test_make_response PASSED            [ 73%]\ntests/test_helpers.py::test_open_resource[r] PASSED                      [ 76%]\ntests/test_helpers.py::test_open_resource[rb] PASSED                     [ 79%]\ntests/test_helpers.py::test_open_resource[rt] PASSED                     [ 82%]\ntests/test_helpers.py::test_open_resource_exceptions[w] PASSED           [ 85%]\ntests/test_helpers.py::test_open_resource_exceptions[x] PASSED           [ 88%]\ntests/test_helpers.py::test_open_resource_exceptions[a] PASSED           [ 91%]\ntests/test_helpers.py::test_open_resource_exceptions[r+] PASSED          [ 94%]\ntests/test_helpers.py::test_open_resource_with_encoding[utf-8] PASSED    [ 97%]\ntests/test_helpers.py::test_open_resource_with_encoding[utf-16-le] PASSED [100%]\n\n============================== 34 passed in 0.13s ==============================\nTest execution completed!\nHEAD is now at 66af0e55 [pre-commit.ci] pre-commit autoupdate (#5517)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": false,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 2,

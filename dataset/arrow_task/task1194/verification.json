@@ -504,7 +504,15 @@
         "output_tail": "wDehumanize::test_mixed_granularity_day PASSED [ 90%]\ntests/test_arrow.py::TestArrowDehumanize::test_mixed_granularity_day_hour PASSED [ 91%]\ntests/test_arrow.py::TestArrowDehumanize::test_unsupported_locale PASSED [ 91%]\ntests/test_arrow.py::TestArrowDehumanize::test_normalized_locale PASSED  [ 92%]\ntests/test_arrow.py::TestArrowDehumanize::test_require_relative_unit PASSED [ 92%]\ntests/test_arrow.py::TestArrowDehumanize::test_scrambled_input PASSED    [ 93%]\ntests/test_arrow.py::TestArrowDehumanize::test_no_units_modified PASSED  [ 93%]\ntests/test_arrow.py::TestArrowDehumanize::test_slavic_locales PASSED     [ 94%]\ntests/test_arrow.py::TestArrowDehumanize::test_czech_slovak PASSED       [ 94%]\ntests/test_arrow.py::TestArrowIsBetween::test_start_before_end PASSED    [ 94%]\ntests/test_arrow.py::TestArrowIsBetween::test_exclusive_exclusive_bounds PASSED [ 95%]\ntests/test_arrow.py::TestArrowIsBetween::test_exclusive_exclusive_bounds_same_date PASSED [ 95%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_exclusive_bounds PASSED [ 96%]\ntests/test_arrow.py::TestArrowIsBetween::test_exclusive_inclusive_bounds PASSED [ 96%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_same_date PASSED [ 97%]\ntests/test_arrow.py::TestArrowIsBetween::test_inclusive_inclusive_bounds_target_before_start PASSED [ 97%]\ntests/test_arrow.py::TestArrowIsBetween::test_type_error_exception PASSED [ 98%]\ntests/test_arrow.py::TestArrowIsBetween::test_value_error_exception PASSED [ 98%]\ntests/test_arrow.py::TestArrowUtil::test_get_datetime PASSED             [ 99%]\ntests/test_arrow.py::TestArrowUtil::test_get_tzinfo PASSED               [ 99%]\ntests/test_arrow.py::TestArrowUtil::test_get_iteration_params PASSED     [100%]\n\n======================== 216 passed, 2 xpassed in 1.43s ========================\nTest execution completed!\nHEAD is now at 6321d81 Bump actions/cache from 3 to 4 (#1195)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": false,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 2,
@@ -653,7 +661,15 @@
         "output_tail": "HEAD is now at 6321d81 Bump actions/cache from 3 to 4 (#1195)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose --no-cov tests/test_fold_feature.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: tox.ini\nplugins: mock-3.14.0, cov-6.0.0, anyio-4.6.2.post1\ncollecting ... collected 7 items\n\ntests/test_fold_feature.py::test_shift_fold_default PASSED               [ 14%]\ntests/test_fold_feature.py::test_shift_fold_non_default PASSED           [ 28%]\ntests/test_fold_feature.py::test_shift_fold_no_shift_kwarg PASSED        [ 42%]\ntests/test_fold_feature.py::test_shift_fold_invalid_value PASSED         [ 57%]\ntests/test_fold_feature.py::test_range_uses_fold PASSED                  [ 71%]\ntests/test_fold_feature.py::test_span_uses_fold PASSED                   [ 85%]\ntests/test_fold_feature.py::test_dehumanize_uses_fold PASSED             [100%]\n\n============================== 7 passed in 0.02s ===============================\nTest execution completed!\nHEAD is now at 6321d81 Bump actions/cache from 3 to 4 (#1195)\nRemoving .pytest_cache/\nRemoving arrow/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_fold_feature.py\n/patches/tests.patch:16: trailing whitespace.\n    \n/patches/tests.patch:19: trailing whitespace.\n    \n/patches/tests.patch:30: trailing whitespace.\n    \n/patches/tests.patch:33: trailing whitespace.\n    \n/patches/tests.patch:74: trailing whitespace.\n    # 2:00 AM (EST) - 1 hour = 1:00 AM. \nwarning: squelched 1 whitespace error\nwarning: 6 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 3,

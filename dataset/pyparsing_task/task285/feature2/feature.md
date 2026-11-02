@@ -12,7 +12,7 @@
 **Behavior**:
 - When `min` is 0, the expression should successfully match an empty string.
 - When `max` is reached, the parser should stop consuming tokens even if more delimited items follow in the input.
-- These constraints must work correctly when `combine=True` is used.
+- These constraints must work correctly when `combine=True` is used. With `combine=True` the result is always a single combined string token, so a `min=0` expression that matches an empty input returns a one-element result holding the empty string (`['']`); with `combine=False` the same case returns an empty result (`[]`).
 - If `min=0` and `max=0`, the helper should return an expression that matches an empty string (e.g., `Empty()`).
 
 ```python

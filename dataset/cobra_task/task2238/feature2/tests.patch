@@ -1,8 +1,8 @@
 diff --git a/completions_test.go b/completions_test.go
-index 1f6d5c2..9b34875 100644
+index 1f6d5c2..718735c 100644
 --- a/completions_test.go
 +++ b/completions_test.go
-@@ -4015,3 +4015,79 @@ func TestInitDefaultCompletionCmd(t *testing.T) {
+@@ -4015,3 +4015,75 @@ func TestInitDefaultCompletionCmd(t *testing.T) {
  		})
  	}
  }
@@ -18,16 +18,20 @@ index 1f6d5c2..9b34875 100644
 +	rootCmd.AddCommand(subCmd)
 +
 +	// Test 1: No post-processor (default behavior)
-+	_, completions, directive, err := rootCmd.getCompletions([]string{"sub", ""})
++	output, err := executeCommand(rootCmd, ShellCompNoDescRequestCmd, "sub", "")
 +	if err != nil {
 +		t.Fatalf("Unexpected error: %v", err)
 +	}
-+	expected := []string{"apple", "banana", "cherry"}
-+	if !equalStrings(completions, expected) {
-+		t.Errorf("Expected completions %v, got %v", expected, completions)
-+	}
-+	if directive != ShellCompDirectiveDefault {
-+		t.Errorf("Expected directive %v, got %v", ShellCompDirectiveDefault, directive)
++
++	expected := strings.Join([]string{
++		"apple",
++		"banana",
++		"cherry",
++		":0",
++		"Completion ended with directive: ShellCompDirectiveDefault", ""}, "\n")
++
++	if output != expected {
++		t.Errorf("expected: %q, got: %q", expected, output)
 +	}
 +
 +	// Test 2: Post-processor on root command
@@ -41,16 +45,18 @@ index 1f6d5c2..9b34875 100644
 +		return filtered, directive | ShellCompDirectiveNoSpace
 +	})
 +
-+	_, completions, directive, err = rootCmd.getCompletions([]string{"sub", ""})
++	output, err = executeCommand(rootCmd, ShellCompNoDescRequestCmd, "sub", "")
 +	if err != nil {
 +		t.Fatalf("Unexpected error: %v", err)
 +	}
-+	expected = []string{"apple"}
-+	if !equalStrings(completions, expected) {
-+		t.Errorf("Expected completions %v, got %v", expected, completions)
-+	}
-+	if directive != (ShellCompDirectiveDefault | ShellCompDirectiveNoSpace) {
-+		t.Errorf("Expected directive %v, got %v", ShellCompDirectiveDefault|ShellCompDirectiveNoSpace, directive)
++
++	expected = strings.Join([]string{
++		"apple",
++		":2",
++		"Completion ended with directive: ShellCompDirectiveNoSpace", ""}, "\n")
++
++	if output != expected {
++		t.Errorf("expected: %q, got: %q", expected, output)
 +	}
 +
 +	// Test 3: Post-processor on subcommand overrides root
@@ -58,27 +64,17 @@ index 1f6d5c2..9b34875 100644
 +		return []string{"overridden"}, ShellCompDirectiveNoFileComp
 +	})
 +
-+	_, completions, directive, err = rootCmd.getCompletions([]string{"sub", ""})
++	output, err = executeCommand(rootCmd, ShellCompNoDescRequestCmd, "sub", "")
 +	if err != nil {
 +		t.Fatalf("Unexpected error: %v", err)
 +	}
-+	expected = []string{"overridden"}
-+	if !equalStrings(completions, expected) {
-+		t.Errorf("Expected completions %v, got %v", expected, completions)
-+	}
-+	if directive != ShellCompDirectiveNoFileComp {
-+		t.Errorf("Expected directive %v, got %v", ShellCompDirectiveNoFileComp, directive)
-+	}
-+}
 +
-+func equalStrings(a, b []string) bool {
-+	if len(a) != len(b) {
-+		return false
++	expected = strings.Join([]string{
++		"overridden",
++		":4",
++		"Completion ended with directive: ShellCompDirectiveNoFileComp", ""}, "\n")
++
++	if output != expected {
++		t.Errorf("expected: %q, got: %q", expected, output)
 +	}
-+	for i := range a {
-+		if a[i] != b[i] {
-+			return false
-+		}
-+	}
-+	return true
 +}

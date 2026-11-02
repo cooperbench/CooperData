@@ -1448,7 +1448,15 @@
         "output_tail": "HEAD is now at 3ab698d refactor(recovery): smart error comparison (#4142)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ go test -run '^(TestContextClientIPWithForwardedSupport)$' -v ./...\n=== RUN   TestContextClientIPWithForwardedSupport\n--- PASS: TestContextClientIPWithForwardedSupport (0.00s)\nPASS\nok  \tgithub.com/gin-gonic/gin\t0.118s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/binding\t0.130s [no tests to run]\n?   \tgithub.com/gin-gonic/gin/codec/json\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/ginS\t0.109s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/bytesconv\t0.052s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/internal/fs\t0.095s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/gin-gonic/gin/render\t0.133s [no tests to run]\nTest execution completed!\nHEAD is now at 3ab698d refactor(recovery): smart error comparison (#4142)\ngo: downloading github.com/stretchr/testify v1.11.1\ngo: downloading github.com/go-playground/validator/v10 v10.28.0\ngo: downloading github.com/goccy/go-yaml v1.19.0\ngo: downloading github.com/ugorji/go/codec v1.3.1\ngo: downloading google.golang.org/protobuf v1.36.10\ngo: downloading github.com/quic-go/quic-go v0.57.1\ngo: downloading golang.org/x/net v0.47.0\ngo: downloading golang.org/x/sys v0.38.0\ngo: downloading golang.org/x/text v0.31.0\ngo: downloading github.com/gabriel-vasile/mimetype v1.4.10\ngo: downloading golang.org/x/crypto v0.45.0\ngo: downloading github.com/quic-go/qpack v0.6.0\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": false,
+        "tests_changed": true
+      }
     },
     {
       "feature_id": 4,

@@ -328,7 +328,15 @@
         "output_tail": "[ 85%]\ntests/test_basic.py::test_subdomain_matching PASSED                      [ 85%]\ntests/test_basic.py::test_subdomain_matching_with_ports PASSED           [ 86%]\ntests/test_basic.py::test_subdomain_matching_other_name[False] PASSED    [ 87%]\ntests/test_basic.py::test_subdomain_matching_other_name[True] PASSED     [ 88%]\ntests/test_basic.py::test_multi_route_rules PASSED                       [ 89%]\ntests/test_basic.py::test_multi_route_class_views PASSED                 [ 89%]\ntests/test_basic.py::test_run_defaults PASSED                            [ 90%]\ntests/test_basic.py::test_run_server_port PASSED                         [ 91%]\ntests/test_basic.py::test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080] PASSED [ 92%]\ntests/test_basic.py::test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080] PASSED [ 92%]\ntests/test_basic.py::test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80] PASSED [ 93%]\ntests/test_basic.py::test_run_from_config[localhost-80-pocoo.org:8080-localhost-80] PASSED [ 94%]\ntests/test_basic.py::test_run_from_config[localhost-0-localhost:8080-localhost-0] PASSED [ 95%]\ntests/test_basic.py::test_run_from_config[None-None-localhost:8080-localhost-8080] PASSED [ 96%]\ntests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0] PASSED [ 96%]\ntests/test_basic.py::test_max_cookie_size PASSED                         [ 97%]\ntests/test_basic.py::test_app_freed_on_zero_refcount PASSED              [ 98%]\ntests/test_request.py::test_max_content_length PASSED                    [ 99%]\ntests/test_request.py::test_limit_config PASSED                          [100%]\n\n============================= 128 passed in 0.64s ==============================\nTest execution completed!\nHEAD is now at 62c56e08 update minimum dependencies (#5624)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_request.py\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "no_change",
+        "approved_by_reviewer": false,
+        "spec_changed": false,
+        "tests_changed": false
+      }
     },
     {
       "feature_id": 2,
@@ -565,7 +573,15 @@
         "output_tail": "HEAD is now at 62c56e08 update minimum dependencies (#5624)\nApplying feature patch: feature.patch\nApplying test patch: tests.patch\n+ source /opt/miniconda3/bin/activate; conda activate testbed; pytest --disable-warnings --color=no --tb=no --verbose tests/test_resource_limits_warning.py \n============================= test session starts ==============================\nplatform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace/repo\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_resource_limits_warning.py::test_max_content_length_warning PASSED [ 33%]\ntests/test_resource_limits_warning.py::test_max_content_length_per_request_warning PASSED [ 66%]\ntests/test_resource_limits_warning.py::test_max_form_parts_warning PASSED [100%]\n\n============================== 3 passed in 0.03s ===============================\nTest execution completed!\nHEAD is now at 62c56e08 update minimum dependencies (#5624)\nRemoving .pytest_cache/\nRemoving src/flask/__pycache__/\nRemoving src/flask/json/__pycache__/\nRemoving src/flask/sansio/__pycache__/\nRemoving tests/__pycache__/\nRemoving tests/test_resource_limits_warning.py\n/patches/tests.patch:22: trailing whitespace.\n    \n/patches/tests.patch:38: trailing whitespace.\n    \nwarning: 2 lines add whitespace errors.\n",
         "oracle_is_valid": true
       },
-      "verdict": true
+      "verdict": true,
+      "quality_b": {
+        "date": "2026-10-20",
+        "status": "accepted",
+        "action": "fixed",
+        "approved_by_reviewer": false,
+        "spec_changed": true,
+        "tests_changed": false
+      }
     }
   ],
   "pairs": [
