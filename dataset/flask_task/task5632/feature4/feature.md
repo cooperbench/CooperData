@@ -16,7 +16,5 @@ The wrapper is constructed as `SessionEncryptionSerializer(serializer, key)`, ta
 **Files Modified**
 - `CHANGES.rst`
 - `docs/config.rst`
-- `get_signing_serializer.txt`
-- `session_encryption_serializer.txt`
 - `src/flask/app.py`
 - `src/flask/sessions.py`

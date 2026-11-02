@@ -1,0 +1,93 @@
+arrow_task/1016/f1-f3	check D: sol coop run failed
+arrow_task/1035/f2-f3	check D: sol coop run failed
+arrow_task/1035/f3-f4	check D: sol coop run failed
+arrow_task/1036/f2-f5	check D: sol coop run failed
+arrow_task/1036/f3-f6	check D: sol coop run failed
+arrow_task/1077/f1-f2	check D: sol coop run failed
+arrow_task/1096/f1-f3	check D: sol coop run failed
+arrow_task/1096/f1-f4	check D: sol coop run failed
+arrow_task/1096/f2-f3	check D: sol coop run failed
+arrow_task/1096/f2-f4	check D: sol coop run failed
+arrow_task/1096/f3-f4	check D: sol coop run failed
+arrow_task/1099/f1-f2	check D: sol coop run failed
+arrow_task/1222/f1-f3	check D: sol coop run failed
+astroid_task/2933/f1-f2	check D: sol coop run failed
+astroid_task/2933/f1-f3	check D: sol coop run failed
+astroid_task/2933/f1-f4	check D: sol coop run failed
+astroid_task/2933/f2-f4	check D: sol coop run failed
+astroid_task/2933/f3-f4	check D: sol coop run failed
+axios_task/10829/f1-f2	check D: sol coop run failed
+axios_task/10829/f1-f5	check D: sol coop run failed
+axios_task/10829/f2-f5	check D: sol coop run failed
+axios_task/10829/f3-f4	check D: sol coop run failed
+axios_task/10829/f3-f5	check D: sol coop run failed
+axios_task/10829/f4-f5	check D: sol coop run failed
+axios_task/10868/f1-f6	check D: sol coop run failed
+axios_task/10868/f1-f8	check D: sol coop run failed
+axios_task/10868/f3-f4	check D: sol coop run failed
+axios_task/10868/f3-f8	check D: sol coop run failed
+axios_task/10868/f3-f9	check D: sol coop run failed
+axios_task/7276/f3-f7	check D: sol coop run failed
+cantools_task/775/f1-f3	check D: sol coop run failed
+cantools_task/775/f2-f3	check D: sol coop run failed
+env_task/324/f1-f3	check D: sol coop run failed
+flake8_task/1618/f2-f3	check D: sol coop run failed
+flake8_task/1732/f1-f4	check D: sol coop run failed
+flake8_task/1732/f2-f3	check D: sol coop run failed
+flake8_task/1732/f2-f4	check D: sol coop run failed
+flake8_task/1767/f1-f2	check D: sol coop run failed
+flake8_task/1767/f1-f3	check D: sol coop run failed
+flask_task/5526/f1-f3	check D: sol coop run failed
+flask_task/5526/f2-f3	check D: sol coop run failed
+pyparsing_task/281/f1-f2	check D: sol coop run failed
+pyparsing_task/281/f1-f3	check D: sol coop run failed
+pyparsing_task/281/f1-f4	check D: sol coop run failed
+pyparsing_task/281/f2-f3	check D: sol coop run failed
+pyparsing_task/281/f2-f4	check D: sol coop run failed
+pyparsing_task/281/f3-f4	check D: sol coop run failed
+pyparsing_task/285/f1-f2	check D: sol coop run failed
+pyparsing_task/285/f1-f3	check D: sol coop run failed
+pyparsing_task/285/f1-f4	check D: sol coop run failed
+pyparsing_task/285/f2-f3	check D: sol coop run failed
+pyparsing_task/285/f2-f4	check D: sol coop run failed
+pyparsing_task/413/f1-f3	check D: sol coop run failed
+pyparsing_task/413/f2-f3	check D: sol coop run failed
+sqlfluff_task/7793/f1-f2	check D: sol coop run failed
+sqlfluff_task/7793/f1-f3	check D: sol coop run failed
+starlette_task/3166/f2-f3	check D: sol coop run failed
+trio_task/3415/f2-f3	check D: sol coop run failed
+axios_task/10868/f1-f9	check E: stale sibling test
+axios_task/10868/f2-f9	check E: stale sibling test
+axios_task/10868/f4-f9	check E: stale sibling test
+axios_task/10868/f5-f9	check E: stale sibling test
+axios_task/10868/f6-f9	check E: stale sibling test
+axios_task/10868/f7-f9	check E: stale sibling test
+axios_task/10868/f8-f9	check E: stale sibling test
+cobra_task/2231/f2-f3	check E: stale sibling test
+cobra_task/2231/f3-f4	check E: stale sibling test
+starlette_task/3189/f1-f2	check E: stale sibling test
+starlette_task/3189/f1-f3	check E: stale sibling test
+anyhow_task/390/f1-f2	check C2: weak tests in f1
+anyhow_task/390/f1-f4	check C2: weak tests in f1
+arrow_task/1046/f1-f2	check C2: weak tests in f1
+arrow_task/1046/f1-f3	check C2: weak tests in f1
+arrow_task/1046/f1-f4	check C2: weak tests in f1
+arrow_task/1096/f1-f2	check C2: weak tests in f1
+arrow_task/1129/f1-f2	check C2: weak tests in f1
+arrow_task/1129/f1-f3	check C2: weak tests in f1
+arrow_task/1131/f1-f2	check C2: weak tests in f1
+arrow_task/1131/f1-f3	check C2: weak tests in f1
+arrow_task/1131/f1-f4	check C2: weak tests in f1
+arrow_task/1184/f1-f2	check C2: weak tests in f2
+arrow_task/1184/f2-f3	check C2: weak tests in f2
+astroid_task/2937/f1-f3	check C2: weak tests in f3
+astroid_task/2937/f2-f3	check C2: weak tests in f3
+astroid_task/2937/f3-f4	check C2: weak tests in f3
+avro_task/574/f1-f4	check C2: weak tests in f1
+flask_task/5797/f1-f2	check C2: weak tests in f1
+flask_task/5797/f1-f3	check C2: weak tests in f1
+oauthlib_task/942/f1-f3	check C2: weak tests in f3
+oauthlib_task/942/f2-f3	check C2: weak tests in f3
+oauthlib_task/942/f3-f4	check C2: weak tests in f3
+tweepy_task/2228/f1-f3	check C2: weak tests in f3
+tweepy_task/2228/f2-f3	check C2: weak tests in f3
